@@ -249,9 +249,14 @@ private:
         if (i_ < s_.size() && (s_[i_] == '-' || s_[i_] == '+')) {
             ++i_;
         }
+        const std::size_t int_start = i_;
         bool is_float = false;
         while (i_ < s_.size() && std::isdigit(static_cast<unsigned char>(s_[i_])) != 0) {
             ++i_;
+        }
+        if (i_ == int_start) {
+            // 符号后（或无符号时）没有任何数字：非法数字
+            return fail(XPERT_ERR_MODEL_SCHEMA);
         }
         if (i_ < s_.size() && s_[i_] == '.') {
             is_float = true;
