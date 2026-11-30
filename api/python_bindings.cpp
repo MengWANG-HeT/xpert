@@ -1,64 +1,65 @@
 #include <pybind11/pybind11.h>
-#include <pybind11/stl.h>
-#include <pybind11/eigen.h>
-#include "cpptest.hpp" 
 
+#include <string>
+
+#include "xpert/api/xpert_api.h"
 
 namespace py = pybind11;
 
+namespace {
 
-/**
- * @brief bindings for instance of template function test_sum
- *   Since C++ templates require the types to be determined at compile time, we must manually bind for each 
- *   desired type.
- */
-template <typename T>
-void bind_test_sum(py::module& m, const char* name) {
-    m.def(name, &test_sum<T>, "Sum elements of a vector", py::arg("vec"));
-}
+/** 贝叶斯模型句柄包装（绑定 C ABI）。 */
+class BayesModel {
+public:
+    explicit BayesModel(const std::string& path) {
+        xpert_err_t err = XPERT_OK;
+        handle_ = xpert_bayes_load_model(path.c_str(), &err);
+        if (handle_ == nullptr) {
+            throw std::runtime_error(std::string("load_model failed: ") + xpert_err_str(err));
+        }
+    }
 
+    ~BayesModel() {
+        if (handle_ != nullptr) {
+            xpert_bayes_free(handle_);
+        }
+    }
 
-/**
- * @brief bindings for the class Color<int>
- *   due to there is instance of template class Color<int> in cpptest.cpp, binding that concrete class
- */
-void bind_color_int(const py::module &m) {
-    py::class_<Color<int>>(m, "ColorInt", "RGB Color class with integer components")
-        .def(py::init<>(), "Default constructor (black)")
-        .def(py::init<int, int, int>(), "Constructor with r, g, b values", 
-             py::arg("r"), py::arg("g"), py::arg("b"))
-        .def("set", &Color<int>::set, "Set RGB values", 
-             py::arg("r"), py::arg("g"), py::arg("b"))
-        .def("print", &Color<int>::print, "Print RGB values to stdout")
-        .def("components", &Color<int>::components, "Return RGB as a tuple (r, g, b)");
-}
+    BayesModel(const BayesModel&) = delete;
+    BayesModel& operator=(const BayesModel&) = delete;
 
+    std::string infer(const std::string& request_json) {
+        char buf[65536];
+        const xpert_err_t err = xpert_bayes_infer(handle_, request_json.c_str(), buf, sizeof(buf));
+        if (err != XPERT_OK) {
+            throw std::runtime_error(std::string("infer failed: ") + xpert_err_str(err));
+        }
+        return std::string(buf);
+    }
 
-PYBIND11_MODULE(fcpp_python, m) { 
-    m.doc() = "Python bindings for fcpp test utilities (Person, Color, Eigen, Zlib)";
+    void adapt(const std::string& feedback_json) {
+        const xpert_err_t err = xpert_bayes_adapt(handle_, feedback_json.c_str());
+        if (err != XPERT_OK) {
+            throw std::runtime_error(std::string("adapt failed: ") + xpert_err_str(err));
+        }
+    }
 
-    // binding for general functions 
-    m.def("test_hello", &test_hello, "Prints 'CPP Compiler is ready!'");
-    m.def("test_eigen", &test_eigen, "Tests Eigen matrix operations and prints result");
-    m.def("test_cpp_zlib", &test_cpp_zlib, "Tests zlib compression/decompression");
+private:
+    xpert_bayes_model_t* handle_ = nullptr;
+};
 
-    // bindings for template functions
-    bind_test_sum<int>(m, "test_sum_int");
-    bind_test_sum<float>(m, "test_sum_float");
-    bind_test_sum<double>(m, "test_sum_double");
+}  // namespace
 
-    // bindings for general class (Person)
-    py::class_<Person>(m, "Person", "A simple person class")
-        .def(py::init<std::string, int>(), "Construct a person with name and age", 
-             py::arg("name"), py::arg("age"))
-        .def("greet", &Person::greet, "Return a greeting string")
-        // bindings for public members 
-        .def_readwrite("name", &Person::name, "Person's name")
-        .def_readwrite("age", &Person::age, "Person's age");
+PYBIND11_MODULE(xpert_python, m) {
+    m.doc() = "xpert expert-system framework (C ABI binding)";
 
-    // bindings for template class
-    bind_color_int(m);
+    m.def("abi_version", &xpert_abi_version, "Return the compiled ABI version.");
+    m.def("version_string", &xpert_version_string, "Return the library version string.");
+    m.def("err_str", &xpert_err_str, "Return the static description of an error code.");
+    m.attr("__version__") = xpert_version_string();
 
-    // Optional: the API version
-    m.attr("__version__") = "1.0.0";
+    py::class_<BayesModel>(m, "BayesModel", "Bayesian adaptive engine (load_model / infer / adapt).")
+        .def(py::init<const std::string&>(), py::arg("path"))
+        .def("infer", &BayesModel::infer, py::arg("request_json"))
+        .def("adapt", &BayesModel::adapt, py::arg("feedback_json"));
 }

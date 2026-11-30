@@ -1,82 +1,76 @@
 /**
- * bench_entry.c  –  Algorithm Benchmark Entry
+ * bench_entry.cpp — xpert 上板基准入口（B2 用例表）。
  *
- * ============================================================
- *  HOW TO USE (algorithm engineer)
- * ============================================================
- *  1. Set MODULE_NAME to identify this build (e.g. "MyAlgo-v2.0").
- *  2. Include your algorithm header(s) below.
- *  3. Add static wrapper functions (one per test item).
- *  4. Add entries to bench_table[].
- *  5. Build with:  conan build . -pr:h profiles/<target>.profile
- *
- *  Everything else (linker script, descriptor, RAM init, timing)
- *  is handled automatically – do NOT modify below the separator.
- * ============================================================
+ * 度量：规则全管道 / 贝叶斯归一化+argmax / 后验更新。
+ * 其它（链接脚本、描述符、RAM 初始化、计时）由框架自动处理，勿改分隔线以下。
  */
 #include "core/het_bench_core.h"
-#include <array>
 #include <stdint.h>
 
-// Include algorithm headers here. For example:
-#include "etl.hpp"
+#include "xpert/engine/bayes/infer.hpp"
+#include "xpert/examples/washing_machine/rule_pack.hpp"
 
-/* ============================================================
- * USER ZONE (algorithm engineer edits only this block)
- * ============================================================ */
+using namespace xpert::examples::washing_machine;
 
-constexpr const char *MODULE_NAME = "LibBench";
-constexpr uint32_t BENCH_VECTOR_LEN = 128U;
+constexpr const char *MODULE_NAME = "xpert";
 
 namespace {
-struct BenchState {
-  std::array<float, BENCH_VECTOR_LEN> a;
-  std::array<float, BENCH_VECTOR_LEN> b;
-  std::array<float, BENCH_VECTOR_LEN> y;
-};
 
-BenchState &bench_state(void) {
-  // Function-local static avoids cross-translation-unit state pollution
-  static BenchState state = {};
-  return state;
-}
-} // namespace
-
-static void bench_prepare_input(void) {
-  for (uint32_t i = 0U; i < BENCH_VECTOR_LEN; ++i) {
-    bench_state().a[i] = (float)i * 0.25f;
-    bench_state().b[i] = (float)(BENCH_VECTOR_LEN - i) * 0.5f;
-    bench_state().y[i] = 0.0f;
-  }
-}
-
-static int bench_add_case(
-    const void *const ctx) // NOSONAR: opaque ctx required by the pFunCase C ABI
-                           // for cross-language binary compatibility.
-{
-  (void)ctx;
-  fcpp_vec_add_f32(bench_state().a.data(), bench_state().b.data(),
-                   bench_state().y.data(), BENCH_VECTOR_LEN);
-  return bench_state().y[0] == (bench_state().a[0] + bench_state().b[0]);
+WashRequest build_rule_request(uint32_t item_count) {
+    WashRequest req;
+    req.item_count = static_cast<std::uint8_t>(item_count);
+    for (uint32_t i = 0; i < item_count; ++i) {
+        req.items[i].materials = kCotton;
+        req.items[i].category = GarmentCategory::Top;
+        req.items[i].dry_weight_g = 100.0f * static_cast<float>(i + 1);
+        req.items[i].soil_level = SoilLevel::Light;
+        req.items[i].lint_giver = TriState::No;
+        req.items[i].lint_taker = TriState::No;
+        req.items[i].constructions = kOrdinary;
+        req.items[i].bulk_or_fill = BulkOrFill::None;
+        req.items[i].special_finish = 0;
+        req.items[i].stain_type = kNoVisibleStain;
+    }
+    req.color_strategy = ColorStrategy::Mixed;
+    return req;
 }
 
-static int bench_sub_case(
-    const void *const ctx) // NOSONAR: opaque ctx required by the pFunCase C ABI
-                           // for cross-language binary compatibility.
-{
-  (void)ctx;
-  fcpp_vec_sub_f32(bench_state().a.data(), bench_state().b.data(),
-                   bench_state().y.data(), BENCH_VECTOR_LEN);
-  return bench_state().y[0] == (bench_state().a[0] - bench_state().b[0]);
+}  // namespace
+
+static int bench_rule_pipeline_1(const void *const ctx) {
+    (void)ctx;
+    const WashRequest req = build_rule_request(1);
+    const WashResult r = WashingRulePack::evaluate(req);
+    return r.status == Status::Recommendable;
+}
+
+static int bench_rule_pipeline_8(const void *const ctx) {
+    (void)ctx;
+    const WashRequest req = build_rule_request(8);
+    const WashResult r = WashingRulePack::evaluate(req);
+    return r.status == Status::Recommendable;
+}
+
+static int bench_bayes_normalize(const void *const ctx) {
+    (void)ctx;
+    // 固定 3 档 alpha 归一化 + argmax（tie-break 取最小索引）
+    xpert::bayes::Array alpha;
+    alpha.dtype = "float32";
+    alpha.shape = {3};
+    alpha.f32 = {1.0f, 2.0f, 1.0f};
+    xpert::bayes::Attribute attr;
+    attr.arrays["alpha"] = alpha;
+    auto dist = xpert::bayes::cell_dist(attr, 0);
+    if (!dist.has_value()) {
+        return 0;
+    }
+    return xpert::bayes::argmax_index(dist.value()) == 1;
 }
 
 static const Case bench_table[] = {
-    // NOSONAR: must stay a C array - BENCHMARK_IMPLEMENTATION consumes it as a
-    // C-compatible aggregate.
-    BENCHMARK_CASE_IMPLEMENTATION("test_add_n128", nullptr, bench_add_case,
-                                  BENCH_INITIAL_REPEAT),
-    BENCHMARK_CASE_IMPLEMENTATION("test_sub_n128", nullptr, bench_sub_case,
-                                  BENCH_INITIAL_REPEAT),
+    BENCHMARK_CASE_IMPLEMENTATION("rule_pipeline_1", nullptr, bench_rule_pipeline_1, BENCH_INITIAL_REPEAT),
+    BENCHMARK_CASE_IMPLEMENTATION("rule_pipeline_8", nullptr, bench_rule_pipeline_8, BENCH_INITIAL_REPEAT),
+    BENCHMARK_CASE_IMPLEMENTATION("bayes_normalize", nullptr, bench_bayes_normalize, BENCH_INITIAL_REPEAT),
 };
 
 BENCHMARK_IMPLEMENTATION(MODULE_NAME, bench_table);
