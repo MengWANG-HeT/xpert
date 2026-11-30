@@ -1,7 +1,9 @@
-# A Modern C/CPP Library Build System
+# xpert — 通用专家系统框架
 
-This project is a C/C++ library built using Conan 2, featuring modern C and C++ standard support and module 
-capabilities.
+xpert 是一个「模态语义输入 → 策略输出 → 反馈自适应」的通用专家系统框架，同时保留两种方法：
+确定性规则引擎 + 贝叶斯自适应引擎，每域双引擎，共享同一 `ExpertSystem` 接口。
+
+本项目基于 Conan 2 构建，支持现代 C/C++ 标准。
 
 ## Badges
 
@@ -17,10 +19,10 @@ capabilities.
 
 ## Project Overview
 
-- **Language**: C/C++
+- **Language**: C++17 core + C11 ABI bridge
+- **Methods**: 确定性规则引擎（编译期模板、零堆）+ 贝叶斯自适应引擎（运行期数据驱动、有界堆）
+- **Domain packs**: 洗衣机（F1 旗舰 + 贝叶斯 F2）+ 9 个 F2 贯通域
 - **Library Build System**: Python with Conan 2.0
-- **File Build System**: Doxygen, Graphviz, Sphinx
-- **Module Support**: Optionally activated, when C++ standard ≥ 23
 - **Metadata-Driven**: `metadata.json` is the single source of truth (build, deps, docs, CI)
 - **Skills & Agent**: harness-agnostic Agent Skills + one routing agent (canonical `.github/skills/`,
   default `.agents/skills` view; optional `.claude`/`.codex` views)
