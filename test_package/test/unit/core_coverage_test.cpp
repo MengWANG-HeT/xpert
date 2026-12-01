@@ -155,11 +155,13 @@ TEST(CoreRegistry, FieldDeclResolve) {
     xpert::FieldDecl decl;
     decl.canonical = "water_temperature_c";
     decl.rule_alias = "wash_temperature_c";
-    decl.bayes_alias = "water_temperature_c";
+    decl.bayes_alias = "bayes_temp_c";
 
-    EXPECT_EQ(decl.resolve("water_temperature_c"), "water_temperature_c");
-    EXPECT_EQ(decl.resolve("wash_temperature_c"), "water_temperature_c");
-    EXPECT_EQ(decl.resolve("unknown"), xpert::kNoName);
+    // 三个分支各自命中
+    EXPECT_EQ(decl.resolve("water_temperature_c"), "water_temperature_c");  // canonical
+    EXPECT_EQ(decl.resolve("wash_temperature_c"), "water_temperature_c");   // rule_alias
+    EXPECT_EQ(decl.resolve("bayes_temp_c"), "water_temperature_c");         // bayes_alias
+    EXPECT_EQ(decl.resolve("unknown"), xpert::kNoName);                     // 都不命中
 }
 
 TEST(CoreRegistry, FieldRegistryAddFindAlias) {
@@ -169,13 +171,25 @@ TEST(CoreRegistry, FieldRegistryAddFindAlias) {
     xpert::FieldDecl decl;
     decl.canonical = "water_temperature_c";
     decl.rule_alias = "wash_temperature_c";
+    decl.bayes_alias = "bayes_temp_c";
     reg.add(decl);
+
+    // 重复 canonical 覆盖（走 add 里的覆盖分支）
+    xpert::FieldDecl decl2;
+    decl2.canonical = "water_temperature_c";
+    decl2.rule_alias = "wash_temperature_c";
+    decl2.bayes_alias = "bayes_temp_c";
+    reg.add(decl2);
+    EXPECT_EQ(reg.size(), 1u);  // 覆盖而非新增
 
     EXPECT_EQ(reg.size(), 1u);
     EXPECT_NE(reg.find("water_temperature_c"), nullptr);
-    EXPECT_EQ(reg.find("nonexistent"), nullptr);
-    EXPECT_NE(reg.find_by_alias("wash_temperature_c"), nullptr);
-    EXPECT_EQ(reg.find_by_alias("unknown"), nullptr);
+    EXPECT_EQ(reg.find("nonexistent"), nullptr);  // find 的 return nullptr 分支
+
+    EXPECT_NE(reg.find_by_alias("wash_temperature_c"), nullptr);  // rule_alias 命中
+    EXPECT_NE(reg.find_by_alias("bayes_temp_c"), nullptr);        // bayes_alias 命中
+    EXPECT_NE(reg.find_by_alias("water_temperature_c"), nullptr); // canonical 命中
+    EXPECT_EQ(reg.find_by_alias("unknown"), nullptr);             // 都不命中 → nullptr
 
     reg.clear();
     EXPECT_EQ(reg.size(), 0u);
