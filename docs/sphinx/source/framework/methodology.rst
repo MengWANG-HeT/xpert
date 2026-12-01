@@ -22,3 +22,29 @@ xpert 保留两种方法，体现「硬逻辑 → 智能方法」的演进：
 * ``0`` → 均匀先验，完全信数据。
 
 洗衣机作为「做得最完善的域」，在该方法演进中作为最佳示范引用（含确定性 vs 自适应行为对比）。
+
+仿真验证（SiL）
+---------------
+
+仿真主体为 C++ 交付物（经 ``xpert_python`` 调 C ABI），Python 参考实现只作正确性基准。
+四张图分别验证：收敛性、双引擎并存、先验分布、确认偏置。
+
+.. figure:: ../../images/OUT_xpert_sim_convergence.png
+   :alt: 贝叶斯自适应收敛曲线
+
+   贝叶斯引擎在反馈下后悔值单调下降、argmax 一致率上升（收敛性）。
+
+.. figure:: ../../images/OUT_xpert_sim_drift_coexistence.png
+   :alt: 双引擎并存：规则引擎稳住基本盘，贝叶斯引擎自适应分化
+
+   规则引擎确定性不漂移，贝叶斯引擎随反馈从先验漂移到用户偏好。
+
+.. figure:: ../../images/OUT_xpert_sim_distribution_prior.png
+   :alt: 先验概率分布与推荐落点
+
+   棉上装装载下，水温 / 转速的先验概率分布与 argmax 推荐落点。
+
+.. figure:: ../../images/OUT_xpert_sim_confirmation_bias.png
+   :alt: 确认偏置：仅记主动纠正 vs 连确认默认也记
+
+   接受默认会强化错误先验、拖慢收敛（确认偏置）。
