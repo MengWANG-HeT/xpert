@@ -17,11 +17,7 @@
 namespace xpert::examples::dryer {
 
 /** 烘干温度档（保守：低温）。 */
-enum class DryTemperature : std::uint8_t {
-    Low = 50,
-    Medium = 60,
-    High = 70
-};
+enum class DryTemperature : std::uint8_t { Low = 50, Medium = 60, High = 70 };
 
 /** 烘干规则结果。 */
 struct DryResult {
@@ -43,7 +39,7 @@ struct DryerRulePack {
     static DryResult evaluate(bool fabric_known) {
         DryResult r;
         if (!fabric_known) {
-            r.temperature = DryTemperature::Low;   // 未知 → 保守回退
+            r.temperature = DryTemperature::Low; // 未知 → 保守回退
             r.certainty = Certainty::Fallback;
         } else {
             r.temperature = DryTemperature::Medium;
@@ -84,4 +80,4 @@ struct DryerBayesPack {
     }
 };
 
-}  // namespace xpert::examples::dryer
+} // namespace xpert::examples::dryer

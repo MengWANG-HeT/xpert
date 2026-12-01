@@ -13,9 +13,8 @@
 namespace xpert {
 
 /** 编译期类型清单。 */
-template <typename... Ts>
-struct TypeList {
+template <typename... Ts> struct TypeList {
     static constexpr std::size_t size = sizeof...(Ts);
 };
 
-}  // namespace xpert
+} // namespace xpert

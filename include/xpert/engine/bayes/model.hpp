@@ -35,17 +35,13 @@ struct Array {
         return n;
     }
 
-    [[nodiscard]] float f1(std::int64_t i) const {
-        return f32[static_cast<std::size_t>(i)];
-    }
+    [[nodiscard]] float f1(std::int64_t i) const { return f32[static_cast<std::size_t>(i)]; }
 
     [[nodiscard]] float f2(std::int64_t r, std::int64_t c) const {
         return f32[static_cast<std::size_t>(r * shape[1] + c)];
     }
 
-    [[nodiscard]] std::int32_t i1(std::int64_t i) const {
-        return i32[static_cast<std::size_t>(i)];
-    }
+    [[nodiscard]] std::int32_t i1(std::int64_t i) const { return i32[static_cast<std::size_t>(i)]; }
 
     [[nodiscard]] std::int32_t i2(std::int64_t r, std::int64_t c) const {
         return i32[static_cast<std::size_t>(r * shape[1] + c)];
@@ -56,10 +52,10 @@ struct Array {
 struct Attribute {
     std::string target_attribute;
     std::string model_kind;
-    Json condition_schema;  // 维度列表
-    Json support;           // {"categories":[...]} 或 {"bin_edges":[...]}
-    Json gate;              // null 或 {"type","upstream","positive_when","else_value"}
-    Json constraints;       // null 或列表
+    Json condition_schema; // 维度列表
+    Json support;          // {"categories":[...]} 或 {"bin_edges":[...]}
+    Json gate;             // null 或 {"type","upstream","positive_when","else_value"}
+    Json constraints;      // null 或列表
     std::map<std::string, Array> arrays;
 };
 
@@ -67,7 +63,7 @@ struct Attribute {
 struct Model {
     std::string schema_version;
     std::string model_version;
-    Json shared;            // vocabularies / condition_binning / constraints
+    Json shared; // vocabularies / condition_binning / constraints
     std::vector<std::string> topology_order;
     std::map<std::string, Attribute> attributes;
 };
@@ -88,4 +84,4 @@ struct Recommendation {
  */
 Expected<Model> load_model(const std::string& path);
 
-}  // namespace xpert::bayes
+} // namespace xpert::bayes

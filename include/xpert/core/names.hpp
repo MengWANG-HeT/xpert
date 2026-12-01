@@ -17,11 +17,9 @@ namespace xpert {
 using Name = std::string_view;
 
 /** 规范名相等比较。 */
-constexpr bool same_name(Name a, Name b) {
-    return a == b;
-}
+constexpr bool same_name(Name a, Name b) { return a == b; }
 
 /** 未知名占位（注册表缺失时返回）。 */
 constexpr Name kNoName = "";
 
-}  // namespace xpert
+} // namespace xpert

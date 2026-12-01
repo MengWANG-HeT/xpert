@@ -29,9 +29,9 @@ namespace xpert::examples::washing_machine {
 // ---------------------------------------------------------------------------
 
 namespace limits {
-inline constexpr float kDryWeightLimitG = 9000.0f;   // 总干重门禁
-inline constexpr float kLoadTierLowG = 3000.0f;      // 负载档边界
-inline constexpr float kLoadTierHighG = 6000.0f;     // 负载档边界
+inline constexpr float kDryWeightLimitG = 9000.0f; // 总干重门禁
+inline constexpr float kLoadTierLowG = 3000.0f;    // 负载档边界
+inline constexpr float kLoadTierHighG = 6000.0f;   // 负载档边界
 
 inline constexpr std::int16_t kTemp20 = 20;
 inline constexpr std::int16_t kTemp30 = 30;
@@ -71,7 +71,7 @@ inline constexpr std::int16_t kMin58 = 58;
 inline constexpr std::int16_t kMin75 = 75;
 inline constexpr std::int16_t kMin85 = 85;
 inline constexpr std::int16_t kMin97 = 97;
-}  // namespace limits
+} // namespace limits
 
 // ---------------------------------------------------------------------------
 // 消息（五件套之一，静态字面量）
@@ -81,7 +81,8 @@ namespace messages {
 inline constexpr Name kRetryEmpty = "请至少添加一件衣物后再提交。";
 inline constexpr Name kRetryWeight = "衣物重量读取失败，请重新放置衣物后再提交。";
 inline constexpr Name kRetryFields = "请重新选择对应衣物信息后再提交。";
-inline constexpr Name kReloadPrompt = "总干重超过9kg上限，请取出部分衣物后重新放入；系统将重新读取每件衣物重量并重新判断总干重";
+inline constexpr Name kReloadPrompt =
+    "总干重超过9kg上限，请取出部分衣物后重新放入；系统将重新读取每件衣物重量并重新判断总干重";
 inline constexpr Name kSplitSoil = "轻污与重污衣物不能共同评估，请物理拆分后重新提交。";
 inline constexpr Name kSplitLint = "掉绒衣物与吸绒衣物不能共同洗涤，请物理拆分后重新提交。";
 inline constexpr Name kSplitContamination = "可见呕吐物或排泄物污染需单独装载后重新提交。";
@@ -94,7 +95,7 @@ inline constexpr Name kProgramGentle = "轻柔洗";
 inline constexpr Name kProgramProtect = "保护洗";
 inline constexpr Name kUnrecommended = "未推荐";
 inline constexpr Name kAmbientWater = "常温/冷水";
-}  // namespace messages
+} // namespace messages
 
 // ---------------------------------------------------------------------------
 // 程序目录（8 程序冻结）
@@ -102,8 +103,8 @@ inline constexpr Name kAmbientWater = "常温/冷水";
 
 namespace {
 
-constexpr ProgramStages make_stages(bool soak, std::int16_t s, std::int16_t m, std::int16_t r1,
-                                    std::int16_t r2, std::int16_t f) {
+constexpr ProgramStages make_stages(bool soak, std::int16_t s, std::int16_t m, std::int16_t r1, std::int16_t r2,
+                                    std::int16_t f) {
     ProgramStages out;
     out.has_steam_soak = soak;
     out.steam_soak_min = s;
@@ -127,37 +128,37 @@ constexpr Program make_program(Name n, std::int16_t t, bool ambient, std::int16_
     return out;
 }
 
-}  // namespace
+} // namespace
 
 constexpr Program program_entry(ProgramId id) {
     using namespace limits;
     switch (id) {
-        case ProgramId::Daily:
-            return make_program(messages::kProgramDaily, kTemp30, false, kSpin800, kMin58, kRinseCount,
-                                make_stages(false, 0, kMin32, kMin10, kMin5, kMin11));
-        case ProgramId::Heavy:
-            return make_program(messages::kProgramHeavy, kTemp40, false, kSpin800, kMin97, kRinseCount,
-                                make_stages(true, kMin30, kMin37, kMin12, kMin7, kMin11));
-        case ProgramId::Wool:
-            return make_program(messages::kProgramWool, kTemp30, false, kSpin600, kMin52, kRinseCount,
-                                make_stages(false, 0, kMin32, kMin9, kMin5, kMin6));
-        case ProgramId::Denim:
-            return make_program(messages::kProgramDenim, 0, true, kSpin800, kMin50, kRinseCount,
-                                make_stages(false, 0, kMin29, kMin9, kMin5, kMin7));
-        case ProgramId::Gentle:
-            return make_program(messages::kProgramGentle, kTemp30, false, kSpin800, kMin75, kRinseCount,
-                                make_stages(true, kMin30, kMin24, kMin9, kMin5, kMin7));
-        case ProgramId::ProtectLow:
-            return make_program(messages::kProgramProtect, kTemp20, false, kSpin400, kMin53, kRinseCount,
-                                make_stages(false, 0, kMin31, kMin9, kMin5, kMin8));
-        case ProgramId::ProtectMedium:
-            return make_program(messages::kProgramProtect, kTemp30, false, kSpin600, kMin75, kRinseCount,
-                                make_stages(true, kMin30, kMin24, kMin9, kMin5, kMin7));
-        case ProgramId::ProtectHigh:
-            return make_program(messages::kProgramProtect, kTemp40, false, kSpin600, kMin85, kRinseCount,
-                                make_stages(true, kMin30, kMin34, kMin9, kMin5, kMin7));
-        default:
-            return Program{};
+    case ProgramId::Daily:
+        return make_program(messages::kProgramDaily, kTemp30, false, kSpin800, kMin58, kRinseCount,
+                            make_stages(false, 0, kMin32, kMin10, kMin5, kMin11));
+    case ProgramId::Heavy:
+        return make_program(messages::kProgramHeavy, kTemp40, false, kSpin800, kMin97, kRinseCount,
+                            make_stages(true, kMin30, kMin37, kMin12, kMin7, kMin11));
+    case ProgramId::Wool:
+        return make_program(messages::kProgramWool, kTemp30, false, kSpin600, kMin52, kRinseCount,
+                            make_stages(false, 0, kMin32, kMin9, kMin5, kMin6));
+    case ProgramId::Denim:
+        return make_program(messages::kProgramDenim, 0, true, kSpin800, kMin50, kRinseCount,
+                            make_stages(false, 0, kMin29, kMin9, kMin5, kMin7));
+    case ProgramId::Gentle:
+        return make_program(messages::kProgramGentle, kTemp30, false, kSpin800, kMin75, kRinseCount,
+                            make_stages(true, kMin30, kMin24, kMin9, kMin5, kMin7));
+    case ProgramId::ProtectLow:
+        return make_program(messages::kProgramProtect, kTemp20, false, kSpin400, kMin53, kRinseCount,
+                            make_stages(false, 0, kMin31, kMin9, kMin5, kMin8));
+    case ProgramId::ProtectMedium:
+        return make_program(messages::kProgramProtect, kTemp30, false, kSpin600, kMin75, kRinseCount,
+                            make_stages(true, kMin30, kMin24, kMin9, kMin5, kMin7));
+    case ProgramId::ProtectHigh:
+        return make_program(messages::kProgramProtect, kTemp40, false, kSpin600, kMin85, kRinseCount,
+                            make_stages(true, kMin30, kMin34, kMin9, kMin5, kMin7));
+    default:
+        return Program{};
     }
 }
 
@@ -198,7 +199,8 @@ struct WashingRulePack {
             d.risk_detected = true;
             d.has_max_c = true;
             d.care_wash_max_c = limits::kTemp20;
-        } else if (((item.materials & kProtect30Materials) != 0) || ((item.special_finish & kConstrainedFinishes) != 0)) {
+        } else if (((item.materials & kProtect30Materials) != 0) ||
+                   ((item.special_finish & kConstrainedFinishes) != 0)) {
             d.has_max_c = true;
             d.care_wash_max_c = limits::kTemp30;
         } else if ((item.constructions & kGentleConstructions) != 0) {
@@ -223,12 +225,12 @@ struct WashingRulePack {
 
     static bool is_ordinary_candidate(const Garment& item) {
         const bool materials_ordinary = (item.materials & ~kOrdinaryMaterials) == 0;
-        const bool no_restrictive_fill = (item.bulk_or_fill == BulkOrFill::None) || (item.bulk_or_fill == BulkOrFill::Normal);
+        const bool no_restrictive_fill =
+            (item.bulk_or_fill == BulkOrFill::None) || (item.bulk_or_fill == BulkOrFill::Normal);
         const bool no_special_finish = item.special_finish == 0;
         const bool ordinary_construction = item.constructions == kOrdinary;
         const bool towel_construction = (item.category == GarmentCategory::Towel) &&
-                                        ((item.materials & ~kCottonOrLinen) == 0) &&
-                                        (item.constructions == kTerry);
+                                        ((item.materials & ~kCottonOrLinen) == 0) && (item.constructions == kTerry);
         return materials_ordinary && no_restrictive_fill && no_special_finish &&
                (ordinary_construction || towel_construction);
     }
@@ -369,8 +371,8 @@ struct WashingRulePack {
             const bool pure_wool = req.items[i].materials == kWool;
             const bool gentle_ok = d[i].gentle_action && d[i].has_max_c && d[i].care_wash_max_c == limits::kTemp30;
             const bool no_finish = req.items[i].special_finish == 0;
-            const bool plain_fill = (req.items[i].bulk_or_fill == BulkOrFill::None) ||
-                                    (req.items[i].bulk_or_fill == BulkOrFill::Normal);
+            const bool plain_fill =
+                (req.items[i].bulk_or_fill == BulkOrFill::None) || (req.items[i].bulk_or_fill == BulkOrFill::Normal);
             const bool clean = !d[i].visible_contamination;
             if (!(pure_wool && gentle_ok && no_finish && plain_fill && clean)) {
                 return false;
@@ -390,8 +392,8 @@ struct WashingRulePack {
             const bool denim = is_denim(req.items[i]);
             const bool gentle_ok = d[i].gentle_action && d[i].has_max_c && d[i].care_wash_max_c == limits::kTemp30;
             const bool no_finish = req.items[i].special_finish == 0;
-            const bool plain_fill = (req.items[i].bulk_or_fill == BulkOrFill::None) ||
-                                    (req.items[i].bulk_or_fill == BulkOrFill::Normal);
+            const bool plain_fill =
+                (req.items[i].bulk_or_fill == BulkOrFill::None) || (req.items[i].bulk_or_fill == BulkOrFill::Normal);
             const bool clean = !d[i].visible_contamination;
             if (!(denim && gentle_ok && no_finish && plain_fill && clean)) {
                 return false;
@@ -409,8 +411,8 @@ struct WashingRulePack {
             const bool not_excluded = (req.items[i].materials & kGentleExcludedMaterials) == 0;
             const bool not_denim = !is_denim(req.items[i]);
             const bool no_finish = req.items[i].special_finish == 0;
-            const bool plain_fill = (req.items[i].bulk_or_fill == BulkOrFill::None) ||
-                                    (req.items[i].bulk_or_fill == BulkOrFill::Normal);
+            const bool plain_fill =
+                (req.items[i].bulk_or_fill == BulkOrFill::None) || (req.items[i].bulk_or_fill == BulkOrFill::Normal);
             const bool clean = !d[i].visible_contamination;
             if (!(gentle_ok && not_excluded && not_denim && no_finish && plain_fill && clean)) {
                 return false;
@@ -447,8 +449,8 @@ struct WashingRulePack {
 
     static bool is_daily_load(const WashRequest& req, const DerivedGarment* d) {
         for (std::uint8_t i = 0; i < req.item_count; ++i) {
-            const bool light_or_medium = (req.items[i].soil_level == SoilLevel::Light) ||
-                                         (req.items[i].soil_level == SoilLevel::Medium);
+            const bool light_or_medium =
+                (req.items[i].soil_level == SoilLevel::Light) || (req.items[i].soil_level == SoilLevel::Medium);
             const bool warm_ok = d[i].has_max_c && d[i].care_wash_max_c >= limits::kTemp30;
             if (!(light_or_medium && warm_ok)) {
                 return false;
@@ -531,8 +533,8 @@ struct WashingRulePack {
     static bool is_spin_1200_eligible(const WashRequest& req) {
         for (std::uint8_t i = 0; i < req.item_count; ++i) {
             const bool cotton_or_linen = (req.items[i].materials & ~kCottonOrLinen) == 0;
-            const bool towel_or_sheet = (req.items[i].category == GarmentCategory::Towel) ||
-                                        (req.items[i].category == GarmentCategory::Sheet);
+            const bool towel_or_sheet =
+                (req.items[i].category == GarmentCategory::Towel) || (req.items[i].category == GarmentCategory::Sheet);
             const bool allowed_construction = (req.items[i].constructions & ~(kOrdinary | kTerry)) == 0;
             if (!(cotton_or_linen && towel_or_sheet && allowed_construction)) {
                 return false;
@@ -557,11 +559,13 @@ struct WashingRulePack {
         if (key == ProgramId::Daily || key == ProgramId::Heavy) {
             std::int16_t main_min = 0;
             if (key == ProgramId::Daily) {
-                main_min = (tier == LoadTier::Low) ? limits::kMin25
-                                                  : (tier == LoadTier::Medium) ? limits::kMin29 : limits::kMin32;
+                main_min = (tier == LoadTier::Low)      ? limits::kMin25
+                           : (tier == LoadTier::Medium) ? limits::kMin29
+                                                        : limits::kMin32;
             } else {
-                main_min = (tier == LoadTier::Low) ? limits::kMin30
-                                                  : (tier == LoadTier::Medium) ? limits::kMin34 : limits::kMin37;
+                main_min = (tier == LoadTier::Low)      ? limits::kMin30
+                           : (tier == LoadTier::Medium) ? limits::kMin34
+                                                        : limits::kMin37;
             }
             p.stages.main_wash_min = main_min;
             p.spin_rpm = spin_for_general_load(req);
@@ -572,29 +576,19 @@ struct WashingRulePack {
 
     // --- 校验 ---
 
-    static bool weight_valid(float g) {
-        return std::isfinite(g) && g > 0.0f;
-    }
+    static bool weight_valid(float g) { return std::isfinite(g) && g > 0.0f; }
 
     static bool valid_category(GarmentCategory c) {
         return c >= GarmentCategory::Top && c <= GarmentCategory::OtherConfirm;
     }
 
-    static bool valid_bulk_or_fill(BulkOrFill b) {
-        return b >= BulkOrFill::None && b <= BulkOrFill::OtherFill;
-    }
+    static bool valid_bulk_or_fill(BulkOrFill b) { return b >= BulkOrFill::None && b <= BulkOrFill::OtherFill; }
 
-    static bool valid_soil_level(SoilLevel s) {
-        return s >= SoilLevel::Light && s <= SoilLevel::Unknown;
-    }
+    static bool valid_soil_level(SoilLevel s) { return s >= SoilLevel::Light && s <= SoilLevel::Unknown; }
 
-    static bool valid_tri_state(TriState t) {
-        return t >= TriState::Yes && t <= TriState::Unknown;
-    }
+    static bool valid_tri_state(TriState t) { return t >= TriState::Yes && t <= TriState::Unknown; }
 
-    static bool valid_color_group(ColorGroup g) {
-        return g >= ColorGroup::White && g <= ColorGroup::Vivid;
-    }
+    static bool valid_color_group(ColorGroup g) { return g >= ColorGroup::White && g <= ColorGroup::Vivid; }
 
     static constexpr SpecialFinishMask kAllFinishes = kRainproof | kEasyCare | kFlameRetardant | kOtherFinish;
 
@@ -739,28 +733,28 @@ struct WashingRulePack {
         return m;
     }
 
-private:
+  private:
     static FieldValue make_status_field(const WashResult& r) {
         FieldValue fv;
         fv.field = "recommendation_status";
         fv.origin = Origin::Supported;
         fv.certainty = Certainty::Deterministic;
         switch (r.status) {
-            case Status::Recommendable:
-                fv.value = Value::text("可推荐");
-                break;
-            case Status::SuggestSplit:
-                fv.value = Value::text("建议拆分");
-                break;
-            case Status::ReloadReweigh:
-                fv.value = Value::text("需要重新装载称重");
-                break;
-            case Status::RetryInput:
-                fv.value = Value::text("需要重新输入");
-                break;
+        case Status::Recommendable:
+            fv.value = Value::text("可推荐");
+            break;
+        case Status::SuggestSplit:
+            fv.value = Value::text("建议拆分");
+            break;
+        case Status::ReloadReweigh:
+            fv.value = Value::text("需要重新装载称重");
+            break;
+        case Status::RetryInput:
+            fv.value = Value::text("需要重新输入");
+            break;
         }
         return fv;
     }
 };
 
-}  // namespace xpert::examples::washing_machine
+} // namespace xpert::examples::washing_machine

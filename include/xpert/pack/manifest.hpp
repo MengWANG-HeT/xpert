@@ -17,28 +17,18 @@
 namespace xpert {
 
 /** IEC 60730-1 软件分类。 */
-enum class SafetyClass : std::uint8_t {
-    ClassA,
-    ClassB,
-    NotApplicable
-};
+enum class SafetyClass : std::uint8_t { ClassA, ClassB, NotApplicable };
 
 /** 保真度：Frozen（定稿）/ Skeleton（贯通）。 */
-enum class Fidelity : std::uint8_t {
-    Frozen,
-    Skeleton
-};
+enum class Fidelity : std::uint8_t { Frozen, Skeleton };
 
 /** 模型有效性：Reference（有基准）/ Unverified（未标定）。 */
-enum class ModelValidity : std::uint8_t {
-    Reference,
-    Unverified
-};
+enum class ModelValidity : std::uint8_t { Reference, Unverified };
 
 /** 一条阈值声明（角色 + 冻结值 + 可学习）。 */
 struct ThresholdDecl {
     Name name{};
-    Name role{};      // Safety / Engineering / Preference
+    Name role{}; // Safety / Engineering / Preference
     bool learnable = false;
 };
 
@@ -58,13 +48,13 @@ struct StandardRef {
 /** 一条溯源引用。 */
 struct SourceRef {
     Name id{};
-    Name type{};       // vendor_manual / standard_summary / paper / dataset / model_knowledge
+    Name type{}; // vendor_manual / standard_summary / paper / dataset / model_knowledge
     Name title{};
     Name url{};
     Name accessed_on{};
     Name license_note{};
     Name used_for{};
-    Name confidence{};  // high / medium / low
+    Name confidence{}; // high / medium / low
 };
 
 /** 域包清单（唯一事实源）。 */
@@ -81,4 +71,4 @@ struct PackManifest {
     etl::span<const SourceRef> sources{};
 };
 
-}  // namespace xpert
+} // namespace xpert

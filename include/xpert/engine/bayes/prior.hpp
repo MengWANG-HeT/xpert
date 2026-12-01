@@ -29,4 +29,4 @@ inline void inject_direct_prior(Array& alpha, std::int64_t cell, std::int64_t k_
     }
 }
 
-}  // namespace xpert::bayes
+} // namespace xpert::bayes

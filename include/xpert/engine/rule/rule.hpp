@@ -36,9 +36,8 @@ inline constexpr std::uint32_t kRuleStateSchemaVersion = 1;
  *   - `static std::size_t write_decision(const Result&, etl::span<FieldValue>)`
  *   - `static PackManifest manifest()`
  */
-template <typename RulePack>
-class RuleEngine {
-public:
+template <typename RulePack> class RuleEngine {
+  public:
     /** 决策：解析 → 评估 → 写域级输出词表。 */
     Decision decide(const Observation& obs) {
         auto parsed = RulePack::parse(obs);
@@ -54,19 +53,15 @@ public:
     void adapt(const Feedback& /*fb*/) const noexcept {}
 
     /** 状态快照：确定性引擎无状态体。 */
-    [[nodiscard]] StateBlob export_state() const noexcept {
-        return StateBlob{kRuleStateSchemaVersion, {}};
-    }
+    [[nodiscard]] StateBlob export_state() const noexcept { return StateBlob{kRuleStateSchemaVersion, {}}; }
 
     /** 导入状态：确定性引擎无状态，仅校验版本。 */
     void import_state(const StateBlob& /*blob*/) const noexcept {}
 
     /** 域包清单。 */
-    static PackManifest manifest() {
-        return RulePack::manifest();
-    }
+    static PackManifest manifest() { return RulePack::manifest(); }
 
-private:
+  private:
     static Decision empty_decision() noexcept {
         static constexpr FieldValue kNone{};
         return Decision{etl::span<const FieldValue>(&kNone, 0)};
@@ -75,4 +70,4 @@ private:
     std::array<FieldValue, kMaxOutputFields> buffer_{};
 };
 
-}  // namespace xpert::rule
+} // namespace xpert::rule

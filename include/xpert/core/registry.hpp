@@ -37,7 +37,7 @@ struct FieldDecl {
 
 /** 运行期字段注册表（固定容量，零堆）。 */
 class FieldRegistry {
-public:
+  public:
     /** 追加一条声明；重复 canonical 覆盖。 */
     void add(FieldDecl decl) {
         for (auto& e : entries_) {
@@ -69,16 +69,12 @@ public:
         return nullptr;
     }
 
-    [[nodiscard]] std::size_t size() const noexcept {
-        return entries_.size();
-    }
+    [[nodiscard]] std::size_t size() const noexcept { return entries_.size(); }
 
-    void clear() noexcept {
-        entries_.clear();
-    }
+    void clear() noexcept { entries_.clear(); }
 
-private:
+  private:
     etl::vector<FieldDecl, kMaxRegistryEntries> entries_{};
 };
 
-}  // namespace xpert
+} // namespace xpert

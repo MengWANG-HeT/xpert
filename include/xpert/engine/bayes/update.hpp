@@ -20,9 +20,9 @@ namespace xpert::bayes {
 
 /** 一次反馈（观测 + 每属性选值）。 */
 struct BayesFeedback {
-    InferenceRequest observed;   // 观测条件（material/garment_type/stain 包装 + weight_kg）
-    Json selections;             // attribute_id -> user_value
-    Json recommended;            // attribute_id -> recommended_value（追溯用）
+    InferenceRequest observed; // 观测条件（material/garment_type/stain 包装 + weight_kg）
+    Json selections;           // attribute_id -> user_value
+    Json recommended;          // attribute_id -> recommended_value（追溯用）
 };
 
 /** user_value → support 索引；越界返回 -1。 */
@@ -93,4 +93,4 @@ inline xpert_err_t apply_feedback(Model& model, const BayesFeedback& feedback) {
     return XPERT_OK;
 }
 
-}  // namespace xpert::bayes
+} // namespace xpert::bayes

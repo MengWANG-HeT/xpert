@@ -41,9 +41,7 @@ inline int bin_index(float v, const std::vector<float>& edges) {
 }
 
 /** 一维数组尺寸（alpha/mask/m0_alpha 的 K）。 */
-inline std::int64_t dist_size(const Array& a) {
-    return a.shape.empty() ? 0 : a.shape.back();
-}
+inline std::int64_t dist_size(const Array& a) { return a.shape.empty() ? 0 : a.shape.back(); }
 
 /** 属性的可选值列表（categories 或 bin 中点）。 */
 inline std::vector<Json> support_values(const Attribute& attr) {
@@ -125,8 +123,8 @@ inline Expected<std::vector<float>> cell_dist(const Attribute& attr, std::int64_
         const Array& mask = attr.arrays.at("mask");
         float s = 0.0f;
         for (std::int64_t i = 0; i < k; ++i) {
-            const float m = mask.shape.size() == 2 ? static_cast<float>(mask.i2(cell, i))
-                                                   : static_cast<float>(mask.i1(i));
+            const float m =
+                mask.shape.size() == 2 ? static_cast<float>(mask.i2(cell, i)) : static_cast<float>(mask.i1(i));
             dist[static_cast<std::size_t>(i)] *= m;
             s += dist[static_cast<std::size_t>(i)];
         }
@@ -191,7 +189,7 @@ inline int locate_categorical_dim(const Model& model, const Json& obs, const Jso
 
 /** 观测 → 全部条件维度索引；任一项缺失返回错误（触发 m0 回退）。 */
 inline Expected<std::vector<std::int64_t>> locate_condition(const Model& model, const Json& obs,
-                                                           const Attribute& attr) {
+                                                            const Attribute& attr) {
     std::vector<std::int64_t> idxs;
     for (const auto& dim : attr.condition_schema.arr) {
         const std::string value_type = dim.contains("value_type") ? dim.at("value_type").get_string() : "categorical";
@@ -231,18 +229,18 @@ inline bool json_equal(const Json& a, const Json& b) {
         return false;
     }
     switch (a.kind) {
-        case Json::Kind::Null:
-            return true;
-        case Json::Kind::Bool:
-            return a.as_bool == b.as_bool;
-        case Json::Kind::Int:
-            return a.as_int == b.as_int;
-        case Json::Kind::Float:
-            return a.as_float == b.as_float;
-        case Json::Kind::Str:
-            return a.as_str == b.as_str;
-        default:
-            return false;
+    case Json::Kind::Null:
+        return true;
+    case Json::Kind::Bool:
+        return a.as_bool == b.as_bool;
+    case Json::Kind::Int:
+        return a.as_int == b.as_int;
+    case Json::Kind::Float:
+        return a.as_float == b.as_float;
+    case Json::Kind::Str:
+        return a.as_str == b.as_str;
+    default:
+        return false;
     }
 }
 
@@ -269,7 +267,7 @@ inline bool eval_deterministic_gate(const Json& obs, const Json& gate) {
         const Json& v = wrap.at("value");
         for (const auto& x : rhs.arr) {
             if (json_equal(v, x)) {
-                return false;  // 在禁止列表 → gate 关
+                return false; // 在禁止列表 → gate 关
             }
         }
         return true;
@@ -350,4 +348,4 @@ inline Expected<Recommendation> infer(const Model& model, const InferenceRequest
     return out;
 }
 
-}  // namespace xpert::bayes
+} // namespace xpert::bayes

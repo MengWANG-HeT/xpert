@@ -14,48 +14,31 @@
 
 namespace xpert {
 
-template <typename T>
-class Modal {
-public:
-    enum class State : std::uint8_t {
-        Observed,
-        Unknown,
-        NotApplicable
-    };
+template <typename T> class Modal {
+  public:
+    enum class State : std::uint8_t { Observed, Unknown, NotApplicable };
 
     /** 已观测：携带值。 */
-    static Modal observed(T v) noexcept {
-        return Modal(State::Observed, std::move(v));
-    }
+    static Modal observed(T v) noexcept { return Modal(State::Observed, std::move(v)); }
 
     /** 未知：驱动保守分支。 */
-    static Modal unknown() noexcept {
-        return Modal(State::Unknown, T{});
-    }
+    static Modal unknown() noexcept { return Modal(State::Unknown, T{}); }
 
     /** 不适用：该字段对本品类不适用（与 Unknown 区分）。 */
-    static Modal not_applicable() noexcept {
-        return Modal(State::NotApplicable, T{});
-    }
+    static Modal not_applicable() noexcept { return Modal(State::NotApplicable, T{}); }
 
-    [[nodiscard]] State state() const noexcept {
-        return state_;
-    }
+    [[nodiscard]] State state() const noexcept { return state_; }
 
     /** 仅 Observed 有效；其它状态返回 value-initialized 值（语义未定义，勿依赖）。 */
-    [[nodiscard]] const T& value() const noexcept {
-        return value_;
-    }
+    [[nodiscard]] const T& value() const noexcept { return value_; }
 
-    [[nodiscard]] bool is_observed() const noexcept {
-        return state_ == State::Observed;
-    }
+    [[nodiscard]] bool is_observed() const noexcept { return state_ == State::Observed; }
 
-private:
+  private:
     Modal(State s, T v) noexcept : state_(s), value_(std::move(v)) {}
 
     State state_;
     T value_;
 };
 
-}  // namespace xpert
+} // namespace xpert

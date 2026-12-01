@@ -35,8 +35,7 @@ xpert_bayes_model_t *xpert_bayes_load_model(const char *path, xpert_err_t *err);
 void xpert_bayes_free(xpert_bayes_model_t *model);
 
 /** 推理：request_json（观测条件）→ 推荐值 JSON；out_json 需预留 out_cap 字节。 */
-xpert_err_t xpert_bayes_infer(xpert_bayes_model_t *model, const char *request_json, char *out_json,
-                              uint32_t out_cap);
+xpert_err_t xpert_bayes_infer(xpert_bayes_model_t *model, const char *request_json, char *out_json, uint32_t out_cap);
 
 /** 反馈更新：feedback_json 含 observed + selections。 */
 xpert_err_t xpert_bayes_adapt(xpert_bayes_model_t *model, const char *feedback_json);

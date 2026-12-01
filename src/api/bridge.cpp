@@ -20,15 +20,13 @@ using xpert::examples::washing_machine::Garment;
 using xpert::examples::washing_machine::ProgramId;
 using xpert::examples::washing_machine::SoilLevel;
 using xpert::examples::washing_machine::TriState;
+using xpert::examples::washing_machine::WashingRulePack;
 using xpert::examples::washing_machine::WashRequest;
 using xpert::examples::washing_machine::WashResult;
-using xpert::examples::washing_machine::WashingRulePack;
 
-const char* to_cstr(xpert::Name n) {
-    return n.empty() ? nullptr : n.data();
-}
+const char* to_cstr(xpert::Name n) { return n.empty() ? nullptr : n.data(); }
 
-}  // namespace
+} // namespace
 
 extern "C" {
 
@@ -47,7 +45,7 @@ int32_t xpert_washing_evaluate(const xpert_washing_request_t* req, xpert_washing
         Garment& g = r.items[i];
         g.materials = static_cast<std::uint32_t>(c.materials);
         g.category = static_cast<decltype(g.category)>(c.category);
-        g.dry_weight_g = c.dry_weight_g;  // NaN 保留为缺失
+        g.dry_weight_g = c.dry_weight_g; // NaN 保留为缺失
         g.soil_level = static_cast<SoilLevel>(c.soil_level);
         g.lint_giver = static_cast<TriState>(c.lint_giver);
         g.lint_taker = static_cast<TriState>(c.lint_taker);
@@ -75,7 +73,7 @@ int32_t xpert_washing_evaluate(const xpert_washing_request_t* req, xpert_washing
     return XPERT_OK;
 }
 
-}  // extern "C"
+} // extern "C"
 
 /* ---- 贝叶斯 C ABI ---- */
 
@@ -101,12 +99,9 @@ xpert_bayes_model_t* xpert_bayes_load_model(const char* path, xpert_err_t* err) 
     return reinterpret_cast<xpert_bayes_model_t*>(new xpert::bayes::Model(std::move(model.value())));
 }
 
-void xpert_bayes_free(xpert_bayes_model_t* model) {
-    delete reinterpret_cast<xpert::bayes::Model*>(model);
-}
+void xpert_bayes_free(xpert_bayes_model_t* model) { delete reinterpret_cast<xpert::bayes::Model*>(model); }
 
-xpert_err_t xpert_bayes_infer(xpert_bayes_model_t* model, const char* request_json, char* out_json,
-                              uint32_t out_cap) {
+xpert_err_t xpert_bayes_infer(xpert_bayes_model_t* model, const char* request_json, char* out_json, uint32_t out_cap) {
     if (model == nullptr || request_json == nullptr || out_json == nullptr) {
         return XPERT_ERR_NULL;
     }
@@ -141,4 +136,4 @@ xpert_err_t xpert_bayes_adapt(xpert_bayes_model_t* model, const char* feedback_j
     return xpert::bayes::apply_feedback(*reinterpret_cast<xpert::bayes::Model*>(model), bf);
 }
 
-}  // extern "C"
+} // extern "C"

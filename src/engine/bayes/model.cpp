@@ -102,4 +102,4 @@ Expected<Model> load_model(const std::string& path) {
     return model;
 }
 
-}  // namespace xpert::bayes
+} // namespace xpert::bayes

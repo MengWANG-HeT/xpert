@@ -19,16 +19,8 @@
 namespace xpert::bayes {
 
 class Json {
-public:
-    enum class Kind : std::uint8_t {
-        Null,
-        Bool,
-        Int,
-        Float,
-        Str,
-        Array,
-        Object
-    };
+  public:
+    enum class Kind : std::uint8_t { Null, Bool, Int, Float, Str, Array, Object };
 
     Kind kind = Kind::Null;
     bool as_bool = false;
@@ -38,29 +30,17 @@ public:
     std::vector<Json> arr;
     std::map<std::string, Json> obj;
 
-    static Json null() {
-        return Json{};
-    }
+    static Json null() { return Json{}; }
 
-    [[nodiscard]] bool is_null() const {
-        return kind == Kind::Null;
-    }
+    [[nodiscard]] bool is_null() const { return kind == Kind::Null; }
 
-    [[nodiscard]] bool is_array() const {
-        return kind == Kind::Array;
-    }
+    [[nodiscard]] bool is_array() const { return kind == Kind::Array; }
 
-    [[nodiscard]] bool is_object() const {
-        return kind == Kind::Object;
-    }
+    [[nodiscard]] bool is_object() const { return kind == Kind::Object; }
 
-    [[nodiscard]] bool is_number() const {
-        return kind == Kind::Int || kind == Kind::Float;
-    }
+    [[nodiscard]] bool is_number() const { return kind == Kind::Int || kind == Kind::Float; }
 
-    [[nodiscard]] bool contains(const std::string& key) const {
-        return is_object() && obj.count(key) != 0;
-    }
+    [[nodiscard]] bool contains(const std::string& key) const { return is_object() && obj.count(key) != 0; }
 
     [[nodiscard]] const Json& at(const std::string& key) const {
         static const Json kNull = Json::null();
@@ -73,21 +53,13 @@ public:
         return idx < arr.size() ? arr[idx] : kNull;
     }
 
-    [[nodiscard]] Json value(const std::string& key, const Json& def) const {
-        return contains(key) ? at(key) : def;
-    }
+    [[nodiscard]] Json value(const std::string& key, const Json& def) const { return contains(key) ? at(key) : def; }
 
-    [[nodiscard]] std::size_t size() const {
-        return is_array() ? arr.size() : (is_object() ? obj.size() : 0);
-    }
+    [[nodiscard]] std::size_t size() const { return is_array() ? arr.size() : (is_object() ? obj.size() : 0); }
 
-    [[nodiscard]] bool empty() const {
-        return size() == 0;
-    }
+    [[nodiscard]] bool empty() const { return size() == 0; }
 
-    [[nodiscard]] std::string get_string() const {
-        return kind == Kind::Str ? as_str : std::string{};
-    }
+    [[nodiscard]] std::string get_string() const { return kind == Kind::Str ? as_str : std::string{}; }
 
     [[nodiscard]] std::int64_t get_int() const {
         if (kind == Kind::Int) {
@@ -119,4 +91,4 @@ Expected<Json> parse_json(const std::string& text);
 /** Json → JSON 文本（紧凑序列化）。 */
 std::string serialize_json(const Json& j);
 
-}  // namespace xpert::bayes
+} // namespace xpert::bayes

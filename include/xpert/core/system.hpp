@@ -20,21 +20,18 @@ namespace xpert {
 
 namespace detail {
 
-template <typename Pack, typename = void>
-struct IsExpertSystem : std::false_type {};
+template <typename Pack, typename = void> struct IsExpertSystem : std::false_type {};
 
 template <typename Pack>
-struct IsExpertSystem<Pack, std::void_t<
-        decltype(std::declval<Pack&>().decide(std::declval<const Observation&>())),
-        decltype(std::declval<Pack&>().adapt(std::declval<const Feedback&>())),
-        decltype(std::declval<Pack&>().export_state()),
-        decltype(std::declval<Pack&>().import_state(std::declval<const StateBlob&>())),
-        decltype(Pack::manifest())>> : std::true_type {};
+struct IsExpertSystem<Pack, std::void_t<decltype(std::declval<Pack&>().decide(std::declval<const Observation&>())),
+                                        decltype(std::declval<Pack&>().adapt(std::declval<const Feedback&>())),
+                                        decltype(std::declval<Pack&>().export_state()),
+                                        decltype(std::declval<Pack&>().import_state(std::declval<const StateBlob&>())),
+                                        decltype(Pack::manifest())>> : std::true_type {};
 
-}  // namespace detail
+} // namespace detail
 
 /** 编译期断言：Pack 实现 ExpertSystem 接口。 */
-template <typename Pack>
-constexpr bool is_expert_system_v = detail::IsExpertSystem<Pack>::value;
+template <typename Pack> constexpr bool is_expert_system_v = detail::IsExpertSystem<Pack>::value;
 
-}  // namespace xpert
+} // namespace xpert

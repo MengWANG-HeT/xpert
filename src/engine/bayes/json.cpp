@@ -9,7 +9,7 @@ namespace xpert::bayes {
 namespace {
 
 class Parser {
-public:
+  public:
     explicit Parser(std::string s) : s_(std::move(s)) {}
 
     Expected<Json> parse() {
@@ -24,7 +24,7 @@ public:
         return v;
     }
 
-private:
+  private:
     void skip_ws() {
         while (i_ < s_.size() && std::isspace(static_cast<unsigned char>(s_[i_])) != 0) {
             ++i_;
@@ -68,7 +68,7 @@ private:
     Expected<Json> parse_object() {
         Json v;
         v.kind = Json::Kind::Object;
-        ++i_;  // '{'
+        ++i_; // '{'
         skip_ws();
         if (i_ < s_.size() && s_[i_] == '}') {
             ++i_;
@@ -110,7 +110,7 @@ private:
     Expected<Json> parse_array() {
         Json v;
         v.kind = Json::Kind::Array;
-        ++i_;  // '['
+        ++i_; // '['
         skip_ws();
         if (i_ < s_.size() && s_[i_] == ']') {
             ++i_;
@@ -155,40 +155,40 @@ private:
                 }
                 const char e = s_[i_++];
                 switch (e) {
-                    case '"':
-                        out.push_back('"');
-                        break;
-                    case '\\':
-                        out.push_back('\\');
-                        break;
-                    case '/':
-                        out.push_back('/');
-                        break;
-                    case 'b':
-                        out.push_back('\b');
-                        break;
-                    case 'f':
-                        out.push_back('\f');
-                        break;
-                    case 'n':
-                        out.push_back('\n');
-                        break;
-                    case 'r':
-                        out.push_back('\r');
-                        break;
-                    case 't':
-                        out.push_back('\t');
-                        break;
-                    case 'u': {
-                        auto cp = parse_hex4();
-                        if (cp < 0) {
-                            return fail(XPERT_ERR_MODEL_SCHEMA);
-                        }
-                        append_utf8(out, static_cast<std::uint32_t>(cp));
-                        break;
-                    }
-                    default:
+                case '"':
+                    out.push_back('"');
+                    break;
+                case '\\':
+                    out.push_back('\\');
+                    break;
+                case '/':
+                    out.push_back('/');
+                    break;
+                case 'b':
+                    out.push_back('\b');
+                    break;
+                case 'f':
+                    out.push_back('\f');
+                    break;
+                case 'n':
+                    out.push_back('\n');
+                    break;
+                case 'r':
+                    out.push_back('\r');
+                    break;
+                case 't':
+                    out.push_back('\t');
+                    break;
+                case 'u': {
+                    auto cp = parse_hex4();
+                    if (cp < 0) {
                         return fail(XPERT_ERR_MODEL_SCHEMA);
+                    }
+                    append_utf8(out, static_cast<std::uint32_t>(cp));
+                    break;
+                }
+                default:
+                    return fail(XPERT_ERR_MODEL_SCHEMA);
                 }
             } else {
                 out.push_back(c);
@@ -294,7 +294,7 @@ private:
     std::size_t i_ = 0;
 };
 
-}  // namespace
+} // namespace
 
 Expected<Json> parse_json(const std::string& text) {
     Parser p(text);
@@ -305,60 +305,60 @@ namespace {
 
 void serialize_into(const Json& j, std::string& out) {
     switch (j.kind) {
-        case Json::Kind::Null:
-            out += "null";
-            return;
-        case Json::Kind::Bool:
-            out += j.as_bool ? "true" : "false";
-            return;
-        case Json::Kind::Int:
-            out += std::to_string(j.as_int);
-            return;
-        case Json::Kind::Float:
-            out += std::to_string(j.as_float);
-            return;
-        case Json::Kind::Str:
-            out += '"';
-            for (char c : j.as_str) {
-                if (c == '"' || c == '\\') {
-                    out += '\\';
-                    out += c;
-                } else {
-                    out += c;
-                }
+    case Json::Kind::Null:
+        out += "null";
+        return;
+    case Json::Kind::Bool:
+        out += j.as_bool ? "true" : "false";
+        return;
+    case Json::Kind::Int:
+        out += std::to_string(j.as_int);
+        return;
+    case Json::Kind::Float:
+        out += std::to_string(j.as_float);
+        return;
+    case Json::Kind::Str:
+        out += '"';
+        for (char c : j.as_str) {
+            if (c == '"' || c == '\\') {
+                out += '\\';
+                out += c;
+            } else {
+                out += c;
+            }
+        }
+        out += '"';
+        return;
+    case Json::Kind::Array:
+        out += '[';
+        for (std::size_t i = 0; i < j.arr.size(); ++i) {
+            if (i != 0) {
+                out += ',';
+            }
+            serialize_into(j.arr[i], out);
+        }
+        out += ']';
+        return;
+    case Json::Kind::Object:
+        out += '{';
+        std::size_t i = 0;
+        for (const auto& kv : j.obj) {
+            if (i != 0) {
+                out += ',';
             }
             out += '"';
-            return;
-        case Json::Kind::Array:
-            out += '[';
-            for (std::size_t i = 0; i < j.arr.size(); ++i) {
-                if (i != 0) {
-                    out += ',';
-                }
-                serialize_into(j.arr[i], out);
-            }
-            out += ']';
-            return;
-        case Json::Kind::Object:
-            out += '{';
-            std::size_t i = 0;
-            for (const auto& kv : j.obj) {
-                if (i != 0) {
-                    out += ',';
-                }
-                out += '"';
-                out += kv.first;
-                out += '"';
-                out += ':';
-                serialize_into(kv.second, out);
-                ++i;
-            }
-            out += '}';
-            return;
+            out += kv.first;
+            out += '"';
+            out += ':';
+            serialize_into(kv.second, out);
+            ++i;
+        }
+        out += '}';
+        return;
     }
 }
 
-}  // namespace
+} // namespace
 
 std::string serialize_json(const Json& j) {
     std::string out;
@@ -366,4 +366,4 @@ std::string serialize_json(const Json& j) {
     return out;
 }
 
-}  // namespace xpert::bayes
+} // namespace xpert::bayes

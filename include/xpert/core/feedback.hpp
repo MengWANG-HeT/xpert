@@ -18,8 +18,8 @@ namespace xpert {
 
 /** 反馈通道（形式开放）。 */
 enum class FeedbackKind : std::uint8_t {
-    HumanSelection,  // 用户选值（user_value / recommended_value / was_modified）
-    SensorReading    // 传感器读数（带不确定性，依似然族更新）
+    HumanSelection, // 用户选值（user_value / recommended_value / was_modified）
+    SensorReading   // 传感器读数（带不确定性，依似然族更新）
 };
 
 /** 一条反馈证据。 */
@@ -39,4 +39,4 @@ struct Feedback {
     bool was_modified = false;
 };
 
-}  // namespace xpert
+} // namespace xpert

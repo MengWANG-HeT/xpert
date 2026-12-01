@@ -30,7 +30,7 @@ struct ObservedField {
 
 /** 域级输入观测（固定容量，零堆）。 */
 class Observation {
-public:
+  public:
     /** 写入一条字段（重复名覆盖）。 */
     void set(Name name, Modal<Value> value) {
         for (auto& f : fields_) {
@@ -52,17 +52,11 @@ public:
         return nullptr;
     }
 
-    [[nodiscard]] std::size_t size() const noexcept {
-        return fields_.size();
-    }
+    [[nodiscard]] std::size_t size() const noexcept { return fields_.size(); }
 
-    [[nodiscard]] bool empty() const noexcept {
-        return fields_.empty();
-    }
+    [[nodiscard]] bool empty() const noexcept { return fields_.empty(); }
 
-    void clear() noexcept {
-        fields_.clear();
-    }
+    void clear() noexcept { fields_.clear(); }
 
     [[nodiscard]] etl::vector<ObservedField, kMaxObservationFields>::const_iterator begin() const {
         return fields_.begin();
@@ -72,8 +66,8 @@ public:
         return fields_.end();
     }
 
-private:
+  private:
     etl::vector<ObservedField, kMaxObservationFields> fields_{};
 };
 
-}  // namespace xpert
+} // namespace xpert

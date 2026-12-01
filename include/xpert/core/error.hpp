@@ -21,12 +21,9 @@ namespace xpert {
 using Err = xpert_err_t;
 
 /** 可失败函数返回类型：值或错误码，无异常。 */
-template <typename T>
-using Expected = etl::expected<T, Err>;
+template <typename T> using Expected = etl::expected<T, Err>;
 
 /** 构造错误值。 */
-inline etl::unexpected<Err> fail(Err e) {
-    return etl::unexpected<Err>(e);
-}
+inline etl::unexpected<Err> fail(Err e) { return etl::unexpected<Err>(e); }
 
-}  // namespace xpert
+} // namespace xpert
