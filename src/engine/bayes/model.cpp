@@ -9,6 +9,36 @@
 
 namespace xpert::bayes {
 
+namespace {
+
+Json json_str(const std::string& s) {
+    Json j;
+    j.kind = Json::Kind::Str;
+    j.as_str = s;
+    return j;
+}
+
+Json json_int(std::int64_t v) {
+    Json j;
+    j.kind = Json::Kind::Int;
+    j.as_int = v;
+    return j;
+}
+
+Json json_arr() {
+    Json j;
+    j.kind = Json::Kind::Array;
+    return j;
+}
+
+Json json_obj() {
+    Json j;
+    j.kind = Json::Kind::Object;
+    return j;
+}
+
+} // namespace
+
 Expected<Model> load_model(const std::string& path) {
     std::ifstream f(path, std::ios::binary);
     if (!f) {
@@ -24,6 +54,13 @@ Expected<Model> load_model(const std::string& path) {
 
     std::string data(static_cast<std::size_t>(size), '\0');
     f.read(data.data(), size);
+    return load_model_bytes(data);
+}
+
+Expected<Model> load_model_bytes(const std::string& data) {
+    if (data.size() < 4) {
+        return fail(XPERT_ERR_MODEL_SCHEMA);
+    }
 
     // 小端逐字节拼 uint32（对齐 foc 的 get_u32）：显式端序，且不触发 devskim 的 DS121708 类别提示。
     const std::uint32_t header_len = static_cast<std::uint32_t>(static_cast<std::uint8_t>(data[0])) |
@@ -104,6 +141,81 @@ Expected<Model> load_model(const std::string& path) {
         model.attributes[attr.target_attribute] = std::move(attr);
     }
     return model;
+}
+
+std::string serialize_model(const Model& model) {
+    // 1. 构造 header Json：schema_version/model_version/shared/topology_order + attributes[].arrays 的 offset 重算。
+    Json h = json_obj();
+    h.obj["schema_version"] = json_str(model.schema_version);
+    h.obj["model_version"] = json_str(model.model_version);
+    h.obj["shared"] = model.shared;
+    Json topo = json_arr();
+    for (const auto& t : model.topology_order) {
+        topo.arr.push_back(json_str(t));
+    }
+    h.obj["topology_order"] = std::move(topo);
+
+    Json attrs = json_arr();
+    std::int64_t offset = 0;
+    for (const auto& kv : model.attributes) {
+        const Attribute& attr = kv.second;
+        Json a = json_obj();
+        a.obj["target_attribute"] = json_str(attr.target_attribute);
+        a.obj["model_kind"] = json_str(attr.model_kind);
+        a.obj["condition_schema"] = attr.condition_schema;
+        a.obj["support"] = attr.support;
+        a.obj["gate"] = attr.gate;
+        a.obj["constraints"] = attr.constraints;
+
+        Json arrs = json_arr();
+        for (const auto& akv : attr.arrays) {
+            const Array& arr = akv.second;
+            const std::int64_t n_elem = arr.nelem();
+            Json ar = json_obj();
+            ar.obj["name"] = json_str(akv.first);
+            ar.obj["dtype"] = json_str(arr.dtype);
+            Json shape = json_arr();
+            for (const auto s : arr.shape) {
+                shape.arr.push_back(json_int(s));
+            }
+            ar.obj["shape"] = std::move(shape);
+            ar.obj["offset_bytes"] = json_int(offset);
+            arrs.arr.push_back(std::move(ar));
+            offset += n_elem * 4u;
+        }
+        a.obj["arrays"] = std::move(arrs);
+        attrs.arr.push_back(std::move(a));
+    }
+    h.obj["attributes"] = std::move(attrs);
+
+    const std::string header_str = serialize_json(h);
+    const std::uint32_t header_len = static_cast<std::uint32_t>(header_str.size());
+
+    // 2. body：按 attributes/arrays 顺序铺原始 float32/int32 字节。
+    std::string body;
+    body.reserve(static_cast<std::size_t>(offset));
+    for (const auto& kv : model.attributes) {
+        for (const auto& akv : kv.second.arrays) {
+            const Array& arr = akv.second;
+            const std::size_t nbytes = static_cast<std::size_t>(arr.nelem()) * 4u;
+            if (arr.dtype == "float32") {
+                body.append(reinterpret_cast<const char*>(arr.f32.data()), nbytes);
+            } else {
+                body.append(reinterpret_cast<const char*>(arr.i32.data()), nbytes);
+            }
+        }
+    }
+
+    // 3. header_len(LE uint32) + header + body。
+    std::string out;
+    out.reserve(4 + header_str.size() + body.size());
+    out.push_back(static_cast<char>(header_len & 0xFFU));
+    out.push_back(static_cast<char>((header_len >> 8U) & 0xFFU));
+    out.push_back(static_cast<char>((header_len >> 16U) & 0xFFU));
+    out.push_back(static_cast<char>((header_len >> 24U) & 0xFFU));
+    out += header_str;
+    out += body;
+    return out;
 }
 
 } // namespace xpert::bayes

@@ -160,4 +160,30 @@ xpert_err_t xpert_bayes_adapt(xpert_bayes_model_t* model, const char* feedback_j
     return xpert::bayes::apply_feedback(*reinterpret_cast<xpert::bayes::Model*>(model), bf);
 }
 
+xpert_err_t xpert_bayes_export(xpert_bayes_model_t* model, char* out_buf, uint32_t out_cap, uint32_t* out_len) {
+    if (model == nullptr || out_buf == nullptr || out_len == nullptr) {
+        return XPERT_ERR_NULL;
+    }
+    const std::string s = xpert::bayes::serialize_model(*reinterpret_cast<xpert::bayes::Model*>(model));
+    if (s.size() > out_cap) {
+        return XPERT_ERR_RANGE;
+    }
+    std::copy_n(reinterpret_cast<const std::byte*>(s.data()), s.size(), reinterpret_cast<std::byte*>(out_buf));
+    *out_len = static_cast<uint32_t>(s.size());
+    return XPERT_OK;
+}
+
+xpert_err_t xpert_bayes_import(xpert_bayes_model_t* model, const char* data, uint32_t data_len) {
+    if (model == nullptr || data == nullptr) {
+        return XPERT_ERR_NULL;
+    }
+    const std::string bytes(data, static_cast<std::size_t>(data_len));
+    auto restored = xpert::bayes::load_model_bytes(bytes);
+    if (!restored.has_value()) {
+        return restored.error();
+    }
+    *reinterpret_cast<xpert::bayes::Model*>(model) = std::move(restored.value());
+    return XPERT_OK;
+}
+
 } // extern "C"

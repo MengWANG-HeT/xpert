@@ -59,6 +59,30 @@ class BayesModel {
         }
     }
 
+    py::bytes export_state() {
+        // 后验 < 256 KiB（真实 model.bin ~106 KB + 头），预留余量。
+        std::string buf(262144, '\0');
+        uint32_t out_len = 0;
+        const xpert_err_t err = xpert_bayes_export(handle_, buf.data(),
+                                                   static_cast<uint32_t>(buf.size()), &out_len);
+        if (err != XPERT_OK) {
+            throw std::runtime_error(std::string("export failed: ") + xpert_err_str(err));
+        }
+        return py::bytes(buf.data(), static_cast<std::size_t>(out_len));
+    }
+
+    void import_state(const py::bytes& data) {
+        char* buf = nullptr;
+        py::ssize_t len = 0;
+        if (PyBytes_AsStringAndSize(data.ptr(), &buf, &len) != 0) {
+            throw std::runtime_error("import_state: invalid bytes");
+        }
+        const xpert_err_t err = xpert_bayes_import(handle_, buf, static_cast<uint32_t>(len));
+        if (err != XPERT_OK) {
+            throw std::runtime_error(std::string("import failed: ") + xpert_err_str(err));
+        }
+    }
+
   private:
     xpert_bayes_model_t* handle_ = nullptr;
 };
@@ -124,12 +148,16 @@ PYBIND11_MODULE(xpert_python, m) {
         "Return the static description of an error code.");
     m.attr("__version__") = xpert_version_string();
 
-    py::class_<BayesModel>(m, "BayesModel", "Bayesian adaptive engine (load_model / infer / adapt).")
+    py::class_<BayesModel>(m, "BayesModel", "Bayesian adaptive engine (load_model / infer / adapt / export / import).")
         .def(py::init<const std::string&>(), py::arg("path"))
         .def("infer", &BayesModel::infer, py::arg("request_json"))
         .def("distribution", &BayesModel::distribution, py::arg("request_json"),
              "Full output-domain distribution per attribute (values + probs).")
-        .def("adapt", &BayesModel::adapt, py::arg("feedback_json"));
+        .def("adapt", &BayesModel::adapt, py::arg("feedback_json"))
+        .def("export_state", &BayesModel::export_state,
+             "Serialize the current posterior (model.bin bytes) for persistence.")
+        .def("import_state", &BayesModel::import_state, py::arg("data"),
+             "Restore a posterior from exported model.bin bytes.");
 
     m.def("washing_evaluate", &washing_evaluate, py::arg("request"),
           "Deterministic washing rule engine: dict in → dict out (via C ABI).");

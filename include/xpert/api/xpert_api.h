@@ -44,6 +44,12 @@ xpert_err_t xpert_bayes_infer_full(xpert_bayes_model_t *model, const char *reque
 /** 反馈更新：feedback_json 含 observed + selections。 */
 xpert_err_t xpert_bayes_adapt(xpert_bayes_model_t *model, const char *feedback_json);
 
+/** 导出当前后验 → model.bin 格式字节流（掉电保持）；out_buf 需预留 out_cap 字节。 */
+xpert_err_t xpert_bayes_export(xpert_bayes_model_t *model, char *out_buf, uint32_t out_cap, uint32_t *out_len);
+
+/** 从 model.bin 格式字节流恢复后验（掉电恢复）。 */
+xpert_err_t xpert_bayes_import(xpert_bayes_model_t *model, const char *data, uint32_t data_len);
+
 #ifdef __cplusplus
 }
 #endif

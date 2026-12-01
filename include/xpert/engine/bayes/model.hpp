@@ -86,4 +86,19 @@ struct Recommendation {
  */
 Expected<Model> load_model(const std::string& path);
 
+/**
+ * @brief 从字节流解析 model.bin 格式 → Model（掉电恢复 import 用）。
+ *
+ * 与 load_model 同格式，只是输入为内存字节而非文件路径。
+ */
+Expected<Model> load_model_bytes(const std::string& data);
+
+/**
+ * @brief 当前后验 Model → model.bin 格式字节流（掉电保持 export 用）。
+ *
+ * 序列化全部 attributes[].arrays（alpha/m0_alpha/mask 等，含 adapt 后的更新），
+ * 输出与 load_model 可逆；数组 offset 按 attributes/arrays 顺序重算。
+ */
+std::string serialize_model(const Model& model);
+
 } // namespace xpert::bayes
