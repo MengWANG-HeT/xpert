@@ -44,6 +44,7 @@ xpert 是一个「模态语义输入 → 策略输出 → 反馈自适应」的�
 - Importation, derivation and call relationship illustration through Graphviz
 - `metadata.json` as the single source of truth (build / deps / docs / CI)
 - Dual-method expert system: deterministic rule engine + Bayesian adaptive engine (dual engines per domain)
+- Three API surfaces: C++17 core, C11 frozen ABI, optional pybind11
 - Harness-agnostic Agent Skills (`.github/skills/`, 15 task skills + one routing agent) with a default
   `.agents/skills` view and optional `.claude`/`.codex` views
 - Metadata + gitmoji driven CI/CD orchestration (GitHub Actions)
