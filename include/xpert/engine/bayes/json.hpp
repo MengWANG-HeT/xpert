@@ -40,6 +40,8 @@ class Json {
 
     [[nodiscard]] bool is_number() const { return kind == Kind::Int || kind == Kind::Float; }
 
+    [[nodiscard]] bool is_bool() const { return kind == Kind::Bool; }
+
     [[nodiscard]] bool contains(const std::string& key) const { return is_object() && obj.count(key) != 0; }
 
     [[nodiscard]] const Json& at(const std::string& key) const {

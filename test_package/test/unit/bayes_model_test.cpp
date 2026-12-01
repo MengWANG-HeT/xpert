@@ -32,9 +32,9 @@ std::string write_toy_model() {
     const std::string header =
         R"({"schema_version":"washing-model-v1","model_version":"washing-training-v1",)"
         R"("topology_order":["water_temperature_c"],)"
-        R"("shared":{"condition_binning":{"material":["棉","化纤"]}},)"
+        R"("shared":{"vocabularies":{"material":["棉","化纤"]},"condition_binning":{"weight_kg":[0.0,100.0]}},)"
         R"("attributes":[{"target_attribute":"water_temperature_c","model_kind":"grouped_categorical",)"
-        R"("condition_schema":[{"name":"material","value_type":"categorical","domain":"material"}],)"
+        R"("condition_schema":[{"name":"material","value_type":"categorical","domain":"material","source":"observed_attributes.material","missing_rule":"safe_abstain"}],)"
         R"("support":{"categories":[20,30,40]},)"
         R"("arrays":[{"name":"alpha","dtype":"float32","shape":[2,3],"offset_bytes":0},)"
         R"({"name":"m0_alpha","dtype":"float32","shape":[3],"offset_bytes":24}]}]})";
@@ -70,6 +70,10 @@ TEST(BayesModel, LoadModelRoundTripInfersWithM0Fallback) {
     wrap.obj["available"].kind = Json::Kind::Int;
     wrap.obj["available"].as_int = 1;
     req.obj["material"] = wrap;
+    Json weight;
+    weight.kind = Json::Kind::Float;
+    weight.as_float = 2.0;
+    req.obj["weight_kg"] = weight;
 
     auto rec = infer(model.value(), req);
     ASSERT_TRUE(rec.has_value());

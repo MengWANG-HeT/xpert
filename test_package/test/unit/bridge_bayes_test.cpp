@@ -31,7 +31,7 @@ std::string write_toy_model() {
     const std::string header =
         R"({"schema_version":"washing-model-v1","model_version":"washing-training-v1",)"
         R"("topology_order":["prewash"],)"
-        R"("shared":{},)"
+        R"("shared":{"vocabularies":{"material":["棉"]},"condition_binning":{"weight_kg":[0.0,100.0]}},)"
         R"("attributes":[{"target_attribute":"prewash","model_kind":"global_bernoulli",)"
         R"("condition_schema":[],)"
         R"("support":{"categories":[0,1]},)"
@@ -70,7 +70,8 @@ TEST(BayesCAbi, LoadModelAndInferRoundTrip) {
     ASSERT_EQ(err, XPERT_OK);
 
     char buf[256];
-    const xpert_err_t infer_err = xpert_bayes_infer(model, "{}", buf, sizeof(buf));
+    const xpert_err_t infer_err =
+        xpert_bayes_infer(model, R"({"weight_kg":2.0,"material":{"value":"棉","available":1}})", buf, sizeof(buf));
     ASSERT_EQ(infer_err, XPERT_OK);
     EXPECT_NE(std::string(buf).find("prewash"), std::string::npos);
 

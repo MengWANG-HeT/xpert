@@ -3,6 +3,12 @@
 /**
  * @brief xpert 贝叶斯引擎：后验更新（adapt = alpha[cell, bin] += 1，level-1）。
  *
+ * 逐字段对齐参考实现 `washing_inference.update`：
+ * - 门控哨兵（user_value == else_value）不记账；
+ * - m0_alpha[k] 无条件 +1，alpha[cell,k] 在 cell 可定位时 +1；
+ * - 观测缺失 → 不进 alpha（只进 m0）；上游维用 user_value 点值定位（非边缘化）；
+ * - 结构约束矛盾（prewash↔soak、dry↔dry_temp/dry_minutes）→ 拒绝整次。
+ *
  * 仅更新内存中的当前后验；was_modified 由上层统计（确认偏置可观测）。
  *
  * @since 0.1
@@ -25,9 +31,12 @@ struct BayesFeedback {
     Json recommended;          // attribute_id -> recommended_value（追溯用）
 };
 
-/** user_value → support 索引；越界返回 -1。 */
+/** user_value → support 索引（categories 精确匹配 / binned clip 落箱）；非法返回 -1。 */
 inline int support_index(const Attribute& attr, const Json& value) {
     if (attr.support.contains("categories")) {
+        if (value.is_bool() || value.kind != Json::Kind::Int) {
+            return -1;
+        }
         const auto& cats = attr.support.at("categories").arr;
         for (std::size_t i = 0; i < cats.size(); ++i) {
             if (json_equal(cats[i], value)) {
@@ -36,19 +45,87 @@ inline int support_index(const Attribute& attr, const Json& value) {
         }
         return -1;
     }
-    const auto& edges = attr.support.at("bin_edges").arr;
-    for (std::size_t b = 0; b + 1 < edges.size(); ++b) {
-        const double lo = edges[b].get_float();
-        const double hi = edges[b + 1].get_float();
-        if ((lo + hi) / 2.0 == value.get_float()) {
-            return static_cast<int>(b);
-        }
+    const auto& edges_arr = attr.support.at("bin_edges").arr;
+    if (value.is_null() || value.is_bool() || !value.is_number()) {
+        return -1;
     }
-    return -1;
+    if (value.kind == Json::Kind::Str && value.get_string() == "not_applicable") {
+        return -1;
+    }
+    std::vector<float> edges;
+    edges.reserve(edges_arr.size());
+    for (const auto& e : edges_arr) {
+        edges.push_back(e.get_float());
+    }
+    float v = static_cast<float>(value.get_float());
+    if (v < edges.front()) {
+        v = edges.front();
+    }
+    if (v > edges.back()) {
+        v = edges.back();
+    }
+    return bin_index(v, edges);
 }
 
-/** 反馈 → 原地更新 alpha[cell, bin] += 1（level-1）。返回 xpert_err_t。 */
+/** 上游 user_value（点值）→ cell 维索引；用于在线更新（非边缘化）。 */
+inline int upstream_value_index(const Model& model, const Json& dim, const Json& value) {
+    const std::string value_type = dim.contains("value_type") ? dim.at("value_type").get_string() : "categorical";
+    const std::string domain = dim.contains("domain") ? dim.at("domain").get_string() : std::string{};
+    if (value_type == "categorical") {
+        const auto full = upstream_full_values(model, domain);
+        for (std::size_t i = 0; i < full.size(); ++i) {
+            if (json_equal(full[i], value)) {
+                return static_cast<int>(i);
+            }
+        }
+        return -1;
+    }
+    const auto edges = upstream_bin_edges(model, domain);
+    if (value.is_null() || value.is_bool() || !value.is_number()) {
+        return -1;
+    }
+    return bin_index(static_cast<float>(value.get_float()), edges);
+}
+
+/** 结构约束矛盾检查（与训练侧记录级拒绝对齐）。 */
+inline std::vector<std::string> structural_conflicts(const Json& selections) {
+    std::vector<std::string> conflicts;
+    if (selections.contains("execution_plan.prewash") && selections.contains("execution_plan.soak_minutes")) {
+        const std::int64_t prewash = selections.at("execution_plan.prewash").get_int();
+        const std::int64_t soak = selections.at("execution_plan.soak_minutes").get_int();
+        if (prewash == 0 && soak != 0) {
+            conflicts.push_back("execution_plan.soak_minutes");
+        } else if (prewash == 1 && soak == 0) {
+            conflicts.push_back("execution_plan.soak_minutes");
+        }
+    }
+    if (selections.contains("execution_plan.dry_enabled")) {
+        const std::int64_t dry = selections.at("execution_plan.dry_enabled").get_int();
+        for (const char* dt : {"execution_plan.dry_temperature_c", "execution_plan.dry_minutes"}) {
+            if (selections.contains(dt)) {
+                const Json& v = selections.at(dt);
+                if (dry == 1 && v.get_string() == "not_applicable") {
+                    conflicts.push_back(dt);
+                } else if (dry == 0 && v.get_string() != "not_applicable") {
+                    conflicts.push_back(dt);
+                }
+            }
+        }
+    }
+    return conflicts;
+}
+
+/** 反馈 → 原地更新（m0_alpha 无条件 +1 + alpha[cell,bin] 可定位时 +1）。返回 xpert_err_t。 */
 inline xpert_err_t apply_feedback(Model& model, const BayesFeedback& feedback) {
+    const xpert_err_t verr = validate_request(model, feedback.observed);
+    if (verr != XPERT_OK) {
+        return verr;
+    }
+
+    if (!structural_conflicts(feedback.selections).empty()) {
+        return XPERT_ERR_FEEDBACK_INCONSISTENT;
+    }
+
     for (const auto& kv : feedback.selections.obj) {
         const std::string& target = kv.first;
         const Json& user_value = kv.second;
@@ -58,35 +135,67 @@ inline xpert_err_t apply_feedback(Model& model, const BayesFeedback& feedback) {
             return XPERT_ERR_MODEL_SHAPE;
         }
         Attribute& attr = attr_it->second;
-        auto alpha_it = attr.arrays.find("alpha");
-        if (alpha_it == attr.arrays.end()) {
-            return XPERT_ERR_MODEL_SHAPE;
+
+        // 门控哨兵：选哨兵值 → 该属性不记账
+        if (!attr.gate.is_null() && attr.gate.contains("else_value") &&
+            json_equal(attr.gate.at("else_value"), user_value)) {
+            continue;
         }
-        Array& alpha = alpha_it->second;
 
         const int bin = support_index(attr, user_value);
         if (bin < 0) {
             return XPERT_ERR_FEEDBACK_RANGE;
         }
 
-        std::int64_t cell = 0;
-        if (!attr.condition_schema.is_null() && !attr.condition_schema.empty()) {
-            auto idxs = locate_condition(model, feedback.observed, attr);
-            if (!idxs.has_value()) {
-                return idxs.error();
-            }
-            std::vector<std::int64_t> sizes;
-            sizes.reserve(attr.condition_schema.arr.size());
-            for (const auto& dim : attr.condition_schema.arr) {
-                sizes.push_back(dim_size(model, dim));
-            }
-            cell = ravel(idxs.value(), sizes);
+        // m0_alpha 无条件 +1（与训练侧 m0_count[k] += w 先于 cell 定位一致）
+        auto m0_it = attr.arrays.find("m0_alpha");
+        if (m0_it != attr.arrays.end()) {
+            m0_it->second.f32[static_cast<std::size_t>(bin)] += 1.0f;
         }
 
+        auto alpha_it = attr.arrays.find("alpha");
+        if (alpha_it == attr.arrays.end()) {
+            return XPERT_ERR_MODEL_SHAPE;
+        }
+        Array& alpha = alpha_it->second;
+
+        // cell 定位（观测 + 上游 user_value 点值）
+        std::vector<std::int64_t> idxs;
+        bool skip_cell = false;
+        for (const auto& d : attr.condition_schema.arr) {
+            const std::string kind = d.contains("kind") ? d.at("kind").get_string() : "observed";
+            if (kind == "observed") {
+                const int idx = locate_observed_dim(model, feedback.observed, d);
+                if (idx < 0) {
+                    skip_cell = true; // 观测缺失 → 不进 alpha（只进 m0）
+                    break;
+                }
+                idxs.push_back(idx);
+            } else {
+                const std::string domain = d.contains("domain") ? d.at("domain").get_string() : std::string{};
+                const Json up_value =
+                    feedback.selections.contains(domain) ? feedback.selections.at(domain) : Json::null();
+                const int idx = upstream_value_index(model, d, up_value);
+                if (idx < 0) {
+                    skip_cell = true; // 上游值无效 → 不进 alpha
+                    break;
+                }
+                idxs.push_back(idx);
+            }
+        }
+        if (skip_cell) {
+            continue;
+        }
+
+        std::vector<std::int64_t> sizes;
+        sizes.reserve(idxs.size());
+        for (const auto& d : attr.condition_schema.arr) {
+            sizes.push_back(dim_size(model, d));
+        }
+        const std::int64_t cell = ravel(idxs, sizes);
         if (alpha.shape.size() == 2) {
             const std::int64_t k = alpha.shape[1];
-            const std::int64_t off = cell * k + bin;
-            alpha.f32[static_cast<std::size_t>(off)] += 1.0f;
+            alpha.f32[static_cast<std::size_t>(cell * k + bin)] += 1.0f;
         } else {
             alpha.f32[static_cast<std::size_t>(bin)] += 1.0f;
         }

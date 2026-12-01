@@ -25,10 +25,32 @@ Json jint(std::int64_t v) {
     return j;
 }
 
+Json jfloat(double v) {
+    Json j;
+    j.kind = Json::Kind::Float;
+    j.as_float = v;
+    return j;
+}
+
 Json jstr(const std::string& s) {
     Json j;
     j.kind = Json::Kind::Str;
     j.as_str = s;
+    return j;
+}
+
+Json jarr(std::initializer_list<Json> v) {
+    Json j;
+    j.kind = Json::Kind::Array;
+    j.arr = v;
+    return j;
+}
+
+Json wrap(const std::string& v) {
+    Json j;
+    j.kind = Json::Kind::Object;
+    j.obj["value"] = jstr(v);
+    j.obj["available"] = jint(1);
     return j;
 }
 
@@ -40,39 +62,32 @@ Array arr2(std::vector<std::int64_t> shape, std::vector<float> v) {
     return a;
 }
 
-Attribute categorical_attr(std::string name, std::vector<std::int64_t> shape, std::vector<float> alpha) {
-    Attribute a;
-    a.target_attribute = name;
-    a.model_kind = "grouped_categorical";
-    a.support.kind = Json::Kind::Object;
-    Json cats;
-    cats.kind = Json::Kind::Array;
-    cats.arr = {jint(20), jint(30), jint(40)};
-    a.support.obj["categories"] = cats;
-    a.arrays["alpha"] = arr2(std::move(shape), std::move(alpha));
-    return a;
-}
-
 Model make_model() {
     Model m;
     m.topology_order = {"water_temperature_c"};
     m.shared.kind = Json::Kind::Object;
-    Json binning;
-    binning.kind = Json::Kind::Object;
-    Json mat_cats;
-    mat_cats.kind = Json::Kind::Array;
-    mat_cats.arr = {jstr("棉"), jstr("化纤")};
-    binning.obj["material"] = mat_cats;
-    m.shared.obj["condition_binning"] = binning;
+    m.shared.obj["vocabularies"] = Json{};
+    m.shared.obj["vocabularies"].kind = Json::Kind::Object;
+    m.shared.obj["vocabularies"].obj["material"] = jarr({jstr("棉"), jstr("化纤")});
+    m.shared.obj["condition_binning"] = Json{};
+    m.shared.obj["condition_binning"].kind = Json::Kind::Object;
+    m.shared.obj["condition_binning"].obj["weight_kg"] = jarr({jfloat(0.0), jfloat(100.0)});
 
-    Attribute a = categorical_attr("water_temperature_c", {2, 3},
-                                   {1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f});
+    Attribute a;
+    a.target_attribute = "water_temperature_c";
+    a.model_kind = "grouped_categorical";
+    a.support.kind = Json::Kind::Object;
+    a.support.obj["categories"] = jarr({jint(20), jint(30), jint(40)});
+    a.arrays["alpha"] = arr2({2, 3}, {1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f});
+    a.arrays["m0_alpha"] = arr2({3}, {1.0f, 1.0f, 1.0f});
     a.condition_schema.kind = Json::Kind::Array;
     Json dim;
     dim.kind = Json::Kind::Object;
     dim.obj["name"] = jstr("material");
+    dim.obj["kind"] = jstr("observed");
     dim.obj["value_type"] = jstr("categorical");
     dim.obj["domain"] = jstr("material");
+    dim.obj["source"] = jstr("observed_attributes.material");
     a.condition_schema.arr.push_back(dim);
     m.attributes["water_temperature_c"] = a;
     return m;
@@ -81,11 +96,8 @@ Model make_model() {
 BayesFeedback make_feedback(const std::string& target, Json user_value) {
     BayesFeedback fb;
     fb.observed.kind = Json::Kind::Object;
-    Json wrap;
-    wrap.kind = Json::Kind::Object;
-    wrap.obj["value"] = jstr("棉");
-    wrap.obj["available"] = jint(1);
-    fb.observed.obj["material"] = wrap;
+    fb.observed.obj["material"] = wrap("棉");
+    fb.observed.obj["weight_kg"] = jfloat(2.0);
     fb.selections.kind = Json::Kind::Object;
     fb.selections.obj[target] = user_value;
     return fb;
@@ -113,11 +125,16 @@ TEST(BayesFeedbackError, ValueOutsideSupportReturnsRange) {
     EXPECT_EQ(apply_feedback(m, fb), XPERT_ERR_FEEDBACK_RANGE);
 }
 
-TEST(BayesFeedbackError, MissingConditionReturnsRange) {
+TEST(BayesFeedbackError, MissingWeightRejectsAtEntry) {
     Model m = make_model();
-    BayesFeedback fb;
-    fb.observed.kind = Json::Kind::Object;  // 无 material 观测
-    fb.selections.kind = Json::Kind::Object;
-    fb.selections.obj["water_temperature_c"] = jint(30);
+    BayesFeedback fb = make_feedback("water_temperature_c", jint(30));
+    fb.observed.obj.erase("weight_kg");  // 入口校验 reject
+    EXPECT_EQ(apply_feedback(m, fb), XPERT_ERR_FEEDBACK_RANGE);
+}
+
+TEST(BayesFeedbackError, MissingMaterialRejectsAtEntry) {
+    Model m = make_model();
+    BayesFeedback fb = make_feedback("water_temperature_c", jint(30));
+    fb.observed.obj.erase("material");
     EXPECT_EQ(apply_feedback(m, fb), XPERT_ERR_FEEDBACK_RANGE);
 }

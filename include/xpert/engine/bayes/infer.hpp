@@ -3,13 +3,20 @@
 /**
  * @brief xpert 贝叶斯引擎：推理（定位 cell → 归一化 → argmax → 门控 → 掩码）。
  *
+ * 逐字段对齐 `inference-algorithm.md` 与参考实现 `washing_inference`：
+ * - 维度解析：categorical→vocabularies、binned→condition_binning、upstream→上游输出域、binarize_members→派生；
+ * - 方式 B 边缘化（上游取值维：Σ Π P(u) · alpha[cell]/Z）；
+ * - 缺失规则 safe_abstain / m0_fallback / weight_missing + 保守掩码交集；
+ * - 概率门（复用上游后验）+ 确定性门（positive_when）。
+ *
  * argmax tie-break 契约：alpha 全相等时取最小索引（A1）。空 cell 回退 m0_alpha（H1）。
- * 维度缺失回退 m0_alpha（§3.9）。运行时零分配：只读已加载数组。
+ * 运行时分配有界（K≤6 的临时数组），不引入无界堆。
  *
  * @since 0.1
  */
 
 #include <cstdint>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -27,7 +34,7 @@ inline std::int64_t ravel(const std::vector<std::int64_t>& idxs, const std::vect
     return cell;
 }
 
-/** 连续值落箱；edges 为 B+1 个边界（B 箱）。 */
+/** 连续值落箱；edges 为 B+1 个边界（B 箱），末箱闭区间。 */
 inline int bin_index(float v, const std::vector<float>& edges) {
     for (std::size_t b = 0; b + 1 < edges.size(); ++b) {
         if (v >= edges[b] && v < edges[b + 1]) {
@@ -47,13 +54,16 @@ inline std::int64_t dist_size(const Array& a) { return a.shape.empty() ? 0 : a.s
 inline std::vector<Json> support_values(const Attribute& attr) {
     std::vector<Json> out;
     if (attr.support.contains("categories")) {
-        for (const auto& c : attr.support.at("categories").arr) {
+        const auto& cats = attr.support.at("categories").arr;
+        out.reserve(cats.size());
+        for (const auto& c : cats) {
             out.push_back(c);
         }
         return out;
     }
     if (attr.support.contains("bin_edges")) {
         const auto& edges = attr.support.at("bin_edges").arr;
+        out.reserve(edges.size() > 0 ? edges.size() - 1 : 0);
         for (std::size_t b = 0; b + 1 < edges.size(); ++b) {
             const double lo = edges[b].get_float();
             const double hi = edges[b + 1].get_float();
@@ -149,78 +159,7 @@ inline std::int64_t argmax_index(const std::vector<float>& p) {
     return best;
 }
 
-/** 条件维度尺寸（类别数或箱数）。 */
-inline std::int64_t dim_size(const Model& model, const Json& dim) {
-    if (dim.contains("binarize_members")) {
-        return 2;
-    }
-    const std::string domain = dim.contains("domain") ? dim.at("domain").get_string() : std::string{};
-    const std::string value_type = dim.contains("value_type") ? dim.at("value_type").get_string() : "categorical";
-    if (value_type == "binned") {
-        return static_cast<std::int64_t>(model.shared.at("condition_binning").at(domain).size()) - 1;
-    }
-    return static_cast<std::int64_t>(model.shared.at("condition_binning").at(domain).size());
-}
-
-/** 观测包装 → 分类维度索引；缺失返回 -1。 */
-inline int locate_categorical_dim(const Model& model, const Json& obs, const Json& dim) {
-    const std::string name = dim.contains("name") ? dim.at("name").get_string() : std::string{};
-    if (!obs.contains(name)) {
-        return -1;
-    }
-    const Json& wrap = obs.at(name);
-    const int available = wrap.contains("available") ? static_cast<int>(wrap.at("available").get_int()) : 1;
-    if (available == 0) {
-        return -1;
-    }
-    const std::string value = wrap.contains("value") ? wrap.at("value").get_string() : wrap.get_string();
-    if (value.empty()) {
-        return -1;
-    }
-    const std::string domain = dim.contains("domain") ? dim.at("domain").get_string() : std::string{};
-    const auto& cats = model.shared.at("condition_binning").at(domain).arr;
-    for (std::size_t i = 0; i < cats.size(); ++i) {
-        if (cats[i].get_string() == value) {
-            return static_cast<int>(i);
-        }
-    }
-    return -1;
-}
-
-/** 观测 → 全部条件维度索引；任一项缺失返回错误（触发 m0 回退）。 */
-inline Expected<std::vector<std::int64_t>> locate_condition(const Model& model, const Json& obs,
-                                                            const Attribute& attr) {
-    std::vector<std::int64_t> idxs;
-    for (const auto& dim : attr.condition_schema.arr) {
-        const std::string value_type = dim.contains("value_type") ? dim.at("value_type").get_string() : "categorical";
-        if (value_type == "binned") {
-            const std::string name = dim.contains("name") ? dim.at("name").get_string() : std::string{};
-            if (!obs.contains(name)) {
-                return fail(XPERT_ERR_FEEDBACK_RANGE);
-            }
-            const float v = obs.at(name).get_float();
-            const std::string domain = dim.contains("domain") ? dim.at("domain").get_string() : std::string{};
-            std::vector<float> edges;
-            for (const auto& e : model.shared.at("condition_binning").at(domain).arr) {
-                edges.push_back(e.get_float());
-            }
-            const int b = bin_index(v, edges);
-            if (b < 0) {
-                return fail(XPERT_ERR_FEEDBACK_RANGE);
-            }
-            idxs.push_back(b);
-        } else {
-            const int i = locate_categorical_dim(model, obs, dim);
-            if (i < 0) {
-                return fail(XPERT_ERR_FEEDBACK_RANGE);
-            }
-            idxs.push_back(i);
-        }
-    }
-    return idxs;
-}
-
-/** 确定性门判定（positive_when：[path, op, value]）。 */
+/** JSON 值相等判定（跨 Int/Float 数值兼容）。 */
 inline bool json_equal(const Json& a, const Json& b) {
     if (a.kind != b.kind) {
         if (a.is_number() && b.is_number()) {
@@ -244,41 +183,532 @@ inline bool json_equal(const Json& a, const Json& b) {
     }
 }
 
-/** 确定性门判定（对齐 reference 的 split_path + not_in/== 语义）。 */
-inline bool eval_deterministic_gate(const Json& obs, const Json& gate) {
+/** 上游离散完整输出域（含具体值哨兵如 soak 的 0，不含 not_applicable 哨兵）。 */
+inline std::vector<Json> upstream_full_values(const Model& model, const std::string& target) {
+    std::vector<Json> cats;
+    const auto it = model.attributes.find(target);
+    if (it == model.attributes.end()) {
+        return cats;
+    }
+    const Attribute& attr = it->second;
+    if (attr.support.contains("categories")) {
+        const auto& cs = attr.support.at("categories").arr;
+        cats.reserve(cs.size());
+        for (const auto& c : cs) {
+            cats.push_back(c);
+        }
+    }
+    if (!attr.gate.is_null() && attr.gate.contains("else_value")) {
+        const Json& ev = attr.gate.at("else_value");
+        if (!ev.is_null() && ev.get_string() != "not_applicable") {
+            cats.insert(cats.begin(), ev);
+        }
+    }
+    return cats;
+}
+
+/** 上游连续属性的 bin_edges（落箱用）。 */
+inline std::vector<float> upstream_bin_edges(const Model& model, const std::string& target) {
+    std::vector<float> edges;
+    const auto it = model.attributes.find(target);
+    if (it == model.attributes.end()) {
+        return edges;
+    }
+    if (!it->second.support.contains("bin_edges")) {
+        return edges;
+    }
+    const auto& bes = it->second.support.at("bin_edges").arr;
+    edges.reserve(bes.size());
+    for (const auto& e : bes) {
+        edges.push_back(e.get_float());
+    }
+    return edges;
+}
+
+/** 条件维度取值数（categorical/binned × observed/upstream 四象限 + binarize_members）。 */
+inline std::int64_t dim_size(const Model& model, const Json& dim) {
+    if (dim.contains("binarize_members")) {
+        return 2;
+    }
+    const std::string domain = dim.contains("domain") ? dim.at("domain").get_string() : std::string{};
+    const std::string value_type = dim.contains("value_type") ? dim.at("value_type").get_string() : "categorical";
+    const std::string kind = dim.contains("kind") ? dim.at("kind").get_string() : "observed";
+    if (value_type == "categorical") {
+        if (kind == "upstream") {
+            return static_cast<std::int64_t>(upstream_full_values(model, domain).size());
+        }
+        return static_cast<std::int64_t>(model.shared.at("vocabularies").at(domain).size());
+    }
+    // binned
+    if (kind == "upstream") {
+        return static_cast<std::int64_t>(upstream_bin_edges(model, domain).size()) - 1;
+    }
+    return static_cast<std::int64_t>(model.shared.at("condition_binning").at(domain).size()) - 1;
+}
+
+/** 'observed_attributes.material' → 'material'（obs 用 source 末段做键）。 */
+inline std::string split_field(const std::string& source) {
+    const std::size_t dot = source.rfind('.');
+    return (dot == std::string::npos) ? source : source.substr(dot + 1);
+}
+
+/** 观测条件维度定位 → 索引；缺失/词表外/非法 → -1。 */
+inline int locate_observed_dim(const Model& model, const Json& obs, const Json& dim) {
+    const std::string source = dim.contains("source") ? dim.at("source").get_string() : std::string{};
+    const std::string field = split_field(source);
+    if (field.empty() || !obs.contains(field)) {
+        return -1;
+    }
+    const Json& obj = obs.at(field);
+
+    if (dim.contains("binarize_members")) {
+        // absorbent：garment_type ∈ members → 1，否则 0
+        if (!obj.is_object() || obj.at("available").get_int() != 1) {
+            return -1;
+        }
+        const Json& v = obj.at("value");
+        for (const auto& m : dim.at("binarize_members").arr) {
+            if (json_equal(v, m)) {
+                return 1;
+            }
+        }
+        return 0;
+    }
+
+    const std::string value_type = dim.contains("value_type") ? dim.at("value_type").get_string() : "categorical";
+    const std::string domain = dim.contains("domain") ? dim.at("domain").get_string() : std::string{};
+
+    if (value_type == "binned") {
+        // weight_kg 裸数值
+        if (obj.is_null() || obj.is_bool() || !obj.is_number()) {
+            return -1;
+        }
+        const auto& bes = model.shared.at("condition_binning").at(domain).arr;
+        std::vector<float> edges;
+        edges.reserve(bes.size());
+        for (const auto& e : bes) {
+            edges.push_back(e.get_float());
+        }
+        return bin_index(static_cast<float>(obj.get_float()), edges);
+    }
+
+    // categorical 包装对象
+    if (!obj.is_object() || obj.at("available").get_int() != 1) {
+        return -1;
+    }
+    const Json& v = obj.at("value");
+    if (v.is_null()) {
+        return -1;
+    }
+    const auto& vocab = model.shared.at("vocabularies").at(domain).arr;
+    for (std::size_t i = 0; i < vocab.size(); ++i) {
+        if (vocab[i].get_string() == v.get_string()) {
+            return static_cast<int>(i);
+        }
+    }
+    return -1;
+}
+
+/** 保守掩码：沿缺失软维取 min（只保留「所有可能取值下都合法」的档位）。 */
+inline std::vector<float> conservative_mask(const Model& model, const Attribute& attr,
+                                            const std::map<std::string, std::int64_t>& obs_idx,
+                                            const std::vector<std::string>& missing_dims) {
+    const auto mask_it = attr.arrays.find("mask");
+    const std::int64_t k = dist_size(attr.arrays.at("alpha"));
+    std::vector<float> result(static_cast<std::size_t>(k), 1.0f);
+    if (mask_it == attr.arrays.end()) {
+        return result;
+    }
+    const Array& mask = mask_it->second;
+    const auto& dims = attr.condition_schema.arr;
+
+    std::vector<std::int64_t> sizes;
+    sizes.reserve(dims.size());
+    for (const auto& d : dims) {
+        sizes.push_back(dim_size(model, d));
+    }
+
+    // 沿每个缺失维度枚举其所有取值，取 mask 逐元素 min
+    std::vector<std::int64_t> idxs(dims.size(), 0);
+    // 迭代实现（缺失维度全组合）
+    std::vector<const Json*> miss;
+    for (const auto& d : dims) {
+        const std::string name = d.contains("name") ? d.at("name").get_string() : std::string{};
+        bool is_missing = false;
+        for (const auto& md : missing_dims) {
+            if (md == name) {
+                is_missing = true;
+                break;
+            }
+        }
+        if (is_missing) {
+            miss.push_back(&d);
+        }
+    }
+
+    // 组合遍历：对每个缺失维度取 [0, size)，其余维度固定 obs_idx
+    std::vector<std::int64_t> combo(miss.size(), 0);
+    while (true) {
+        std::vector<std::int64_t> full(dims.size(), 0);
+        std::size_t mi = 0;
+        for (std::size_t di = 0; di < dims.size(); ++di) {
+            const std::string name = dims[di].contains("name") ? dims[di].at("name").get_string() : std::string{};
+            bool is_missing = false;
+            for (const auto& md : missing_dims) {
+                if (md == name) {
+                    is_missing = true;
+                    break;
+                }
+            }
+            if (is_missing) {
+                full[di] = combo[mi];
+                ++mi;
+            } else {
+                full[di] = obs_idx.at(name);
+            }
+        }
+        const std::int64_t cell = ravel(full, sizes);
+        for (std::int64_t i = 0; i < k; ++i) {
+            const float m =
+                mask.shape.size() == 2 ? static_cast<float>(mask.i2(cell, i)) : static_cast<float>(mask.i1(i));
+            if (m < result[static_cast<std::size_t>(i)]) {
+                result[static_cast<std::size_t>(i)] = m;
+            }
+        }
+        // 递增组合
+        std::size_t p = combo.size();
+        while (p > 0) {
+            --p;
+            combo[p]++;
+            if (combo[p] < dim_size(model, *miss[p])) {
+                break;
+            }
+            combo[p] = 0;
+            if (p == 0) {
+                goto done;
+            }
+        }
+        if (combo.empty()) {
+            break;
+        }
+    }
+done:
+    return result;
+}
+
+/** 缺失回退：m0_alpha + 保守掩码交集。 */
+inline Expected<std::vector<float>> m0_fallback(const Model& model, const Attribute& attr,
+                                                const std::map<std::string, std::int64_t>& obs_idx,
+                                                const std::vector<std::string>& missing_dims) {
+    const auto m0_it = attr.arrays.find("m0_alpha");
+    if (m0_it == attr.arrays.end()) {
+        return fail(XPERT_ERR_MODEL_SHAPE);
+    }
+    const Array& m0 = m0_it->second;
+    const std::int64_t k = dist_size(m0);
+    std::vector<float> p(static_cast<std::size_t>(k), 0.0f);
+    for (std::int64_t i = 0; i < k; ++i) {
+        p[static_cast<std::size_t>(i)] = m0.f1(i);
+    }
+    if (attr.arrays.count("mask") != 0) {
+        const auto cmask = conservative_mask(model, attr, obs_idx, missing_dims);
+        float s = 0.0f;
+        for (std::int64_t i = 0; i < k; ++i) {
+            p[static_cast<std::size_t>(i)] *= cmask[static_cast<std::size_t>(i)];
+            s += p[static_cast<std::size_t>(i)];
+        }
+        if (s <= 0.0f) {
+            return fail(XPERT_ERR_STATE_CORRUPT);
+        }
+        for (std::int64_t i = 0; i < k; ++i) {
+            p[static_cast<std::size_t>(i)] /= s;
+        }
+    } else {
+        float s = 0.0f;
+        for (auto x : p) {
+            s += x;
+        }
+        if (s <= 0.0f) {
+            return fail(XPERT_ERR_STATE_CORRUPT);
+        }
+        for (auto& x : p) {
+            x /= s;
+        }
+    }
+    return p;
+}
+
+/** 单属性推理结果：完整输出域值 + 概率 + 弃权标志。 */
+struct AttrDist {
+    std::vector<Json> values;
+    std::vector<float> probs;
+    bool valid = false;
+};
+
+/** 上游维度在 cell 取值域上的归一化概率分布。返回 (cell 维索引, 概率)。 */
+inline Expected<std::pair<std::vector<std::int64_t>, std::vector<float>>>
+upstream_dim_distribution(const Model& model, const Json& dim, const std::map<std::string, AttrDist>& dists) {
+    const std::string target = dim.contains("domain") ? dim.at("domain").get_string() : std::string{};
+    const auto it = dists.find(target);
+    if (it == dists.end() || !it->second.valid) {
+        return fail(XPERT_ERR_FEEDBACK_RANGE); // 上游弃权
+    }
+    const AttrDist& up = it->second;
+    const auto up_attr_it = model.attributes.find(target);
+    if (up_attr_it == model.attributes.end()) {
+        return fail(XPERT_ERR_MODEL_SHAPE);
+    }
+    const Attribute& up_attr = up_attr_it->second;
+
+    std::vector<std::int64_t> idxs;
+    std::vector<float> probs;
+    const std::string value_type = dim.contains("value_type") ? dim.at("value_type").get_string() : "categorical";
+
+    if (value_type == "categorical") {
+        // 上游离散：完整域 = categories（+ 具体值哨兵）
+        std::vector<Json> cats;
+        if (up_attr.support.contains("categories")) {
+            for (const auto& c : up_attr.support.at("categories").arr) {
+                cats.push_back(c);
+            }
+        }
+        std::size_t offset = 0;
+        if (!up_attr.gate.is_null() && up_attr.gate.contains("else_value")) {
+            const Json& ev = up_attr.gate.at("else_value");
+            if (!ev.is_null() && ev.get_string() == "not_applicable") {
+                offset = 1; // 哨兵不进 cell
+            } else if (!ev.is_null()) {
+                cats.insert(cats.begin(), ev); // 具体值哨兵进 cell 首位
+            }
+        }
+        for (std::size_t i = offset; i < up.values.size(); ++i) {
+            idxs.push_back(static_cast<std::int64_t>(i - offset));
+            probs.push_back(up.probs[i]);
+        }
+    } else {
+        // binned：箱概率 = up_probs（去 not_applicable 哨兵）
+        std::size_t offset = 0;
+        if (!up_attr.gate.is_null() && up_attr.gate.contains("else_value")) {
+            const Json& ev = up_attr.gate.at("else_value");
+            if (!ev.is_null() && ev.get_string() == "not_applicable") {
+                offset = 1;
+            }
+        }
+        for (std::size_t i = offset; i < up.values.size(); ++i) {
+            idxs.push_back(static_cast<std::int64_t>(i - offset));
+            probs.push_back(up.probs[i]);
+        }
+    }
+
+    float total = 0.0f;
+    for (auto p : probs) {
+        total += p;
+    }
+    if (total <= 0.0f) {
+        return fail(XPERT_ERR_STATE_CORRUPT);
+    }
+    for (auto& p : probs) {
+        p /= total;
+    }
+    return std::make_pair(idxs, probs);
+}
+
+/** 方式 B 边缘化：P(b|x) = Σ_u Π P(u_i|x) · alpha[cell(x,u), b]/Z(u)。 */
+inline Expected<std::vector<float>> marginalize(const Model& model, const Attribute& attr,
+                                                const std::map<std::string, std::int64_t>& obs_idx,
+                                                const std::map<std::string, AttrDist>& dists) {
+    const auto& dims = attr.condition_schema.arr;
+    std::vector<std::int64_t> sizes;
+    sizes.reserve(dims.size());
+    for (const auto& d : dims) {
+        sizes.push_back(dim_size(model, d));
+    }
+    const std::int64_t k = dist_size(attr.arrays.at("alpha"));
+
+    // 上游维度数据
+    struct UpDim {
+        const Json* dim;
+        std::vector<std::int64_t> idxs;
+        std::vector<float> probs;
+    };
+    std::vector<UpDim> up_dims;
+    for (const auto& d : dims) {
+        const std::string kind = d.contains("kind") ? d.at("kind").get_string() : "observed";
+        if (kind == "upstream") {
+            auto ud = upstream_dim_distribution(model, d, dists);
+            if (!ud.has_value()) {
+                return fail(ud.error());
+            }
+            UpDim u;
+            u.dim = &d;
+            u.idxs = ud.value().first;
+            u.probs = ud.value().second;
+            up_dims.push_back(u);
+        }
+    }
+
+    std::vector<float> result(static_cast<std::size_t>(k), 0.0f);
+    // 组合遍历上游维度取值
+    std::vector<std::size_t> combo(up_dims.size(), 0);
+    while (true) {
+        std::vector<std::int64_t> full(dims.size(), 0);
+        float prob = 1.0f;
+        std::size_t ui = 0;
+        for (std::size_t di = 0; di < dims.size(); ++di) {
+            const std::string kind = dims[di].contains("kind") ? dims[di].at("kind").get_string() : "observed";
+            if (kind == "upstream") {
+                const std::size_t pos = combo[ui];
+                full[di] = up_dims[ui].idxs[pos];
+                prob *= up_dims[ui].probs[pos];
+                ++ui;
+            } else {
+                const std::string name = dims[di].contains("name") ? dims[di].at("name").get_string() : std::string{};
+                full[di] = obs_idx.at(name);
+            }
+        }
+        const std::int64_t cell = ravel(full, sizes);
+        auto cd = cell_dist(attr, cell);
+        if (!cd.has_value()) {
+            return fail(cd.error());
+        }
+        for (std::int64_t i = 0; i < k; ++i) {
+            result[static_cast<std::size_t>(i)] += prob * cd.value()[static_cast<std::size_t>(i)];
+        }
+        // 递增组合
+        std::size_t p = up_dims.size();
+        while (p > 0) {
+            --p;
+            combo[p]++;
+            if (combo[p] < up_dims[p].idxs.size()) {
+                break;
+            }
+            combo[p] = 0;
+            if (p == 0) {
+                goto done;
+            }
+        }
+        if (up_dims.empty()) {
+            break;
+        }
+    }
+done:
+    float total = 0.0f;
+    for (auto x : result) {
+        total += x;
+    }
+    if (total <= 0.0f) {
+        return fail(XPERT_ERR_STATE_CORRUPT);
+    }
+    for (auto& x : result) {
+        x /= total;
+    }
+    return result;
+}
+
+/** 条件层分布：观测维定位 + 上游维边缘化（或缺失回退）。 */
+inline Expected<std::vector<float>> conditional_dist(const Model& model, const Json& obs, const Attribute& attr,
+                                                     const std::map<std::string, AttrDist>& dists) {
+    const auto& dims = attr.condition_schema.arr;
+    std::map<std::string, std::int64_t> obs_idx;
+    std::vector<std::string> missing;
+    for (const auto& d : dims) {
+        const std::string kind = d.contains("kind") ? d.at("kind").get_string() : "observed";
+        if (kind == "observed") {
+            const int idx = locate_observed_dim(model, obs, d);
+            const std::string name = d.contains("name") ? d.at("name").get_string() : std::string{};
+            if (idx < 0) {
+                missing.push_back(name);
+            } else {
+                obs_idx[name] = idx;
+            }
+        }
+    }
+
+    if (!missing.empty()) {
+        for (const auto& m : missing) {
+            // 找该维度的 missing_rule
+            const Json* dim = nullptr;
+            for (const auto& d : dims) {
+                const std::string name = d.contains("name") ? d.at("name").get_string() : std::string{};
+                if (name == m) {
+                    dim = &d;
+                    break;
+                }
+            }
+            if (dim == nullptr) {
+                return fail(XPERT_ERR_MODEL_SHAPE);
+            }
+            const std::string rule =
+                dim->contains("missing_rule") ? dim->at("missing_rule").get_string() : std::string{};
+            if (rule == "safe_abstain") {
+                return fail(XPERT_ERR_FEEDBACK_RANGE); // safe_abstain → 弃权
+            }
+            if (rule.empty()) {
+                return fail(XPERT_ERR_FEEDBACK_RANGE); // weight_missing → 弃权
+            }
+            // m0_fallback → 继续
+        }
+        return m0_fallback(model, attr, obs_idx, missing);
+    }
+
+    // 无缺失：有上游维则边缘化，否则单 cell
+    bool has_upstream = false;
+    for (const auto& d : dims) {
+        const std::string kind = d.contains("kind") ? d.at("kind").get_string() : "observed";
+        if (kind == "upstream") {
+            has_upstream = true;
+            break;
+        }
+    }
+    if (!has_upstream) {
+        std::vector<std::int64_t> sizes;
+        sizes.reserve(dims.size());
+        for (const auto& d : dims) {
+            sizes.push_back(dim_size(model, d));
+        }
+        std::vector<std::int64_t> idxs;
+        idxs.reserve(dims.size());
+        for (const auto& d : dims) {
+            const std::string name = d.contains("name") ? d.at("name").get_string() : std::string{};
+            idxs.push_back(obs_idx.at(name));
+        }
+        return cell_dist(attr, ravel(idxs, sizes));
+    }
+    return marginalize(model, attr, obs_idx, dists);
+}
+
+/** 确定性门判定（positive_when：[path, op, value]）。观测缺失 → 弃权（fail）。 */
+inline Expected<bool> eval_deterministic_gate(const Json& obs, const Json& gate) {
     const Json& pw = gate.at("positive_when");
     const std::string path = pw.at(0).get_string();
     const std::string op = pw.at(1).get_string();
     const Json& rhs = pw.at(2);
 
-    // 点路径 "section.field"：只用 field 段在扁平 obs 顶层查找（reference split_path 后忽略 section）
-    const std::size_t dot = path.find('.');
-    const std::string field = (dot == std::string::npos) ? path : path.substr(dot + 1);
+    const std::string field = split_field(path);
 
     if (op == "not_in") {
-        // wrapper 对象：available != 1 或 value 在禁止列表里 → gate 关
         if (!obs.contains(field)) {
-            return false;
+            return fail(XPERT_ERR_FEEDBACK_RANGE);
         }
         const Json& wrap = obs.at(field);
         if (!wrap.is_object() || wrap.at("available").get_int() != 1) {
-            return false;
+            return fail(XPERT_ERR_FEEDBACK_RANGE);
         }
         const Json& v = wrap.at("value");
         for (const auto& x : rhs.arr) {
             if (json_equal(v, x)) {
-                return false; // 在禁止列表 → gate 关
+                return false;
             }
         }
         return true;
     }
     if (op == "==") {
         if (!obs.contains(field)) {
-            return false;
+            return fail(XPERT_ERR_FEEDBACK_RANGE);
         }
         return json_equal(obs.at(field), rhs);
     }
-    return false;
+    return fail(XPERT_ERR_MODEL_SHAPE);
 }
 
 /** 目标属性值 = support 第 idx 项。 */
@@ -295,56 +725,247 @@ inline Json value_at(const Attribute& attr, std::int64_t idx) {
     return v;
 }
 
-/** 单属性推理：门控 → cell → 归一化 → argmax → 值。 */
-inline Expected<Json> infer_attribute(const Model& model, const Json& obs, const Attribute& attr) {
-    if (!attr.gate.is_null()) {
-        const std::string gate_type = attr.gate.contains("type") ? attr.gate.at("type").get_string() : "deterministic";
-        if (gate_type == "deterministic") {
-            if (!eval_deterministic_gate(obs, attr.gate)) {
-                return attr.gate.contains("else_value") ? attr.gate.at("else_value") : Json::null();
-            }
-        } else {
-            return attr.gate.contains("else_value") ? attr.gate.at("else_value") : Json::null();
+/** 单属性推理 → (完整输出域值, 概率)；弃权 → valid=false。 */
+inline Expected<AttrDist> infer_attribute(const Model& model, const Json& obs, const std::string& target,
+                                          const std::map<std::string, AttrDist>& dists) {
+    const auto it = model.attributes.find(target);
+    if (it == model.attributes.end()) {
+        return fail(XPERT_ERR_MODEL_SHAPE);
+    }
+    const Attribute& attr = it->second;
+
+    AttrDist out;
+    out.valid = false;
+
+    if (attr.gate.is_null()) {
+        auto p = conditional_dist(model, obs, attr, dists);
+        if (!p.has_value()) {
+            out.valid = false;
+            return out; // 弃权
         }
+        out.values = support_values(attr);
+        out.probs = p.value();
+        out.valid = true;
+        return out;
     }
 
-    std::int64_t cell = 0;
-    if (!attr.condition_schema.is_null() && !attr.condition_schema.empty()) {
-        auto idxs = locate_condition(model, obs, attr);
-        if (idxs.has_value()) {
-            std::vector<std::int64_t> sizes;
-            sizes.reserve(attr.condition_schema.arr.size());
-            for (const auto& dim : attr.condition_schema.arr) {
-                sizes.push_back(dim_size(model, dim));
-            }
-            cell = ravel(idxs.value(), sizes);
+    const std::string gate_type = attr.gate.contains("type") ? attr.gate.at("type").get_string() : "deterministic";
+
+    if (gate_type == "probabilistic") {
+        const std::string upstream =
+            attr.gate.contains("upstream") ? attr.gate.at("upstream").get_string() : std::string{};
+        const auto up_it = dists.find(upstream);
+        if (up_it == dists.end() || !up_it->second.valid) {
+            out.valid = false;
+            return out; // 上游弃权
         }
-        // 维度缺失 → cell 保持 0，空 cell 判定会回退 m0_alpha
+        const AttrDist& up = up_it->second;
+        const Json& rhs = attr.gate.at("positive_when").at(2);
+        float p_pos = 0.0f;
+        for (std::size_t i = 0; i < up.values.size(); ++i) {
+            if (json_equal(up.values[i], rhs)) {
+                p_pos = up.probs[i];
+                break;
+            }
+        }
+        const float p_neg = 1.0f - p_pos;
+        if (p_pos <= 0.0f) {
+            // 门完全关闭 → 直接哨兵
+            out.values = {attr.gate.at("else_value")};
+            out.probs = {1.0f};
+            out.valid = true;
+            return out;
+        }
+        auto p_cond = conditional_dist(model, obs, attr, dists);
+        if (!p_cond.has_value()) {
+            out.valid = false;
+            return out;
+        }
+        const std::vector<Json> sv = support_values(attr);
+        out.values.reserve(sv.size() + 1);
+        out.probs.reserve(sv.size() + 1);
+        out.values.push_back(attr.gate.at("else_value"));
+        out.probs.push_back(p_neg);
+        for (std::size_t i = 0; i < sv.size(); ++i) {
+            out.values.push_back(sv[i]);
+            out.probs.push_back(p_pos * p_cond.value()[i]);
+        }
+        out.valid = true;
+        return out;
     }
 
-    auto dist = cell_dist(attr, cell);
-    if (!dist.has_value()) {
-        return fail(dist.error());
+    // deterministic
+    auto gate_open = eval_deterministic_gate(obs, attr.gate);
+    if (!gate_open.has_value()) {
+        out.valid = false;
+        return out; // 门观测缺失 → 弃权
     }
-    const std::int64_t best = argmax_index(dist.value());
-    return value_at(attr, best);
+    if (!gate_open.value()) {
+        out.values = {attr.gate.at("else_value")};
+        out.probs = {1.0f};
+        out.valid = true;
+        return out;
+    }
+    auto p_cond = conditional_dist(model, obs, attr, dists);
+    if (!p_cond.has_value()) {
+        out.valid = false;
+        return out;
+    }
+    const std::vector<Json> sv = support_values(attr);
+    out.values.reserve(sv.size() + 1);
+    out.probs.reserve(sv.size() + 1);
+    out.values.push_back(attr.gate.at("else_value"));
+    out.probs.push_back(0.0f);
+    for (std::size_t i = 0; i < sv.size(); ++i) {
+        out.values.push_back(sv[i]);
+        out.probs.push_back(p_cond.value()[i]);
+    }
+    out.valid = true;
+    return out;
 }
 
-/** 全属性推理（按 topology_order）。 */
+/** 可选值列表（完整输出域 ∩ mask，静态，与门控预测解耦）。 */
+inline std::vector<Json> build_options(const Model& model, const Json& obs, const Attribute& attr) {
+    const Json else_value = attr.gate.contains("else_value") ? attr.gate.at("else_value") : Json::null();
+    const std::vector<Json> sv = support_values(attr);
+    std::vector<Json> base;
+    if (!else_value.is_null()) {
+        base.push_back(else_value);
+    }
+    for (const auto& v : sv) {
+        base.push_back(v);
+    }
+
+    if (attr.arrays.count("mask") == 0) {
+        return base;
+    }
+    const Array& mask = attr.arrays.at("mask");
+
+    // 单 cell 掩码（观测维全部定位时）；有缺失 → 保守掩码
+    const auto& dims = attr.condition_schema.arr;
+    std::map<std::string, std::int64_t> obs_idx;
+    std::vector<std::string> missing;
+    bool has_upstream = false;
+    for (const auto& d : dims) {
+        const std::string kind = d.contains("kind") ? d.at("kind").get_string() : "observed";
+        if (kind == "upstream") {
+            has_upstream = true;
+            continue;
+        }
+        const int idx = locate_observed_dim(model, obs, d);
+        const std::string name = d.contains("name") ? d.at("name").get_string() : std::string{};
+        if (idx < 0) {
+            missing.push_back(name);
+        } else {
+            obs_idx[name] = idx;
+        }
+    }
+    if (has_upstream) {
+        return base; // 上游维的 mask 过滤由训练物化保证，简化：返回 base
+    }
+
+    std::vector<float> cmask;
+    if (!missing.empty()) {
+        cmask = conservative_mask(model, attr, obs_idx, missing);
+    } else {
+        std::vector<std::int64_t> sizes;
+        sizes.reserve(dims.size());
+        for (const auto& d : dims) {
+            sizes.push_back(dim_size(model, d));
+        }
+        std::vector<std::int64_t> idxs;
+        idxs.reserve(dims.size());
+        for (const auto& d : dims) {
+            const std::string name = d.contains("name") ? d.at("name").get_string() : std::string{};
+            idxs.push_back(obs_idx.at(name));
+        }
+        const std::int64_t cell = ravel(idxs, sizes);
+        const std::int64_t k = dist_size(mask);
+        cmask.resize(static_cast<std::size_t>(k));
+        for (std::int64_t i = 0; i < k; ++i) {
+            cmask[static_cast<std::size_t>(i)] =
+                mask.shape.size() == 2 ? static_cast<float>(mask.i2(cell, i)) : static_cast<float>(mask.i1(i));
+        }
+    }
+
+    std::vector<Json> out;
+    for (std::size_t i = 0; i < base.size() && i < cmask.size(); ++i) {
+        if (cmask[i] > 0.0f) {
+            out.push_back(base[i]);
+        }
+    }
+    return out;
+}
+
+/** 入口校验：weight_kg reject + material safe_abstain。 */
+inline xpert_err_t validate_request(const Model& model, const Json& obs) {
+    if (!obs.contains("weight_kg")) {
+        return XPERT_ERR_FEEDBACK_RANGE;
+    }
+    const Json& w = obs.at("weight_kg");
+    if (w.is_null() || w.is_bool() || !w.is_number()) {
+        return XPERT_ERR_FEEDBACK_RANGE;
+    }
+    const float wf = static_cast<float>(w.get_float());
+    if (!(wf > 0.0f) || wf != wf || wf > 1e30f) { // 非正/NaN/Inf
+        return XPERT_ERR_FEEDBACK_RANGE;
+    }
+    const auto& edges = model.shared.at("condition_binning").at("weight_kg").arr;
+    if (!edges.empty() && wf > edges.back().get_float()) {
+        return XPERT_ERR_FEEDBACK_RANGE; // 超重
+    }
+
+    if (!obs.contains("material")) {
+        return XPERT_ERR_FEEDBACK_RANGE;
+    }
+    const Json& mat = obs.at("material");
+    if (!mat.is_object() || mat.at("available").get_int() != 1 || mat.at("value").is_null()) {
+        return XPERT_ERR_FEEDBACK_RANGE;
+    }
+    const std::string mv = mat.at("value").get_string();
+    const auto& vocab = model.shared.at("vocabularies").at("material").arr;
+    for (const auto& v : vocab) {
+        if (v.get_string() == mv) {
+            return XPERT_OK;
+        }
+    }
+    return XPERT_ERR_FEEDBACK_RANGE;
+}
+
+/** 全属性推理（按 topology_order 串行，下游属性对上游维度做方式 B 边缘化）。 */
 inline Expected<Recommendation> infer(const Model& model, const InferenceRequest& request) {
+    const xpert_err_t verr = validate_request(model, request);
+    if (verr != XPERT_OK) {
+        return fail(verr);
+    }
+
+    std::map<std::string, AttrDist> dists;
+    for (const auto& target : model.topology_order) {
+        auto r = infer_attribute(model, request, target, dists);
+        if (!r.has_value()) {
+            return fail(r.error());
+        }
+        dists[target] = r.value();
+    }
+
     Recommendation out;
     out.values.kind = Json::Kind::Object;
     out.options.kind = Json::Kind::Object;
     for (const auto& target : model.topology_order) {
+        const AttrDist& d = dists.at(target);
+        if (!d.valid) {
+            out.values.obj[target] = Json::null();
+            out.options.obj[target] = Json::null();
+            continue;
+        }
+        out.values.obj[target] = d.values[static_cast<std::size_t>(argmax_index(d.probs))];
         const auto it = model.attributes.find(target);
-        if (it == model.attributes.end()) {
-            return fail(XPERT_ERR_MODEL_SHAPE);
+        if (it != model.attributes.end()) {
+            out.options.obj[target].kind = Json::Kind::Array;
+            for (const auto& o : build_options(model, request, it->second)) {
+                out.options.obj[target].arr.push_back(o);
+            }
         }
-        auto v = infer_attribute(model, request, it->second);
-        if (!v.has_value()) {
-            return fail(v.error());
-        }
-        out.values.obj[target] = v.value();
     }
     return out;
 }
