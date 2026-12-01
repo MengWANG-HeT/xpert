@@ -18,6 +18,10 @@
  *     @code{.cpp}
  *     #include "xpert/examples/washing_machine/rule_pack.hpp"
  *     @endcode
+ * @section usage [zh] 用法
+ *     @code{.cpp}
+ *     #include "xpert/examples/washing_machine/rule_pack.hpp"
+ *     @endcode
  *
  * @author HeT-FTI
  * @since 0.1
