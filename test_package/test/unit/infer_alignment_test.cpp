@@ -183,6 +183,41 @@ TEST(InferAlignment, CategoricalConditionAndArgmax) {
     EXPECT_EQ(rec.value().values.at("execution_plan.prewash").get_int(), 0);
 }
 
+TEST(InferAlignment, FullDistributionExposed) {
+    Model m = mini_model();
+    Json obs = valid_obs();
+
+    auto rec = infer(m, obs);
+    ASSERT_TRUE(rec.has_value());
+
+    const Json& dists = rec.value().dists;
+    ASSERT_TRUE(dists.is_object());
+
+    // water_temperature_c：完整输出域 [20,30,40] + 对齐 probs（和为 1，argmax 与 values 一致）
+    ASSERT_TRUE(dists.contains("execution_plan.water_temperature_c"));
+    const Json& d = dists.at("execution_plan.water_temperature_c");
+    ASSERT_TRUE(d.contains("values") && d.contains("probs"));
+    const Json& vals = d.at("values");
+    const Json& probs = d.at("probs");
+    ASSERT_EQ(vals.arr.size(), 3u);
+    ASSERT_EQ(probs.arr.size(), 3u);
+
+    double sum = 0.0;
+    std::size_t argmax = 0;
+    for (std::size_t i = 0; i < probs.arr.size(); ++i) {
+        sum += probs.arr[i].get_float();
+        if (probs.arr[i].get_float() > probs.arr[argmax].get_float()) {
+            argmax = i;
+        }
+    }
+    EXPECT_NEAR(sum, 1.0, 1e-6);
+    EXPECT_EQ(vals.arr[argmax].get_int(), rec.value().values.at("execution_plan.water_temperature_c").get_int());
+    // 门控属性（soak_minutes）哨兵档也进输出域首项
+    ASSERT_TRUE(dists.contains("execution_plan.soak_minutes"));
+    const Json& soak = dists.at("execution_plan.soak_minutes");
+    EXPECT_EQ(soak.at("values").arr.size(), soak.at("probs").arr.size());
+}
+
 TEST(InferAlignment, ProbabilisticGateFollowsUpstream) {
     Model m = mini_model();
     Json obs = valid_obs();

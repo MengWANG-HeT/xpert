@@ -81,6 +81,21 @@ def test_bayes_infer_adapt():
         )
 
 
+def test_bayes_distribution():
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "model.bin")
+        _write_toy_model(path)
+        model = xpert_python.BayesModel(path)
+        dist = json.loads(model.distribution('{"weight_kg":2.0,"material":{"value":"棉","available":1}}'))
+        assert "prewash" in dist
+        entry = dist["prewash"]
+        assert set(entry) == {"values", "probs"}
+        assert len(entry["values"]) == len(entry["probs"]) == 2
+        # 先验 alpha=[3,1] → probs=[0.75, 0.25]
+        assert abs(entry["probs"][0] - 0.75) < 1e-6
+        assert abs(entry["probs"][1] - 0.25) < 1e-6
+
+
 if __name__ == "__main__":
     for name in sorted(globals()):
         if name.startswith("test_") and callable(globals()[name]):
