@@ -219,6 +219,19 @@ CONTAINER_ENGINE=podman bash .github/misc/run-megalinter.sh   # Podman users
 - The runner (`mega-linter-runner`) is a devDependency — `npm ci` installs it, or it is fetched
   automatically on first use.
 
+#### devskim `memcpy` policy (aligned with `foc`)
+
+devskim's `DS121708` flags the C copy functions (`memcpy`/`strcpy`/…) by category. The project does not
+suppress the rule with inline ignores; it follows the `foc` convention and removes the flagged function
+instead, so the rule keeps checking everywhere:
+
+- serializing/parsing integers → byte-at-a-time little-endian shifts (`get_u32`/`put_u32` style);
+- byte-range copies (POD buffers, strings) → `std::copy_n` over `std::byte` (equivalent here, both
+  pointers are `unsigned char`-aliasing-safe);
+- `memcpy` is reserved only for the cases where it is the single well-defined C++ tool (type-punning
+  across 32-bit words, sized by a `static_assert`), and no `memcpy_s` exists to prefer (Annex K is
+  optional, glibc does not implement it).
+
 ## All-in-one Project Structure
 
 ```
