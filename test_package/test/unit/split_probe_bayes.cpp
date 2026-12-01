@@ -43,15 +43,43 @@ Attribute make_uniform_attr(std::int64_t k) {
     return a;
 }
 
-}  // namespace
+} // namespace
 
 TEST(SplitProbeBayesOnly, BayesEngineCompilesWithoutRuleSymbols) {
     Model m;
     m.topology_order.push_back("probe");
     m.attributes["probe"] = make_uniform_attr(3);
 
+    // 入口校验（validate_request）需要 shared.vocabularies.material + shared.condition_binning.weight_kg
+    m.shared.kind = xpert::bayes::Json::Kind::Object;
+    m.shared.obj["vocabularies"].kind = xpert::bayes::Json::Kind::Object;
+    m.shared.obj["vocabularies"].obj["material"].kind = xpert::bayes::Json::Kind::Array;
+    xpert::bayes::Json mat;
+    mat.kind = xpert::bayes::Json::Kind::Str;
+    mat.as_str = "棉";
+    m.shared.obj["vocabularies"].obj["material"].arr.push_back(mat);
+    m.shared.obj["condition_binning"].kind = xpert::bayes::Json::Kind::Object;
+    m.shared.obj["condition_binning"].obj["weight_kg"].kind = xpert::bayes::Json::Kind::Array;
+    xpert::bayes::Json w0;
+    w0.kind = xpert::bayes::Json::Kind::Float;
+    w0.as_float = 0.0;
+    xpert::bayes::Json w1;
+    w1.kind = xpert::bayes::Json::Kind::Float;
+    w1.as_float = 100.0;
+    m.shared.obj["condition_binning"].obj["weight_kg"].arr.push_back(w0);
+    m.shared.obj["condition_binning"].obj["weight_kg"].arr.push_back(w1);
+
+    xpert::bayes::Json wmid;
+    wmid.kind = xpert::bayes::Json::Kind::Float;
+    wmid.as_float = 2.0;
+
     xpert::bayes::InferenceRequest req;
     req.kind = xpert::bayes::Json::Kind::Object;
+    req.obj["weight_kg"] = wmid; // 2.0（合法重量）
+    req.obj["material"].kind = xpert::bayes::Json::Kind::Object;
+    req.obj["material"].obj["value"] = mat;
+    req.obj["material"].obj["available"].kind = xpert::bayes::Json::Kind::Int;
+    req.obj["material"].obj["available"].as_int = 1;
 
     auto rec = xpert::bayes::infer(m, req);
     ASSERT_TRUE(rec.has_value());

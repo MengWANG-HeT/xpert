@@ -10,10 +10,11 @@ import xpert_python
 
 
 def _write_toy_model(path):
-    """写一个 global_bernoulli(prewash) 的玩具 model.bin（LE，对齐 bridge_bayes_test）。"""
+    """写一个 global_bernoulli(prewash) 的玩具 model.bin（LE，对齐贝叶斯 C ABI 测试）。"""
     header = (
         '{"schema_version":"washing-model-v1","model_version":"washing-training-v1",'
-        '"topology_order":["prewash"],"shared":{},'
+        '"topology_order":["prewash"],'
+        '"shared":{"vocabularies":{"material":["棉"]},"condition_binning":{"weight_kg":[0.0,100.0]}},'
         '"attributes":[{"target_attribute":"prewash","model_kind":"global_bernoulli",'
         '"condition_schema":[],"support":{"categories":[0,1]},'
         '"arrays":[{"name":"alpha","dtype":"float32","shape":[2],"offset_bytes":0}]}]}'
@@ -72,9 +73,12 @@ def test_bayes_infer_adapt():
         path = os.path.join(d, "model.bin")
         _write_toy_model(path)
         model = xpert_python.BayesModel(path)
-        out = json.loads(model.infer("{}"))
+        out = json.loads(model.infer('{"weight_kg":2.0,"material":{"value":"棉","available":1}}'))
         assert "prewash" in out
-        model.adapt('{"selections": {"prewash": 1}}')
+        model.adapt(
+            '{"observed":{"weight_kg":2.0,"material":{"value":"棉","available":1}},'
+            '"selections":{"prewash":1}}'
+        )
 
 
 if __name__ == "__main__":
