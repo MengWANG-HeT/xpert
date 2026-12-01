@@ -9,4 +9,5 @@ xpert 是一个「模态语义输入 → 策略输出 → 反馈自适应」的�
 
    framework/methodology
    examples/washing_machine
+   examples/dryer
    compliance/third-party
