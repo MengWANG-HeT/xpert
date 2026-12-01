@@ -49,7 +49,7 @@ using MaterialMask = std::uint32_t;
 inline constexpr MaterialMask kMaterialAll = (1u << 18) - 1;
 
 /** 12 种构造（位 0..11）。 */
-enum ConstructionBit : std::uint32_t {
+enum ConstructionBit : std::uint16_t {
     kOrdinary = 1u << 0,              // 普通无特殊外观
     kKnit = 1u << 1,                  // 针织
     kDenimConstruction = 1u << 2,     // 牛仔布
@@ -69,7 +69,7 @@ using ConstructionMask = std::uint32_t;
 inline constexpr ConstructionMask kConstructionAll = (1u << 12) - 1;
 
 /** 4 种特殊功能（位 0..3）。 */
-enum SpecialFinishBit : std::uint32_t {
+enum SpecialFinishBit : std::uint8_t {
     kRainproof = 1u << 0,      // 防雨功能外套/冲锋衣
     kEasyCare = 1u << 1,       // 免烫或易护理
     kFlameRetardant = 1u << 2, // 阻燃
@@ -79,7 +79,7 @@ enum SpecialFinishBit : std::uint32_t {
 using SpecialFinishMask = std::uint32_t;
 
 /** 2 种污渍类别（位 0..1）。 */
-enum StainTypeBit : std::uint32_t {
+enum StainTypeBit : std::uint8_t {
     kNoVisibleStain = 1u << 0,  // 无可见特殊污渍
     kBioContamination = 1u << 1 // 呕吐物或排泄物污染
 };

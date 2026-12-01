@@ -28,6 +28,7 @@ typedef struct xpert_washing_item {
     uint32_t stain_type;     /* 2 污渍位集 */
 } xpert_washing_item_t;
 
+// NOLINTNEXTLINE(cppcoreguidelines-macro-usage): C ABI 无 constexpr，数组长度宏是 C 惯例
 #define XPERT_WASHING_MAX_ITEMS 32
 
 /** 一次装载请求。 */

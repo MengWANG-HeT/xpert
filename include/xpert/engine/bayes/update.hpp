@@ -76,6 +76,7 @@ inline xpert_err_t apply_feedback(Model& model, const BayesFeedback& feedback) {
                 return idxs.error();
             }
             std::vector<std::int64_t> sizes;
+            sizes.reserve(attr.condition_schema.arr.size());
             for (const auto& dim : attr.condition_schema.arr) {
                 sizes.push_back(dim_size(model, dim));
             }

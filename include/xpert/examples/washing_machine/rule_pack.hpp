@@ -715,7 +715,7 @@ struct WashingRulePack {
         return req;
     }
 
-    static std::size_t write_decision(const WashResult& r, etl::span<FieldValue> out) {
+    static std::size_t write_decision(const WashResult& r, const etl::span<FieldValue>& out) {
         std::size_t n = 0;
         if (n < out.size()) {
             out[n++] = make_status_field(r);

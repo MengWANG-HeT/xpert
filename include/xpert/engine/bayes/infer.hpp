@@ -313,6 +313,7 @@ inline Expected<Json> infer_attribute(const Model& model, const Json& obs, const
         auto idxs = locate_condition(model, obs, attr);
         if (idxs.has_value()) {
             std::vector<std::int64_t> sizes;
+            sizes.reserve(attr.condition_schema.arr.size());
             for (const auto& dim : attr.condition_schema.arr) {
                 sizes.push_back(dim_size(model, dim));
             }
