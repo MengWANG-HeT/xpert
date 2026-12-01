@@ -228,9 +228,9 @@ instead, so the rule keeps checking everywhere:
 - serializing/parsing integers → byte-at-a-time little-endian shifts (`get_u32`/`put_u32` style);
 - byte-range copies (POD buffers, strings) → `std::copy_n` over `std::byte` (equivalent here, both
   pointers are `unsigned char`-aliasing-safe);
-- `memcpy` is reserved only for the cases where it is the single well-defined C++ tool (type-punning
-  across 32-bit words, sized by a `static_assert`), and no `memcpy_s` exists to prefer (Annex K is
-  optional, glibc does not implement it).
+- the codebase currently contains no `memcpy` at all; the only future case where it would be justified is
+  type-punning across 32-bit words (sized by a `static_assert`), since `memcpy` is the single well-defined
+  C++ tool there and no `memcpy_s` exists to prefer (Annex K is optional, glibc does not implement it).
 
 ## All-in-one Project Structure
 
