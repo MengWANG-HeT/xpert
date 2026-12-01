@@ -43,8 +43,8 @@ class BayesModel {
     std::string distribution(const std::string& request_json) {
         // 完整输出域分布（12 属性 × 每属性 values+probs），上限远小于 256 KiB。
         std::string buf(262144, '\0');
-        const xpert_err_t err = xpert_bayes_infer_full(handle_, request_json.c_str(), buf.data(),
-                                                       static_cast<uint32_t>(buf.size()));
+        const xpert_err_t err =
+            xpert_bayes_infer_full(handle_, request_json.c_str(), buf.data(), static_cast<uint32_t>(buf.size()));
         if (err != XPERT_OK) {
             throw std::runtime_error(std::string("infer_full failed: ") + xpert_err_str(err));
         }
