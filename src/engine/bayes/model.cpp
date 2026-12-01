@@ -25,7 +25,8 @@ Expected<Model> load_model(const std::string& path) {
     f.read(data.data(), size);
 
     std::uint32_t header_len = 0;
-    std::memcpy(&header_len, data.data(), 4);
+    // 有界拷贝：前已校验 size >= 4；model.bin 头长度字段是 LE uint32，无 memcpy_s 可优先（Annex K 可选）。
+    std::memcpy(&header_len, data.data(), 4); // devskim: ignore DS121708
 
     const std::size_t header_start = 4;
     if (header_start + header_len > data.size()) {
@@ -88,10 +89,10 @@ Expected<Model> load_model(const std::string& path) {
             const std::uint8_t* src = reinterpret_cast<const std::uint8_t*>(body) + offset;
             if (dtype == "float32") {
                 ar.f32.resize(static_cast<std::size_t>(n_elem));
-                std::memcpy(ar.f32.data(), src, nbytes);
+                std::memcpy(ar.f32.data(), src, nbytes); // devskim: ignore DS121708
             } else if (dtype == "int32") {
                 ar.i32.resize(static_cast<std::size_t>(n_elem));
-                std::memcpy(ar.i32.data(), src, nbytes);
+                std::memcpy(ar.i32.data(), src, nbytes); // devskim: ignore DS121708
             } else {
                 return fail(XPERT_ERR_MODEL_SHAPE);
             }

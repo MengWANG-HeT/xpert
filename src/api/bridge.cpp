@@ -117,7 +117,8 @@ xpert_err_t xpert_bayes_infer(xpert_bayes_model_t* model, const char* request_js
     if (s.size() + 1 > out_cap) {
         return XPERT_ERR_RANGE;
     }
-    std::memcpy(out_json, s.c_str(), s.size() + 1);
+    // 有界拷贝：前已校验 s.size()+1 <= out_cap。
+    std::memcpy(out_json, s.c_str(), s.size() + 1); // devskim: ignore DS121708
     return XPERT_OK;
 }
 
