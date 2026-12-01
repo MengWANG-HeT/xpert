@@ -18,6 +18,7 @@
 #include <cstdint>
 #include <map>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "xpert/core/error.hpp"
@@ -951,11 +952,13 @@ inline Expected<Recommendation> infer(const Model& model, const InferenceRequest
     Recommendation out;
     out.values.kind = Json::Kind::Object;
     out.options.kind = Json::Kind::Object;
+    out.dists.kind = Json::Kind::Object;
     for (const auto& target : model.topology_order) {
         const AttrDist& d = dists.at(target);
         if (!d.valid) {
             out.values.obj[target] = Json::null();
             out.options.obj[target] = Json::null();
+            out.dists.obj[target] = Json::null();
             continue;
         }
         out.values.obj[target] = d.values[static_cast<std::size_t>(argmax_index(d.probs))];
@@ -966,6 +969,28 @@ inline Expected<Recommendation> infer(const Model& model, const InferenceRequest
                 out.options.obj[target].arr.push_back(o);
             }
         }
+
+        // 完整输出域分布：values（全取值域，含门控哨兵）+ 对齐的 probs。
+        Json dist;
+        dist.kind = Json::Kind::Object;
+        Json dv;
+        dv.kind = Json::Kind::Array;
+        dv.arr.reserve(d.values.size());
+        for (const auto& v : d.values) {
+            dv.arr.push_back(v);
+        }
+        Json dp;
+        dp.kind = Json::Kind::Array;
+        dp.arr.reserve(d.probs.size());
+        for (const float p : d.probs) {
+            Json pj;
+            pj.kind = Json::Kind::Float;
+            pj.as_float = static_cast<double>(p);
+            dp.arr.push_back(pj);
+        }
+        dist.obj["values"] = std::move(dv);
+        dist.obj["probs"] = std::move(dp);
+        out.dists.obj[target] = std::move(dist);
     }
     return out;
 }

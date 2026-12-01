@@ -123,6 +123,28 @@ xpert_err_t xpert_bayes_infer(xpert_bayes_model_t* model, const char* request_js
     return XPERT_OK;
 }
 
+xpert_err_t xpert_bayes_infer_full(xpert_bayes_model_t* model, const char* request_json, char* out_json,
+                                   uint32_t out_cap) {
+    if (model == nullptr || request_json == nullptr || out_json == nullptr) {
+        return XPERT_ERR_NULL;
+    }
+    auto req = xpert::bayes::parse_json(request_json);
+    if (!req.has_value()) {
+        return XPERT_ERR_FEEDBACK_RANGE;
+    }
+    auto rec = xpert::bayes::infer(*reinterpret_cast<xpert::bayes::Model*>(model), req.value());
+    if (!rec.has_value()) {
+        return rec.error();
+    }
+    const std::string s = xpert::bayes::serialize_json(rec.value().dists);
+    if (s.size() + 1 > out_cap) {
+        return XPERT_ERR_RANGE;
+    }
+    // 有界拷贝：前已校验 s.size()+1 <= out_cap（对齐 foc bridge，见 xpert_bayes_infer）。
+    std::copy_n(reinterpret_cast<const std::byte*>(s.data()), s.size() + 1, reinterpret_cast<std::byte*>(out_json));
+    return XPERT_OK;
+}
+
 xpert_err_t xpert_bayes_adapt(xpert_bayes_model_t* model, const char* feedback_json) {
     if (model == nullptr || feedback_json == nullptr) {
         return XPERT_ERR_NULL;

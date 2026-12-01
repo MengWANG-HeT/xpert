@@ -71,10 +71,12 @@ struct Model {
 /** 推理请求：观测字段（records-contract §3 observed_attributes 同构）。 */
 using InferenceRequest = Json;
 
-/** 推荐：values（12 属性推荐值）+ options（每属性可选值列表）。 */
+/** 推荐：values（12 属性推荐值）+ options（每属性可选值列表）+ dists（完整输出域分布）。 */
 struct Recommendation {
     Json values;
     Json options;
+    /** 每属性的完整输出域分布：target -> {"values": [...], "probs": [...]}。 */
+    Json dists;
 };
 
 /**

@@ -40,6 +40,18 @@ class BayesModel {
         return std::string(buf);
     }
 
+    std::string distribution(const std::string& request_json) {
+        // 完整输出域分布（12 属性 × 每属性 values+probs），上限远小于 256 KiB。
+        std::string buf(262144, '\0');
+        const xpert_err_t err = xpert_bayes_infer_full(handle_, request_json.c_str(), buf.data(),
+                                                       static_cast<uint32_t>(buf.size()));
+        if (err != XPERT_OK) {
+            throw std::runtime_error(std::string("infer_full failed: ") + xpert_err_str(err));
+        }
+        buf.resize(buf.find('\0'));
+        return buf;
+    }
+
     void adapt(const std::string& feedback_json) {
         const xpert_err_t err = xpert_bayes_adapt(handle_, feedback_json.c_str());
         if (err != XPERT_OK) {
@@ -115,6 +127,8 @@ PYBIND11_MODULE(xpert_python, m) {
     py::class_<BayesModel>(m, "BayesModel", "Bayesian adaptive engine (load_model / infer / adapt).")
         .def(py::init<const std::string&>(), py::arg("path"))
         .def("infer", &BayesModel::infer, py::arg("request_json"))
+        .def("distribution", &BayesModel::distribution, py::arg("request_json"),
+             "Full output-domain distribution per attribute (values + probs).")
         .def("adapt", &BayesModel::adapt, py::arg("feedback_json"));
 
     m.def("washing_evaluate", &washing_evaluate, py::arg("request"),

@@ -37,6 +37,9 @@ void xpert_bayes_free(xpert_bayes_model_t *model);
 /** 推理：request_json（观测条件）→ 推荐值 JSON；out_json 需预留 out_cap 字节。 */
 xpert_err_t xpert_bayes_infer(xpert_bayes_model_t *model, const char *request_json, char *out_json, uint32_t out_cap);
 
+/** 完整分布推理：request_json → 每属性完整输出域分布 JSON（target -> {"values","probs"}）。 */
+xpert_err_t xpert_bayes_infer_full(xpert_bayes_model_t *model, const char *request_json, char *out_json, uint32_t out_cap);
+
 /** 反馈更新：feedback_json 含 observed + selections。 */
 xpert_err_t xpert_bayes_adapt(xpert_bayes_model_t *model, const char *feedback_json);
 
