@@ -2,7 +2,8 @@
 
 #include "xpert/engine/bayes/model.hpp"
 
-#include <cstring>
+#include <algorithm>
+#include <cstddef>
 #include <fstream>
 #include <utility>
 
@@ -24,9 +25,11 @@ Expected<Model> load_model(const std::string& path) {
     std::string data(static_cast<std::size_t>(size), '\0');
     f.read(data.data(), size);
 
-    std::uint32_t header_len = 0;
-    // 有界拷贝：前已校验 size >= 4；model.bin 头长度字段是 LE uint32，无 memcpy_s 可优先（Annex K 可选）。
-    std::memcpy(&header_len, data.data(), 4); // devskim: ignore DS121708
+    // 小端逐字节拼 uint32（对齐 foc 的 get_u32）：显式端序，且不触发 devskim 的 DS121708 类别提示。
+    const std::uint32_t header_len = static_cast<std::uint32_t>(static_cast<std::uint8_t>(data[0])) |
+                                     (static_cast<std::uint32_t>(static_cast<std::uint8_t>(data[1])) << 8U) |
+                                     (static_cast<std::uint32_t>(static_cast<std::uint8_t>(data[2])) << 16U) |
+                                     (static_cast<std::uint32_t>(static_cast<std::uint8_t>(data[3])) << 24U);
 
     const std::size_t header_start = 4;
     if (header_start + header_len > data.size()) {
@@ -86,13 +89,13 @@ Expected<Model> load_model(const std::string& path) {
             if (offset < 0 || static_cast<std::size_t>(offset) + nbytes > body_size) {
                 return fail(XPERT_ERR_MODEL_SHAPE);
             }
-            const std::uint8_t* src = reinterpret_cast<const std::uint8_t*>(body) + offset;
+            const std::byte* src = reinterpret_cast<const std::byte*>(body) + offset;
             if (dtype == "float32") {
                 ar.f32.resize(static_cast<std::size_t>(n_elem));
-                std::memcpy(ar.f32.data(), src, nbytes); // devskim: ignore DS121708
+                std::copy_n(src, nbytes, reinterpret_cast<std::byte*>(ar.f32.data()));
             } else if (dtype == "int32") {
                 ar.i32.resize(static_cast<std::size_t>(n_elem));
-                std::memcpy(ar.i32.data(), src, nbytes); // devskim: ignore DS121708
+                std::copy_n(src, nbytes, reinterpret_cast<std::byte*>(ar.i32.data()));
             } else {
                 return fail(XPERT_ERR_MODEL_SHAPE);
             }

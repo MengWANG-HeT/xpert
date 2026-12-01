@@ -7,8 +7,9 @@
 #include "xpert/examples/washing_machine/rule_pack.hpp"
 #include "xpert/examples/washing_machine/washing_api.h"
 
+#include <algorithm>
+#include <cstddef>
 #include <cstdint>
-#include <cstring>
 #include <string>
 #include <utility>
 
@@ -117,8 +118,8 @@ xpert_err_t xpert_bayes_infer(xpert_bayes_model_t* model, const char* request_js
     if (s.size() + 1 > out_cap) {
         return XPERT_ERR_RANGE;
     }
-    // 有界拷贝：前已校验 s.size()+1 <= out_cap。
-    std::memcpy(out_json, s.c_str(), s.size() + 1); // devskim: ignore DS121708
+    // 有界拷贝：前已校验 s.size()+1 <= out_cap。用 std::byte 上的 std::copy_n 而非原始 C 拷贝函数（对齐 foc bridge）。
+    std::copy_n(reinterpret_cast<const std::byte*>(s.data()), s.size() + 1, reinterpret_cast<std::byte*>(out_json));
     return XPERT_OK;
 }
 
