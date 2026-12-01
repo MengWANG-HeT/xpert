@@ -395,6 +395,8 @@ commit-base-versioning mechanism has been removed.)
 - MSVC has no coverage backend configured, so the test + coverage chain runs on `ubuntu-latest` and
   `macos-latest` only (`.github/workflows/full-test-automation.yml`). A Windows leg needs MSVC
   instrumentation first.
+- P7 simulation scripts (`behaviors.py` / `bayes_adapter.py` / `convergence.py` / `comparison.py` /
+  `figures.py`) and the remaining eight F2 domain packs plus P16 SiL/KAT are still to be delivered.
 
 ## License
 
