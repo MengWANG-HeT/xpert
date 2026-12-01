@@ -1,8 +1,11 @@
 #include <pybind11/pybind11.h>
 
+#include <cstdint>
+#include <limits>
 #include <string>
 
 #include "xpert/api/xpert_api.h"
+#include "xpert/examples/washing_machine/washing_api.h"
 
 namespace py = pybind11;
 
@@ -10,7 +13,7 @@ namespace {
 
 /** 贝叶斯模型句柄包装（绑定 C ABI）。 */
 class BayesModel {
-public:
+  public:
     explicit BayesModel(const std::string& path) {
         xpert_err_t err = XPERT_OK;
         handle_ = xpert_bayes_load_model(path.c_str(), &err);
@@ -44,22 +47,76 @@ public:
         }
     }
 
-private:
+  private:
     xpert_bayes_model_t* handle_ = nullptr;
 };
 
-}  // namespace
+/** 规则引擎薄封装：Python dict → C 结构体 → C ABI → Python dict。 */
+py::dict washing_evaluate(const py::dict& request) {
+    const py::list items = request["items"].cast<py::list>();
+    if (items.size() > XPERT_WASHING_MAX_ITEMS) {
+        throw std::runtime_error("item count exceeds XPERT_WASHING_MAX_ITEMS");
+    }
+
+    xpert_washing_request_t creq{};
+    creq.item_count = static_cast<uint32_t>(items.size());
+    for (std::size_t i = 0; i < items.size(); ++i) {
+        const py::dict it = items[i].cast<py::dict>();
+        xpert_washing_item_t& c = creq.items[i];
+        c.materials = it["materials"].cast<uint32_t>();
+        c.category = it["category"].cast<int32_t>();
+        const py::object weight = it["dry_weight_g"];
+        c.dry_weight_g = weight.is_none() ? std::numeric_limits<float>::quiet_NaN() : weight.cast<float>();
+        c.soil_level = it["soil_level"].cast<int32_t>();
+        c.lint_giver = it["lint_giver"].cast<int32_t>();
+        c.lint_taker = it["lint_taker"].cast<int32_t>();
+        c.constructions = it["constructions"].cast<uint32_t>();
+        c.bulk_or_fill = it["bulk_or_fill"].cast<int32_t>();
+        c.special_finish = it["special_finish"].cast<uint32_t>();
+        c.stain_type = it["stain_type"].cast<uint32_t>();
+    }
+    creq.color_strategy = request["color_strategy"].cast<int32_t>();
+    creq.color_group = request["color_group"].cast<int32_t>();
+
+    xpert_washing_result_t out{};
+    const int32_t err = xpert_washing_evaluate(&creq, &out);
+    if (err != XPERT_OK) {
+        throw std::runtime_error(std::string("washing_evaluate failed: ") +
+                                 xpert_err_str(static_cast<xpert_err_t>(err)));
+    }
+
+    py::dict result;
+    result["status"] = out.status;
+    result["program"] = out.program;
+    result["program_name"] = out.program_name ? std::string(out.program_name) : std::string{};
+    result["temperature_c"] = out.temperature_c;
+    result["spin_rpm"] = out.spin_rpm;
+    result["wash_duration_min"] = out.wash_duration_min;
+    result["rinse_count"] = out.rinse_count;
+    result["split_reasons"] = out.split_reasons;
+    result["retry_prompt"] = out.retry_prompt ? py::cast(std::string(out.retry_prompt)) : py::none();
+    result["reload_prompt"] = out.reload_prompt ? py::cast(std::string(out.reload_prompt)) : py::none();
+    return result;
+}
+
+} // namespace
 
 PYBIND11_MODULE(xpert_python, m) {
     m.doc() = "xpert expert-system framework (C ABI binding)";
 
     m.def("abi_version", &xpert_abi_version, "Return the compiled ABI version.");
     m.def("version_string", &xpert_version_string, "Return the library version string.");
-    m.def("err_str", &xpert_err_str, "Return the static description of an error code.");
+    // 用 int 入参避免 pybind11 把 C enum 当成严格类型（Python 侧直接传 0/1/2…）。
+    m.def(
+        "err_str", [](int err) { return xpert_err_str(static_cast<xpert_err_t>(err)); }, py::arg("err"),
+        "Return the static description of an error code.");
     m.attr("__version__") = xpert_version_string();
 
     py::class_<BayesModel>(m, "BayesModel", "Bayesian adaptive engine (load_model / infer / adapt).")
         .def(py::init<const std::string&>(), py::arg("path"))
         .def("infer", &BayesModel::infer, py::arg("request_json"))
         .def("adapt", &BayesModel::adapt, py::arg("feedback_json"));
+
+    m.def("washing_evaluate", &washing_evaluate, py::arg("request"),
+          "Deterministic washing rule engine: dict in → dict out (via C ABI).");
 }
