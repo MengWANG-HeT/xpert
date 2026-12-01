@@ -246,32 +246,39 @@ inline bool json_equal(const Json& a, const Json& b) {
     }
 }
 
-/** 确定性门判定。 */
+/** 确定性门判定（对齐 reference 的 split_path + not_in/== 语义）。 */
 inline bool eval_deterministic_gate(const Json& obs, const Json& gate) {
     const Json& pw = gate.at("positive_when");
     const std::string path = pw.at(0).get_string();
     const std::string op = pw.at(1).get_string();
     const Json& rhs = pw.at(2);
 
-    const Json* lhs = &obs;
-    std::string key = path;
+    // 点路径 "section.field"：只用 field 段在扁平 obs 顶层查找（reference split_path 后忽略 section）
     const std::size_t dot = path.find('.');
-    if (dot != std::string::npos) {
-        key = path.substr(0, dot);
-        if (!obs.contains(key)) {
+    const std::string field = (dot == std::string::npos) ? path : path.substr(dot + 1);
+
+    if (op == "not_in") {
+        // wrapper 对象：available != 1 或 value 在禁止列表里 → gate 关
+        if (!obs.contains(field)) {
             return false;
         }
-        lhs = &obs.at(key);
+        const Json& wrap = obs.at(field);
+        if (!wrap.is_object() || wrap.at("available").get_int() != 1) {
+            return false;
+        }
+        const Json& v = wrap.at("value");
+        for (const auto& x : rhs.arr) {
+            if (json_equal(v, x)) {
+                return false;  // 在禁止列表 → gate 关
+            }
+        }
+        return true;
     }
-    if (!lhs->contains(key)) {
-        return false;
-    }
-    const Json& actual = lhs->at(key);
     if (op == "==") {
-        return json_equal(actual, rhs);
-    }
-    if (op == "!=") {
-        return !json_equal(actual, rhs);
+        if (!obs.contains(field)) {
+            return false;
+        }
+        return json_equal(obs.at(field), rhs);
     }
     return false;
 }
