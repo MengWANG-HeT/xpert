@@ -1,0 +1,31 @@
+{
+  "id": "qemu-m3-an385",
+  "qemu": "qemu-system-arm",
+  "machine": "mps2-an385",
+  "cpu": "cortex-m3",
+  "load": "raw",
+  "exit": "semihost-sys-exit",
+  "timeout_s": 20,
+  "toolchain": {
+    "triplet": "arm-none-eabi"
+  },
+  "hardware_ref": [
+    "baremetal-cortex-m3"
+  ],
+  "ld": {
+    "flash": {
+      "origin": "0x00000000",
+      "length": "16K"
+    },
+    "ram": {
+      "origin": "0x20000000",
+      "length": "32K"
+    }
+  },
+  "chains": [
+    "smoke",
+    "link_probe",
+    "rule_k1"
+  ],
+  "notes": "mps2-an385 (Cortex-M3) resets from 0x00000000, same vector-table layout as an386. Raw bin must carry SP at word 0 and PC|1 at word 4."
+}

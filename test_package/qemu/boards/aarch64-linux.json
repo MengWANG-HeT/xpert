@@ -1,0 +1,16 @@
+{
+  "id": "qemu-aarch64-linux",
+  "mode": "userspace",
+  "qemu": "qemu-aarch64",
+  "timeout_s": 60,
+  "toolchain": {
+    "triplet": "aarch64-linux-gnu"
+  },
+  "hardware_ref": [
+    "arm64-linux-userspace"
+  ],
+  "chains": [
+    "bayes_k0"
+  ],
+  "notes": "User-mode emulation (qemu-aarch64) of a statically linked AArch64 Linux ELF built by gcc-aarch64-linux-gnu. No linker script, no loader, no semihosting: the hosted C runtime owns startup, so the freestanding path must stay off. Process exit status is the verdict, same as on the host."
+}
