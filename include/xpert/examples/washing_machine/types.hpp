@@ -9,7 +9,6 @@
  * @since 0.1
  */
 
-#include <cmath>
 #include <cstdint>
 
 #include "xpert/core/decision.hpp"

@@ -9,7 +9,6 @@
  * @since 0.1
  */
 
-#include <cmath>
 #include <cstdint>
 
 #include <etl/expected.h>
@@ -71,7 +70,16 @@ inline constexpr std::int16_t kMin58 = 58;
 inline constexpr std::int16_t kMin75 = 75;
 inline constexpr std::int16_t kMin85 = 85;
 inline constexpr std::int16_t kMin97 = 97;
+
+// FLT_MAX（freestanding 安全，避免 <cfloat>/<limits> 托管头）。仅用于有限性判断。
+inline constexpr float kFloatMax = 3.402823466e38F;
 } // namespace limits
+
+/** 有限性判断（freestanding 安全，等价 std::isfinite）：拒绝 NaN 与 ±Inf。 */
+inline bool is_finite(float x) noexcept {
+    // NaN 与任意值比较均为 false；±Inf 超出闭区间被拒绝；±FLT_MAX 在区间内被接受。
+    return x >= -limits::kFloatMax && x <= limits::kFloatMax;
+}
 
 // ---------------------------------------------------------------------------
 // 消息（五件套之一，静态字面量）
@@ -576,7 +584,7 @@ struct WashingRulePack {
 
     // --- 校验 ---
 
-    static bool weight_valid(float g) { return std::isfinite(g) && g > 0.0f; }
+    static bool weight_valid(float g) { return is_finite(g) && g > 0.0f; }
 
     static bool valid_category(GarmentCategory c) {
         return c >= GarmentCategory::Top && c <= GarmentCategory::OtherConfirm;
@@ -659,7 +667,7 @@ struct WashingRulePack {
 
         float total = 0.0f;
         for (std::uint8_t i = 0; i < req.item_count; ++i) {
-            if (std::isfinite(req.items[i].dry_weight_g)) {
+            if (is_finite(req.items[i].dry_weight_g)) {
                 total += req.items[i].dry_weight_g;
             }
         }
