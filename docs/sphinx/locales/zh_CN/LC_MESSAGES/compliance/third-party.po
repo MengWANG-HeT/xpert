@@ -1,0 +1,101 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 10:39+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/compliance/third-party.rst:2 cf31b4e9baf54dceb675e265b6071f0b
+msgid "第三方依赖"
+msgstr ""
+
+#: ../../source/compliance/third-party.rst:4 e7b45e96bc934bd5b68aa9d6f4624b70
+msgid "本页由 ``metadata.json`` + ``conandata.yml`` 派生（F1）。"
+msgstr ""
+
+#: ../../source/compliance/third-party.rst:6 897dcd598b8d4ba2893f894218dcd0f3
+msgid "运行时 / 构建依赖"
+msgstr ""
+
+#: ../../source/compliance/third-party.rst:9 91e919dde5834ed995a99b73f2ce4474
+msgid "依赖"
+msgstr ""
+
+#: ../../source/compliance/third-party.rst:10 5921c6e0f1e748a2beaee42350659fdb
+msgid "版本"
+msgstr ""
+
+#: ../../source/compliance/third-party.rst:11 65bd5e0a5ab54ae68e65d22a80964e85
+msgid "许可证"
+msgstr ""
+
+#: ../../source/compliance/third-party.rst:12 9d9110a5ee094638bce19e5941032186
+msgid "用途"
+msgstr ""
+
+#: ../../source/compliance/third-party.rst:13 924e486091ba488f936a6e6b3b4a2a68
+msgid "etl"
+msgstr ""
+
+#: ../../source/compliance/third-party.rst:14 987549c2a51846b487da15d387208234
+msgid "20.47.1"
+msgstr ""
+
+#: ../../source/compliance/third-party.rst:15 ea033b7a90d244a290a20f717c176a69
+msgid "MIT"
+msgstr ""
+
+#: ../../source/compliance/third-party.rst:16 eead538eff2041a7bbd03d384e3c1926
+msgid "唯一基础库（固定容量容器 / expected / span）"
+msgstr ""
+
+#: ../../source/compliance/third-party.rst:17 066af1537d2b458c89dffda75b91c461
+msgid "gtest"
+msgstr ""
+
+#: ../../source/compliance/third-party.rst:18 250b14de42214ee2a31fa1b97e66f7e2
+msgid "1.16.0"
+msgstr ""
+
+#: ../../source/compliance/third-party.rst:19
+#: ../../source/compliance/third-party.rst:23 5f3737adbf7c4fa6855e594e3009d931
+#: 7e702b39115f41d1969b3d6f219d879a
+msgid "BSD-3-Clause"
+msgstr ""
+
+#: ../../source/compliance/third-party.rst:20 fcc89439e87046b1bb114527aaa21bd8
+msgid "单元测试（infra，仅测试）"
+msgstr ""
+
+#: ../../source/compliance/third-party.rst:21 2ecca163a84e4e978b9687cc92851b57
+msgid "pybind11"
+msgstr ""
+
+#: ../../source/compliance/third-party.rst:22 c62468ceb5164ee2bbff5c672c83c957
+msgid "3.0.1"
+msgstr ""
+
+#: ../../source/compliance/third-party.rst:24 8c33818f7e45485d8f2484b6e3855e71
+msgid "Python 绑定（infra，可选）"
+msgstr ""
+
+#: ../../source/compliance/third-party.rst:26 2fc3ac24593049a192cf3a5de446b313
+msgid ""
+"说明：贝叶斯引擎的 model.bin JSON 头解析使用自包含的最小 JSON 解析器（零第三方依赖）， 以遵守脚手架 clang-tidy "
+"门禁（WarningsAsErrors）对 ``include/src`` 下第三方头文件的限制。"
+msgstr ""
+

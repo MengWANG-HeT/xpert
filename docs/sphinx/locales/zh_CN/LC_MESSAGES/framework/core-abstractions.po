@@ -1,0 +1,307 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 10:48+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/framework/core-abstractions.rst:2
+#: 5743c797f10d4594a71bf7376b6f42bf
+msgid "核心抽象：观测 → 决策 → 反馈自适应闭环"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:4
+#: db53950058534d2abd9137c73fad8319
+msgid ""
+"xpert 的一等公民是**贝叶斯自适应闭环** （观测 → 决策 → 反馈自适应），规则引擎是它的 「先验强度 → "
+"∞」的**行为等价**退化（结构独立）。观测与反馈的形态开放（人类输入 / 传感器读数等），框架不规定来源。"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:9
+#: 54f203eb89a747c69d8e9aeeaf60e7ef
+msgid "闭环五件套"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:11
+#: 747fedee173e4fc18dfec8bee7405123
+msgid "稳定 core 抽象"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:14
+#: e5f9bb1d966041d8aa63b690500f08af
+msgid "抽象"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:15
+#: 2d17b34ade0d4efd920bf3cd116f54ec
+msgid "头文件"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:16
+#: 18f7b2b8289142cab758864799b68bef
+msgid "职责"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:17
+#: 2336ad1094464d3dbe7948db0e86c968
+msgid "``Modal<T>``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:18
+#: c5ed250382f54eb3abeb2730eb4357a8
+msgid "``core/modality.hpp``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:19
+#: 93677689305246d6826ebfbc2420acdf
+msgid "三态模态值：``Observed``/``Unknown``/``NotApplicable``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:20
+#: 86c11b437a9541a5ab71b853cd325ad9
+msgid "``Observation``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:21
+#: 35dd075f61c54c789abd0ddf32780f00
+msgid "``core/observation.hpp``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:22
+#: b450390725a0410db1ea6d246620d602
+msgid "域级输入词表（``etl::vector``，固定容量、零堆）"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:23
+#: 8e5423df55ad46a5a526d5ee23ac298a
+msgid "``Decision``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:24
+#: e48de3b1c7f5407593cdb86fe02328c4
+msgid "``core/decision.hpp``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:25
+#: 50024e1f9242493eb6eeb7f6e8abc2c7
+msgid "域级输出词表偏赋值（``origin`` + ``certainty`` 双维度）"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:26
+#: 3c1f9631127d4a4aa30632a816b7ec53
+msgid "``Feedback``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:27
+#: c9f9dc39a2df411488360a403f3a0083
+msgid "``core/feedback.hpp``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:28
+#: 25237bcb31d442a7b42483e848b2b8fc
+msgid "反馈证据契约（``HumanSelection``/``SensorReading`` ）"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:29
+#: 699d0f3ff249453d937c5f7a318eb403
+msgid "``ExpertSystem``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:30
+#: 6d13e1d00ac643d7833b47a3c2441865
+msgid "``core/system.hpp``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:31
+#: 9b25066e86b34247939c8730bff67bb0
+msgid "单一接口（decide/adapt/export/import/manifest）"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:34
+#: 6b13b8f037ca49df83f4b9209e09fc58
+msgid "模态值 ``Modal<T>``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:36
+#: deb38ee76f8e4201bfe087a48db3ecd3
+msgid "人类输入与传感器读数都归一化到 ``Modal<T>``："
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:38
+#: c655fffeacc54667843a6ed01259c8bc
+msgid "``observed(v)`` —— 已观测，携带值。"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:39
+#: 841165c72bd84787b37a1e8da6002345
+msgid "``unknown()`` —— 未知，驱动保守分支。"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:40
+#: 26b700caf65e454ea6af3dc75c8f6aac
+msgid "``not_applicable()`` —— 不适用（与 ``Unknown`` 区分，例如「烘干温度」对空气洗不适用）。"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:42
+#: 0911c8dc718849c99792106706671a7e
+msgid ""
+"``Modal`` 的三态是决策保守性的根基：``Unknown`` → 保守回退，``NotApplicable`` → "
+"字段弃权（``Abstain`` ）。"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:46
+#: 2d9e29ff40514fc299db2bca3ef94c95
+msgid "观测 ``Observation``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:48
+#: 04fb075d924b4369a38e4f9812c180a8
+msgid ""
+"``Observation`` 携带域级输入词表的**全字段**，各引擎声明自己消费的子集 "
+"（required/optional/ignored）。字段是 ``规范名 → Modal<Value>`` 的映射，固定容量 "
+"``kMaxObservationFields = 64``，零堆。"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:53
+#: 08a525b124bf42448942cdb6040e1f6b
+msgid "决策 ``Decision`` 与双维度语义"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:55
+#: 5a3510712db94ea8b0a65d4d51107547
+msgid "``Decision`` 是域级输出词表上的**偏赋值** （每个字段一条 ``FieldValue`` ），两条正交维度："
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:57
+#: 04539f5036424a88b263e0e8d124d026
+msgid ""
+"**``origin``** （值从哪来）：``Supported`` （本引擎算出）/ ``Prior`` （域默认）/ "
+"``Unsupported`` （本引擎语义空间外）。"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:59
+#: 20e4aa73852b49e48d8e8b54d9f42632
+msgid ""
+"**``certainty``** （值多可信）：``Deterministic`` / ``Confident`` / ``Fallback``"
+" / ``Abstain``。"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:62
+#: 48a44fe9ceb84806beee5ec96c46b1bc
+msgid "二者正交（F3）：一个 ``Supported`` 值可以因证据薄弱而 ``Fallback``。"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:65
+#: 54c8d398afdf4fb4b9869a6ca63f0296
+msgid "反馈 ``Feedback``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:67
+#: d92ef8deb6b94b5c9ba1885be3db2626
+msgid "反馈由宿主**显式**触发 ``adapt(feedback)``，引擎不猜。证据形态开放："
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:69
+#: fdc04c7e276d4acfa7a045cafe758176
+msgid ""
+"``HumanSelection`` —— 用户选值（``user_value`` / ``recommended_value`` / "
+"``was_modified`` ）。"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:71
+#: beb6d973812542de9d5b95bc6bc9a11c
+msgid "``SensorReading`` —— 传感器读数（带不确定性，依似然族更新）。"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:73
+#: f41f793879024b34a01612749b7e03cc
+msgid "``was_modified`` 是确认偏置的可观测钩子：仅记「主动纠正」，不把「接受默认」当证据。"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:76
+#: 37129449e42f4e088f77c8767be66bba
+msgid "单一接口 ``ExpertSystem``"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:78
+#: 5c5c4ca4d07b4d689d57f925658a333c
+msgid "规则引擎与贝叶斯引擎都实现同一接口，外部不区分内部（D-05）："
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:88
+#: ac773fec152744acbe1c05f23da91fbf
+msgid ""
+"C++17 无 concept，用检测惯用法（``is_expert_system_v`` ）在编译期表达接口约束， 缺件由 "
+"``static_assert`` 报错（E1）。"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:92
+#: 1574b0d3e4364ff0801b75aad094b118
+msgid "错误通道与状态快照"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:94
+#: 9db96defd57340b3aaff4a2cf077e4ca
+msgid ""
+"**错误处理禁用 C++ 异常（G2）**：core 层可失败函数返回 ``etl::expected<T, xpert_err_t>``， "
+"不可失败函数返回裸值 + ``noexcept``。错误码五类（通用/模型/状态/反馈/角色，见 :doc:`api-surfaces`）。"
+msgstr ""
+
+#: ../../source/framework/core-abstractions.rst:97
+#: d3469bd3ba7c4bd3b158925ab6d25026
+msgid ""
+"**``StateBlob``**：``export/import`` 的序列化产物，只存数据 + ``schema_version``， "
+"破坏性变更才 +1（E7）。"
+msgstr ""
+
+#~ msgid ""
+#~ "xpert 的一等公民是**贝叶斯自适应闭环**（观测 → 决策 → "
+#~ "反馈自适应），规则引擎是它的 「先验强度 → "
+#~ "∞」的**行为等价**退化（结构独立）。观测与反馈的形态开放（人类输入 / 传感器读数等），框架不规定来源。"
+#~ msgstr ""
+
+#~ msgid "反馈证据契约（``HumanSelection``/``SensorReading``）"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "``Modal`` 的三态是决策保守性的根基：``Unknown`` → "
+#~ "保守回退，``NotApplicable`` → 字段弃权（``Abstain``）。"
+#~ msgstr ""
+
+#~ msgid "``Decision`` 是域级输出词表上的**偏赋值**（每个字段一条 ``FieldValue``），两条正交维度："
+#~ msgstr ""
+
+#~ msgid ""
+#~ "**``origin``**（值从哪来）：``Supported``（本引擎算出）/ ``Prior``（域默认）/ "
+#~ "``Unsupported``（本引擎语义空间外）。"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "**``certainty``**（值多可信）：``Deterministic`` / ``Confident``"
+#~ " / ``Fallback`` / ``Abstain``。"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "``HumanSelection`` —— 用户选值（``user_value`` / "
+#~ "``recommended_value`` / ``was_modified``）。"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "C++17 无 concept，用检测惯用法（``is_expert_system_v``）在编译期表达接口约束，"
+#~ " 缺件由 ``static_assert`` 报错（E1）。"
+#~ msgstr ""
+

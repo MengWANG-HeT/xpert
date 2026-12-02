@@ -1,0 +1,115 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 10:39+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/framework/methodology.rst:2 37a38d47889b40baa4da4e95bfd1f81d
+msgid "方法论发展历程"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:5 03079af5fcc24d2d8298e326c15db7b5
+msgid "确定性规则 → 贝叶斯自适应"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:7 1d05dc93b0b4476a83516541a500bfcc
+msgid "xpert 保留两种方法，体现「硬逻辑 → 智能方法」的演进："
+msgstr ""
+
+#: ../../source/framework/methodology.rst:9 5978425fa7bd429a80170879b10308a0
+msgid "**确定性规则引擎**：专家知识 if-else，判断稳定，但「死逻辑」不可自适应个体。"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:10 8fe3e2e8835d419a86b3c39cea3bc817
+msgid "**贝叶斯自适应引擎**：以专家知识为先验稳住基本盘，再用反馈更新后验实现自适应。"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:12 90185ec1b35b4b518b9cc9bd267c0004
+msgid "专家知识的两条注入路径："
+msgstr ""
+
+#: ../../source/framework/methodology.rst:14 fc7565ca97c94240b7b05e331ee193f0
+msgid "**规则**：直接编码为确定性 if-else（零堆，MCU）。"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:15 1f868ebf5d8e411f87626e309137d84e
+msgid "**先验**：编码为 informative prior，由单一旋钮 ``prior_strength`` 控制「信专家 vs 信数据」。"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:18 108c6322232f4465bf8d628487bf0f80
+msgid "``prior_strength`` 连续谱"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:20 e58aaa2740e341488e87daf2909a05dd
+msgid "``∞`` → 后验钉在专家推荐，行为等价规则引擎。"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:21 a2e93f7059434c8e83c0b80e61de4b04
+msgid "大值（如 50）→ 先信专家，需大量反馈才偏移。"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:22 4bfd57cdfe624fa096905f89d803df89
+msgid "``0`` → 均匀先验，完全信数据。"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:24 cf5b81fc65f8426782752924ff15f63e
+msgid "洗衣机作为「做得最完善的域」，在该方法演进中作为最佳示范引用（含确定性 vs 自适应行为对比）。"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:27 08a09dcc770e4bb2a6f28d672a32f0b3
+msgid "仿真验证（SiL）"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:29 c3ad7e85766f471cb8064e824097a5a6
+msgid ""
+"仿真主体为 C++ 交付物（经 ``xpert_python`` 调 C ABI），Python 参考实现只作正确性基准。 "
+"四张图分别验证：收敛性、双引擎并存、先验分布、确认偏置。"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:35 5fc7c3472e6845bab6793f39db7880c1
+msgid "贝叶斯自适应收敛曲线"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:35 f92a5d0c5304446c84bc6573c547b7d5
+msgid "贝叶斯引擎在反馈下后悔值单调下降、argmax 一致率上升（收敛性）。"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:40 5d94a52ed01441fb905e70144f02c061
+msgid "双引擎并存：规则引擎稳住基本盘，贝叶斯引擎自适应分化"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:40 3bc71a054f4444459a6908cda0db6012
+msgid "规则引擎确定性不漂移，贝叶斯引擎随反馈从先验漂移到用户偏好。"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:45 53c23aa885b847ce92ee7b4435b72eb2
+msgid "先验概率分布与推荐落点"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:45 eb64b1b8a94047678587048b87ce0c68
+msgid "棉上装装载下，水温 / 转速的先验概率分布与 argmax 推荐落点。"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:50 2a06bc59ddbc41b087c2ceb747bbe312
+msgid "确认偏置：仅记主动纠正 vs 连确认默认也记"
+msgstr ""
+
+#: ../../source/framework/methodology.rst:50 fa30b4d3d12043b5aaad9bfb9e120ec0
+msgid "接受默认会强化错误先验、拖慢收敛（确认偏置）。"
+msgstr ""
+
