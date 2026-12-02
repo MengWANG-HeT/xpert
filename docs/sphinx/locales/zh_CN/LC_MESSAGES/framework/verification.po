@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 13:35+0800\n"
+"POT-Creation-Date: 2026-12-02 15:15+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -81,75 +81,99 @@ msgstr ""
 "这些命令的前置条件各不相同。工具链、其他用例及贝叶斯测试所需模型文件见 ``test_package/qemu/README.md`` 和 "
 "``test_package/renode/README.md``。可复现运行不等于独立验证。"
 
-#: ../../source/framework/verification.rst:45 8aad3993d4ab4b85ae9d8c107215c16b
+#: ../../source/framework/verification.rst:45 54a0df859a1246c4bbe0aa1f5476f43a
+msgid "Native quality gates"
+msgstr "本地质量门禁"
+
+#: ../../source/framework/verification.rst:47 952ce2ca50d9471d9c8c4c19f71b8952
+msgid ""
+"The repository's own quality gates are runnable locally with the same "
+"script the CI uses:"
+msgstr "本仓库自有的质量门禁可用与 CI 相同的脚本在本地运行："
+
+#: ../../source/framework/verification.rst:61 48fabbf492a74060b9f448ac166d0404
+msgid ""
+"The ``tidy`` gate needs ``clang-tidy`` on ``PATH`` and the ETL headers "
+"exposed as ``ETL_INC`` (CI derives both from ``conandata.yml``). The CI "
+"runs clang-tidy 18; a local toolchain that ships only ``clang-tidy-17`` "
+"(or ``clang-tidy-18``) can be pointed at the gate by linking it to "
+"``clang-tidy``. The same ``.github/misc/.clang-tidy`` configuration "
+"drives every version."
+msgstr ""
+"``tidy`` 门禁需要 ``PATH`` 上有 ``clang-tidy``，并将 ETL 头文件以 "
+"``ETL_INC`` 暴露（CI 两者都从 ``conandata.yml`` 推导）。CI 运行 clang-tidy 18；"
+"本地工具链若只带有 ``clang-tidy-17``（或 ``clang-tidy-18``），可将其链接为 "
+"``clang-tidy`` 指向该门禁。所有版本共用同一份 ``.github/misc/.clang-tidy`` 配置。"
+
+#: ../../source/framework/verification.rst:68 8aad3993d4ab4b85ae9d8c107215c16b
 msgid "The four gaps money cannot buy"
 msgstr "钱买不到的四个缺口"
 
-#: ../../source/framework/verification.rst:47 fbf18be3cc9b4f51a6caf89f52d616c6
+#: ../../source/framework/verification.rst:70 fbf18be3cc9b4f51a6caf89f52d616c6
 msgid ""
 "Four things remain unverifiable by this project alone, no matter how many"
 " gates pass:"
 msgstr "无论通过多少门禁，以下四项仍无法仅凭本项目验证："
 
-#: ../../source/framework/verification.rst:50 cfb1385dc42b4b15b1610072799b5cf5
+#: ../../source/framework/verification.rst:73 cfb1385dc42b4b15b1610072799b5cf5
 msgid ""
 "**Independent verification & validation (IV&V)** — one person plus "
 "tooling produces reproducibility; it cannot produce independence."
 msgstr "**独立验证与确认（IV&V）** —— 一个人加工具只能做出可复现性，做不出独立性。"
 
-#: ../../source/framework/verification.rst:52 e43ef99b14af46e88ffba4954ad853cf
+#: ../../source/framework/verification.rst:75 e43ef99b14af46e88ffba4954ad853cf
 msgid ""
 "**Tool confidence** — the compiler, static analysers, coverage, and "
 "mutation tools are not themselves qualified."
 msgstr "**工具置信度** —— 编译器、静态分析器、覆盖率与变异工具本身未做资质认定。"
 
-#: ../../source/framework/verification.rst:54 1244c16f7d0c4e42b7984b8a7c1b3977
+#: ../../source/framework/verification.rst:77 1244c16f7d0c4e42b7984b8a7c1b3977
 msgid ""
 "**Hardware and field evidence** — no in-the-loop board and no real user "
 "data."
 msgstr "**硬件与现场证据** —— 无在环板卡、无真实用户数据。"
 
-#: ../../source/framework/verification.rst:56 b0fda77064fd4e7689c002baf8e8d323
+#: ../../source/framework/verification.rst:79 b0fda77064fd4e7689c002baf8e8d323
 msgid ""
 "**Knowledge-acquisition validity** — the rules come from a single source;"
 " no independent expert-consensus check (e.g. Cohen's κ) has been "
 "performed."
 msgstr "**知识获取有效性** —— 规则来自单一来源；尚未做独立专家共识校验（如 Cohen's κ）。"
 
-#: ../../source/framework/verification.rst:59 04e4ea1ad6304afc88702eca9f0e134c
+#: ../../source/framework/verification.rst:82 04e4ea1ad6304afc88702eca9f0e134c
 msgid ""
 "The fourth gap is specific to the expert-system genre and is the most "
 "important difference between this page and a control-library compliance "
 "page."
 msgstr "第四个缺口是专家系统体裁特有的，也是本页与控制器库合规页最重要的区别。"
 
-#: ../../source/framework/verification.rst:63 aa5026f5e8da4bf6a8b22d333a740428
+#: ../../source/framework/verification.rst:86 aa5026f5e8da4bf6a8b22d333a740428
 msgid "Claims this project does not make"
 msgstr "本项目不做的声明"
 
-#: ../../source/framework/verification.rst:65 a089a20352914719a3a71bf8af99f01a
+#: ../../source/framework/verification.rst:88 a089a20352914719a3a71bf8af99f01a
 msgid "xpert does **not** claim, and does not pretend to verify:"
 msgstr "xpert **不** 声称、也不假装验证："
 
-#: ../../source/framework/verification.rst:67 0df4120fee5b47be8e351179267b7e05
+#: ../../source/framework/verification.rst:90 0df4120fee5b47be8e351179267b7e05
 msgid "washing, sterilising, shrinkage, deformation, or no-damage outcomes;"
 msgstr "洗涤、杀菌、缩水、变形或无损效果；"
 
-#: ../../source/framework/verification.rst:68 d739aab5f80c4551b6a146531920be6c
+#: ../../source/framework/verification.rst:91 d739aab5f80c4551b6a146531920be6c
 msgid ""
 "that temperature or weight limits are enforced anywhere but the control "
 "layer;"
 msgstr "温度或重量限额在控制层之外任何地方被强制执行；"
 
-#: ../../source/framework/verification.rst:70 e57290d14bcb4a1395faee7a701db4ae
+#: ../../source/framework/verification.rst:93 e57290d14bcb4a1395faee7a701db4ae
 msgid "Class B, SIL, ASIL, PL, or any medical-device classification;"
 msgstr "Class B、SIL、ASIL、PL 或任何医疗器械分类；"
 
-#: ../../source/framework/verification.rst:71 bc4586936afd4e62bd7509215f3701da
+#: ../../source/framework/verification.rst:94 bc4586936afd4e62bd7509215f3701da
 msgid "\"AI-driven\" behaviour or automatic learning of user habits."
 msgstr "「AI 驱动」行为或自动学习用户习惯。"
 
-#: ../../source/framework/verification.rst:73 56ea02e78db9476a8fb4b82b4f8afa7b
+#: ../../source/framework/verification.rst:96 56ea02e78db9476a8fb4b82b4f8afa7b
 msgid ""
 "For the sentences the project *may* and *may not* say, per industry, see "
 "the compliance pages (:doc:`/compliance/third-party` today; the full "

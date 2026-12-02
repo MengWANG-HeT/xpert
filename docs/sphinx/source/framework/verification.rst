@@ -41,6 +41,29 @@ and ``test_package/renode/README.md`` for toolchains, additional cases and
 the model file required by the Bayesian tests. A reproducible run is not
 independent verification.
 
+Native quality gates
+--------------------
+
+The repository's own quality gates are runnable locally with the same script
+the CI uses:
+
+.. code-block:: text
+
+   # clang-format (WarningsAsErrors, .h routes to C and .hpp to C++)
+   python3 .github/misc/gates.py format
+
+   # clang-tidy (WarningsAsErrors over include/ and src/)
+   python3 .github/misc/gates.py tidy
+
+   # include-guard layering
+   python3 .github/misc/gates.py guard
+
+The ``tidy`` gate needs ``clang-tidy`` on ``PATH`` and the ETL headers
+exposed as ``ETL_INC`` (CI derives both from ``conandata.yml``). The CI runs
+clang-tidy 18; a local toolchain that ships only ``clang-tidy-17`` (or
+``clang-tidy-18``) can be pointed at the gate by linking it to ``clang-tidy``.
+The same ``.github/misc/.clang-tidy`` configuration drives every version.
+
 The four gaps money cannot buy
 ------------------------------
 
