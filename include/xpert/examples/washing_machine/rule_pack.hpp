@@ -731,6 +731,24 @@ struct WashingRulePack {
         return n;
     }
 
+    // 标准 / 阈值 / 能力 / 溯源（单一事实源，§7.5.5）；均为静态字面量。
+    static constexpr StandardRef kStandards[] = {
+        {"iec60730-1:2022", "IEC 60730-1:2022 Annex H (software classification)"},
+        {"iec60335-1", "IEC 60335-1 (household appliance safety)"},
+    };
+    static constexpr ThresholdDecl kThresholds[] = {
+        {"total_dry_weight_limit_g", "Safety", false},  // 9000 g
+        {"load_tier_boundary_g", "Engineering", false}, // 3000 / 6000
+        {"soil_index_boundary", "Preference", true},    // 30 / 70（可学）
+    };
+    static constexpr ClaimDecl kClaims[] = {
+        {"rule parity >= 61172", "test_package/resources/parity_cases.sample.csv", "反向规则变异必须被 parity 捕获"},
+        {"bayes golden KAT", "test_package/resources/kat/bayes_kat/", "黄金样例逐值一致"},
+    };
+    static constexpr SourceRef kSources[] = {
+        {"washing_machine_expert", "model_knowledge", "washing rule reference (Python)", "", "", "", "", "high"},
+    };
+
     static PackManifest manifest() {
         PackManifest m;
         m.id = "washing_machine";
@@ -738,6 +756,10 @@ struct WashingRulePack {
         m.safety_class = SafetyClass::ClassA;
         m.fidelity = Fidelity::Frozen;
         m.validity = ModelValidity::Reference;
+        m.thresholds = etl::span<const ThresholdDecl>(kThresholds);
+        m.claims = etl::span<const ClaimDecl>(kClaims);
+        m.standards = etl::span<const StandardRef>(kStandards);
+        m.sources = etl::span<const SourceRef>(kSources);
         return m;
     }
 

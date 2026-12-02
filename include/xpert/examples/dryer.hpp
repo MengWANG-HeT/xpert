@@ -16,6 +16,19 @@
 
 namespace xpert::examples::dryer {
 
+// 标准 / 能力 / 溯源（F2 域单一事实源，§7.5.5）。烘干机为 F2：无 vendor manual，
+// 溯源为 assumption（保守回退语义）。
+inline constexpr StandardRef kDryerStandards[] = {
+    {"iec60730-1:2022", "IEC 60730-1:2022 Annex H (software classification)"},
+    {"iec60335-2-11", "IEC 60335-2-11 (tumble dryers)"},
+};
+inline constexpr ClaimDecl kDryerClaims[] = {
+    {"conservative fallback", "test_package/test/unit/f2_conformance_test.cpp", "Unknown 必须回退最安全输出"},
+};
+inline constexpr SourceRef kDryerSources[] = {
+    {"dryer_assumption", "model_knowledge", "conservative-fallback schema (F2)", "", "", "", "", "low"},
+};
+
 /** 烘干温度档（保守：低温）。 */
 enum class DryTemperature : std::uint8_t { Low = 50, Medium = 60, High = 70 };
 
@@ -55,6 +68,9 @@ struct DryerRulePack {
         m.safety_class = SafetyClass::ClassA;
         m.fidelity = Fidelity::Skeleton;
         m.validity = ModelValidity::Unverified;
+        m.claims = etl::span<const ClaimDecl>(kDryerClaims);
+        m.standards = etl::span<const StandardRef>(kDryerStandards);
+        m.sources = etl::span<const SourceRef>(kDryerSources);
         return m;
     }
 };
@@ -76,6 +92,9 @@ struct DryerBayesPack {
         m.safety_class = SafetyClass::ClassA;
         m.fidelity = Fidelity::Skeleton;
         m.validity = ModelValidity::Unverified;
+        m.claims = etl::span<const ClaimDecl>(kDryerClaims);
+        m.standards = etl::span<const StandardRef>(kDryerStandards);
+        m.sources = etl::span<const SourceRef>(kDryerSources);
         return m;
     }
 };

@@ -50,6 +50,11 @@ xpert_err_t xpert_bayes_export(xpert_bayes_model_t *model, char *out_buf, uint32
 /** 从 model.bin 格式字节流恢复后验（掉电恢复）。 */
 xpert_err_t xpert_bayes_import(xpert_bayes_model_t *model, const char *data, uint32_t data_len);
 
+/* ---- 域包 manifest C ABI（合规页单一事实源，§7.5.5） ---- */
+
+/** 序列化域包 manifest → JSON（out_json 需预留 out_cap 字节，含结尾 '\0'）。 */
+xpert_err_t xpert_pack_manifest_json(const char *pack_id, char *out_json, uint32_t out_cap);
+
 #ifdef __cplusplus
 }
 #endif

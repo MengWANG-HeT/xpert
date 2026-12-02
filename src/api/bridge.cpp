@@ -4,12 +4,16 @@
 #include "xpert/engine/bayes/infer.hpp"
 #include "xpert/engine/bayes/model.hpp"
 #include "xpert/engine/bayes/update.hpp"
+#include "xpert/examples/dryer.hpp"
 #include "xpert/examples/washing_machine/rule_pack.hpp"
 #include "xpert/examples/washing_machine/washing_api.h"
+#include "xpert/pack/manifest.hpp"
+#include "xpert/pack/manifest_json.hpp"
 
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <string>
 #include <utility>
 
@@ -183,6 +187,29 @@ xpert_err_t xpert_bayes_import(xpert_bayes_model_t* model, const char* data, uin
         return restored.error();
     }
     *reinterpret_cast<xpert::bayes::Model*>(model) = std::move(restored.value());
+    return XPERT_OK;
+}
+
+/* ---- 域包 manifest C ABI（合规页单一事实源，§7.5.5） ---- */
+
+xpert_err_t xpert_pack_manifest_json(const char* pack_id, char* out_json, uint32_t out_cap) {
+    if (pack_id == nullptr || out_json == nullptr) {
+        return XPERT_ERR_NULL;
+    }
+    xpert::PackManifest m;
+    if (std::strcmp(pack_id, "washing_machine") == 0) {
+        m = WashingRulePack::manifest();
+    } else if (std::strcmp(pack_id, "dryer") == 0) {
+        m = xpert::examples::dryer::DryerRulePack::manifest();
+    } else {
+        return XPERT_ERR_RANGE;
+    }
+    const std::string j = xpert::manifest_to_json(m);
+    if (j.size() + 1 > out_cap) {
+        return XPERT_ERR_RANGE;
+    }
+    std::copy(j.begin(), j.end(), out_json);
+    out_json[j.size()] = '\0';
     return XPERT_OK;
 }
 
