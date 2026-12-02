@@ -1,0 +1,186 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 16:46+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/compliance/evidence.rst:2 a3876a8af841464ba61b8114ded2a62c
+msgid "Evidence levels and the four gaps"
+msgstr "证据级别与四个缺口"
+
+#: ../../source/compliance/evidence.rst:4 d006effebafb46ec8bb3108cdd4de563
+msgid ""
+"This page is the **evidence half** of the claim: the four evidence levels"
+" that every public capability is anchored to, and the four gaps that no "
+"amount of tooling in this repository can close. It answers one question "
+"honestly: which sentences are backed by which evidence, and which "
+"sentences no tooling can back yet."
+msgstr "本页是声明的**证据侧**：每项对外能力所锚定的四级证据，以及本仓库再多工具也无法弥合的四个缺口。它诚实地回答一个问题：哪些句子有哪种证据支撑，哪些句子目前没有任何工具能支撑。"
+
+#: ../../source/compliance/evidence.rst:11 89cc9ad876f5435d81d0a5ff895af4cb
+msgid "The four evidence levels (E1–E4)"
+msgstr "四级证据（E1–E4）"
+
+#: ../../source/compliance/evidence.rst:13 fcfb3b2f7e224bd4ab8125d032686c05
+msgid ""
+"Because xpert is ported from a verified Python reference rather than from"
+" a physical model, its evidence model is \"differential equivalence "
+"against that reference\" (E1–E4), not the L1–L4 ladder of a control "
+"library."
+msgstr ""
+"因为 xpert 从已验证的 Python "
+"参考实现移植而来、而非从物理模型而来，其证据模型是「与该参考实现的差分等价」（E1–E4），而非控制库的 L1–L4 阶梯。"
+
+#: ../../source/compliance/evidence.rst:21 6bad19b7bcf442718f680328e14a23dd
+msgid "Level"
+msgstr "级别"
+
+#: ../../source/compliance/evidence.rst:22 da03e622ee5c46c393045c12dc2548ae
+msgid "Question it answers"
+msgstr "它回答的问题"
+
+#: ../../source/compliance/evidence.rst:23 0577424a811f4390a3cf5a13a7b7e7a2
+msgid "Form of evidence"
+msgstr "证据形式"
+
+#: ../../source/compliance/evidence.rst:24 3a6ccd98e75b46109af0ce7938fbc2a2
+msgid "This project's tools"
+msgstr "本项目的工具"
+
+#: ../../source/compliance/evidence.rst:25 accea203253e4091a1e55de1606fd256
+msgid "**E1 constructive**"
+msgstr "**E1 构造性**"
+
+#: ../../source/compliance/evidence.rst:26 aee7860cc9e447ef855c6129afa7f7af
+msgid "Can it be written wrong?"
+msgstr "会不会写错？"
+
+#: ../../source/compliance/evidence.rst:27 4498423076564c5ea5be4f4860d69f8e
+msgid "violated → compile / gate failure"
+msgstr "违反 → 编译/门禁失败"
+
+#: ../../source/compliance/evidence.rst:28 c3cc3fe7d047429fa065ab5b9f0fb1a9
+msgid ""
+"strong types, ``static_assert``, negative-compile probes, no-heap / no-"
+"exception gates"
+msgstr "强类型、``static_assert``、负向编译探针、无堆/无异常门"
+
+#: ../../source/compliance/evidence.rst:30 53d6022ec0f44fd8a0e7b112eaabfea2
+msgid "**E2 spec-conformance**"
+msgstr "**E2 规格一致**"
+
+#: ../../source/compliance/evidence.rst:31 45d86c656029492e8de254ac55dd139a
+msgid "Does it match the spec / reference line by line?"
+msgstr "是否与规格/参考实现逐行一致？"
+
+#: ../../source/compliance/evidence.rst:32 94b40c9362914efc9b4e16905b5dab2d
+msgid "line-by-line diff + rule-base completeness + differential equivalence"
+msgstr "逐行对比 + 规则基完整性 + 差分等价"
+
+#: ../../source/compliance/evidence.rst:33 f751bfb32a204ec1ac518fa48da5bf5a
+msgid ""
+"golden vectors (≥61,172), decision-table completeness, rule mutation, "
+"Bayesian differential equivalence / golden samples"
+msgstr "黄金向量（≥61,172）、决策表完备性、规则变异、贝叶斯差分等价/黄金样例"
+
+#: ../../source/compliance/evidence.rst:35 ef4ff9fb3e4c4d3a91763bb33c6714ba
+msgid "**E3 uncertainty & boundary**"
+msgstr "**E3 不确定与边界**"
+
+#: ../../source/compliance/evidence.rst:36 b397cfbe12eb4d84bc84cf1083ebf849
+msgid "Do unknown / contradictory / out-of-range converge to defined behaviour?"
+msgstr "未知/矛盾/超限是否收敛到已定义行为？"
+
+#: ../../source/compliance/evidence.rst:37 935e318737ff47e9b1b9bfbc00e5af16
+msgid "modal matrix + boundary + property"
+msgstr "模态矩阵 + 边界 + 属性"
+
+#: ../../source/compliance/evidence.rst:38 fd7a104882be4f7abfe7193ea537270b
+msgid ""
+"``Unknown``/``NotApplicable`` matrix, boundaries, over-limit, fuzz, "
+"posterior convergence / clamping / rollback, confirmation-bias observable"
+msgstr "``Unknown``/``NotApplicable`` 矩阵、边界值、超限、fuzz、后验收敛/限幅/回滚、确认偏置可观测"
+
+#: ../../source/compliance/evidence.rst:40 66fcb9aa5e8845148748f2c1ac98347e
+msgid "**E4 run-time & human**"
+msgstr "**E4 运行与人类**"
+
+#: ../../source/compliance/evidence.rst:41 65f104aa7b684720a30a1e1e12087d84
+msgid "Is it usable in the field?"
+msgstr "现场是否可用？"
+
+#: ../../source/compliance/evidence.rst:42 6e54b08615ef42e78475fe47d63a392e
+msgid "statistics and experience"
+msgstr "统计与体验"
+
+#: ../../source/compliance/evidence.rst:43 461c2773c1584c8aa1e5ac2ebb113701
+msgid "acceptance / override rate, explanation adequacy, latency and RAM/ROM"
+msgstr "采纳率/覆写率、解释充分性、时延与 RAM/ROM"
+
+#: ../../source/compliance/evidence.rst:45 871487ba33d74610a13562fd0a14fbec
+msgid ""
+"Three disciplines from the reference project are kept unchanged: a "
+"criterion is written **before** it is measured, every claim names its "
+"**falsifier** (what result would overturn it), and the project states "
+"**what it does not claim**."
+msgstr ""
+"沿用参考项目的三条纪律不变：判据**先于**测量写入，每条声明都写明其 "
+"**falsifier** （什么结果会推翻它），并写明项目**不声明什么**。"
+
+#: ../../source/compliance/evidence.rst:50 f089b50ceec44c3f87a5e389e87d1193
+msgid "The four gaps money cannot buy"
+msgstr "钱买不到的四个缺口"
+
+#: ../../source/compliance/evidence.rst:52 4c11b8ab717841958febc0c266e11fc2
+msgid ""
+"Four things remain unverifiable by this project alone, no matter how many"
+" gates pass:"
+msgstr "以下四项单靠本项目无法验证，无论多少道门禁通过："
+
+#: ../../source/compliance/evidence.rst:55 37198f07e0584c328311dd216b951be4
+msgid ""
+"**Independent verification & validation (IV&V)** — one person plus "
+"tooling produces reproducibility; it cannot produce independence."
+msgstr "**独立验证与确认（IV&V）**——一个人加工具只能产出可复现性，无法产出独立性。"
+
+#: ../../source/compliance/evidence.rst:57 3afab39343b644ba9dfb5759bfccbe3e
+msgid ""
+"**Tool confidence** — the compiler, static analysers, coverage, and "
+"mutation tools are not themselves qualified."
+msgstr "**工具置信度**——编译器、静态分析器、覆盖率与变异工具本身未做资质认定。"
+
+#: ../../source/compliance/evidence.rst:59 72aee2e2c5cd4faa8ddc519dfc585b4f
+msgid ""
+"**Hardware and field evidence** — no in-the-loop board and no real user "
+"data."
+msgstr "**硬件与现场证据**——无在环板卡，无真实用户数据。"
+
+#: ../../source/compliance/evidence.rst:60 03c6d866a7f348d296999417b70ab2c4
+msgid ""
+"**Knowledge-acquisition validity** — the rules come from a single source;"
+" no independent expert-consensus check (e.g. Cohen's κ) has been "
+"performed."
+msgstr "**知识获取有效性**——规则来自单一来源，尚未做独立专家共识校验（如 Cohen's κ）。"
+
+#: ../../source/compliance/evidence.rst:63 ff379a5c382d4ba8accafbf56f24ff14
+msgid ""
+"The fourth gap is specific to the expert-system genre and is the most "
+"important difference between this page and a control-library compliance "
+"page."
+msgstr "第四个缺口是专家系统体裁特有的，也是本页与控制库合规页最重要的区别。"
+

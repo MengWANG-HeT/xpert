@@ -78,4 +78,4 @@ Contents
    :numbered: 2
 
    framework/verification
-   compliance/third-party
+   compliance/index

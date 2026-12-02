@@ -1,0 +1,326 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 16:46+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/compliance/industries.rst:2 9955a7e5380d4d35a84a012444e44c40
+msgid "By industry"
+msgstr "按行业"
+
+#: ../../source/compliance/industries.rst:4 c1ebf310e92442c6b7283f8035f8ef8b
+msgid ""
+"Eight industries, eight cards, the same six questions in the same order: "
+"what the customer asks, what they actually read, what can be given today,"
+" what is missing, what may be said, and what may not. The order is the "
+"order the questions arrive in, which is why the answer to \"can you do my"
+" industry\" is on the fifth line and not the first."
+msgstr "八个行业、八张卡，六个问题顺序不变：客户问什么、实际核对什么、今天能给什么、缺什么、可以说、不能说。顺序即问题到来的顺序，所以「你们能做我的行业吗」的答案在第五行而不在第一行。"
+
+#: ../../source/compliance/industries.rst:10 fcc1960d2d6746e8be078d17517f6d83
+msgid ""
+"The standard numbers below carry the edition that was checked. Where an "
+"edition is named, it is the current one at the time of writing."
+msgstr "下列标准号均带已核对的版本；凡注明版本的，均为写作时的现行版本。"
+
+#: ../../source/compliance/industries.rst:14 e236711386954cf0a40a582fe2c7add2
+msgid "Appliance — IEC 60730-1:2022 Annex H / IEC 60335-1"
+msgstr "家电 — IEC 60730-1:2022 Annex H / IEC 60335-1"
+
+#: ../../source/compliance/industries.rst:16 07932b1b83bc4b02b69fafca8130275f
+msgid "**Asked:** \"Which Class B self-tests are implemented?\""
+msgstr "**Asked：** 「实现了哪些 Class B 自检？」"
+
+#: ../../source/compliance/industries.rst:18 3860c22f63f34c93a3a660bd9523a546
+msgid ""
+"**They read:** the Annex H self-test list, the periodic call site, and "
+"where the temperature / weight limits are enforced."
+msgstr "**They read：** Annex H 自检清单、周期调用点，以及温度/重量限额在哪里被强制。"
+
+#: ../../source/compliance/industries.rst:21 ac9f542281a340208758f406b54227c9
+msgid ""
+"**Today:** the recommender declares Class A; the limits are suggestions "
+"and are enforced in a control layer; E1/E2 evidence covers the rules and "
+"thresholds."
+msgstr "**Today：** 推荐器声明为 Class A；限额仅是建议，并在控制层强制；E1/E2 证据覆盖规则与阈值。"
+
+#: ../../source/compliance/industries.rst:24 41176a9846b74db3a3b7b280965bf463
+msgid "**Missing:** Class B self-tests, hardware evidence, and independent V&V."
+msgstr "**Missing：** Class B 自检、硬件证据、独立 V&V。"
+
+#: ../../source/compliance/industries.rst:26 7bba4c2399e64a988d676af6ec653010
+msgid ""
+"**May say:** \"the recommender is a Class A software item; temperature "
+"and weight limits must be enforced in the control layer, and this library"
+" supplies the recommendation and the trace.\""
+msgstr "**May say：** 「推荐器是 Class A 软件项；温度与重量限额必须在控制层强制，本库提供建议与追溯。」"
+
+#: ../../source/compliance/industries.rst:30 b96eb7986fe841a5acde8e43dec97c3b
+msgid "**May not say:** \"supports Class B\", \"meets IEC 60730\"."
+msgstr "**May not say：** 「支持 Class B」「满足 IEC 60730」。"
+
+#: ../../source/compliance/industries.rst:33 e242c281165d4a28987cf8724a681da2
+msgid "Industrial — IEC 61508-3:2010"
+msgstr "工业 — IEC 61508-3:2010"
+
+#: ../../source/compliance/industries.rst:35 f0577daf2b8048f4a51ec87a94b994e0
+msgid "**Asked:** \"Which SIL, and how is the technique table filled in?\""
+msgstr "**Asked：** 「哪个 SIL？技术表怎么填？」"
+
+#: ../../source/compliance/industries.rst:37 0e1c8e56678040f59b5731221c6b0b5c
+msgid ""
+"**They read:** the HR / R / NR ratings in the technique tables, and "
+"structural coverage evidence."
+msgstr "**They read：** 技术表中的 HR / R / NR 评级，以及结构覆盖证据。"
+
+#: ../../source/compliance/industries.rst:40 0e90d2d483d241c7a838379f203b9a6b
+msgid ""
+"**Today:** a per-decision coverage gate and a mutation baseline exist "
+"(the rule-base V&V checker and mutation driver)."
+msgstr "**Today：** 存在每决策覆盖率门禁与变异基线（规则基 V&V 检查器与变异驱动）。"
+
+#: ../../source/compliance/industries.rst:43 9ba5c1eb4e0b4caeb04cfc2dffe60609
+msgid ""
+"**Missing:** the row-by-row mapping from the technique tables to this "
+"repository's gates."
+msgstr "**Missing：** 技术表逐行映射到本仓库门禁。"
+
+#: ../../source/compliance/industries.rst:46 9631c81afc074705813f73b57f145746
+msgid ""
+"**May say:** \"organised by the IEC 61508-3 technique tables (no SIL "
+"claimed); coverage and mutation evidence are provided.\""
+msgstr "**May say：** 「按 IEC 61508-3 技术表组织（不声称 SIL）；提供覆盖率与变异证据。」"
+
+#: ../../source/compliance/industries.rst:49 e7656fb1b72d4f6581c9704e726952a0
+msgid "**May not say:** any SIL 1–3; \"conforms to IEC 61508\"."
+msgstr "**May not say：** 任何 SIL 1–3；「符合 IEC 61508」。"
+
+#: ../../source/compliance/industries.rst:52 869d69182a644e1a8091e8dbc04ec52d
+msgid "Automotive — ISO 26262"
+msgstr "汽车 — ISO 26262"
+
+#: ../../source/compliance/industries.rst:54 a6d64be016af4655960ed7c9fc9193e6
+msgid "**Asked:** \"Do you conform to ISO 26262, and at which ASIL?\""
+msgstr "**Asked：** 「你们符合 ISO 26262 吗？达到哪个 ASIL？」"
+
+#: ../../source/compliance/industries.rst:56 b070e38829994d33908c5a102fac1706
+msgid ""
+"**They read:** the SEooC delivery package, the safety-requirement trace, "
+"and the failure analysis."
+msgstr "**They read：** SEooC 交付包、安全需求追溯、失效分析。"
+
+#: ../../source/compliance/industries.rst:59 b4cdba067bdc47c8b70381b77313a936
+msgid ""
+"**Today:** the delivery follows the SEooC *shape* (assumed context plus "
+"an explicit boundary declaration)."
+msgstr "**Today：** 交付遵循 SEooC *形状* （假设上下文 + 显式边界声明）。"
+
+#: ../../source/compliance/industries.rst:62 0878beeeb6bf4cf9888293374d92f0c7
+msgid ""
+"**Missing:** an independent failure analysis and the ASIL-decomposition "
+"mapping."
+msgstr "**Missing：** 独立失效分析与 ASIL 分解映射。"
+
+#: ../../source/compliance/industries.rst:64 13f261fad9ca444ea33a098a830af5d2
+msgid "**May say:** \"delivered in SEooC shape (no ASIL claimed).\""
+msgstr "**May say：** 「按 SEooC 形状交付（不声称 ASIL）。」"
+
+#: ../../source/compliance/industries.rst:66 ea183cc860a94087a61f0f72a2fae938
+msgid "**May not say:** \"conforms to ISO 26262\"; any ASIL."
+msgstr "**May not say：** 「符合 ISO 26262」；任何 ASIL。"
+
+#: ../../source/compliance/industries.rst:69 a36255860977494ebf3d40bf6ae891d3
+msgid "Machinery — ISO 13849-1:2023"
+msgstr "机械 — ISO 13849-1:2023"
+
+#: ../../source/compliance/industries.rst:71 220025f3bd204cda8aee6bbf2458b98b
+msgid "**Asked:** \"Can you reach PL d?\""
+msgstr "**Asked：** 「能达到 PL d 吗？」"
+
+#: ../../source/compliance/industries.rst:73 cf2cf65c5aed4b69b504ede81688ea12
+msgid ""
+"**They read:** the architecture category, MTTFd, diagnostic coverage, "
+"common-cause failure, and the calculation that combines them."
+msgstr "**They read：** 架构类别、MTTFd、诊断覆盖率、共因失效，以及将它们组合起来的计算。"
+
+#: ../../source/compliance/industries.rst:76 897eb5c4ad2c41f281ea5696fe846f89
+msgid ""
+"**Today:** nothing, and that is the answer. This library has no gate "
+"authority, no safety input and no two-channel architecture, so every "
+"input the performance-level argument needs lives with somebody else."
+msgstr "**Today：** 没有，这就是答案。本库没有门授权、没有安全输入、没有双通道架构，性能等级论证所需的每一项输入都在别人那里。"
+
+#: ../../source/compliance/industries.rst:80 e9ef81f96832481f9cf2b15869d5fb11
+msgid ""
+"**Missing:** nothing. A PL argument for the machine is the integrator's "
+"safety function."
+msgstr "**Missing：** 无。机器的 PL 论证是集成商的安全功能。"
+
+#: ../../source/compliance/industries.rst:83 946d6f3569e64ab08368d1ad53ec2f7f
+msgid ""
+"**May say:** \"the safety function of the machine belongs to the "
+"integrator; this library supplies its own evidence and takes no part in "
+"the PL calculation.\""
+msgstr "**May say：** 「机器的安全功能属于集成商；本库提供自身证据，不参与 PL 计算。」"
+
+#: ../../source/compliance/industries.rst:86 517972b4b163410db00aeb7d685153c1
+msgid "**May not say:** \"reaches PL …\", \"participates in the PL calculation\"."
+msgstr "**May not say：** 「达到 PL …」「参与 PL 计算」。"
+
+#: ../../source/compliance/industries.rst:89 96cb018ec0bf40eba9a025d33a9fc2f5
+msgid "Medical — IEC 62304:2006+A1:2015"
+msgstr "医疗 — IEC 62304:2006+A1:2015"
+
+#: ../../source/compliance/industries.rst:91 a5285aaab954418baa19602bdd0cd80f
+msgid "**Asked:** \"Which software safety class, and is this a medical device?\""
+msgstr "**Asked：** 「哪个软件安全类别？这是医疗器械吗？」"
+
+#: ../../source/compliance/industries.rst:93 4c12ed6f05bd40a1bd801528f59d946c
+msgid ""
+"**They read:** the software safety class, the risk classification, and "
+"the documentation trace."
+msgstr "**They read：** 软件安全类别、风险分级、文档追溯。"
+
+#: ../../source/compliance/industries.rst:96 a3c0bb4be01a44a7b9d5eb02119b225e
+msgid ""
+"**Today:** no class is declared; the triage example is explicitly "
+"labelled as non-medical."
+msgstr "**Today：** 不声明类别；分诊示例明确标注为非医疗。"
+
+#: ../../source/compliance/industries.rst:99 8de3b51821c2459688501f5787a3cf36
+msgid ""
+"**Missing:** risk classification and medical-grade documentation "
+"traceability."
+msgstr "**Missing：** 风险分级与医疗级文档追溯。"
+
+#: ../../source/compliance/industries.rst:101 80ce405332d2459fb86b03724785b806
+msgid ""
+"**May say:** \"not a medical device; the triage example is explicitly "
+"non-medical.\""
+msgstr "**May say：** 「不是医疗器械；分诊示例明确非医疗。」"
+
+#: ../../source/compliance/industries.rst:104 6b4e3ac4960246eda165e78018671ea1
+msgid "**May not say:** \"a medical device\", \"meets IEC 62304 class …\"."
+msgstr "**May not say：** 「医疗器械」「满足 IEC 62304 类别 …」。"
+
+#: ../../source/compliance/industries.rst:107 59beff13edd84d07b837c908567c48c9
+msgid "Railway — EN 50716:2023"
+msgstr "轨道 — EN 50716:2023"
+
+#: ../../source/compliance/industries.rst:109 dbe9dbee18524aa587ca3ac6c18407e4
+msgid "**Asked:** \"Is this SIL-approved for railway?\""
+msgstr "**Asked：** 「这是通过铁路 SIL 认证的吗？」"
+
+#: ../../source/compliance/industries.rst:111 ca86116688444072ad91d51fc908d07b
+msgid "**They read:** independence evidence and a safety case."
+msgstr "**They read：** 独立性证据与安全案例。"
+
+#: ../../source/compliance/industries.rst:113 6d1f53340a8947ccb367b87a0e45ca94
+msgid ""
+"**Today:** reproducibility only — same input gives the same output, and "
+"every gate is re-runnable."
+msgstr "**Today：** 仅可复现性——同输入得同输出，且每道门禁均可重跑。"
+
+#: ../../source/compliance/industries.rst:116 45f8496f673842b0be3c965dd3564cc8
+msgid "**Missing:** an independence assessment and a railway safety case."
+msgstr "**Missing：** 独立性评估与铁路安全案例。"
+
+#: ../../source/compliance/industries.rst:118 e5128c4acfb24fbfb17e983856726010
+msgid "**May say:** \"provides reproducible evidence (no independence claimed).\""
+msgstr "**May say：** 「提供可复现证据（不声称独立性）。」"
+
+#: ../../source/compliance/industries.rst:120 c36b44e8d77e4e769b4065f23bd1b7ac
+msgid "**May not say:** \"SIL-approved for railway\", \"a railway safety case\"."
+msgstr "**May not say：** 「通过铁路 SIL 认证」「铁路安全案例」。"
+
+#: ../../source/compliance/industries.rst:123 39dc743b960543e8bc5d3fe5da656aa3
+msgid "Aviation — DO-178C"
+msgstr "航空 — DO-178C"
+
+#: ../../source/compliance/industries.rst:125 ea42dcf8349c4f4ca760f72ea286d0f7
+msgid "**Asked:** \"Do you target DO-178C?\""
+msgstr "**Asked：** 「你们面向 DO-178C 吗？」"
+
+#: ../../source/compliance/industries.rst:127 bd5e6241b43448b693e4f92f634e7dbd
+msgid ""
+"**They read:** the DO-178C objectives, MC/DC structural coverage, and "
+"lifecycle data."
+msgstr "**They read：** DO-178C 目标、MC/DC 结构覆盖、生命周期数据。"
+
+#: ../../source/compliance/industries.rst:130 45a2d7118ad04b28ac18a032bcd7cabd
+msgid ""
+"**Today:** not pursued, and stated as such; the MC/DC *idea* is borrowed "
+"for rule mutation testing without claiming certification."
+msgstr "**Today：** 不 pursued，且明写如此；仅借鉴 MC/DC *思路* 做规则变异测试，不声称认证。"
+
+#: ../../source/compliance/industries.rst:133 a85a67b27adf499da362711ab77d47b2
+msgid "**Missing:** everything — this is an explicit non-goal."
+msgstr "**Missing：** 全部——这是明确的不做项。"
+
+#: ../../source/compliance/industries.rst:135 4a492b428c524b9f83532c9663d6acff
+msgid ""
+"**May say:** \"borrows the MC/DC idea for rule mutation testing; does not"
+" claim DO-178C.\""
+msgstr "**May say：** 「借鉴 MC/DC 思路做规则变异测试；不声称 DO-178C。」"
+
+#: ../../source/compliance/industries.rst:138 464970258e0c4ee9aea742e5335b3dce
+msgid "**May not say:** \"DO-178C certification\", any DAL level."
+msgstr "**May not say：** 「DO-178C 认证」；任何 DAL 级别。"
+
+#: ../../source/compliance/industries.rst:141 3a31ea29ecea48778cf2f0ac25d95fa6
+msgid ""
+"AI governance — NIST AI RMF 1.0 / ISO/IEC 42001 / EU AI Act / ISO/IEC "
+"25059"
+msgstr "AI 治理 — NIST AI RMF 1.0 / ISO/IEC 42001 / EU AI Act / ISO/IEC 25059"
+
+#: ../../source/compliance/industries.rst:143 3b5c6ece7f2344b0838f0552884df21d
+msgid ""
+"**Asked:** \"Is this AI, and how do you guarantee transparency and that "
+"it can be switched off?\""
+msgstr "**Asked：** 「这是 AI 吗？怎么保证透明与可关闭？」"
+
+#: ../../source/compliance/industries.rst:146 4c47773e1eeb4814b21ada250c222608
+msgid ""
+"**They read:** whether it learns, what it learns, where data goes, "
+"whether it can be switched off, and whether it can explain itself."
+msgstr "**They read：** 是否学习、学什么、数据去哪、能否关闭、能否自解释。"
+
+#: ../../source/compliance/industries.rst:149 fa52a6f1f8b449cfa7469f81bb7b65f7
+msgid ""
+"**Today:** deterministic by default; the Bayesian engine updates "
+"preference rows only, is off / rollback-able / exportable, and "
+"``DecisionRecord`` is explainable."
+msgstr "**Today：** 默认确定性；贝叶斯引擎仅更新偏好行，可关闭/可回滚/可导出，且 ``DecisionRecord`` 可解释。"
+
+#: ../../source/compliance/industries.rst:152 49d6ebf8754a47aba860a034a509faa5
+msgid ""
+"**Missing:** field data governance and the user-notification flow "
+"(outside this repository)."
+msgstr "**Missing：** 现场数据治理与用户告知流程（不在本仓库）。"
+
+#: ../../source/compliance/industries.rst:155 1b068f12936644ccb0d2699ea1e429a0
+msgid ""
+"**May say:** \"a deterministic rule engine; optional preference "
+"thresholds update in a bounded way on user feedback, and can be switched "
+"off.\""
+msgstr "**May say：** 「确定性规则引擎；可选偏好阈值在用户反馈下受限更新，可关闭。」"
+
+#: ../../source/compliance/industries.rst:158 954da55cd25047fe9e1d5497add4459c
+msgid "**May not say:** \"AI-driven\", \"automatically learns user habits\"."
+msgstr "**May not say：** 「AI 驱动」「自动学习用户习惯」。"
+

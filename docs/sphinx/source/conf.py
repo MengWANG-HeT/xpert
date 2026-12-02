@@ -6,6 +6,7 @@ import os
 import json
 sep = os.path.sep
 sys.path.insert(0, os.path.abspath('..'))
+sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))  # make `_ext` importable
 _get_root_path_list = (lambda : (Path(__file__).__str__()).split(sep)[:-4])
 lang_tag_map = {
     'en': 'en',
@@ -54,6 +55,7 @@ extensions = [
     'sphinx.ext.viewcode',
     'sphinx.ext.todo',
     'sphinx.ext.intersphinx',
+    '_ext.compliance',
 ]
 templates_path = ['_templates']
 exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
