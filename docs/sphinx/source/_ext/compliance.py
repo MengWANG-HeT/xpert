@@ -160,7 +160,99 @@ class CompliancePacksDirective(Directive):
         return [table]
 
 
+class DomainBannerDirective(Directive):
+    """Render a per-domain fidelity banner from packs/*.yml (plan §7.3).
+
+    One positional argument: the domain id. The fidelity / validity / safety
+    class come from the generated mirror (single source of truth); on a clean
+    checkout it degrades to a notice instead of failing the docs build (G13).
+    """
+
+    required_arguments = 1
+    has_content = False
+    option_spec = {"title": directives.unchanged}
+
+    def run(self):
+        domain = self.arguments[0]
+        packs = _parse_packs()
+        match = next((p for p in packs if p.get("id") == domain), None)
+        if match is None:
+            return [_degrade_note(
+                f"No fidelity mirror for '{domain}'. Run "
+                "`workspace/tools/gen_compliance.py` to populate it; the CI docs "
+                "build degrades to this note."
+            )]
+
+        fidelity = match.get("fidelity", "?")
+        validity = match.get("validity", "?")
+        safety = match.get("safety_class", "?")
+
+        title = self.options.get("title", "Fidelity")
+        admonition = nodes.admonition()
+        admonition += nodes.title(text=title)
+        para = nodes.paragraph()
+        para += nodes.strong(text=f"Fidelity: {fidelity} · Validity: {validity} · Safety class: {safety}")
+        admonition += para
+
+        posture = nodes.paragraph()
+        if fidelity == "Skeleton":
+            posture += nodes.Text(
+                "This domain is an F2 walk-through skeleton: runnable, explainable "
+                "and extensible, with no accuracy claimed (unverified)."
+            )
+        else:
+            posture += nodes.Text("This domain is F1 frozen: rules are the verified specification.")
+        admonition += posture
+        return [admonition]
+
+
+class DomainCoexistenceDirective(Directive):
+    """Render the dual-engine coexistence table shared by every F2 domain (§7.2).
+
+    The rule engine gives a deterministic answer; the Bayesian engine, with no
+    training data, holds a uniform prior so an empty cell falls back to m0_alpha
+    and argmax picks the first index (labelled ``Fallback``).
+    """
+
+    has_content = False
+
+    def run(self):
+        table = nodes.table()
+        group = nodes.tgroup(cols=3)
+        group += nodes.colspec(colwidth=2)
+        group += nodes.colspec(colwidth=5)
+        group += nodes.colspec(colwidth=5)
+
+        head = nodes.thead()
+        hrow = nodes.row()
+        for label in ("Aspect", "Rule engine", "Bayesian engine (F2)"):
+            entry = nodes.entry()
+            entry += nodes.strong(text=label)
+            hrow += entry
+        head += hrow
+        group += head
+
+        rows = [
+            ("Decision", "deterministic rule cascade", "uniform prior; empty cell -> m0_alpha"),
+            ("Certainty", "Deterministic / Fallback", "Fallback (argmax takes the first index)"),
+            ("Learning", "none (fixed rules)", "none (uniform prior, no training data)"),
+        ]
+        body = nodes.tbody()
+        for cells in rows:
+            row = nodes.row()
+            for cell in cells:
+                entry = nodes.entry()
+                entry += nodes.paragraph(text=cell)
+                row += entry
+            body += row
+        group += body
+        table += group
+        return [table]
+
+
 def setup(app):
     app.add_directive("compliance-industries", ComplianceIndustriesDirective)
     app.add_directive("compliance-packs", CompliancePacksDirective)
+    app.add_directive("domain-banner", DomainBannerDirective)
+    app.add_directive("domain-coexistence", DomainCoexistenceDirective)
     return {"version": "0.1", "parallel_read_safe": True, "parallel_write_safe": True}
