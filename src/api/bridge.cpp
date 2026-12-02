@@ -4,9 +4,9 @@
 #include "xpert/engine/bayes/infer.hpp"
 #include "xpert/engine/bayes/model.hpp"
 #include "xpert/engine/bayes/update.hpp"
-#include "xpert/examples/dryer.hpp"
 #include "xpert/examples/washing_machine/rule_pack.hpp"
 #include "xpert/examples/washing_machine/washing_api.h"
+#include "xpert/pack/domain_list.hpp"
 #include "xpert/pack/manifest.hpp"
 #include "xpert/pack/manifest_json.hpp"
 
@@ -14,6 +14,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <optional>
 #include <string>
 #include <utility>
 
@@ -196,15 +197,15 @@ xpert_err_t xpert_pack_manifest_json(const char* pack_id, char* out_json, uint32
     if (pack_id == nullptr || out_json == nullptr) {
         return XPERT_ERR_NULL;
     }
-    xpert::PackManifest m;
-    if (std::strcmp(pack_id, "washing_machine") == 0) {
-        m = WashingRulePack::manifest();
-    } else if (std::strcmp(pack_id, "dryer") == 0) {
-        m = xpert::examples::dryer::DryerRulePack::manifest();
-    } else {
+    // 先查规则包，再查贝叶斯包（同一 pack id 两侧都注册时，规则包优先）。
+    std::optional<xpert::PackManifest> m = xpert::find_rule_manifest(pack_id);
+    if (!m.has_value()) {
+        m = xpert::find_bayes_manifest(pack_id);
+    }
+    if (!m.has_value()) {
         return XPERT_ERR_RANGE;
     }
-    const std::string j = xpert::manifest_to_json(m);
+    const std::string j = xpert::manifest_to_json(*m);
     if (j.size() + 1 > out_cap) {
         return XPERT_ERR_RANGE;
     }
