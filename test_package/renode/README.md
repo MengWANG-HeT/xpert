@@ -1,0 +1,118 @@
+# Renode SiL + KAT（与 QEMU 互补的板级验证）
+
+QEMU（`test_package/qemu/`）回答「编译产物在 ARM ISA 上行为正确」；Renode 回答互补的
+问题：**同一镜像在可购买的真实厂商板卡上**（该板卡的 Flash 基址 / RAM 尺寸 / 外设 /
+中断），是否仍与冻结期望一致。二者共同构成 plan T-72 的 SiL 证据，但只验证功能正确性
+（plan §17.4），不测性能。
+
+## 依赖
+
+| 工具 | 用途 |
+|---|---|
+| Renode（v1.17.x，portable `~/.cache/renode/`） | MCU / RISC-V 板级模拟 |
+| `arm-none-eabi-g++` | Cortex-M 交叉编译（规则引擎裸机） |
+| `riscv-none-elf-g++`（xpack，含 newlib + libstdc++） | RISC-V 64 交叉编译（规则 + 贝叶斯裸机） |
+
+Ubuntu（apt 只有 C 的 riscv64-unknown-elf，无 libstdc++；RISC-V C++ 需 xpack）：
+
+```sh
+sudo apt-get install -y gcc-arm-none-eabi
+# Renode portable
+mkdir -p ~/.cache/renode && cd ~/.cache/renode
+curl -sSL -o renode.tar.gz https://github.com/renode/renode/releases/download/v1.17.1/renode-1.17.1.linux-portable.tar.gz
+tar xzf renode.tar.gz
+# xpack RISC-V bare-metal 工具链（含 g++ + newlib + libstdc++）
+mkdir -p ~/.cache/riscv-toolchain && cd ~/.cache/riscv-toolchain
+curl -sSL -o xpack.tar.gz https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack/releases/download/v15.2.0-1/xpack-riscv-none-elf-gcc-15.2.0-1-linux-x64.tar.gz
+tar xzf xpack.tar.gz   # 解出 xpack-riscv-none-elf-gcc-15.2.0-1/
+```
+
+## 目录结构
+
+```
+test_package/renode/
+├── run_renode.py          # telnet 驱动 monitor；退出码判定（fail-not-skip）
+├── build_renode.sh        # 编译各链镜像
+├── platforms/*.repl       # 板型描述（借用 Renode 自带 + 自写 GD32/RISC-V）
+├── boards/*.json          # 板型 profile（backend=renode、chains、exit 协议）
+├── link/                  # cortexm.ld（flash 0x08000000）/ riscv64.ld（dram 0x80000000）
+└── driver/                # 冒烟探针 + 规则/贝叶斯 RISC-V driver + 裸机运行时
+
+test_package/resources/kat/
+├── rule_kat/rule_kat_check.hpp   # 规则 KAT 比对逻辑（QEMU/Renode 共享）
+└── bayes_kat/bayes_k0_check.hpp  # 贝叶斯 KAT 比对逻辑（QEMU/Renode 共享）
+```
+
+## 板卡矩阵（尽量广：5 核 Cortex-M + RISC-V 64）
+
+| 板卡 profile | 核 | 来源 | .repl |
+|---|---|---|---|
+| `renode-m3-stm32f207zg` | Cortex-M3 | ST F2（F205 替代） | 自写 |
+| `renode-m4-gd32f470` | Cortex-M4 | GigaDevice | 自写 |
+| `renode-m7-stm32f767` | Cortex-M7 | ST NUCLEO-F767ZI | 借用 |
+| `renode-m23-gd32l233` | Cortex-M23 | GigaDevice | 自写 |
+| `renode-m33-stm32u575` | Cortex-M33 | ST | 自写 |
+| `renode-rv64-virt` | RISC-V 64 | SiFive-style virt | 自写 |
+
+## 如何跑
+
+```sh
+# 一键跑全链（本地必跑项）：18 项，任一失败即中止
+./test_package/renode/run_all.sh
+```
+
+也可以逐链跑：
+
+```sh
+# 规则引擎 KAT：6 核（5×Cortex-M semihosting + RISC-V finisher）
+for b in m3-stm32f207zg m4-gd32f470 m7-stm32f767 m23-gd32l233 m33-stm32u575; do
+  cpu="${b%%-*}"; board="renode-$b"
+  ./test_package/renode/build_renode.sh rule_kat_arm "$cpu"
+  python3 test_package/renode/run_renode.py "$board" "/tmp/xpert-renode/rule_kat_arm_${cpu}.elf" "rule_k1_${cpu}" --chain rule_k1
+done
+
+./test_package/renode/build_renode.sh rule_kat_riscv
+python3 test_package/renode/run_renode.py renode-rv64-virt /tmp/xpert-renode/rule_kat_riscv.elf rule_k1_riscv --chain rule_k1
+
+# 贝叶斯引擎 KAT：RISC-V 64 裸机（model.bin 内嵌，含 export/import 掉电恢复）
+./test_package/renode/build_renode.sh bayes_k0_riscv
+python3 test_package/renode/run_renode.py renode-rv64-virt /tmp/xpert-renode/bayes_k0_riscv.elf bayes_k0_riscv --chain bayes_k0
+```
+
+每条 `run_renode.py` 输出 `PASS` 即该链在目标板卡上行为正确。
+
+## 链说明
+
+| 链 | 目标 | 验证内容 |
+|---|---|---|
+| `rule_k1` | 6 核 | 12 组规则 KAT + 100 轮长稳无漂移 |
+| `bayes_k0` | RISC-V 64 | 12 属性逐值 + export/import 掉电恢复往返一致 |
+
+## 判定协议
+
+- **Cortex-M（semihosting）**：`bkpt 0xAB` SYS_EXIT_EXTENDED，与 QEMU 同一协议；`.repl`
+  必须注册 `CPU.SemihostingHandler`，否则 run 会挂起而非失败。
+- **RISC-V（finisher）**：写 `(code<<16)|0x5555` @0x100000，monitor 读回精确数值；
+  Renode 无 SiFive finisher 设备，`.repl` 映射一页到该地址。
+- **fail-not-skip**：显式点名的板型缺工具 / 缺 `.repl` = FAIL，绝不静默通过。
+- **chains 字段**：板卡声明其 RAM 能容纳的链，装不下则显式 SKIP（附 `chains_why`）。
+
+## 与 QEMU 的互补
+
+| 维度 | QEMU（`qemu/`） | Renode（本目录） |
+|---|---|---|
+| 载体 | mps2-an385/an386 + qemu-aarch64 用户态 | 真实厂商 SoC `.repl` |
+| 验证 | ISA/内核正确性 | 板级贴合（Flash 基址/RAM/外设/中断） |
+| 覆盖 | Cortex-M3/M4 + ARM64 | Cortex-M3/M4/M7/M23/M33 + RISC-V 64 |
+
+## 技术要点（踩坑记录）
+
+- **RISC-V 启动**：C 函数 `_start` 会生成用未初始化 sp 的 prologue 并经 GOT 间接加载
+  `_estack`（裸机无动态重定位会跳飞），故用纯汇编 `rv64_start.S`（`lla` PC-relative）。
+- **dram 尺寸**：`_estack` 须在 `-mcmodel=medany` 的 ±2GB 范围内，故 dram 取 256 MiB
+  （`_estack`=0x90000000），而非 2GB。
+- **裸机 memset**：`-nostdlib` 下自写 memset 会被编译器识别为 memset 模式后递归调用自身，
+  须 `-fno-builtin`。
+- **贝叶斯工具链**：贝叶斯引擎依赖 std::map/std::string/stod/stoll，Linux 工具链
+  （riscv64-linux-gnu）的 libstdc++ 依赖完整 glibc（locale/iconv/gettext），裸机不可用；
+  须 bare-metal 工具链（xpack riscv-none-elf，newlib + libstdc++）。

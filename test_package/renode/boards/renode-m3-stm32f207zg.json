@@ -1,0 +1,12 @@
+{
+  "id": "renode-m3-stm32f207zg",
+  "backend": "renode",
+  "arch": "arm",
+  "platform": "stm32f207zg",
+  "vendor_board": "ST STM32F207ZG (Cortex-M3)",
+  "cpu": "cortex-m3",
+  "exit": "semihost-sys-exit",
+  "timeout_s": 120,
+  "chains": ["rule_k1"],
+  "notes": "bench 配置点名的 STM32F205 的替代选型：同 F2 家族、同 Cortex-M3 profile，但存储器映射有据可查（ST 链接脚本）。RAM 128K / flash 1M。"
+}

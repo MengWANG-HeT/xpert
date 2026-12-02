@@ -1,0 +1,8 @@
+// ST NUCLEO-F767ZI (STM32F767ZI, Cortex-M7) -- borrowed from Renode's own
+// nucleo_f767zi.repl (which wraps platforms/cpus/stm32f777.repl) plus the
+// semihosting handler every Cortex-M platform here must register. Chosen because
+// benchmark/platform/bench_config_stm32f767.json names this family as HIL.
+
+using "platforms/boards/nucleo_f767zi.repl"
+
+semihosting: CPU.SemihostingHandler @ cpu

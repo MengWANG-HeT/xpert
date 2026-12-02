@@ -1,0 +1,21 @@
+// GigaDevice GD32L233 (Cortex-M23) -- self-written; Renode ships no GD32 model.
+// ARMv8-M baseline (no FPU), the only board covering that profile.
+// RAM 32K / flash 256K are the GD32L233CC figures from the community board
+// definition naming this board's OpenOCD script.
+
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x8000
+
+flash: Memory.MappedMemory @ sysbus 0x08000000
+    size: 0x40000
+
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+    priorityMask: 0xF0
+    systickFrequency: 64000000
+    IRQ -> cpu@0
+
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m23"
+    nvic: nvic
+
+semihosting: CPU.SemihostingHandler @ cpu

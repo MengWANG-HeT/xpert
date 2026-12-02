@@ -1,0 +1,22 @@
+// GigaDevice GD32F470 (Cortex-M4) -- self-written; Renode ships no GD32 model.
+// flash base 0x08000000 / RAM base 0x20000000 are the map the board's OpenOCD
+// script (target/stm32f4x.cfg, named by benchmark/platform/bench_config_gd32f470.json)
+// works against. RAM 32K is that script's work area -- a verified lower bound, not
+// the datasheet figure; the linker script (not this model) enforces the real budget.
+
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x8000
+
+flash: Memory.MappedMemory @ sysbus 0x08000000
+    size: 0x40000
+
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+    priorityMask: 0xF0
+    systickFrequency: 168000000
+    IRQ -> cpu@0
+
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m4"
+    nvic: nvic
+
+semihosting: CPU.SemihostingHandler @ cpu

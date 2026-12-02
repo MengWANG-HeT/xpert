@@ -1,0 +1,12 @@
+{
+  "id": "renode-m4-gd32f470",
+  "backend": "renode",
+  "arch": "arm",
+  "platform": "gd32f470",
+  "vendor_board": "GigaDevice GD32F470 (Cortex-M4)",
+  "cpu": "cortex-m4",
+  "exit": "semihost-sys-exit",
+  "timeout_s": 120,
+  "chains": ["rule_k1"],
+  "notes": "benchmark/platform/bench_config_gd32f470.json 点名的 HIL 板。Renode 无 GD32 模型，自写 .repl：flash 0x08000000 / RAM 32K（OpenOCD work area 下界）。"
+}

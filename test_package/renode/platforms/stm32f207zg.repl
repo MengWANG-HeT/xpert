@@ -1,0 +1,21 @@
+// ST STM32F207ZG (Cortex-M3) -- self-written; Renode ships no STM32F2 model.
+// Substitute for the STM32F205 the benchmark config names: same F2 family, same
+// Cortex-M3 profile, but with an obtainable memory map (ST's own linker script
+// for the NUCLEO-F207ZG). RAM 128K / flash 1M from that script.
+
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x20000
+
+flash: Memory.MappedMemory @ sysbus 0x08000000
+    size: 0x100000
+
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+    priorityMask: 0xF0
+    systickFrequency: 120000000
+    IRQ -> cpu@0
+
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m3"
+    nvic: nvic
+
+semihosting: CPU.SemihostingHandler @ cpu

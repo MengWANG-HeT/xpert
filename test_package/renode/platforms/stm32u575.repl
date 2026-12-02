@@ -1,0 +1,20 @@
+// ST STM32U575 (Cortex-M33) -- self-written; Renode ships no STM32U5 model.
+// ARMv8-M mainline with FPU, the only board that can run the hardware-FPU build.
+// RAM 768K / flash 2M from ST's own linker script (STM32U575ZITX_FLASH.ld).
+
+sram: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0xC0000
+
+flash: Memory.MappedMemory @ sysbus 0x08000000
+    size: 0x200000
+
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+    priorityMask: 0xF0
+    systickFrequency: 160000000
+    IRQ -> cpu@0
+
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m33"
+    nvic: nvic
+
+semihosting: CPU.SemihostingHandler @ cpu

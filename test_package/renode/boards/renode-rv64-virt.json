@@ -1,0 +1,13 @@
+{
+  "id": "renode-rv64-virt",
+  "backend": "renode",
+  "arch": "riscv",
+  "platform": "riscv_virt64",
+  "vendor_board": "SiFive-style virt (RISC-V 64)",
+  "cpu": "rv64gc",
+  "exit": "finisher",
+  "finisher": "0x100000",
+  "timeout_s": 120,
+  "chains": ["rule_k1", "bayes_k0"],
+  "notes": "RISC-V 64 通用 virt 机（rv64gc，无 V 扩展），证明规则 + 贝叶斯在第二套 RISC-V 实现上行为正确；finisher 字经 monitor 读回精确判定。"
+}

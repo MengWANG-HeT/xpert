@@ -1,0 +1,12 @@
+{
+  "id": "renode-m23-gd32l233",
+  "backend": "renode",
+  "arch": "arm",
+  "platform": "gd32l233",
+  "vendor_board": "GigaDevice GD32L233 (Cortex-M23)",
+  "cpu": "cortex-m23",
+  "exit": "semihost-sys-exit",
+  "timeout_s": 120,
+  "chains": ["rule_k1"],
+  "notes": "ARMv8-M baseline（无 FPU），QEMU 通用扫无 M23 机型，本板是该 profile 的首份证据。RAM 32K / flash 256K（GD32L233CC）。"
+}
