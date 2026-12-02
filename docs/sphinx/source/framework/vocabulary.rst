@@ -2,9 +2,9 @@ Domain vocabulary and name bridging
 ===================================
 
 The domain input/output vocabularies are the contract boundary of a domain
-pack: the **input vocabulary** is the union of each engine's input fields; the
-**output vocabulary** is the union of each engine's output fields, every field
-carrying ``origin`` + ``certainty``.
+pack. The intended input and output vocabularies describe the union of fields
+used by the engines. Concrete APIs do not necessarily expose the same fields
+or per-field metadata; consult each API before integrating it.
 
 Canonical names and aliases
 ---------------------------
@@ -14,7 +14,9 @@ The authoritative field identifier of a domain vocabulary is its
 example, the rule engine's ``wash_temperature_c`` vs the Bayesian engine's
 ``water_temperature_c``), bridged by ``FieldSpec``:
 
-.. code-block:: cpp
+The following is a sketch, not a C++ declaration:
+
+.. code-block:: text
 
    struct FieldSpec {
        Name canonical;    // authoritative identifier
@@ -59,5 +61,5 @@ idiom:
 * **``BayesPack`` schema** — ``attributes`` / ``condition_schema`` /
   ``support`` / ``gate`` / ``constraints`` / ``topology_order`` / ``shared``.
 
-Both provide ``manifest()`` (a ``PackManifest``) and the domain vocabulary;
-adding a domain adds a pack, never a change to core.
+Both pack shapes can declare ``manifest()`` (a ``PackManifest``). A detected
+pack shape alone does not establish that it has a runnable inference path.

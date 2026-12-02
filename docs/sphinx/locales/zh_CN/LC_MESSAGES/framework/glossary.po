@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:21+0800\n"
+"POT-Creation-Date: 2026-12-02 13:35+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,18 +19,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/framework/glossary.rst:2 2c4b6461cbba4a94b44e7794a6a236ba
+#: ../../source/framework/glossary.rst:2 ba0309c56aa14cae87438dab42b93333
 msgid "Glossary"
 msgstr "术语表"
 
-#: ../../source/framework/glossary.rst:4 7de9bd9783de4436b48ded398293380f
+#: ../../source/framework/glossary.rst:4 41dd2703bb824c6ea42a50fadcd51509
 msgid ""
 "This page is the **single authoritative definition** of every xpert term,"
 " used consistently throughout the documentation. Each entry gives the "
 "English term (the canonical identifier) and the Chinese translation."
 msgstr "本页是每个 xpert 术语的 **唯一权威定义**，全文统一使用。每项给出英文术语（规范标识）与中文译名。"
 
-#: ../../source/framework/glossary.rst:8 b0850e816a374d3481629101a3f168e9
+#: ../../source/framework/glossary.rst:8 099b0fd324164833be4e8ffe59de952b
 msgid "Core abstractions"
 msgstr "核心抽象"
 
@@ -40,10 +40,10 @@ msgstr "核心抽象"
 #: ../../source/framework/glossary.rst:83
 #: ../../source/framework/glossary.rst:108
 #: ../../source/framework/glossary.rst:130
-#: ../../source/framework/glossary.rst:149 31de6dbd7c364ac9b3d74ed5205ec09e
-#: 342a5b0be4a74a0c983f277a2fdf9441 b8e01f537fe9466da46eba84534725bd
-#: db0daac38d4343e8964bfc574f9ae51f e19076efb431435cbd181ac122d3693c
-#: f2e4a086ca954454b27062749e4b6495 fdbf055a6eaa408182ed269a1c7a9241
+#: ../../source/framework/glossary.rst:149 0f6570aece43475b907e4d95c6ddfd68
+#: 0fe29710f04648fe9d16fc96ae52a2cb 4bf3043b169542029e53d7078ec80821
+#: 5556b4bb9a3d40e2a3024c2e697e0c70 7ed4c5b08b0e47a0890ddd8a99490096
+#: fa07c2c55a574dfe9bf171d478f4a787 fb421082afd74b979ed71ee846d9bf89
 msgid "Term"
 msgstr "术语"
 
@@ -53,10 +53,10 @@ msgstr "术语"
 #: ../../source/framework/glossary.rst:84
 #: ../../source/framework/glossary.rst:109
 #: ../../source/framework/glossary.rst:131
-#: ../../source/framework/glossary.rst:150 4cc2b0db9755413186ae99abfc72e4a6
-#: 7239afd1b7fb4796b246abba25dc17c0 8c2dd84783e54621ae5e31a3f0247471
-#: b03e6b5dd3174a03b9dc1e84c690bb2a bb2c8036b2744b779ccbc8eb76f8dd8c
-#: d8b2ff22fa524f3fa7941b767c76eb2d e8b4cfd2e68a453e84160a393f15ca7e
+#: ../../source/framework/glossary.rst:150 083e31b365c24162be27ee9710ecdca7
+#: 1c7df7bb74fa4588957b1c5f2ff4f630 3703dcfb2f7c48059e274f8dc3148f85
+#: 3c05bc03daf945aea255751a67c9cbc0 b17569bb78484616930acfe8c9ea6863
+#: b994d346de9e4298965d57f70b3b027a ba922b529f284fceaa412c3d193c192b
 msgid "中文"
 msgstr ""
 
@@ -66,146 +66,146 @@ msgstr ""
 #: ../../source/framework/glossary.rst:85
 #: ../../source/framework/glossary.rst:110
 #: ../../source/framework/glossary.rst:132
-#: ../../source/framework/glossary.rst:151 01aa7dfd638b455c85cd28279c7a3551
-#: 025517d644d440978c8293c9f5037423 69bc19c651de430e8af2e6a4345fd44f
-#: 9531240dbfed4317bc5944bd7dc7abd9 ac1381466bf24420ac6ea4e33334493f
-#: dc792d925e90400b967d7dfefc8cad2b f5d0e9c2986b41ca887c48f70add1934
+#: ../../source/framework/glossary.rst:151 2ffe2582ed6b4b00a48406041774d604
+#: 4669e968305141d49d26bd02e76b5adc 50d890cd89ca4c75ad6a165b8874773a
+#: 869897cb53d842d89f18cbb9c6a8457c 89c942fba19b4eadafefcdd144e7e691
+#: b91f08fde336405b915cc46230816320 e626fa0c15694e2092631dde36ae1fdb
 msgid "Definition"
 msgstr "定义"
 
-#: ../../source/framework/glossary.rst:14 9d2a41903ad54eb8aecbd5975db4ce64
+#: ../../source/framework/glossary.rst:14 1b5ef93be9144efcaabaf505aceb1b78
 msgid "``Observation``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:15 c13e41a7e48e49daa4c26702825b0d07
+#: ../../source/framework/glossary.rst:15 042f28f7c9ee45b38e7ecd41e9d049e9
 msgid "观测"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:16 5898d3a4eb654cb8a556cec8be8bcb71
+#: ../../source/framework/glossary.rst:16 a9a5f64b2f734d639fa2bbe5eb07a649
 msgid ""
 "the modal input of one decision, carrying every field of the domain input"
 " vocabulary (source open: human or sensor)"
 msgstr "一次决策的模态输入，携带域级输入词表的全部字段（来源开放：人或传感器）"
 
-#: ../../source/framework/glossary.rst:17 28b4adc8433949c48be2b6d454fcdfb0
+#: ../../source/framework/glossary.rst:17 3461055e20284d2da9f1d673bc6e2b2d
 msgid "``Modal``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:18 3efc189f206a4196b9a50497aa6c741c
+#: ../../source/framework/glossary.rst:18 117d42cd50564e4588675578c49e4fe5
 msgid "模态值"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:19 d4bebdc8bf0241a1b783e5096132e4dc
+#: ../../source/framework/glossary.rst:19 4ab5f2b6ced044c0aff15144dc62c2cd
 msgid "a three-state value: ``Observed`` / ``Unknown`` / ``NotApplicable``"
 msgstr "三态值：``Observed`` / ``Unknown`` / ``NotApplicable``"
 
-#: ../../source/framework/glossary.rst:20 af22db91cd824f5db23d4052d6df4739
+#: ../../source/framework/glossary.rst:20 e99fc46d2f5344719e8c15b6f5437708
 msgid "``Decision``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:21 f64ccd29eb904728a69642179bff5d81
+#: ../../source/framework/glossary.rst:21 cba4528634cf40808f2f378ce0d002f0
 msgid "决策"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:22 98ea379c94fe4097840d6e4ab8ff12a2
+#: ../../source/framework/glossary.rst:22 d384a130c4304335a835ef08f94be3bf
 msgid ""
 "a partial assignment over the output vocabulary, each field carrying "
 "``origin`` + ``certainty``"
 msgstr "输出词表上的偏赋值，每个字段带 ``origin`` + ``certainty``"
 
-#: ../../source/framework/glossary.rst:23 9226273b99f64ff595e16b659d9efadd
+#: ../../source/framework/glossary.rst:23 409d4f34f3134a7482db8f1b85b131e8
 msgid "``Feedback``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:24 c45e479c694a44a49dc0280b240fac93
+#: ../../source/framework/glossary.rst:24 01d6489ce9a4400bb98993f44fe22f63
 msgid "反馈"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:25 b7f0df0d2157463cad2638e34efff5d3
+#: ../../source/framework/glossary.rst:25 7325681f5b5142f9941b0a905ef4d811
 msgid ""
 "host-triggered evidence (human selection, sensor reading) driving the "
 "posterior update"
 msgstr "宿主触发的证据（人类选值、传感器读数），驱动后验更新"
 
-#: ../../source/framework/glossary.rst:26 fa15a2bebeca45fb9f2d00abd4305b0f
+#: ../../source/framework/glossary.rst:26 f40853b6be584a8db733b384a18d6231
 msgid "``ExpertSystem``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:27 b97e39f078e248f8b7ef99890f93662e
+#: ../../source/framework/glossary.rst:27 700f35d726394ff68a08f8892dcea094
 msgid "专家系统"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:28 6ceaf37692234adf901017b90001bbf7
+#: ../../source/framework/glossary.rst:28 797fcecd26044a0783f7cef7b3a85a55
 msgid ""
 "the single stable interface (decide/adapt/export/import/manifest) "
 "implemented by both engines"
 msgstr "两个引擎共同实现的单一稳定接口（decide/adapt/export/import/manifest）"
 
-#: ../../source/framework/glossary.rst:30 b01c51ec239348cca12b6233fa598c0f
+#: ../../source/framework/glossary.rst:30 dc68e2681f944959816aed63962838ab
 msgid "Engines and domain packs"
 msgstr "引擎与域包"
 
-#: ../../source/framework/glossary.rst:36 55ff7c6df3884ea7b443e92c23290811
+#: ../../source/framework/glossary.rst:36 ce4d33e94a7d42fc8815ca55e96122a7
 msgid "``RuleEngine``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:37 44511fdf8aee439e8bbf71fa8fdaae94
+#: ../../source/framework/glossary.rst:37 12f2bea5fbe34822a8c46da7efaeb21b
 msgid "规则引擎"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:38 a97e0f19eeec4eb3b294996349448f21
+#: ../../source/framework/glossary.rst:38 1e15ff0d481d422fb463144211a17a26
 msgid "the deterministic if-else engine; compile-time templates, zero heap"
 msgstr "确定性 if-else 引擎；编译期模板、零堆"
 
-#: ../../source/framework/glossary.rst:39 bdfc236d659f4d4c8981d4e87dd7cab5
+#: ../../source/framework/glossary.rst:39 cd3098a888c349bfb1727e28d22400ce
 msgid "``BayesEngine``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:40 31c740ca0186413f8ca65167d40ec88f
+#: ../../source/framework/glossary.rst:40 67323cfe945c43f9b4c0c884c42fb573
 msgid "贝叶斯引擎"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:41 cb00ad024b5749cd98a9ae029f0965f2
+#: ../../source/framework/glossary.rst:41 0af6babca15f424c842474c39b61e972
 msgid "the conditioned-conjugate-count engine; runtime data-driven, bounded heap"
 msgstr "条件化共轭计数引擎；运行期数据驱动、有界堆"
 
-#: ../../source/framework/glossary.rst:42 4fe96c30d8764c42b25b02f7333ff02d
+#: ../../source/framework/glossary.rst:42 0400481f452f4bf49da67c1512d68680
 msgid "``Domain Pack``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:43 b005e11bac3a4e41acc7e9ad4c08d222
+#: ../../source/framework/glossary.rst:43 169c4426e9484e868da4c7324e038372
 msgid "域包"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:44 a23b250d51314443bfe573a93b130c27
+#: ../../source/framework/glossary.rst:44 48d723a412494d68b0332bab68b743a1
 msgid ""
 "one domain's definition: a ``RulePack`` (five pieces) or a ``BayesPack`` "
 "(model.bin schema)"
 msgstr "一个域的定义：``RulePack`` （五件套）或 ``BayesPack`` （model.bin schema）"
 
-#: ../../source/framework/glossary.rst:45 52218ae8030f4e208b1f46208c235583
+#: ../../source/framework/glossary.rst:45 bf1cd7e4a5604717864a9831f1e262cb
 msgid "``RulePack``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:46 e4d66c4ac8e648c18978d2aab3b27bcd
+#: ../../source/framework/glossary.rst:46 8f5365a615fb4f6281d4dc2d7c7c43d9
 msgid "规则域包"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:47 5ecf07ea1076497dbbb99abea1eb6436
+#: ../../source/framework/glossary.rst:47 5991fc4778ff4d3e94c4edbe8cbbd01c
 msgid ""
 "the rule engine's domain definition: Vocabulary / Derivation / Policy / "
 "ThresholdRoles / Messages"
 msgstr "规则引擎的域定义：Vocabulary / Derivation / Policy / ThresholdRoles / Messages"
 
-#: ../../source/framework/glossary.rst:48 7312c611d429461eb18cf925d06b5f12
+#: ../../source/framework/glossary.rst:48 169f8fb15a9b4806ab7c914967fdde0f
 msgid "``BayesPack``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:49 d1b9620a02cb47ed9a0384f1f548a2f4
+#: ../../source/framework/glossary.rst:49 e8e5c0fa2a1d45a3bbe68d3c31559b76
 msgid "贝叶斯域包"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:50 40e3f23b0e4e43dc8a26a4ec197192c0
+#: ../../source/framework/glossary.rst:50 59998b0026e944c39751fb96a4aee54b
 msgid ""
 "the Bayesian engine's domain definition: the model.bin schema "
 "(attributes/condition_schema/support/gate/constraints)"
@@ -213,401 +213,424 @@ msgstr ""
 "贝叶斯引擎的域定义：model.bin "
 "schema（attributes/condition_schema/support/gate/constraints）"
 
-#: ../../source/framework/glossary.rst:52 322f555e445548149d43a814cb56e65b
+#: ../../source/framework/glossary.rst:52 95852ac105fb48f39ffffc5a06a649c7
 msgid "Bayesian model contract"
 msgstr "贝叶斯模型契约"
 
-#: ../../source/framework/glossary.rst:58 c24e6fda281b4e3f815b8257bfa5960d
+#: ../../source/framework/glossary.rst:58 29d03302ed1f4032b5c53ee7c1fa02a4
 msgid "``cell``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:59 e543576bd05e493cbf45644ec761f53e
+#: ../../source/framework/glossary.rst:59 d73555179a944fe2a3602639fbbddad0
 msgid "条件格"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:60 9ca707b8713747ca90b3a29af95f73ec
+#: ../../source/framework/glossary.rst:60 040a5dcbd9574603a67740c47491b108
 msgid ""
 "one combination in the full Cartesian product of the conditioning "
 "dimensions (a row of the ``alpha`` dense table)"
 msgstr "条件维度全笛卡尔积中的一个组合（``alpha`` 稠密表的一行）"
 
-#: ../../source/framework/glossary.rst:61 cd93a8eb59cd4ff08ed477c034e5feba
+#: ../../source/framework/glossary.rst:61 93eaf173c4234186880dd292bb8a485b
 msgid "``model_kind``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:62 b3bf566d44e74e688a58506ee7530b02
+#: ../../source/framework/glossary.rst:62 662953f763044a198e33572c6c9f9f23
 msgid "模型种类"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:63 9f2f6943e5f142799663f300e4037d42
+#: ../../source/framework/glossary.rst:63 7e63333a2d5e499fb2b7809b7fcf3d19
 msgid "the Bayesian six-attribute structure family"
 msgstr "贝叶斯六类属性结构族"
 
-#: ../../source/framework/glossary.rst:64 ba661e6e8e0b4cce95456010f8ffb3cf
+#: ../../source/framework/glossary.rst:64 09762adce8b74e90b9ac1415df374d3c
 msgid "``alpha``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:65 d75272a7b4c04208b9727ba56cf3654f
+#: ../../source/framework/glossary.rst:65 c9369dc34e07412e901f32a2e8347d0a
 msgid "浓度"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:66 142e0511a4f54f3196538a642d92ef17
+#: ../../source/framework/glossary.rst:66 b6c84edcc643477b96dc57fbb2e50302
 msgid ""
 "the Dirichlet/Beta posterior concentration vector/table (``= base_prior +"
 " count``)"
 msgstr "Dirichlet/Beta 后验浓度向量/表（``= base_prior + count``）"
 
-#: ../../source/framework/glossary.rst:67 67a26471edbf47159625d8a0c59d026d
+#: ../../source/framework/glossary.rst:67 e5358c747b794fe691216f8cab66ce50
 msgid "``m0_alpha``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:68 65e11266e61b496abf4f4f906b0a83ca
+#: ../../source/framework/glossary.rst:68 5fbcbb17956b4172bc5a08135865a323
 msgid "全局回退浓度"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:69 3efb04ed95ae4b338b866eb68f5ea5aa
+#: ../../source/framework/glossary.rst:69 11278fb022e54d31a5382cd4298c099f
 msgid ""
 "the independent statistic of all samples' (gate-satisfying) label "
 "marginals + ``base_prior``"
 msgstr "全样本（满足门控）标签边际计数 + ``base_prior`` 的独立统计量"
 
-#: ../../source/framework/glossary.rst:70 57b5b4cb29644652970190e638dd8e2f
+#: ../../source/framework/glossary.rst:70 bbfb82c0dec84029a060c16766a8b141
 msgid "``mask``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:71 0fd48e053bb643318eaa13ad1108b898
+#: ../../source/framework/glossary.rst:71 d9175ed925474b1e97fb9cc49bd0132f
 msgid "掩码"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:72 6ec86c681a2c456ab039d68fb0fc0902
+#: ../../source/framework/glossary.rst:72 6392b71f060642acb869169fa466f8f7
 msgid ""
 "the 0/1 legality table materialising physical constraints; normalisation "
 "happens after ``alpha ⊙ mask``"
 msgstr "物化物理约束的 0/1 合法性表；归一化在 ``alpha ⊙ mask`` 之后进行"
 
-#: ../../source/framework/glossary.rst:73 5066d9075d6b440c91bed48bd09c7479
+#: ../../source/framework/glossary.rst:73 06576ed5ed644225974b97b6f2562fff
 msgid "``prior_strength``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:74 f09b130dc3234f7e945f4dc8b4109767
+#: ../../source/framework/glossary.rst:74 a8ef2d1c4fff477b98a1ef860a3a94ce
 msgid "先验强度"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:75 c7b4663c5fec453e9143a5dbe4fcf614
+#: ../../source/framework/glossary.rst:75 0699e6147bd0426c9c2cca3bf3150e12
 msgid ""
 "the single global knob setting the extra concentration of the expert-"
 "recommended bin"
 msgstr "设定专家推荐档位额外浓度的全局统一旋钮"
 
-#: ../../source/framework/glossary.rst:76 c256eb9598a74faa989ca17ab14088c0
+#: ../../source/framework/glossary.rst:76 7e55f3747c114e4f881b2a4d14c0f060
 msgid "``DirectPrior``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:77 c60bf86236d74abe909ea7124af08a1d
+#: ../../source/framework/glossary.rst:77 4e487cb9a0844d01b79036697704f5b4
 msgid "直接先验"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:78 cee13895ef694f058765deff93fb8927
+#: ../../source/framework/glossary.rst:78 bf53ffa9654947cb8cd584692ba28abb
 msgid "the knowledge-injection channel: expert point decision → informative prior"
 msgstr "知识注入通道：专家点决策 → informative prior"
 
-#: ../../source/framework/glossary.rst:80 2224d9c2001944de8f69c92c86512cea
+#: ../../source/framework/glossary.rst:80 f1e42f78a66743ab88f42a23d9e10af9
 msgid "Output semantics"
 msgstr "输出语义"
 
-#: ../../source/framework/glossary.rst:86 3c55932231274bdcb936e401fb0b4947
+#: ../../source/framework/glossary.rst:86 605b8868f4e541afb125caf632d4088b
 msgid "``origin``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:87 b44cbe81a99d4fcab1178ec16c7c058b
+#: ../../source/framework/glossary.rst:87 d522bd2a69714967900417990a2f4182
 msgid "来源"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:88 4f9745e27aab4fc4b933152082b82e7d
+#: ../../source/framework/glossary.rst:88 913230f23d0c45f8883da4bcf7e4bfc0
 msgid "where a field value came from: ``Supported`` / ``Prior`` / ``Unsupported``"
 msgstr "字段值从何而来：``Supported`` / ``Prior`` / ``Unsupported``"
 
-#: ../../source/framework/glossary.rst:89 c2729599ca5142fe82bd470980bc5113
+#: ../../source/framework/glossary.rst:89 b80edd4b99ff4bb7856a8ec13ab07429
 msgid "``certainty``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:90 11afa3cf308846ec927d30580b586518
+#: ../../source/framework/glossary.rst:90 5e6dbcf860ab48e2a1f8bd5fd69135f0
 msgid "置信度"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:91 c5d9ff5e65454c938fc98ccbf86127a2
+#: ../../source/framework/glossary.rst:91 4a3b7b4d850d4a0da87ba340bda2f853
 msgid ""
 "how trustworthy a field value is: ``Deterministic`` / ``Confident`` / "
 "``Fallback`` / ``Abstain``"
 msgstr "字段值多可信：``Deterministic`` / ``Confident`` / ``Fallback`` / ``Abstain``"
 
-#: ../../source/framework/glossary.rst:92 11d2a50fab11438ea70c6720407db987
+#: ../../source/framework/glossary.rst:92 c4266d0c587d4e8c8c0ffe4261a1413a
 msgid "``Fallback``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:93 3de2a86616624272afa2a66c2916c04e
+#: ../../source/framework/glossary.rst:93 db5c72c2bab740adbc6d9cf5c45c5a4d
 msgid "回退"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:94 ce319e8682444ba9a8bf79539a1ae4d0
+#: ../../source/framework/glossary.rst:94 e85c9c0eabed4c77aeaa738c6da1da90
 msgid "fall back to ``m0_alpha`` when a cell cannot be located or is empty"
 msgstr "定位不到 cell 或空 cell 时回退 ``m0_alpha``"
 
-#: ../../source/framework/glossary.rst:95 d653bb115d9f49c2a713bfe1da5ef72d
+#: ../../source/framework/glossary.rst:95 aa094444d451400b963006bade21179f
 msgid "``Abstain``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:96 298f84d3d4984605a2ec1961ff443121
+#: ../../source/framework/glossary.rst:96 05409941b69d4914b22008ff3cf2a41a
 msgid "弃权"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:97 cf76bc66939e4566966b8daa6ad33fc9
+#: ../../source/framework/glossary.rst:97 c3a3a972f45a4edca9f356a0ad2f0e74
 msgid "refuse to recommend a field when a hard constraint dimension is missing"
 msgstr "硬约束维缺失时拒绝推荐该字段"
 
-#: ../../source/framework/glossary.rst:98 8ed17a28964849e58dd13d25b6a73848
+#: ../../source/framework/glossary.rst:98 b23e503982714484b64639405f81b3a4
 msgid "``canonical_name``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:99 2e344989eeea4102957dbc0f83b13774
+#: ../../source/framework/glossary.rst:99 cf1386a15ea946b3b5b5581df87717ba
 msgid "规范名"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:100 b00429a191b64fb18f3480f42d471de2
+#: ../../source/framework/glossary.rst:100 642dce3c840848a3b535f7a50fbb1f0f
 msgid "the authoritative field identifier of a domain vocabulary"
 msgstr "域级词表的权威字段标识"
 
-#: ../../source/framework/glossary.rst:101 74a6e3c97f974006a7838ba78fd4caf5
+#: ../../source/framework/glossary.rst:101 555f34d0d87e4a08ac51b7a31afc5e97
 msgid "``alias``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:102 ae22035070ef423386a8b4bdf11fc7e7
+#: ../../source/framework/glossary.rst:102 f484cb58079746ffaf22cd378e9d1e02
 msgid "别名"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:103 4817215def4949a88614eb65d41295af
+#: ../../source/framework/glossary.rst:103 17d9bb0215f1419abb8c859df7fe451e
 msgid ""
 "an engine-internal name for the same field (e.g. the rule engine's "
 "``wash_temperature_c``)"
 msgstr "同一字段的引擎内部名（如规则引擎的 ``wash_temperature_c``）"
 
-#: ../../source/framework/glossary.rst:105 ef4c56489c8141eaa650fbec8386d2c3
+#: ../../source/framework/glossary.rst:105 e1fa4da38b6b4dc2ab94389273440173
 msgid "Fidelity and evidence"
 msgstr "保真度与证据"
 
-#: ../../source/framework/glossary.rst:111 b2dd5ab633cf4ecca6f1984d98efaeda
+#: ../../source/framework/glossary.rst:111 c8edad5d61084098ab586df9c04b6e26
 msgid "``F1 / F2``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:112 d9abaa248c6741429a5c2bb5e910b6db
+#: ../../source/framework/glossary.rst:112 75b72b4ff3b94e789d66771bcc6f2e06
 msgid "保真度一级/二级"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:113 c3470313988e45a6946537c95c88a354
+#: ../../source/framework/glossary.rst:113 3e721f55b9f14558869bc36ecce429dc
 msgid ""
-"F1 is frozen (may claim accuracy); F2 is a walk-through (claims no "
-"accuracy, marked uncalibrated)"
-msgstr "F1 定稿（可声称准确）；F2 贯通（不声称精度，标未标定）"
+"F1 aligns with a frozen reference; F2 is an uncalibrated experimental "
+"example. Neither label proves real-world effectiveness; see "
+":doc:`fidelity`."
+msgstr "F1 与冻结的参考对齐；F2 是未标定的实验案例。两个标签均不证明真实世界效果；参见 :doc:`fidelity`。"
 
-#: ../../source/framework/glossary.rst:114 f66bbfddf39341e0af48317867d6d3ee
+#: ../../source/framework/glossary.rst:114 ab59c0a414574f15913ad6817371ef28
 msgid "``E1–E4``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:115 8306d84f1e4345baa0ae1a1be9655585
+#: ../../source/framework/glossary.rst:115 c74be4ef1e434fa8a2a87176e8f8b513
 msgid "证据一级~四级"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:116 78519bd2a44548fcaa51c52506c9f8f6
+#: ../../source/framework/glossary.rst:116 d1a29915114a440886855cb007499ad1
 msgid ""
 "constructive / specification-consistent / uncertainty-bounded / runtime-"
 "and-human"
 msgstr "构造性 / 规格一致 / 不确定边界 / 运行与人类"
 
-#: ../../source/framework/glossary.rst:117 fc50aaeb6eae4483b1097109e37001b6
+#: ../../source/framework/glossary.rst:117 48fd7eae5a464fbc8ef5285a996097df
 msgid "``validity``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:118 7195654d18d14ce996ddfaf5029993b5
+#: ../../source/framework/glossary.rst:118 923581c17dd54cef8127bead5debb88e
 msgid "模型有效性"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:119 e20a16803e394812bceb570a6cedd838
+#: ../../source/framework/glossary.rst:119 07aa5440a5bb4cd19362bca1a8c73bab
 msgid "``Reference`` (has a baseline) / ``Unverified`` (uncalibrated)"
 msgstr "``Reference`` （有基准）/ ``Unverified`` （未标定）"
 
-#: ../../source/framework/glossary.rst:120 8bd8ebbec667431c88fa13c33ecafff3
+#: ../../source/framework/glossary.rst:120 c102fadad18e49a88b7f3dbe6d1e88da
 msgid "``fidelity``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:121 6b03f9b531824bf997b531a1ecffd496
+#: ../../source/framework/glossary.rst:121 2cd3ec5aed9c45179b07ca03c9727507
 msgid "保真度"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:122 96b6aaef18374fd2bc8c0f3fbeddb3af
+#: ../../source/framework/glossary.rst:122 ccddbcdabd06430396b8c9db35fcfa98
 msgid "``Frozen`` / ``Skeleton``"
 msgstr "``Frozen`` / ``Skeleton``"
 
-#: ../../source/framework/glossary.rst:123 c0e2c0237c4f444bbc413c57ff1c2700
+#: ../../source/framework/glossary.rst:123 bc49ac0f92ca4c7f9db1e5b6029e3bc8
 msgid "``safety_class``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:124 69952212df06454c9826534eede73dbd
+#: ../../source/framework/glossary.rst:124 48e78614fc3448d09ebfd39d8ca5621c
 msgid "安全等级"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:125 4875eea97f0647e3bc08deb610a7a68e
+#: ../../source/framework/glossary.rst:125 2050295895ea463bb5713a5a09fee0cf
 msgid ""
 "``ClassA`` / ``ClassB`` / ``NotApplicable`` (IEC 60730-1 software "
 "classification)"
 msgstr "``ClassA`` / ``ClassB`` / ``NotApplicable`` （IEC 60730-1 软件分类）"
 
-#: ../../source/framework/glossary.rst:127 4aca36de5b73470580693d1fbc2269a7
+#: ../../source/framework/glossary.rst:127 f6202ba3bb534a2cbc2df51812890ae2
 msgid "State and extensibility"
 msgstr "状态与可扩展性"
 
-#: ../../source/framework/glossary.rst:133 70706259bb434a6eb2312a22a37c898e
+#: ../../source/framework/glossary.rst:133 069b3455da7545a1b84242b06dee063b
 msgid "``StateBlob``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:134 0a5a0c204dc34d6c82917fab7300ddc8
+#: ../../source/framework/glossary.rst:134 7a04b29c6a49481481b4663439b40c3b
 msgid "状态快照"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:135 77309869d9f34d4ea151e092628d7efe
+#: ../../source/framework/glossary.rst:135 6c34bd99807f48d1bacc1911cc1d2eda
 msgid ""
 "the serialisation artefact of ``export``/``import``: ``alpha`` "
 "concentrations + ``schema_version``"
 msgstr "``export``/``import`` 的序列化产物：``alpha`` 浓度 + ``schema_version``"
 
-#: ../../source/framework/glossary.rst:136 d132093450e844f3882bb54213057d82
+#: ../../source/framework/glossary.rst:136 c83532bf726b4cedb42107344625872b
 msgid "``schema_version``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:137 9600e3207a964ea1b2613a4aa3180e11
+#: ../../source/framework/glossary.rst:137 a0954b2930764401aa4403120f57237c
 msgid "契约版本"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:138 a9ae6d28dc804a1b9d063d1631ca97e5
+#: ../../source/framework/glossary.rst:138 c153aba641eb41e881863782d952b0db
 msgid ""
 "the version of a data artefact (model.bin / StateBlob / vocabulary), "
 "bumped only on breaking change"
 msgstr "数据产物（model.bin / StateBlob / 词表）的版本，仅在破坏性变更时递增"
 
-#: ../../source/framework/glossary.rst:139 71997a62d7ff4b49b7e3109ad26d96b1
+#: ../../source/framework/glossary.rst:139 fa9da6475bfe45c7915d8e899b8aec48
 msgid "``TypeList``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:140 515ececedf6d4500b3363864c251d925
+#: ../../source/framework/glossary.rst:140 07f965c0d80c4788a22eac008dbfa894
 msgid "类型清单"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:141 22906a6f7a514412b22ed34d02c43c49
+#: ../../source/framework/glossary.rst:141 471dc97b07384c6bbd23473aea499828
 msgid "the compile-time domain-pack list (header-only)"
 msgstr "编译期域包清单（header-only）"
 
-#: ../../source/framework/glossary.rst:142 9446eb74f23b43e9ac6cfa86c4536145
+#: ../../source/framework/glossary.rst:142 6b0ed19928dd4a7fad66281321dd37c0
 msgid "``confirmation bias``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:143 48ec2f6fc7324a69a13f0cf61fd385fb
+#: ../../source/framework/glossary.rst:143 b04b2b8c34494820b395fda1e9b0e57b
 msgid "确认偏置"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:144 9600017b37b04357b03f585dc8f0e7f1
+#: ../../source/framework/glossary.rst:144 ff33a66d623e4a6bb16d2b1125858d58
 msgid "the positive-feedback loop of treating \"unmodified\" as evidence"
 msgstr "把「未修改」当证据的自我强化正反馈"
 
-#: ../../source/framework/glossary.rst:146 0c097f0d9cbe4074bc1aac02e29137d4
+#: ../../source/framework/glossary.rst:146 94325381aa054bbf92aa86bd1a7179c6
 msgid "Test tiers and in-the-loop"
 msgstr "测试层级与在环"
 
-#: ../../source/framework/glossary.rst:152 48e7ce6891694ee68a53b5d5074f203d
+#: ../../source/framework/glossary.rst:152 629fa91776554bc390a138f4424123ad
 msgid "``KAT``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:153 5e6ead57dd47460391ab106b0b82e883
+#: ../../source/framework/glossary.rst:153 1ce7e49f5f2244818d67521efd5d5eca
 msgid "已知答案测试"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:154 e50bf2a683764eafa161d48b314c0a80
+#: ../../source/framework/glossary.rst:154 3f06e39517eb4f8f911897ae6fc9b918
 msgid ""
 "Known Answer Test; frozen input → assert the output equals the known-"
 "correct answer"
 msgstr "Known Answer Test；冻结输入 → 断言输出等于已知正确答案"
 
-#: ../../source/framework/glossary.rst:155 541b80684d5b42ed86789ccde608dc39
+#: ../../source/framework/glossary.rst:155 8b6f3faae7074ef0904ef4b2b60138ef
 msgid "``SiL``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:156 aab033949ab743de8e19e23c44aea2ae
+#: ../../source/framework/glossary.rst:156 800522c119f9485381f717550d2f9765
 msgid "软件在环"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:157 5eafafafcc5f4bbcb4cf8833633cd065
+#: ../../source/framework/glossary.rst:157 65f9cf10aa9f4f05a356c53df0281360
 msgid ""
 "Software-in-the-Loop; the real binary runs on a simulator (QEMU / Renode)"
 " to verify target-architecture behaviour"
 msgstr "Software-in-the-Loop；真实二进制在模拟器（QEMU / Renode）上运行，验证目标架构行为"
 
-#: ../../source/framework/glossary.rst:158 99b5ad76aa524d1ea6574b7112de43f6
+#: ../../source/framework/glossary.rst:158 093c6a94f72049c6af638c09c0e18935
 msgid "``MiL``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:159 eedd2a7b04ee4ee4919074f206a4713e
+#: ../../source/framework/glossary.rst:159 569fe465299d4d5b8e3e2f9c83445981
 msgid "模型在环"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:160 3b28941c4dd14cb599b0b2573ec6cd03
+#: ../../source/framework/glossary.rst:160 7ca98842791642df9493a12539cff329
 msgid "Model-in-the-Loop; the pure-software model (the Python reference oracle)"
 msgstr "Model-in-the-Loop；纯软件模型（Python 参考 oracle）"
 
-#: ../../source/framework/glossary.rst:161 73b9e918fb2347b48a650b1190cab922
+#: ../../source/framework/glossary.rst:161 0eaa5ad997a04342b88f616ca7be565e
 msgid "``HiL``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:162 bffea23b4c09418aadd470ad55f1c8db
+#: ../../source/framework/glossary.rst:162 aa85f364fd6a464cb33673979f13528b
 msgid "硬件在环"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:163 4b1857c71f3e4f56bb0226010b0b8082
+#: ../../source/framework/glossary.rst:163 4ce0b8056d9a4ca196ca7235d01c7c6a
 msgid "Hardware-in-the-Loop; the real binary runs on a real board (benchmark)"
 msgstr "Hardware-in-the-Loop；真实二进制在真板子上运行（benchmark）"
 
-#: ../../source/framework/glossary.rst:164 47486d1242184f848ca1c1418050f9ac
+#: ../../source/framework/glossary.rst:164 fc081b16c317493887eab28f9dc5f2e9
 msgid "``QEMU``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:165 4fb68d3b82074b0a931e8ec6b8a16cd6
+#: ../../source/framework/glossary.rst:165 41e59c7f7bac4f01ab5b277a5059e799
 msgid "QEMU 模拟器"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:166 45c277acee0b4133b826358c99e8ddd6
+#: ../../source/framework/glossary.rst:166 91453061350c42c183e6854b95724c72
 msgid "a full-system simulator; the SiL carrier for ISA correctness"
 msgstr "全系统模拟器；SiL 的 ISA 正确性载体"
 
-#: ../../source/framework/glossary.rst:167 29d0cf680e3e4e358fb3a71032adf134
+#: ../../source/framework/glossary.rst:167 bf244af8c3b54b99b90444a8f1a96368
 msgid "``Renode``"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:168 572cf70f792f4dfeb555b4162aa9bf9b
+#: ../../source/framework/glossary.rst:168 d09e1053ac9b4c20956eb0d420a09b7b
 msgid "Renode 模拟器"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:169 716c7d14b7cc43249523df53d132f864
+#: ../../source/framework/glossary.rst:169 b716822deeee452a9660e4e4469b8a4b
 msgid ""
-"a board-level simulator; the SiL carrier for real vendor-board fit "
-"(``.repl``), complementary to QEMU"
-msgstr "板级模拟器；SiL 的真实厂商板卡贴合载体（``.repl``），与 QEMU 互补"
+"a platform simulator using board descriptions (``.repl``), complementary "
+"to QEMU; it does not replace tests on hardware"
+msgstr "使用板卡描述（``.repl``）的平台模拟器，与 QEMU 互补；不能替代硬件测试"
 
-#: ../../source/framework/glossary.rst:173 ced0b5eaa8564e05ae3bd110d431cdc7
+#: ../../source/framework/glossary.rst:173 f8cf06bba4b2412288ef910b0a7f4269
 msgid ""
 "``SiL`` was fixed as QEMU by the plan; Renode is a later, complementary "
-"board-level deliverable. Together they cover \"ISA correctness (QEMU) + "
-"real board fit (Renode)\". Performance numbers still belong to benchmark "
-"(HiL) alone: neither QEMU nor Renode is cycle-accurate, so neither "
-"produces performance figures."
-msgstr ""
-"``SiL`` 在计划中定案为 QEMU；Renode 是其后补充的板级互补交付。二者共同覆盖「ISA 正确性（QEMU）+ "
-"真实板卡贴合（Renode）」。性能数字仍只归 benchmark（HiL）：QEMU 与 Renode 都不是 cycle-"
-"accurate，都不产出性能数字。"
+"board-level deliverable. Both execute selected cases in simulated "
+"environments; neither establishes behaviour on physical hardware."
+msgstr "计划将 ``SiL`` 的载体定为 QEMU；Renode 是后来补充的板级模拟工具。两者都在模拟环境中运行选定用例，均不能证明物理硬件上的行为。"
+
+#~ msgid ""
+#~ "F1 is frozen (may claim accuracy); "
+#~ "F2 is a walk-through (claims no"
+#~ " accuracy, marked uncalibrated)"
+#~ msgstr "F1 定稿（可声称准确）；F2 贯通（不声称精度，标未标定）"
+
+#~ msgid ""
+#~ "a board-level simulator; the SiL "
+#~ "carrier for real vendor-board fit "
+#~ "(``.repl``), complementary to QEMU"
+#~ msgstr "板级模拟器；SiL 的真实厂商板卡贴合载体（``.repl``），与 QEMU 互补"
+
+#~ msgid ""
+#~ "``SiL`` was fixed as QEMU by the"
+#~ " plan; Renode is a later, "
+#~ "complementary board-level deliverable. "
+#~ "Together they cover \"ISA correctness "
+#~ "(QEMU) + real board fit (Renode)\". "
+#~ "Performance numbers still belong to "
+#~ "benchmark (HiL) alone: neither QEMU nor"
+#~ " Renode is cycle-accurate, so neither"
+#~ " produces performance figures."
+#~ msgstr ""
+#~ "``SiL`` 在计划中定案为 QEMU；Renode 是其后补充的板级互补交付。二者共同覆盖「ISA"
+#~ " 正确性（QEMU）+ 真实板卡贴合（Renode）」。性能数字仍只归 benchmark（HiL）：QEMU"
+#~ " 与 Renode 都不是 cycle-accurate，都不产出性能数字。"
 

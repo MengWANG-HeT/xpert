@@ -1,132 +1,81 @@
-xpert — an expert-system framework
-==================================
+xpert: decisions from rules and feedback
+========================================
 
-**xpert** is a general-purpose expert-system framework for the closed loop
-*observe → decide → feedback-adapt*. It ships **two engines per domain** —
-a deterministic rule engine and a Bayesian adaptive engine — behind **one
-shared interface**.
+xpert is a C++ library for applications that need to turn observations into
+recommendations. A domain supplies the meaning of its inputs and outputs;
+an engine applies either explicit rules or a Bayesian model. The application
+remains responsible for checking and acting on the recommendation.
 
-One engineering constraint drives every design choice: **an engine's decision
-path must be predictable.** No heap on the rule engine's hot path, no C++
-exceptions anywhere, no hidden allocation, no virtual dispatch in the code
-that runs on a microcontroller. The Bayesian engine relaxes this only where it
-must — a single, bounded allocation at ``load_model`` — and keeps the
-per-inference path allocation-free.
+For example, the washing-machine rule implementation accepts a load's fabric,
+weight and other properties and returns a program and settings, or asks the
+caller to split or re-enter the load. A separate Bayesian inference API can
+load a compatible model and update it from explicit feedback. Neither engine
+operates an appliance or guarantees a real-world outcome.
 
-One core, three faces
----------------------
+Start here
+----------
 
-.. list-table:: Three consumer faces, one implementation
-   :header-rows: 1
+* :doc:`getting-started` — build a C consumer and make a first decision.
+* :doc:`framework/index` — understand the data model and engine trade-offs.
+* :doc:`examples/washing_machine` and :doc:`examples/dryer` — inspect the
+  implemented domain examples and their limitations.
+* :doc:`framework/verification` — distinguish reference comparisons,
+  simulated runs and evidence that is not available.
 
-   * - Face
-     - Header / module
-     - Who it is for
-   * - C++17
-     - ``include/xpert/**``
-     - Library consumers: compose a domain pack and own every field.
-   * - C11
-     - ``api/xpert_types.h`` + ``api/xpert_api.h``
-     - Non-C++ firmware, glue code, scripted tests: a frozen ABI over the same core.
-   * - Python
-     - ``import xpert_python`` (optional)
-     - Host-side simulation and data analysis, built on the C ABI.
+What is available today
+-----------------------
 
-Where to start
---------------
+The washing example has a rule implementation exposed through C++, C and
+the optional Python module. Bayesian inference and feedback are exposed
+through C++ functions, the C API and Python, but require a compatible model
+file. The dryer contains an experimental rule example and a Bayesian schema
+placeholder, not a ready-to-use Bayesian model. More domains are planned; they
+are not part of this documentation yet.
 
-The site is organised by **what you are trying to do**, not by what the
-project did. Four doors, one per reader:
+The examples use two project-specific fidelity labels:
 
-.. list-table::
-   :header-rows: 1
+* **F1 (reference-aligned)** means a domain's specification is frozen and its
+  implementation is compared with a reference. It does not by itself prove a
+  real appliance will achieve a particular outcome.
+* **F2 (experimental skeleton)** means an uncalibrated example intended to
+  demonstrate integration. Its assumptions and outputs are not validated for
+  real-world effectiveness.
 
-   * - If you are…
-     - Read
-     - Because
-   * - New to the library
-     - :doc:`framework/index`
-     - the concepts and the two engines, in dependency order
-   * - Wiring a domain
-     - :doc:`examples/washing_machine`
-     - the flagship domain, worked end to end with both engines
-   * - Deciding whether to use it
-     - :doc:`framework/verification`
-     - the honest limits: what runs, what only compiles, what is deferred
-   * - Auditing a claim
-     - :doc:`framework/api-surfaces` and the glossary
-     - the ABI contract, the error model, and the exact meaning of each term
+These are documentation maturity labels, not safety ratings. For details,
+see :doc:`framework/fidelity`.
 
-What has actually been run
---------------------------
-
-Three sentences, because each is a different claim and only the first is
-evidence:
-
-* **Verified** — x86-64 Linux, gcc 13: the unit suite, the rule/Bayesian
-  equivalence checks, and the software-in-the-loop (SiL) runs on QEMU and
-  Renode. The washing-machine rule engine matches its Python reference with
-  zero divergence.
-* **Cross-compiled** — Cortex-M (M3/M4/M7/M23/M33) and RISC-V 64 targets
-  compile and link; that is what the cross-compile gate proves. It proves the
-  code *builds* for the architecture, not that it *runs* there.
-* **Not run on silicon** — no target board has executed this library yet. The
-  gap between the second and third sentence is where a porting project does
-  its work.
-
-Honest limits
--------------
-
-xpert does **not** claim, and does not pretend to verify, the following:
-
-* **Accuracy of the Bayesian engine** — verified correct (the implementation
-  matches its contract), not verified accurate (trained on synthetic data).
-* **Real-world efficacy** — no washing, sterilising, or care outcome is
-  promised; threshold values are suggestions, enforced only in a control
-  layer.
-* **Safety certification** — the recommender is a Class A software item under
-  IEC 60730-1; it is not Class B, not SIL, not ASIL.
-* **Independent validation** — the numbers are reproducible by one person plus
-  tooling; reproducibility is not independence.
-
-Project structure
------------------
-
-.. code-block:: text
-
-   xpert/
-   ├── include/xpert/   # public headers: core / engine (rule, bayes) / pack
-   ├── src/             # implementation, paired one-to-one with the headers
-   ├── api/             # C11 ABI + pybind11 bindings (compiled only when enabled)
-   ├── test_package/    # Conan test package: unit, equivalence, SiL (QEMU + Renode)
-   ├── metadata.json    # single source of truth for the build switches
-   └── docs/            # Doxygen + Sphinx pipeline (this site)
+The library does not enforce hardware safety limits. Integrators must provide
+their own independent controls and validation.
 
 Contents
 --------
 
 .. toctree::
+   :caption: Start here
    :maxdepth: 2
-   :caption: Framework
+   :numbered: 2
 
-   framework/index
-   framework/core-abstractions
-   framework/engines
-   framework/vocabulary
-   framework/api-surfaces
-   framework/methodology
-   framework/verification
-   framework/glossary
+   getting-started
 
 .. toctree::
+   :caption: Concepts
    :maxdepth: 2
-   :caption: Domains
+   :numbered: 2
+
+   framework/index
+
+.. toctree::
+   :caption: Domain examples
+   :maxdepth: 2
+   :numbered: 2
 
    examples/washing_machine
    examples/dryer
 
 .. toctree::
+   :caption: Evidence and dependencies
    :maxdepth: 2
-   :caption: Compliance
+   :numbered: 2
 
+   framework/verification
    compliance/third-party

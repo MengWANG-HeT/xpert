@@ -1,13 +1,11 @@
 Core abstractions: the observe → decide → feedback-adapt loop
 =============================================================
 
-xpert's first-class citizen is the **Bayesian adaptive closed loop** — observe,
-decide, receive feedback, update the posterior. The rule engine is the
-behaviourally equivalent degenerate case of this loop in which the prior
-strength tends to infinity; it is structurally independent, not a special case
-of the Bayesian engine. The form of observation and feedback is deliberately
-open: human input and sensor readings are both valid, and the framework does
-not prescribe the source.
+xpert models a closed loop: observe, decide, and optionally adapt from
+feedback. A deterministic rule engine can make a decision without learning;
+the Bayesian implementation can update a model from feedback. These are
+independent implementations. Observations and feedback may come from people
+or sensors, subject to the concrete input format supported by the chosen API.
 
 The five pieces of the loop
 ---------------------------
@@ -50,10 +48,9 @@ falls back conservatively, while ``NotApplicable`` abstains from the field.
 Observation
 -----------
 
-An ``Observation`` carries **every field** of the domain input vocabulary;
-each engine declares the subset it consumes (required / optional / ignored).
-Fields map a canonical name to a ``Modal<Value>``, with a fixed capacity of
-``kMaxObservationFields = 64`` and no heap.
+An ``Observation`` stores fields supplied by the caller; it does not
+automatically populate an entire domain vocabulary. Fields map a name to a
+``Modal<Value>``, with a fixed capacity of ``kMaxObservationFields = 64``.
 
 Decision and its two orthogonal dimensions
 ------------------------------------------
@@ -78,17 +75,18 @@ engine never guesses. The evidence shape is open:
 
 * ``HumanSelection`` — a user-chosen value (``user_value`` /
   ``recommended_value`` / ``was_modified``).
-* ``SensorReading`` — a sensor reading with uncertainty, updated through the
-  likelihood family.
+* ``SensorReading`` — a sensor reading. The core type identifies the source;
+  supported update formats depend on the concrete implementation.
 
-``was_modified`` is the observable hook against confirmation bias: only an
-active correction counts as evidence, never the acceptance of a default.
+``was_modified`` records whether a human changed a recommendation. It is
+information for a caller or integration policy; it is not itself a guarantee
+that every feedback API filters accepted defaults.
 
 The single interface ``ExpertSystem``
 -------------------------------------
 
-Both engines implement the same interface, so callers never distinguish them
-internally:
+The C++ detection trait describes the intended interface for compatible
+implementations:
 
 .. code-block:: cpp
 
@@ -98,9 +96,9 @@ internally:
    import_state(blob) -> void
    manifest()         -> PackManifest
 
-C++17 has no concepts, so the interface contract is expressed with the
-detection idiom (``is_expert_system_v``); a missing member fails the build with
-a ``static_assert``.
+C++17 has no concepts, so the detection idiom (``is_expert_system_v``) can be
+used to check that shape. ``RuleEngine`` implements it; the current Bayesian
+implementation exposes separate model and inference functions instead.
 
 Error channel and state snapshot
 --------------------------------

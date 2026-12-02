@@ -8,9 +8,9 @@ what it has **not done**. A statement about a machine is a statement about
 What has actually been run
 --------------------------
 
-* **Verified** — x86-64 Linux, gcc 13: the unit suite, the rule/Bayesian
-  equivalence checks, and the SiL runs on QEMU and Renode. Every number in this
-  documentation comes from that combination.
+* **Host and simulated runs** — the project has run host tests on x86-64
+  Linux and known-answer tests in QEMU and Renode. Consult the corresponding
+  test descriptions for the exact target and covered cases.
 * **Cross-compiled** — Cortex-M (M3/M4/M7/M23/M33) and RISC-V 64 targets
   compile and link. That is what the cross-compile gate proves: the code
   *builds* for the architecture. It does not prove the code *runs* there.
@@ -26,17 +26,20 @@ root:
 .. code-block:: text
 
    # build, test, and coverage
-   conan build .
-   conan test test_package
+   conan create . -s build_type=Debug --build=missing
 
    # software-in-the-loop (QEMU)
-   test_package/qemu/run_all.sh
+   ./test_package/qemu/build_kat.sh rule_kat m4
+   python3 test_package/qemu/run_kat.py m4-an386 \
+     /tmp/xpert-qemu/rule_kat_m4.bin --chain rule_k1
 
    # software-in-the-loop (Renode, release-local)
    test_package/renode/run_all.sh
 
-Each gate is reproducible by one person plus the pinned toolchain. That is
-reproducibility, not independence.
+These commands have separate prerequisites. See ``test_package/qemu/README.md``
+and ``test_package/renode/README.md`` for toolchains, additional cases and
+the model file required by the Bayesian tests. A reproducible run is not
+independent verification.
 
 The four gaps money cannot buy
 ------------------------------

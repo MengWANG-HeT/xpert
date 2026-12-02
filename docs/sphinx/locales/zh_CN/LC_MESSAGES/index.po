@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:21+0800\n"
+"POT-Creation-Date: 2026-12-02 13:35+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,248 +19,338 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/index.rst:108
-msgid "Framework"
-msgstr "框架文档"
+#: ../../source/index.rst:16 ../../source/index.rst:53
+#: 709118229bd6474d832d107250231de9
+msgid "Start here"
+msgstr "开始使用"
 
-#: ../../source/index.rst:121
-msgid "Domains"
-msgstr "域"
+#: ../../source/index.rst:60
+msgid "Concepts"
+msgstr "概念"
 
-#: ../../source/index.rst:128
-msgid "Compliance"
-msgstr "合规"
+#: ../../source/index.rst:67
+msgid "Domain examples"
+msgstr "领域案例"
 
-#: ../../source/index.rst:2 069b91f07ce343379bef0f8870d6d5ec
-msgid "xpert — an expert-system framework"
-msgstr "xpert —— 专家系统框架"
+#: ../../source/index.rst:75
+msgid "Evidence and dependencies"
+msgstr "验证证据与依赖"
 
-#: ../../source/index.rst:4 f90bd05fb8844763b795c22cc275b3a4
+#: ../../source/index.rst:2 2f207fbf5ee443ba898e9478906ddd12
+msgid "xpert: decisions from rules and feedback"
+msgstr "xpert：基于规则与反馈的决策"
+
+#: ../../source/index.rst:4 033faf8749154c9e95400c87043244af
 msgid ""
-"**xpert** is a general-purpose expert-system framework for the closed "
-"loop *observe → decide → feedback-adapt*. It ships **two engines per "
-"domain** — a deterministic rule engine and a Bayesian adaptive engine — "
-"behind **one shared interface**."
+"xpert is a C++ library for applications that need to turn observations "
+"into recommendations. A domain supplies the meaning of its inputs and "
+"outputs; an engine applies either explicit rules or a Bayesian model. The"
+" application remains responsible for checking and acting on the "
+"recommendation."
 msgstr ""
-"**xpert** 是一个面向「观测 → 决策 → 反馈自适应」闭环的通用专家系统框架。它在 "
-"**每个域都提供双引擎**——确定性规则引擎与贝叶斯自适应引擎——并统一到 **一个共享接口** 之后。"
+"xpert 是一个 C++ "
+"库，帮助应用将观测转化为建议。领域定义输入与输出的含义，引擎则应用明确的规则或贝叶斯模型。应用仍须自行检查建议并决定如何执行。"
 
-#: ../../source/index.rst:9 0536228a6bb04ab1a250524a3f3ac56b
+#: ../../source/index.rst:9 cbe60e47e85f4231a95023023d2e1df8
 msgid ""
-"One engineering constraint drives every design choice: **an engine's "
-"decision path must be predictable.** No heap on the rule engine's hot "
-"path, no C++ exceptions anywhere, no hidden allocation, no virtual "
-"dispatch in the code that runs on a microcontroller. The Bayesian engine "
-"relaxes this only where it must — a single, bounded allocation at "
-"``load_model`` — and keeps the per-inference path allocation-free."
+"For example, the washing-machine rule implementation accepts a load's "
+"fabric, weight and other properties and returns a program and settings, "
+"or asks the caller to split or re-enter the load. A separate Bayesian "
+"inference API can load a compatible model and update it from explicit "
+"feedback. Neither engine operates an appliance or guarantees a real-world"
+" outcome."
 msgstr ""
-"一条工程约束驱动着每一项设计选择：**引擎的决策路径必须是可预测的。** 规则引擎的热路径上零堆、任何地方都无 C++ "
-"异常、无隐藏分配、在微控制器上运行的代码中无虚分派。贝叶斯引擎仅在必须之处放宽——在 ``load_model`` "
-"处做一次有界分配——并保持每次推理路径零分配。"
+"例如，洗衣机规则实现接收衣物的材质、重量等属性，返回程序及参数，或要求调用方拆分或重新输入。独立的贝叶斯推理 API "
+"可以加载兼容模型并根据显式反馈更新。两种引擎都不会操作设备，也不保证真实世界的效果。"
 
-#: ../../source/index.rst:17 10fc7459673a46539187256fe51031f3
-msgid "One core, three faces"
-msgstr "一个核心，三个 API 面"
+#: ../../source/index.rst:18 b1fdad490c6242bcbc4bd81b0883fae0
+msgid ":doc:`getting-started` — build a C consumer and make a first decision."
+msgstr ":doc:`getting-started` —— 构建 C 客户端，完成第一次决策。"
 
-#: ../../source/index.rst:19 bd76b73a60954ad6a153429f568290c1
-msgid "Three consumer faces, one implementation"
-msgstr "三个消费面，同一套实现"
+#: ../../source/index.rst:19 ca698abc0f964f70abb7b502de547e54
+msgid ":doc:`framework/index` — understand the data model and engine trade-offs."
+msgstr ":doc:`framework/index` —— 了解数据模型和引擎的取舍。"
 
-#: ../../source/index.rst:22 0b27c6fdab75447a9af09641f6b259d3
-msgid "Face"
-msgstr "API 面"
-
-#: ../../source/index.rst:23 6d3bfe9ad0d74841b47e2ef279805caa
-msgid "Header / module"
-msgstr "头文件 / 模块"
-
-#: ../../source/index.rst:24 00a61dd91b2f4ab8aaacae4cd92cd357
-msgid "Who it is for"
-msgstr "面向谁"
-
-#: ../../source/index.rst:25 06eb4ec4e6524cc1a7d0d0dc72ff5126
-msgid "C++17"
-msgstr ""
-
-#: ../../source/index.rst:26 bb9230166bf94865aa01f4c64bf50762
-msgid "``include/xpert/**``"
-msgstr ""
-
-#: ../../source/index.rst:27 73bb884e1abc4cf397818e6dc0b67092
-msgid "Library consumers: compose a domain pack and own every field."
-msgstr "库消费者：组合一个域包并掌控每个字段。"
-
-#: ../../source/index.rst:28 c31c67355f6c46a9978e15accec87abb
-msgid "C11"
-msgstr ""
-
-#: ../../source/index.rst:29 87ab8e5f3e764bccb25fbb71c672584e
-msgid "``api/xpert_types.h`` + ``api/xpert_api.h``"
-msgstr ""
-
-#: ../../source/index.rst:30 97ad3c33b7d44802870c7c75ee78ec1e
+#: ../../source/index.rst:20 23b7fb228f1e498a85e848db6eb009de
 msgid ""
-"Non-C++ firmware, glue code, scripted tests: a frozen ABI over the same "
-"core."
-msgstr "非 C++ 固件、胶水代码、脚本化测试：同一核心之上的冻结 ABI。"
+":doc:`examples/washing_machine` and :doc:`examples/dryer` — inspect the "
+"implemented domain examples and their limitations."
+msgstr ":doc:`examples/washing_machine` 和 :doc:`examples/dryer` —— 查看已实现的领域案例及其局限。"
 
-#: ../../source/index.rst:31 6a62988504964f6e87ca9efdd1342d56
-msgid "Python"
+#: ../../source/index.rst:22 735859bb40b745d0bd0126233cd58342
+msgid ""
+":doc:`framework/verification` — distinguish reference comparisons, "
+"simulated runs and evidence that is not available."
+msgstr ":doc:`framework/verification` —— 区分参考比较、模拟运行和尚缺的证据。"
+
+#: ../../source/index.rst:26 f04c35b844d54f3a94bf96189923996e
+msgid "What is available today"
+msgstr "当前提供的能力"
+
+#: ../../source/index.rst:28 53bcff0f40db4995bf01a3f527cfba56
+msgid ""
+"The washing example has a rule implementation exposed through C++, C and "
+"the optional Python module. Bayesian inference and feedback are exposed "
+"through C++ functions, the C API and Python, but require a compatible "
+"model file. The dryer contains an experimental rule example and a "
+"Bayesian schema placeholder, not a ready-to-use Bayesian model. More "
+"domains are planned; they are not part of this documentation yet."
 msgstr ""
+"洗衣机规则实现通过 C++、C 和可选 Python 模块提供。贝叶斯推理与反馈可通过 C++ 函数、C API 和 Python "
+"使用，但需要兼容的模型文件。烘干机包含实验性规则案例和贝叶斯 schema "
+"占位，而不是可直接使用的贝叶斯模型。其他领域仍在规划中，尚未纳入本文档。"
 
-#: ../../source/index.rst:32 ac7f7dde9475454b972486b59c0fbfab
-msgid "``import xpert_python`` (optional)"
-msgstr ""
+#: ../../source/index.rst:35 d73a229f9d8a4265936d59701a9079cf
+msgid "The examples use two project-specific fidelity labels:"
+msgstr "案例使用两个项目内部的保真度标签："
 
-#: ../../source/index.rst:33 187c1e4c84aa4407acbf36c577651b1c
-msgid "Host-side simulation and data analysis, built on the C ABI."
-msgstr "宿主机侧的仿真与数据分析，构建于 C ABI 之上。"
-
-#: ../../source/index.rst:36 04bf2877f8084265bcd5d5b19759c14e
-msgid "Where to start"
-msgstr "从哪里开始"
-
-#: ../../source/index.rst:38 60e0b938e8444b94b1b42a986e2dc1f0
+#: ../../source/index.rst:37 c2638337eb7f428aade250cc0334e26d
 msgid ""
-"The site is organised by **what you are trying to do**, not by what the "
-"project did. Four doors, one per reader:"
-msgstr "本站按 **你要做什么** 组织，而不是按项目做了什么组织。四扇门，每类读者一扇："
+"**F1 (reference-aligned)** means a domain's specification is frozen and "
+"its implementation is compared with a reference. It does not by itself "
+"prove a real appliance will achieve a particular outcome."
+msgstr "**F1（参考对齐）** 表示领域规格已经冻结，实现会与参考进行比较。这本身不能证明真实设备能取得特定效果。"
 
-#: ../../source/index.rst:44 d78f90498bab44eca4e1f10f28203dc2
-msgid "If you are…"
-msgstr "如果你是……"
-
-#: ../../source/index.rst:45 b6378c594f0744ad977d6061a8f409c5
-msgid "Read"
-msgstr "阅读"
-
-#: ../../source/index.rst:46 9ecd91f67d394600be5ea9547d4f5f18
-msgid "Because"
-msgstr "原因"
-
-#: ../../source/index.rst:47 030b3091c69648b39c8f7dab9ce4abe1
-msgid "New to the library"
-msgstr "初次接触本库"
-
-#: ../../source/index.rst:48 50263faca5934b09ba7d48cf4f062fde
-msgid ":doc:`framework/index`"
-msgstr ""
-
-#: ../../source/index.rst:49 9dd3553e7cd84ea6842969a4dd3405f5
-msgid "the concepts and the two engines, in dependency order"
-msgstr "概念与两个引擎，按依赖顺序"
-
-#: ../../source/index.rst:50 8362cc1af2e847cd97cb593a3c0b4d1b
-msgid "Wiring a domain"
-msgstr "接入一个域"
-
-#: ../../source/index.rst:51 59cf4e69a0ea41f7b07bf67de4c77d31
-msgid ":doc:`examples/washing_machine`"
-msgstr ""
-
-#: ../../source/index.rst:52 e8514e7107c942bd80f07c8d89628798
-msgid "the flagship domain, worked end to end with both engines"
-msgstr "旗舰域，用两个引擎端到端完整演示"
-
-#: ../../source/index.rst:53 4141aa65e0c746fd8c9507afcab81d48
-msgid "Deciding whether to use it"
-msgstr "决定是否采用"
-
-#: ../../source/index.rst:54 3a6f28108c534bccaf7dc60c2248bb0e
-msgid ":doc:`framework/verification`"
-msgstr ""
-
-#: ../../source/index.rst:55 12c3c27af4754ce0856f531a1ca46668
-msgid "the honest limits: what runs, what only compiles, what is deferred"
-msgstr "诚实边界：什么在跑、什么只是编译通过、什么被推迟"
-
-#: ../../source/index.rst:56 49578f039a224f278047d22e936f8778
-msgid "Auditing a claim"
-msgstr "审计某项声明"
-
-#: ../../source/index.rst:57 3e664fce6b1e4c2381c871f3563cc6cb
-msgid ":doc:`framework/api-surfaces` and the glossary"
-msgstr ""
-
-#: ../../source/index.rst:58 1f050e64188040d3ab422a919b45f549
-msgid "the ABI contract, the error model, and the exact meaning of each term"
-msgstr "ABI 契约、错误模型，以及每个术语的确切含义"
-
-#: ../../source/index.rst:61 959b9ecad2ca4924bf8f5fadb93d904d
-msgid "What has actually been run"
-msgstr "实际跑过什么"
-
-#: ../../source/index.rst:63 8c8c3d4743df40a5afd9b38ae51facda
+#: ../../source/index.rst:40 b7fa6bd426f24077a33bb93e0966f71f
 msgid ""
-"Three sentences, because each is a different claim and only the first is "
-"evidence:"
-msgstr "三句话，因为每句是不同的声明，且只有第一句是证据："
+"**F2 (experimental skeleton)** means an uncalibrated example intended to "
+"demonstrate integration. Its assumptions and outputs are not validated "
+"for real-world effectiveness."
+msgstr "**F2（实验性骨架）** 表示未经标定、用于展示集成方式的案例。其假设和输出尚未验证真实世界效果。"
 
-#: ../../source/index.rst:66 30d85c5d078f4c57b047da7ba6c13c6a
+#: ../../source/index.rst:44 879da0d1bfdc49aaa0eb412b7ed3e1a7
 msgid ""
-"**Verified** — x86-64 Linux, gcc 13: the unit suite, the rule/Bayesian "
-"equivalence checks, and the software-in-the-loop (SiL) runs on QEMU and "
-"Renode. The washing-machine rule engine matches its Python reference with"
-" zero divergence."
-msgstr ""
-"**已验证** —— x86-64 Linux、gcc 13：单元测试套件、规则/贝叶斯等价性检查，以及 QEMU 与 Renode "
-"上的软件在环（SiL）运行。洗衣机规则引擎与其 Python 参考实现零差异。"
+"These are documentation maturity labels, not safety ratings. For details,"
+" see :doc:`framework/fidelity`."
+msgstr "这些是文档成熟度标签，不是安全等级。详情见 :doc:`framework/fidelity`。"
 
-#: ../../source/index.rst:70 6f87fe47eb074d85bb0b47cf3ebfee28
+#: ../../source/index.rst:47 a56439c7972f44d29565e2cff87a4dbe
 msgid ""
-"**Cross-compiled** — Cortex-M (M3/M4/M7/M23/M33) and RISC-V 64 targets "
-"compile and link; that is what the cross-compile gate proves. It proves "
-"the code *builds* for the architecture, not that it *runs* there."
-msgstr ""
-"**已交叉编译** —— Cortex-M（M3/M4/M7/M23/M33）与 RISC-V 64 "
-"目标可编译并链接；这正是交叉编译门禁所证明的。它证明代码为该架构 **可构建**，并不证明代码在该架构上 **可运行**。"
+"The library does not enforce hardware safety limits. Integrators must "
+"provide their own independent controls and validation."
+msgstr "本库不强制硬件安全限值。集成方必须提供独立的控制与验证。"
 
-#: ../../source/index.rst:73 e9b1b3586a4247f381ddfac49925ea1e
-msgid ""
-"**Not run on silicon** — no target board has executed this library yet. "
-"The gap between the second and third sentence is where a porting project "
-"does its work."
-msgstr "**未在芯片上运行** —— 尚无目标板执行过本库。第二句与第三句之间的差距，正是移植项目要完成的工作。"
-
-#: ../../source/index.rst:78 10b8a2d810094d088293c72d3a04d3e5
-msgid "Honest limits"
-msgstr "诚实边界"
-
-#: ../../source/index.rst:80 d16907b2d21e4ecbaf7f56eb117b492f
-msgid "xpert does **not** claim, and does not pretend to verify, the following:"
-msgstr "xpert **不** 声称、也不假装验证以下各项："
-
-#: ../../source/index.rst:82 06ab8008d32049a7a13407608fb8602b
-msgid ""
-"**Accuracy of the Bayesian engine** — verified correct (the "
-"implementation matches its contract), not verified accurate (trained on "
-"synthetic data)."
-msgstr "**贝叶斯引擎的准确性** —— 已验证正确（实现与契约一致），未验证准确（合成数据训练）。"
-
-#: ../../source/index.rst:84 661a2d571f474a088e7002163e27ef92
-msgid ""
-"**Real-world efficacy** — no washing, sterilising, or care outcome is "
-"promised; threshold values are suggestions, enforced only in a control "
-"layer."
-msgstr "**真实世界效果** —— 不承诺任何洗涤、杀菌或护理效果；阈值只是建议值，仅在控制层强制执行。"
-
-#: ../../source/index.rst:87 42b9630564c24457b0c57411a11d0757
-msgid ""
-"**Safety certification** — the recommender is a Class A software item "
-"under IEC 60730-1; it is not Class B, not SIL, not ASIL."
-msgstr "**安全认证** —— 推荐器是 IEC 60730-1 下的 Class A 软件项；它不是 Class B，不是 SIL，不是 ASIL。"
-
-#: ../../source/index.rst:89 68cf3b676bef4fb1a50ee1fa7a28e1f1
-msgid ""
-"**Independent validation** — the numbers are reproducible by one person "
-"plus tooling; reproducibility is not independence."
-msgstr "**独立验证** —— 这些数字可由一个人加工具复现；可复现不等于独立。"
-
-#: ../../source/index.rst:93 eb9be69badd540aea9b9634f41279c8b
-msgid "Project structure"
-msgstr "项目结构"
-
-#: ../../source/index.rst:106 2de34f8440db462cbf4aabff5fbacfaa
+#: ../../source/index.rst:51 996f4c2f15af42bab7989566ebff8f07
 msgid "Contents"
 msgstr "目录"
+
+#~ msgid "Framework"
+#~ msgstr "框架文档"
+
+#~ msgid "Compliance"
+#~ msgstr "合规"
+
+#~ msgid "xpert — an expert-system framework"
+#~ msgstr "xpert —— 专家系统框架"
+
+#~ msgid ""
+#~ "**xpert** is a general-purpose "
+#~ "expert-system framework for the closed "
+#~ "loop *observe → decide → feedback-"
+#~ "adapt*. It ships **two engines per "
+#~ "domain** — a deterministic rule engine"
+#~ " and a Bayesian adaptive engine — "
+#~ "behind **one shared interface**."
+#~ msgstr ""
+#~ "**xpert** 是一个面向「观测 → 决策 → "
+#~ "反馈自适应」闭环的通用专家系统框架。它在 **每个域都提供双引擎**——确定性规则引擎与贝叶斯自适应引擎——并统一到 "
+#~ "**一个共享接口** 之后。"
+
+#~ msgid ""
+#~ "One engineering constraint drives every "
+#~ "design choice: **an engine's decision "
+#~ "path must be predictable.** No heap "
+#~ "on the rule engine's hot path, no"
+#~ " C++ exceptions anywhere, no hidden "
+#~ "allocation, no virtual dispatch in the"
+#~ " code that runs on a microcontroller."
+#~ " The Bayesian engine relaxes this "
+#~ "only where it must — a single, "
+#~ "bounded allocation at ``load_model`` — "
+#~ "and keeps the per-inference path "
+#~ "allocation-free."
+#~ msgstr ""
+#~ "一条工程约束驱动着每一项设计选择：**引擎的决策路径必须是可预测的。** 规则引擎的热路径上零堆、任何地方都无 "
+#~ "C++ 异常、无隐藏分配、在微控制器上运行的代码中无虚分派。贝叶斯引擎仅在必须之处放宽——在 "
+#~ "``load_model`` 处做一次有界分配——并保持每次推理路径零分配。"
+
+#~ msgid "One core, three faces"
+#~ msgstr "一个核心，三个 API 面"
+
+#~ msgid "Three consumer faces, one implementation"
+#~ msgstr "三个消费面，同一套实现"
+
+#~ msgid "Face"
+#~ msgstr "API 面"
+
+#~ msgid "Header / module"
+#~ msgstr "头文件 / 模块"
+
+#~ msgid "Who it is for"
+#~ msgstr "面向谁"
+
+#~ msgid "C++17"
+#~ msgstr ""
+
+#~ msgid "``include/xpert/**``"
+#~ msgstr ""
+
+#~ msgid "Library consumers: compose a domain pack and own every field."
+#~ msgstr "库消费者：组合一个域包并掌控每个字段。"
+
+#~ msgid "C11"
+#~ msgstr ""
+
+#~ msgid "``api/xpert_types.h`` + ``api/xpert_api.h``"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Non-C++ firmware, glue code, scripted "
+#~ "tests: a frozen ABI over the same"
+#~ " core."
+#~ msgstr "非 C++ 固件、胶水代码、脚本化测试：同一核心之上的冻结 ABI。"
+
+#~ msgid "Python"
+#~ msgstr ""
+
+#~ msgid "``import xpert_python`` (optional)"
+#~ msgstr ""
+
+#~ msgid "Host-side simulation and data analysis, built on the C ABI."
+#~ msgstr "宿主机侧的仿真与数据分析，构建于 C ABI 之上。"
+
+#~ msgid "Where to start"
+#~ msgstr "从哪里开始"
+
+#~ msgid ""
+#~ "The site is organised by **what "
+#~ "you are trying to do**, not by "
+#~ "what the project did. Four doors, "
+#~ "one per reader:"
+#~ msgstr "本站按 **你要做什么** 组织，而不是按项目做了什么组织。四扇门，每类读者一扇："
+
+#~ msgid "If you are…"
+#~ msgstr "如果你是……"
+
+#~ msgid "Read"
+#~ msgstr "阅读"
+
+#~ msgid "Because"
+#~ msgstr "原因"
+
+#~ msgid "New to the library"
+#~ msgstr "初次接触本库"
+
+#~ msgid ":doc:`framework/index`"
+#~ msgstr ""
+
+#~ msgid "the concepts and the two engines, in dependency order"
+#~ msgstr "概念与两个引擎，按依赖顺序"
+
+#~ msgid "Wiring a domain"
+#~ msgstr "接入一个域"
+
+#~ msgid ":doc:`examples/washing_machine`"
+#~ msgstr ""
+
+#~ msgid "the flagship domain, worked end to end with both engines"
+#~ msgstr "旗舰域，用两个引擎端到端完整演示"
+
+#~ msgid "Deciding whether to use it"
+#~ msgstr "决定是否采用"
+
+#~ msgid ":doc:`framework/verification`"
+#~ msgstr ""
+
+#~ msgid "the honest limits: what runs, what only compiles, what is deferred"
+#~ msgstr "诚实边界：什么在跑、什么只是编译通过、什么被推迟"
+
+#~ msgid "Auditing a claim"
+#~ msgstr "审计某项声明"
+
+#~ msgid ":doc:`framework/api-surfaces` and the glossary"
+#~ msgstr ""
+
+#~ msgid "the ABI contract, the error model, and the exact meaning of each term"
+#~ msgstr "ABI 契约、错误模型，以及每个术语的确切含义"
+
+#~ msgid "What has actually been run"
+#~ msgstr "实际跑过什么"
+
+#~ msgid ""
+#~ "Three sentences, because each is a "
+#~ "different claim and only the first "
+#~ "is evidence:"
+#~ msgstr "三句话，因为每句是不同的声明，且只有第一句是证据："
+
+#~ msgid ""
+#~ "**Verified** — x86-64 Linux, gcc 13: "
+#~ "the unit suite, the rule/Bayesian "
+#~ "equivalence checks, and the software-"
+#~ "in-the-loop (SiL) runs on QEMU "
+#~ "and Renode. The washing-machine rule "
+#~ "engine matches its Python reference with"
+#~ " zero divergence."
+#~ msgstr ""
+#~ "**已验证** —— x86-64 Linux、gcc "
+#~ "13：单元测试套件、规则/贝叶斯等价性检查，以及 QEMU 与 Renode "
+#~ "上的软件在环（SiL）运行。洗衣机规则引擎与其 Python 参考实现零差异。"
+
+#~ msgid ""
+#~ "**Cross-compiled** — Cortex-M "
+#~ "(M3/M4/M7/M23/M33) and RISC-V 64 targets "
+#~ "compile and link; that is what the"
+#~ " cross-compile gate proves. It proves"
+#~ " the code *builds* for the "
+#~ "architecture, not that it *runs* there."
+#~ msgstr ""
+#~ "**已交叉编译** —— Cortex-M（M3/M4/M7/M23/M33）与 RISC-V "
+#~ "64 目标可编译并链接；这正是交叉编译门禁所证明的。它证明代码为该架构 **可构建**，并不证明代码在该架构上"
+#~ " **可运行**。"
+
+#~ msgid ""
+#~ "**Not run on silicon** — no target"
+#~ " board has executed this library yet."
+#~ " The gap between the second and "
+#~ "third sentence is where a porting "
+#~ "project does its work."
+#~ msgstr "**未在芯片上运行** —— 尚无目标板执行过本库。第二句与第三句之间的差距，正是移植项目要完成的工作。"
+
+#~ msgid "Honest limits"
+#~ msgstr "诚实边界"
+
+#~ msgid ""
+#~ "xpert does **not** claim, and does "
+#~ "not pretend to verify, the following:"
+#~ msgstr "xpert **不** 声称、也不假装验证以下各项："
+
+#~ msgid ""
+#~ "**Accuracy of the Bayesian engine** —"
+#~ " verified correct (the implementation "
+#~ "matches its contract), not verified "
+#~ "accurate (trained on synthetic data)."
+#~ msgstr "**贝叶斯引擎的准确性** —— 已验证正确（实现与契约一致），未验证准确（合成数据训练）。"
+
+#~ msgid ""
+#~ "**Real-world efficacy** — no washing,"
+#~ " sterilising, or care outcome is "
+#~ "promised; threshold values are suggestions,"
+#~ " enforced only in a control layer."
+#~ msgstr "**真实世界效果** —— 不承诺任何洗涤、杀菌或护理效果；阈值只是建议值，仅在控制层强制执行。"
+
+#~ msgid ""
+#~ "**Safety certification** — the recommender "
+#~ "is a Class A software item under"
+#~ " IEC 60730-1; it is not Class "
+#~ "B, not SIL, not ASIL."
+#~ msgstr "**安全认证** —— 推荐器是 IEC 60730-1 下的 Class A 软件项；它不是 Class B，不是 SIL，不是 ASIL。"
+
+#~ msgid ""
+#~ "**Independent validation** — the numbers "
+#~ "are reproducible by one person plus "
+#~ "tooling; reproducibility is not independence."
+#~ msgstr "**独立验证** —— 这些数字可由一个人加工具复现；可复现不等于独立。"
+
+#~ msgid "Project structure"
+#~ msgstr "项目结构"
 

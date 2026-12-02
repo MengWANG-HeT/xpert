@@ -1,0 +1,120 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 13:39+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/getting-started.rst:2 fa08a7cc6dfb475ca6451bfbac0cfb26
+msgid "Getting started: a first decision"
+msgstr "入门：第一次决策"
+
+#: ../../source/getting-started.rst:4 aece3b8a1295490ba4185f556e6e6734
+msgid ""
+"This guide uses the washing-machine rule API from a small C program. It "
+"creates a recommendation for one lightly soiled cotton top, then checks "
+"the result. This is an example of a decision, not a command to a real "
+"machine."
+msgstr "本指南通过一个简短的 C 程序调用洗衣机规则 API，为一件轻污棉质上衣生成建议并检查结果。这只是决策示例，不是对真实设备的控制指令。"
+
+#: ../../source/getting-started.rst:9 46214be7e6cc42f59e80cef24c8b1c08
+msgid "Prerequisites"
+msgstr "前置条件"
+
+#: ../../source/getting-started.rst:11 9a23d66c2bb5492490afaec09839e7d5
+msgid ""
+"Use a C11 compiler, a C++17 compiler and runtime, CMake and Conan 2. The "
+"C interface is implemented by C++ code: the final executable must link "
+"the C++ runtime. The project is not yet a promise of availability from a "
+"public package registry; the instructions below build a package from this"
+" checkout."
+msgstr ""
+"需要 C11 编译器、C++17 编译器及运行时、CMake 和 Conan 2。C 接口由 C++ 实现，最终可执行文件必须链接 C++ "
+"运行时。项目尚不保证可从公共包仓库获取；以下步骤从当前检出构建本地包。"
+
+#: ../../source/getting-started.rst:16 8c3bf99515be436abd9bb2e111d85405
+msgid "From the repository root, create a local release package:"
+msgstr "在仓库根目录创建本地 Release 包："
+
+#: ../../source/getting-started.rst:24 690fe77d11a94c6eacb097f746fb0fdf
+msgid ""
+"If a suitable Conan default profile already exists, omit ``conan profile "
+"detect``. This builds an uninstrumented consumer package and skips the "
+"test package's test suite; run the suite separately when validating the "
+"library. Conan may need network access for missing build dependencies."
+msgstr ""
+"如果已存在合适的 Conan 默认配置，可省略 ``conan profile detect``。此命令构建未插桩的客户端包并跳过 test "
+"package 测试套件；验证库时请另行运行测试。缺失的构建依赖可能需要联网获取。"
+
+#: ../../source/getting-started.rst:30 0f7b3112bc214c7588f3d8cb31bc61cd
+msgid "Write the consumer"
+msgstr "编写调用程序"
+
+#: ../../source/getting-started.rst:32 6b36c585e9b742e484267cdb898eec8a
+msgid "Create a separate ``consumer`` directory with the following ``main.c``:"
+msgstr "单独创建 ``consumer`` 目录，并写入以下 ``main.c``："
+
+#: ../../source/getting-started.rst:72 960c5533d7694cc7a673604678a1a53c
+msgid ""
+"The numeric codes above are specific to this domain's C interface; "
+"consult ``xpert/examples/washing_machine/washing_api.h`` and the domain "
+"types before constructing other requests. A successful API call is not "
+"necessarily a recommendation: always inspect ``status``."
+msgstr ""
+"以上数字编码属于该领域的 C 接口；构造其他请求前请查阅 "
+"``xpert/examples/washing_machine/washing_api.h`` 和领域类型。API "
+"调用成功不代表一定产生建议：务必检查 ``status``。"
+
+#: ../../source/getting-started.rst:78 ecaa2c444d434efa8e055d0a2983cad1
+msgid "Build and run"
+msgstr "构建与运行"
+
+#: ../../source/getting-started.rst:80 4ed91622394e449d912fc5463ea3b1bc
+msgid ""
+"In ``consumer/CMakeLists.txt`` link the Conan target. The C source is "
+"compiled as C, and the C++ linker supplies the runtime:"
+msgstr "在 ``consumer/CMakeLists.txt`` 中链接 Conan 目标。C 源码按 C 编译，C++ 链接器负责提供运行时："
+
+#: ../../source/getting-started.rst:92 d30124eb7b68457cb02f53e996c5de12
+msgid "From ``consumer`` generate the dependency files and build:"
+msgstr "在 ``consumer`` 目录中生成依赖文件并构建："
+
+#: ../../source/getting-started.rst:103 06d0878724ed415999cb960329f0d988
+msgid "For the example above the output is:"
+msgstr "上述示例的输出为："
+
+#: ../../source/getting-started.rst:109 2bf1643f29b94f549049dd6db198dd65
+msgid ""
+"The program's output is a recommendation derived from the bundled rule "
+"reference, not proof of washing performance. The output depends on the "
+"input; other requests can produce a split, reload or retry status."
+msgstr "程序输出是依据所附规则参考生成的建议，并不能证明洗涤效果。输出取决于输入；其他请求可能产生拆分、重新装载或重新输入状态。"
+
+#: ../../source/getting-started.rst:114 b9f8cf703e77428cbb376cde95a1e727
+msgid "Where to go next"
+msgstr "接下来"
+
+#: ../../source/getting-started.rst:116 f98344c6209b4dcdae9aa2a705ef4998
+msgid ""
+"See :doc:`examples/washing_machine` for the domain and its limits, and "
+":doc:`framework/api-surfaces` for the C++ and Python entry points. "
+"Bayesian inference requires a compatible ``model.bin``; the washing "
+"reference model is not shipped as part of this consumer example."
+msgstr ""
+"领域细节和限制见 :doc:`examples/washing_machine`；C++ 与 Python 入口见 :doc:`framework"
+"/api-surfaces`。贝叶斯推理需要兼容的 ``model.bin``；洗衣机参考模型不随此调用示例提供。"
+

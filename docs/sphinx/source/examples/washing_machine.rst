@@ -2,9 +2,10 @@ Washing machine (flagship domain)
 =================================
 
 The washing machine is xpert's **flagship domain** and its most complete
-demonstration: the rule engine is **F1 frozen** (may claim accuracy), the
+demonstration: the rule engine is **F1 reference-aligned**, the
 Bayesian engine is **F2 walk-through** (verified correct, not verified
-accurate).
+accurate). These labels are defined in :doc:`/framework/fidelity`. Reference
+agreement does not prove a real washing outcome.
 
 .. list-table:: Fidelity layering
    :header-rows: 1
@@ -25,8 +26,10 @@ accurate).
 Input vocabulary
 ----------------
 
-The domain input vocabulary is the **union** of each engine's input fields;
-each engine declares the subset it consumes.
+The rule C API accepts an array of garments and load-level colour settings.
+The Bayesian API accepts JSON observations described by its model contract.
+The following is a conceptual comparison, not a list of interchangeable API
+field names: see the C header and the model schema for the exact names.
 
 .. list-table:: Input fields (canonical)
    :header-rows: 1
@@ -99,32 +102,27 @@ argmax → gate → mask.
 Output vocabulary
 -----------------
 
-The rule engine outputs 6 fields; the Bayesian engine outputs 12 attributes;
-every field carries ``origin`` + ``certainty``.
+The rule C API returns a status, program, settings, split reasons and prompts
+in ``xpert_washing_result_t``. It does not expose per-field ``origin`` or
+``certainty``. The generic C++ rule adapter currently writes one
+``recommendation_status`` field with that metadata. The washing Bayesian
+reference model produces 12 attributes; its C API returns JSON values.
 
-.. list-table:: Rule-engine output (origin + certainty)
+.. list-table:: Rule C API output
    :header-rows: 1
 
    * - Field
      - Type
-     - origin
-     - certainty
    * - ``status``
      - 4 states
-     - Supported
-     - Deterministic
    * - ``program`` / ``program_name``
      - 8 programs
-     - Supported
-     - Deterministic
    * - ``temperature_c`` / ``spin_rpm`` / ``wash_duration_min`` / ``rinse_count``
      - numeric
-     - Supported
-     - Deterministic
    * - ``split_reasons``
      - bitset
-     - Supported
-     - Deterministic
+   * - ``retry_prompt`` / ``reload_prompt``
+     - optional messages
 
 .. list-table:: Bayesian-engine output (12 attributes)
    :header-rows: 1
@@ -168,17 +166,16 @@ Learning demonstration
 
 * **Rule engine** — no learning (``adapt`` is a no-op); deterministic output
   never drifts.
-* **Bayesian engine** — ``adapt`` updates the ``alpha`` concentrations; only
-  ``Preference``-class fields (detergent / softener dose) are learnable;
-  ``Safety`` / ``Engineering`` fields never learn.
+* **Bayesian engine** — explicit feedback can update model concentrations.
+  The caller must enforce which selections are permitted; the current
+  Bayesian feedback interface does not expose threshold-role enforcement.
 
 Deterministic vs adaptive (behaviour comparison)
 ------------------------------------------------
 
-The rule engine outputs **identically** in every round; the Bayesian engine
-drifts from the prior toward the user's preference under feedback. The two
-meet at the ends of the ``prior_strength`` continuum: the rule engine ≈
-``prior_strength = ∞``.
+For unchanged input the rule engine returns the same result. In the illustrated
+simulation the Bayesian distribution changes with feedback. This example does
+not prove that independently defined rule and Bayesian models are equivalent.
 
 .. figure:: ../../images/OUT_xpert_sim_drift_coexistence.png
    :alt: Both engines coexist: the rule engine anchors the baseline while the Bayesian engine adapts
@@ -189,7 +186,10 @@ meet at the ends of the ``prior_strength`` continuum: the rule engine ≈
 Stage-duration breakdown (F1 extra)
 -----------------------------------
 
-.. list-table:: 8-program catalogue (temperature/spin/total/rinse + five stage minutes)
+The following are catalogue defaults. For daily and heavy loads, the actual
+spin speed and duration can be adjusted based on the input load.
+
+.. list-table:: 8-program catalogue defaults (temperature/spin/total + five stage minutes)
    :header-rows: 1
 
    * - Program

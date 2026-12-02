@@ -1,9 +1,11 @@
 Two engines: rule vs Bayesian
 =============================
 
-Every domain ships two engines behind the same ``ExpertSystem`` interface.
-They are structurally independent and can be split apart (``engine/rule/`` and
-``engine/bayes/`` never include each other; they include only ``core/``).
+The rule and Bayesian implementations are separate. The intended domain
+architecture supports both methods, but availability varies by domain:
+the dryer Bayesian pack, for example, is currently a schema placeholder.
+The rule engine has a template interface; Bayesian inference is exposed
+through functions and a model handle rather than the same C++ class.
 
 .. list-table:: Engine comparison
    :header-rows: 1
@@ -19,18 +21,18 @@ They are structurally independent and can be split apart (``engine/rule/`` and
      - conditioned conjugate counts + posterior update
    * - Allocation
      - compile-time templates, **zero heap** (MCU)
-     - runtime data-driven, **bounded heap** (one allocation at ``load_model``; the inference path allocates nothing)
+     - runtime data-driven; model loading and inference use dynamic containers
    * - Learning
      - none (``adapt`` is a no-op)
-     - yes (``adapt`` updates the ``alpha`` concentrations)
+     - explicit feedback can update model ``alpha`` concentrations
    * - Knowledge injection
      - encoded directly as if-else
      - DirectPrior (informative prior)
    * - Output certainty
      - ``Deterministic``
-     - ``Confident`` / ``Fallback`` / ``Abstain``
+     - depends on the API and model; inspect the returned distribution
 
-The rule engine: compile-time five-piece pack
+The rule engine: compile-time domain pack
 ---------------------------------------------
 
 ``RuleEngine<RulePack>`` orchestrates a domain pack's five pieces as
@@ -40,7 +42,7 @@ The rule engine: compile-time five-piece pack
 
    RulePack::parse(obs)          -> Expected<Request>
    RulePack::evaluate(request)   -> Result
-   RulePack::write_decision(..)  -> write the FieldValue array
+   RulePack::write_decision(..)  -> number of fields written
 
 Thresholds are partitioned by role (``ThresholdRole``): ``Safety``,
 ``Engineering``, and ``Preference`` (the only learnable role). **Safety never
@@ -65,15 +67,16 @@ Inference is five steps (``infer.hpp``): locate the cell → normalise → argma
 The ``prior_strength`` continuum
 --------------------------------
 
-One knob, ``prior_strength``, decides "trust the expert vs trust the data" and
-connects the two engines into a single continuum:
+``prior_strength`` controls the additional prior weight assigned to an expert
+recommendation. The following is an intuition for a compatible model, not a
+claim that a separately implemented rule pack and an arbitrary Bayesian model
+have identical outputs:
 
 .. code-block:: text
 
-   prior_strength = ∞        → posterior pinned to the expert recommendation;
-                               behaviourally equivalent to the rule engine
+   very strong prior         → feedback has less influence on the distribution
    prior_strength large (50) → trust the expert; needs much feedback to move
-   prior_strength = 0        → uniform prior; trust the data entirely
+   prior_strength = 0        → no additional expert weight
 
 Two injection paths for expert knowledge
 ----------------------------------------
@@ -85,6 +88,7 @@ Two injection paths for expert knowledge
 Zero coupling, by construction
 ------------------------------
 
-``engine/rule/`` and ``engine/bayes/`` do not include each other; each includes
-only ``core/``. The C ABI prefixes are separate (``xpert_*`` / ``xpert_bayes_*``).
-This is the precondition for a future split and is not to be broken.
+``engine/rule/`` and ``engine/bayes/`` do not include each other. Their
+interfaces and memory behaviour differ; choose the path appropriate for the
+target rather than assuming that a rule-engine example runs unchanged with a
+Bayesian model.

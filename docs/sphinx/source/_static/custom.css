@@ -5,6 +5,28 @@
     height: auto;
 }
 
+/* Make the navigation hierarchy visible without relying on colour alone. */
+.wy-menu-vertical p.caption {
+    margin: 1.2em 0 0.35em;
+    padding: 0 1.6em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.wy-menu-vertical li.toctree-l1 > a {
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.wy-menu-vertical li.toctree-l2 > a {
+    padding-left: 2.4em;
+    line-height: 1.4;
+}
+
+.wy-menu-vertical li.current > a {
+    border-left: 3px solid #2980b9;
+}
+
 
 /* equation number right align */
 .eqno {

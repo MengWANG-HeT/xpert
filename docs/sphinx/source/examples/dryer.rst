@@ -1,122 +1,64 @@
-Dryer (F2 walk-through domain)
+Dryer: an experimental example
 ==============================
 
-The dryer is an **F2 walk-through domain**: runnable, explainable, extensible,
-but claiming no accuracy (``validity=Unverified``, marked uncalibrated).
-
-.. list-table:: Fidelity layering
-   :header-rows: 1
-
-   * - Engine
-     - Fidelity
-     - Validity
-     - Note
-   * - Rule engine
-     - F2 skeleton
-     - Unverified (uncalibrated)
-     - conservative fallback: unknown → safest output
-   * - Bayesian engine
-     - F2 skeleton
-     - Unverified (uncalibrated)
-     - schema + uniform prior; argmax takes the first index, marked Fallback
+This :doc:`F2 example </framework/fidelity>` illustrates a small rule pack.
+It is uncalibrated and is not suitable for controlling a real dryer without
+independent domain research and validation.
 
 Input vocabulary
 ----------------
 
-.. list-table:: Input fields
-   :header-rows: 1
-
-   * - Field
-     - Rule engine
-     - Bayesian engine
-     - Note
-   * - ``fabric``
-     - required
-     - required
-     - the material, deciding the temperature tier
+The current C++ example accepts one Boolean argument: ``fabric_known``.
+It does not identify a fabric type or expose a dryer C or Python API.
 
 Derived facts and conditions
 ----------------------------
 
-The rule engine derives one conditional fact — whether the fabric is known:
-known → deterministic tier, unknown → conservative fallback.
+The only condition is whether the caller says the fabric is known.
 
-Decision cascade (rule engine)
-------------------------------
+Decision cascade
+----------------
 
-1. Fabric unknown → ``DryTemperature::Low`` (50°C), ``certainty = Fallback``.
-2. Fabric known → ``DryTemperature::Medium`` (60°C), ``certainty =
-   Deterministic``.
+``DryerRulePack::evaluate(false)`` returns the low temperature setting and
+``Fallback`` certainty. Passing ``true`` returns the medium setting and
+``Deterministic`` certainty. Both results retain the default duration of
+60 minutes and ``dry_enabled = true``.
 
-Inference topology (Bayesian engine)
-------------------------------------
+Bayesian topology
+-----------------
 
-The Bayesian side mounts only the schema plus a uniform prior (no training, no
-calibration); an empty cell falls back to the uniform prior, argmax takes the
-first index, marked ``Fallback``.
+``DryerBayesPack`` currently contains placeholder schema types. It does not
+provide a dryer model file or an executable dryer-specific inference flow.
 
 Output vocabulary
 -----------------
 
-.. list-table:: Rule-engine output (origin + certainty)
-   :header-rows: 1
+The returned ``DryResult`` contains ``temperature`` (50, 60 or 70 as enum
+values), ``dry_minutes``, ``dry_enabled`` and ``certainty``. The current rule
+selects only the low or medium setting. It does not return per-field
+``origin`` metadata.
 
-   * - Field
-     - Type
-     - origin
-     - certainty
-   * - ``temperature``
-     - 3 tiers (Low 50°C / Medium 60°C / High 70°C)
-     - Supported
-     - Deterministic / Fallback
-   * - ``dry_minutes``
-     - minutes (default 60)
-     - Supported
-     - Deterministic / Fallback
-   * - ``dry_enabled``
-     - boolean (default true)
-     - Supported
-     - Deterministic
+Thresholds and constraints
+--------------------------
 
-Thresholds and constraint roles
--------------------------------
-
-.. list-table:: Thresholds / constraints
-   :header-rows: 1
-
-   * - Constant
-     - Value
-     - Role
-     - Note
-   * - ``DryTemperature::Low``
-     - 50°C
-     - Safety
-     - conservative fallback temperature (safest tier for unknown fabric)
-   * - ``DryTemperature::Medium`` / ``High``
-     - 60 / 70°C
-     - Engineering
-     - deterministic tiers
+The temperature values are example constants, not validated safety limits.
+The low setting is used as the example's fallback; this does not establish
+that it is safe for any particular fabric.
 
 Learning demonstration
 ----------------------
 
-A walk-through skeleton: the rule engine has no learning, the Bayesian engine
-mounts a uniform prior (no training); neither claims accuracy.
+The rule example does not learn. The Bayesian placeholder does not implement
+a dryer-specific training or adaptation demonstration.
 
 Provenance and assumptions
 --------------------------
 
-F2 walk-through skeleton; thresholds/tiers are **placeholder assumptions**
-(no independent domain research). ``PackManifest`` sets
-``fidelity=Skeleton``, ``validity=Unverified``, ``safety_class=ClassA``.
+The manifest marks the example as ``Skeleton`` and ``Unverified``. The values
+are placeholder assumptions, not conclusions from independent dryer research.
 
 Disclaimer
 ----------
 
-A walk-through skeleton claiming no drying efficacy, energy performance, or
-garment protection.
-
-**May say** — a runnable, explainable, extensible F2 skeleton; unknown fabric
-falls back to low temperature + short duration.
-**May not say** — "verified drying efficacy", "meets an energy standard",
-"automatically learns user habits".
+This example does not establish drying efficacy, energy performance, garment
+protection or compliance with a safety standard.

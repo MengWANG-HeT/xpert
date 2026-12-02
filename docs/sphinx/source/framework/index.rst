@@ -1,17 +1,18 @@
-Framework concepts
-==================
+Concepts and architecture
+=========================
 
-This chapter documents the framework-level concepts behind xpert, mapped
-one-to-one onto ``include/xpert/**``. Read the pages in order: each one builds
-on the vocabulary established before it.
+The following pages explain the contracts used by xpert. Start with the
+fidelity labels if you are evaluating an example, or with the core data model
+if you are integrating a domain.
 
 .. toctree::
    :maxdepth: 2
 
-   core-abstractions
-   engines
-   vocabulary
-   api-surfaces
-   methodology
-   verification
-   glossary
+   Fidelity levels <fidelity>
+   Core concepts <core-abstractions>
+   Rule and Bayesian engines <engines>
+   Domain vocabulary <vocabulary>
+   API and errors <api-surfaces>
+   Methodology <methodology>
+   MCU and SoC status <mcu-soc>
+   Glossary <glossary>

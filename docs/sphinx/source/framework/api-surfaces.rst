@@ -1,9 +1,9 @@
 Three API surfaces and the error model
 ======================================
 
-xpert exposes three API surfaces: a frozen C11 ABI, C++ headers, and an
-optional Python module that binds the C ABI. All three share the same
-``xpert_err_t`` error codes.
+xpert exposes C++ headers, a C11 API, and an optional Python module that binds
+the C API. C functions report errors using ``xpert_err_t`` codes; Python
+bindings raise exceptions for failed operations.
 
 .. list-table:: Three API surfaces
    :header-rows: 1
@@ -24,8 +24,10 @@ optional Python module that binds the C ABI. All three share the same
 The frozen C11 ABI
 ------------------
 
-``xpert_types.h`` is a C11-consumable, stable ABI: it carries no C++ features,
-and cross-ABI structs carry a ``size`` for runtime probing.
+``xpert_types.h`` is consumable from C11. The washing request and result
+structures are declared in ``xpert/examples/washing_machine/washing_api.h``;
+they do not currently contain a size field. C consumers must link the C++
+runtime.
 
 * **ABI version** — ``XPERT_ABI_VERSION = 100`` (i.e. 1.0.0); the major
   version increments on breaking change.

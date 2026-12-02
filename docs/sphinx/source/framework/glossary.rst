@@ -110,7 +110,7 @@ consistently throughout the documentation. Each entry gives the English term
      - Definition
    * - ``F1 / F2``
      - 保真度一级/二级
-     - F1 is frozen (may claim accuracy); F2 is a walk-through (claims no accuracy, marked uncalibrated)
+     - F1 aligns with a frozen reference; F2 is an uncalibrated experimental example. Neither label proves real-world effectiveness; see :doc:`fidelity`.
    * - ``E1–E4``
      - 证据一级~四级
      - constructive / specification-consistent / uncertainty-bounded / runtime-and-human
@@ -166,12 +166,10 @@ consistently throughout the documentation. Each entry gives the English term
      - a full-system simulator; the SiL carrier for ISA correctness
    * - ``Renode``
      - Renode 模拟器
-     - a board-level simulator; the SiL carrier for real vendor-board fit (``.repl``), complementary to QEMU
+     - a platform simulator using board descriptions (``.repl``), complementary to QEMU; it does not replace tests on hardware
 
 .. note::
 
    ``SiL`` was fixed as QEMU by the plan; Renode is a later, complementary
-   board-level deliverable. Together they cover "ISA correctness (QEMU) + real
-   board fit (Renode)". Performance numbers still belong to benchmark (HiL)
-   alone: neither QEMU nor Renode is cycle-accurate, so neither produces
-   performance figures.
+   board-level deliverable. Both execute selected cases in simulated
+   environments; neither establishes behaviour on physical hardware.
