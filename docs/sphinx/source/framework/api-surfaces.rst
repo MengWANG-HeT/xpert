@@ -1,68 +1,75 @@
-三个 API 面与错误码
-====================
+Three API surfaces and the error model
+======================================
 
-xpert 提供三个 API 面（plan §3.5）：C11 ABI（冻结）、C++（头文件）、Python（可选，绑
-C ABI）。三者共享同一套 ``xpert_err_t`` 错误码。
+xpert exposes three API surfaces: a frozen C11 ABI, C++ headers, and an
+optional Python module that binds the C ABI. All three share the same
+``xpert_err_t`` error codes.
 
-.. list-table:: 三个 API 面
+.. list-table:: Three API surfaces
    :header-rows: 1
 
-   * - API 面
-     - 头文件/入口
-     - 消费方
+   * - Surface
+     - Header / entry
+     - Consumer
    * - C11 ABI
      - ``api/xpert_types.h`` + ``api/xpert_api.h``
-     - 非 C++ 主控 / 脚本 / 第三方固件
-   * - C++（头文件）
+     - Non-C++ controllers, scripts, third-party firmware
+   * - C++ (headers)
      - ``include/xpert/**``
-     - C++ 库消费者
+     - C++ library consumers
    * - Python
      - ``import xpert_python``
-     - 仿真、数据分析、案例撰写
+     - Simulation, data analysis, case authoring
 
-C11 冻结 ABI
-------------
-
-``xpert_types.h`` 是 C11 可消费的稳定 ABI：不含 C++ 特性，跨 ABI 结构体带 ``size``
-供运行时探测（H3）。
-
-* **ABI 版本**：``XPERT_ABI_VERSION = 100`` （= 1.0.0，H3），破坏性变更时递增主版本。
-* **前缀分离**：规则侧 ``xpert_*``，贝叶斯侧 ``xpert_bayes_*`` （拆分预留）。
-
-C++ 层错误处理（G2）
---------------------
-
-core 层禁用 C++ 异常：可失败函数返回 ``etl::expected<T, xpert_err_t>``，不可失败函数
-返回裸值 + ``noexcept``；C ABI 层把 ``expected`` 映射为 ``xpert_err_t`` 返回码（E4）。
-
-统一错误码（五类）
+The frozen C11 ABI
 ------------------
 
-.. list-table:: xpert_err_t（``api/xpert_types.h`` ）
+``xpert_types.h`` is a C11-consumable, stable ABI: it carries no C++ features,
+and cross-ABI structs carry a ``size`` for runtime probing.
+
+* **ABI version** — ``XPERT_ABI_VERSION = 100`` (i.e. 1.0.0); the major
+  version increments on breaking change.
+* **Prefix separation** — ``xpert_*`` for the rule side, ``xpert_bayes_*`` for
+  the Bayesian side (a split-reservation).
+
+C++ error handling
+------------------
+
+The core layer forbids C++ exceptions: fallible functions return
+``etl::expected<T, xpert_err_t>``, infallible functions return a bare value and
+are ``noexcept``. The C ABI layer maps ``expected`` onto an ``xpert_err_t``
+return code.
+
+The five error-code families
+----------------------------
+
+.. list-table:: xpert_err_t (``api/xpert_types.h``)
    :header-rows: 1
 
-   * - 类别
-     - 码值
-     - 含义
-   * - 通用
+   * - Family
+     - Codes
+     - Meaning
+   * - General
      - ``XPERT_OK`` / ``XPERT_ERR_NULL`` / ``XPERT_ERR_RANGE`` / ``XPERT_ERR_STATE``
-     - 空指针 / 越界 / 状态错误
-   * - 模型
+     - null pointer / out of range / state error
+   * - Model
      - ``XPERT_ERR_MODEL_SCHEMA`` / ``MODEL_VERSION`` / ``MODEL_SHAPE``
-     - model.bin 契约不符 / 版本不符 / 形状越界
-   * - 状态
+     - model.bin contract mismatch / version mismatch / shape out of range
+   * - State
      - ``XPERT_ERR_STATE_VERSION`` / ``STATE_CORRUPT``
-     - StateBlob 版本不符 / 数据损坏
-   * - 反馈
+     - StateBlob version mismatch / corrupt data
+   * - Feedback
      - ``XPERT_ERR_FEEDBACK_INCONSISTENT`` / ``FEEDBACK_RANGE``
-     - 反馈自相矛盾 / 越界
-   * - 角色
+     - self-contradictory feedback / out of range
+   * - Role
      - ``XPERT_ERR_ROLE``
-     - Safety/Engineering 阈值进入可更新通道（D-09）
+     - a Safety/Engineering threshold entered the updatable channel
 
-Python 绑定
------------
+Python bindings
+---------------
 
-``xpert_python`` 直接绑定 C ABI（非重写逻辑）：规则引擎的 ``washing_evaluate``、
-贝叶斯引擎的 ``BayesModel`` （``infer``/``adapt``/``distribution``/``export_state``/
-``import_state`` ）。仿真与案例撰写以此为唯一入口，Python 参考实现只作正确性基准。
+``xpert_python`` binds the C ABI directly (it does not reimplement logic): the
+rule engine's ``washing_evaluate`` and the Bayesian engine's ``BayesModel``
+(``infer``/``adapt``/``distribution``/``export_state``/``import_state``).
+Simulation and case authoring use this as their sole entry point; the Python
+reference implementation serves only as a correctness oracle.

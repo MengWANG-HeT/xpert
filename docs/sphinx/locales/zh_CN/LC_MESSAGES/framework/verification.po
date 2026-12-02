@@ -1,0 +1,156 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 11:21+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/framework/verification.rst:2 92f16b28bac64a30a9eca4929bd21a82
+msgid "Verification and limits"
+msgstr "验证与边界"
+
+#: ../../source/framework/verification.rst:4 1cd899f3018947d299ae5e494c3b00a5
+msgid ""
+"This page separates what xpert has **proved**, what it has only "
+"**built**, and what it has **not done**. A statement about a machine is a"
+" statement about *that* machine; the three claims below are deliberately "
+"not interchangeable."
+msgstr ""
+"本页区分 xpert 已经 **证明** 了什么、只是 **构建** 了什么、以及 **尚未** "
+"做什么。关于某台机器的陈述就是关于*那台*机器的陈述；下面的三项声明刻意不可互换。"
+
+#: ../../source/framework/verification.rst:9 971a7997bdd44b8b88e96834096218dd
+msgid "What has actually been run"
+msgstr "实际跑过什么"
+
+#: ../../source/framework/verification.rst:11 15f63b22dc8e49108b64a4eb2e094f9a
+msgid ""
+"**Verified** — x86-64 Linux, gcc 13: the unit suite, the rule/Bayesian "
+"equivalence checks, and the SiL runs on QEMU and Renode. Every number in "
+"this documentation comes from that combination."
+msgstr ""
+"**已验证** —— x86-64 Linux、gcc 13：单元测试套件、规则/贝叶斯等价性检查，以及 QEMU 与 Renode 上的 SiL"
+" 运行。本文档的每一个数字都来自这一组合。"
+
+#: ../../source/framework/verification.rst:14 28c2bdcc638d49329c86466c5ff9540d
+msgid ""
+"**Cross-compiled** — Cortex-M (M3/M4/M7/M23/M33) and RISC-V 64 targets "
+"compile and link. That is what the cross-compile gate proves: the code "
+"*builds* for the architecture. It does not prove the code *runs* there."
+msgstr ""
+"**已交叉编译** —— Cortex-M（M3/M4/M7/M23/M33）与 RISC-V 64 "
+"目标可编译并链接。这正是交叉编译门禁所证明的：代码为该架构*可构建*。它并不证明代码在该架构上*可运行*。"
+
+#: ../../source/framework/verification.rst:17 7b6b03c17a30422da6aa8e442638a002
+msgid ""
+"**Not run on silicon** — no target board has executed this library. Not "
+"one measurement was taken on hardware."
+msgstr "**未在芯片上运行** —— 尚无目标板执行过本库。没有一项测量是在硬件上完成的。"
+
+#: ../../source/framework/verification.rst:21 4c3c35b268c14717a0014c7d4bf6b92c
+msgid "Reproducing the numbers"
+msgstr "复现这些数字"
+
+#: ../../source/framework/verification.rst:23 092b913b489c4f41b159e5bf033ea720
+msgid ""
+"The verified numbers come from the repository's own gates. From the "
+"repository root:"
+msgstr "已验证的数字来自仓库自身的门禁。在仓库根目录："
+
+#: ../../source/framework/verification.rst:38 afca88f2935747f1aa818e5a1d30bc21
+msgid ""
+"Each gate is reproducible by one person plus the pinned toolchain. That "
+"is reproducibility, not independence."
+msgstr "每个门禁都可由一个人加锁定工具链复现。这是可复现性，而非独立性。"
+
+#: ../../source/framework/verification.rst:42 035b9990ccbb468ab070203bd1f00ca7
+msgid "The four gaps money cannot buy"
+msgstr "钱买不到的四个缺口"
+
+#: ../../source/framework/verification.rst:44 50c3f11454c74d2db21e6ed6d73839af
+msgid ""
+"Four things remain unverifiable by this project alone, no matter how many"
+" gates pass:"
+msgstr "无论通过多少门禁，以下四项仍无法仅凭本项目验证："
+
+#: ../../source/framework/verification.rst:47 7c10945f65934820ab72d51bec322568
+msgid ""
+"**Independent verification & validation (IV&V)** — one person plus "
+"tooling produces reproducibility; it cannot produce independence."
+msgstr "**独立验证与确认（IV&V）** —— 一个人加工具只能做出可复现性，做不出独立性。"
+
+#: ../../source/framework/verification.rst:49 5621c5e20fa946e9998a94a1ae2b7abf
+msgid ""
+"**Tool confidence** — the compiler, static analysers, coverage, and "
+"mutation tools are not themselves qualified."
+msgstr "**工具置信度** —— 编译器、静态分析器、覆盖率与变异工具本身未做资质认定。"
+
+#: ../../source/framework/verification.rst:51 11f7770b8681482c81cae6316471021e
+msgid ""
+"**Hardware and field evidence** — no in-the-loop board and no real user "
+"data."
+msgstr "**硬件与现场证据** —— 无在环板卡、无真实用户数据。"
+
+#: ../../source/framework/verification.rst:53 f552d346ba984a8cb117bdd54021044e
+msgid ""
+"**Knowledge-acquisition validity** — the rules come from a single source;"
+" no independent expert-consensus check (e.g. Cohen's κ) has been "
+"performed."
+msgstr "**知识获取有效性** —— 规则来自单一来源；尚未做独立专家共识校验（如 Cohen's κ）。"
+
+#: ../../source/framework/verification.rst:56 4fba5c9e578b4e87a3e76fc8657d34c9
+msgid ""
+"The fourth gap is specific to the expert-system genre and is the most "
+"important difference between this page and a control-library compliance "
+"page."
+msgstr "第四个缺口是专家系统体裁特有的，也是本页与控制器库合规页最重要的区别。"
+
+#: ../../source/framework/verification.rst:60 4cb34966a39842769054304860294481
+msgid "Claims this project does not make"
+msgstr "本项目不做的声明"
+
+#: ../../source/framework/verification.rst:62 0e0897e5c6424969b8c2a0e68d6797b3
+msgid "xpert does **not** claim, and does not pretend to verify:"
+msgstr "xpert **不** 声称、也不假装验证："
+
+#: ../../source/framework/verification.rst:64 4b613e1d56b84af982f28a26c1196ad2
+msgid "washing, sterilising, shrinkage, deformation, or no-damage outcomes;"
+msgstr "洗涤、杀菌、缩水、变形或无损效果；"
+
+#: ../../source/framework/verification.rst:65 dd58600e1a29471d91c1291ea4a63c34
+msgid ""
+"that temperature or weight limits are enforced anywhere but the control "
+"layer;"
+msgstr "温度或重量限额在控制层之外任何地方被强制执行；"
+
+#: ../../source/framework/verification.rst:67 6d3049bfc50d4674a97ad7c5feae1a44
+msgid "Class B, SIL, ASIL, PL, or any medical-device classification;"
+msgstr "Class B、SIL、ASIL、PL 或任何医疗器械分类；"
+
+#: ../../source/framework/verification.rst:68 47c0fe093083408d82ec0c5ab448184b
+msgid "\"AI-driven\" behaviour or automatic learning of user habits."
+msgstr "「AI 驱动」行为或自动学习用户习惯。"
+
+#: ../../source/framework/verification.rst:70 f9ff0881d599473698993a94f480d39f
+msgid ""
+"For the sentences the project *may* and *may not* say, per industry, see "
+"the compliance pages (:doc:`/compliance/third-party` today; the full "
+"eight-industry cards arrive with the compliance milestone)."
+msgstr ""
+"关于本项目按行业*可以*说与*不可*说的原句，见合规页（今天为 :doc:`/compliance/third-"
+"party`；完整的八行业卡片随合规里程碑到来）。"
+

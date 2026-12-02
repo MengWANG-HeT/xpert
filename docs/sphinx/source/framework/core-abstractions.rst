@@ -1,81 +1,94 @@
-核心抽象：观测 → 决策 → 反馈自适应闭环
-==========================================
+Core abstractions: the observe → decide → feedback-adapt loop
+=============================================================
 
-xpert 的一等公民是**贝叶斯自适应闭环** （观测 → 决策 → 反馈自适应），规则引擎是它的
-「先验强度 → ∞」的**行为等价**退化（结构独立）。观测与反馈的形态开放（人类输入 /
-传感器读数等），框架不规定来源。
+xpert's first-class citizen is the **Bayesian adaptive closed loop** — observe,
+decide, receive feedback, update the posterior. The rule engine is the
+behaviourally equivalent degenerate case of this loop in which the prior
+strength tends to infinity; it is structurally independent, not a special case
+of the Bayesian engine. The form of observation and feedback is deliberately
+open: human input and sensor readings are both valid, and the framework does
+not prescribe the source.
 
-闭环五件套
-----------
+The five pieces of the loop
+---------------------------
 
-.. list-table:: 稳定 core 抽象
+.. list-table:: Stable core abstractions
    :header-rows: 1
 
-   * - 抽象
-     - 头文件
-     - 职责
+   * - Abstraction
+     - Header
+     - Responsibility
    * - ``Modal<T>``
      - ``core/modality.hpp``
-     - 三态模态值：``Observed``/``Unknown``/``NotApplicable``
+     - A three-state modal value: ``Observed`` / ``Unknown`` / ``NotApplicable``.
    * - ``Observation``
      - ``core/observation.hpp``
-     - 域级输入词表（``etl::vector``，固定容量、零堆）
+     - The domain input vocabulary (``etl::vector``, fixed capacity, zero heap).
    * - ``Decision``
      - ``core/decision.hpp``
-     - 域级输出词表偏赋值（``origin`` + ``certainty`` 双维度）
+     - A partial assignment over the output vocabulary, with ``origin`` + ``certainty``.
    * - ``Feedback``
      - ``core/feedback.hpp``
-     - 反馈证据契约（``HumanSelection``/``SensorReading`` ）
+     - The evidence contract (``HumanSelection`` / ``SensorReading``).
    * - ``ExpertSystem``
      - ``core/system.hpp``
-     - 单一接口（decide/adapt/export/import/manifest）
+     - The single interface (decide/adapt/export/import/manifest).
 
-模态值 ``Modal<T>``
--------------------
-
-人类输入与传感器读数都归一化到 ``Modal<T>``：
-
-* ``observed(v)`` —— 已观测，携带值。
-* ``unknown()`` —— 未知，驱动保守分支。
-* ``not_applicable()`` —— 不适用（与 ``Unknown`` 区分，例如「烘干温度」对空气洗不适用）。
-
-``Modal`` 的三态是决策保守性的根基：``Unknown`` → 保守回退，``NotApplicable`` →
-字段弃权（``Abstain`` ）。
-
-观测 ``Observation``
---------------------
-
-``Observation`` 携带域级输入词表的**全字段**，各引擎声明自己消费的子集
-（required/optional/ignored）。字段是 ``规范名 → Modal<Value>`` 的映射，固定容量
-``kMaxObservationFields = 64``，零堆。
-
-决策 ``Decision`` 与双维度语义
-------------------------------
-
-``Decision`` 是域级输出词表上的**偏赋值** （每个字段一条 ``FieldValue`` ），两条正交维度：
-
-* **``origin``** （值从哪来）：``Supported`` （本引擎算出）/ ``Prior`` （域默认）/
-  ``Unsupported`` （本引擎语义空间外）。
-* **``certainty``** （值多可信）：``Deterministic`` / ``Confident`` / ``Fallback`` /
-  ``Abstain``。
-
-二者正交（F3）：一个 ``Supported`` 值可以因证据薄弱而 ``Fallback``。
-
-反馈 ``Feedback``
------------------
-
-反馈由宿主**显式**触发 ``adapt(feedback)``，引擎不猜。证据形态开放：
-
-* ``HumanSelection`` —— 用户选值（``user_value`` / ``recommended_value`` /
-  ``was_modified`` ）。
-* ``SensorReading`` —— 传感器读数（带不确定性，依似然族更新）。
-
-``was_modified`` 是确认偏置的可观测钩子：仅记「主动纠正」，不把「接受默认」当证据。
-
-单一接口 ``ExpertSystem``
+Modal values ``Modal<T>``
 -------------------------
 
-规则引擎与贝叶斯引擎都实现同一接口，外部不区分内部（D-05）：
+Human input and sensor readings are both normalised into ``Modal<T>``:
+
+* ``observed(v)`` — observed, carrying a value.
+* ``unknown()`` — unknown; drives the conservative branch.
+* ``not_applicable()`` — not applicable; distinct from ``Unknown``. A drying
+  temperature, for example, does not apply to an air-wash cycle.
+
+The three states are the root of conservative decision-making: ``Unknown``
+falls back conservatively, while ``NotApplicable`` abstains from the field.
+
+Observation
+-----------
+
+An ``Observation`` carries **every field** of the domain input vocabulary;
+each engine declares the subset it consumes (required / optional / ignored).
+Fields map a canonical name to a ``Modal<Value>``, with a fixed capacity of
+``kMaxObservationFields = 64`` and no heap.
+
+Decision and its two orthogonal dimensions
+------------------------------------------
+
+A ``Decision`` is a **partial assignment** over the output vocabulary — one
+``FieldValue`` per field, with two orthogonal dimensions:
+
+* **``origin``** — where the value came from: ``Supported`` (computed by this
+  engine) / ``Prior`` (domain default) / ``Unsupported`` (outside this
+  engine's semantic space).
+* **``certainty``** — how trustworthy it is: ``Deterministic`` / ``Confident``
+  / ``Fallback`` / ``Abstain``.
+
+The two dimensions are orthogonal: a ``Supported`` value may still be
+``Fallback`` when the evidence is thin.
+
+Feedback
+--------
+
+Feedback is triggered **explicitly** by the host via ``adapt(feedback)``; the
+engine never guesses. The evidence shape is open:
+
+* ``HumanSelection`` — a user-chosen value (``user_value`` /
+  ``recommended_value`` / ``was_modified``).
+* ``SensorReading`` — a sensor reading with uncertainty, updated through the
+  likelihood family.
+
+``was_modified`` is the observable hook against confirmation bias: only an
+active correction counts as evidence, never the acceptance of a default.
+
+The single interface ``ExpertSystem``
+-------------------------------------
+
+Both engines implement the same interface, so callers never distinguish them
+internally:
 
 .. code-block:: cpp
 
@@ -85,14 +98,16 @@ xpert 的一等公民是**贝叶斯自适应闭环** （观测 → 决策 → �
    import_state(blob) -> void
    manifest()         -> PackManifest
 
-C++17 无 concept，用检测惯用法（``is_expert_system_v`` ）在编译期表达接口约束，
-缺件由 ``static_assert`` 报错（E1）。
+C++17 has no concepts, so the interface contract is expressed with the
+detection idiom (``is_expert_system_v``); a missing member fails the build with
+a ``static_assert``.
 
-错误通道与状态快照
-------------------
+Error channel and state snapshot
+--------------------------------
 
-* **错误处理禁用 C++ 异常（G2）**：core 层可失败函数返回 ``etl::expected<T, xpert_err_t>``，
-  不可失败函数返回裸值 + ``noexcept``。错误码五类（通用/模型/状态/反馈/角色，见
-  :doc:`api-surfaces`）。
-* **``StateBlob``**：``export/import`` 的序列化产物，只存数据 + ``schema_version``，
-  破坏性变更才 +1（E7）。
+* **No C++ exceptions.** Fallible core functions return
+  ``etl::expected<T, xpert_err_t>``; infallible functions return a bare value
+  and are ``noexcept``. The five error-code families are documented in
+  :doc:`api-surfaces`.
+* **``StateBlob``** — the serialisation artefact of ``export``/``import``; it
+  stores data plus ``schema_version``, bumped only on breaking change.

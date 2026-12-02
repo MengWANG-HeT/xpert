@@ -1,7 +1,9 @@
-框架文档
-========
+Framework concepts
+==================
 
-xpert 框架级概念文档，与 ``include/xpert/**`` 头文件一一对应。
+This chapter documents the framework-level concepts behind xpert, mapped
+one-to-one onto ``include/xpert/**``. Read the pages in order: each one builds
+on the vocabulary established before it.
 
 .. toctree::
    :maxdepth: 2
@@ -11,4 +13,5 @@ xpert 框架级概念文档，与 ``include/xpert/**`` 头文件一一对应。
    vocabulary
    api-surfaces
    methodology
+   verification
    glossary

@@ -1,114 +1,122 @@
-烘干机（F2 贯通域）
-===================
+Dryer (F2 walk-through domain)
+==============================
 
-烘干机是 xpert 的 **F2 贯通域**：可运行、可解释、可扩展，但不声称精度
-（``validity=Unverified``，标未标定）。
+The dryer is an **F2 walk-through domain**: runnable, explainable, extensible,
+but claiming no accuracy (``validity=Unverified``, marked uncalibrated).
 
-.. list-table:: 保真度分层
+.. list-table:: Fidelity layering
    :header-rows: 1
 
-   * - 引擎
-     - 保真度
-     - 有效性
-     - 说明
-   * - 规则引擎
-     - F2 贯通（Skeleton）
-     - Unverified（未标定）
-     - 保守回退：未知 → 最安全输出
-   * - 贝叶斯引擎
-     - F2 贯通（Skeleton）
-     - Unverified（未标定）
-     - schema + 均匀先验，argmax 取第一索引，标 Fallback
+   * - Engine
+     - Fidelity
+     - Validity
+     - Note
+   * - Rule engine
+     - F2 skeleton
+     - Unverified (uncalibrated)
+     - conservative fallback: unknown → safest output
+   * - Bayesian engine
+     - F2 skeleton
+     - Unverified (uncalibrated)
+     - schema + uniform prior; argmax takes the first index, marked Fallback
 
-输入词表
---------
+Input vocabulary
+----------------
 
-.. list-table:: 输入字段
+.. list-table:: Input fields
    :header-rows: 1
 
-   * - 字段
-     - 规则引擎
-     - 贝叶斯引擎
-     - 说明
-   * - ``fabric`` （材质）
+   * - Field
+     - Rule engine
+     - Bayesian engine
+     - Note
+   * - ``fabric``
      - required
      - required
-     - 烘干材质（决定温度档）
+     - the material, deciding the temperature tier
 
-派生事实与条件
---------------
+Derived facts and conditions
+----------------------------
 
-规则引擎派生「材质是否已知」这一条件事实：已知 → 确定性档位，未知 → 保守回退。
+The rule engine derives one conditional fact — whether the fabric is known:
+known → deterministic tier, unknown → conservative fallback.
 
-决策级联（规则引擎）
---------------------
+Decision cascade (rule engine)
+------------------------------
 
-1. 材质未知 → ``DryTemperature::Low`` （50°C），``certainty = Fallback``。
-2. 材质已知 → ``DryTemperature::Medium`` （60°C），``certainty = Deterministic``。
+1. Fabric unknown → ``DryTemperature::Low`` (50°C), ``certainty = Fallback``.
+2. Fabric known → ``DryTemperature::Medium`` (60°C), ``certainty =
+   Deterministic``.
 
-推理拓扑（贝叶斯引擎）
-----------------------
+Inference topology (Bayesian engine)
+------------------------------------
 
-贝叶斯侧只挂 schema + 均匀先验（不训练、不标定），空 cell 回退均匀先验，argmax 取
-第一个索引，标 ``Fallback``。
+The Bayesian side mounts only the schema plus a uniform prior (no training, no
+calibration); an empty cell falls back to the uniform prior, argmax takes the
+first index, marked ``Fallback``.
 
-输出词表
---------
+Output vocabulary
+-----------------
 
-.. list-table:: 规则引擎输出（origin + certainty）
+.. list-table:: Rule-engine output (origin + certainty)
    :header-rows: 1
 
-   * - 字段
-     - 类型
+   * - Field
+     - Type
      - origin
      - certainty
    * - ``temperature``
-     - 3 档（Low 50°C / Medium 60°C / High 70°C）
+     - 3 tiers (Low 50°C / Medium 60°C / High 70°C)
      - Supported
      - Deterministic / Fallback
    * - ``dry_minutes``
-     - 分钟（默认 60）
+     - minutes (default 60)
      - Supported
      - Deterministic / Fallback
    * - ``dry_enabled``
-     - 布尔（默认 true）
+     - boolean (default true)
      - Supported
      - Deterministic
 
-阈值与约束角色
---------------
+Thresholds and constraint roles
+-------------------------------
 
-.. list-table:: 阈值/约束
+.. list-table:: Thresholds / constraints
    :header-rows: 1
 
-   * - 常量
-     - 值
-     - 角色
-     - 说明
+   * - Constant
+     - Value
+     - Role
+     - Note
    * - ``DryTemperature::Low``
      - 50°C
      - Safety
-     - 保守回退温度（未知材质最安全档）
+     - conservative fallback temperature (safest tier for unknown fabric)
    * - ``DryTemperature::Medium`` / ``High``
      - 60 / 70°C
      - Engineering
-     - 确定性档位
+     - deterministic tiers
 
-学习演示
---------
+Learning demonstration
+----------------------
 
-本域为贯通骨架：规则引擎无学习，贝叶斯引擎挂均匀先验（不训练），二者均不声称精度。
+A walk-through skeleton: the rule engine has no learning, the Bayesian engine
+mounts a uniform prior (no training); neither claims accuracy.
 
-溯源与假设
+Provenance and assumptions
+--------------------------
+
+F2 walk-through skeleton; thresholds/tiers are **placeholder assumptions**
+(no independent domain research). ``PackManifest`` sets
+``fidelity=Skeleton``, ``validity=Unverified``, ``safety_class=ClassA``.
+
+Disclaimer
 ----------
 
-F2 贯通骨架，阈值/档位为**占位假设** （无独立领域研究佐证）；``PackManifest``
-``fidelity=Skeleton``、``validity=Unverified``、``safety_class=ClassA``。
+A walk-through skeleton claiming no drying efficacy, energy performance, or
+garment protection.
 
-免责声明
---------
-
-本域为贯通骨架，不声称任何烘干效果、能耗或衣物保护性能。
-
-**May say**：可运行、可解释、可扩展的 F2 骨架；未知材质回退低温 + 短时。
-**May not say**：「已验证烘干效果」「满足某能效标准」「自动学习用户习惯」。
+**May say** — a runnable, explainable, extensible F2 skeleton; unknown fabric
+falls back to low temperature + short duration.
+**May not say** — "verified drying efficacy", "meets an energy standard",
+"automatically learns user habits".

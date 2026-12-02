@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 10:48+0800\n"
+"POT-Creation-Date: 2026-12-02 11:21+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,272 +19,279 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/examples/dryer.rst:2 8e0cc2e77a3b4461942c8039bbff429d
-msgid "烘干机（F2 贯通域）"
-msgstr ""
+#: ../../source/examples/dryer.rst:2 aea926cf10c044ddbfb510ef52732a93
+msgid "Dryer (F2 walk-through domain)"
+msgstr "烘干机（F2 贯通域）"
 
-#: ../../source/examples/dryer.rst:4 369ec80383bc423786d8638aef09ba25
-msgid "烘干机是 xpert 的 **F2 贯通域**：可运行、可解释、可扩展，但不声称精度 （``validity=Unverified``，标未标定）。"
-msgstr ""
+#: ../../source/examples/dryer.rst:4 f2bcdcf3524e42d4a18e21da3ac047d2
+msgid ""
+"The dryer is an **F2 walk-through domain**: runnable, explainable, "
+"extensible, but claiming no accuracy (``validity=Unverified``, marked "
+"uncalibrated)."
+msgstr "烘干机是 **F2 贯通域**：可运行、可解释、可扩展，但不声称精度（``validity=Unverified``，标未标定）。"
 
-#: ../../source/examples/dryer.rst:7 69dbaff316e84877bd33c2447a6f2376
-msgid "保真度分层"
-msgstr ""
+#: ../../source/examples/dryer.rst:7 3e1cb484634949bdbf8555d2d9dbb4ea
+msgid "Fidelity layering"
+msgstr "保真度分层"
 
-#: ../../source/examples/dryer.rst:10 fa0c8ce27a4c439ab07ca43b6ca96211
-msgid "引擎"
-msgstr ""
+#: ../../source/examples/dryer.rst:10 093eedd229d841c9b8b558d5f22ccdc3
+msgid "Engine"
+msgstr "引擎"
 
-#: ../../source/examples/dryer.rst:11 d4906b553bc8439eaec6ec270e1bd09f
-msgid "保真度"
-msgstr ""
+#: ../../source/examples/dryer.rst:11 83b3904b027e4e4a89935a559e7ead49
+msgid "Fidelity"
+msgstr "保真度"
 
-#: ../../source/examples/dryer.rst:12 384a06474caf4eae9181f221061a61b5
-msgid "有效性"
-msgstr ""
+#: ../../source/examples/dryer.rst:12 306fe5b0f5674148a49d02c2c00c6c04
+msgid "Validity"
+msgstr "有效性"
 
 #: ../../source/examples/dryer.rst:13 ../../source/examples/dryer.rst:32
-#: ../../source/examples/dryer.rst:87 253e31b1231b48c6bbe380a2918cc4af
-#: 2bb08144321e4e3fa11dc02466714fb4 58522d173a16440db613bbadbf5a2b27
-msgid "说明"
-msgstr ""
+#: ../../source/examples/dryer.rst:90 9f5687544b51489e91d814fd954390e1
+#: a837acc0051740dc9cb820d56a6e85fb e67f8d53e8cd47f8a7bcdf6ac2c1eacf
+msgid "Note"
+msgstr "说明"
 
 #: ../../source/examples/dryer.rst:14 ../../source/examples/dryer.rst:30
-#: 3efbbc387d6c4f3ca1238bcf7cbb4ea3 41bf68b27511419f9433c744854bec1c
-msgid "规则引擎"
-msgstr ""
+#: 63ea6496622741c0bd09c7247844ec44 a685df0bd23f435290223a498901e30a
+msgid "Rule engine"
+msgstr "规则引擎"
 
 #: ../../source/examples/dryer.rst:15 ../../source/examples/dryer.rst:19
-#: 96d85e62ade74f7396f7fc5a9c5c17c0 da0d4697dc024e8aa2725630e4f0418b
-msgid "F2 贯通（Skeleton）"
-msgstr ""
+#: 27be72173d9d4c65b9ae7cd39f8e8112 5dfb2787dd3b4bb681cb3a2def3350d5
+msgid "F2 skeleton"
+msgstr "F2 贯通"
 
 #: ../../source/examples/dryer.rst:16 ../../source/examples/dryer.rst:20
-#: 4ce4f2922c8f4af5bba356c61d9f9551 b7984337495a4655afe6881f6e661e95
-msgid "Unverified（未标定）"
-msgstr ""
+#: 285dbeb359764380b82392318a65d0ea b308e4d5251e48ea948b8eabb8a4023b
+msgid "Unverified (uncalibrated)"
+msgstr "Unverified（未标定）"
 
-#: ../../source/examples/dryer.rst:17 6ec75525fd93494fb6d0e51ac7cda0de
-msgid "保守回退：未知 → 最安全输出"
-msgstr ""
+#: ../../source/examples/dryer.rst:17 0351677198ff45ffb9a4d15b2a02acd5
+msgid "conservative fallback: unknown → safest output"
+msgstr "保守回退：未知 → 最安全输出"
 
 #: ../../source/examples/dryer.rst:18 ../../source/examples/dryer.rst:31
-#: b65808c11d8547589c348765b7b373fe ee1b6e2f94e9447aaac3251218469d28
-msgid "贝叶斯引擎"
-msgstr ""
+#: 07f67b6a996b4ccfba3c0311f39effe1 3e12175c166a406d9d84a16873011df6
+msgid "Bayesian engine"
+msgstr "贝叶斯引擎"
 
-#: ../../source/examples/dryer.rst:21 fec4d8a5196942d9b75e37359d85f9c4
-msgid "schema + 均匀先验，argmax 取第一索引，标 Fallback"
-msgstr ""
+#: ../../source/examples/dryer.rst:21 e8c8d189e97140b0894766c9431d15b7
+msgid "schema + uniform prior; argmax takes the first index, marked Fallback"
+msgstr "schema + 均匀先验；argmax 取第一索引，标 Fallback"
 
-#: ../../source/examples/dryer.rst:24 a4f50cd906eb446bae921458d04363a7
-msgid "输入词表"
-msgstr ""
+#: ../../source/examples/dryer.rst:24 eb8539f47be0472fb75d7bb7158f0127
+msgid "Input vocabulary"
+msgstr "输入词表"
 
-#: ../../source/examples/dryer.rst:26 3408eff2bf194edfb1be1acd61255df2
-msgid "输入字段"
-msgstr ""
+#: ../../source/examples/dryer.rst:26 f58638bdb106437daf019aaa30a20993
+msgid "Input fields"
+msgstr "输入字段"
 
-#: ../../source/examples/dryer.rst:29 ../../source/examples/dryer.rst:61
-#: 59c5fbd3d19a4918ba127b4cad95d986 c77e9daaa624441e951d4d26aa1a86fb
-msgid "字段"
-msgstr ""
+#: ../../source/examples/dryer.rst:29 ../../source/examples/dryer.rst:64
+#: 108a9d79657b40be8e0c5aa14cdb7700 8e197c90d56a442185d1a6dbb75218dd
+msgid "Field"
+msgstr "字段"
 
-#: ../../source/examples/dryer.rst:33 f42d5758a06e42e3991a235142c56264
-msgid "``fabric`` （材质）"
+#: ../../source/examples/dryer.rst:33 6d26cefc21ed4c3fa4151f7bfd40eadf
+msgid "``fabric``"
 msgstr ""
 
 #: ../../source/examples/dryer.rst:34 ../../source/examples/dryer.rst:35
-#: ab1563cb5dee448da92b0e8db235bc08 d06f38533299412f8b78ce4ad8051770
+#: d9ea1062377c41859e9959be1df47634 e05fec3689b341569bd3e0dbb538ec0f
 msgid "required"
 msgstr ""
 
-#: ../../source/examples/dryer.rst:36 5cfaf5f2270944349c0279ce32c09881
-msgid "烘干材质（决定温度档）"
-msgstr ""
+#: ../../source/examples/dryer.rst:36 935912b78a9846deac8f70fe6fba523d
+msgid "the material, deciding the temperature tier"
+msgstr "材质，决定温度档"
 
-#: ../../source/examples/dryer.rst:39 67c63d8897994fa6a85f42b0a35284b4
-msgid "派生事实与条件"
-msgstr ""
+#: ../../source/examples/dryer.rst:39 e997580b194549628b006c582d09b152
+msgid "Derived facts and conditions"
+msgstr "派生事实与条件"
 
-#: ../../source/examples/dryer.rst:41 bf4c18bf39634745bc8cdd9be59f1d04
-msgid "规则引擎派生「材质是否已知」这一条件事实：已知 → 确定性档位，未知 → 保守回退。"
-msgstr ""
+#: ../../source/examples/dryer.rst:41 96c94612472546719e383c13c7061e2b
+msgid ""
+"The rule engine derives one conditional fact — whether the fabric is "
+"known: known → deterministic tier, unknown → conservative fallback."
+msgstr "规则引擎派生一个条件事实——材质是否已知：已知 → 确定性档位，未知 → 保守回退。"
 
-#: ../../source/examples/dryer.rst:44 8929907247a645a58d5a403ce81a7d4d
-msgid "决策级联（规则引擎）"
-msgstr ""
+#: ../../source/examples/dryer.rst:45 c37a66239fb64c27bf401681adb3f79d
+msgid "Decision cascade (rule engine)"
+msgstr "决策级联（规则引擎）"
 
-#: ../../source/examples/dryer.rst:46 fe6080008680440281f1c4e94e228af9
-msgid "材质未知 → ``DryTemperature::Low`` （50°C），``certainty = Fallback``。"
-msgstr ""
+#: ../../source/examples/dryer.rst:47 c37f540675af46fa84ede7a7e30e88dc
+msgid "Fabric unknown → ``DryTemperature::Low`` (50°C), ``certainty = Fallback``."
+msgstr "材质未知 → ``DryTemperature::Low`` （50°C），``certainty = Fallback``。"
 
-#: ../../source/examples/dryer.rst:47 91e1144e724a483e97e3b75606511219
-msgid "材质已知 → ``DryTemperature::Medium`` （60°C），``certainty = Deterministic``。"
-msgstr ""
+#: ../../source/examples/dryer.rst:48 ee3845655162425fb38a640c50a648b2
+msgid ""
+"Fabric known → ``DryTemperature::Medium`` (60°C), ``certainty = "
+"Deterministic``."
+msgstr "材质已知 → ``DryTemperature::Medium`` （60°C），``certainty = Deterministic``。"
 
-#: ../../source/examples/dryer.rst:50 3a6454da7b74428c87aabefb0f77939d
-msgid "推理拓扑（贝叶斯引擎）"
-msgstr ""
+#: ../../source/examples/dryer.rst:52 47f3a8db3ddd475ba5d8105ead4b32b8
+msgid "Inference topology (Bayesian engine)"
+msgstr "推理拓扑（贝叶斯引擎）"
 
-#: ../../source/examples/dryer.rst:52 a1788baa60994cdfa377032b3eb73f2d
-msgid "贝叶斯侧只挂 schema + 均匀先验（不训练、不标定），空 cell 回退均匀先验，argmax 取 第一个索引，标 ``Fallback``。"
-msgstr ""
+#: ../../source/examples/dryer.rst:54 5ae950204d6344cebe17d6e80db050e8
+msgid ""
+"The Bayesian side mounts only the schema plus a uniform prior (no "
+"training, no calibration); an empty cell falls back to the uniform prior,"
+" argmax takes the first index, marked ``Fallback``."
+msgstr "贝叶斯侧只挂 schema + 均匀先验（不训练、不标定）；空 cell 回退均匀先验，argmax 取第一索引，标 ``Fallback``。"
 
-#: ../../source/examples/dryer.rst:56 265b5bca6de14880b3c50dd8b0f5c509
-msgid "输出词表"
-msgstr ""
+#: ../../source/examples/dryer.rst:59 b395cba7b026462fa53c994338b82ff6
+msgid "Output vocabulary"
+msgstr "输出词表"
 
-#: ../../source/examples/dryer.rst:58 a2007f6ee7b840ffbc1c8f4faca005a1
-msgid "规则引擎输出（origin + certainty）"
-msgstr ""
+#: ../../source/examples/dryer.rst:61 45e945621aa14d948be6e73e6bc986df
+msgid "Rule-engine output (origin + certainty)"
+msgstr "规则引擎输出（origin + certainty）"
 
-#: ../../source/examples/dryer.rst:62 ad43dc0ca00a47c99a85397a1063aa69
-msgid "类型"
-msgstr ""
+#: ../../source/examples/dryer.rst:65 3f1cf0b9d2ab4980bb10c6b5f0911a8e
+msgid "Type"
+msgstr "类型"
 
-#: ../../source/examples/dryer.rst:63 47eccf7335de41aeb6a06369899a6cc3
+#: ../../source/examples/dryer.rst:66 ae44ea645e6b44ea986655005311bb3a
 msgid "origin"
 msgstr ""
 
-#: ../../source/examples/dryer.rst:64 3336e7648c9541a1aa2cb74189341036
+#: ../../source/examples/dryer.rst:67 86d14cf776d44112b7f331282d6087d3
 msgid "certainty"
 msgstr ""
 
-#: ../../source/examples/dryer.rst:65 2042bd40e54e4449a7d0a7cadf3a8533
+#: ../../source/examples/dryer.rst:68 427512ce7b134d19bdc14b9c02846365
 msgid "``temperature``"
 msgstr ""
 
-#: ../../source/examples/dryer.rst:66 36ca9a98ce8441c79aa5b974253da5eb
-msgid "3 档（Low 50°C / Medium 60°C / High 70°C）"
-msgstr ""
+#: ../../source/examples/dryer.rst:69 60b138b9405d43e49b7d52e257ee8d14
+msgid "3 tiers (Low 50°C / Medium 60°C / High 70°C)"
+msgstr "3 档（Low 50°C / Medium 60°C / High 70°C）"
 
-#: ../../source/examples/dryer.rst:67 ../../source/examples/dryer.rst:71
-#: ../../source/examples/dryer.rst:75 4e73954aa29e42a184d12428215b43ae
-#: 784c9aa07dfa4ecb86f0d48925e92101 b0b6ed92a4f041abaa791a44b4268cdc
+#: ../../source/examples/dryer.rst:70 ../../source/examples/dryer.rst:74
+#: ../../source/examples/dryer.rst:78 c522e47d8e644846875755def06da1fd
+#: cb428f4437174c50be455a7007c1f6c0 ef107f83715c4635aa79ead518221fbf
 msgid "Supported"
 msgstr ""
 
-#: ../../source/examples/dryer.rst:68 ../../source/examples/dryer.rst:72
-#: 831e3e31d52848debd4e22557bc8ecb5 ac9c2f349bc8483da52692656c2214a3
+#: ../../source/examples/dryer.rst:71 ../../source/examples/dryer.rst:75
+#: 35a084aa758045b79103b384e947b76e 64c4a794b0174acc9cdaa1a47f989ec6
 msgid "Deterministic / Fallback"
-msgstr ""
+msgstr "Deterministic / Fallback"
 
-#: ../../source/examples/dryer.rst:69 b68a7cd81a394f72a8cef676a3442662
+#: ../../source/examples/dryer.rst:72 8efed66aabf845fa906c8dead803d96a
 msgid "``dry_minutes``"
 msgstr ""
 
-#: ../../source/examples/dryer.rst:70 fe1e4f965ffa43ed919b300c0ef4a6b7
-msgid "分钟（默认 60）"
-msgstr ""
+#: ../../source/examples/dryer.rst:73 068f1a8a49404f34ba4f85a2f5de3f1c
+msgid "minutes (default 60)"
+msgstr "分钟（默认 60）"
 
-#: ../../source/examples/dryer.rst:73 ffcca04f751349848c73f32929a710c0
+#: ../../source/examples/dryer.rst:76 1c2027ed9084442e85ea21c2911704cb
 msgid "``dry_enabled``"
 msgstr ""
 
-#: ../../source/examples/dryer.rst:74 713cefa54c3b43b2a127ede25f0313fa
-msgid "布尔（默认 true）"
-msgstr ""
+#: ../../source/examples/dryer.rst:77 adfc76fa8e8a4a2ea6eca5cfe976e666
+msgid "boolean (default true)"
+msgstr "布尔（默认 true）"
 
-#: ../../source/examples/dryer.rst:76 8515a03fa6654aeaa2bc1c50b6898d79
+#: ../../source/examples/dryer.rst:79 49c83744a1674b9898fa9b64e4c4b7e8
 msgid "Deterministic"
 msgstr ""
 
-#: ../../source/examples/dryer.rst:79 a458fbcbeaff46739454d72db8152b70
-msgid "阈值与约束角色"
-msgstr ""
+#: ../../source/examples/dryer.rst:82 80e94fd8945847a5b1167b9f451a24ff
+msgid "Thresholds and constraint roles"
+msgstr "阈值与约束角色"
 
-#: ../../source/examples/dryer.rst:81 7737aeaf4c8c45658891a42040e369fd
-msgid "阈值/约束"
-msgstr ""
+#: ../../source/examples/dryer.rst:84 b548593fb88142308057fa5d21d9dc32
+msgid "Thresholds / constraints"
+msgstr "阈值 / 约束"
 
-#: ../../source/examples/dryer.rst:84 c337dd3deadc4fb288ead7696bc8d968
-msgid "常量"
-msgstr ""
+#: ../../source/examples/dryer.rst:87 ea7bd55700674dd2aa53f16b7e3dc2ec
+msgid "Constant"
+msgstr "常量"
 
-#: ../../source/examples/dryer.rst:85 1a5651271cde4aff922b02620bd183d2
-msgid "值"
-msgstr ""
+#: ../../source/examples/dryer.rst:88 b08ea9451f92400ababe30c1ac778617
+msgid "Value"
+msgstr "值"
 
-#: ../../source/examples/dryer.rst:86 7ce00d25eb4248d2a4ec4f0f84c7f5e5
-msgid "角色"
-msgstr ""
+#: ../../source/examples/dryer.rst:89 193a3a83f12b407e99992a1d0692ea0f
+msgid "Role"
+msgstr "角色"
 
-#: ../../source/examples/dryer.rst:88 6e7bc494e59e4794bf53c9730088aab1
+#: ../../source/examples/dryer.rst:91 038c8a2177414f9f969b817f2bbadeb9
 msgid "``DryTemperature::Low``"
-msgstr ""
+msgstr "``DryTemperature::Low``"
 
-#: ../../source/examples/dryer.rst:89 cfb6ee0c660b4e22b64ae7bebce1b0a9
+#: ../../source/examples/dryer.rst:92 0da419d92af94ca084540abfb9fa35ca
 msgid "50°C"
 msgstr ""
 
-#: ../../source/examples/dryer.rst:90 ba5dde413de841d3a0013c9efcbd6706
+#: ../../source/examples/dryer.rst:93 0098ae470f784647afa5302992a40cda
 msgid "Safety"
 msgstr ""
 
-#: ../../source/examples/dryer.rst:91 6a7330c20dae4a61a69486c72878eb1d
-msgid "保守回退温度（未知材质最安全档）"
-msgstr ""
+#: ../../source/examples/dryer.rst:94 a731dba4b3d54a1d9e2866f40af8cc1c
+msgid "conservative fallback temperature (safest tier for unknown fabric)"
+msgstr "保守回退温度（未知材质最安全档）"
 
-#: ../../source/examples/dryer.rst:92 0aa314f57c744c95aad669574bb7032c
+#: ../../source/examples/dryer.rst:95 b820c22dddb84a52b7e5ddb700b66d2f
 msgid "``DryTemperature::Medium`` / ``High``"
-msgstr ""
+msgstr "``DryTemperature::Medium`` / ``High``"
 
-#: ../../source/examples/dryer.rst:93 56d08ef2e90f4332b3eae605737fe51b
+#: ../../source/examples/dryer.rst:96 783e9e72a99941f2837e9df1c45f4a6d
 msgid "60 / 70°C"
-msgstr ""
+msgstr "60 / 70°C"
 
-#: ../../source/examples/dryer.rst:94 1016266910004e3eaa43c9d77d3a99f7
+#: ../../source/examples/dryer.rst:97 021b89555e404f489cfff7a53e40819e
 msgid "Engineering"
 msgstr ""
 
-#: ../../source/examples/dryer.rst:95 4dc54a668bc44a0f9bda11a548d31dd5
-msgid "确定性档位"
-msgstr ""
+#: ../../source/examples/dryer.rst:98 cfb3965c74074cce954f27be1347dead
+msgid "deterministic tiers"
+msgstr "确定性档位"
 
-#: ../../source/examples/dryer.rst:98 88222d8cc68a40379735005d458bc795
-msgid "学习演示"
-msgstr ""
+#: ../../source/examples/dryer.rst:101 7a682ebc0b084bf88a58978376b7e187
+msgid "Learning demonstration"
+msgstr "学习演示"
 
-#: ../../source/examples/dryer.rst:100 7b09860ec56e43a1879f52a69fb02a09
-msgid "本域为贯通骨架：规则引擎无学习，贝叶斯引擎挂均匀先验（不训练），二者均不声称精度。"
-msgstr ""
-
-#: ../../source/examples/dryer.rst:103 b83032f2a5314df1b896c1e2489b9adc
-msgid "溯源与假设"
-msgstr ""
-
-#: ../../source/examples/dryer.rst:105 c4dfa60a18e54ea1a40a9d4447219ad1
+#: ../../source/examples/dryer.rst:103 0ec91bd899da4c6e8ee8aae8a9df6a78
 msgid ""
-"F2 贯通骨架，阈值/档位为**占位假设** （无独立领域研究佐证）；``PackManifest`` "
+"A walk-through skeleton: the rule engine has no learning, the Bayesian "
+"engine mounts a uniform prior (no training); neither claims accuracy."
+msgstr "贯通骨架：规则引擎无学习，贝叶斯引擎挂均匀先验（不训练）；二者均不声称精度。"
+
+#: ../../source/examples/dryer.rst:107 ac880f93a8a74286b54bbcc29229b4fd
+msgid "Provenance and assumptions"
+msgstr "溯源与假设"
+
+#: ../../source/examples/dryer.rst:109 08e1282278a84c118ff1390a17b5965a
+msgid ""
+"F2 walk-through skeleton; thresholds/tiers are **placeholder "
+"assumptions** (no independent domain research). ``PackManifest`` sets "
+"``fidelity=Skeleton``, ``validity=Unverified``, ``safety_class=ClassA``."
+msgstr ""
+"F2 贯通骨架；阈值/档位为 **占位假设** （无独立领域研究）。``PackManifest`` 设 "
 "``fidelity=Skeleton``、``validity=Unverified``、``safety_class=ClassA``。"
-msgstr ""
 
-#: ../../source/examples/dryer.rst:109 309871f276b34796a296de8f2d593adc
-msgid "免责声明"
-msgstr ""
+#: ../../source/examples/dryer.rst:114 84dc6061edf34e109d922480b7e09574
+msgid "Disclaimer"
+msgstr "免责声明"
 
-#: ../../source/examples/dryer.rst:111 cac0acb8d233473a95380c065f1ebbca
-msgid "本域为贯通骨架，不声称任何烘干效果、能耗或衣物保护性能。"
-msgstr ""
-
-#: ../../source/examples/dryer.rst:113 674abe70aa7344e3b62ae1238791a0fe
+#: ../../source/examples/dryer.rst:116 f850001ffb0343209e4c1b4e8cd04e18
 msgid ""
-"**May say**：可运行、可解释、可扩展的 F2 骨架；未知材质回退低温 + 短时。 **May not "
-"say**：「已验证烘干效果」「满足某能效标准」「自动学习用户习惯」。"
+"A walk-through skeleton claiming no drying efficacy, energy performance, "
+"or garment protection."
+msgstr "贯通骨架，不声称任何烘干效果、能耗或衣物保护。"
+
+#: ../../source/examples/dryer.rst:119 935ce9d8688444858167a29111b11cbc
+msgid ""
+"**May say** — a runnable, explainable, extensible F2 skeleton; unknown "
+"fabric falls back to low temperature + short duration. **May not say** — "
+"\"verified drying efficacy\", \"meets an energy standard\", "
+"\"automatically learns user habits\"."
 msgstr ""
-
-#~ msgid "``fabric``（材质）"
-#~ msgstr ""
-
-#~ msgid "材质未知 → ``DryTemperature::Low``（50°C），``certainty = Fallback``。"
-#~ msgstr ""
-
-#~ msgid "材质已知 → ``DryTemperature::Medium``（60°C），``certainty = Deterministic``。"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "F2 贯通骨架，阈值/档位为**占位假设**（无独立领域研究佐证）；``PackManifest`` "
-#~ "``fidelity=Skeleton``、``validity=Unverified``、``safety_class=ClassA``。"
-#~ msgstr ""
+"**可以说** —— 可运行、可解释、可扩展的 F2 骨架；未知材质回退低温 + 短时。**不可以说** —— "
+"「已验证烘干效果」「满足某能效标准」「自动学习用户习惯」。"
 

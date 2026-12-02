@@ -1,50 +1,60 @@
-方法论发展历程
-==============
+Methodology: from deterministic rules to Bayesian adaptation
+============================================================
 
-确定性规则 → 贝叶斯自适应
---------------------------
+xpert keeps both methods on purpose, because they are the two ends of a single
+evolution: **hard logic → intelligent method**.
 
-xpert 保留两种方法，体现「硬逻辑 → 智能方法」的演进：
+* **Deterministic rule engine** — expert knowledge as if-else. The judgement is
+  stable, but "dead logic" cannot adapt to an individual.
+* **Bayesian adaptive engine** — expert knowledge anchors the baseline as a
+  prior, then feedback updates the posterior for adaptation.
 
-* **确定性规则引擎**：专家知识 if-else，判断稳定，但「死逻辑」不可自适应个体。
-* **贝叶斯自适应引擎**：以专家知识为先验稳住基本盘，再用反馈更新后验实现自适应。
+Two injection paths for expert knowledge:
 
-专家知识的两条注入路径：
+1. **Rules** — encoded directly as deterministic if-else (zero heap, MCU).
+2. **Priors** — encoded as an informative prior, controlled by the single knob
+   ``prior_strength`` ("trust the expert vs trust the data").
 
-1. **规则**：直接编码为确定性 if-else（零堆，MCU）。
-2. **先验**：编码为 informative prior，由单一旋钮 ``prior_strength`` 控制「信专家 vs 信数据」。
+The ``prior_strength`` continuum
+--------------------------------
 
-``prior_strength`` 连续谱
---------------------------
+* ``∞`` → posterior pinned to the expert recommendation; behaviourally
+  equivalent to the rule engine.
+* Large (e.g. 50) → trust the expert first; needs substantial feedback to move.
+* ``0`` → uniform prior; trust the data entirely.
 
-* ``∞`` → 后验钉在专家推荐，行为等价规则引擎。
-* 大值（如 50）→ 先信专家，需大量反馈才偏移。
-* ``0`` → 均匀先验，完全信数据。
+The washing machine is the **best-developed domain** and serves as the
+canonical demonstration of this evolution, including the
+deterministic-vs-adaptive behaviour comparison.
 
-洗衣机作为「做得最完善的域」，在该方法演进中作为最佳示范引用（含确定性 vs 自适应行为对比）。
+Software-in-the-loop verification
+---------------------------------
 
-仿真验证（SiL）
----------------
-
-仿真主体为 C++ 交付物（经 ``xpert_python`` 调 C ABI），Python 参考实现只作正确性基准。
-四张图分别验证：收敛性、双引擎并存、先验分布、确认偏置。
+The SiL subject is the C++ deliverable (invoked through ``xpert_python`` over
+the C ABI); the Python reference implementation is only the correctness
+oracle. Four figures verify, respectively: convergence, the coexistence of
+both engines, the prior distribution, and confirmation bias.
 
 .. figure:: ../../images/OUT_xpert_sim_convergence.png
-   :alt: 贝叶斯自适应收敛曲线
+   :alt: Bayesian adaptive convergence curve
 
-   贝叶斯引擎在反馈下后悔值单调下降、argmax 一致率上升（收敛性）。
+   Under feedback, the Bayesian engine's regret falls monotonically and the
+   argmax agreement rises (convergence).
 
 .. figure:: ../../images/OUT_xpert_sim_drift_coexistence.png
-   :alt: 双引擎并存：规则引擎稳住基本盘，贝叶斯引擎自适应分化
+   :alt: Both engines coexist: the rule engine anchors the baseline while the Bayesian engine adapts
 
-   规则引擎确定性不漂移，贝叶斯引擎随反馈从先验漂移到用户偏好。
+   The rule engine does not drift; the Bayesian engine drifts from the prior
+   toward the user's preference under feedback.
 
 .. figure:: ../../images/OUT_xpert_sim_distribution_prior.png
-   :alt: 先验概率分布与推荐落点
+   :alt: Prior probability distribution and the recommended point
 
-   棉上装装载下，水温 / 转速的先验概率分布与 argmax 推荐落点。
+   For a cotton top load, the prior distribution over water temperature and
+   spin speed, with the argmax recommendation.
 
 .. figure:: ../../images/OUT_xpert_sim_confirmation_bias.png
-   :alt: 确认偏置：仅记主动纠正 vs 连确认默认也记
+   :alt: Confirmation bias: counting only active corrections vs also counting accepted defaults
 
-   接受默认会强化错误先验、拖慢收敛（确认偏置）。
+   Counting accepted defaults reinforces a wrong prior and slows convergence
+   (confirmation bias).

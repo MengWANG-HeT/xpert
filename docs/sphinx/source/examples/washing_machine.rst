@@ -1,191 +1,207 @@
-洗衣机（旗舰域）
-================
+Washing machine (flagship domain)
+=================================
 
-洗衣机是 xpert 的**旗舰域**，做得最完善：规则引擎为 **F1 定稿** （可声称准确），
-贝叶斯引擎为 **F2 贯通** （已验证正确性、未验证准确性）。
+The washing machine is xpert's **flagship domain** and its most complete
+demonstration: the rule engine is **F1 frozen** (may claim accuracy), the
+Bayesian engine is **F2 walk-through** (verified correct, not verified
+accurate).
 
-.. list-table:: 保真度分层
+.. list-table:: Fidelity layering
    :header-rows: 1
 
-   * - 引擎
-     - 保真度
-     - 有效性
-     - 说明
-   * - 规则引擎
-     - F1 定稿（Frozen）
-     - Reference（有基准）
-     - 与 Python 参考实现 ``washing_machine_expert`` parity 零差异
-   * - 贝叶斯引擎
-     - F2 贯通（Skeleton）
-     - Unverified（未标定）
-     - 合成数据训练，已验证正确性、未验证准确性
+   * - Engine
+     - Fidelity
+     - Validity
+     - Note
+   * - Rule engine
+     - F1 frozen
+     - Reference (has a baseline)
+     - zero divergence from the Python reference ``washing_machine_expert``
+   * - Bayesian engine
+     - F2 skeleton
+     - Unverified (uncalibrated)
+     - trained on synthetic data; correctness verified, accuracy not
 
-输入词表
---------
+Input vocabulary
+----------------
 
-域级输入词表是各引擎所需输入字段的**并集**，各引擎声明自己消费的子集。
+The domain input vocabulary is the **union** of each engine's input fields;
+each engine declares the subset it consumes.
 
-.. list-table:: 输入字段（canonical）
+.. list-table:: Input fields (canonical)
    :header-rows: 1
 
-   * - 字段
-     - 规则引擎
-     - 贝叶斯引擎
-     - 说明
+   * - Field
+     - Rule engine
+     - Bayesian engine
+     - Note
    * - ``material``
      - required
      - required
-     - 材质（18 种，位集）
+     - 18 materials, as a bitset
    * - ``garment_type``
      - required
      - required
-     - 衣物类型（19 品类）
+     - 19 garment categories
    * - ``weight``
-     - required（克）
-     - required（kg）
-     - 单位归一化，引擎各自换算
+     - required (grams)
+     - required (kg)
+     - unit-normalised; each engine converts
    * - ``stain`` / ``soil_level``
      - required
      - required
-     - 污渍类别 / 污渍程度
+     - stain category / soil level
    * - ``lint_giver`` / ``lint_taker``
      - required
      - ignored
-     - 规则独有（掉绒/吸绒冲突判定）
+     - rule-only (lint-give/take conflict)
    * - ``constructions`` / ``bulk_or_fill`` / ``special_finish`` / ``stain_type`` / ``color_strategy`` / ``color_group``
      - required
      - ignored
-     - 规则独有
+     - rule-only
 
-派生事实与条件
---------------
+Derived facts and conditions
+----------------------------
 
-规则引擎在决策前派生每件衣物的护理事实：
+The rule engine derives a care fact per garment before deciding:
 
-* **水洗风险**：``risk_detected`` / ``indeterminate`` （如羊毛/皮革/羊绒的护理温度上限）。
-* **机械作用**：``gentle_action`` （蕾丝/天鹅绒/装饰/压缩 → 轻柔）。
-* **可见污染**：``visible_contamination`` （呕吐物/排泄物 → 必须单独装载）。
-* **限制性填充**：``is_restrictive_fill`` （厚重/羽绒/羽毛/聚酯填充 → 保护洗）。
+* **Wash risk** — ``risk_detected`` / ``indeterminate`` (e.g. the care
+  temperature ceiling of wool, leather, or cashmere).
+* **Mechanical action** — ``gentle_action`` (lace / velvet / decoration /
+  compression → gentle).
+* **Visible contamination** — ``visible_contamination`` (vomit / excrement →
+  must be a separate load).
+* **Restrictive fill** — ``is_restrictive_fill`` (bulky / down / feather /
+  polyester fill → protective wash).
 
-决策级联（规则引擎）
---------------------
+Decision cascade (rule engine)
+------------------------------
 
-``WashingRulePack::evaluate`` 按固定优先级路由：
+``WashingRulePack::evaluate`` routes in a fixed priority:
 
-1. 空装载 → ``RetryInput`` （未推荐）。
-2. 总干重 > ``kDryWeightLimitG = 9000g`` → ``ReloadReweigh``。
-3. 可见污染 → ``SuggestSplit`` （原因 ``visible_contamination`` ）。
-4. 轻/重污混合 → ``SuggestSplit`` （原因 ``soil_conflict`` ）。
-5. 掉绒/吸绒冲突 → ``SuggestSplit`` （原因 ``lint_conflict`` ）。
-6. 温度不兼容 → ``SuggestSplit`` （原因 ``temperature_conflict`` ）。
-7. 否则按材质/品类/污渍/负载路由到 8 程序之一 → ``Recommendable``。
+1. Empty load → ``RetryInput`` (no recommendation).
+2. Total dry weight > ``kDryWeightLimitG = 9000 g`` → ``ReloadReweigh``.
+3. Visible contamination → ``SuggestSplit`` (reason ``visible_contamination``).
+4. Mixed light/heavy soil → ``SuggestSplit`` (reason ``soil_conflict``).
+5. Lint-give/take conflict → ``SuggestSplit`` (reason ``lint_conflict``).
+6. Incompatible temperatures → ``SuggestSplit`` (reason ``temperature_conflict``).
+7. Otherwise route by material/category/stain/load to one of 8 programs →
+   ``Recommendable``.
 
-推理拓扑（贝叶斯引擎）
-----------------------
+Inference topology (Bayesian engine)
+------------------------------------
 
-贝叶斯引擎按 ``topology_order`` 逐属性推理，12 属性沿上游依赖（如「烘干温度」受
-「烘干开关」门控）；每属性走「定位 cell → 归一化 → argmax → 门控 → 掩码」。
+The Bayesian engine infers attribute by attribute in ``topology_order``; the
+12 attributes follow their upstream dependencies (a drying temperature is
+gated by the drying switch). Each attribute runs locate-cell → normalise →
+argmax → gate → mask.
 
-输出词表
---------
+Output vocabulary
+-----------------
 
-规则引擎输出 6 项，贝叶斯引擎输出 12 属性；每字段带 ``origin`` + ``certainty``。
+The rule engine outputs 6 fields; the Bayesian engine outputs 12 attributes;
+every field carries ``origin`` + ``certainty``.
 
-.. list-table:: 规则引擎输出（origin + certainty）
+.. list-table:: Rule-engine output (origin + certainty)
    :header-rows: 1
 
-   * - 字段
-     - 类型
+   * - Field
+     - Type
      - origin
      - certainty
    * - ``status``
-     - 4 状态
+     - 4 states
      - Supported
      - Deterministic
    * - ``program`` / ``program_name``
-     - 8 程序
+     - 8 programs
      - Supported
      - Deterministic
    * - ``temperature_c`` / ``spin_rpm`` / ``wash_duration_min`` / ``rinse_count``
-     - 数值
+     - numeric
      - Supported
      - Deterministic
    * - ``split_reasons``
-     - 位集
+     - bitset
      - Supported
      - Deterministic
 
-.. list-table:: 贝叶斯引擎输出（12 属性）
+.. list-table:: Bayesian-engine output (12 attributes)
    :header-rows: 1
 
-   * - 属性
-     - 说明
+   * - Attribute
+     - Note
    * - ``execution_plan.prewash`` / ``soak_minutes`` / ``water_temperature_c`` / ``spin_rpm``
-     - 预洗/浸泡/水温/转速
+     - prewash / soak / water temperature / spin speed
    * - ``execution_plan.dry_enabled`` / ``dry_temperature_c`` / ``dry_minutes``
-     - 烘干开关/烘干温度/烘干时长（门控：不烘干 → ``not_applicable`` ）
+     - drying switch / drying temperature / drying duration (gated: not drying → ``not_applicable``)
    * - ``execution_plan.spin_minutes`` / ``wash_minutes`` / ``detergent_ml`` / ``softener_ml``
-     - 甩干/洗涤时长/洗涤剂/柔顺剂用量
+     - spin / wash duration / detergent / softener dose
    * - ``cleaning.cleaning_event``
-     - 自洁事件
+     - self-clean event
 
-阈值与约束角色
---------------
+Thresholds and constraint roles
+-------------------------------
 
-.. list-table:: 规则引擎阈值/约束（角色）
+.. list-table:: Rule-engine thresholds / constraints (role)
    :header-rows: 1
 
-   * - 常量
-     - 值
-     - 角色
-     - 说明
+   * - Constant
+     - Value
+     - Role
+     - Note
    * - ``kDryWeightLimitG``
      - 9000 g
      - Safety
-     - 总干重门禁（负载安全，永不学习）
+     - total dry-weight gate (load safety, never learns)
    * - ``kLoadTierLowG`` / ``kLoadTierHighG``
      - 3000 / 6000 g
      - Engineering
-     - 负载档边界（程序选择）
-   * - 各程序温度/转速/时长
-     - 见程序目录
+     - load-tier boundaries (program selection)
+   * - per-program temperature/spin/duration
+     - see program catalogue
      - Engineering
-     - 冻结参数（F1 定稿）
+     - frozen parameters (F1)
 
-学习演示
---------
+Learning demonstration
+----------------------
 
-* **规则引擎**：无学习（``adapt`` 为 no-op），确定性输出永不漂移。
-* **贝叶斯引擎**：``adapt`` 更新 ``alpha`` 浓度，仅在 ``Preference`` 类字段（如
-  洗涤剂/柔顺剂用量）可学；``Safety``/``Engineering`` 字段永不学习（D-09）。
+* **Rule engine** — no learning (``adapt`` is a no-op); deterministic output
+  never drifts.
+* **Bayesian engine** — ``adapt`` updates the ``alpha`` concentrations; only
+  ``Preference``-class fields (detergent / softener dose) are learnable;
+  ``Safety`` / ``Engineering`` fields never learn.
 
-确定性 vs 自适应（行为对比）
-----------------------------
+Deterministic vs adaptive (behaviour comparison)
+------------------------------------------------
 
-规则引擎在任意轮次输出**完全一致**；贝叶斯引擎随反馈从先验漂移到用户偏好。
-两者在 ``prior_strength`` 连续谱两端重合：规则引擎 ≈ ``prior_strength = ∞``。
+The rule engine outputs **identically** in every round; the Bayesian engine
+drifts from the prior toward the user's preference under feedback. The two
+meet at the ends of the ``prior_strength`` continuum: the rule engine ≈
+``prior_strength = ∞``.
 
 .. figure:: ../../images/OUT_xpert_sim_drift_coexistence.png
-   :alt: 双引擎并存：规则引擎稳住基本盘，贝叶斯引擎自适应分化
+   :alt: Both engines coexist: the rule engine anchors the baseline while the Bayesian engine adapts
 
-   规则引擎确定性不漂移，贝叶斯引擎随反馈从先验漂移到用户偏好。
+   The rule engine does not drift; the Bayesian engine drifts from the prior
+   toward the user's preference.
 
-阶段时长分解（F1 额外）
------------------------
+Stage-duration breakdown (F1 extra)
+-----------------------------------
 
-.. list-table:: 8 程序目录（温度/转速/总时长/漂洗 + 五阶段分钟）
+.. list-table:: 8-program catalogue (temperature/spin/total/rinse + five stage minutes)
    :header-rows: 1
 
-   * - 程序
-     - 温度
-     - 转速
-     - 总时长
-     - 蒸汽浸泡
-     - 主洗
-     - 一次漂洗
-     - 柔顺漂洗
-     - 终甩
-   * - 日常洗
+   * - Program
+     - Temp
+     - Spin
+     - Total
+     - Steam soak
+     - Main wash
+     - One rinse
+     - Softener rinse
+     - Final spin
+   * - Daily wash
      - 30°C
      - 800
      - 58
@@ -194,7 +210,7 @@
      - 10
      - 5
      - 11
-   * - 重污洗
+   * - Heavy soil
      - 40°C
      - 800
      - 97
@@ -203,7 +219,7 @@
      - 12
      - 7
      - 11
-   * - 羊毛洗
+   * - Wool
      - 30°C
      - 600
      - 52
@@ -212,8 +228,8 @@
      - 9
      - 5
      - 6
-   * - 深色牛仔洗
-     - 常温
+   * - Dark denim
+     - cold
      - 800
      - 50
      - —
@@ -221,7 +237,7 @@
      - 9
      - 5
      - 7
-   * - 轻柔洗
+   * - Gentle
      - 30°C
      - 800
      - 75
@@ -230,7 +246,7 @@
      - 9
      - 5
      - 7
-   * - 保护洗（20°C）
+   * - Protective 20°C
      - 20°C
      - 400
      - 53
@@ -239,7 +255,7 @@
      - 9
      - 5
      - 8
-   * - 保护洗（30°C）
+   * - Protective 30°C
      - 30°C
      - 600
      - 75
@@ -248,7 +264,7 @@
      - 9
      - 5
      - 7
-   * - 保护洗（40°C）
+   * - Protective 40°C
      - 40°C
      - 600
      - 85
@@ -258,25 +274,32 @@
      - 5
      - 7
 
-parity 与证据摘要（F1 额外）
-----------------------------
+Parity and evidence summary (F1 extra)
+--------------------------------------
 
-规则引擎与 Python 参考实现 ``washing_machine_expert`` 在 **≥61,172 组** 输入上零差异
-（本项目实测 **91,745 组** 零差异）。贝叶斯引擎经差分等价 + 黄金样例验证「实现 = 契约」
-（12 属性逐值一致），但「契约 = 真实世界」未证（合成数据训练）。
+The rule engine matches the Python reference ``washing_machine_expert`` with
+zero divergence over **≥ 61,172** inputs (this project measured **91,745**
+zero-divergence). The Bayesian engine verifies "implementation = contract" via
+differential equivalence plus golden samples (12 attributes match value for
+value), but "contract = real world" is unproven (synthetic-data training).
 
-溯源与假设
+Provenance and assumptions
+--------------------------
+
+* **Rule engine** — a deterministic 1:1 port of ``washing_machine_expert``
+  (F1 frozen; core logic unchanged).
+* **Bayesian engine** — trained on synthetic data generated by
+  ``washing_machine_expert_bayesian`` ("washing_rec v1"), aligned field by
+  field with its model contract.
+
+Disclaimer
 ----------
 
-* 规则引擎：确定性 1:1 等价移植自 ``washing_machine_expert`` （F1 定稿，不调整核心逻辑）。
-* 贝叶斯引擎：由 ``washing_machine_expert_bayesian`` （"washing_rec v1"）生成合成数据训练，
-  逐字段对齐 model-contract。
+This library promises no real washing, sterilising, shrinkage, deformation, or
+no-damage outcome; temperature/weight limits are suggestions and must be
+enforced in a control layer.
 
-免责声明
---------
-
-本库不承诺真实洗净、除菌、缩水、变形或无损效果；温度/重量限额仅为建议值，必须在
-控制层强制。
-
-**May say**：规则引擎与参考实现 parity 零差异；推荐器为 Class A 软件项。
-**May not say**：「支持 Class B」「满足 IEC 60730」「AI 驱动」「自动学习用户习惯」。
+**May say** — the rule engine has zero divergence from its reference; the
+recommender is a Class A software item.
+**May not say** — "supports Class B", "meets IEC 60730", "AI-driven",
+"automatically learns user habits".

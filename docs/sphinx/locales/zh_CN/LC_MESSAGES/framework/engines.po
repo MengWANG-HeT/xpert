@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 10:48+0800\n"
+"POT-Creation-Date: 2026-12-02 11:21+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,204 +19,205 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/framework/engines.rst:2 4ee84dfabdab4b9498260a4aedae45f4
-msgid "双引擎：规则 vs 贝叶斯"
-msgstr ""
+#: ../../source/framework/engines.rst:2 aaf5e25f5fb748b892f8931ad53b434d
+msgid "Two engines: rule vs Bayesian"
+msgstr "双引擎：规则 vs 贝叶斯"
 
-#: ../../source/framework/engines.rst:4 a801ca07f86f41cebd34937f9b074c7a
-msgid "xpert 每个域都提供两个引擎，共享同一 ``ExpertSystem`` 接口，结构独立、可单独拆分 （REQ-26）。"
+#: ../../source/framework/engines.rst:4 dc721e4ac6504bc09fd9c42ebacc8688
+msgid ""
+"Every domain ships two engines behind the same ``ExpertSystem`` "
+"interface. They are structurally independent and can be split apart "
+"(``engine/rule/`` and ``engine/bayes/`` never include each other; they "
+"include only ``core/``)."
 msgstr ""
+"每个域都在同一个 ``ExpertSystem`` 接口之后提供两个引擎。它们在结构上独立、可拆分（``engine/rule/`` 与 "
+"``engine/bayes/`` 从不互相 include；它们只 include ``core/``）。"
 
-#: ../../source/framework/engines.rst:7 4e6d6d72546645d991e3ec45975d449e
-msgid "引擎对比"
-msgstr ""
+#: ../../source/framework/engines.rst:8 1a599f7b244549c3becf687454105a5e
+msgid "Engine comparison"
+msgstr "引擎对比"
 
-#: ../../source/framework/engines.rst:10 8f36aab7447842948f6681631523e492
-msgid "维度"
-msgstr ""
+#: ../../source/framework/engines.rst:11 747e16f13a1f46a790aae7ec7bc820a6
+msgid "Dimension"
+msgstr "维度"
 
-#: ../../source/framework/engines.rst:11 ad6076116a6c4ea080e2a2e1a9c6d80e
-msgid "规则引擎"
-msgstr ""
+#: ../../source/framework/engines.rst:12 9b9bd0488a2749ee8fb5888794f23e4e
+msgid "Rule engine"
+msgstr "规则引擎"
 
-#: ../../source/framework/engines.rst:12 51693b8344344b5f85a434a3b22d808a
-msgid "贝叶斯引擎"
-msgstr ""
+#: ../../source/framework/engines.rst:13 b69893edc6a245eb8b2d47c95bd17ca3
+msgid "Bayesian engine"
+msgstr "贝叶斯引擎"
 
-#: ../../source/framework/engines.rst:13 c1fde21e526d4d908647f17b1c2f9d14
-msgid "头文件"
-msgstr ""
+#: ../../source/framework/engines.rst:14 4ca68c3d588e42778ccff902252f66fe
+msgid "Header"
+msgstr "头文件"
 
-#: ../../source/framework/engines.rst:14 1003073718aa4e1eb750428b9a971431
+#: ../../source/framework/engines.rst:15 af4d652c2a6941d79e4726b212e45561
 msgid "``engine/rule/rule.hpp``"
 msgstr ""
 
-#: ../../source/framework/engines.rst:15 d6c537ce3eaa49efa84f29bafbf68fa9
+#: ../../source/framework/engines.rst:16 f9ab43cc725a4899b7214be59c289d59
 #, python-brace-format
 msgid "``engine/bayes/{infer,model,prior,update}.hpp``"
 msgstr ""
 
-#: ../../source/framework/engines.rst:16 21b5823eb7174feaa18eb98c97bfb22d
-msgid "方法"
-msgstr ""
+#: ../../source/framework/engines.rst:17 b45bed04492548349962fef036cd51ef
+msgid "Method"
+msgstr "方法"
 
-#: ../../source/framework/engines.rst:17 c4863e71381a42e0a69aa6e4964dd03a
-msgid "确定性 if-else"
-msgstr ""
+#: ../../source/framework/engines.rst:18 6aa8a4b18a5f4730a6cc2f0ba1ad016a
+msgid "deterministic if-else"
+msgstr "确定性 if-else"
 
-#: ../../source/framework/engines.rst:18 640519af02d94aab8b6bd69697d6dc5c
-msgid "条件化共轭计数 + 后验更新"
-msgstr ""
+#: ../../source/framework/engines.rst:19 d510db4787cb485c845251204d975d79
+msgid "conditioned conjugate counts + posterior update"
+msgstr "条件化共轭计数 + 后验更新"
 
-#: ../../source/framework/engines.rst:19 8da316a0153d48189c2b34a70f20b4f1
-msgid "分层"
-msgstr ""
+#: ../../source/framework/engines.rst:20 55955a204f70438b9cbcb2a5a3457cbe
+msgid "Allocation"
+msgstr "分配"
 
-#: ../../source/framework/engines.rst:20 a15f7492d66a469cbf67a62cb29f4610
-msgid "编译期模板、**零堆** （MCU）"
-msgstr ""
+#: ../../source/framework/engines.rst:21 1ed2a2a0f66a4d319d2feccd0cd21563
+msgid "compile-time templates, **zero heap** (MCU)"
+msgstr "编译期模板、**零堆** （MCU）"
 
-#: ../../source/framework/engines.rst:21 f76814ab104741378ea7bf41cddf8c99
-msgid "运行期数据驱动、**有界堆** （``load_model`` 一次性分配，推理路径不分配）"
-msgstr ""
+#: ../../source/framework/engines.rst:22 b41fbf053ab74d6481429dd07b096e62
+msgid ""
+"runtime data-driven, **bounded heap** (one allocation at ``load_model``; "
+"the inference path allocates nothing)"
+msgstr "运行期数据驱动、**有界堆** （``load_model`` 处一次分配；推理路径零分配）"
 
-#: ../../source/framework/engines.rst:22 f5e584d3abff4988babb4209c929d8a2
-msgid "学习"
-msgstr ""
+#: ../../source/framework/engines.rst:23 496e4a61c3294bbbb2b33aa5b0581e2f
+msgid "Learning"
+msgstr "学习"
 
-#: ../../source/framework/engines.rst:23 3a061c44fa2f463aa7c5dce5b3866885
-msgid "无（``adapt`` 为 no-op）"
-msgstr ""
+#: ../../source/framework/engines.rst:24 e23e6d82e7e3408da9427866cd1071cf
+msgid "none (``adapt`` is a no-op)"
+msgstr "无（``adapt`` 为 no-op）"
 
-#: ../../source/framework/engines.rst:24 c1823e457e324371a0471217b50cbb85
-msgid "有（``adapt`` 更新 ``alpha`` 浓度）"
-msgstr ""
+#: ../../source/framework/engines.rst:25 1a050fc7160b418ca89699fa6ecef783
+msgid "yes (``adapt`` updates the ``alpha`` concentrations)"
+msgstr "有（``adapt`` 更新 ``alpha`` 浓度）"
 
-#: ../../source/framework/engines.rst:25 7914d3f6f0a2459a97cbde5db4de80ac
-msgid "知识注入"
-msgstr ""
+#: ../../source/framework/engines.rst:26 66c37654cfa2414b8d593378db1dea45
+msgid "Knowledge injection"
+msgstr "知识注入"
 
-#: ../../source/framework/engines.rst:26 082bc1bea8d845358925b0b85ae98d18
-msgid "直接编码为 if-else"
-msgstr ""
+#: ../../source/framework/engines.rst:27 b65444dc66774521afcb95eda0cd6a97
+msgid "encoded directly as if-else"
+msgstr "直接编码为 if-else"
 
-#: ../../source/framework/engines.rst:27 b97f0df0fdac430991c09246a360c417
-msgid "DirectPrior（informative prior）"
-msgstr ""
+#: ../../source/framework/engines.rst:28 1c01dd57f99a4e3fa56d68e01ac1dca4
+msgid "DirectPrior (informative prior)"
+msgstr "DirectPrior（informative prior）"
 
-#: ../../source/framework/engines.rst:28 5ab8e9b118e14880b7520959e037dbf4
-msgid "输出置信度"
-msgstr ""
+#: ../../source/framework/engines.rst:29 fdf938167f5f41fc9f1e2ccb24d3e724
+msgid "Output certainty"
+msgstr "输出置信度"
 
-#: ../../source/framework/engines.rst:29 0a1b9077e592441c964bf2fdd03be3cb
+#: ../../source/framework/engines.rst:30 c59dc1681e6c4719975898ae4fbaa976
 msgid "``Deterministic``"
 msgstr ""
 
-#: ../../source/framework/engines.rst:30 76ce7042f03e49c985f021b031ae52e3
+#: ../../source/framework/engines.rst:31 edc2cf223e4f4a2ea617cccd512b5600
 msgid "``Confident`` / ``Fallback`` / ``Abstain``"
-msgstr ""
+msgstr "``Confident`` / ``Fallback`` / ``Abstain``"
 
-#: ../../source/framework/engines.rst:33 56ad052301f8407f8bd5f5d4118bf19f
-msgid "规则引擎：编译期模板五件套"
-msgstr ""
+#: ../../source/framework/engines.rst:34 180802a2b74e4b09bd07489c904bdf0e
+msgid "The rule engine: compile-time five-piece pack"
+msgstr "规则引擎：编译期五件套"
 
-#: ../../source/framework/engines.rst:35 7c30858d2f564bd0b2736556c076172e
+#: ../../source/framework/engines.rst:36 e19ec85dfa7c4f568f4a6b41c193ae4e
 msgid ""
-"``RuleEngine<RulePack>`` 把域包的「五件套」编排为 ``parse → evaluate → "
-"write_decision``："
-msgstr ""
+"``RuleEngine<RulePack>`` orchestrates a domain pack's five pieces as "
+"``parse → evaluate → write_decision``:"
+msgstr "``RuleEngine<RulePack>`` 把域包的五件套编排为 ``parse → evaluate → write_decision``："
 
-#: ../../source/framework/engines.rst:43 b92377c4afa943e2aeb267527b1a730d
+#: ../../source/framework/engines.rst:45 17bf89b3bd344366ae988ee8ee4faf46
 msgid ""
-"阈值分区（``ThresholdRole`` ）：``Safety`` （安全）/ ``Engineering`` （工程）/ "
-"``Preference`` （偏好，唯一可学）。**Safety 永不学习（D-09）**：编译期 ``static_assert`` + "
-"运行期 ``XPERT_ERR_ROLE`` 双重拒绝进入可更新通道。"
+"Thresholds are partitioned by role (``ThresholdRole``): ``Safety``, "
+"``Engineering``, and ``Preference`` (the only learnable role). **Safety "
+"never learns**: a compile-time ``static_assert`` and a runtime "
+"``XPERT_ERR_ROLE`` both reject a Safety threshold from entering the "
+"updatable channel."
 msgstr ""
+"阈值按角色（``ThresholdRole``）划分：``Safety``、``Engineering`` 与 ``Preference`` "
+"（唯一可学的角色）。**Safety 永不学习**：编译期 ``static_assert`` 与运行期 ``XPERT_ERR_ROLE`` "
+"双重拒绝 Safety 阈值进入可更新通道。"
 
-#: ../../source/framework/engines.rst:48 d800cbf4c78f4759b1ba66a5c77a8fb0
-msgid "贝叶斯引擎：运行期数据驱动"
-msgstr ""
+#: ../../source/framework/engines.rst:51 161fcae182dc45bd9ac3e8164a679f0c
+msgid "The Bayesian engine: runtime data-driven"
+msgstr "贝叶斯引擎：运行期数据驱动"
 
-#: ../../source/framework/engines.rst:50 24e89628bf774bdaa6dfa5ce1519eed3
-msgid "推理五步（``infer.hpp`` ）：定位 cell → 归一化 → argmax → 门控 → 掩码。"
-msgstr ""
-
-#: ../../source/framework/engines.rst:52 bb3f6ec5ac8f49ffad16ef25f84c8b5d
-msgid "**定位 cell**：按观测维度定位 ``alpha`` 稠密表行；定位不到或空 cell → 回退 ``m0_alpha``。"
-msgstr ""
-
-#: ../../source/framework/engines.rst:53 52a1a23df16b442183171bc1c4ba819e
-msgid "**归一化 + argmax**：``alpha ⊙ mask`` 后归一化，取众数；tie-break 契约 = 均匀取最小索引。"
-msgstr ""
-
-#: ../../source/framework/engines.rst:54 150a01bf173e40889eaebed5717aa9d4
+#: ../../source/framework/engines.rst:53 a34bf807c96b49adb42d168e3e3f2869
 msgid ""
-"**门控 + 掩码**：物理约束（``mask`` ）物化的 0/1 合法性；门控决定字段是否适用（如 「烘干温度」对不烘干场景 → "
-"``not_applicable`` ）。"
-msgstr ""
+"Inference is five steps (``infer.hpp``): locate the cell → normalise → "
+"argmax → gate → mask."
+msgstr "推理五步（``infer.hpp``）：定位 cell → 归一化 → argmax → 门控 → 掩码。"
 
-#: ../../source/framework/engines.rst:56 2b0a11e8a55348118b59067f33c0c5c3
-msgid "**后验更新** （``update.hpp`` ）：``alpha[cell, bin] += 1`` （level-1）。"
-msgstr ""
-
-#: ../../source/framework/engines.rst:59 479b3e7ffa84408da58f05676af067c0
-msgid "``prior_strength`` 连续谱"
-msgstr ""
-
-#: ../../source/framework/engines.rst:61 f4b52797f9da455ba3d3c6c98a0d3420
-msgid "单一旋钮 ``prior_strength`` 决定「信专家 vs 信数据」，把规则与贝叶斯连成一条连续谱："
-msgstr ""
-
-#: ../../source/framework/engines.rst:70 3eb7025003744538a63b714e21e6389d
-msgid "专家知识的两条注入路径"
-msgstr ""
-
-#: ../../source/framework/engines.rst:72 45e74632e07841cc9fbbe6579eb616ed
-msgid "**规则**：直接编码为确定性 if-else（零堆，MCU）。"
-msgstr ""
-
-#: ../../source/framework/engines.rst:73 9f13d61ec0f347d2b337d82847bf78e2
-msgid "**先验**：编码为 informative prior，由 ``prior_strength`` 控制强度。"
-msgstr ""
-
-#: ../../source/framework/engines.rst:76 b1123f2745f64086ad042b55aa3308e9
-msgid "引擎零耦合（拆分预留）"
-msgstr ""
-
-#: ../../source/framework/engines.rst:78 f4e85d2d9a0e4ea5829ebab97f9b9736
+#: ../../source/framework/engines.rst:56 fb6624f5d86c48c6a72b28de71236546
 msgid ""
-"``engine/rule/`` 与 ``engine/bayes/`` 互不 include，只 include ``core/``；C ABI"
-" 前缀分离 （``xpert_*`` / ``xpert_bayes_*`` ）。这是未来拆分的前提（G19/D-26），不许埋耦合。"
+"**Locate the cell** — index the ``alpha`` dense table by the observed "
+"dimensions; an unlocatable or empty cell falls back to ``m0_alpha``."
+msgstr "**定位 cell** —— 按观测维度索引 ``alpha`` 稠密表；定位不到或空 cell 回退 ``m0_alpha``。"
+
+#: ../../source/framework/engines.rst:58 8fdc21ea82774a3c8a92522a48674acb
+msgid ""
+"**Normalise + argmax** — normalise ``alpha ⊙ mask`` and take the mode; "
+"the tie-break contract is the lowest index under a uniform prior."
+msgstr "**归一化 + argmax** —— 归一化 ``alpha ⊙ mask`` 后取众数；tie-break 契约是均匀先验下取最小索引。"
+
+#: ../../source/framework/engines.rst:60 53a96b5e4d5c47b48957f68a6d271ec9
+msgid ""
+"**Gate + mask** — the ``mask`` materialises physical constraints as a 0/1"
+" legality table; the gate decides whether a field applies at all (a "
+"drying temperature is ``not_applicable`` when drying is off)."
 msgstr ""
+"**门控 + 掩码** —— ``mask`` 把物理约束物化为 0/1 合法性表；门控决定字段是否适用（烘干关闭时，烘干温度为 "
+"``not_applicable``）。"
 
-#~ msgid "编译期模板、**零堆**（MCU）"
-#~ msgstr ""
+#: ../../source/framework/engines.rst:63 e3d8713358434203af7dd1ce704b835f
+msgid ""
+"**Posterior update** (``update.hpp``) — ``alpha[cell, bin] += 1`` "
+"(level-1)."
+msgstr "**后验更新** （``update.hpp``）—— ``alpha[cell, bin] += 1`` （level-1）。"
 
-#~ msgid "运行期数据驱动、**有界堆**（``load_model`` 一次性分配，推理路径不分配）"
-#~ msgstr ""
+#: ../../source/framework/engines.rst:66 46c412a2d289439ebb0c11fe59f3faae
+msgid "The ``prior_strength`` continuum"
+msgstr "``prior_strength`` 连续谱"
 
-#~ msgid ""
-#~ "阈值分区（``ThresholdRole``）：``Safety``（安全）/ ``Engineering``（工程）/ "
-#~ "``Preference``（偏好，唯一可学）。**Safety 永不学习（D-09）**：编译期 "
-#~ "``static_assert`` + 运行期 ``XPERT_ERR_ROLE`` "
-#~ "双重拒绝进入可更新通道。"
-#~ msgstr ""
+#: ../../source/framework/engines.rst:68 0d93936cbf594d309e47c771a1ed3d9d
+msgid ""
+"One knob, ``prior_strength``, decides \"trust the expert vs trust the "
+"data\" and connects the two engines into a single continuum:"
+msgstr "单一旋钮 ``prior_strength`` 决定「信专家 vs 信数据」，并把两个引擎连成一条连续谱："
 
-#~ msgid "推理五步（``infer.hpp``）：定位 cell → 归一化 → argmax → 门控 → 掩码。"
-#~ msgstr ""
+#: ../../source/framework/engines.rst:79 5b0da03492fa4adebde745fcbfbffae6
+msgid "Two injection paths for expert knowledge"
+msgstr "专家知识的两条注入路径"
 
-#~ msgid ""
-#~ "**门控 + 掩码**：物理约束（``mask``）物化的 0/1 "
-#~ "合法性；门控决定字段是否适用（如 「烘干温度」对不烘干场景 → ``not_applicable``）。"
-#~ msgstr ""
+#: ../../source/framework/engines.rst:81 f83f0732d1d4438fa075655fe0622d9f
+msgid "**Rules** — encoded directly as deterministic if-else (zero heap, MCU)."
+msgstr "**规则** —— 直接编码为确定性 if-else（零堆，MCU）。"
 
-#~ msgid "**后验更新**（``update.hpp``）：``alpha[cell, bin] += 1``（level-1）。"
-#~ msgstr ""
+#: ../../source/framework/engines.rst:82 fba0f99558f44c57ae42f1dc16cf77a1
+msgid ""
+"**Priors** — encoded as an informative prior, controlled by "
+"``prior_strength``."
+msgstr "**先验** —— 编码为 informative prior，由 ``prior_strength`` 控制。"
 
-#~ msgid ""
-#~ "``engine/rule/`` 与 ``engine/bayes/`` 互不 "
-#~ "include，只 include ``core/``；C ABI 前缀分离 "
-#~ "（``xpert_*`` / "
-#~ "``xpert_bayes_*``）。这是未来拆分的前提（G19/D-26），不许埋耦合。"
-#~ msgstr ""
+#: ../../source/framework/engines.rst:86 fd9aa63537fa4f4a9af1aa1f0715cc4f
+msgid "Zero coupling, by construction"
+msgstr "零耦合，由构造保证"
+
+#: ../../source/framework/engines.rst:88 01364285347a47a199e443e9ae389e91
+msgid ""
+"``engine/rule/`` and ``engine/bayes/`` do not include each other; each "
+"includes only ``core/``. The C ABI prefixes are separate (``xpert_*`` / "
+"``xpert_bayes_*``). This is the precondition for a future split and is "
+"not to be broken."
+msgstr ""
+"``engine/rule/`` 与 ``engine/bayes/`` 互不 include；各自只 include ``core/``。C "
+"ABI 前缀分离（``xpert_*`` / ``xpert_bayes_*``）。这是未来拆分的前提，不许破坏。"
 

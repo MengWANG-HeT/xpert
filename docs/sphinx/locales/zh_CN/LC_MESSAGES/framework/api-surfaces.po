@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 10:48+0800\n"
+"POT-Creation-Date: 2026-12-02 11:21+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,202 +19,204 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/framework/api-surfaces.rst:2 2e6f06d693ff454e8df601fc2e76e835
-msgid "三个 API 面与错误码"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:2 b74c13c49ea34f9aab1df66dd38997a9
+msgid "Three API surfaces and the error model"
+msgstr "三个 API 面与错误模型"
 
-#: ../../source/framework/api-surfaces.rst:4 84b6b8253f7b4b15a69bffa1d9428763
+#: ../../source/framework/api-surfaces.rst:4 871d301624f448a2aac686c9dc8d5fc8
 msgid ""
-"xpert 提供三个 API 面（plan §3.5）：C11 ABI（冻结）、C++（头文件）、Python（可选，绑 C "
-"ABI）。三者共享同一套 ``xpert_err_t`` 错误码。"
+"xpert exposes three API surfaces: a frozen C11 ABI, C++ headers, and an "
+"optional Python module that binds the C ABI. All three share the same "
+"``xpert_err_t`` error codes."
 msgstr ""
+"xpert 暴露三个 API 面：冻结的 C11 ABI、C++ 头文件，以及绑定 C ABI 的可选 Python 模块。三者共享同一套 "
+"``xpert_err_t`` 错误码。"
 
-#: ../../source/framework/api-surfaces.rst:7 b2007c4e1bf74a60b1be5832c690ce08
-msgid "三个 API 面"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:8 1e627c2745bd41d29ecc63f37b3804dd
+msgid "Three API surfaces"
+msgstr "三个 API 面"
 
-#: ../../source/framework/api-surfaces.rst:10 1cca7ae795004982b0cb2767793f24eb
-msgid "API 面"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:11 572f0642bb434c1a99f4bfeb6c339b30
+msgid "Surface"
+msgstr "API 面"
 
-#: ../../source/framework/api-surfaces.rst:11 eeaa4472f8e844e8a8414ab303d1403f
-msgid "头文件/入口"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:12 edbd57a3c1f348339237f5a9c68279d9
+msgid "Header / entry"
+msgstr "头文件 / 入口"
 
-#: ../../source/framework/api-surfaces.rst:12 6179233ec8104137a2f6106ddb67250b
-msgid "消费方"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:13 d94ff8d8fc314bcb9bdd7ce64c5b31f2
+msgid "Consumer"
+msgstr "消费方"
 
-#: ../../source/framework/api-surfaces.rst:13 00bbd2b908d64653bc6f1177401d1503
+#: ../../source/framework/api-surfaces.rst:14 febcb267ec484f55bfc8496d00b607cd
 msgid "C11 ABI"
-msgstr ""
+msgstr "C11 ABI"
 
-#: ../../source/framework/api-surfaces.rst:14 c62b4f85f5be45918668fd93fd42ecb4
+#: ../../source/framework/api-surfaces.rst:15 86ee61303c4a4de4a137b20a8b96afb5
 msgid "``api/xpert_types.h`` + ``api/xpert_api.h``"
 msgstr ""
 
-#: ../../source/framework/api-surfaces.rst:15 ae3d1bb65b8c4abab00924d8d7fbf457
-msgid "非 C++ 主控 / 脚本 / 第三方固件"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:16 7ef5a0bcf3c647eab92e1726b4787bfb
+msgid "Non-C++ controllers, scripts, third-party firmware"
+msgstr "非 C++ 主控、脚本、第三方固件"
 
-#: ../../source/framework/api-surfaces.rst:16 f5880d1c658e4d218a36e2f9f3fd7162
-msgid "C++（头文件）"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:17 6f953c3f17da496a8efb36d3ddc4dba8
+msgid "C++ (headers)"
+msgstr "C++（头文件）"
 
-#: ../../source/framework/api-surfaces.rst:17 60daf81cd35c4c47a3c59273d312d471
+#: ../../source/framework/api-surfaces.rst:18 c69157b99d3e4675aa231f9e9bd78160
 msgid "``include/xpert/**``"
 msgstr ""
 
-#: ../../source/framework/api-surfaces.rst:18 143d815af51c400d8545ea7faa1840da
-msgid "C++ 库消费者"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:19 5f2aa726f56c4d929eaa3776d3db31ca
+msgid "C++ library consumers"
+msgstr "C++ 库消费者"
 
-#: ../../source/framework/api-surfaces.rst:19 d05d4f6b627e44129ec43d93b1765c48
+#: ../../source/framework/api-surfaces.rst:20 d1869ce54012400987229c67687859f8
 msgid "Python"
 msgstr ""
 
-#: ../../source/framework/api-surfaces.rst:20 012ba5bb90204b0b817cc9c54f15271b
+#: ../../source/framework/api-surfaces.rst:21 fcc0d6ac5ee9485ba3167267fd800970
 msgid "``import xpert_python``"
 msgstr ""
 
-#: ../../source/framework/api-surfaces.rst:21 41052734689b4f05a9193287aa774fda
-msgid "仿真、数据分析、案例撰写"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:22 6ded592926734a96bb2137ea713fbd3b
+msgid "Simulation, data analysis, case authoring"
+msgstr "仿真、数据分析、案例撰写"
 
-#: ../../source/framework/api-surfaces.rst:24 d894a55fe93a49648774879122b3fb41
-msgid "C11 冻结 ABI"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:25 36c35f32d6824f06bb519839c2939f0c
+msgid "The frozen C11 ABI"
+msgstr "冻结的 C11 ABI"
 
-#: ../../source/framework/api-surfaces.rst:26 d2dad1d747cb4a97959aca6ca9ebe084
+#: ../../source/framework/api-surfaces.rst:27 d6e9f0faa7244dbab363f1bdf4d4cb06
 msgid ""
-"``xpert_types.h`` 是 C11 可消费的稳定 ABI：不含 C++ 特性，跨 ABI 结构体带 ``size`` "
-"供运行时探测（H3）。"
-msgstr ""
+"``xpert_types.h`` is a C11-consumable, stable ABI: it carries no C++ "
+"features, and cross-ABI structs carry a ``size`` for runtime probing."
+msgstr "``xpert_types.h`` 是 C11 可消费的稳定 ABI：不含 C++ 特性，跨 ABI 结构体带 ``size`` 供运行期探测。"
 
-#: ../../source/framework/api-surfaces.rst:29 3d7c80b48ef54b8e9682adff4487d4fd
-msgid "**ABI 版本**：``XPERT_ABI_VERSION = 100`` （= 1.0.0，H3），破坏性变更时递增主版本。"
-msgstr ""
-
-#: ../../source/framework/api-surfaces.rst:30 69f25dab053f4238a343394e61636d70
-msgid "**前缀分离**：规则侧 ``xpert_*``，贝叶斯侧 ``xpert_bayes_*`` （拆分预留）。"
-msgstr ""
-
-#: ../../source/framework/api-surfaces.rst:33 7c1078acb5e8440da8f05cf697c7e7bc
-msgid "C++ 层错误处理（G2）"
-msgstr ""
-
-#: ../../source/framework/api-surfaces.rst:35 64508196ece54af7afd76064b7c311c0
+#: ../../source/framework/api-surfaces.rst:30 aec6e0aec76940578a4c1aef7f0e0ba9
 msgid ""
-"core 层禁用 C++ 异常：可失败函数返回 ``etl::expected<T, xpert_err_t>``，不可失败函数 返回裸值 + "
-"``noexcept``；C ABI 层把 ``expected`` 映射为 ``xpert_err_t`` 返回码（E4）。"
-msgstr ""
+"**ABI version** — ``XPERT_ABI_VERSION = 100`` (i.e. 1.0.0); the major "
+"version increments on breaking change."
+msgstr "**ABI 版本** —— ``XPERT_ABI_VERSION = 100`` （即 1.0.0）；破坏性变更时递增主版本。"
 
-#: ../../source/framework/api-surfaces.rst:39 fd604bfc95564825b65b8784427daa0f
-msgid "统一错误码（五类）"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:32 78e7cab8410641058585e91e33d85bf0
+msgid ""
+"**Prefix separation** — ``xpert_*`` for the rule side, ``xpert_bayes_*`` "
+"for the Bayesian side (a split-reservation)."
+msgstr "**前缀分离** —— 规则侧 ``xpert_*``，贝叶斯侧 ``xpert_bayes_*`` （拆分预留）。"
 
-#: ../../source/framework/api-surfaces.rst:41 39655677bc0c4d05829b290e05796e21
-msgid "xpert_err_t（``api/xpert_types.h`` ）"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:36 6767f7d7a7324e4ebc4b2e952527cbb9
+msgid "C++ error handling"
+msgstr "C++ 错误处理"
 
-#: ../../source/framework/api-surfaces.rst:44 a5db3c902ad1425c833165b742553b71
-msgid "类别"
+#: ../../source/framework/api-surfaces.rst:38 99fa6d8acfe84392888aa1cf732f2a59
+msgid ""
+"The core layer forbids C++ exceptions: fallible functions return "
+"``etl::expected<T, xpert_err_t>``, infallible functions return a bare "
+"value and are ``noexcept``. The C ABI layer maps ``expected`` onto an "
+"``xpert_err_t`` return code."
 msgstr ""
+"core 层禁用 C++ 异常：可失败函数返回 ``etl::expected<T, xpert_err_t>``，不可失败函数返回裸值并标记 "
+"``noexcept``。C ABI 层把 ``expected`` 映射为 ``xpert_err_t`` 返回码。"
 
-#: ../../source/framework/api-surfaces.rst:45 fb923a7aaae9423c8c5b8b46ba57e124
-msgid "码值"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:44 bd479e77214448c68724760c795cdfc7
+msgid "The five error-code families"
+msgstr "五类错误码"
 
-#: ../../source/framework/api-surfaces.rst:46 c4268e28290845299da7d84a8075d7b4
-msgid "含义"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:46 16e4f9209fc942b699bd6c7505bc8c19
+msgid "xpert_err_t (``api/xpert_types.h``)"
+msgstr "xpert_err_t（``api/xpert_types.h``）"
 
-#: ../../source/framework/api-surfaces.rst:47 76453616355141ac8acd55b5bcb2c988
-msgid "通用"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:49 a59461ece8b147d9b62d3b0bc666cbde
+msgid "Family"
+msgstr "类别"
 
-#: ../../source/framework/api-surfaces.rst:48 ff28a6cd3b1d40779ecbd31a092d762c
+#: ../../source/framework/api-surfaces.rst:50 08540690b1a34595b7e151d25b8f9ec2
+msgid "Codes"
+msgstr "码值"
+
+#: ../../source/framework/api-surfaces.rst:51 f829e2d41c8f4262a50d019c4227bf8c
+msgid "Meaning"
+msgstr "含义"
+
+#: ../../source/framework/api-surfaces.rst:52 91cf91485c57449988467c965661ac27
+msgid "General"
+msgstr "通用"
+
+#: ../../source/framework/api-surfaces.rst:53 dcde61909dd649cb92ef6d91b45ac774
 msgid ""
 "``XPERT_OK`` / ``XPERT_ERR_NULL`` / ``XPERT_ERR_RANGE`` / "
 "``XPERT_ERR_STATE``"
 msgstr ""
 
-#: ../../source/framework/api-surfaces.rst:49 10420a26c40c4c859a87f9d67cdd3a36
-msgid "空指针 / 越界 / 状态错误"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:54 352e36ecc7254c57b37b05c8272c2b68
+msgid "null pointer / out of range / state error"
+msgstr "空指针 / 越界 / 状态错误"
 
-#: ../../source/framework/api-surfaces.rst:50 2de5906bce3242ac8776be4337ae711a
-msgid "模型"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:55 2a3be130348a4351bb7f0e2cd159b347
+msgid "Model"
+msgstr "模型"
 
-#: ../../source/framework/api-surfaces.rst:51 7db24882f92440889427dd72c3214306
+#: ../../source/framework/api-surfaces.rst:56 bf626798611e4a7883e2568d6d579035
 msgid "``XPERT_ERR_MODEL_SCHEMA`` / ``MODEL_VERSION`` / ``MODEL_SHAPE``"
 msgstr ""
 
-#: ../../source/framework/api-surfaces.rst:52 c61a1b7e3fad47d493c5ffdeceef155a
-msgid "model.bin 契约不符 / 版本不符 / 形状越界"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:57 3a789c6f9afc42c0b8133b16b5c01a05
+msgid "model.bin contract mismatch / version mismatch / shape out of range"
+msgstr "model.bin 契约不符 / 版本不符 / 形状越界"
 
-#: ../../source/framework/api-surfaces.rst:53 a2fe8ca7434a41798ff6222a1be09fb9
-msgid "状态"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:58 9dd111b7d9c24e90a96690fab2994a11
+msgid "State"
+msgstr "状态"
 
-#: ../../source/framework/api-surfaces.rst:54 8c175aec600c4432876eb13c274bcc95
+#: ../../source/framework/api-surfaces.rst:59 8b623f1222144532a2e210761918dd2a
 msgid "``XPERT_ERR_STATE_VERSION`` / ``STATE_CORRUPT``"
 msgstr ""
 
-#: ../../source/framework/api-surfaces.rst:55 af58e8d45b564fc4892072f7f4d95a38
-msgid "StateBlob 版本不符 / 数据损坏"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:60 c04044d745f64432a8492fe0e2fb3b1b
+msgid "StateBlob version mismatch / corrupt data"
+msgstr "StateBlob 版本不符 / 数据损坏"
 
-#: ../../source/framework/api-surfaces.rst:56 48c37c118e26479c9bc8122400b04461
-msgid "反馈"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:61 f2025b27708045a2a263347f06718982
+msgid "Feedback"
+msgstr "反馈"
 
-#: ../../source/framework/api-surfaces.rst:57 3b6afacc894444c9a833332e2f0f86f6
+#: ../../source/framework/api-surfaces.rst:62 949cd991912f4a99bc19572dfc251c40
 msgid "``XPERT_ERR_FEEDBACK_INCONSISTENT`` / ``FEEDBACK_RANGE``"
 msgstr ""
 
-#: ../../source/framework/api-surfaces.rst:58 b820e541513346dd8ab0baccb06d7740
-msgid "反馈自相矛盾 / 越界"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:63 48b328e766f14ad09caeb16db966e4ef
+msgid "self-contradictory feedback / out of range"
+msgstr "反馈自相矛盾 / 越界"
 
-#: ../../source/framework/api-surfaces.rst:59 cee32d2a2718470899dcf4fd640d93ce
-msgid "角色"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:64 a256aa92dbb84f2eba20f705ebc93b42
+msgid "Role"
+msgstr "角色"
 
-#: ../../source/framework/api-surfaces.rst:60 d1477124fc3845ee902ebc50b738bd79
+#: ../../source/framework/api-surfaces.rst:65 24efae4a515b4d9fb8863354c5172bbf
 msgid "``XPERT_ERR_ROLE``"
 msgstr ""
 
-#: ../../source/framework/api-surfaces.rst:61 2789ea8ee5634f2d92d10064fa1c288a
-msgid "Safety/Engineering 阈值进入可更新通道（D-09）"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:66 b32238e4430149adbbe4c5630b50c57b
+msgid "a Safety/Engineering threshold entered the updatable channel"
+msgstr "Safety/Engineering 阈值进入可更新通道"
 
-#: ../../source/framework/api-surfaces.rst:64 5781664dca6d433b9b7f6f29fa56ce38
-msgid "Python 绑定"
-msgstr ""
+#: ../../source/framework/api-surfaces.rst:69 695364c946b34f1dbc7b87e8f595d615
+msgid "Python bindings"
+msgstr "Python 绑定"
 
-#: ../../source/framework/api-surfaces.rst:66 91889d124b6049299acee89147e39d12
+#: ../../source/framework/api-surfaces.rst:71 d4215a4a16724db18f3bb3ceb2c80de0
 msgid ""
-"``xpert_python`` 直接绑定 C ABI（非重写逻辑）：规则引擎的 ``washing_evaluate``、 贝叶斯引擎的 "
-"``BayesModel`` （``infer``/``adapt``/``distribution``/``export_state``/ "
-"``import_state`` ）。仿真与案例撰写以此为唯一入口，Python 参考实现只作正确性基准。"
+"``xpert_python`` binds the C ABI directly (it does not reimplement "
+"logic): the rule engine's ``washing_evaluate`` and the Bayesian engine's "
+"``BayesModel`` "
+"(``infer``/``adapt``/``distribution``/``export_state``/``import_state``)."
+" Simulation and case authoring use this as their sole entry point; the "
+"Python reference implementation serves only as a correctness oracle."
 msgstr ""
-
-#~ msgid "**ABI 版本**：``XPERT_ABI_VERSION = 100``（= 1.0.0，H3），破坏性变更时递增主版本。"
-#~ msgstr ""
-
-#~ msgid "**前缀分离**：规则侧 ``xpert_*``，贝叶斯侧 ``xpert_bayes_*``（拆分预留）。"
-#~ msgstr ""
-
-#~ msgid "xpert_err_t（``api/xpert_types.h``）"
-#~ msgstr ""
-
-#~ msgid ""
-#~ "``xpert_python`` 直接绑定 C ABI（非重写逻辑）：规则引擎的 "
-#~ "``washing_evaluate``、 贝叶斯引擎的 "
-#~ "``BayesModel``（``infer``/``adapt``/``distribution``/``export_state``/"
-#~ " ``import_state``）。仿真与案例撰写以此为唯一入口，Python 参考实现只作正确性基准。"
-#~ msgstr ""
+"``xpert_python`` 直接绑定 C ABI（不重写逻辑）：规则引擎的 ``washing_evaluate`` 与贝叶斯引擎的 "
+"``BayesModel`` "
+"（``infer``/``adapt``/``distribution``/``export_state``/``import_state``）。仿真与案例撰写以此作为唯一入口；Python"
+" 参考实现仅作正确性基准。"
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 10:39+0800\n"
+"POT-Creation-Date: 2026-12-02 11:21+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,83 +19,87 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/compliance/third-party.rst:2 cf31b4e9baf54dceb675e265b6071f0b
-msgid "第三方依赖"
-msgstr ""
+#: ../../source/compliance/third-party.rst:2 8452d420134b41fd955a2ac542fb4bc9
+msgid "Third-party dependencies"
+msgstr "第三方依赖"
 
-#: ../../source/compliance/third-party.rst:4 e7b45e96bc934bd5b68aa9d6f4624b70
-msgid "本页由 ``metadata.json`` + ``conandata.yml`` 派生（F1）。"
-msgstr ""
+#: ../../source/compliance/third-party.rst:4 0f9e9e9ad7d642e381bb49d6c506afe1
+msgid "This page is derived from ``metadata.json`` + ``conandata.yml``."
+msgstr "本页由 ``metadata.json`` + ``conandata.yml`` 派生。"
 
-#: ../../source/compliance/third-party.rst:6 897dcd598b8d4ba2893f894218dcd0f3
-msgid "运行时 / 构建依赖"
-msgstr ""
+#: ../../source/compliance/third-party.rst:6 c288ff26eba74de682ed17d8cf36b829
+msgid "Runtime / build dependencies"
+msgstr "运行时 / 构建依赖"
 
-#: ../../source/compliance/third-party.rst:9 91e919dde5834ed995a99b73f2ce4474
-msgid "依赖"
-msgstr ""
+#: ../../source/compliance/third-party.rst:9 a88534ea2169493e95a579f92d436aa2
+msgid "Dependency"
+msgstr "依赖"
 
-#: ../../source/compliance/third-party.rst:10 5921c6e0f1e748a2beaee42350659fdb
-msgid "版本"
-msgstr ""
+#: ../../source/compliance/third-party.rst:10 4c006c9665f849d39094b155dfa5c0b7
+msgid "Version"
+msgstr "版本"
 
-#: ../../source/compliance/third-party.rst:11 65bd5e0a5ab54ae68e65d22a80964e85
-msgid "许可证"
-msgstr ""
+#: ../../source/compliance/third-party.rst:11 1d2cafc40c3047deb5fef4b44e0a0a7b
+msgid "License"
+msgstr "许可证"
 
-#: ../../source/compliance/third-party.rst:12 9d9110a5ee094638bce19e5941032186
-msgid "用途"
-msgstr ""
+#: ../../source/compliance/third-party.rst:12 0269a2c805fa469c8237901e1a65534e
+msgid "Purpose"
+msgstr "用途"
 
-#: ../../source/compliance/third-party.rst:13 924e486091ba488f936a6e6b3b4a2a68
+#: ../../source/compliance/third-party.rst:13 8824dcd7035b4698b8553f07f7269270
 msgid "etl"
 msgstr ""
 
-#: ../../source/compliance/third-party.rst:14 987549c2a51846b487da15d387208234
+#: ../../source/compliance/third-party.rst:14 b95c1b926296414a816ff73086e6ff8b
 msgid "20.47.1"
 msgstr ""
 
-#: ../../source/compliance/third-party.rst:15 ea033b7a90d244a290a20f717c176a69
+#: ../../source/compliance/third-party.rst:15 81f0f3ef82004f5dbc4b25e8a3260870
 msgid "MIT"
 msgstr ""
 
-#: ../../source/compliance/third-party.rst:16 eead538eff2041a7bbd03d384e3c1926
-msgid "唯一基础库（固定容量容器 / expected / span）"
-msgstr ""
+#: ../../source/compliance/third-party.rst:16 c0e802934b5642d386400e3cac2b9d47
+msgid "the sole foundation library (fixed-capacity containers / expected / span)"
+msgstr "唯一基础库（固定容量容器 / expected / span）"
 
-#: ../../source/compliance/third-party.rst:17 066af1537d2b458c89dffda75b91c461
+#: ../../source/compliance/third-party.rst:17 8f7414b3248e420e9e68bdca599d6f19
 msgid "gtest"
 msgstr ""
 
-#: ../../source/compliance/third-party.rst:18 250b14de42214ee2a31fa1b97e66f7e2
+#: ../../source/compliance/third-party.rst:18 143669092ddf4a90a47ffc33e18a5669
 msgid "1.16.0"
 msgstr ""
 
 #: ../../source/compliance/third-party.rst:19
-#: ../../source/compliance/third-party.rst:23 5f3737adbf7c4fa6855e594e3009d931
-#: 7e702b39115f41d1969b3d6f219d879a
+#: ../../source/compliance/third-party.rst:23 94dd110599d942c699c6c0733b27b751
+#: cc7f7e242dbb427f9f3a1a19197bf402
 msgid "BSD-3-Clause"
 msgstr ""
 
-#: ../../source/compliance/third-party.rst:20 fcc89439e87046b1bb114527aaa21bd8
-msgid "单元测试（infra，仅测试）"
-msgstr ""
+#: ../../source/compliance/third-party.rst:20 6e71edebde754f0da3f184749cc7e1a3
+msgid "unit testing (infra, test-only)"
+msgstr "单元测试（infra，仅测试）"
 
-#: ../../source/compliance/third-party.rst:21 2ecca163a84e4e978b9687cc92851b57
+#: ../../source/compliance/third-party.rst:21 89db62e2177448e2ba5dd3ad92eb4afc
 msgid "pybind11"
 msgstr ""
 
-#: ../../source/compliance/third-party.rst:22 c62468ceb5164ee2bbff5c672c83c957
+#: ../../source/compliance/third-party.rst:22 461ac9fdc3f04c9baf1a9ddc1e0ad35a
 msgid "3.0.1"
 msgstr ""
 
-#: ../../source/compliance/third-party.rst:24 8c33818f7e45485d8f2484b6e3855e71
-msgid "Python 绑定（infra，可选）"
-msgstr ""
+#: ../../source/compliance/third-party.rst:24 8e735d7d3a8d4a95b44ceace53b930cd
+msgid "Python bindings (infra, optional)"
+msgstr "Python 绑定（infra，可选）"
 
-#: ../../source/compliance/third-party.rst:26 2fc3ac24593049a192cf3a5de446b313
+#: ../../source/compliance/third-party.rst:26 d7b521755252444d8892aae348dab406
 msgid ""
-"说明：贝叶斯引擎的 model.bin JSON 头解析使用自包含的最小 JSON 解析器（零第三方依赖）， 以遵守脚手架 clang-tidy "
-"门禁（WarningsAsErrors）对 ``include/src`` 下第三方头文件的限制。"
+"The Bayesian engine's model.bin JSON-header parsing uses a self-"
+"contained, minimal JSON parser (no third-party dependency), to respect "
+"the scaffold's clang-tidy gate (WarningsAsErrors) on third-party headers "
+"under ``include``/``src``."
 msgstr ""
+"贝叶斯引擎的 model.bin JSON 头解析使用自包含的最小 JSON 解析器（零第三方依赖），以遵守脚手架 clang-tidy "
+"门禁（WarningsAsErrors）对 ``include``/``src`` 下第三方头文件的限制。"
 

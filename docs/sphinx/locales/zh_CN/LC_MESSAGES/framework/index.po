@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 10:39+0800\n"
+"POT-Creation-Date: 2026-12-02 11:21+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,11 +19,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/framework/index.rst:2 f0190941bdf54723b47f043d629eaacc
-msgid "框架文档"
-msgstr ""
+#: ../../source/framework/index.rst:2 07c1c43e4fee49f98dd72c71658a5f53
+msgid "Framework concepts"
+msgstr "框架概念"
 
-#: ../../source/framework/index.rst:4 936729d6378146a6be3e5146ceadad53
-msgid "xpert 框架级概念文档，与 ``include/xpert/**`` 头文件一一对应。"
-msgstr ""
+#: ../../source/framework/index.rst:4 0137815122a14ad59106e9c5973d0d22
+msgid ""
+"This chapter documents the framework-level concepts behind xpert, mapped "
+"one-to-one onto ``include/xpert/**``. Read the pages in order: each one "
+"builds on the vocabulary established before it."
+msgstr "本章记录 xpert 的框架级概念，与 ``include/xpert/**`` 一一对应。请按顺序阅读：每一页都建立在前一页确立的术语之上。"
 
