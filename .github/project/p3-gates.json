@@ -20,7 +20,7 @@
     "toolver": "I4 2026-12-01 18c6907 -- formatting with a local clang-format produced CI-only violations",
     "waiver": "I5 af8fdc9 four NOLINTs, and I6 b0c7cc5->9eae793 a waiver added then genuinely removed",
     "bench": "I7 2026-12-01 2eae0cf -- a hardcoded condition_binning made the real model.bin unloadable",
-    "bounds": "I8 9d5f1bc silent dot-path misjudgement, and I14 6634eea sigma 75ms where 150ms was frozen",
+    "bounds": "Q4 of the contract has no incident behind it yet and needs none: the ASan reports are reproducible on every run, and the error channel that should refuse these writes already exists unused, so the gap is structural rather than historical",
     "ci-policy": "I9 2026-12-02 604c37e -- Renode SiL is explicitly release-local, never CI",
     "docsurface": "I10 2026-12-02 9b7b308+6d1e8fb -- the compliance pages render a mirror that lived in gitignored workspace/, so the CI docs build always degraded to a notice; the generator existed and never ran in CI",
     "platform": "I11 2026-12-02 8989b35+122ea0d -- two commits were needed to cover the __APPLE__ branch",
@@ -145,9 +145,9 @@
     {
       "id": "bounds",
       "from": "project",
-      "status": "deferred",
-      "why": "fixed-capacity containers (items[32], kMaxObservationFields, kMaxOutputFields) have upper bounds but no enforced rejection-path + Bounds test contract",
-      "trigger": "when bounds_gate.py lands (Round 2), it requires an upper-bound rejection path and a matching Bounds test for every fixed container"
+      "status": "covered",
+      "by": "bounds_gate.py:B1-B5",
+      "what": "a fixed capacity is a contract, not a comment (Q4). Six containers are declared in include/xpert and none of the six has an upper-bound rejection path or a Bounds test; two corrupt memory, measured with ASan rather than inferred: Observation::set writes 64 bytes past a stack Observation on the 65th field, and WashingRulePack::evaluate reads past items[32] at item_count = 40, because parse casts the observation's int to uint8_t unchecked while the rejection channel it returns is never used. B1 re-reads each declaration so a loosened bound is red until the inventory is edited; B2 refuses a guard reduced to prose; B3 leaves two states -- guarded needs a guard and a test, defective needs a reason and a trigger and must carry neither claim; B4 consumes every literal-capacity declaration in the scanned roots so a seventh container is red in the commit that adds it; B5 keeps the boundary assertion named by the declaration it claims to prove. Every run prints the defective ids, so the gap is a counted fact rather than a green tick"
     },
     {
       "id": "bench",

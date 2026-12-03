@@ -1,0 +1,108 @@
+{
+  "_comment": [
+    "Q4: a fixed-capacity container is a contract, so it needs an upper-bound rejection",
+    "path and a test that proves the rejection. Not one of the six containers below has",
+    "either. Two of them corrupt memory, and this was measured, not inferred: an ASan build",
+    "fed 72 fields to `Observation` reports `WRITE of size 64` past a stack object, and",
+    "`WashingRulePack::evaluate` with `item_count = 40` reports a `READ of size 1` past",
+    "`items[32]`. The error channel that should refuse them already exists and is unused:",
+    "`WashingRulePack::parse` returns `Expected<WashRequest>` and never returns `fail(...)`.",
+    "`state` has no third value. `guarded` means a guard and a test are both named and the",
+    "gate re-checks them; `defective` means neither, and it must carry `why` and `trigger`",
+    "so the gap is a recorded fact instead of a green tick. Every run prints the defective",
+    "ids, so this inventory cannot go quiet.",
+    "`guards` lists the fragments the guard must still contain. A comment that talks about",
+    "the bound is not a guard: the fragments are executable lines.",
+    "`scan` is where B4 looks for a seventh container. An undeclared fixed-capacity array",
+    "or vector there is red, so the inventory cannot grow by accident -- and cannot shrink",
+    "by deleting an entry, because B1 re-reads every declaration."
+  ],
+  "schema": 1,
+  "scan": ["include/xpert"],
+  "containers": [
+    {
+      "id": "observation-fields",
+      "declares": "include/xpert/core/observation.hpp",
+      "container": "etl::vector<ObservedField, kMaxObservationFields>",
+      "capacity": {
+        "symbol": "kMaxObservationFields",
+        "value": 64,
+        "form": "constant"
+      },
+      "writer": "include/xpert/core/observation.hpp",
+      "state": "defective",
+      "why": "Observation::set calls fields_.push_back with no size check, so the 65th field writes past the object; ASan reports WRITE of size 64 beyond a stack Observation",
+      "trigger": "when set() returns Expected<void> or refuses with XPERT_ERR_RANGE on a full vector, plus a test that fills kMaxObservationFields and asserts the rejection"
+    },
+    {
+      "id": "registry-entries",
+      "declares": "include/xpert/core/registry.hpp",
+      "container": "etl::vector<FieldDecl, kMaxRegistryEntries>",
+      "capacity": {
+        "symbol": "kMaxRegistryEntries",
+        "value": 128,
+        "form": "constant"
+      },
+      "writer": "include/xpert/core/registry.hpp",
+      "state": "defective",
+      "why": "FieldRegistry::add calls entries_.push_back with no size check; the same shape as Observation, one class of bug behind two names",
+      "trigger": "when add() refuses with XPERT_ERR_RANGE instead of writing past the entry vector, plus the matching Bounds test"
+    },
+    {
+      "id": "vocabulary-fields",
+      "declares": "include/xpert/pack/vocabulary.hpp",
+      "container": "etl::vector<FieldSpec, kMaxVocabularyFields>",
+      "capacity": {
+        "symbol": "kMaxVocabularyFields",
+        "value": 64,
+        "form": "constant"
+      },
+      "writer": "include/xpert/pack/vocabulary.hpp",
+      "state": "defective",
+      "why": "Vocabulary::add_impl calls c.push_back with no size check; a vocabulary larger than the bound overflows silently, and the vocabulary is what every engine reads names from",
+      "trigger": "when add_input/add_output refuse the 65th spec, plus the matching Bounds test"
+    },
+    {
+      "id": "output-fields",
+      "declares": "include/xpert/engine/rule/rule.hpp",
+      "container": "std::array<FieldValue, kMaxOutputFields>",
+      "capacity": {
+        "symbol": "kMaxOutputFields",
+        "value": 64,
+        "form": "constant"
+      },
+      "writer": "include/xpert/engine/rule/rule.hpp",
+      "state": "defective",
+      "why": "RuleEngine::decide hands a span over buffer_ to the pack and trusts the returned count; write_decision does clamp with `n < out.size()`, but nothing proves a pack that returned too many fields is refused rather than truncated, and truncation is not a rejection",
+      "trigger": "when a pack returning n > kMaxOutputFields is reported as a failure rather than silently truncated, plus a test that drives that pack"
+    },
+    {
+      "id": "load-items",
+      "declares": "include/xpert/examples/washing_machine/types.hpp",
+      "container": "Garment items[32]",
+      "capacity": {
+        "symbol": null,
+        "value": 32,
+        "form": "literal"
+      },
+      "writer": "include/xpert/examples/washing_machine/rule_pack.hpp",
+      "state": "defective",
+      "why": "item_count is a uint8_t (0..255) and every loop is `i < item_count` over items[32]; parsing casts the observation's int straight to uint8_t, so item_count = 40 is accepted and evaluate() reads past the array -- ASan reports READ of size 1",
+      "trigger": "when parse() range-checks item_count against the array extent and returns fail(XPERT_ERR_RANGE), plus a test at kMaxItems and kMaxItems + 1"
+    },
+    {
+      "id": "derived-garments",
+      "declares": "include/xpert/examples/washing_machine/rule_pack.hpp",
+      "container": "DerivedGarment derived[32]",
+      "capacity": {
+        "symbol": null,
+        "value": 32,
+        "form": "literal"
+      },
+      "writer": "include/xpert/examples/washing_machine/rule_pack.hpp",
+      "state": "defective",
+      "why": "derived[] is filled with `for (i = 0; i < req.item_count; ++i) derived[i] = ...`, so the same unchecked item_count writes past a stack array once the read side is fixed",
+      "trigger": "when derived[] is sized from the same checked bound, so the write side cannot outlive the read side's fix"
+    }
+  ]
+}
