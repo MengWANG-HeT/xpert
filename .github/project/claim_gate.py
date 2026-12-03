@@ -19,7 +19,11 @@ The rules:
       produce nanoseconds per call that describe the simulator
   C4  the gate a claim cites exists and contains the rules it cites, so a claim cannot point
       at a gate that does not check it
-  C5  the commit a claim was established at exists and is an ancestor of HEAD
+  C5  the commit a claim was established at exists and is an ancestor of HEAD. In a shallow
+      clone that question cannot be answered at all, and answering "does not exist" is a
+      false statement -- the commit exists upstream, the runner simply was not given it.
+      So a shallow clone reports C5 as NOT checked, with the count, and the fix belongs to
+      the checkout: `project-gates` asks for the full history
   C6  a test a claim cites exists, contains the anchor, and is compiled by the test glob --
       an assertion in a file nobody builds proves nothing
   C7  every PackManifest declaration has an evidence pointer: safety_class, fidelity and each
@@ -157,7 +161,13 @@ def _compiled_tests(root: pathlib.Path) -> set[str]:
     return found
 
 
-def check(root: pathlib.Path) -> list[dict]:
+def _shallow(root: pathlib.Path) -> bool:
+    """Is this a shallow clone, i.e. is any history question unanswerable here?"""
+    out = _git(root, "rev-parse", "--is-shallow-repository")
+    return out.returncode == 0 and out.stdout.strip() == "true"
+
+
+def check(root: pathlib.Path, notes: dict | None = None) -> list[dict]:
     doc, findings = _load(root)
     if doc is None:
         return findings
@@ -173,6 +183,7 @@ def check(root: pathlib.Path) -> list[dict]:
     head_ok = _git(root, "rev-parse", "--verify", "HEAD").returncode == 0
 
     seen: set[str] = set()
+    not_checked: list[tuple[str, str, str]] = []
     for claim in claims:
         cid = str(claim.get("id") or "")
         if not cid:
@@ -266,9 +277,12 @@ def check(root: pathlib.Path) -> list[dict]:
         commit = str(claim.get("commit") or "")
         if commit:
             if not head_ok:
-                findings.append(
-                    _f("C5", f"{cid}: cannot resolve commits here, so {commit!r} is unverified")
-                )
+                not_checked.append((cid, commit, "this is not a git work tree"))
+            elif _shallow(root):
+                # `checkout@v7` clones with depth 1 unless asked otherwise, so a history
+                # question has no answer here. Reporting "does not exist" would be false, and
+                # reporting nothing would be the silent green this directory exists to refuse.
+                not_checked.append((cid, commit, "the clone is shallow"))
             else:
                 exists = _git(root, "cat-file", "-e", f"{commit}^{{commit}}")
                 if exists.returncode != 0:
@@ -307,6 +321,8 @@ def check(root: pathlib.Path) -> list[dict]:
             if not (root / artifact).exists():
                 findings.append(_f("C1", f"{cid}: artifact {artifact} does not exist"))
 
+    if notes is not None:
+        notes["c5_not_checked"] = not_checked
     findings.extend(_check_manifest_surface(root, doc, claims))
     findings.extend(_check_safety_rendering(root, claims))
     findings.extend(_check_documented_numbers(root, doc, claims))
@@ -538,10 +554,78 @@ def _fixture(root: pathlib.Path, doc: dict, *, mirror: str | None = _MIRROR,
     return root
 
 
+def _fixture_shallow(root: pathlib.Path, doc: dict) -> pathlib.Path:
+    """The same tree, marked shallow the way `git clone --depth 1` marks it.
+
+    `rev-parse --is-shallow-repository` answers "true" when `.git/shallow` holds a commit,
+    which is exactly the state that made the real run report fourteen commits as absent.
+    """
+    _fixture(root, doc)
+    head = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
+                          capture_output=True, text=True).stdout.strip()
+    (root / ".git" / "shallow").write_text(head + "\n", encoding="utf-8")
+    return root
+
+
 def _c7_doc(**subject):
     doc = json.loads(json.dumps(_CLEAN))
     doc["claims"][0]["subject"] = subject
     return doc
+
+
+def _expect_shallow() -> int:
+    """C5 must distinguish "absent" from "unanswerable here" (I30).
+
+    The first real run reported `commit 'a64f14e' does not exist` fourteen times on a depth-1
+    clone. The commits exist; the checkout did not include them. A rule that states a falsehood
+    is worse than one that abstains, so the shallow case must abstain *and* be counted -- an
+    abstention nobody prints is the silent green `ci.sh` rule 1 forbids.
+    """
+    import tempfile
+
+    doc = {
+        **_CLEAN,
+        "claims": [
+            {**_CLEAN["claims"][0], "id": "deep", "commit": "a" * 40,
+             "subject": {"pack": "demo", "field": "safety_class", "value": "ClassA"}},
+            {**_CLEAN["claims"][0], "id": "fid", "commit": "b" * 40,
+             "subject": {"pack": "demo", "field": "fidelity", "value": "Frozen"}},
+            {**_CLEAN["claims"][0], "id": "man", "commit": "c" * 40,
+             "subject": {"pack": "demo", "field": "claims", "value": "the thing holds"}},
+        ],
+    }
+    checks = []
+    for label, shallow in (("a full clone", False), ("a shallow clone", True)):
+        with tempfile.TemporaryDirectory(prefix="claim_shallow_") as tmp_name:
+            tmp = pathlib.Path(tmp_name) / "root"
+            tmp.mkdir()
+            _fixture(tmp, doc)
+            if shallow:
+                head = subprocess.run(["git", "-C", str(tmp), "rev-parse", "HEAD"],
+                                      capture_output=True, text=True).stdout.strip()
+                (tmp / ".git" / "shallow").write_text(head + "\n", encoding="utf-8")
+            notes: dict = {}
+            found = check(tmp, notes)
+            c5 = [f for f in found if f["rule"] == "C5"]
+            skipped = notes.get("c5_not_checked") or []
+        if shallow:
+            # Nothing absent, nothing claimed absent, and every claim accounted for.
+            ok = not c5 and len(skipped) == 3
+            detail = f"C5 findings={len(c5)}, not_checked={len(skipped)}"
+        else:
+            # A full clone can answer, so three unknown commits are three findings.
+            ok = len(c5) == 3 and not skipped
+            detail = f"C5 findings={len(c5)}, not_checked={len(skipped)}"
+        checks.append((f"C5 {label} {'abstains and counts' if shallow else 'reports absence'}",
+                       ok, detail))
+
+    ok = 0
+    for name, hit, detail in checks:
+        print(f"  [{'ok' if hit else 'MISSED'}] {name}")
+        if not hit:
+            print(f"        expected the other way round: {detail}")
+        ok += hit
+    return ok
 
 
 def selftest() -> int:
@@ -703,10 +787,15 @@ def selftest() -> int:
             else:
                 print(f"  ok     {label}")
 
-    if failures:
-        print(f"claim_gate selftest: {failures} fixture(s) behaved unexpectedly")
+    shallow_ok = _expect_shallow()
+    shallow_total = 2
+    if failures or shallow_ok != shallow_total:
+        print(
+            f"claim_gate selftest: {failures + (shallow_total - shallow_ok)} fixture(s) "
+            f"behaved unexpectedly"
+        )
         return 1
-    print(f"claim_gate selftest: {len(cases)} fixtures behaved")
+    print(f"claim_gate selftest: {len(cases) + shallow_total} fixtures behaved")
     return 0
 
 
@@ -721,7 +810,8 @@ def main(argv: list[str]) -> int:
         return selftest()
 
     root = pathlib.Path(args.root).resolve()
-    findings = check(root)
+    notes: dict = {}
+    findings = check(root, notes)
     for item in findings:
         print(f"CLAIM {item['rule']}: {item['detail']}")
     if findings:
@@ -737,6 +827,23 @@ def main(argv: list[str]) -> int:
             by_level[level] = by_level.get(level, 0) + 1
     spread = ", ".join(f"L{k}={v}" for k, v in sorted(by_level.items()))
     print(f"claim_gate: {len(claims)} claim(s) ({spread})")
+    # Printed whether or not it is empty: a rule that says nothing when it checked nothing is
+    # indistinguishable from one that checked everything and found nothing.
+    checked = [c for c in claims if c.get("commit")]
+    skipped = notes.get("c5_not_checked") or []
+    print(
+        f"claim_gate: C5 verified the establishing commit of {len(checked) - len(skipped)} of "
+        f"{len(checked)} claim(s)"
+    )
+    if skipped:
+        reasons = sorted({reason for _, _, reason in skipped})
+        # The `[name] SKIP` prefix is how `ci.sh` counts a check that did not run; printed in
+        # the same shape as the other gates so the summary says "1 skipped check" instead of
+        # implying this pass covered the commit ancestry.
+        print(
+            f"[claim_gate] SKIP C5 could not verify {len(skipped)} claim(s) because "
+            f"{', '.join(reasons)}; a full clone answers this"
+        )
     if not any(k >= 4 for k in by_level):
         print(
             "claim_gate: no claim reaches level 4, so every safety class renders Declared; "

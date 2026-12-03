@@ -1,8 +1,6 @@
-diff --git a/.github/workflows/ci-orchestrator.yml b/.github/workflows/ci-orchestrator.yml
-index b785da1..c2a9c11 100644
 --- a/.github/workflows/ci-orchestrator.yml
 +++ b/.github/workflows/ci-orchestrator.yml
-@@ -34,7 +34,7 @@ jobs:
+@@ -34,7 +34,7 @@
          uses: actions/checkout@v7
  
        - name: Compare scaffold files with the pinned release
@@ -11,3 +9,22 @@ index b785da1..c2a9c11 100644
  
    # Step 1: Call the metadata controller to analyze metadata.json
    controller:
+@@ -213,8 +213,16 @@
+     permissions:
+       contents: read
+     steps:
+-      - name: Checkout code
+-        uses: actions/checkout@v7
++      # fetch-depth: 0 because `claim_gate` C5 asks whether the commit a claim was established
++      # at is an ancestor of HEAD, and a depth-1 clone cannot answer that. The first real run
++      # reported "commit 'a64f14e' does not exist" for all fourteen claims -- a false statement
++      # about a commit that exists, caused by the checkout rather than by the data (I30). The
++      # gate now says "not checked, N of M" when the clone is shallow, but the honest end
++      # state is for the job to hand it the history it asks about.
++      - name: Checkout code
++        uses: actions/checkout@v7
++        with:
++          fetch-depth: 0
+ 
+       - name: Run project-owned gates
+         run: |
