@@ -1,0 +1,269 @@
+{
+  "_comment": [
+    "xpert QA gate inventory v0 (Round 0, no gate files yet).",
+    "No third state: every entry is `covered` (names a file ci.sh really runs) or",
+    "`deferred` (must carry why + trigger). At Round 0 every project gate is deferred",
+    "because no *_gate.py exists yet; they flip to covered across Rounds 1-3.",
+    "`plan_targets` repeats the plan's own gate list (G0..G21) so deleting an entry",
+    "cannot silently shrink it. `guards` maps each entry to the plan gate / invariant it enforces.",
+    "Fact source: workspace/plan/plan-v0.13.md section 10 (G0..G21) and 5.8 (invariants 1-7)."
+  ],
+  "schema": 1,
+  "evidence_anchors": {
+    "_comment": [
+      "Why each gate exists, anchored in this repository's own history.",
+      "I<n> = a real incident with a commit or a current-tree contradiction; S<n> = absence-type (no incident possible).",
+      "Full narrative: workspace/QA-DIAGNOSIS.md section 1 (one table, 20 rows)."
+    ],
+    "surface": "I1 2026-11-30 ef3e785+ff7a284 -- the same manifest drift had to be fixed twice, canonical then .agents copy",
+    "p3": "I2 2026-11-30 9f8c5a6 -- an empty test/stress/ dir was untracked, so a clean checkout failed in the recipe",
+    "toolver": "I4 2026-12-01 18c6907 -- formatting with a local clang-format produced CI-only violations",
+    "waiver": "I5 af8fdc9 four NOLINTs, and I6 b0c7cc5->9eae793 a waiver added then genuinely removed",
+    "bench": "I7 2026-12-01 2eae0cf -- a hardcoded condition_binning made the real model.bin unloadable",
+    "bounds": "I8 9d5f1bc silent dot-path misjudgement, and I14 6634eea sigma 75ms where 150ms was frozen",
+    "ci-policy": "I9 2026-12-02 604c37e -- Renode SiL is explicitly release-local, never CI",
+    "docsurface": "I10 2026-12-02 9b7b308+6d1e8fb -- the compliance generator --check lives in gitignored workspace/, so the pages always degrade",
+    "platform": "I11 2026-12-02 8989b35+122ea0d -- two commits were needed to cover the __APPLE__ branch",
+    "domain": "I12 2026-12-02 README says 9 domains, To-Do says eight, domain_list.hpp holds 3 packs",
+    "claim": "I13 rule_pack.hpp claims parity >= 61172 but its artifact holds 5000 cases and the test floor is 5000",
+    "budget": "I3 2026-11-30 da16805 -- core coverage was 4.62% while the headline number looked fine",
+    "gaps": "S4 live gap -- code comments cite G0/G1/G2/G12/G13/G15/G16/G17 across 19 tracked files while no ledger exists in the repo, and the plan (gitignored) was renumbered v0.4 -> v0.13",
+    "scope": "S5 live gap -- metadata.json:55 sets on_board=false correctly but records no why/exit, while hetai-package-matrix.yml is already wired at ci-orchestrator.yml:303",
+    "interface": "I15 current tree -- README.md:4 claims one shared ExpertSystem interface, but is_expert_system_v (system.hpp:25-31) needs decide/adapt/export_state/import_state, and DryerBayesPack has only manifest()",
+    "neutral": "I16 current tree -- .github/workflows/hetai-package-matrix.yml:27 hardcodes /home/fcpp/WorkProject/Plan; the template's neutral gate scans only three paths so it cannot see workflows, and infinfer fixed the same line in b2c7d58f7"
+  },
+  "plan_targets": [
+    "G0",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10",
+    "G11",
+    "G12",
+    "G13",
+    "G14",
+    "G15",
+    "G16",
+    "G17",
+    "G18",
+    "G19",
+    "G20",
+    "G21"
+  ],
+  "entries": [
+    {
+      "id": "p3",
+      "from": "project",
+      "status": "covered",
+      "by": "p3_gate.py:Q1-Q5",
+      "what": "the inventory itself: no third state, deferred carries why+trigger, covered names a file that exists and that ci.sh really runs, plan_targets cannot be shrunk, and Q5 refuses a *_gate.py that no covered entry names"
+    },
+    {
+      "id": "ci-policy",
+      "from": "project",
+      "status": "deferred",
+      "why": "heavy_checks do not exist yet; hetai-package-matrix.yml is wired but unclassified",
+      "trigger": "when toolchains.json lands, ci_policy_gate.py Y5 refuses any workflow or ci.sh call to a heavy check"
+    },
+    {
+      "id": "gaps",
+      "from": "project",
+      "status": "deferred",
+      "why": "the gaps ledger (workspace/qa/gaps.md, local-only) does not exist yet",
+      "trigger": "when the ledger lands, gaps_gate.py resolves every cited G-<n> and SKIPs with a reason and a count when absent"
+    },
+    {
+      "id": "scope",
+      "from": "project",
+      "status": "deferred",
+      "why": "on_board must stay false and be classified; no scope.json yet",
+      "trigger": "when scope.json lands, scope_gate.py refuses on_board=true without why/exit and declares every wired route"
+    },
+    {
+      "id": "surface",
+      "from": "project",
+      "status": "deferred",
+      "why": "generated mirrors are unchecked today; the same manifest drift was fixed twice (canonical, then .agents copy)",
+      "trigger": "when surface_gate.py lands (Round 2), it runs skillkit validate --strict plus a byte/semantic check that every generated view matches its canonical source"
+    },
+    {
+      "id": "neutral",
+      "from": "project",
+      "status": "deferred",
+      "why": "the template neutral gate scans only three paths, so .github/workflows/ keeps /home/fcpp/WorkProject/Plan green (I16)",
+      "trigger": "when neutral_gate.py lands, N1/N3 refuse the leak and N2 keeps the debt entry honest"
+    },
+    {
+      "id": "toolver",
+      "from": "project",
+      "status": "deferred",
+      "why": "tool version pin is only implicit in the template; no toolver_gate.py yet",
+      "trigger": "when the gate lands (Round 2), it prints and compares clang-format/clang-tidy/compiler versions against the pin"
+    },
+    {
+      "id": "platform",
+      "from": "project",
+      "status": "deferred",
+      "why": "no platforms.json; the #if defined(...) branches are unregistered",
+      "trigger": "when platforms.json lands (Round 2), platform_gate.py requires every #if defined(...) branch to be owned"
+    },
+    {
+      "id": "domain",
+      "from": "project",
+      "status": "deferred",
+      "why": "live drift today: README says 9 F2 domains but domain_list.hpp holds 2 rule packs + 1 bayes pack",
+      "trigger": "when domain_gate.py lands (Round 2), it derives the domain list from RulePackList/BayesPackList and refuses a hand-written second list"
+    },
+    {
+      "id": "docsurface",
+      "from": "project",
+      "status": "deferred",
+      "why": "no generator --check exists; bilingual doxygen [en]/[zh] markers are not enforced",
+      "trigger": "when docsurface_gate.py lands (Round 2), each generated page carries --check and a drifted page fails the build"
+    },
+    {
+      "id": "interface",
+      "from": "project",
+      "status": "deferred",
+      "why": "current truth: bayes is not is_expert_system_v (decide-only detection) but README claims a shared interface; no interfaces.json",
+      "trigger": "when interfaces.json lands (Round 2), it must declare bayes=split; interface_gate.py refuses the README claim unless the split is declared"
+    },
+    {
+      "id": "bounds",
+      "from": "project",
+      "status": "deferred",
+      "why": "fixed-capacity containers (items[32], kMaxObservationFields, kMaxOutputFields) have upper bounds but no enforced rejection-path + Bounds test contract",
+      "trigger": "when bounds_gate.py lands (Round 2), it requires an upper-bound rejection path and a matching Bounds test for every fixed container"
+    },
+    {
+      "id": "bench",
+      "from": "project",
+      "status": "deferred",
+      "why": "benchmark harness exists but its exit-code contract (CASE_ERROR must be non-zero) is not enforced",
+      "trigger": "when bench_gate.py lands (Round 2), it seeds exit_code=broken and later flips it so CASE_ERROR turns the run red"
+    },
+    {
+      "id": "waiver",
+      "from": "project",
+      "status": "deferred",
+      "why": "no waiver registry; NOLINT/ignore exemptions are not audited",
+      "trigger": "when waiver_gate.py lands (Round 2), every exemption must carry id+why+exit"
+    },
+    {
+      "id": "claim",
+      "from": "project",
+      "status": "deferred",
+      "why": "ClassA/Frozen/Reference are declared in manifest.hpp with no evidence pointer; no claim-basis.json",
+      "trigger": "when claim-basis.json + claim_gate.py land (Round 3), perf vocabulary is banned below level 5 and ClassA renders Declared without board evidence"
+    },
+    {
+      "id": "budget",
+      "from": "project",
+      "status": "deferred",
+      "why": "section 8.5 targets (100us, 16KB RAM) are prose in the plan, not a target/measured table; no budget.json",
+      "trigger": "when budget.json + budget_gate.py land (Round 3), targets are seeded evidence=none and measured only when a test/KAT resolves"
+    }
+  ],
+  "plan_coverage": {
+    "_comment": [
+      "Contract acceptance: every unfinished plan item has an owner.",
+      "owner is either a gate id in `entries`, or `template` with the concrete job that covers it.",
+      "p3_gate.py checks this: every plan_targets id must appear here, and every `owner`",
+      "that is not `template` must be a covered entry id."
+    ],
+    "G0": {
+      "owner": "p3",
+      "why": "skeleton-first: an empty skeleton must pass ci.sh before content lands"
+    },
+    "G1": {
+      "owner": "template",
+      "by": "conan create (.github/workflows/ci-build-test.yml)"
+    },
+    "G2": {
+      "owner": "template",
+      "by": "CTest in test_package/conanfile.py"
+    },
+    "G3": {
+      "owner": "bench",
+      "why": "parity report + the 7 invariants (fixture drives both)"
+    },
+    "G4": {
+      "owner": "template",
+      "by": "test_package/test/unit/adaptive_test.cpp"
+    },
+    "G5": {
+      "owner": "template",
+      "by": "coverage floors in metadata.coverage.floors"
+    },
+    "G6": {
+      "owner": "docsurface",
+      "why": "generated pages carry --check; a drifted page fails"
+    },
+    "G7": {
+      "owner": "template",
+      "by": "gates.py format/tidy/guard"
+    },
+    "G8": {
+      "owner": "template",
+      "by": "test_package/test/python/test_python_bindings.py"
+    },
+    "G9": {
+      "owner": "ci-policy",
+      "why": "section 8.5 targets and the board route are heavy_checks"
+    },
+    "G10": {
+      "owner": "waiver",
+      "why": "placeholder scan plus every exemption carries id+why+exit"
+    },
+    "G11": {
+      "owner": "claim",
+      "why": "each claim carries a level, an artifact and a falsifier"
+    },
+    "G12": {
+      "owner": "template",
+      "by": "test_package/test/unit/pacing_test.cpp"
+    },
+    "G13": {
+      "owner": "docsurface",
+      "why": "compliance pages are generated; missing mirror fails the release check"
+    },
+    "G14": {
+      "owner": "claim",
+      "why": "PackManifest claims must resolve to an artifact"
+    },
+    "G15": {
+      "owner": "domain",
+      "why": "domain list is single-sourced from RulePackList/BayesPackList"
+    },
+    "G16": {
+      "owner": "claim",
+      "why": "every rule carries a source or an assumption"
+    },
+    "G17": {
+      "owner": "interface",
+      "why": "extension probe: engines/packs/properties add without touching core"
+    },
+    "G18": {
+      "owner": "template",
+      "by": "test_package/test/unit/error_test.cpp"
+    },
+    "G19": {
+      "owner": "interface",
+      "why": "split probe: rule-only and bayes-only compile independently"
+    },
+    "G20": {
+      "owner": "gaps",
+      "why": "the gaps ledger feeds the audit; missing ledger SKIPs with a count"
+    },
+    "G21": {
+      "owner": "ci-policy",
+      "why": "QEMU/Renode/KAT are heavy_checks, local-only by design"
+    }
+  }
+}
