@@ -1,7 +1,7 @@
 # xpert — 通用专家系统框架
 
 xpert 是一个「模态语义输入 → 策略输出 → 反馈自适应」的通用专家系统框架，同时保留两种方法：
-确定性规则引擎 + 贝叶斯自适应引擎，每域双引擎，共享同一 `ExpertSystem` 接口。
+确定性规则引擎 + 贝叶斯自适应引擎，每域双引擎。规则包实现完整的 `ExpertSystem` 接口（`decide` / `adapt` / `export_state` / `import_state` / `manifest`）；贝叶斯包是 header-only、由 `model_kind` 驱动的引擎，经 `bayes::infer` / `bayes::update` 自由函数与七件套 conformance 消费，**不满足** `is_expert_system_v`——两条接口是 split 的，不是同一个。
 
 本项目基于 Conan 2 构建，支持现代 C/C++ 标准。
 
@@ -21,7 +21,7 @@ xpert 是一个「模态语义输入 → 策略输出 → 反馈自适应」的�
 
 - **Language**: C++17 core + C11 ABI bridge
 - **Methods**: 确定性规则引擎（编译期模板、零堆）+ 贝叶斯自适应引擎（运行期数据驱动、有界堆）
-- **Domain packs**: 洗衣机（F1 旗舰 + 贝叶斯 F2）+ 9 个 F2 贯通域
+- **Domain packs**: 已交付 2 个——洗衣机（规则 F1 + 贝叶斯 F2，最完善）与烘干机（规则 + 贝叶斯 F2 骨架）；计划再交付 9 个 F2 域
 - **Library Build System**: Python with Conan 2.0
 - **Metadata-Driven**: `metadata.json` is the single source of truth (build, deps, docs, CI)
 - **Skills & Agent**: harness-agnostic Agent Skills + one routing agent (canonical `.github/skills/`,
@@ -396,7 +396,7 @@ commit-base-versioning mechanism has been removed.)
   `macos-latest` only (`.github/workflows/full-test-automation.yml`). A Windows leg needs MSVC
   instrumentation first.
 - P7 simulation scripts (`behaviors.py` / `bayes_adapter.py` / `convergence.py` / `comparison.py` /
-  `figures.py`) and the remaining eight F2 domain packs plus P16 SiL/KAT are still to be delivered.
+  `figures.py`), the remaining nine F2 domain packs, and the board-measured half of P16 (SiL/KAT runners exist and pass locally; nothing has run on real silicon yet) are still to be delivered.
 
 ## License
 
