@@ -1,0 +1,101 @@
+{
+  "_comment": [
+    "heavy_checks: work that cannot run in online CI, with the reason it cannot.",
+    "A check listed here must also be reachable from a local entry point; the inventory",
+    "in p3-gates.json names which gate owns it.",
+    "",
+    "allowed_callers is the only place a workflow may reach a heavy check. It is not a",
+    "permission slip: entry names the workflow, protected_by names the gate that keeps it",
+    "off every ordinary push. ci_policy_gate Y3 reds on any other workflow mention, and",
+    "Y5 reds when the declared gate is missing or has been opened.",
+    "",
+    "Judgement (contract 3.2): needs a cross toolchain, an emulator, real hardware or a",
+    "real model.bin, or takes longer than two minutes -> heavy -> local-only."
+  ],
+  "schema": 1,
+  "heavy_checks": [
+    {
+      "id": "qemu-kat",
+      "kind": "simulator",
+      "entry": "test_package/qemu/build_kat.sh",
+      "runner": "test_package/qemu/run_kat.py",
+      "boards": ["m3-an385", "m4-an386", "aarch64-linux"],
+      "where": "workstation with arm-none-eabi + qemu-system-arm",
+      "why_not_ci": "needs a cross toolchain and an emulator; build plus run is minutes, and the verdict depends on the local QEMU build",
+      "local_entry": "bash test_package/qemu/build_kat.sh && python3 test_package/qemu/run_kat.py <board> <image> <label>",
+      "markers": ["test_package/qemu/build_kat.sh", "test_package/qemu/run_kat.py"],
+      "allowed_callers": []
+    },
+    {
+      "id": "renode-sil",
+      "kind": "simulator",
+      "entry": "test_package/renode/run_all.sh",
+      "runner": "test_package/renode/run_renode.py",
+      "boards": [
+        "renode-m23-gd32l233",
+        "renode-m33-stm32u575",
+        "renode-m3-stm32f207zg",
+        "renode-m4-gd32f470",
+        "renode-m7-stm32f767",
+        "renode-rv64-virt"
+      ],
+      "where": "workstation with Renode + xpack riscv-none-elf + arm-none-eabi",
+      "why_not_ci": "needs Renode, a ~414 MB xpack RISC-V toolchain and cross compilers; commit 604c37e records the release-local decision (D5)",
+      "local_entry": "bash test_package/renode/run_all.sh",
+      "markers": ["test_package/renode/run_all.sh", "test_package/renode/run_renode.py"],
+      "allowed_callers": []
+    },
+    {
+      "id": "board-bench",
+      "kind": "hardware",
+      "entry": "benchmark/script/run_bench.py",
+      "runner": "benchmark/script/run_bench.py",
+      "boards": [
+        "bench_config_ci_cortex_m23",
+        "bench_config_ci_cortex_m3",
+        "bench_config_ci_cortex_m33",
+        "bench_config_ci_cortex_m4",
+        "bench_config_ci_cortex_m7",
+        "bench_config_gd32f470",
+        "bench_config_gd32l233",
+        "bench_config_stm32f205",
+        "bench_config_stm32u767",
+        "bench_config_linux"
+      ],
+      "where": "real board over the hetai deployment route, or this host with --no-flash",
+      "why_not_ci": "hardware in the loop: needs a board plus a deployment/SSH route; the wired path is hetai-package-matrix, gated behind on_board",
+      "local_entry": "python3 benchmark/script/run_bench.py <config> --no-flash",
+      "markers": [
+        "benchmark/script/run_bench.py",
+        "ops/board/build_benchmark_artifacts.sh",
+        "ops/board/transfer_build_artifacts.sh"
+      ],
+      "allowed_callers": [
+        {
+          "entry": ".github/workflows/hetai-package-matrix.yml",
+          "reached_from": ".github/workflows/ci-orchestrator.yml",
+          "protected_by": "on-board",
+          "job": "on-board",
+          "condition": "trigger_on_board"
+        }
+      ]
+    },
+    {
+      "id": "real-model-diff",
+      "kind": "model",
+      "entry": "workspace/washing_machine_expert_bayesian/data/models/model.bin",
+      "runner": "test_package/test/unit/infer_alignment_test.cpp",
+      "boards": [],
+      "where": "workstation holding the reference model, which is gitignored",
+      "why_not_ci": "the real model.bin lives under workspace/ (gitignored), so a clean checkout has no copy; incident 2eae0cf is what this catches",
+      "local_entry": "conan create . -s build_type=Debug && ./build/.../infer_alignment_test",
+      "markers": ["workspace/washing_machine_expert_bayesian"],
+      "optional_entry": true,
+      "allowed_callers": []
+    }
+  ],
+  "forbidden_in": {
+    "_comment": "ci.sh must never run a heavy check; Y4 enforces it by marker.",
+    "ci_sh": ".github/project/ci.sh"
+  }
+}

@@ -67,9 +67,9 @@
     {
       "id": "ci-policy",
       "from": "project",
-      "status": "deferred",
-      "why": "heavy_checks do not exist yet; hetai-package-matrix.yml is wired but unclassified",
-      "trigger": "when toolchains.json lands, ci_policy_gate.py Y5 refuses any workflow or ci.sh call to a heavy check"
+      "status": "covered",
+      "by": "ci_policy_gate.py:Y1-Y5",
+      "what": "heavy work stays out of online CI: every heavy check is declared once and stays true (Y1/Y2), no workflow mentions it unless it is the declared caller (Y3), ci.sh never runs it (Y4), and the declared board caller is still gated by trigger_on_board with workflow_triggers.on_board=false (Y5)"
     },
     {
       "id": "gaps",
