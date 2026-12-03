@@ -101,9 +101,10 @@
     {
       "id": "surface",
       "from": "project",
-      "status": "deferred",
-      "why": "generated mirrors are unchecked today; the same manifest drift was fixed twice (canonical, then .agents copy)",
-      "trigger": "when surface_gate.py lands (Round 2), it runs skillkit validate --strict plus a byte/semantic check that every generated view matches its canonical source"
+      "status": "covered",
+      "by": "surface_gate.py:S1-S4",
+      "what": "the skills tree is the only artefact here that is *mirrored* rather than generated, and the same manifest was corrected twice -- once in canonical and once in the committed `.agents/skills` copy (I37). Looking for the gap turned up something else: `skillkit` decides whether every skill, the manifest and the routing table agree, and its 254 lines of tests had never run. `ci-orchestrator.yml:167` discovers `.github/misc` only, and the skills-contract job runs `validate`/`sync` but not the suite. S1 runs it and refuses a directory with no test file -- one of those ten tests is `test_repository_is_valid`, which is exactly the rule that catches view drift, so the rule existed and no pipeline executed it. S2 runs `validate --strict` and requires the validated tree to hold at least one SKILL.md, because a green run over an empty tree reads like a green run over a valid one. S3 declares this project's own list of views and requires each to agree: a view with tracked files must be byte-identical to canonical, a view without must be absent or a link and must be git-ignored. S4 refuses a tracked skillkit state file, which records the resolved canonical path -- an absolute path on whichever host last ran sync. Red proof on the real tree: one appended line in `.agents/skills/README.md` reddened S1, S2 and S3 independently, and reverting it made them all green again",
+      "note": "S2 already reports the view drift S3 looks for, so the agreement half is a restatement. It is kept because the two view lists are not the same list: surface.json is this project's declaration, skillkit's VIEWS tuple is the template's and moves with its pinned fork. Whether a copy should exist at all is still not this gate's question -- sync-template.yml decides that per instance"
     },
     {
       "id": "neutral",

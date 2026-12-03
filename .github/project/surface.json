@@ -1,0 +1,33 @@
+{
+  "_comment": [
+    "The skills surface: one canonical tree, and every view that mirrors it.",
+    "The template's `skills-contract` job materializes a view and then compares `git status`, which",
+    "catches drift by writing. This gate answers the same question without touching the working",
+    "tree, and adds the one thing nothing runs: the validator's own tests."
+  ],
+  "schema": 1,
+  "canonical": ".github/skills",
+  "views": [
+    {
+      "path": ".agents/skills",
+      "for": "DSH, Cursor, Gemini CLI, Copilot (VS 2026)",
+      "why": "the derived instance commits a byte-identical copy, because a fresh clone cannot contain a symlink and Windows checks one out as text (see .github/workflows/sync-template.yml); the template ignores it and links it instead. Both states are legitimate, so the rule is about agreement rather than about which state this is"
+    },
+    {
+      "path": ".claude/skills",
+      "for": "Claude Code",
+      "why": "optional; absent unless someone runs `sync --harness claude`, which is why absence has to be a passing state and not a failure"
+    },
+    {
+      "path": ".codex/skills",
+      "for": "Codex",
+      "why": "optional; same as the Claude view"
+    }
+  ],
+  "driver": ".github/skills/_shared/skillkit/cli.py",
+  "tests": ".github/skills/_shared/skillkit/tests",
+  "state": ".github/skills/_shared/.skillkit/views.json",
+  "state_why": "skillkit records the resolved canonical path here, which means an absolute path on whichever host last ran `sync`. It is gitignored today; committing it would leak a developer's home directory into the repository and pin the layout of one machine, so tracking it is a failure rather than an inconvenience",
+  "mirror_skip": ["__pycache__", ".skillkit"],
+  "mirror_skip_suffixes": [".pyc", ".pyo"]
+}
