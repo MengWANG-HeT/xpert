@@ -33,6 +33,9 @@ So the state is declared, and the declaration is what the gate holds:
       adds it, before it has a chance to overflow in production
   B5  a `guarded` container's test still names its capacity symbol, so the boundary
       assertion cannot be deleted while the declaration still claims coverage
+  B7  a guard that declares `expects_error` must have that code in its test. Capping and
+      refusing look identical to a length assertion -- "the span is 64" holds either way --
+      so a guard claiming a refusal has to name the code the refusal returns
 
 Every run prints the defective ids. A declared gap is a fact; a silent one is a lie.
 """
@@ -90,6 +93,30 @@ def _code_lines(text: str) -> list[str]:
 def _norm(text: str) -> str:
     """Whitespace-insensitive form, so reformatting a declaration is not a finding."""
     return re.sub(r"\s+", " ", text).strip()
+
+
+def _test_body(text: str, name: str) -> str | None:
+    """The body of `TEST(Suite, name)`, brace-matched; None if the test is not there.
+
+    A whole-file search is not enough: another test in the same file can mention the code
+    for a different reason, and the guard would read as proven while its own test never
+    checks it.
+    """
+    marker = re.search(rf"\bTEST\s*\(\s*\w+\s*,\s*{re.escape(name)}\s*\)", text)
+    if not marker:
+        return None
+    start = text.find("{", marker.end())
+    if start < 0:
+        return None
+    depth = 0
+    for index in range(start, len(text)):
+        if text[index] == "{":
+            depth += 1
+        elif text[index] == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start : index + 1]
+    return None
 
 
 def _declared(root: pathlib.Path, rel: str, cap: dict, entry_container: str = "") -> str | None:
@@ -226,6 +253,29 @@ def check(root: pathlib.Path) -> list[str]:
                     if fragment not in text:
                         failures.append(f"B5 {cid}: {rel} no longer names {fragment!r}")
 
+                # B7: a guard claims the container *refuses*, not that it *caps*. The
+                # difference is invisible to a length assertion -- "the span is 64" is true
+                # both when the excess was dropped and when it was refused -- so a guard that
+                # says it tests a refusal must name the code *inside the test that proves it*.
+                # Searching the whole file would let a neighbouring test satisfy it.
+                code = str(test.get("expects_error") or "")
+                test_name = str(test.get("asserts_in") or "")
+                if code:
+                    if not test_name:
+                        failures.append(
+                            f"B7 {cid}: expects_error is declared but asserts_in names no test, "
+                            "so the code could come from anywhere in the file"
+                        )
+                    else:
+                        body = _test_body(text, test_name)
+                        if body is None:
+                            failures.append(f"B7 {cid}: {rel} has no test named {test_name!r}")
+                        elif code not in body:
+                            failures.append(
+                                f"B7 {cid}: {test_name} never names {code!r}; a length assertion "
+                                "proves capping, not refusing, so this guard's claim is unproven"
+                            )
+
     # B6: one container, one bound. A capacity reached through a symbol must not also
     # exist as a bare extent for the same element type -- that is the two-bounds shape
     # which let a guard protect a macro while the copy filled a literal array (I19).
@@ -349,7 +399,24 @@ GUARD = "if (items_.size() >= kMaxWidgets) {\n            return false;\n       
 TEST = """TEST(Bounds, WidgetsRefuseTheNinth) {
     Widgets w;
     for (std::size_t i = 0; i < kMaxWidgets; ++i) EXPECT_TRUE(w.add(1));
+    const auto r = w.add(1);
+    ASSERT_FALSE(r.has_value());
+    EXPECT_EQ(r.error(), XPERT_ERR_RANGE);
+}
+"""
+
+# The code appears in the file, but in a different test: a whole-file search would call the
+# guard proven while the test that is supposed to prove it asserts only a length.
+LENIENT_TEST = """TEST(Bounds, WidgetsRefuseTheNinth) {
+    Widgets w;
+    for (std::size_t i = 0; i < kMaxWidgets; ++i) EXPECT_TRUE(w.add(1));
     EXPECT_FALSE(w.add(1));
+}
+
+TEST(Bounds, SomethingElseChecksTheCode) {
+    Widgets w;
+    for (std::size_t i = 0; i < kMaxWidgets; ++i) EXPECT_TRUE(w.add(1));
+    EXPECT_EQ(w.add(1).error(), XPERT_ERR_RANGE);
 }
 """
 
@@ -366,7 +433,12 @@ def _data(**patch):
                 "capacity": {"symbol": "kMaxWidgets", "value": 8, "form": "constant"},
                 "state": "guarded",
                 "guard": {"file": "include/widgets.hpp", "must_contain": [GUARD]},
-                "test": {"file": "test/widgets_test.cpp", "must_contain": ["kMaxWidgets"]},
+                "test": {
+                    "file": "test/widgets_test.cpp",
+                    "must_contain": ["kMaxWidgets"],
+                    "expects_error": "XPERT_ERR_RANGE",
+                    "asserts_in": "WidgetsRefuseTheNinth",
+                },
             },
             {
                 "id": "load",
@@ -558,6 +630,66 @@ def selftest() -> int:
             "B5 a deleted test file fails",
             "cannot be read",
             lambda t: _fixture(t, drop=("test/widgets_test.cpp",)),
+        ),
+        (
+            "B7 a guard claiming a refusal without the code fails",
+            "proves capping, not refusing",
+            lambda t: _fixture(t, test=LENIENT_TEST),
+        ),
+        (
+            "B7 an expects_error with no test named fails",
+            "asserts_in names no test",
+            lambda t: _fixture(
+                t,
+                doc=_data(
+                    containers=[
+                        {
+                            **widgets,
+                            "test": {
+                                "file": "test/widgets_test.cpp",
+                                "must_contain": ["kMaxWidgets"],
+                                "expects_error": "XPERT_ERR_RANGE",
+                            },
+                        },
+                        slots,
+                    ]
+                ),
+            ),
+        ),
+        (
+            "B7 a named test that does not exist fails",
+            "has no test named",
+            lambda t: _fixture(
+                t,
+                doc=_data(
+                    containers=[
+                        {
+                            **widgets,
+                            "test": {
+                                "file": "test/widgets_test.cpp",
+                                "must_contain": ["kMaxWidgets"],
+                                "expects_error": "XPERT_ERR_RANGE",
+                                "asserts_in": "WidgetsDoesNotExist",
+                            },
+                        },
+                        slots,
+                    ]
+                ),
+            ),
+        ),
+        (
+            "B7 a guard with no expects_error is not asked for a code",
+            "",
+            lambda t: _fixture(
+                t,
+                test=LENIENT_TEST,
+                doc=_data(
+                    containers=[
+                        {**widgets, "test": {"file": "test/widgets_test.cpp", "must_contain": ["kMaxWidgets"]}},
+                        slots,
+                    ]
+                ),
+            ),
         ),
         ("an empty inventory fails", "lists nothing", _with([])),
     ]

@@ -45,7 +45,9 @@
         "file": "test_package/test/unit/bounds_test.cpp",
         "must_contain": [
           "kMaxObservationFields"
-        ]
+        ],
+        "expects_error": "XPERT_ERR_RANGE",
+        "asserts_in": "ObservationRefusesTheFieldPastItsCapacity"
       }
     },
     {
@@ -70,7 +72,9 @@
         "file": "test_package/test/unit/bounds_test.cpp",
         "must_contain": [
           "kMaxRegistryEntries"
-        ]
+        ],
+        "expects_error": "XPERT_ERR_RANGE",
+        "asserts_in": "RegistryRefusesTheEntryPastItsCapacity"
       }
     },
     {
@@ -95,7 +99,9 @@
         "file": "test_package/test/unit/bounds_test.cpp",
         "must_contain": [
           "kMaxVocabularyFields"
-        ]
+        ],
+        "expects_error": "XPERT_ERR_RANGE",
+        "asserts_in": "VocabularyRefusesTheFieldPastItsCapacity"
       }
     },
     {
@@ -121,7 +127,9 @@
         "file": "test_package/test/unit/bounds_test.cpp",
         "must_contain": [
           "kMaxOutputFields"
-        ]
+        ],
+        "expects_error": "XPERT_ERR_RANGE",
+        "asserts_in": "RuleEngineRefusesAPackThatOverreportsItsFieldCount"
       }
     },
     {
@@ -149,7 +157,9 @@
         "file": "test_package/test/unit/bounds_test.cpp",
         "must_contain": [
           "kMaxLoadItems"
-        ]
+        ],
+        "expects_error": "XPERT_ERR_RANGE",
+        "asserts_in": "WashingParseRefusesOneItemPastTheLoadSlots"
       }
     },
     {
