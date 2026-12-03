@@ -762,7 +762,8 @@ struct WashingRulePack {
         {"soil_index_boundary", "Preference", true},    // 30 / 70（可学）
     };
     static constexpr ClaimDecl kClaims[] = {
-        {"rule parity 5000 committed cases, 0 mismatches", "test_package/resources/parity_cases.sample.csv", "反向规则变异必须被 parity 捕获"},
+        {"rule parity 5000 committed cases, 0 mismatches", "test_package/resources/parity_cases.sample.csv",
+         "反向规则变异必须被 parity 捕获"},
         {"bayes golden KAT", "test_package/resources/kat/bayes_kat/", "黄金样例逐值一致"},
     };
     static constexpr SourceRef kSources[] = {
