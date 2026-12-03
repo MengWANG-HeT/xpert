@@ -90,10 +90,18 @@ for gate in "${gates[@]}"; do
     run_check "gate ${gate##*/} --selftest" python3 "${gate}" --selftest
 done
 
+# The local runner is not a gate -- it is the entry point for the gates whose input is not
+# in this repository -- but its fixtures still have to be exercised, or the runner drifts
+# into a script nobody has run since it was written.
+run_check "local runner --selftest" python3 .github/project/local.py --selftest
+
 # Summary. The counts are printed on every run, green or red: "0 selftest(s)" is a
 # fact the reader must see, not something to infer from silence.
 echo "--- summary"
-echo "[ci] ${#gates[@]} gate file(s), ${#gates[@]} selftest(s), ${skipped} skipped check(s)"
+# Two selftest counts, not one: the gates prove themselves, and the local runner has its own
+# fixtures. Reporting the gate count as "selftests" was right while those were the same
+# number and became a small lie the moment a fourth kind of check joined.
+echo "[ci] ${#gates[@]} gate file(s), $((${#gates[@]} + 1)) selftest(s) (${#gates[@]} gate + 1 local runner), ${skipped} skipped check(s)"
 if [ -n "${skips}" ]; then
     echo "[ci] skipped, with reason:"
     printf '%s' "${skips}"

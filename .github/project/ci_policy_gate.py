@@ -14,6 +14,21 @@ may reach each of them. This file makes that declaration binding:
   Y5  a declared caller is still gated: the calling job carries the declared
       condition, and the switch that opens it is still closed in metadata.json
 
+`local_only` is the other half of the same question. A gate whose input is gitignored runs
+in ci.sh and abstains there, so `heavy_checks` has nothing to say about it and neither does
+anything else -- it is the one shape contract 3.1 refuses, a gate with no answer to "who runs
+it, and when". These four rules make the answer binding:
+
+  Y7  a local-only declaration is complete, and its id is not also a heavy check; the two
+      contracts are opposites (heavy = never in ci.sh, local-only = in ci.sh and abstaining),
+      so one id in both lists would mean neither rule can be trusted
+  Y8  the path it *needs* is really untracked. An alibi over a tracked file is an excuse for
+      not checking something CI could check, which is worse than the silence it replaces
+  Y9  the gate really reads that path, so a declaration cannot outlive the input it names and
+      go on describing a gate that moved
+  Y10 the local entry names a file that exists. "Run it on your workstation" is not an answer
+      unless the command is one somebody can type
+
 Y3 is the one that must be demonstrated on a real workflow, not only on a fixture:
 wiring `qemu-kat` into an ordinary job is exactly the shape this project has to
 refuse (contract 3.2, Q8).
@@ -24,6 +39,7 @@ from __future__ import annotations
 import json
 import pathlib
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -166,6 +182,95 @@ def check(root: pathlib.Path) -> list[str]:
                     f"{switches.get('on_board')!r}, not false"
                 )
 
+    failures.extend(_local_only(root, doc, ids))
+    return failures
+
+
+LOCAL_FIELDS = ("gate", "needs", "where", "local_entry", "why_local", "ci_behaviour", "exit")
+
+
+def _ignored(root: pathlib.Path, rel: str) -> bool | None:
+    """True/False, or None when git cannot answer."""
+    try:
+        done = subprocess.run(
+            ["git", "check-ignore", "-q", rel], cwd=root, capture_output=True
+        )
+    except OSError:
+        return None
+    if done.returncode == 0:
+        return True
+    if done.returncode == 1:
+        return False
+    return None
+
+
+def _commands_path(entry: str, root: pathlib.Path) -> str | None:
+    """The first token of a command line that names an existing file, or None."""
+    for token in entry.replace('"', " ").replace("'", " ").split():
+        candidate = token.rstrip(",;")
+        if "/" not in candidate and not candidate.endswith((".py", ".sh")):
+            continue
+        if (root / candidate).is_file():
+            return candidate
+    return None
+
+
+def _local_only(root: pathlib.Path, doc: dict, ids: dict) -> list[str]:
+    section = doc.get("local_only") or {}
+    entries = section.get("checks")
+    failures: list[str] = []
+    if not isinstance(entries, list):
+        failures.append(
+            "Y7 `local_only` has no `checks` list. A section that declares nothing admits "
+            "every gate that abstains in CI, which is the state this section exists to end."
+        )
+        return failures
+
+    for item in entries:
+        lid = item.get("id") or "<no id>"
+        for field in LOCAL_FIELDS:
+            if not str(item.get(field) or "").strip():
+                failures.append(f"{lid}: Y7 missing `{field}`")
+        if lid in ids:
+            failures.append(
+                f"{lid}: Y7 is declared both heavy and local-only. They are opposite "
+                f"contracts -- ci.sh must never run a heavy check, and a local-only gate runs "
+                f"there and abstains -- so one id cannot hold both."
+            )
+        if item.get("ci_behaviour") not in ("SKIP", "ABSENT"):
+            failures.append(
+                f"{lid}: Y7 ci_behaviour {item.get('ci_behaviour')!r} is not SKIP|ABSENT"
+            )
+
+        gate = str(item.get("gate") or "")
+        if gate and not (root / gate).is_file():
+            failures.append(f"{lid}: Y7 gate {gate!r} does not exist")
+
+        needs = str(item.get("needs") or "")
+        if needs:
+            verdict = _ignored(root, needs)
+            if verdict is None:
+                failures.append(f"{lid}: Y8 git could not say whether {needs!r} is ignored")
+            elif not verdict:
+                failures.append(
+                    f"{lid}: Y8 needs {needs!r}, which is tracked. An input CI can see is an "
+                    f"input CI can check; declaring it local-only is an excuse for not doing "
+                    f"that, and the excuse is worse than the silence it replaces."
+                )
+            if gate and (root / gate).is_file():
+                text = (root / gate).read_text(encoding="utf-8", errors="replace")
+                if needs not in text:
+                    failures.append(
+                        f"{lid}: Y9 {gate} never mentions {needs!r}. The declaration describes "
+                        f"a gate whose input is somewhere else."
+                    )
+
+        entry = str(item.get("local_entry") or "")
+        if entry and not _commands_path(entry, root):
+            failures.append(
+                f"{lid}: Y10 local_entry {entry!r} names no file that exists. A command nobody "
+                f"can run is a note, not an entry point."
+            )
     return failures
 
 
@@ -182,11 +287,39 @@ GOOD_CHECK = {
 }
 
 
+GOOD_LOCAL = {
+    "id": "demo-local",
+    "gate": ".github/project/gate_demo.py",
+    "needs": "plan/note.md",
+    "where": "workstation",
+    "local_entry": "python3 .github/project/local.py",
+    "why_local": "the note quotes a gitignored plan",
+    "ci_behaviour": "SKIP",
+    "exit": "when the note ships",
+}
+
+
 def _fixture(root: pathlib.Path, *, checks=None, workflows=None, ci_sh=None, meta=None, entry=True,
-             boards=None):
+             boards=None, local=None, local_needs=True, ignored=True, gate_text=None,
+             local_section=False):
     project = root / PROJECT
     project.mkdir(parents=True, exist_ok=True)
     doc = {"schema": 1, "heavy_checks": checks if checks is not None else [dict(GOOD_CHECK)]}
+    if not local_section:
+        doc["local_only"] = {
+            "_why": "fixture", "checks": local if local is not None else [dict(GOOD_LOCAL)]
+        }
+
+    # A local-only declaration is only true when its input is ignored, so the fixture has to
+    # model the ignore rule -- otherwise Y8's "this is tracked" branch is the one under test
+    # and the fixture proves the opposite of what it claims.
+    (root / ".gitignore").write_text("/plan/\n" if ignored else "", encoding="utf-8")
+    (root / "plan").mkdir(exist_ok=True)
+    if local_needs:
+        (root / "plan" / "note.md").write_text("| G0 | x |\n", encoding="utf-8")
+    (root / ".github" / "project" / "local.py").write_text("print('ok')\n", encoding="utf-8")
+    (root / ".github" / "project" / "gate_demo.py").write_text(
+        gate_text if gate_text is not None else "LEDGER = 'plan/note.md'\n", encoding="utf-8")
     (project / DATA).write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
     (project / "ci.sh").write_text(ci_sh if ci_sh is not None else "#!/usr/bin/env bash\necho ok\n", encoding="utf-8")
 
@@ -208,6 +341,7 @@ def _fixture(root: pathlib.Path, *, checks=None, workflows=None, ci_sh=None, met
         json.dumps(meta if meta is not None else {"workflow_triggers": {"on_board": False}}),
         encoding="utf-8",
     )
+    subprocess.run(["git", "init", "-q"], cwd=root, check=True)
     return root
 
 
@@ -340,6 +474,55 @@ def selftest() -> int:
             "empty heavy_checks fails",
             "heavy_checks is empty",
             lambda t: _fixture(t, checks=[]),
+        ),
+        (
+            "Y7 a local-only entry missing a field fails",
+            "Y7 missing `why_local`",
+            lambda t: _fixture(t, local=[{k: v for k, v in GOOD_LOCAL.items() if k != "why_local"}]),
+        ),
+        (
+            "Y7 the same id declared heavy and local-only fails",
+            "declared both heavy and local-only",
+            lambda t: _fixture(
+                t,
+                checks=[dict(GOOD_CHECK, id="demo-local")],
+                local=[dict(GOOD_LOCAL)],
+            ),
+        ),
+        (
+            "Y7 an unknown ci_behaviour fails",
+            "is not SKIP|ABSENT",
+            lambda t: _fixture(t, local=[dict(GOOD_LOCAL, ci_behaviour="maybe")]),
+        ),
+        (
+            "Y7 a gate file that is not there fails",
+            "does not exist",
+            lambda t: _fixture(t, local=[dict(GOOD_LOCAL, gate=".github/project/gone.py")]),
+        ),
+        (
+            "Y8 a needs path that is tracked fails",
+            "which is tracked",
+            lambda t: _fixture(t, ignored=False),
+        ),
+        (
+            "Y9 a gate that never reads its needs path fails",
+            "never mentions",
+            lambda t: _fixture(t, gate_text="LEDGER = 'somewhere/else.md'\n"),
+        ),
+        (
+            "Y10 a local entry naming no existing file fails",
+            "names no file that exists",
+            lambda t: _fixture(t, local=[dict(GOOD_LOCAL, local_entry="run it on your workstation")]),
+        ),
+        (
+            "Y7 a section without a checks list fails",
+            "has no `checks` list",
+            lambda t: _fixture(t, local_section=True),
+        ),
+        (
+            "a complete local-only declaration passes",
+            "",
+            lambda t: _fixture(t),
         ),
     ]
     passed = sum(1 for name, marker, build in cases if _expect(name, marker, build))
