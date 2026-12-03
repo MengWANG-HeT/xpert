@@ -30,7 +30,8 @@ reference" (E1–E4), not the L1–L4 ladder of a control library.
    * - **E2 spec-conformance**
      - Does it match the spec / reference line by line?
      - line-by-line diff + rule-base completeness + differential equivalence
-     - golden vectors (≥61,172), decision-table completeness, rule mutation,
+     - golden vectors (5,000 committed; exhaustive corpus local-only),
+       decision-table completeness, rule mutation,
        Bayesian differential equivalence / golden samples
    * - **E3 uncertainty & boundary**
      - Do unknown / contradictory / out-of-range converge to defined behaviour?

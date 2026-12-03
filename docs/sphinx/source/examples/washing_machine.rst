@@ -278,8 +278,11 @@ Parity and evidence summary (F1 extra)
 --------------------------------------
 
 The rule engine matches the Python reference ``washing_machine_expert`` with
-zero divergence over **≥ 61,172** inputs (this project measured **91,745**
-zero-divergence). The Bayesian engine verifies "implementation = contract" via
+zero divergence over the **5,000 committed sample cases**
+(``test_package/resources/parity_cases.sample.csv``). The larger exhaustive
+sweeps (61,172 / 91,745) were run locally against the reference implementation;
+their logs live under ``workspace/`` and are not shipped with this repository,
+so they are not claimed here. The Bayesian engine verifies "implementation = contract" via
 differential equivalence plus golden samples (12 attributes match value for
 value), but "contract = real world" is unproven (synthetic-data training).
 
