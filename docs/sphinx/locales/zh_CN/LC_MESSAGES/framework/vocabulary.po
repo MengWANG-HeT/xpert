@@ -97,7 +97,7 @@ msgid ""
 "*which domains exist*; adding a domain means adding an include and one "
 "``TypeList`` entry, without changing core."
 msgstr ""
-"**编译期清单** （``pack/registry.hpp``）—— ``TypeList`` 记录*存在哪些域*；新增域即加一个 "
+"**编译期清单** （``pack/registry.hpp``）—— ``TypeList`` 记录 *存在哪些域*；新增域即加一个 "
 "include 与一条 ``TypeList`` 条目，不改 core。"
 
 #: ../../source/framework/vocabulary.rst:54 a18c483033d343d5803d8311d3d1d52c

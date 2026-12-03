@@ -16,6 +16,19 @@ absence a defect rather than an environment difference:
      point is that a missing artefact fails the build instead of printing a notice
   D6 a translated page is translated: no non-header fuzzy entry, and a .mo that serves
      exactly what its .po declares — compared by content, because git keeps no mtime
+  D10 inline markup has to end at a word boundary. docutils closes `**strong**` only when
+      the closing run is followed by a non-word character; `**仓内 5,000 条样例**上零差异`
+      closes against a CJK letter, so the marker is never recognised and the page renders
+      literal asterisks. Measured: the zh build of examples/washing_machine warned
+      `Inline strong start-string without end-string` and every static rule in this file
+      passed, because the defect lives in the translation, not in its source, and only a
+      build was looking. Same rule for `*emphasis*` and ``literal``  (I33)
+
+      Deliberately scoped to the catalogs, not to the .rst sources. In a .rst file `*` is
+      also a bullet and a paragraph is spread over lines, so the same scan there reports
+      eight fictions in this tree and none of them is a defect. The English sources build
+      clean today; if that changes, the fix is a rule that understands blocks, not this one
+      pointed at more files.
   D9 a page that instantiates a domain directive must name a pack that exists: the
      extension raises MissingMirror for an unknown id, so a typo in a filled-in template
      turns the whole build red, and until now nothing checked it before the build
@@ -102,6 +115,67 @@ def _po_entries(text: str) -> dict[str, str]:
         if key and value is not None:
             out[key] = value
     return out
+
+
+# docutils closes an inline marker only when the closing run is followed by something that
+# is not a word character. Probed against docutils 0.23 directly: `**x**上`, `**x**9` and
+# `**x**tail` all warn "start-string without end-string", while `**x**，`, `**x**。`,
+# `**x**）`, `**x**、` and `**x**\u3000` are accepted, and the *opening* side is lenient
+# (`的**x** 侧` is fine). Python's `\w` is exactly that set -- it carries the CJK ranges and
+# excludes the full-width punctuation -- so the rule needs no character class of its own.
+_WORDY = re.compile(r"\w")
+# Longest first, and literals before strong: ``**x**`` is a literal that happens to contain
+# asterisks, so the literal pass has to mask it before the strong pass can claim it.
+_DELIMS = (("``", "literal"), ("**", "strong"), ("*", "emphasis"))
+
+
+def _inline_markup_problems(text: str, rel: str) -> list[str]:
+    """D10: an inline marker that meets a word character on either side is not a marker.
+
+    Two ways to fail, and they look different in a build. A closing run followed by a word
+    character is *loud*: docutils warns `start-string without end-string`. An opening run
+    preceded by a word character is *silent*: docutils never treats it as markup at all, so
+    the page shows the asterisks and CI prints nothing.
+    """
+    problems: list[str] = []
+    masked = text
+    for delim, kind in _DELIMS:
+        pattern = re.compile(r"(?<!\\)" + re.escape(delim) + r"(.+?)" + re.escape(delim), re.S)
+        for match in pattern.finditer(masked):
+            shown = match.group(0)[:40]
+            start, end = match.span()
+            before = masked[start - 1] if start else ""
+            after = masked[end] if end < len(masked) else ""
+            if after and _WORDY.match(after):
+                problems.append(
+                    f"D10 {rel}: inline {kind} `{shown}` is followed by {after!r}. docutils "
+                    f"needs a space or punctuation after the closing {delim}, so it renders "
+                    f"the markers literally and warns 'start-string without end-string'."
+                )
+            if before and _WORDY.match(before):
+                problems.append(
+                    f"D10 {rel}: inline {kind} `{shown}` is preceded by {before!r}. docutils "
+                    f"never opens a marker that touches a word character, so the page shows "
+                    f"the {delim} markers literally and the build stays silent about it."
+                )
+        # Mask what this pass saw so `**` is not re-read as two `*` markers.
+        masked = pattern.sub(lambda m: " " * len(m.group(0)), masked)
+    return problems
+
+
+def _translated_markup(root: pathlib.Path, doc: dict) -> list[str]:
+    """D10 applied to every rendered string: the .po translation or its fallback msgid."""
+    failures: list[str] = []
+    directory = root / str(doc.get("locales") or "")
+    if not directory.is_dir():
+        return failures
+    for po in sorted(directory.rglob("*.po")):
+        entries = _po_entries(po.read_text(encoding="utf-8"))
+        rel = po.relative_to(root).as_posix()
+        for index, (msgid, msgstr) in enumerate(entries.items()):
+            rendered = msgstr if msgstr.strip() else msgid
+            failures.extend(_inline_markup_problems(rendered, f"{rel} entry {index + 1}"))
+    return failures
 
 
 def _catalog_drift(po: pathlib.Path) -> list[str]:
@@ -442,6 +516,9 @@ def check(root: pathlib.Path) -> list[str]:
     # edit, and that is how three Chinese pages kept announcing ">=61,172" and "the other 9
     # domains" long after the English had been corrected (I20).
     failures.extend(_stale_translations(root, doc))
+
+    # D10: inline markup must end at a boundary, checked where the build sees it.
+    failures.extend(_translated_markup(root, doc))
 
     # D8: a template is not a page. D9: a filled-in one names a real pack.
     failures.extend(_placeholder_pages(root, doc))
@@ -805,6 +882,70 @@ def selftest() -> int:
                     ),
                     "hdr.rst": "It no longer includes ``<cmath>``.\n",
                 },
+            ),
+        ),
+        (
+            "D10 a marker whose closing run meets a CJK letter fails",
+            "needs a space or punctuation after the closing",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u5728 **\u6837\u4f8b**\u4e0a\u96f6\u5dee\u5f02"\n',
+            ),
+        ),
+        (
+            "D10 a marker whose opening run meets a CJK letter fails",
+            "never opens a marker that touches a word character",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u5224\u636e**\u5148\u4e8e** \u6d4b\u91cf"\n',
+            ),
+        ),
+        (
+            "D10 a marker whose closing run meets an ASCII letter fails",
+            "needs a space or punctuation after the closing",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "x **bold**tail"\n',
+            ),
+        ),
+        (
+            "D10 emphasis obeys the same rule as strong",
+            "inline emphasis",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u5173\u4e8e*\u90a3\u53f0*\u673a\u5668"\n',
+            ),
+        ),
+        (
+            "D10 a full-width boundary is a boundary",
+            "",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u505a\u5f97\u6700\u5b8c\u5584\u7684\u57df\uff1a**\u5165\u5e93**\uff0c\u7136\u540e\u3002"\n',
+            ),
+        ),
+        (
+            "D10 an inline literal is not markup",
+            "",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "x ``**bold**tail`` y"\n',
+            ),
+        ),
+        (
+            "D10 the fallback msgid is checked when the entry is untranslated",
+            "needs a space or punctuation after the closing",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "x **bold**tail"\nmsgstr ""\n',
+                source="x **bold**tail\n",
             ),
         ),
         (

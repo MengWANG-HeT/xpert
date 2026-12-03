@@ -31,7 +31,7 @@ msgid ""
 "not interchangeable."
 msgstr ""
 "本页区分 xpert 已经 **证明** 了什么、只是 **构建** 了什么、以及 **尚未** "
-"做什么。关于某台机器的陈述就是关于*那台*机器的陈述；下面的三项声明刻意不可互换。"
+"做什么。关于某台机器的陈述就是关于 *那台* 机器的陈述；下面的三项声明刻意不可互换。"
 
 #: ../../source/framework/verification.rst:9 bca5cb9e67fd45e29ca66ea3420d5213
 msgid "What has actually been run"
@@ -53,7 +53,7 @@ msgid ""
 "*builds* for the architecture. It does not prove the code *runs* there."
 msgstr ""
 "**已交叉编译** —— Cortex-M（M3/M4/M7/M23/M33）与 RISC-V 64 "
-"目标可编译并链接。这正是交叉编译门禁所证明的：代码为该架构*可构建*。它并不证明代码在该架构上*可运行*。"
+"目标可编译并链接。这正是交叉编译门禁所证明的：代码为该架构 *可构建*。它并不证明代码在该架构上 *可运行*。"
 
 #: ../../source/framework/verification.rst:17 9536f1838efc4567808a436573c09876
 msgid ""
@@ -179,7 +179,7 @@ msgid ""
 "the compliance pages (:doc:`/compliance/third-party` today; the full "
 "eight-industry cards arrive with the compliance milestone)."
 msgstr ""
-"关于本项目按行业*可以*说与*不可*说的原句，见合规页（今天为 :doc:`/compliance/third-"
+"关于本项目按行业 *可以* 说与 *不可* 说的原句，见合规页（今天为 :doc:`/compliance/third-"
 "party`；完整的八行业卡片随合规里程碑到来）。"
 
 #~ msgid ""

@@ -30,7 +30,7 @@ msgid ""
 "amount of tooling in this repository can close. It answers one question "
 "honestly: which sentences are backed by which evidence, and which "
 "sentences no tooling can back yet."
-msgstr "本页是声明的**证据侧**：每项对外能力所锚定的四级证据，以及本仓库再多工具也无法弥合的四个缺口。它诚实地回答一个问题：哪些句子有哪种证据支撑，哪些句子目前没有任何工具能支撑。"
+msgstr "本页是声明的 **证据侧**：每项对外能力所锚定的四级证据，以及本仓库再多工具也无法弥合的四个缺口。它诚实地回答一个问题：哪些句子有哪种证据支撑，哪些句子目前没有任何工具能支撑。"
 
 #: ../../source/compliance/evidence.rst:11 89cc9ad876f5435d81d0a5ff895af4cb
 msgid "The four evidence levels (E1–E4)"
@@ -140,8 +140,8 @@ msgid ""
 "**falsifier** (what result would overturn it), and the project states "
 "**what it does not claim**."
 msgstr ""
-"沿用参考项目的三条纪律不变：判据**先于**测量写入，每条声明都写明其 "
-"**falsifier** （什么结果会推翻它），并写明项目**不声明什么**。"
+"沿用参考项目的三条纪律不变：判据 **先于** 测量写入，每条声明都写明其 "
+"**falsifier** （什么结果会推翻它），并写明项目 **不声明什么**。"
 
 #: ../../source/compliance/evidence.rst:50 f089b50ceec44c3f87a5e389e87d1193
 msgid "The four gaps money cannot buy"

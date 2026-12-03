@@ -103,7 +103,7 @@ msgid ""
 "was fixed and became a limitation the page kept reporting after it had "
 "stopped existing."
 msgstr ""
-"基准框架对失败用例输出 ``CASE_ERROR`` 且**不输出**该用例的 ``RESULT`` 行；只要有任一用例失败，"
+"基准框架对失败用例输出 ``CASE_ERROR`` 且 **不输出** 该用例的 ``RESULT`` 行；只要有任一用例失败，"
 "退出状态即为非零。本段此前说的正好相反——返回值只反映最后一个用例——那句话在被修复前为真，"
 "修复之后就成了本页仍在报告一个已经不存在的限制。"
 

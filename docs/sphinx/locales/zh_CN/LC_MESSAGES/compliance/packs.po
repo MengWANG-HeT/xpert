@@ -37,7 +37,7 @@ msgid ""
 msgstr ""
 "每个域包在代码（``PackManifest``）中声明其保真度，该声明是合规页的单一事实源。下表由 "
 "``docs/sphinx/source/_data/compliance/packs/*.yml`` 渲染——该镜像由 "
-"``.github/project/docs/compliance.py`` 从 ``PackManifest`` 生成并**入库**。镜像入库后，缺条目会使文档构建失败，"
+"``.github/project/docs/compliance.py`` 从 ``PackManifest`` 生成并 **入库**。镜像入库后，缺条目会使文档构建失败，"
 "而不再降级为提示；``.github/project/docsurface_gate.py`` 会拒绝与来源脱节的镜像。"
 
 #: ../../source/compliance/packs.rst:11 f8bc4cd4a0ba4b0a8ceda329491a96c1
@@ -68,7 +68,7 @@ msgstr "洗衣机（规则引擎）"
 msgid ""
 "a complete prior study exists and the rules *are* the spec; verified by "
 "Python parity; may give a parameter table and its basis"
-msgstr "已有完整前期研究，规则*即*规格；经 Python parity 验证；可给出参数表与依据"
+msgstr "已有完整前期研究，规则 *即* 规格；经 Python parity 验证；可给出参数表与依据"
 
 #: ../../source/compliance/packs.rst:24 12fef1a8a51340b291a1b9aa98471140
 msgid "**F2 skeleton**"
@@ -92,8 +92,8 @@ msgid ""
 "world* (it was trained on synthetic data). The wording is \"correctness "
 "verified, accuracy unverified\"."
 msgstr ""
-"洗衣机贝叶斯包标记为 ``validity=Unverified``：已验证*实现等于契约* （差分等价 + "
-"黄金样例），但未验证*契约等于真实世界* （它用合成数据训练）。口径为「已验证正确性，未验证准确性」。"
+"洗衣机贝叶斯包标记为 ``validity=Unverified``：已验证 *实现等于契约* （差分等价 + "
+"黄金样例），但未验证 *契约等于真实世界* （它用合成数据训练）。口径为「已验证正确性，未验证准确性」。"
 
 #: ../../source/compliance/packs.rst:35 26b6463c87db4844a71352cf736814d1
 msgid "Current packs"
