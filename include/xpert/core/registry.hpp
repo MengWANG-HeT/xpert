@@ -13,6 +13,7 @@
 
 #include <etl/vector.h>
 
+#include "xpert/core/error.hpp"
 #include "xpert/core/names.hpp"
 
 namespace xpert {
@@ -38,15 +39,23 @@ struct FieldDecl {
 /** 运行期字段注册表（固定容量，零堆）。 */
 class FieldRegistry {
   public:
-    /** 追加一条声明；重复 canonical 覆盖。 */
-    void add(FieldDecl decl) {
+    /**
+     * @brief 追加一条声明；重复 canonical 覆盖。
+     *
+     * 满载且是新 canonical 时返回 `XPERT_ERR_RANGE`（Q4 / I19）。
+     */
+    [[nodiscard]] Expected<void> add(FieldDecl decl) {
         for (auto& e : entries_) {
             if (same_name(e.canonical, decl.canonical)) {
                 e = decl;
-                return;
+                return {};
             }
         }
+        if (entries_.size() >= kMaxRegistryEntries) {
+            return fail(XPERT_ERR_RANGE);
+        }
         entries_.push_back(decl);
+        return {};
     }
 
     /** 按规范名查询；缺失返回 nullptr。 */

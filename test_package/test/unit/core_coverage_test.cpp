@@ -121,8 +121,8 @@ TEST(CoreObservation, SetGetSizeEmptyClearIterate) {
     EXPECT_TRUE(obs.empty());
     EXPECT_EQ(obs.size(), 0u);
 
-    obs.set("material", Modal<Value>::observed(Value::text("棉")));
-    obs.set("weight", Modal<Value>::observed(Value::integer(1000)));
+    ASSERT_TRUE(obs.set("material", Modal<Value>::observed(Value::text("棉"))).has_value());
+    ASSERT_TRUE(obs.set("weight", Modal<Value>::observed(Value::integer(1000))).has_value());
     EXPECT_FALSE(obs.empty());
     EXPECT_EQ(obs.size(), 2u);
 
@@ -133,7 +133,7 @@ TEST(CoreObservation, SetGetSizeEmptyClearIterate) {
     EXPECT_EQ(obs.get("nonexistent"), nullptr);
 
     // 重复 set 覆盖
-    obs.set("material", Modal<Value>::observed(Value::text("羊毛")));
+    ASSERT_TRUE(obs.set("material", Modal<Value>::observed(Value::text("羊毛"))).has_value());
     EXPECT_EQ(obs.size(), 2u);
     EXPECT_EQ(obs.get("material")->value().as_str, "羊毛");
 
@@ -172,14 +172,14 @@ TEST(CoreRegistry, FieldRegistryAddFindAlias) {
     decl.canonical = "water_temperature_c";
     decl.rule_alias = "wash_temperature_c";
     decl.bayes_alias = "bayes_temp_c";
-    reg.add(decl);
+    ASSERT_TRUE(reg.add(decl).has_value());
 
     // 重复 canonical 覆盖（走 add 里的覆盖分支）
     xpert::FieldDecl decl2;
     decl2.canonical = "water_temperature_c";
     decl2.rule_alias = "wash_temperature_c";
     decl2.bayes_alias = "bayes_temp_c";
-    reg.add(decl2);
+    ASSERT_TRUE(reg.add(decl2).has_value());
     EXPECT_EQ(reg.size(), 1u);  // 覆盖而非新增
 
     EXPECT_EQ(reg.size(), 1u);

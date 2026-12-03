@@ -12,6 +12,7 @@
 
 #include <etl/vector.h>
 
+#include "xpert/core/error.hpp"
 #include "xpert/core/names.hpp"
 
 namespace xpert {
@@ -37,9 +38,11 @@ struct FieldSpec {
 /** 域级词表：输入 + 输出字段的规范描述。 */
 class Vocabulary {
   public:
-    void add_input(FieldSpec spec) { add_impl(inputs_, spec); }
+    /** @brief 追加输入字段描述；满载返回 `XPERT_ERR_RANGE`（Q4 / I19）。 */
+    [[nodiscard]] Expected<void> add_input(FieldSpec spec) { return add_impl(inputs_, spec); }
 
-    void add_output(FieldSpec spec) { add_impl(outputs_, spec); }
+    /** @brief 追加输出字段描述；满载返回 `XPERT_ERR_RANGE`（Q4 / I19）。 */
+    [[nodiscard]] Expected<void> add_output(FieldSpec spec) { return add_impl(outputs_, spec); }
 
     [[nodiscard]] const FieldSpec* find_input(Name canonical) const { return find_impl(inputs_, canonical); }
 
@@ -63,14 +66,18 @@ class Vocabulary {
   private:
     using Container = etl::vector<FieldSpec, kMaxVocabularyFields>;
 
-    static void add_impl(Container& c, FieldSpec spec) {
+    static Expected<void> add_impl(Container& c, FieldSpec spec) {
         for (auto& e : c) {
             if (same_name(e.canonical, spec.canonical)) {
                 e = spec;
-                return;
+                return {};
             }
         }
+        if (c.size() >= kMaxVocabularyFields) {
+            return fail(XPERT_ERR_RANGE);
+        }
         c.push_back(spec);
+        return {};
     }
 
     static const FieldSpec* find_impl(const Container& c, Name canonical) {

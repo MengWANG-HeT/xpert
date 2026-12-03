@@ -46,7 +46,11 @@ template <typename RulePack> class RuleEngine {
         }
         auto result = RulePack::evaluate(parsed.value());
         const std::size_t n = RulePack::write_decision(result, etl::span<FieldValue>(buffer_.data(), buffer_.size()));
-        return Decision{etl::span<const FieldValue>(buffer_.data(), n)};
+        // The pack reports how many fields it wrote; a count past the buffer would turn into a
+        // span that reads out of bounds. Cap it here -- the excess is dropped, not reported,
+        // which is why `output-fields` stays a declared gap rather than a covered one (I19).
+        const std::size_t written = n > buffer_.size() ? buffer_.size() : n;
+        return Decision{etl::span<const FieldValue>(buffer_.data(), written)};
     }
 
     /** 确定性引擎：无学习，adapt 为 no-op。 */

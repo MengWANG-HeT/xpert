@@ -2,17 +2,22 @@
 """xpert bounds gate — a fixed capacity is a contract, not a comment.
 
 Q4 of the contract: every fixed-capacity container needs an upper-bound rejection path and
-a `Bounds` test that proves the rejection. Six containers are declared in `include/xpert`,
-and none of the six has either. Two are not theoretical:
+a `Bounds` test that proves the rejection. Six containers are declared in `include/xpert`.
+Five of them had neither, and two were memory corruption, measured before a rule was
+written:
 
-  * `Observation::set` calls `fields_.push_back` with no size check. An ASan build fed 72
-    fields reports `WRITE of size 64` past the stack object.
-  * `WashingRulePack::evaluate` loops `i < req.item_count` over `items[32]`, and `parse`
-    casts the observation's int to `uint8_t` unchecked. `item_count = 40` reports
-    `READ of size 1` past the array. The rejection path already exists and is unused:
-    `parse` returns `Expected<WashRequest>` and never returns `fail(...)`.
+  * `Observation::set` called `fields_.push_back` with no size check. An ASan build fed 72
+    fields reported `WRITE of size 64` past the stack object.
+  * `WashingRulePack::evaluate` looped `i < req.item_count` over `items[32]`, and `parse`
+    cast the observation's int to `uint8_t` unchecked. `item_count = 40` reported
+    `READ of size 1` past the array -- while the rejection channel it already returned,
+    `Expected<WashRequest>`, had never once been given `fail(...)`.
 
-A gate that merely reported all six as broken would be a wall of red nobody can ship, and a
+The sixth, `output-fields`, is capped but not rejected: the excess is dropped and `Decision`
+has no channel to say so. It stays `defective` on purpose -- the gate is not allowed to
+upgrade a truncation because the other five became rejections.
+
+A gate that merely reported the defects would have been a wall of red nobody can ship, and a
 gate that accepted them silently would be the false green this directory exists to prevent.
 So the state is declared, and the declaration is what the gate holds:
 

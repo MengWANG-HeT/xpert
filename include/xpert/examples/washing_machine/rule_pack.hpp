@@ -607,6 +607,14 @@ struct WashingRulePack {
     static WashResult evaluate(const WashRequest& req) {
         WashResult out;
 
+        // item_count 是可写字段（C ABI / 手搭请求都能越过 parse），这里按数组真实容量钳一次：
+        // 越界的请求只能得到保守回退，不能读越界（Q4 / I19）。
+        if (req.item_count > kMaxLoadItems) {
+            out.status = Status::RetryInput;
+            out.retry_prompt = messages::kRetryFields;
+            return out;
+        }
+
         // 校验先于 9kg 门禁（§5.6）
         bool invalid = false;
         bool invalid_weight = false;
@@ -717,9 +725,14 @@ struct WashingRulePack {
         WashRequest req;
         const Modal<Value>* m = obs.get("item_count");
         if (m != nullptr && m->is_observed() && m->value().kind == Value::Kind::Int) {
-            req.item_count = static_cast<std::uint8_t>(m->value().as_int);
+            const std::int64_t raw = m->value().as_int;
+            // items[] 只有 kMaxLoadItems 个槽位；item_count 是 uint8_t，直接截断会让
+            // 40 通过检查再读越界（Q4 / I19）。越界是拒绝，不是截断。
+            if (raw < 0 || raw > static_cast<std::int64_t>(kMaxLoadItems)) {
+                return fail(XPERT_ERR_RANGE);
+            }
+            req.item_count = static_cast<std::uint8_t>(raw);
         }
-        (void)req;
         return req;
     }
 

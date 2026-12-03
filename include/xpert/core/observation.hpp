@@ -14,6 +14,7 @@
 #include <etl/vector.h>
 
 #include "xpert/core/decision.hpp"
+#include "xpert/core/error.hpp"
 #include "xpert/core/modality.hpp"
 #include "xpert/core/names.hpp"
 
@@ -31,15 +32,24 @@ struct ObservedField {
 /** 域级输入观测（固定容量，零堆）。 */
 class Observation {
   public:
-    /** 写入一条字段（重复名覆盖）。 */
-    void set(Name name, Modal<Value> value) {
+    /**
+     * @brief 写入一条字段（重复名覆盖）。
+     *
+     * 满载且是新字段时返回 `XPERT_ERR_RANGE`：定容容器必须有上界拒绝路径，否则第
+     * `kMaxObservationFields + 1` 条会写越界（Q4 / I19）。
+     */
+    [[nodiscard]] Expected<void> set(Name name, Modal<Value> value) {
         for (auto& f : fields_) {
             if (same_name(f.name, name)) {
                 f.value = value;
-                return;
+                return {};
             }
         }
+        if (fields_.size() >= kMaxObservationFields) {
+            return fail(XPERT_ERR_RANGE);
+        }
         fields_.push_back(ObservedField{name, value});
+        return {};
     }
 
     /** 按规范名查询；缺失返回 nullptr。 */
