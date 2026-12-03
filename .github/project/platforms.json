@@ -1,0 +1,182 @@
+{
+  "_comment": [
+    "Q7: every `#if defined(...)` branch must belong to a declared platform. The rule this",
+    "exists to catch is not 'a branch is undocumented' -- it is 'a branch is silently",
+    "inherited'. `src/platform/clock.cpp` ends with",
+    "",
+    "    #else // baremetal (Cortex-M): host timer injected by the product",
+    "        std::uint64_t now_ms() { return 0u; }",
+    "        void sleep_for_ms(std::uint32_t) {}",
+    "",
+    "and that `#else` catches every platform nobody named -- including `windows-latest`, which",
+    "the build matrix builds. On Windows the clock is a no-op stub, and the test that would",
+    "catch it (`SleepForMsAdvancesClock`, which asserts 15 ms of progress) never runs, because",
+    "the test matrix is ubuntu + macos only. A branch that is nobody's job looks exactly like a",
+    "branch that works.",
+    "",
+    "`platform_macros` is the vocabulary. A macro used in a conditional but absent from both",
+    "this list and `feature_macros` is red (P3), so the vocabulary cannot fall behind the code",
+    "the way `.clang-tidy`'s check list did (I22).",
+    "",
+    "`branches` is keyed by file + macro + ordinal, not by line: inserting a comment above a",
+    "conditional must not turn a platform gate red, but adding a second `__APPLE__` branch to",
+    "the same file must, because it is a different branch that needs its own owner.",
+    "",
+    "A platform whose state is not `covered` must say why and what closes it, and every run",
+    "prints those ids. That is how the Windows stub stays visible instead of becoming the",
+    "quiet default it is today."
+  ],
+  "schema": 1,
+  "scan": [
+    "include",
+    "src",
+    "benchmark"
+  ],
+  "platform_macros": [
+    "__APPLE__",
+    "__linux__",
+    "__unix__",
+    "_WIN32",
+    "__MACH__",
+    "__arm__",
+    "__riscv",
+    "__MINGW32__"
+  ],
+  "feature_macros": [
+    "__cplusplus",
+    "_POSIX_C_SOURCE",
+    "RESOURCES_PATH",
+    "XPERT_BENCH_BAYES"
+  ],
+  "runner_map": {
+    "ubuntu-latest": "linux",
+    "macos-latest": "macos",
+    "windows-latest": "windows"
+  },
+  "build_matrix_sources": [
+    ".github/workflows/ci-build-test.yml",
+    ".github/workflows/full-test-automation.yml"
+  ],
+  "test_matrix_sources": [
+    ".github/workflows/full-test-automation.yml"
+  ],
+  "platforms": [
+    {
+      "id": "linux",
+      "macros": [
+        "__linux__",
+        "__unix__"
+      ],
+      "state": "covered",
+      "runs_tests": true
+    },
+    {
+      "id": "macos",
+      "macros": [
+        "__APPLE__",
+        "__MACH__"
+      ],
+      "state": "covered",
+      "runs_tests": true
+    },
+    {
+      "id": "baremetal",
+      "macros": [
+        "__arm__"
+      ],
+      "state": "fallback",
+      "why": "the branch is a deliberate stub: an MCU has no OS clock, so the product injects its own timer. Nothing in this repository builds it, and nothing declares which MCU toolchain would",
+      "runs_tests": false,
+      "exit": "when an MCU toolchain leg exists (the board route is still off: workflow_triggers.on_board is false, scope.json records why); until then this branch is a link-time placeholder and nothing proves it links on a Cortex-M"
+    },
+    {
+      "id": "windows",
+      "macros": [
+        "_WIN32"
+      ],
+      "state": "untested",
+      "runs_tests": false,
+      "why": "the branch exists now, but windows-latest only builds: the test matrix is ubuntu + macos, so PlatformClock.SleepForMsAdvancesClock has never run where the clock implementation differs. Before I23 this platform was worse than untested -- it had no branch at all and landed on the baremetal stub, which returns 0 from now_ms() and sleeps for nothing",
+      "exit": "add windows-latest to full-test-automation.yml's matrix; the state moves to 'covered' when P6 finds the leg, and the metadata.json coverage floors will need a Windows entry at the same time"
+    }
+  ],
+  "branches": [
+    {
+      "file": "src/platform/clock.cpp",
+      "macro": "__APPLE__",
+      "ordinal": 1,
+      "platform": "macos",
+      "what": "the outer guard that selects the hosted implementation at all"
+    },
+    {
+      "file": "src/platform/clock.cpp",
+      "macro": "__linux__",
+      "ordinal": 1,
+      "platform": "linux",
+      "what": "the same outer guard"
+    },
+    {
+      "file": "src/platform/clock.cpp",
+      "macro": "__unix__",
+      "ordinal": 1,
+      "platform": "linux",
+      "what": "the POSIX spelling macOS does not define"
+    },
+    {
+      "file": "src/platform/clock.cpp",
+      "macro": "__APPLE__",
+      "ordinal": 2,
+      "platform": "macos",
+      "what": "the inner choice between usleep and nanosleep"
+    },
+    {
+      "file": "benchmark/bench_entry.cpp",
+      "macro": "__linux__",
+      "ordinal": 1,
+      "platform": "linux",
+      "what": "the benchmark's timing path, also enabled by XPERT_BENCH_BAYES"
+    },
+    {
+      "file": "benchmark/bench_entry.cpp",
+      "macro": "__linux__",
+      "ordinal": 2,
+      "platform": "linux",
+      "what": "the benchmark timing path (line 51), also enabled by XPERT_BENCH_BAYES"
+    },
+    {
+      "file": "benchmark/bench_entry.cpp",
+      "macro": "__linux__",
+      "ordinal": 3,
+      "platform": "linux",
+      "what": "the benchmark timing path (line 120), also enabled by XPERT_BENCH_BAYES"
+    },
+    {
+      "file": "benchmark/bench_entry.cpp",
+      "macro": "__linux__",
+      "ordinal": 4,
+      "platform": "linux",
+      "what": "the benchmark timing path (line 146), also enabled by XPERT_BENCH_BAYES"
+    },
+    {
+      "file": "benchmark/bench_entry.cpp",
+      "macro": "__linux__",
+      "ordinal": 5,
+      "platform": "linux",
+      "what": "the benchmark timing path (line 196), also enabled by XPERT_BENCH_BAYES"
+    },
+    {
+      "file": "src/platform/clock.cpp",
+      "macro": "_WIN32",
+      "ordinal": 1,
+      "platform": "windows",
+      "what": "the outer guard: without it this platform falls through to the baremetal stub (I23)"
+    },
+    {
+      "file": "src/platform/clock.cpp",
+      "macro": "_WIN32",
+      "ordinal": 2,
+      "platform": "windows",
+      "what": "std::this_thread::sleep_for, so no <windows.h> and no macro pollution"
+    }
+  ]
+}

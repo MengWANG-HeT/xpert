@@ -23,7 +23,7 @@
     "bounds": "Q4 of the contract has no incident behind it yet and needs none: the ASan reports are reproducible on every run, and the error channel that should refuse these writes already exists unused, so the gap is structural rather than historical",
     "ci-policy": "I9 2026-12-02 604c37e -- Renode SiL is explicitly release-local, never CI",
     "docsurface": "I10 2026-12-02 9b7b308+6d1e8fb -- the compliance pages render a mirror that lived in gitignored workspace/, so the CI docs build always degraded to a notice; the generator existed and never ran in CI",
-    "platform": "I11 2026-12-02 8989b35+122ea0d -- two commits were needed to cover the __APPLE__ branch",
+    "platform": "I23: clock.cpp's baremetal fallback silently absorbed windows-latest, and the test that would have noticed asserts exactly the behaviour the stub breaks -- the blind spot is structural (build matrix three OSes, test matrix two), not a one-off omission",
     "domain": "I12: the plan targets 10 domains, 2 are delivered, and the docs said 9 were; a prose list with no source is the accident, so the count now comes from domain_list.hpp through the generated mirror",
     "claim": "I13 rule_pack.hpp claims parity >= 61172 but its artifact holds 5000 cases and the test floor is 5000",
     "budget": "I3 2026-11-30 da16805 -- core coverage was 4.62% while the headline number looked fine",
@@ -117,9 +117,9 @@
     {
       "id": "platform",
       "from": "project",
-      "status": "deferred",
-      "why": "no platforms.json; the #if defined(...) branches are unregistered",
-      "trigger": "when platforms.json lands (Round 2), platform_gate.py requires every #if defined(...) branch to be owned"
+      "status": "covered",
+      "by": "platform_gate.py:P1-P6",
+      "what": "a conditional branch belongs to somebody (Q7). The failure this catches is not an undocumented branch but an inherited one: clock.cpp ended with `#else // baremetal (Cortex-M)` and that else caught every platform nobody named -- including windows-latest, which the build matrix builds. On Windows the clock was a stub: now_ms() returned 0 and sleep_for_ms() slept for nothing, while the test that would have caught it (PlatformClock.SleepForMsAdvancesClock, asserting 15 ms of progress) never ran because the test matrix is ubuntu + macos (I23). P1 gives every platform macro in a scanned conditional an owner, keyed by file + macro + ordinal so a neighbouring comment is not a finding but a second branch of the same macro is; P2 refuses a stale ownership, which is worse than none because it reads as coverage; P3 refuses a platform-looking macro that is in neither vocabulary list, so the vocabulary cannot fall behind the code the way .clang-tidy's check list did; P4 requires every CI build runner to map to a declared platform; P5 carries every non-covered platform as a printed fact with why and exit; P6 refuses `covered` without a test-matrix leg, because a branch proves the platform was considered while only a leg that runs proves the branch works"
     },
     {
       "id": "domain",

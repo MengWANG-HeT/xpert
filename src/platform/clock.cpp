@@ -5,9 +5,11 @@
 
 #include "xpert/platform/clock.hpp"
 
-// SoC（macOS/Linux/Unix）：纯 C++ steady_clock + POSIX 睡眠。
+// SoC（macOS/Linux/Unix/Windows）：纯 C++ steady_clock + 平台睡眠。
 // 注意：macOS 不定义 __unix__，只定义 __APPLE__/__MACH__，必须显式覆盖。
-#if defined(__APPLE__) || defined(__linux__) || defined(__unix__)
+// Windows 必须显式列出：漏掉它不会编译失败，而是掉进文件末尾那个"裸机"分支，
+// 于是 now_ms() 恒为 0、sleep_for_ms() 什么都不做，而测试矩阵里没有 Windows leg（I23）。
+#if defined(__APPLE__) || defined(__linux__) || defined(__unix__) || defined(_WIN32)
 
 #include <chrono>
 
@@ -21,7 +23,15 @@ std::uint64_t now_ms() {
 
 } // namespace xpert::platform
 
-#if defined(__APPLE__)
+#if defined(_WIN32)
+
+// 标准库睡眠：不依赖 <windows.h>，也不引入 WIN32_LEAN_AND_MEAN 之类的宏污染。
+#include <thread>
+namespace xpert::platform {
+void sleep_for_ms(std::uint32_t ms) { std::this_thread::sleep_for(std::chrono::milliseconds(ms)); }
+} // namespace xpert::platform
+
+#elif defined(__APPLE__)
 #include <unistd.h>
 namespace xpert::platform {
 void sleep_for_ms(std::uint32_t ms) { ::usleep(static_cast<useconds_t>(ms) * 1000u); }
