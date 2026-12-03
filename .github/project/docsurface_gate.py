@@ -14,6 +14,8 @@ absence a defect rather than an environment difference:
      that promises evidence and shows none)
   D5 the extension reads the tracked mirror and has no degradation path left — the whole
      point is that a missing artefact fails the build instead of printing a notice
+  D6 a translated page is translated: no non-header fuzzy entry, and a .mo that serves
+     exactly what its .po declares — compared by content, because git keeps no mtime
 
 D5 is the rule that keeps this from silently reverting: re-adding `_degrade_note` and
 calling it from a directive would restore the false green, and the string check catches
@@ -32,7 +34,8 @@ import tempfile
 
 PROJECT = pathlib.Path(".github") / "project"
 DATA = "docsurface.json"
-import ast  # noqa: E402 - used only by the D5 check below
+import ast
+import gettext
 
 
 def _load(root: pathlib.Path):
@@ -49,6 +52,69 @@ def _load(root: pathlib.Path):
 
 def _sha(path: pathlib.Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _live_po(text: str) -> str:
+    """Drop retired (`#~`) and previous-msgid (`#|`) comments before parsing entries.
+
+    Both comment forms quote text that is no longer an entry: `#~` is an entry the source
+    has since removed, `#|` is the msgid an entry used to have. They read exactly like an
+    entry, so a regex over the raw file keys the comparison on strings the catalog was
+    never asked to serve — the .mo looks correct and the gate reports it as wrong.
+    """
+    return "\n".join(
+        line for line in text.splitlines() if not line.lstrip().startswith(("#~", "#|"))
+    )
+
+
+_PO_STRING = r'"((?:[^"\\]|\\.)*)"'
+
+
+def _unescape(fragment: str) -> str:
+    """Turn a .po quoted fragment into the string gettext keys the catalog on."""
+    return fragment.encode("latin-1", "backslashreplace").decode("unicode_escape")
+
+
+def _po_strings(prefix: str, block: str) -> str | None:
+    """The full value of `prefix` in `block`, joining its continuation lines."""
+    match = re.search(rf"^{prefix}\s+((?:{_PO_STRING}\s*)+)", block, re.M)
+    if not match:
+        return None
+    return "".join(_unescape(part) for part in re.findall(_PO_STRING, match.group(1)))
+
+
+def _po_entries(text: str) -> dict[str, str]:
+    """msgid -> msgstr for every entry the .po declares (fuzzy entries excluded)."""
+    out: dict[str, str] = {}
+    for block in re.split(r"\n\s*\n", _live_po(text)):
+        if "#, fuzzy" in block:
+            continue
+        key, value = _po_strings("msgid", block), _po_strings("msgstr", block)
+        if key and value is not None:
+            out[key] = value
+    return out
+
+
+def _catalog_drift(po: pathlib.Path) -> list[str]:
+    mo = po.with_suffix(".mo")
+    if not mo.is_file():
+        return [f"D6 {mo.name} is missing; compile it from the .po"]
+    try:
+        catalog = gettext.GNUTranslations(mo.open("rb"))
+    except Exception as exc:  # noqa: BLE001 - the message is the verdict
+        return [f"D6 {mo.name} is not a readable catalog: {exc}"]
+
+    problems = []
+    for key, want in _po_entries(po.read_text(encoding="utf-8")).items():
+        # An untranslated entry must fall back to the msgid, not to an empty string.
+        expected = want if want.strip() else key
+        got = catalog.gettext(key)
+        if got != expected:
+            problems.append(
+                f"D6 {mo.name} serves {got[:40]!r} for {key[:40]!r}, but the .po says "
+                f"{expected[:40]!r}; recompile it"
+            )
+    return problems
 
 
 def check(root: pathlib.Path) -> list[str]:
@@ -192,6 +258,27 @@ def check(root: pathlib.Path) -> list[str]:
                         f"D5 {ext.relative_to(root)} defines MissingMirror but never raises it"
                     )
 
+    # D6: a translated page is translated. Two rules, both about a .mo that lies:
+    #   * a fuzzy entry is one the translator has not confirmed; it renders as English in
+    #     the middle of a Chinese page, and the header's own `#, fuzzy` is the standard
+    #     sphinx-intl artefact, so only non-header entries count;
+    #   * a .mo serves a sentence its .po no longer states.
+    locales = root / str(doc.get("locales") or "docs/sphinx/locales")
+    if locales.is_dir():
+        for po in sorted(locales.rglob("*.po")):
+            for block in re.split(r"\n\s*\n", _live_po(po.read_text(encoding="utf-8"))):
+                if "#, fuzzy" not in block:
+                    continue
+                match = re.search(r'^msgid\s+"([^"]*)"', block, re.M)
+                if match and match.group(1):
+                    failures.append(
+                        f"D6 {po.relative_to(root)}: fuzzy translation for {match.group(1)[:45]!r}"
+                    )
+            # The .mo must serve exactly what the .po declares. mtime cannot be the test:
+            # git does not preserve it, so a fresh checkout gives every file the same
+            # timestamp and a real CI run would compare nothing meaningful.
+            failures.extend(_catalog_drift(po))
+
     return failures
 
 
@@ -258,6 +345,45 @@ def _fixture_extra_provenance(root: pathlib.Path):
     return root
 
 
+def _po2mo():
+    """The tree's own .po compiler, so a fixture catalog is a real one."""
+    import importlib.util
+
+    path = pathlib.Path(__file__).resolve().parent / "docs" / "po2mo.py"
+    spec = importlib.util.spec_from_file_location("po2mo", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+HEADER = 'msgid ""\nmsgstr "Content-Type: text/plain; charset=UTF-8\\n"\n'
+HELLO = 'msgid "Hello"\nmsgstr "你好"\n'
+
+
+def _fixture_locale(root: pathlib.Path, *, po_body=None, mo_body=None, mo_keep_empty=False):
+    """A locale tree with one .po and the .mo compiled from it.
+
+    `mo_body` says what the catalog actually serves; leaving it out means the .mo agrees
+    with the .po, which is the only state the gate accepts.
+    """
+    _fixture(root)
+    loc = root / "locale" / "zh_CN" / "LC_MESSAGES"
+    loc.mkdir(parents=True, exist_ok=True)
+    po = loc / "page.po"
+    po.write_text(po_body if po_body is not None else HEADER + "\n" + HELLO, encoding="utf-8")
+    po2mo = _po2mo()
+    servable = po_body if mo_body is None else mo_body
+    entries = po2mo.parse_po(servable)
+    if not any(key == "" for key, _ in entries):
+        entries.insert(0, ("", "Content-Type: text/plain; charset=UTF-8\n"))
+    po.with_suffix(".mo").write_bytes(po2mo.compile_mo(entries, keep_empty=mo_keep_empty))
+    manifest = root / PROJECT / DATA
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    data["locales"] = "locale"
+    manifest.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    return root
+
+
 def _expect(name: str, marker: str, builder) -> bool:
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="docsurface-"))
     try:
@@ -318,6 +444,52 @@ def selftest() -> int:
             "D4 a declared pack with no mirror fails",
             "has no mirror file",
             lambda t: _fixture(t, packs={"other.yml": "id: o\nstandards:\nclaims:\nsources:\n"}),
+        ),
+        (
+            "D6 a non-header fuzzy entry fails",
+            "fuzzy translation",
+            lambda t: _fixture_locale(t, po_body=HEADER + '\n#, fuzzy\nmsgid "Hello"\nmsgstr "你好"\n'),
+        ),
+        (
+            "D6 a fuzzy header is allowed",
+            "",
+            lambda t: _fixture_locale(
+                t, po_body="#, fuzzy\n" + HEADER + "\n" + HELLO
+            ),
+        ),
+        (
+            "D6 a .mo serving the sentence the .po dropped fails",
+            "recompile it",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER + '\nmsgid "Hello"\nmsgstr "你好，世界"\n',
+                mo_body=HEADER + "\n" + HELLO,
+            ),
+        ),
+        (
+            "D6 a retired #~ entry is not compared",
+            "",
+            lambda t: _fixture_locale(
+                t, po_body=HEADER + "\n" + HELLO + '\n#~ msgid "Gone"\n#~ msgstr "没了"\n'
+            ),
+        ),
+        (
+            "D6 an escaped msgid is compared unescaped",
+            "",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\nmsgid "**Asked:** \\"Which SIL?\\""\nmsgstr "**Asked：** 「哪个 SIL？」"\n',
+            ),
+        ),
+        (
+            "D6 an untranslated entry must fall back to its msgid",
+            "recompile it",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER + '\nmsgid "Hello"\nmsgstr ""\n',
+                mo_keep_empty=True,
+            ),
         ),
         (
             "D5 a restored degradation path fails",

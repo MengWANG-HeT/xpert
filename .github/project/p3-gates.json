@@ -132,8 +132,8 @@
       "id": "docsurface",
       "from": "project",
       "status": "covered",
-      "by": "docsurface_gate.py:D1-D5",
-      "what": "the compliance mirror was generated into a gitignored directory, so a clean clone had no data, the Sphinx extension degraded to a notice and the docs build stayed green (I10). The mirror and its generator are tracked now: D1 refuses an absent or vacuous mirror, D2 pins the eight industries both ways, D3 pins the sha256 of every source header so a pack edit without a re-mirror is red without a compiler, D4 pins the declared pack set both ways, and D5 reads the extension's syntax tree to refuse a restored degradation path -- prose mentioning the history is not evidence"
+      "by": "docsurface_gate.py:D1-D6",
+      "what": "the compliance mirror was generated into a gitignored directory, so a clean clone had no data, the Sphinx extension degraded to a notice and the docs build stayed green (I10). The mirror and its generator are tracked now: D1 refuses an absent or vacuous mirror, D2 pins the eight industries both ways, D3 pins the sha256 of every source header so a pack edit without a re-mirror is red without a compiler, D4 pins the declared pack set both ways, and D5 reads the extension's syntax tree to refuse a restored degradation path -- prose mentioning the history is not evidence, so D5 reads the syntax tree; D6 refuses a non-header fuzzy translation and a .mo older than its .po, because either renders a sentence the .po no longer contains"
     },
     {
       "id": "interface",

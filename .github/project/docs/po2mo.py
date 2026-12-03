@@ -54,7 +54,13 @@ def parse_po(text: str):
     return entries  # the empty msgid is the metadata entry; gettext needs its charset
 
 
-def compile_mo(entries):
+def compile_mo(entries, keep_empty=False):
+    # An empty msgstr means "not translated yet". msgfmt leaves such entries out, so
+    # gettext falls back to the msgid; keeping them would serve an empty string instead.
+    # `keep_empty` exists so the docs-surface gate can build that wrong shape and prove it
+    # rejects the .mo a naive compiler would write.
+    if not keep_empty:
+        entries = [(k, v) for k, v in entries if k == "" or v.strip()]
     entries = sorted(entries, key=lambda e: e[0])
     n = len(entries)
     header = 7 * 4
