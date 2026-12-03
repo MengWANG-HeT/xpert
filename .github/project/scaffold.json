@@ -19,7 +19,7 @@
   ],
   "schema": 1,
   "scaffold": "0.3.11",
-  "tolerance_budget": 6,
+  "tolerance_budget": 7,
   "owned_dirs": [
     "include/",
     "src/",
@@ -147,6 +147,12 @@
       "patch": ".github/project/patches/benchmark-README.md.patch",
       "why": "the output-protocol table documented `RESULT` as the machine-readable value without saying it is absent for a failed case, and never stated the exit-code contract, so a reader could not tell a missing measurement from a truncated log. The fork adds both: `RESULT` is emitted only on success, and a single failed case makes the process exit non-zero. `bench_gate.py` B4 reads these two sentences, so the documentation is checked rather than merely written",
       "exit": "when the template states the exit-code contract and the withheld-RESULT rule, at which point the patch reverses to the pin"
+    },
+    {
+      "path": ".github/misc/gates.py",
+      "patch": ".github/project/patches/misc-gates-version-line.patch",
+      "why": "`_version()` returned `lines[0]`, so the version printed in the log was the first line of the tool's output. `clang-tidy --version` opens with 'LLVM (http://llvm.org/):' and states the version on the next line, so the tidy gate logged `tidy: 5 target(s), LLVM (http://llvm.org/):` -- a banner in the one field a reader consults to confirm which binary ran, next to a format gate that printed its version correctly (I26). Measured with the pinned 23.1.6 wheel: old code returned 'LLVM (http://llvm.org/):', new code returns 'LLVM version 23.1.6'; clang-format's single line was unaffected, and Debian's clang-tidy 21.1.8 also prints one line, so the shape is not the binary's identity. The fork returns the first line that carries a version-shaped number and says so when no line does, instead of returning a plausible banner",
+      "exit": "when the template selects the version line itself, at which point the patch reverses to the pin and S2 refuses the stale entry"
     }
   ]
 }

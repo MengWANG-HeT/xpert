@@ -70,10 +70,29 @@ def _require(tool, hint):
     return exe
 
 
+_VERSION_LIKE = re.compile(r'\d+\.\d+')
+
+
 def _version(exe):
+    """The line of `--version` that actually names a version.
+
+    Not line one. `clang-tidy --version` opens with "LLVM (http://llvm.org/):" and puts
+    "  LLVM version 23.1.6" on the next line, so the tidy gate logged
+    `tidy: 5 target(s), LLVM (http://llvm.org/):` -- a banner where the version belongs, in
+    the one line a reader consults to confirm which binary ran (I26). The shape is not even
+    the binary's identity: Debian's clang-tidy prints a single "Ubuntu LLVM version 21.1.8"
+    line, while the pip wheel prints the multi-line LLVM form. So pick the line that carries
+    a version-shaped number, and say so when none does rather than returning a plausible
+    banner.
+    """
     out = subprocess.run([exe, '--version'], capture_output=True, text=True)
-    lines = (out.stdout or out.stderr).strip().splitlines()
-    return lines[0] if lines else 'unknown'
+    lines = [l.strip() for l in (out.stdout or out.stderr).splitlines() if l.strip()]
+    if not lines:
+        return 'unknown'
+    for line in lines:
+        if _VERSION_LIKE.search(line):
+            return line
+    return f'{lines[0]} (no version number in the output)'
 
 
 def _gated_files(explicit, dirs):
