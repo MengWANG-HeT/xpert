@@ -30,7 +30,7 @@
     "gaps": "S4 live gap -- code comments cite G0/G1/G2/G12/G13/G15/G16/G17 across 19 tracked files while no ledger exists in the repo, and the plan (gitignored) was renumbered v0.4 -> v0.13",
     "scope": "S5 live gap -- metadata.json:55 sets on_board=false correctly but records no why/exit, while hetai-package-matrix.yml is already wired at ci-orchestrator.yml:303",
     "interface": "I15 current tree -- README.md:4 claims one shared ExpertSystem interface, but is_expert_system_v (system.hpp:25-31) needs decide/adapt/export_state/import_state, and DryerBayesPack has only manifest()",
-    "neutral": "I16 current tree -- .github/workflows/hetai-package-matrix.yml:27 hardcodes /home/fcpp/WorkProject/Plan; the template's neutral gate scans only three paths so it cannot see workflows, and infinfer fixed the same line in b2c7d58f7"
+    "neutral": "I16 current tree -- .github/workflows/hetai-package-matrix.yml:27 hardcodes the upstream author's home directory; the template's neutral gate scans only three paths so it cannot see workflows, and infinfer fixed the same line in b2c7d58f7"
   },
   "plan_targets": [
     "G0",
@@ -95,9 +95,9 @@
     {
       "id": "neutral",
       "from": "project",
-      "status": "deferred",
-      "why": "the template neutral gate scans only three paths, so .github/workflows/ keeps /home/fcpp/WorkProject/Plan green (I16)",
-      "trigger": "when neutral_gate.py lands, N1/N3 refuse the leak and N2 keeps the debt entry honest"
+      "status": "covered",
+      "by": "neutral_gate.py:N1-N3",
+      "what": "the surface the template's neutral gate cannot see: the template scans only .github/skills, Codegen-Starter.txt and CONTRIBUTING.md, so .github/workflows/ kept the upstream author's home directory green (I16). N1 refuses an identity phrase or a foreign home path anywhere else, N2 refuses debt that is incomplete or outlived its code, N3 refuses a workflow env value that is a person's directory instead of a vars/secrets reference"
     },
     {
       "id": "toolver",

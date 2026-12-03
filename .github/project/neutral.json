@@ -1,0 +1,35 @@
+{
+  "_comment": [
+    "The template's `gates.py neutral` only scans three paths: .github/skills,",
+    ".github/misc/Codegen-Starter.txt and .github/CONTRIBUTING.md. Everything else in",
+    "a derived project is outside its reach, which is why .github/workflows/ could carry",
+    "the upstream author's home directory for weeks without a red gate (I16).",
+    "",
+    "This file owns the complement: the surface the template gate cannot see.",
+    "`debt` is the honest half of it -- a leak we know about, with the condition that",
+    "clears it. A debt entry whose text is gone is stale and must be deleted, otherwise a",
+    "declaration outlives its code and reads as current while pointing at nothing."
+  ],
+  "schema": 1,
+  "scan": {
+    "template_owned_scope": [
+      ".github/skills",
+      ".github/misc/Codegen-Starter.txt",
+      ".github/CONTRIBUTING.md"
+    ],
+    "skip_files": [".github/misc/gates.py", ".github/project/neutral_gate.py", ".github/project/neutral.json"]
+  },
+  "patterns": {
+    "identity": "fcpp_c\\b|fcpp_cpp\\b|fcpp_vec_|fcpp template|fcpp drives|fcpp 模板|^# fcpp ",
+    "machine_path": "/home/(zc|fcpp)"
+  },
+  "debt": [
+    {
+      "id": "D1",
+      "path": ".github/workflows/hetai-package-matrix.yml",
+      "contains": "/home/fcpp/WorkProject/Plan",
+      "why": "the board matrix resolves its ops scripts from a fixed home directory, which is the upstream author's; the same line was fixed in infinfer at b2c7d58f7 by moving to vars.HETAI_PLAN_ROOT",
+      "exit": "when vars.HETAI_PLAN_ROOT is confirmed set on the repository, replace the literal with ${{ vars.HETAI_PLAN_ROOT }} and delete this entry"
+    }
+  ]
+}
