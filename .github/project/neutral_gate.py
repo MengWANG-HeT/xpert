@@ -80,7 +80,11 @@ def check(root: pathlib.Path) -> list[str]:
         except OSError:
             debt_text[d.get("path")] = ""
 
-    files = [f for f in _tracked(root) if f not in skip_files and not f.startswith(template_scope)]
+    def skipped(rel: str) -> bool:
+        """skip_files names a file or a directory; a bare path is exact, a directory is a prefix."""
+        return any(rel == s or rel.startswith(s.rstrip("/") + "/") for s in skip_files)
+
+    files = [f for f in _tracked(root) if not skipped(f) and not f.startswith(template_scope)]
     for rel in files:
         path = root / rel
         try:
@@ -132,14 +136,15 @@ def check(root: pathlib.Path) -> list[str]:
 IDENTITY = "fcpp template"
 
 
-def _fixture(root: pathlib.Path, *, files=None, debt=None, patterns=None):
+def _fixture(root: pathlib.Path, *, files=None, debt=None, patterns=None, skip_extra=None):
     project = root / PROJECT
     project.mkdir(parents=True, exist_ok=True)
     doc = {
         "schema": 1,
         "scan": {
             "template_owned_scope": [".github/skills"],
-            "skip_files": [f"{PROJECT.as_posix()}/neutral_gate.py", f"{PROJECT.as_posix()}/neutral.json"],
+            "skip_files": [f"{PROJECT.as_posix()}/neutral_gate.py", f"{PROJECT.as_posix()}/neutral.json"]
+            + ([skip_extra] if skip_extra else []),
         },
         "patterns": patterns
         or {"identity": "fcpp template", "machine_path": "/home/(zc|fcpp)"},
@@ -194,6 +199,15 @@ def selftest() -> int:
             "N1 template-owned scope is left to the template gate",
             "",
             lambda t: _fixture(t, files={".github/skills/s/SKILL.md": f"# {IDENTITY}\n"}),
+        ),
+        (
+            "N1 a skip_files directory is not scanned",
+            "",
+            lambda t: _fixture(
+                t,
+                files={f"{PROJECT.as_posix()}/patches/p.patch": "cd /home/fcpp/x\n"},
+                skip_extra=f"{PROJECT.as_posix()}/patches",
+            ),
         ),
         (
             "N3 hardcoded home path as an env value fails",

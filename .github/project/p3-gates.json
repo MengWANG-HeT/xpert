@@ -30,7 +30,8 @@
     "gaps": "S4 live gap -- code comments cite G0/G1/G2/G12/G13/G15/G16/G17 across 19 tracked files while no ledger exists in the repo, and the plan (gitignored) was renumbered v0.4 -> v0.13",
     "scope": "S5 live gap -- metadata.json:55 sets on_board=false correctly but records no why/exit, while hetai-package-matrix.yml is already wired at ci-orchestrator.yml:303",
     "interface": "I15 current tree -- README.md:4 claims one shared ExpertSystem interface, but is_expert_system_v (system.hpp:25-31) needs decide/adapt/export_state/import_state, and DryerBayesPack has only manifest()",
-    "neutral": "I16 current tree -- .github/workflows/hetai-package-matrix.yml:27 hardcodes the upstream author's home directory; the template's neutral gate scans only three paths so it cannot see workflows, and infinfer fixed the same line in b2c7d58f7"
+    "neutral": "I16 current tree -- .github/workflows/hetai-package-matrix.yml:27 hardcodes the upstream author's home directory; the template's neutral gate scans only three paths so it cannot see workflows, and infinfer fixed the same line in b2c7d58f7",
+    "scaffold": "I16 companion -- the template's scaffold_check cannot accept a tolerated fork (compare_tree result is never subtracted), which is why the upstream home-directory leak could not be fixed in place; this gate owns the contract instead, and infinfer replaced the same checker at b2c7d58f7 for the same reason"
   },
   "plan_targets": [
     "G0",
@@ -63,6 +64,13 @@
       "status": "covered",
       "by": "p3_gate.py:Q1-Q5",
       "what": "the inventory itself: no third state, deferred carries why+trigger, covered names a file that exists and that ci.sh really runs, plan_targets cannot be shrunk, and Q5 refuses a *_gate.py that no covered entry names"
+    },
+    {
+      "id": "scaffold",
+      "from": "project",
+      "status": "covered",
+      "by": "scaffold_gate.py:S1-S5",
+      "what": "the template contract, owned here because the template's own checker cannot subtract a declared fork: compare_tree() reports every difference and check_tolerated() only appends, so one honest edit keeps that job red. S1/S2/S4 keep the tolerated list complete, fresh and within budget; S3 proves a fork is reproducible (reverse-applying its patch to the local copy must yield the upstream pin); S5 turns every undeclared template edit into a named failure against 74 pinned upstream hashes"
     },
     {
       "id": "ci-policy",
