@@ -1,0 +1,428 @@
+#!/usr/bin/env python3
+"""xpert tool-version gate — a printed version is a log line; a compared one is a gate.
+
+Q7 asks for two things: the versions the gates run under must be printed **and** compared
+against a pin, and every conditional-compilation branch must belong to a declared platform.
+This file owns the first half.
+
+The state it was written against: `gates.py` printed `clang-format 23.1.0` and
+`clang-tidy ...` at the top of every run and compared neither against anything. One of them
+had nothing to be compared against — it was installed with `apt-get install -y clang-tidy`,
+so a clang-tidy release could change the check set, `WarningsAsErrors` could turn a new check
+into a red build, and no commit in this repository would have changed.
+
+Three pin forms, because they are genuinely different situations rather than one rule with
+exceptions:
+
+  exact     a literal the installer must contain. T1 reds when it is deleted, T4 reds when
+            the binary on PATH disagrees, T5 reds when another install line omits it
+  metadata  the pin lives in metadata.json because conan consumes it there, so there is no
+            installer line to annotate
+  null      no pin. That is a debt, not a policy: T2 requires `why` and `exit`, and every
+            run prints the list. A silent float is the thing this gate exists to refuse
+
+The rules:
+
+  T1  every declared pin is still enforced where the declaration says it is
+  T2  every unpinned tool says why, and what would close it; the run prints them
+  T3  every tool the template's gate runner names through `_require(...)` is declared here,
+      so adding a tool without describing its version situation is red in the same commit
+  T4  when a pinned tool is on PATH, its `--version` must contain the pin. When it is not,
+      the tool is counted and named as not compared -- the project-gates job runs on a bare
+      runner, so "compared" is a claim only a machine with the tools installed can support
+  T5  a pinned tool's pin cannot be skipped by a second install site: any workflow line that
+      installs it must carry the pin, discovered rather than declared
+
+`compare: "none"` exists for a pin that is not about the PATH binary -- metadata.json's cmake
+is a conan build_require, so the pinned 4.2.3 lives in the cache while the cmake on PATH is
+the distribution's 3.28.3. The first run of this gate compared those two and reported a
+correct machine as broken, which is the one failure mode a version gate must not have.
+
+T4 is where honesty costs something. On the CI runner that runs `ci.sh`, none of
+clang-format, clang-tidy, conan or gitleaks is installed, so this gate prints how many tools
+it could not compare instead of returning a green tick. A gate that reported "versions ok"
+having compared nothing would be the false green the whole directory exists to prevent.
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+
+PROJECT = pathlib.Path(".github") / "project"
+CONFIG = "tools.json"
+
+PIN_FORMS = ("exact", "metadata", None)
+
+
+def _load(root: pathlib.Path):
+    path = root / PROJECT / CONFIG
+    try:
+        return json.loads(path.read_text(encoding="utf-8")), None
+    except FileNotFoundError:
+        return None, f"{PROJECT / CONFIG} is missing"
+    except json.JSONDecodeError as exc:
+        return None, f"{PROJECT / CONFIG} does not parse: {exc}"
+    except OSError as exc:
+        return None, f"{PROJECT / CONFIG} cannot be read: {exc}"
+
+
+def _read(root: pathlib.Path, rel: str) -> tuple[str | None, str | None]:
+    try:
+        return (root / rel).read_text(encoding="utf-8"), None
+    except OSError as exc:
+        return None, f"{rel} cannot be read: {exc}"
+
+
+def _version(root: pathlib.Path, tool: dict) -> str | None:
+    """First line of `<tool> <version_arg>`, or None when the tool is not on PATH."""
+    exe = shutil.which(str(tool.get("id") or ""))
+    if not exe:
+        return None
+    arg = str(tool.get("version_arg") or "--version")
+    try:
+        out = subprocess.run([exe, arg], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    lines = (out.stdout or out.stderr or "").strip().splitlines()
+    return lines[0] if lines else None
+
+
+def _install_lines(root: pathlib.Path, tool_id: str, verbs: list[str]) -> list[tuple[str, int, str]]:
+    """Every workflow line that installs `tool_id`, as (file, line, text)."""
+    found = []
+    for wf in sorted((root / ".github" / "workflows").glob("*.yml")):
+        try:
+            text = wf.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        for index, line in enumerate(text.splitlines(), 1):
+            if tool_id not in line:
+                continue
+            if not any(verb in line for verb in verbs):
+                continue
+            found.append((wf.relative_to(root).as_posix(), index, line.strip()))
+    return found
+
+
+def check(root: pathlib.Path) -> list[str]:
+    doc, err = _load(root)
+    if err:
+        return [err]
+
+    failures: list[str] = []
+    tools = doc.get("tools") or []
+    if not tools:
+        failures.append("tools is empty: an inventory that lists nothing proves nothing")
+
+    verbs = [str(v) for v in (doc.get("install_verbs") or ["apt-get install", "pip install"])]
+    seen = set()
+    for tool in tools:
+        tid = str(tool.get("id") or "")
+        if not tid:
+            failures.append("a tool entry has no id")
+            continue
+        if tid in seen:
+            failures.append(f"{tid}: declared twice")
+        seen.add(tid)
+
+        form = tool.get("pin_form")
+        pin = tool.get("pin")
+
+        # T2: an unpinned tool is a declared debt, not a policy.
+        if pin is None:
+            for field in ("why", "exit"):
+                if not str(tool.get(field) or "").strip():
+                    failures.append(f"T2 {tid}: no pin and no {field}; a floating version must say so")
+            if form is not None:
+                failures.append(f"T2 {tid}: pin is null but pin_form is {form!r}; the two disagree")
+            continue
+
+        if form not in PIN_FORMS or form is None:
+            failures.append(f"T1 {tid}: pin_form {form!r} is not one of {[f for f in PIN_FORMS if f]}")
+            continue
+
+        # T1: the pin is still enforced where the declaration says.
+        installs = tool.get("installs") or []
+        if not installs:
+            failures.append(f"T1 {tid}: pinned to {pin!r} but names no install site, so nothing holds it")
+        for site in installs:
+            rel = str(site.get("file") or "")
+            fragment = str(site.get("must_contain") or "")
+            text, read_err = _read(root, rel)
+            if read_err:
+                failures.append(f"T1 {tid}: {read_err}")
+            elif not fragment:
+                failures.append(f"T1 {tid}: install site {rel} names no fragment")
+            elif fragment not in text:
+                failures.append(
+                    f"T1 {tid}: {rel} no longer contains {fragment!r}; the pin is declared but not enforced"
+                )
+
+        # T2b: declining to compare is allowed, but it has to say why.
+        if str(tool.get("compare") or "path") == "none" and not str(tool.get("compare_why") or "").strip():
+            failures.append(f"T2 {tid}: compare is 'none' with no compare_why; an uncompared pin is a claim")
+
+        # T5: no second install site may skip the pin.
+        for rel, line, text in _install_lines(root, tid, verbs):
+            if str(pin) not in text:
+                failures.append(
+                    f"T5 {tid}: {rel}:{line} installs it without the pin {pin!r} ({text[:60]!r}); "
+                    "a second site is a second version"
+                )
+
+    # T3: discovery -- a tool the template's runner needs must be described here.
+    invoker = doc.get("invoker") or {}
+    rel = str(invoker.get("file") or "")
+    pattern = str(invoker.get("pattern") or "")
+    if rel and pattern:
+        text, read_err = _read(root, rel)
+        if read_err:
+            failures.append(f"T3 {read_err}")
+        else:
+            for name in sorted(set(re.findall(pattern, text))):
+                if name not in seen:
+                    failures.append(
+                        f"T3 {invoker.get('file')} needs {name!r} but {CONFIG} does not describe it; "
+                        "declare the pin, or declare why there is none"
+                    )
+
+    return failures
+
+
+def compare(root: pathlib.Path, doc: dict) -> tuple[list[str], list[str], list[str], list[str]]:
+    """(mismatches, compared ids, not-on-PATH ids, not-comparable ids)."""
+    mismatches, compared, absent, skipped = [], [], [], []
+    for tool in doc.get("tools") or []:
+        tid = str(tool.get("id") or "")
+        if not tid:
+            continue
+        # `compare: "none"` is for a pin that is not about the PATH binary. metadata.json's
+        # cmake is a conan build_require: the pinned 4.2.3 lives in the conan cache and the
+        # cmake on PATH is the distribution's 3.28.3. Comparing the wrong binary would have
+        # reported a real machine as broken -- this gate did exactly that on its first run.
+        if str(tool.get("compare") or "path") == "none":
+            skipped.append(tid)
+            continue
+        version = _version(root, tool)
+        if version is None:
+            absent.append(tid)
+            continue
+        compared.append(tid)
+        pin = tool.get("pin")
+        if pin is not None and str(pin) not in version:
+            mismatches.append(
+                f"T4 {tid}: on PATH reports {version!r}, but {CONFIG} pins {pin!r}; "
+                "formatting or warnings from a different binary make a clean tree look dirty"
+            )
+    return mismatches, compared, absent, skipped
+
+
+# --- selftest -------------------------------------------------------------
+
+WORKFLOW = """name: ci
+jobs:
+  linters:
+    steps:
+      - run: |
+          sudo apt-get install -y clang-tidy $DEPS
+          python3 -m pip install --only-binary :all: clang-format==23.1.0
+          curl -sSL -o /tmp/g.tar.gz https://example/gitleaks_8.18.4_linux_x64.tar.gz
+"""
+
+GATES = """def cmd_format():
+    exe = _require('clang-format', 'install it')
+
+def cmd_tidy():
+    exe = _require('clang-tidy', 'install it')
+"""
+
+
+def _data(**patch):
+    base = {
+        "schema": 1,
+        "invoker": {"file": "gates.py", "pattern": "_require\\('([a-z0-9-]+)'"},
+        "install_verbs": ["apt-get install", "pip install"],
+        "tools": [
+            {
+                "id": "clang-format",
+                "pin": "23.1.0",
+                "pin_form": "exact",
+                "version_arg": "--version",
+                "installs": [
+                    {"file": ".github/workflows/ci.yml", "must_contain": "clang-format==23.1.0"}
+                ],
+            },
+            {
+                "id": "clang-tidy",
+                "pin": None,
+                "version_arg": "--version",
+                "why": "apt float",
+                "exit": "pin it",
+            },
+            # Not invoked by gates.py in the fixture, so T3 stays quiet about it.
+            {
+                "id": "gitleaks",
+                "pin": "8.18.4",
+                "pin_form": "exact",
+                "installs": [{"file": ".github/workflows/ci.yml", "must_contain": "gitleaks_8.18.4"}],
+            },
+        ],
+    }
+    base.update(patch)
+    return base
+
+
+def _fixture(root: pathlib.Path, *, workflow=WORKFLOW, gates=GATES, doc=None, no_workflow=False):
+    project = root / PROJECT
+    project.mkdir(parents=True, exist_ok=True)
+    (project / CONFIG).write_text(json.dumps(doc if doc is not None else _data(), ensure_ascii=False), encoding="utf-8")
+    (root / "gates.py").write_text(gates, encoding="utf-8")
+    if not no_workflow:
+        wf = root / ".github" / "workflows" / "ci.yml"
+        wf.parent.mkdir(parents=True, exist_ok=True)
+        wf.write_text(workflow, encoding="utf-8")
+    return root
+
+
+def _expect(name: str, marker: str, builder) -> bool:
+    tmp = pathlib.Path(__import__("tempfile").mkdtemp(prefix="toolver-"))
+    try:
+        builder(tmp)
+        failures = check(tmp)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    hit = any(marker in f for f in failures) if marker else not failures
+    print(f"  [{'ok' if hit else 'MISSED'}] {name}")
+    if not hit:
+        print(f"        expected {'no failure' if not marker else repr(marker)}")
+        for f in failures:
+            print(f"        got: {f}")
+    return hit
+
+
+def _with(**patch):
+    return lambda t: _fixture(t, doc=_data(**{k: v for k, v in patch.items()}))
+
+
+def selftest() -> int:
+    print("toolver_gate selftest")
+    fmt = _data()["tools"][0]
+    cases = [
+        ("green fixture passes", "", lambda t: _fixture(t)),
+        (
+            "T1 a pin deleted from the installer fails",
+            "the pin is declared but not enforced",
+            lambda t: _fixture(t, workflow=WORKFLOW.replace("clang-format==23.1.0", "clang-format")),
+        ),
+        (
+            "T1 a pinned tool with no install site fails",
+            "names no install site",
+            lambda t: _with(tools=[{**fmt, "installs": []}, _data()["tools"][1], _data()["tools"][2]])(t),
+        ),
+        (
+            "T2 an unpinned tool with no exit fails",
+            "must say so",
+            lambda t: _with(
+                tools=[fmt, {"id": "clang-tidy", "pin": None, "why": "apt float"}, _data()["tools"][2]]
+            )(t),
+        ),
+        (
+            "T2 a null pin with a pin_form fails",
+            "the two disagree",
+            lambda t: _with(
+                tools=[
+                    fmt,
+                    {"id": "clang-tidy", "pin": None, "pin_form": "exact", "why": "w", "exit": "e"},
+                    _data()["tools"][2],
+                ]
+            )(t),
+        ),
+        (
+            "T3 a tool the runner needs but nobody described fails",
+            "does not describe it",
+            lambda t: _fixture(t, gates=GATES + "\ndef other():\n    _require('gcovr', 'install it')\n"),
+        ),
+        (
+            "T2 compare:none without a reason fails",
+            "an uncompared pin is a claim",
+            lambda t: _with(
+                tools=[
+                    {**fmt, "compare": "none"},
+                    _data()["tools"][1],
+                    _data()["tools"][2],
+                ]
+            )(t),
+        ),
+        (
+            "T5 a second install site without the pin fails",
+            "a second site is a second version",
+            lambda t: _fixture(
+                t,
+                workflow=WORKFLOW
+                + '      - run: |\n          python3 -m pip install --only-binary :all: clang-format\n',
+            ),
+        ),
+        ("an empty inventory fails", "lists nothing", _with(tools=[])),
+        (
+            "T1 an unknown pin_form fails",
+            "is not one of",
+            lambda t: _with(tools=[{**fmt, "pin_form": "loose"}, _data()["tools"][1], _data()["tools"][2]])(t),
+        ),
+        (
+            "a tool declared twice fails",
+            "declared twice",
+            lambda t: _with(tools=[fmt, fmt, _data()["tools"][1], _data()["tools"][2]])(t),
+        ),
+    ]
+    passed = sum(1 for name, marker, build in cases if _expect(name, marker, build))
+    print(f"  {passed}/{len(cases)} fixtures behaved")
+    return 0 if passed == len(cases) else 1
+
+
+def main() -> int:
+    if "--selftest" in sys.argv:
+        return selftest()
+
+    root = pathlib.Path(".").resolve()
+    failures = check(root)
+    doc, _ = _load(root)
+    if doc:
+        mismatches, compared, absent, skipped = compare(root, doc)
+        failures = [*failures, *mismatches]
+    else:
+        compared, absent, skipped = [], [], []
+
+    if failures:
+        print(f"[toolver] FAIL {len(failures)} problem(s)")
+        for f in failures:
+            print(f"  - {f}")
+        return 1
+
+    pinned = [t for t in (doc or {}).get("tools") or [] if t.get("pin") is not None]
+    unpinned = [t for t in (doc or {}).get("tools") or [] if t.get("pin") is None]
+    print(f"[toolver] ok {len(pinned)} pinned, {len(compared)} compared on this machine")
+    if absent:
+        print(
+            f"[toolver] {len(absent)} tool(s) not on PATH, so their version was NOT compared: "
+            f"{', '.join(absent)}"
+        )
+    if skipped:
+        print(
+            f"[toolver] {len(skipped)} pin(s) applied somewhere other than PATH, so it was NOT "
+            f"compared here: {', '.join(skipped)}"
+        )
+    if unpinned:
+        print(
+            f"[toolver] {len(unpinned)} tool(s) declared unpinned, with an exit: "
+            f"{', '.join(str(t.get('id')) for t in unpinned)}"
+        )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

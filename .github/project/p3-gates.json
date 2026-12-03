@@ -17,7 +17,7 @@
     ],
     "surface": "I1 2026-11-30 ef3e785+ff7a284 -- the same manifest drift had to be fixed twice, canonical then .agents copy",
     "p3": "I2 2026-11-30 9f8c5a6 -- an empty test/stress/ dir was untracked, so a clean checkout failed in the recipe",
-    "toolver": "I4 2026-12-01 18c6907 -- formatting with a local clang-format produced CI-only violations",
+    "toolver": "Q7: the pin existed in one place and was enforced by nothing that could notice a version change; the clang-tidy float is reproducible today by reading security-linters.yml:45, and the version comparison it was supposed to support had never run",
     "waiver": "I5 af8fdc9 four NOLINTs, and I6 b0c7cc5->9eae793 a waiver added then genuinely removed",
     "bench": "I7 2026-12-01 2eae0cf -- a hardcoded condition_binning made the real model.bin unloadable",
     "bounds": "Q4 of the contract has no incident behind it yet and needs none: the ASan reports are reproducible on every run, and the error channel that should refuse these writes already exists unused, so the gap is structural rather than historical",
@@ -110,9 +110,9 @@
     {
       "id": "toolver",
       "from": "project",
-      "status": "deferred",
-      "why": "tool version pin is only implicit in the template; no toolver_gate.py yet",
-      "trigger": "when the gate lands (Round 2), it prints and compares clang-format/clang-tidy/compiler versions against the pin"
+      "status": "covered",
+      "by": "toolver_gate.py:T1-T5",
+      "what": "a printed version is a log line, a compared one is a gate (Q7). gates.py printed clang-format and clang-tidy at the top of every run and compared neither against a pin; clang-tidy had no pin to compare against, because it was installed with apt-get and floated with ubuntu-latest, so a clang-tidy release could change the check set and WarningsAsErrors could turn a new check into a red build on a tree nobody touched. T1 holds every declared pin in the file that enforces it; T2 makes an unpinned tool a declared debt with a why and an exit, printed each run, and refuses `compare: none` without a reason; T3 discovers the tools the template's runner names through _require(...) so a new dependency without a described version situation is red in the same commit; T4 compares the binary on PATH against the pin and reports how many it could not compare, because the project-gates job installs nothing; T5 refuses a second install site that omits the pin. clang-format and clang-tidy will never share a number -- separate PyPI projects, 23.1.5 and 23.1.6 at the latest -- so the shared apt install was the only thing making them look synchronised"
     },
     {
       "id": "platform",
