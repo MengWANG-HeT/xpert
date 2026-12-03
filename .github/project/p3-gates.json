@@ -74,9 +74,9 @@
     {
       "id": "gaps",
       "from": "project",
-      "status": "deferred",
-      "why": "the gaps ledger (workspace/qa/gaps.md, local-only) does not exist yet",
-      "trigger": "when the ledger lands, gaps_gate.py resolves every cited G-<n> and SKIPs with a reason and a count when absent"
+      "status": "covered",
+      "by": "gaps_gate.py:G1-G2",
+      "what": "the ledger is a claim about what was proved and what was not: every G-<n> cited on include/ and src/ must have a row with six cells and a declared status (G1), and a row without an explicit 'not proved' cell or with an unknown status is red (G2). When the gitignored ledger is absent the gate prints how many citations went unchecked instead of returning a green tick"
     },
     {
       "id": "scope",

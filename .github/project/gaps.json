@@ -1,0 +1,11 @@
+{
+  "_comment": [
+    "Where citations of plan gates appear, and what a well-formed ledger row looks like.",
+    "The ledger itself is workspace/qa/gaps.md (gitignored); when it is absent the gate",
+    "SKIPs and prints how many citations went unchecked, because a clean clone cannot",
+    "resolve a local ledger and a silent pass would be a false green."
+  ],
+  "schema": 1,
+  "scopes": ["include", "src"],
+  "statuses": ["已完成", "部分完成", "未完成", "待修", "已登记债务"]
+}
