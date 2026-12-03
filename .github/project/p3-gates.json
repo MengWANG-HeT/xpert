@@ -81,9 +81,9 @@
     {
       "id": "scope",
       "from": "project",
-      "status": "deferred",
-      "why": "on_board must stay false and be classified; no scope.json yet",
-      "trigger": "when scope.json lands, scope_gate.py refuses on_board=true without why/exit and declares every wired route"
+      "status": "covered",
+      "by": "scope_gate.py:S1-S4",
+      "what": "what is routed where, in both directions: a declared switch must match metadata.json (S1), a declared route must still be wired with its condition intact (S2), every declaration carries a why and an exit (S3), and every `uses:` in the orchestrator is declared so a new route cannot appear undescribed (S4). S4 caught the six template routes that had never been written down"
     },
     {
       "id": "surface",

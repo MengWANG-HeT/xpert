@@ -1,0 +1,142 @@
+{
+  "_comment": [
+    "What this project routes where, and why a route that exists stays off.",
+    "A switch is permission, not intent: workflow_triggers.* grants, a gitmoji asks.",
+    "A route that is wired but never meant to fire needs both a why and an exit --",
+    "otherwise 'it is off' is an accident waiting for someone to flip it.",
+    "",
+    "scope_gate S1/S2 bind this file to metadata.json and to the workflows; S3 refuses",
+    "a declaration that carries no reason or no exit condition."
+  ],
+  "schema": 1,
+  "switches": [
+    {
+      "switch": "on_board",
+      "value": false,
+      "where": "metadata.json:workflow_triggers.on_board",
+      "why": "the board matrix is hardware in the loop: it needs a self-hosted runner, a board and a deployment route. The QEMU/Renode matrices under test_package/ are virtualised and stay local-only, so no online push needs the hardware route",
+      "exit": "when a self-hosted board runner is available for every push and the matrix can finish inside the CI budget, set it to true in the same commit that removes this exit and records the measured cost"
+    },
+    {
+      "switch": "build",
+      "value": true,
+      "where": "metadata.json:workflow_triggers.build",
+      "why": "every push that asks for :building_construction: or an explicit sweep builds the package",
+      "exit": "none planned; the switch exists so a fork can turn the route off"
+    },
+    {
+      "switch": "tests",
+      "value": true,
+      "where": "metadata.json:workflow_triggers.tests",
+      "why": "GTest plus coverage runs on host runners; it is the only leg that measures the library",
+      "exit": "none planned"
+    },
+    {
+      "switch": "docs",
+      "value": true,
+      "where": "metadata.json:workflow_triggers.docs",
+      "why": "Doxygen plus Sphinx, bilingual, built from the tracked sources",
+      "exit": "none planned"
+    },
+    {
+      "switch": "security_scan",
+      "value": true,
+      "where": "metadata.json:workflow_triggers.security_scan",
+      "why": "native gates plus MegaLinter; also runs on every PR so a fork shifts left",
+      "exit": "none planned"
+    },
+    {
+      "switch": "release",
+      "value": true,
+      "where": "metadata.json:workflow_triggers.release",
+      "why": "semantic-release only runs when a commit carries (:package:), so the switch is permission and the gitmoji is intent",
+      "exit": "none planned"
+    },
+    {
+      "switch": "cross_compile",
+      "value": true,
+      "where": "metadata.json:workflow_triggers.cross_compile",
+      "why": "an online cross-build with a generated profile; decoupled from the sweep set on purpose",
+      "exit": "none planned"
+    }
+  ],
+  "wired_routes": [
+    {
+      "name": "on-board-matrix",
+      "workflow": ".github/workflows/hetai-package-matrix.yml",
+      "called_from": ".github/workflows/ci-orchestrator.yml",
+      "job": "on-board",
+      "gated_by": "on_board",
+      "why": "hetai-package-matrix is already wired into the orchestrator at ci-orchestrator.yml:303; it is a real deployment path, not a dormant file. It is reachable only through the on_board switch and the :fire: intent",
+      "exit": "if the deployment route is retired, delete the job and this entry together"
+    },
+    {
+      "name": "manual-cross-compile",
+      "workflow": ".github/workflows/cross-compile.yml",
+      "called_from": ".github/workflows/ci-orchestrator.yml",
+      "job": "cross-compile",
+      "gated_by": "cross_compile",
+      "why": "online cross-compile is a build check with a generated profile, not hardware; it installs apt cross compilers and is decoupled from the sweep set on purpose",
+      "exit": "none planned; retire with the workflow",
+      "condition": "trigger_cross_compile"
+    },
+    {
+      "name": "metadata-controller",
+      "workflow": ".github/workflows/metadata-controller.yml",
+      "called_from": ".github/workflows/ci-orchestrator.yml",
+      "job": "controller",
+      "why": "resolves the gitmoji set into trigger_* outputs; it is the first job every run needs",
+      "exit": "none planned; retire with the orchestrator",
+      "always_on": true
+    },
+    {
+      "name": "build",
+      "workflow": ".github/workflows/ci-build-test.yml",
+      "called_from": ".github/workflows/ci-orchestrator.yml",
+      "job": "build",
+      "gated_by": "build",
+      "condition": "trigger_build",
+      "why": "conan create on three platforms; the only source of build artefacts",
+      "exit": "none planned"
+    },
+    {
+      "name": "tests",
+      "workflow": ".github/workflows/full-test-automation.yml",
+      "called_from": ".github/workflows/ci-orchestrator.yml",
+      "job": "tests",
+      "gated_by": "tests",
+      "condition": "trigger_tests",
+      "why": "host GTest plus the two-leg coverage reconciliation",
+      "exit": "none planned"
+    },
+    {
+      "name": "docs",
+      "workflow": ".github/workflows/docs-build.yml",
+      "called_from": ".github/workflows/ci-orchestrator.yml",
+      "job": "docs",
+      "gated_by": "docs",
+      "condition": "trigger_docs",
+      "why": "bilingual documentation build",
+      "exit": "none planned"
+    },
+    {
+      "name": "security",
+      "workflow": ".github/workflows/security-linters.yml",
+      "called_from": ".github/workflows/ci-orchestrator.yml",
+      "job": "security",
+      "gated_by": "security_scan",
+      "condition": "trigger_security",
+      "why": "native gates and MegaLinter",
+      "exit": "none planned"
+    },
+    {
+      "name": "release",
+      "workflow": ".github/workflows/semver-release.yml",
+      "called_from": ".github/workflows/ci-orchestrator.yml",
+      "job": "release",
+      "gated_by": "release",
+      "why": "semantic-release; reachable only with (:package:) because the commit-analyzer needs the prefix",
+      "exit": "none planned"
+    }
+  ]
+}
