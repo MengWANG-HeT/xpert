@@ -6,14 +6,14 @@ fork: `compare_tree()` reports every difference and `check_tolerated()` only app
 that list, so the first honest edit keeps the job red forever. This project therefore
 owns the contract instead, and makes the fork reproducible rather than merely declared:
 
-  S1  every tolerated entry carries path / patch / why / exit, and names a pinned path
+  S1  every tolerated entry carries path / patch / why / exit, and names a checked path
   S2  a tolerated path really differs from upstream — an entry that already matches is
       stale and must be deleted, or it silences the next real drift
   S3  the patch reproduces the local file: reverse-applying it to the local copy yields
       bytes whose sha256 equals the pin. A patch that no longer applies, or applies to
       something else, is a fork nobody can rebuild
-  S4  tolerated count <= tolerated_budget
-  S5  every pinned path exists and matches its pin, unless tolerated — this is the rule
+  S4  tolerated count <= tolerance_budget
+  S5  every checked path exists and matches its pin, unless tolerated — this is the rule
       that turns silent template drift into a named failure
 
 `--pin DIR` regenerates the hashes from a clean upstream checkout (`DIR` is the tree at
@@ -46,6 +46,19 @@ def _load(root: pathlib.Path):
         return None, f"{PROJECT / DATA} does not parse: {exc}"
     except OSError as exc:
         return None, f"{PROJECT / DATA} cannot be read: {exc}"
+
+
+def _patterns(root: pathlib.Path) -> list[str]:
+    """The template-owned path patterns, read from the pinned list."""
+    try:
+        text = (root / PATHS_FILE).read_text(encoding="utf-8")
+    except OSError:
+        return []
+    return [l.strip() for l in text.splitlines() if l.strip() and not l.startswith("#")]
+
+
+def _matches(rel: str, patterns: list[str]) -> bool:
+    return any((p.endswith("/**") and rel.startswith(p[:-2])) or p == rel for p in patterns)
 
 
 def _sha(path: pathlib.Path) -> str:
@@ -86,12 +99,12 @@ def check(root: pathlib.Path) -> list[str]:
     if err:
         return [err]
 
-    pinned = doc.get("pinned") or {}
+    checked = doc.get("checked") or {}
     tolerated = doc.get("tolerated") or []
-    budget = doc.get("tolerated_budget")
+    budget = doc.get("tolerance_budget")
     failures: list[str] = []
-    if not pinned:
-        failures.append("S5 pinned is empty: a contract that pins nothing proves nothing")
+    if not checked:
+        failures.append("S5 checked is empty: a contract that pins nothing proves nothing")
 
     by_path: dict[str, dict] = {}
     for entry in tolerated:
@@ -105,19 +118,19 @@ def check(root: pathlib.Path) -> list[str]:
         if rel in by_path:
             failures.append(f"S1 {rel}: declared twice")
         by_path[rel] = entry
-        if rel not in pinned:
-            failures.append(f"S1 {rel}: tolerated, but not a pinned template path")
+        if rel not in checked:
+            failures.append(f"S1 {rel}: tolerated, but not a checked template path")
 
     with tempfile.TemporaryDirectory() as tmp:
         workdir = pathlib.Path(tmp)
         for rel, entry in sorted(by_path.items()):
             local = root / rel
-            if rel not in pinned:
+            if rel not in checked:
                 continue
             if not local.is_file():
                 failures.append(f"S5 {rel}: pinned path is missing locally")
                 continue
-            if _sha(local) == pinned[rel]:
+            if _sha(local) == checked[rel]:
                 failures.append(f"S2 {rel}: tolerated but identical to upstream (stale entry)")
                 continue
             patch = root / str(entry.get("patch") or "")
@@ -127,11 +140,50 @@ def check(root: pathlib.Path) -> list[str]:
             got = _reverse_patch_sha(local, rel, patch, workdir)
             if got is None:
                 failures.append(f"S3 {rel}: {patch.name} does not reverse-apply to the local file")
-            elif got != pinned[rel]:
+            elif got != checked[rel]:
                 failures.append(
-                    f"S3 {rel}: reversing {patch.name} yields {got[:12]}, pin is {pinned[rel][:12]}"
+                    f"S3 {rel}: reversing {patch.name} yields {got[:12]}, pin is {checked[rel][:12]}"
                     " — the fork is not reproducible from upstream plus this patch"
                 )
+
+    # S7: the other direction. S5 walks `checked` and so cannot see a file that was
+    # added inside the template namespace. Upstream would report it as "not present in
+    # the pinned release"; a gate that stays silent about a new file inside
+    # .github/workflows/ is weaker than the checker it replaced.
+    owned = tuple(doc.get("owned_dirs") or ())
+    patterns = _patterns(root)
+    if patterns:
+        for path in sorted(root.rglob("*")):
+            rel = path.relative_to(root).as_posix()
+            if rel.startswith(".git/") or not path.is_file():
+                continue
+            if rel.startswith(owned) or not _matches(rel, patterns):
+                continue
+            if rel not in checked and rel not in by_path:
+                failures.append(
+                    f"S7 {rel}: inside the template namespace but not in `checked`; "
+                    "either delete it or pin it"
+                )
+
+    # S8: files that came from the template but sit outside its checked surface. They
+    # were protected by nothing but discipline until this rule existed.
+    for rel, spec in sorted((doc.get("template_text") or {}).items()):
+        want = str((spec or {}).get("sha256") or "")
+        if not want:
+            failures.append(f"S8 {rel}: entry has no sha256")
+            continue
+        if not (spec or {}).get("why"):
+            failures.append(f"S8 {rel}: entry has no `why`")
+        local = root / rel
+        if not local.is_file():
+            failures.append(f"S8 {rel}: pinned template text is missing locally")
+        elif _sha(local) != want:
+            failures.append(
+                f"S8 {rel}: template text changed; update template_text.{rel}.sha256 in the "
+                "same commit so the change is visible instead of quiet"
+            )
+    if not (doc.get("template_text") or {}):
+        failures.append("S8 template_text is empty: LICENSE and NOTICE would be protected by nothing")
 
     # S6: a patch file that no tolerated entry names is an unbounded exemption. neutral
     # skips this directory because a patch must contain the text it removes; S6 is what
@@ -146,7 +198,7 @@ def check(root: pathlib.Path) -> list[str]:
     if isinstance(budget, int) and len(tolerated) > budget:
         failures.append(f"S4 tolerated is {len(tolerated)}, budget is {budget}")
 
-    for rel, sha in sorted(pinned.items()):
+    for rel, sha in sorted(checked.items()):
         if rel in by_path:
             continue
         local = root / rel
@@ -154,7 +206,7 @@ def check(root: pathlib.Path) -> list[str]:
             failures.append(f"S5 {rel}: pinned path is missing locally")
         elif _sha(local) != sha:
             failures.append(
-                f"S5 {rel}: differs from upstream {doc.get('checked_upstream')} and is not declared"
+                f"S5 {rel}: differs from upstream {doc.get('scaffold')} and is not declared"
             )
 
     return failures
@@ -168,13 +220,23 @@ def _fixture(root: pathlib.Path, *, upstream="line one\nline two\n", local=None,
     project.mkdir(parents=True, exist_ok=True)
     p = root / "template.txt"
     p.write_text(local if local is not None else upstream, encoding="utf-8")
+    (root / "LICENSE").write_text("licence text\n", encoding="utf-8")
+    (root / "owned").mkdir(exist_ok=True)
+    (root / "owned" / "mine.cpp").write_text("// my code\n", encoding="utf-8")
+    # a path list that names only template.txt, so S7 has a namespace to police
+    (root / PATHS_FILE).parent.mkdir(parents=True, exist_ok=True)
+    (root / PATHS_FILE).write_text("template.txt\n", encoding="utf-8")
 
     doc = {
         "schema": 1,
-        "checked_upstream": "0.0.0",
-        "tolerated_budget": budget,
+        "scaffold": "0.0.0",
+        "owned_dirs": ["owned/"],
+        "template_text": {
+            "LICENSE": {"sha256": hashlib.sha256(b"licence text\n").hexdigest(), "why": "pin"}
+        },
+        "tolerance_budget": budget,
         "tolerated": tolerated if tolerated is not None else [],
-        "pinned": {"template.txt": hashlib.sha256(upstream.encode()).hexdigest()} if pinned else {},
+        "checked": {"template.txt": hashlib.sha256(upstream.encode()).hexdigest()} if pinned else {},
     }
     (project / DATA).write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -256,6 +318,26 @@ def selftest() -> int:
             lambda t: _fixture_nested(t),
         ),
         (
+            "S7 a file added inside the template namespace fails",
+            "not in `checked`",
+            lambda t: _fixture_add_in_namespace(t, "extra.txt"),
+        ),
+        (
+            "S7 a file in an owned directory is ignored",
+            "",
+            lambda t: _fixture(t) and (t / "owned" / "deep.cpp").write_text("// mine\n", encoding="utf-8") or t,
+        ),
+        (
+            "S8 changed template text fails",
+            "template text changed",
+            lambda t: _fixture(t) and (t / "LICENSE").write_text("someone edited this\n", encoding="utf-8") or t,
+        ),
+        (
+            "S8 empty template_text fails",
+            "protected by nothing",
+            lambda t: _fixture_empty_template_text(t),
+        ),
+        (
             "S6 an undeclared patch file fails",
             "no tolerated entry names this patch",
             lambda t: _fixture(t) and (t / PROJECT / "patches").mkdir(parents=True, exist_ok=True)
@@ -301,6 +383,8 @@ def _fixture_nested(root: pathlib.Path):
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(local, encoding="utf-8")
 
+    (root / "LICENSE").write_text("licence text\n", encoding="utf-8")
+
     scratch = root / "_n"
     base = scratch / rel
     base.parent.mkdir(parents=True, exist_ok=True)
@@ -314,13 +398,36 @@ def _fixture_nested(root: pathlib.Path):
 
     doc = {
         "schema": 1,
-        "checked_upstream": "0.0.0",
-        "tolerated_budget": 1,
+        "scaffold": "0.0.0",
+        "tolerance_budget": 1,
         "tolerated": [{"path": rel, "patch": f"{PROJECT.as_posix()}/nested.patch",
                        "why": "w", "exit": "e"}],
-        "pinned": {rel: hashlib.sha256(upstream.encode()).hexdigest()},
+        "checked": {rel: hashlib.sha256(upstream.encode()).hexdigest()},
+        "owned_dirs": [],
+        "template_text": {"LICENSE": {"sha256": hashlib.sha256(b"licence text\n").hexdigest(),
+                                      "why": "pin"}},
     }
     (project / DATA).write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    return root
+
+
+def _fixture_add_in_namespace(root: pathlib.Path, name: str):
+    """A file that the template path list claims but `checked` does not mention."""
+    _fixture(root)
+    paths = root / PATHS_FILE
+    paths.write_text(paths.read_text(encoding="utf-8") + f"{name}\n", encoding="utf-8")
+    (root / name).write_text("added by a fork, never reviewed\n", encoding="utf-8")
+    return root
+
+
+def _fixture_empty_template_text(root: pathlib.Path):
+    """A manifest with no template_text: LICENSE and NOTICE would be unprotected."""
+    _fixture(root)
+    import json as _json
+    manifest = root / PROJECT / DATA
+    doc = _json.loads(manifest.read_text(encoding="utf-8"))
+    doc["template_text"] = {}
+    manifest.write_text(_json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
     return root
 
 
@@ -365,10 +472,10 @@ def main() -> int:
         if err:
             print(f"[scaffold] {err}")
             return 1
-        doc["pinned"] = dict(sorted(pins.items()))
+        doc["checked"] = dict(sorted(pins.items()))
         (root / PROJECT / DATA).write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n",
                                            encoding="utf-8")
-        print(f"[scaffold] pinned {len(pins)} template path(s); review the diff before committing")
+        print(f"[scaffold] checked {len(pins)} template path(s); review the diff before committing")
         return 0
 
     root = pathlib.Path(".").resolve()
@@ -381,9 +488,9 @@ def main() -> int:
 
     doc, _ = _load(root)
     print(
-        f"[scaffold] ok {len(doc.get('pinned') or {})} pinned path(s), "
+        f"[scaffold] ok {len(doc.get('checked') or {})} checked path(s), "
         f"{len(doc.get('tolerated') or [])} declared fork(s) "
-        f"of {doc.get('tolerated_budget')}"
+        f"of {doc.get('tolerance_budget')}"
     )
     return 0
 

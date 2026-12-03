@@ -70,7 +70,7 @@
       "from": "project",
       "status": "covered",
       "by": "scaffold_gate.py:S1-S5",
-      "what": "the template contract, owned here because the template's own checker cannot subtract a declared fork: compare_tree() reports every difference and check_tolerated() only appends, so one honest edit keeps that job red. S1/S2/S4 keep the tolerated list complete, fresh and within budget; S3 proves a fork is reproducible (reverse-applying its patch to the local copy must yield the upstream pin); S5 turns every undeclared template edit into a named failure against 74 pinned upstream hashes"
+      "what": "the template contract, owned here because the template's own checker cannot subtract a declared fork: compare_tree() reports every difference and check_tolerated() only appends, so one honest edit keeps that job red. S1/S2/S4 keep the tolerated list complete, fresh and within budget; S3 proves a fork is reproducible (reverse-applying its patch must yield the upstream pin); S5 turns every undeclared template edit into a named failure against 74 pinned hashes; S7 refuses a file added anywhere in the template namespace, which S5 cannot see by construction; S8 pins LICENSE and NOTICE, template text that sits outside the template's own checked surface and was protected by nothing but discipline"
     },
     {
       "id": "ci-policy",

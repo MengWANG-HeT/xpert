@@ -1,32 +1,31 @@
 {
-  "schema": 1,
   "_comment": [
     "The template contract, owned by this project because the template's own checker",
     "cannot subtract a declared fork: scaffold_check.compare_tree() reports every",
     "difference and check_tolerated() only appends to that list, so one honest edit",
     "keeps the job red forever. See workspace/QA-DIAGNOSIS.md I16.",
     "",
-    "`pinned` is the upstream v0.3.11 sha256 of every template-owned path. A path that",
-    "differs is drift unless `tolerated` declares it with a patch, a reason and an exit.",
-    "`scaffold_gate.py --pin` regenerates these hashes from a clean upstream checkout."
+    "`checked` is the upstream sha256 of every template-owned path at `scaffold`. A path",
+    "that differs is drift unless `tolerated` declares it with a patch, a reason and an",
+    "exit. `scaffold_gate.py --pin DIR` regenerates it from a clean upstream checkout so",
+    "the list is never hand-typed.",
+    "",
+    "`template_text` pins the files that came from the template but are outside its checked",
+    "surface -- LICENSE and NOTICE. Changing one is allowed; it means changing the pin here,",
+    "which is a decision that has to appear in a diff instead of happening quietly.",
+    "",
+    "`owned_dirs` are paths this project owns outright; they are never template surface.",
+    "The schema mirrors infinfer's so a template upgrade is one reviewable diff in both."
   ],
-  "checked_upstream": "0.3.11",
-  "tolerated_budget": 2,
-  "tolerated": [
-    {
-      "path": ".github/workflows/ci-orchestrator.yml",
-      "patch": ".github/project/patches/scaffold-check.patch",
-      "why": "the template's scaffold_check.py cannot subtract a declared fork: compare_tree() reports every difference and check_tolerated() only appends to that list, so the first honest template edit keeps this job red forever. This project's scaffold_gate.py honours tolerated entries and proves each fork reproducible from upstream plus its patch",
-      "exit": "when the template's checker subtracts tolerated entries (or metadata.scaffold moves to a release that does), delete this entry and the check it replaces"
-    },
-    {
-      "path": ".github/workflows/hetai-package-matrix.yml",
-      "patch": ".github/project/patches/plan-root.patch",
-      "why": "the template hardcodes the upstream author's home directory as HETAI_PLAN_ROOT, which is an identity leak and unrunnable anywhere else; the value must come from the vars.HETAI_PLAN_ROOT repository variable",
-      "exit": "when the template itself reads vars.HETAI_PLAN_ROOT"
-    }
+  "schema": 1,
+  "scaffold": "0.3.11",
+  "tolerance_budget": 2,
+  "owned_dirs": [
+    "include/",
+    "src/",
+    "workspace/"
   ],
-  "pinned": {
+  "checked": {
     ".devcontainer/Dockerfile": "3a0e0c883383c1641066b24b55e49bcaf8e262f2497a0078e12065a413a2d350",
     ".devcontainer/devcontainer.json": "e67e95778e034ee97c53b853d4581be9e4cb95ce2c03124972b21480c66d760c",
     ".github/misc/.checkov.yml": "ff9d84399876a7ccb5bc3bf7acd15dda2cc26cd4005e9196eabc8e928eb8f651",
@@ -101,5 +100,29 @@
     "docs/build.py": "8cab760f8a30b7edb354108c2b60fa24f8e3b4a3957f8d5b3e9e861cadffc12e",
     "test_package/CMakeLists.txt": "3493f8cca926b2b375e8ee4818397e41dd9d06adcec46b7fba9509ccc3111e92",
     "test_package/conanfile.py": "28ca75ff819233055d95334554904c6b1c6ea1eb0665d08ccece714aaac6bf39"
-  }
+  },
+  "template_text": {
+    "LICENSE": {
+      "sha256": "9cc3c7349df4f3ad5bb70c72b2164d451ce4fdbeb2aa7229acef2de49a7e0ee8",
+      "why": "the Apache-2.0 text as shipped by fcpp v0.3.11; pinning it here is how 'do not touch the template text' stops being policy only"
+    },
+    "NOTICE": {
+      "sha256": "f244c32ff71ea1724ce353da0a99075b01d3cb74db76a1bbe303f0bc433d747a",
+      "why": "the template's licence statement; third-party attribution belongs in a project-owned file, not here"
+    }
+  },
+  "tolerated": [
+    {
+      "path": ".github/workflows/ci-orchestrator.yml",
+      "patch": ".github/project/patches/scaffold-check.patch",
+      "why": "the template's scaffold_check.py cannot subtract a declared fork: compare_tree() reports every difference and check_tolerated() only appends to that list, so the first honest template edit keeps this job red forever. This project's scaffold_gate.py honours tolerated entries and proves each fork reproducible from upstream plus its patch",
+      "exit": "when the template's checker subtracts tolerated entries (or metadata.scaffold moves to a release that does), delete this entry and the check it replaces"
+    },
+    {
+      "path": ".github/workflows/hetai-package-matrix.yml",
+      "patch": ".github/project/patches/plan-root.patch",
+      "why": "the template hardcodes the upstream author's home directory as HETAI_PLAN_ROOT, which is an identity leak and unrunnable anywhere else; the value must come from the vars.HETAI_PLAN_ROOT repository variable",
+      "exit": "when the template itself reads vars.HETAI_PLAN_ROOT"
+    }
+  ]
 }
