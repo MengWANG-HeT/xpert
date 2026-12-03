@@ -16,6 +16,12 @@ absence a defect rather than an environment difference:
      point is that a missing artefact fails the build instead of printing a notice
   D6 a translated page is translated: no non-header fuzzy entry, and a .mo that serves
      exactly what its .po declares — compared by content, because git keeps no mtime
+  D8 a page carrying an unfilled placeholder is a template, not a page, and must be in
+     `exclude_patterns` — Sphinx reads every .rst under source/, so a template with
+     `<domain>` in it asks the compliance extension for a pack literally called "<domain>"
+     and raises. That build has been failing since the extension stopped degrading to a
+     notice (30b9773) and nobody saw it, because the docs job only runs on a `:book:` push
+     (I30)
 
 D5 is the rule that keeps this from silently reverting: re-adding `_degrade_note` and
 calling it from a directive would restore the false green, and the string check catches
@@ -171,6 +177,58 @@ def _stale_translations(root: pathlib.Path, doc: dict) -> list[str]:
                     f"which {rel} no longer says; regenerate the catalog and translate the new sentence"
                 )
     return problems
+
+
+# A placeholder is `<name>`. That shape is everywhere in this documentation and almost
+# never a template: ``Modal<Value>`` is C++ template syntax, ``<cmath>`` is a header, and a
+# toctree entry is `Title <target>`. Only two positions mean "fill this in": a directive
+# argument (`.. domain-banner:: <domain>`) and a section title. The first version of this
+# rule matched the raw shape and produced four false positives, which is how a gate gets
+# switched off instead of trusted.
+_PLACEHOLDER = re.compile(r"<([A-Za-z][A-Za-z0-9_ -]*)>")
+_DIRECTIVE_ARG = re.compile(r"^\s*\.\.\s+[\w-]+::\s+(.+)$")
+_UNDERLINE = re.compile(r"^([=\-~^\"'+*#`:._]{3,})\s*$")
+# `Modal values ``Modal<T>``` is a title whose only angle brackets are inside an inline
+# literal -- C++ template syntax quoted for the reader, not a slot to fill in.
+_INLINE_LITERAL = re.compile(r"``.+?``")
+
+
+def _placeholder_pages(root: pathlib.Path, doc: dict) -> list[str]:
+    """D8: an unfilled `<placeholder>` marks a template, and templates must not be built."""
+    failures: list[str] = []
+    conf = root / str(doc.get("conf") or "")
+    if not conf.is_file():
+        return [f"D8 {doc.get('conf')!r} is missing, so the build's exclusions cannot be read"]
+    text = conf.read_text(encoding="utf-8")
+    match = re.search(r"exclude_patterns\s*=\s*\[(.*?)\]", text, re.S)
+    # An empty list is legitimate: most trees have no template page. The per-page check below
+    # is what carries the rule, and it reads an absent list as "nothing is excluded".
+    excluded = set(re.findall(r"['\"]([^'\"]+)['\"]", match.group(1))) if match else set()
+
+    source = root / str(doc.get("source") or "")
+    for path in sorted(source.rglob("*.rst")):
+        rel = path.relative_to(source).as_posix()
+        lines = path.read_text(encoding="utf-8").splitlines()
+        hits: list[tuple[int, str]] = []
+        for index, line in enumerate(lines):
+            candidates: list[str] = []
+            directive = _DIRECTIVE_ARG.match(line)
+            if directive:
+                candidates.append(directive.group(1))
+            elif index + 1 < len(lines) and _UNDERLINE.match(lines[index + 1]) and line.strip():
+                candidates.append(line)
+            for candidate in candidates:
+                for found in _PLACEHOLDER.finditer(_INLINE_LITERAL.sub("", candidate)):
+                    hits.append((index + 1, found.group(0)))
+        if hits and rel not in excluded:
+            lineno, token = hits[0]
+            failures.append(
+                f"D8 {rel}:{lineno} carries the unfilled placeholder {token!r} in a directive "
+                f"argument or a title but is not in exclude_patterns; Sphinx reads every .rst "
+                f"under source/, so a template is built as a page and the build fails on "
+                f"whatever fills the placeholder"
+            )
+    return failures
 
 
 def check(root: pathlib.Path) -> list[str]:
@@ -341,6 +399,9 @@ def check(root: pathlib.Path) -> list[str]:
     # domains" long after the English had been corrected (I20).
     failures.extend(_stale_translations(root, doc))
 
+    # D8: a template is not a page.
+    failures.extend(_placeholder_pages(root, doc))
+
     return failures
 
 
@@ -361,7 +422,7 @@ def _mirror_root():
 
 
 def _fixture(root: pathlib.Path, *, mirror=True, standards=None, packs=None, provenance=None,
-             extension=None, sources=("src.hpp",)):
+             extension=None, sources=("src.hpp",), sphinx_pages=None, exclude=None):
     project = root / PROJECT
     project.mkdir(parents=True, exist_ok=True)
     (root / "src.hpp").write_text("// pack\n", encoding="utf-8")
@@ -384,6 +445,18 @@ def _fixture(root: pathlib.Path, *, mirror=True, standards=None, packs=None, pro
     ext = root / "ext.py"
     ext.write_text(extension if extension is not None else GOOD_EXT, encoding="utf-8")
 
+    sphinx = root / "sphinx"
+    sphinx.mkdir(parents=True, exist_ok=True)
+    (sphinx / "conf.py").write_text(
+        "exclude_patterns = [\n"
+        + "".join(f"    '{e}',\n" for e in (exclude or []))
+        + "]\n",
+        encoding="utf-8")
+    for rel, body in (sphinx_pages or {"index.rst": "Index\n=====\n"}).items():
+        path = sphinx / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(body, encoding="utf-8")
+
     (project / DATA).write_text(json.dumps({
         "schema": 1,
         "mirror": "mirror",
@@ -393,6 +466,8 @@ def _fixture(root: pathlib.Path, *, mirror=True, standards=None, packs=None, pro
         "extension": "ext.py",
         "industries": ["appliance", "industrial"],
         "packs": ["p"] if (packs is None or packs) else [],
+        "source": "sphinx",
+        "conf": "sphinx/conf.py",
     }, indent=2), encoding="utf-8")
     return root
 
@@ -603,6 +678,55 @@ def selftest() -> int:
             "D7 an entry with no reference is not compared",
             "",
             lambda t: _fixture_locale(t, po_body=HEADER + '\nmsgid "Hello"\nmsgstr "x"\n', source="nothing\n"),
+        ),
+        (
+            "D8 a template page that is not excluded fails",
+            "carries the unfilled placeholder",
+            lambda t: _fixture(
+                t,
+                sphinx_pages={
+                    "index.rst": "Index\n=====\n",
+                    "tpl.rst": "<Title>: an example\n====================\n",
+                },
+            ),
+        ),
+        (
+            "D8 the same page excluded from the build passes",
+            "",
+            lambda t: _fixture(
+                t,
+                sphinx_pages={
+                    "index.rst": "Index\n=====\n",
+                    "tpl.rst": "<Title>: an example\n====================\n",
+                },
+                exclude=["tpl.rst"],
+            ),
+        ),
+        (
+            "D8 an inline literal in a title is not a placeholder",
+            "",
+            lambda t: _fixture(
+                t,
+                sphinx_pages={
+                    "index.rst": "Index\n=====\n",
+                    "x.rst": "Modal values ``Modal<T>``\n------------------------\n",
+                },
+            ),
+        ),
+        (
+            "D8 C++ template syntax and toctree entries are not placeholders",
+            "",
+            lambda t: _fixture(
+                t,
+                sphinx_pages={
+                    "index.rst": (
+                        "Index\n=====\n\n"
+                        ".. toctree::\n\n   Fidelity levels <fidelity>\n\n"
+                        "Fields map a name to a ``Modal<Value>``.\n"
+                    ),
+                    "hdr.rst": "It no longer includes ``<cmath>``.\n",
+                },
+            ),
         ),
         (
             "D5 a restored degradation path fails",

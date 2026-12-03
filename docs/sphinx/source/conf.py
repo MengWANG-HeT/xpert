@@ -58,7 +58,17 @@ extensions = [
     '_ext.compliance',
 ]
 templates_path = ['_templates']
-exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
+exclude_patterns = [
+    '_build', 'Thumbs.db', '.DS_Store',
+    # A template is not a page. `examples/_domain_template.rst` carries `<domain>` and
+    # `<Title>` placeholders for authors to fill in, so rendering it asks the compliance
+    # extension for a pack literal called "<domain>" and raises MissingMirror -- the docs
+    # build has been failing on exactly that since the extension stopped degrading to a
+    # notice (30b9773), and nobody saw it because the docs job only runs on a `:book:`
+    # push (I30). `docsurface_gate` D8 now requires any page with an unfilled placeholder
+    # to appear here, so the template cannot silently become buildable again.
+    'examples/_domain_template.rst',
+]
 
 # internationalization configuration
 languages = [lang_tag_map.get(_) for _ in _metadata.get('doc_languages')]
