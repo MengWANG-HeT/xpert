@@ -1,0 +1,51 @@
+{
+  "_comment": [
+    "A benchmark is a claim about how long something takes, so the two things that must be true",
+    "are: a failed case fails the run, and a failed case publishes no number.",
+    "",
+    "Neither held. `bench_run_all` reused `status` as its loop variable and returned it, so the",
+    "exit status was whatever the LAST case reported; and `__print_result` was called outside the",
+    "success branch, so a case that returned false still printed `RESULT|<case>|<ns/call>` -- a",
+    "machine-readable performance value for work the case did not do. Measured, not read:",
+    "",
+    "    CASE_ERROR| rule_pipeline_1 [0 / 100]",
+    "    RESULT|rule_pipeline_1|10000",
+    "    PROCESS EXIT=0",
+    "",
+    "The order matters and is why this was invisible: with the aggregate missing, a run whose last",
+    "case passed was green no matter how many earlier cases failed. A CI step that ran the bench",
+    "and checked `$?` would have passed.",
+    "",
+    "`runner` is what B3 compiles: the real core plus a stubbed host, with case 0 forced to fail.",
+    "An exit code cannot be read out of source, so the only honest rule is to run it. When no C",
+    "toolchain is present the gate prints how many behavioural checks it could not run instead of",
+    "returning a green tick.",
+    "",
+    "`documented_in` holds the pages that state what a non-zero exit means. A reader who parses",
+    "the log needs to know that a missing RESULT is a failure and not a truncated capture (B4)."
+  ],
+  "schema": 1,
+  "core": "benchmark/core/het_bench_core.c",
+  "harness_header": "benchmark/core/het_bench_core.h",
+  "runner": {
+    "include_dirs": ["benchmark", "include"],
+    "cc": "cc",
+    "cxx": "c++",
+    "c_flags": ["-std=c11", "-O0"],
+    "fake_failure": {
+      "from": "status = pCase->run(pCase->ctx);",
+      "to": "status = (i == 0U) ? 0U : pCase->run(pCase->ctx);"
+    }
+  },
+  "rules": {
+    "aggregate_symbol": "all_passed",
+    "failed_print": "CASE_ERROR| ",
+    "result_print": "__print_result"
+  },
+  "documented_in": [
+    {
+      "file": "benchmark/README.md",
+      "must_contain": ["退出码", "用例失败时不输出"]
+    }
+  ]
+}

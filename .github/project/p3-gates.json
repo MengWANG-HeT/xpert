@@ -152,9 +152,9 @@
     {
       "id": "bench",
       "from": "project",
-      "status": "deferred",
-      "why": "benchmark harness exists but its exit-code contract (CASE_ERROR must be non-zero) is not enforced",
-      "trigger": "when bench_gate.py lands (Round 2), it seeds exit_code=broken and later flips it so CASE_ERROR turns the run red"
+      "status": "covered",
+      "by": "bench_gate.py:B1-B4",
+      "what": "a benchmark exists to make a claim about time, so the two things that must hold are that a failed case fails the run and that a failed case publishes no number. Neither held, and both were measured rather than read: `bench_run_all()` reused `status` as its loop variable and returned it, so the exit code was whatever the LAST case reported, and `__print_result()` was called outside the success branch, so a case that returned 0 still printed `RESULT|<case>|<ns/call>`. With case 0 forced to fail the unmodified core printed `CASE_ERROR| failing_first [0 / 100]`, `RESULT|failing_first|1000000` and exited 0, so a CI step checking `$?` stayed green over a broken benchmark. B1 requires the returned symbol to be assigned under an `if (!<status>)` guard and refuses the symbol that carries the per-case result, because `return all_passed` and `return status` are one character of intent apart and only the guard proves which one is meant; B2 requires the RESULT print to sit inside a block guarded by the symbol the case assigned, so a number cannot outlive the case that produced it; B3 compiles the core against a two-case probe -- one failing, one passing -- and reads the process exit code and the log, because an exit code cannot be read out of source, and it also refuses a probe that never reported a failure, since that probe proves nothing and would hand out a green tick; B4 requires `benchmark/README.md` to state both the non-zero exit and the withheld RESULT, because a reader who sees a missing `RESULT` line must be able to tell a failed measurement from a truncated capture"
     },
     {
       "id": "waiver",
