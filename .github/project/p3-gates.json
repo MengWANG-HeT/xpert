@@ -173,9 +173,9 @@
     {
       "id": "budget",
       "from": "project",
-      "status": "deferred",
-      "why": "section 8.5 targets (100us, 16KB RAM) are prose in the plan, not a target/measured table; no budget.json",
-      "trigger": "when budget.json + budget_gate.py land (Round 3), targets are seeded evidence=none and measured only when a test/KAT resolves"
+      "status": "covered",
+      "by": "budget_gate.py:V1-V7",
+      "what": "a target and a measurement are different facts, and must look different. `100 us per decision` and `16 KiB static RAM` are acceptance limits from the plan; nobody has measured either, and the risk is not that the numbers are wrong but that they are quotable -- one column turns 'must fit in 100 us' into 'runs in 100 us' in two hops. So the table keeps them apart by construction: `target` is what the design may spend, `measured` stays null and `evidence` stays `none` until a board reports. Each line is pinned to three independent things, because a table pinned to one agrees only with itself -- V4 requires `target_from` to resolve to a file that still contains the anchor, V5 requires the instrument to be a heavy check already declared in toolchains.json and of kind `hardware` when a reading exists, and V7 requires either a test that would fail on an overrun or an exit. V2 refuses a measured value without its board, commit and workload, because a number that does not say what produced it is not reproducible; V3 refuses evidence=none without a reason, because not having measured is a claim that can be wrong; and V6 is the rule the file exists for: a document that states an unmeasured budget number may not dress it in a measurement verb, and must call it a limit. The run prints how many lines nothing enforces, which is 3 of 3 today -- the honest state, and a silent run would read as coverage"
     }
   ],
   "plan_coverage": {

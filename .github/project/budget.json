@@ -1,0 +1,105 @@
+{
+  "_comment": [
+    "Every number this project is judged against, split into what it wants and what it has.",
+    "",
+    "The distinction is the whole point. `100 us per decision` and `16 KiB static RAM` are",
+    "acceptance limits from the plan -- they describe the budget the rule path must fit in,",
+    "not a measurement of it. Recording them as a single number is how a target becomes a",
+    "claim: somebody reads 100 us, then writes 'runs in 100 us', then a page says the",
+    "library is fast. `measured` stays null and `evidence` stays 'none' until a board",
+    "actually reports, and the gate refuses the sentence that crosses the line.",
+    "",
+    "Each line is pinned to three independent things, because a table pinned to one is a",
+    "table that agrees with itself:",
+    "  target_from      where the number came from, resolved against the file and anchor",
+    "  instrument       the declared heavy check that would measure it (toolchains.json)",
+    "  enforced_by      the assertion that would fail if the measurement exceeded the budget",
+    "",
+    "`enforced_by` may be null, and today it is null everywhere: no assertion compares a",
+    "reading against a budget while no reading exists. The gate prints that count rather",
+    "than treating it as covered, and each null carries an exit.",
+    "",
+    "`measured` entries additionally need board, instrument, commit and a workload",
+    "description, because a number without the conditions that produced it is not",
+    "reproducible and therefore not evidence."
+  ],
+  "schema": 1,
+  "kinds": {
+    "time": "wall-clock cost per operation",
+    "ram": "static RAM, the .data + .bss a linker reports",
+    "rom": "flash text, the .text a linker reports",
+    "heap": "peak heap bytes at runtime"
+  },
+  "target_markers": [
+    "acceptance",
+    "target",
+    "budget",
+    "limit",
+    "plan",
+    "pending",
+    "must fit",
+    "to be measured"
+  ],
+  "measured_markers": [
+    "测量得",
+    "实测",
+    "we measured",
+    "was measured",
+    "measures in",
+    "measured at",
+    "benchmark shows",
+    "reports under"
+  ],
+  "entries": [
+    {
+      "id": "rule-decide-latency",
+      "kind": "time",
+      "subject": "one rule-engine decide() call on the target",
+      "target": {"value": 100, "unit": "us", "per": "decision"},
+      "stretch": {"value": 50, "unit": "us", "per": "decision"},
+      "target_from": {
+        "file": "docs/sphinx/source/framework/mcu-soc.rst",
+        "anchor": "at most 100 µs per"
+      },
+      "instrument": "board-bench",
+      "enforced_by": null,
+      "enforced_by_exit": "when a board-bench run produces a per-decision figure, the assertion that compares it against this budget lands in the same change",
+      "measured": null,
+      "evidence": "none",
+      "why_measured_is_null": "board-bench has never produced a per-decision figure on silicon; QEMU numbers describe QEMU, and claim_gate C3 forbids quoting them as measurements"
+    },
+    {
+      "id": "rule-static-ram",
+      "kind": "ram",
+      "subject": "rule-engine static RAM (.data + .bss) in a target image",
+      "target": {"value": 16, "unit": "KiB"},
+      "stretch": {"value": 8, "unit": "KiB"},
+      "target_from": {
+        "file": "docs/sphinx/source/framework/mcu-soc.rst",
+        "anchor": "16 KiB static RAM"
+      },
+      "instrument": "board-bench",
+      "enforced_by": null,
+      "enforced_by_exit": "when a target build reports its sections, the size assertion lands beside this entry",
+      "measured": null,
+      "evidence": "none",
+      "why_measured_is_null": "no target link has been done with a section report captured; the QEMU images are simulator builds and their sections are not the target's"
+    },
+    {
+      "id": "rule-path-heap",
+      "kind": "heap",
+      "subject": "heap bytes allocated by the rule path during one decide()",
+      "target": {"value": 0, "unit": "bytes"},
+      "target_from": {
+        "file": "docs/sphinx/source/framework/mcu-soc.rst",
+        "anchor": "no heap"
+      },
+      "instrument": "board-bench",
+      "enforced_by": null,
+      "enforced_by_exit": "the Q5 zero-allocation check proves this at the symbol level on the host; a target-side enforcement follows the first board instrumentation",
+      "measured": null,
+      "evidence": "none",
+      "why_measured_is_null": "zero is asserted structurally (no allocator symbols reachable from a rule-only TU), not observed on a target, and those are different claims"
+    }
+  ]
+}
