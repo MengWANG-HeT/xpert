@@ -1,7 +1,7 @@
 {
   "source_sha256": {
     "include/xpert/examples/dryer.hpp": "e0eaaef91a7e8d1b6c9af75a11ce4a55faec3d3422cd6ff52df998bd97c49ab4",
-    "include/xpert/examples/washing_machine/rule_pack.hpp": "ec34b66577adc1e1f0860c4361f346116139bee7d3ece186faf467afb7f7e48a",
+    "include/xpert/examples/washing_machine/rule_pack.hpp": "d68b251068531ea10c038eb537d1f0b42f89bd1208c103d92213c1e6e0f026c5",
     "include/xpert/pack/manifest.hpp": "bbf72daa3bb8f14388a75e5ccf4b4ac2721ae4717e512782cebcf44ac2bbc437"
   }
 }

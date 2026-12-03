@@ -90,7 +90,7 @@ implementations:
 
 .. code-block:: cpp
 
-   decide(obs)        -> Decision
+   decide(obs)        -> Expected<Decision>
    adapt(feedback)    -> void          // no-op for the rule engine
    export_state()     -> StateBlob
    import_state(blob) -> void
@@ -99,6 +99,19 @@ implementations:
 C++17 has no concepts, so the detection idiom (``is_expert_system_v``) can be
 used to check that shape. ``RuleEngine`` implements it; the current Bayesian
 implementation exposes separate model and inference functions instead.
+
+``decide`` returns ``Expected<Decision>`` because a decision can fail, and the
+two kinds of "no answer" must stay distinguishable:
+
+* **Transport failure** — the observation cannot be parsed, or the domain's
+  output does not fit the engine buffer. Nothing was decided; the caller gets
+  an ``xpert_err_t``. A pack that cannot fit its answer returns the error
+  instead of truncating, because a short answer and a complete one look the
+  same to a caller.
+* **Domain answer** — ``SuggestSplit``, ``ReloadReweigh`` and the like are
+  *results*, not errors. They travel inside ``Decision`` with their own
+  ``origin`` and ``certainty``. An empty ``Decision`` is a legitimate success:
+  it means this domain has nothing to say, which is not the same as failing.
 
 Error channel and state snapshot
 --------------------------------

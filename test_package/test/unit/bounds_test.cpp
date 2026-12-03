@@ -12,6 +12,7 @@
 
 #include <gtest/gtest.h>
 
+#include <array>
 #include <cstddef>
 #include <string>
 #include <vector>
@@ -187,8 +188,8 @@ TEST(Bounds, WashingEvaluateRefusesAHandBuiltOversizedRequest) {
 
 namespace {
 
-/// A pack that writes one field but *reports* a hundred: the engine must not turn that
-/// into a span that reads past its buffer.
+/// A pack that writes one field but *reports* a hundred. The engine must refuse the count
+/// rather than clamp it: clamping would hand back a three-field answer that looks complete.
 struct OverreportingPack {
     struct Vocabulary {};
     struct Derivation {};
@@ -202,7 +203,7 @@ struct OverreportingPack {
 
     static Result evaluate(int) { return Result{}; }
 
-    static std::size_t write_decision(const Result&, const etl::span<xpert::FieldValue>& out) {
+    static xpert::Expected<std::size_t> write_decision(const Result&, const etl::span<xpert::FieldValue>& out) {
         if (!out.empty()) {
             out[0] = xpert::FieldValue{};
         }
@@ -212,12 +213,135 @@ struct OverreportingPack {
     static xpert::PackManifest manifest() { return xpert::PackManifest{}; }
 };
 
+/// A pack that honours the contract: it says it cannot fit the answer instead of truncating.
+struct RefusingPack {
+    struct Vocabulary {};
+    struct Derivation {};
+    struct Policy {};
+    struct ThresholdRoles {};
+    struct Messages {};
+
+    struct Result {};
+
+    static xpert::Expected<int> parse(const xpert::Observation&) { return 0; }
+
+    static Result evaluate(int) { return Result{}; }
+
+    static xpert::Expected<std::size_t> write_decision(const Result&, const etl::span<xpert::FieldValue>&) {
+        return xpert::fail(XPERT_ERR_RANGE);
+    }
+
+    static xpert::PackManifest manifest() { return xpert::PackManifest{}; }
+};
+
+/// A pack whose observation cannot be parsed: the engine must pass the code through, not
+/// answer with an empty decision the caller cannot tell apart from "this domain has nothing".
+struct RefusingParsePack {
+    struct Vocabulary {};
+    struct Derivation {};
+    struct Policy {};
+    struct ThresholdRoles {};
+    struct Messages {};
+
+    struct Result {};
+
+    static xpert::Expected<int> parse(const xpert::Observation&) { return xpert::fail(XPERT_ERR_STATE); }
+
+    static Result evaluate(int) { return Result{}; }
+
+    static xpert::Expected<std::size_t> write_decision(const Result&, const etl::span<xpert::FieldValue>&) {
+        return 0;
+    }
+
+    static xpert::PackManifest manifest() { return xpert::PackManifest{}; }
+};
+
+/// A pack that legitimately has nothing to say: success with zero fields, which is not a
+/// failure and must not be reported as one.
+struct EmptyDecisionPack {
+    struct Vocabulary {};
+    struct Derivation {};
+    struct Policy {};
+    struct ThresholdRoles {};
+    struct Messages {};
+
+    struct Result {};
+
+    static xpert::Expected<int> parse(const xpert::Observation&) { return 0; }
+
+    static Result evaluate(int) { return Result{}; }
+
+    static xpert::Expected<std::size_t> write_decision(const Result&, const etl::span<xpert::FieldValue>&) {
+        return 0;
+    }
+
+    static xpert::PackManifest manifest() { return xpert::PackManifest{}; }
+};
+
 } // namespace
 
-TEST(Bounds, RuleEngineNeverReturnsASpanLongerThanItsBuffer) {
+TEST(Bounds, RuleEngineRefusesAPackThatOverreportsItsFieldCount) {
     xpert::rule::RuleEngine<OverreportingPack> engine;
-    const xpert::Decision d = engine.decide(xpert::Observation{});
+    const auto d = engine.decide(xpert::Observation{});
 
-    EXPECT_EQ(d.fields.size(), xpert::rule::kMaxOutputFields)
-        << "a pack that reports more fields than the buffer holds must be capped, not trusted";
+    ASSERT_FALSE(d.has_value()) << "a pack reporting more fields than the buffer holds must be refused";
+    EXPECT_EQ(d.error(), XPERT_ERR_RANGE);
+}
+
+TEST(Bounds, RuleEnginePassesThroughAPacksOwnRefusal) {
+    xpert::rule::RuleEngine<RefusingPack> engine;
+    const auto d = engine.decide(xpert::Observation{});
+
+    ASSERT_FALSE(d.has_value()) << "a pack that cannot fit its answer must not be turned into a short one";
+    EXPECT_EQ(d.error(), XPERT_ERR_RANGE);
+}
+
+TEST(Bounds, RuleEnginePassesThroughAParseFailure) {
+    xpert::rule::RuleEngine<RefusingParsePack> engine;
+    const auto d = engine.decide(xpert::Observation{});
+
+    ASSERT_FALSE(d.has_value()) << "an unparsable observation is a failure, not an empty decision";
+    EXPECT_EQ(d.error(), XPERT_ERR_STATE) << "the pack's own code must survive the engine";
+}
+
+TEST(Bounds, RuleEngineAcceptsAEmptyDecisionAsSuccess) {
+    xpert::rule::RuleEngine<EmptyDecisionPack> engine;
+    const auto d = engine.decide(xpert::Observation{});
+
+    ASSERT_TRUE(d.has_value()) << "zero fields is a legitimate answer, not an error";
+    EXPECT_TRUE(d.value().fields.empty());
+}
+
+TEST(Bounds, RuleEngineRefusesWhenTheOutputBufferCannotHoldTheStatusField) {
+    using xpert::examples::washing_machine::Status;
+    using xpert::examples::washing_machine::WashResult;
+    using xpert::examples::washing_machine::WashingRulePack;
+
+    WashResult r;
+    r.status = Status::Recommendable;
+
+    // I-3, inside the pack: an empty span is refused *before* anything is written.
+    const std::array<xpert::FieldValue, 0> none{};
+    const auto written = WashingRulePack::write_decision(
+        r, etl::span<xpert::FieldValue>(const_cast<xpert::FieldValue*>(none.data()), none.size()));
+
+    ASSERT_FALSE(written.has_value()) << "a span that cannot hold the status field must be refused";
+    EXPECT_EQ(written.error(), XPERT_ERR_RANGE);
+}
+
+TEST(Bounds, WashingRulePackWritesTheStatusFieldWhenThereIsRoom) {
+    using xpert::examples::washing_machine::Status;
+    using xpert::examples::washing_machine::WashResult;
+    using xpert::examples::washing_machine::WashingRulePack;
+
+    WashResult r;
+    r.status = Status::Recommendable;
+
+    std::array<xpert::FieldValue, xpert::rule::kMaxOutputFields> buffer{};
+    const auto written = WashingRulePack::write_decision(
+        r, etl::span<xpert::FieldValue>(buffer.data(), buffer.size()));
+
+    ASSERT_TRUE(written.has_value());
+    EXPECT_EQ(written.value(), 1u);
+    EXPECT_EQ(buffer[0].field, "recommendation_status");
 }

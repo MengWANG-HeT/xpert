@@ -28,7 +28,7 @@ struct MinimalRulePack {
 
     static xpert::Expected<int> parse(const xpert::Observation&) { return 0; }
     static int evaluate(int) { return 0; }
-    static std::size_t write_decision(int, etl::span<xpert::FieldValue>) { return 0; }
+    static xpert::Expected<std::size_t> write_decision(int, etl::span<xpert::FieldValue>) { return 0; }
     static xpert::PackManifest manifest() { return xpert::PackManifest{}; }
 };
 

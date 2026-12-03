@@ -736,12 +736,19 @@ struct WashingRulePack {
         return req;
     }
 
-    static std::size_t write_decision(const WashResult& r, const etl::span<FieldValue>& out) {
-        std::size_t n = 0;
-        if (n < out.size()) {
-            out[n++] = make_status_field(r);
+    /**
+     * @brief 把域结果写成输出词表字段；装不下时返回 `XPERT_ERR_RANGE`。
+     *
+     * 先查后写（I-3）：第 `out.size() + 1` 个字段不是"丢弃后照常返回"，而是失败——
+     * 越界写在检查之前发生的话，检查就只是事后记账。
+     */
+    static Expected<std::size_t> write_decision(const WashResult& r, const etl::span<FieldValue>& out) {
+        const std::size_t needed = 1; // status 字段
+        if (out.size() < needed) {
+            return fail(XPERT_ERR_RANGE);
         }
-        return n;
+        out[0] = make_status_field(r);
+        return needed;
     }
 
     // 标准 / 阈值 / 能力 / 溯源（单一事实源，§7.5.5）；均为静态字面量。

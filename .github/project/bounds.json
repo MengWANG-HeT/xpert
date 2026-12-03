@@ -108,9 +108,21 @@
         "form": "constant"
       },
       "writer": "include/xpert/engine/rule/rule.hpp",
-      "state": "defective",
-      "why": "RuleEngine::decide now caps the reported count at kMaxOutputFields, so the span it returns can no longer read past buffer_ -- but the excess is dropped silently, and Decision carries no error channel to say so; truncation is not rejection; a test proves the cap (Bounds.RuleEngineNeverReturnsASpanLongerThanItsBuffer), so what remains unproven is the rejection, not the bound",
-      "trigger": "when Decision can report a failure (an error channel, or decide returning Expected<Decision>) so a pack that overflows the output buffer is refused rather than truncated"
+      "state": "guarded",
+      "guard": {
+        "file": "include/xpert/engine/rule/rule.hpp",
+        "must_contain": [
+          "if (!written.has_value()) {",
+          "if (n > buffer_.size()) {",
+          "return fail(XPERT_ERR_RANGE);"
+        ]
+      },
+      "test": {
+        "file": "test_package/test/unit/bounds_test.cpp",
+        "must_contain": [
+          "kMaxOutputFields"
+        ]
+      }
     },
     {
       "id": "load-items",
