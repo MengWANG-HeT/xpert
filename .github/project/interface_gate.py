@@ -40,7 +40,19 @@ CONFIG = "interfaces.json"
 TYPE = re.compile(r"^\s*(?:using\s+)?(?P<name>\w+)\s*=\s*TypeList<(?P<members>[^;]*)>", re.M)
 VOID_T = re.compile(r"struct\s+(?P<trait>\w+)\s*<\s*Pack\s*,\s*std::void_t<(?P<body>.*?)>>", re.S)
 SHAPE_MEMBER = re.compile(r"Pack::(\w+)")
-PROBE = re.compile(r"is_expert_system_v\s*<\s*(?P<type>[\w:]+)\s*>")
+# A negated assertion is how the split is *documented*: `!is_expert_system_v<DryerBayesPack>`
+# is the compiler-checked statement that this pack is not an ExpertSystem. Only a positive
+# assertion can claim the trait, so only a positive one is a V4 violation.
+# The negation binds to the whole qualified name, so `!xpert::is_expert_system_v<...>` is a
+# negated assertion just as much as `!is_expert_system_v<...>` is.
+# Negation arrives in two spellings: a leading `!` in a static_assert, and a gtest
+# EXPECT_FALSE/ASSERT_FALSE wrapper. Both assert the pack does *not* satisfy the trait,
+# which is how the split is documented; treating the second as a claim was a false
+# positive that only showed up when a real test file started using it.
+PROBE = re.compile(
+    r"(?P<neg>!|\b(?:EXPECT|ASSERT)_FALSE\s*\(\s*)?\s*(?:\w+::)*is_expert_system_v\s*<\s*"
+    r"(?P<type>[\w:]+)\s*>"
+)
 
 
 def _load(root: pathlib.Path):
@@ -91,6 +103,8 @@ def _probes(root: pathlib.Path, scopes) -> list[tuple[str, str]]:
             except OSError:
                 continue
             for match in PROBE.finditer(text):
+                if match.group("neg"):
+                    continue  # documents the split, does not claim the trait
                 found.append((path.relative_to(root).as_posix(), match.group("type")))
     return found
 
@@ -400,6 +414,34 @@ def selftest() -> int:
                 files={
                     **FILES,
                     "test_package/test/unit/probe_test.cpp": "static_assert(xpert::is_expert_system_v<xpert::DryerBayesPack>);\n",
+                },
+            ),
+        ),
+        (
+            "V4 a negated assertion documents the split and is allowed",
+            "",
+            lambda t: _fixture(
+                t,
+                files={
+                    **FILES,
+                    "test_package/test/unit/probe_test.cpp":
+                        "static_assert(!xpert::is_expert_system_v<xpert::DryerBayesPack>);\n"
+                        "static_assert(xpert::is_expert_system_v<FullSystem>);\n",
+                },
+            ),
+        ),
+        (
+            "V4 EXPECT_FALSE is a negation, not a claim",
+            "",
+            lambda t: _fixture(
+                t,
+                files={
+                    **FILES,
+                    "test_package/test/unit/probe_test.cpp":
+                        "TEST(X, Y) {\n"
+                        "    EXPECT_FALSE(xpert::is_expert_system_v<xpert::DryerBayesPack>);\n"
+                        "    ASSERT_FALSE(xpert::is_expert_system_v<xpert::DryerBayesPack>);\n"
+                        "}\n",
                 },
             ),
         ),

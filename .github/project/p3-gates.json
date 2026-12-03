@@ -83,8 +83,8 @@
       "id": "gaps",
       "from": "project",
       "status": "covered",
-      "by": "gaps_gate.py:G1-G2",
-      "what": "the ledger is a claim about what was proved and what was not: every G-<n> cited on include/ and src/ must have a row with six cells and a declared status (G1), and a row without an explicit 'not proved' cell or with an unknown status is red (G2). When the gitignored ledger is absent the gate prints how many citations went unchecked instead of returning a green tick"
+      "by": "gaps_gate.py:G1-G3",
+      "what": "the ledger is a claim about what was proved and what was not: every G-<n> cited on include/ and src/ must have a row with six cells and a declared status (G1), and a row without an explicit 'not proved' cell or with an unknown status is red (G2). When the gitignored ledger is absent the gate prints how many citations went unchecked instead of returning a green tick; G3 reads the ledger's own cross-references: a row that defers part of its claim with '见 IX' must name a row that exists (G3a -- a renamed or mistyped target was an excuse nobody could follow up on) and must not defer to one that has since been closed (G3b, because an excuse that outlives its target is read as still-open work). What G3 cannot catch is a sentence that went false without its reference dying -- I19 said '.po and source are still unchecked' after D7 started checking them, and that was found by reading, not by a rule"
     },
     {
       "id": "scope",

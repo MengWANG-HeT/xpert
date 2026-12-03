@@ -7,6 +7,9 @@ clean checkout has no copy of it. Two rules follow:
 
   G1  every `G-<n>` cited on the tracked surface must have a row in the ledger
   G2  the ledger's rows must be well formed (a status, and an explicit "not proved")
+  G3  a row that defers part of its claim to another row names a row that exists (G3a), and
+      does not defer to one that has since been closed (G3b) -- an excuse that outlives its
+      target is worse than no excuse, because it is read as still-open work
 
 And the rule that keeps this from rotting into a green tick: when the ledger is absent,
 print the reason and **the number of citations that went unchecked**, then return 0.
@@ -27,6 +30,10 @@ LEDGER = pathlib.Path("workspace") / "qa" / "gaps.md"
 PROJECT = pathlib.Path(".github") / "project"
 CONFIG = "gaps.json"
 CITATION = re.compile(r"\bG([0-9]{1,2})\b")
+# A row may defer part of its claim to another row ("见 I20"). Those deferrals were never
+# validated: the only citation check looked at code scopes and only knew `G<n>`, so a renamed
+# or mistyped target read as an excuse nobody could follow up on.
+DEFERRAL = re.compile(r"见\s*((?:G|I)[0-9]{1,2})\b")
 ROW = re.compile(r"^\|\s*(G[0-9]{1,2}|I[0-9]{1,2})\s*\|")
 
 STATUSES = ("已完成", "部分完成", "未完成", "待修", "已登记债务")
@@ -114,6 +121,25 @@ def check(root: pathlib.Path) -> tuple[list[str], str | None]:
             failures.append(f"G2 {rid}: has no 'not proved' cell")
         if cells[-1] not in allowed:
             failures.append(f"G2 {rid}: status {cells[-1]!r} is not one of {sorted(allowed)}")
+
+    # G3: the ledger's own cross-references. "见 I20" is a deferral, and nothing read it.
+    for rid, row in sorted(ledger.items()):
+        cells = row["cells"]
+        if len(cells) < 4:
+            continue
+        not_proved = cells[3]
+        for ref in DEFERRAL.findall(not_proved):
+            target = ledger.get(ref)
+            if target is None:
+                failures.append(
+                    f"G3a {rid}: defers to {ref}, which is not a row in {LEDGER.as_posix()}; "
+                    "a renamed or mistyped target is an excuse nobody can follow"
+                )
+            elif target["status"] == "已完成":
+                failures.append(
+                    f"G3b {rid}: still defers to {ref} for something unproved, but {ref} is 已完成; "
+                    "the excuse outlived the work it was waiting for"
+                )
 
     # G1: a citation resolves, or it is a dangling label.
     if cite_err:
@@ -213,6 +239,38 @@ def selftest() -> int:
             ),
         ),
         (
+            "G3a a deferral to a row that does not exist fails",
+            "is not a row in",
+            lambda t: _fixture(
+                t,
+                ledger="| id | 断言 | 证明了什么 | **没证什么** | 证据 | 状态 |\n"
+                "|---|---|---|---|---|---|\n"
+                "| G1 | x | y | 另一半**见 I99** | z | 部分完成 |\n",
+            ),
+        ),
+        (
+            "G3b a deferral to a closed row fails",
+            "the excuse outlived the work",
+            lambda t: _fixture(
+                t,
+                ledger="| id | 断言 | 证明了什么 | **没证什么** | 证据 | 状态 |\n"
+                "|---|---|---|---|---|---|\n"
+                "| G1 | x | y | 另一半**见 I2** | z | 部分完成 |\n"
+                "| I2 | a | b | c | d | 已完成 |\n",
+            ),
+        ),
+        (
+            "G3 a deferral to an open row passes",
+            "",
+            lambda t: _fixture(
+                t,
+                ledger="| id | 断言 | 证明了什么 | **没证什么** | 证据 | 状态 |\n"
+                "|---|---|---|---|---|---|\n"
+                "| G1 | x | y | 另一半**见 I2** | z | 部分完成 |\n"
+                "| I2 | a | b | c | d | 部分完成 |\n",
+            ),
+        ),
+        (
             "absent ledger skips with a count",
             "SKIP",
             lambda t: _fixture(t, ledger=None, files={"include/a.hpp": "// G1 G2 G3\n"}),
@@ -240,10 +298,25 @@ def main() -> int:
 
     ledger = rows(root)
     statuses = {}
+    blocked = {}
     for row in ledger.values():
         statuses[row["status"]] = statuses.get(row["status"], 0) + 1
+        # A row that says what blocks it can be planned around; one that just says "not done"
+        # cannot. This is a tally, not a rule -- there is no defensible threshold for "too many".
+        #
+        # The marker has to be bolded at the start of the cell. Matching it anywhere would have
+        # counted G10, whose prose happens to contain "未做过全仓 TODO 扫描" -- and a tally that
+        # counts accidents is worse than no tally, because it reads as a classification.
+        if row["status"] != "已完成" and len(row["cells"]) > 3:
+            for tag in ("环境阻塞", "需授权", "未做"):
+                if row["cells"][3].startswith(f"**{tag}**"):
+                    blocked[tag] = blocked.get(tag, 0) + 1
+                    break
     summary = ", ".join(f"{k}={v}" for k, v in sorted(statuses.items()))
     print(f"[gaps] ok {len(ledger)} row(s): {summary}")
+    if blocked:
+        detail = ", ".join(f"{k}={v}" for k, v in sorted(blocked.items()))
+        print(f"[gaps] open row(s) that name their blocker: {detail}")
     return 0
 
 
