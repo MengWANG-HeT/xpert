@@ -1,0 +1,78 @@
+{
+  "_comment": [
+    "Q6 of the contract: the 'dual engines, one interface' story is either true or the",
+    "split is written down. It was neither -- README said the rule packs implement the",
+    "full ExpertSystem interface, and no pack does: `decide`/`adapt`/`export_state`/",
+    "`import_state` live on `rule::RuleEngine<RulePack>`, which is an engine, while the",
+    "pack supplies four static hooks and the five-piece schema. The only thing that ever",
+    "satisfied `is_expert_system_v` was the synthetic FullSystem built inside a test.",
+    "`mode` is the verdict: `unified` means every registered pack satisfies the trait and",
+    "a probe is required to say so; `split` means at least one does not, and then a probe",
+    "naming a registered pack is itself the defect -- it cannot compile.",
+    "`shape` is checked, not quoted: V2 reads the trait's own void_t<> in pack.hpp, so",
+    "'five-piece' and 'seven-piece' are the members the compiler actually tests."
+  ],
+  "schema": 1,
+  "source": "include/xpert/pack/domain_list.hpp",
+  "mode": "split",
+  "mode_why": "the rule engine implements the interface on behalf of its pack; the Bayesian pack is a schema consumed by free functions, so no single type satisfies the trait for both",
+  "probe_scopes": ["test_package/test", "benchmark"],
+  "engines": [
+    {
+      "kind": "rule",
+      "packs": "RulePackList",
+      "implements": true,
+      "interface": {
+        "file": "include/xpert/engine/rule/rule.hpp",
+        "symbol": "class RuleEngine"
+      },
+      "shape": {
+        "trait": "is_rule_pack_v",
+        "file": "include/xpert/pack/pack.hpp",
+        "members": ["Vocabulary", "Derivation", "Policy", "ThresholdRoles", "Messages"]
+      }
+    },
+    {
+      "kind": "bayes",
+      "packs": "BayesPackList",
+      "implements": false,
+      "interface": {
+        "file": "include/xpert/engine/bayes/infer.hpp",
+        "symbol": "infer("
+      },
+      "shape": {
+        "trait": "is_bayes_pack_v",
+        "file": "include/xpert/pack/pack.hpp",
+        "members": [
+          "Attributes",
+          "ConditionSchema",
+          "Support",
+          "Gate",
+          "Constraints",
+          "TopologyOrder",
+          "Shared"
+        ]
+      }
+    }
+  ],
+  "surfaces": [
+    {
+      "path": "README.md",
+      "why": "the front page said the rule packs implement the interface, which is false; it now names the engine",
+      "must_contain": [
+        "`RuleEngine<RulePack>` 实现完整的 `ExpertSystem` 接口",
+        "两条接口是 split 的，不是同一个"
+      ]
+    },
+    {
+      "path": "docs/sphinx/source/framework/core-abstractions.rst",
+      "why": "the reference section is where a reader checks the claim the front page makes",
+      "must_contain": ["``RuleEngine`` implements it"]
+    },
+    {
+      "path": "docs/sphinx/source/framework/engines.rst",
+      "why": "the engines page has to keep stating that the two implementations are separate",
+      "must_contain": ["The rule and Bayesian implementations are separate."]
+    }
+  ]
+}

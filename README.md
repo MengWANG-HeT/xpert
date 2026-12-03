@@ -1,7 +1,7 @@
 # xpert — 通用专家系统框架
 
 xpert 是一个「模态语义输入 → 策略输出 → 反馈自适应」的通用专家系统框架，同时保留两种方法：
-确定性规则引擎 + 贝叶斯自适应引擎，每域双引擎。规则包实现完整的 `ExpertSystem` 接口（`decide` / `adapt` / `export_state` / `import_state` / `manifest`）；贝叶斯包是 header-only、由 `model_kind` 驱动的引擎，经 `bayes::infer` / `bayes::update` 自由函数与七件套 conformance 消费，**不满足** `is_expert_system_v`——两条接口是 split 的，不是同一个。
+确定性规则引擎 + 贝叶斯自适应引擎，每域双引擎。`RuleEngine<RulePack>` 实现完整的 `ExpertSystem` 接口（`decide` / `adapt` / `export_state` / `import_state` / `manifest`）；域包本身**不是** `ExpertSystem`——规则包提供五件套与四个静态钩子（`parse` / `evaluate` / `write_decision` / `manifest`），由引擎代为满足接口；贝叶斯包是 header-only 的 schema，经 `bayes::infer` / `bayes::update` 自由函数与七件套 conformance 消费，**不满足** `is_expert_system_v`——两条接口是 split 的，不是同一个。
 
 本项目基于 Conan 2 构建，支持现代 C/C++ 标准。
 

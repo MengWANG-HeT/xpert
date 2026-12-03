@@ -29,7 +29,7 @@
     "budget": "I3 2026-11-30 da16805 -- core coverage was 4.62% while the headline number looked fine",
     "gaps": "S4 live gap -- code comments cite G0/G1/G2/G12/G13/G15/G16/G17 across 19 tracked files while no ledger exists in the repo, and the plan (gitignored) was renumbered v0.4 -> v0.13",
     "scope": "S5 live gap -- metadata.json:55 sets on_board=false correctly but records no why/exit, while hetai-package-matrix.yml is already wired at ci-orchestrator.yml:303",
-    "interface": "I15 current tree -- README.md:4 claims one shared ExpertSystem interface, but is_expert_system_v (system.hpp:25-31) needs decide/adapt/export_state/import_state, and DryerBayesPack has only manifest()",
+    "interface": "I15: 'dual engines, one interface' was stated on the front page and implemented by neither pack; Q6 of the contract requires the split to be declared in data and the prose to follow the data",
     "neutral": "I16 current tree -- .github/workflows/hetai-package-matrix.yml:27 hardcodes the upstream author's home directory; the template's neutral gate scans only three paths so it cannot see workflows, and infinfer fixed the same line in b2c7d58f7",
     "scaffold": "I16 companion -- the template's scaffold_check cannot accept a tolerated fork (compare_tree result is never subtracted), which is why the upstream home-directory leak could not be fixed in place; this gate owns the contract instead, and infinfer replaced the same checker at b2c7d58f7 for the same reason"
   },
@@ -138,9 +138,9 @@
     {
       "id": "interface",
       "from": "project",
-      "status": "deferred",
-      "why": "current truth: bayes is not is_expert_system_v (decide-only detection) but README claims a shared interface; no interfaces.json",
-      "trigger": "when interfaces.json lands (Round 2), it must declare bayes=split; interface_gate.py refuses the README claim unless the split is declared"
+      "status": "covered",
+      "by": "interface_gate.py:V1-V5",
+      "what": "the trait covers what the project says it covers. README claimed the rule packs implement the full ExpertSystem interface; no pack does -- decide/adapt/export_state/import_state live on `rule::RuleEngine<RulePack>` while the pack supplies four static hooks and the five-piece schema, and the only type that ever satisfied `is_expert_system_v` was a FullSystem assembled inside a test (I15). V1 requires each engine to name where its interface lives and refuses 'does not implement' under a unified mode; V2 reads the trait's own void_t<> so 'five-piece' is the members the compiler tests, not a quote; V3 refuses a TypeList no engine names; V4 lets the mode decide which assertions may exist -- under split, a probe on a registered pack cannot compile and is red; V5 holds each surface to the declared mode"
     },
     {
       "id": "bounds",
