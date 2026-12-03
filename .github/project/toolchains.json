@@ -19,11 +19,18 @@
       "kind": "simulator",
       "entry": "test_package/qemu/build_kat.sh",
       "runner": "test_package/qemu/run_kat.py",
-      "boards": ["m3-an385", "m4-an386", "aarch64-linux"],
+      "boards": [
+        "m3-an385",
+        "m4-an386",
+        "aarch64-linux"
+      ],
       "where": "workstation with arm-none-eabi + qemu-system-arm",
       "why_not_ci": "needs a cross toolchain and an emulator; build plus run is minutes, and the verdict depends on the local QEMU build",
       "local_entry": "bash test_package/qemu/build_kat.sh && python3 test_package/qemu/run_kat.py <board> <image> <label>",
-      "markers": ["test_package/qemu/build_kat.sh", "test_package/qemu/run_kat.py"],
+      "markers": [
+        "test_package/qemu/build_kat.sh",
+        "test_package/qemu/run_kat.py"
+      ],
       "allowed_callers": []
     },
     {
@@ -42,7 +49,10 @@
       "where": "workstation with Renode + xpack riscv-none-elf + arm-none-eabi",
       "why_not_ci": "needs Renode, a ~414 MB xpack RISC-V toolchain and cross compilers; commit 604c37e records the release-local decision (D5)",
       "local_entry": "bash test_package/renode/run_all.sh",
-      "markers": ["test_package/renode/run_all.sh", "test_package/renode/run_renode.py"],
+      "markers": [
+        "test_package/renode/run_all.sh",
+        "test_package/renode/run_renode.py"
+      ],
       "allowed_callers": []
     },
     {
@@ -51,6 +61,7 @@
       "entry": "benchmark/script/run_bench.py",
       "runner": "benchmark/script/run_bench.py",
       "boards": [
+        "bench_config",
         "bench_config_ci_cortex_m23",
         "bench_config_ci_cortex_m3",
         "bench_config_ci_cortex_m33",
@@ -58,9 +69,10 @@
         "bench_config_ci_cortex_m7",
         "bench_config_gd32f470",
         "bench_config_gd32l233",
+        "bench_config_linux",
         "bench_config_stm32f205",
-        "bench_config_stm32u767",
-        "bench_config_linux"
+        "bench_config_stm32f767",
+        "bench_config_stm32u575"
       ],
       "where": "real board over the hetai deployment route, or this host with --no-flash",
       "why_not_ci": "hardware in the loop: needs a board plus a deployment/SSH route; the wired path is hetai-package-matrix, gated behind on_board",
@@ -89,7 +101,9 @@
       "where": "workstation holding the reference model, which is gitignored",
       "why_not_ci": "the real model.bin lives under workspace/ (gitignored), so a clean checkout has no copy; incident 2eae0cf is what this catches",
       "local_entry": "conan create . -s build_type=Debug && ./build/.../infer_alignment_test",
-      "markers": ["workspace/washing_machine_expert_bayesian"],
+      "markers": [
+        "workspace/washing_machine_expert_bayesian"
+      ],
       "optional_entry": true,
       "allowed_callers": []
     }
