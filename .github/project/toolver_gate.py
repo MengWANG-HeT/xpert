@@ -32,6 +32,9 @@ The rules:
       runner, so "compared" is a claim only a machine with the tools installed can support
   T5  a pinned tool's pin cannot be skipped by a second install site: any workflow line that
       installs it must carry the pin, discovered rather than declared
+  T6  a config value declares no comment. YAML folds `Key: >` into one string, so a `#` line
+      written inside the block becomes a pattern that matches nothing -- which is how
+      bugprone-* was off for the life of `.clang-tidy` while the file read as if it were on
 
 `compare: "none"` exists for a pin that is not about the PATH binary -- metadata.json's cmake
 is a conan build_require, so the pinned 4.2.3 lives in the cache while the cmake on PATH is
@@ -78,8 +81,14 @@ def _read(root: pathlib.Path, rel: str) -> tuple[str | None, str | None]:
         return None, f"{rel} cannot be read: {exc}"
 
 
-def _version(root: pathlib.Path, tool: dict) -> str | None:
-    """First line of `<tool> <version_arg>`, or None when the tool is not on PATH."""
+def _version_output(root: pathlib.Path, tool: dict) -> str | None:
+    """The whole `<tool> <version_arg>` output, or None when the tool is not on PATH.
+
+    The whole output, not its first line. `clang-tidy --version` opens with
+    "LLVM (http://llvm.org/):" and puts "LLVM version 23.1.6" on the second line, so a
+    first-line comparison would have called a correctly pinned machine broken -- the one
+    failure mode a version gate must not have.
+    """
     exe = shutil.which(str(tool.get("id") or ""))
     if not exe:
         return None
@@ -88,8 +97,20 @@ def _version(root: pathlib.Path, tool: dict) -> str | None:
         out = subprocess.run([exe, arg], capture_output=True, text=True, timeout=30)
     except (OSError, subprocess.SubprocessError):
         return None
-    lines = (out.stdout or out.stderr or "").strip().splitlines()
-    return lines[0] if lines else None
+    text = ((out.stdout or "") + (out.stderr or "")).strip()
+    return text or None
+
+
+def _pin_matches(output: str, pin: str) -> bool:
+    """Does `output` state `pin` as a whole version, anywhere in it?
+
+    Boundaries matter: "23.1.6" must not be satisfied by "23.1.60".
+    """
+    return re.search(rf"(?<![\w.]){re.escape(str(pin))}(?![\w.])", output) is not None
+
+
+def _first_line(text: str) -> str:
+    return text.strip().splitlines()[0] if text.strip() else ""
 
 
 def _install_lines(root: pathlib.Path, tool_id: str, verbs: list[str]) -> list[tuple[str, int, str]]:
@@ -107,6 +128,35 @@ def _install_lines(root: pathlib.Path, tool_id: str, verbs: list[str]) -> list[t
                 continue
             found.append((wf.relative_to(root).as_posix(), index, line.strip()))
     return found
+
+
+def _config_scalars(root: pathlib.Path, rel: str, key: str) -> list[tuple[int, str]]:
+    """Every scalar value declared for `key`, as (line, joined text).
+
+    YAML's `>`/`|` forms fold the indented block into one string, and a `#` line inside that
+    block is content, not a comment. A parser that stopped at the first line would report a
+    config as clean while most of its value was an unusable token.
+    """
+    text, err = _read(root, rel)
+    if err:
+        return []
+    lines = text.splitlines()
+    values = []
+    for index, line in enumerate(lines):
+        head = re.match(rf"^{re.escape(key)}\s*:\s*([>|][-+]?)?\s*(.*)$", line)
+        if not head:
+            continue
+        marker, inline = head.group(1), head.group(2).strip()
+        if not marker:
+            values.append((index + 1, inline))
+            continue
+        block = []
+        for follow in lines[index + 1 :]:
+            if follow.strip() and not follow.startswith((" ", "\t")):
+                break
+            block.append(follow.strip())
+        values.append((index + 1, " ".join(part for part in block if part)))
+    return values
 
 
 def check(root: pathlib.Path) -> list[str]:
@@ -175,6 +225,31 @@ def check(root: pathlib.Path) -> list[str]:
                     "a second site is a second version"
                 )
 
+    # T6: a config value must not contain a comment. `Checks: >` folds its block into one
+    # string, so a `# Generic` line written "for readability" becomes a check pattern that
+    # matches nothing while the check it describes stays off -- and nothing compares what the
+    # config says against what it does (I22). This is decidable without the tool, so it runs
+    # on a clean clone.
+    for config in doc.get("configs") or []:
+        rel = str(config.get("file") or "")
+        key = str(config.get("key") or "")
+        if not rel or not key:
+            failures.append("T6 a configs entry needs both `file` and `key`")
+            continue
+        values = _config_scalars(root, rel, key)
+        if not values:
+            failures.append(f"T6 {rel}: declares no `{key}:` value at all")
+            continue
+        for line, value in values:
+            tokens = [token.strip() for token in value.split(",")]
+            swallowed = [token for token in tokens if token.startswith("#")]
+            if swallowed:
+                failures.append(
+                    f"T6 {rel}:{line} `{key}` contains {swallowed[0]!r} as content, not a comment; "
+                    "the lines after it are dead patterns, so the checks they name never run -- "
+                    "move the explanation above the key"
+                )
+
     # T3: discovery -- a tool the template's runner needs must be described here.
     invoker = doc.get("invoker") or {}
     rel = str(invoker.get("file") or "")
@@ -208,15 +283,15 @@ def compare(root: pathlib.Path, doc: dict) -> tuple[list[str], list[str], list[s
         if str(tool.get("compare") or "path") == "none":
             skipped.append(tid)
             continue
-        version = _version(root, tool)
-        if version is None:
+        output = _version_output(root, tool)
+        if output is None:
             absent.append(tid)
             continue
         compared.append(tid)
         pin = tool.get("pin")
-        if pin is not None and str(pin) not in version:
+        if pin is not None and not _pin_matches(output, str(pin)):
             mismatches.append(
-                f"T4 {tid}: on PATH reports {version!r}, but {CONFIG} pins {pin!r}; "
+                f"T4 {tid}: on PATH reports {_first_line(output)!r}, but {CONFIG} pins {pin!r}; "
                 "formatting or warnings from a different binary make a clean tree look dirty"
             )
     return mismatches, compared, absent, skipped
@@ -247,6 +322,7 @@ def _data(**patch):
         "schema": 1,
         "invoker": {"file": "gates.py", "pattern": "_require\\('([a-z0-9-]+)'"},
         "install_verbs": ["apt-get install", "pip install"],
+        "configs": [{"file": ".clang-tidy", "key": "Checks"}],
         "tools": [
             {
                 "id": "clang-format",
@@ -277,11 +353,29 @@ def _data(**patch):
     return base
 
 
-def _fixture(root: pathlib.Path, *, workflow=WORKFLOW, gates=GATES, doc=None, no_workflow=False):
+TIDY_CLEAN = """---
+# explain the disabled checks out here, where YAML reads a comment
+Checks: >
+  -*,
+  performance-*,
+  cppcoreguidelines-macro-usage
+"""
+
+TIDY_SWALLOWED = """---
+Checks: >
+  -*,
+  # Generic
+  bugprone-*,
+  performance-*
+"""
+
+
+def _fixture(root: pathlib.Path, *, workflow=WORKFLOW, gates=GATES, doc=None, no_workflow=False, tidy=TIDY_CLEAN):
     project = root / PROJECT
     project.mkdir(parents=True, exist_ok=True)
     (project / CONFIG).write_text(json.dumps(doc if doc is not None else _data(), ensure_ascii=False), encoding="utf-8")
     (root / "gates.py").write_text(gates, encoding="utf-8")
+    (root / ".clang-tidy").write_text(tidy, encoding="utf-8")
     if not no_workflow:
         wf = root / ".github" / "workflows" / "ci.yml"
         wf.parent.mkdir(parents=True, exist_ok=True)
@@ -307,6 +401,24 @@ def _expect(name: str, marker: str, builder) -> bool:
 
 def _with(**patch):
     return lambda t: _fixture(t, doc=_data(**{k: v for k, v in patch.items()}))
+
+
+def _expect_matching() -> int:
+    """T4's matcher: the version may be on any line, and must match as a whole version."""
+    cases = [
+        ("a version on the second line still matches", "LLVM (http://llvm.org/):\n  LLVM version 23.1.6", "23.1.6", True),
+        ("a longer version does not match a shorter pin", "tool 23.1.60", "23.1.6", False),
+        ("a different version does not match", "clang-format version 23.1.5", "23.1.6", False),
+    ]
+    ok = 0
+    for name, output, pin, expected in cases:
+        got = _pin_matches(output, pin)
+        hit = got == expected
+        print(f"  [{'ok' if hit else 'MISSED'}] {name}")
+        if not hit:
+            print(f"        expected {expected}, got {got} for {output!r} vs {pin!r}")
+        ok += hit
+    return ok
 
 
 def selftest() -> int:
@@ -367,6 +479,21 @@ def selftest() -> int:
                 + '      - run: |\n          python3 -m pip install --only-binary :all: clang-format\n',
             ),
         ),
+        (
+            "T6 a comment swallowed into a folded scalar fails",
+            "as content, not a comment",
+            lambda t: _fixture(t, tidy=TIDY_SWALLOWED),
+        ),
+        (
+            "T6 a comment above the key passes",
+            "",
+            lambda t: _fixture(t, tidy=TIDY_CLEAN),
+        ),
+        (
+            "T6 a config with no such key fails",
+            "declares no `Checks:` value",
+            lambda t: _fixture(t, tidy="---\nCheckOptions: []\n"),
+        ),
         ("an empty inventory fails", "lists nothing", _with(tools=[])),
         (
             "T1 an unknown pin_form fails",
@@ -380,8 +507,9 @@ def selftest() -> int:
         ),
     ]
     passed = sum(1 for name, marker, build in cases if _expect(name, marker, build))
-    print(f"  {passed}/{len(cases)} fixtures behaved")
-    return 0 if passed == len(cases) else 1
+    passed += _expect_matching()
+    print(f"  {passed}/{len(cases) + 3} fixtures behaved")
+    return 0 if passed == len(cases) + 3 else 1
 
 
 def main() -> int:

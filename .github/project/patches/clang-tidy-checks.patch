@@ -1,0 +1,41 @@
+diff --git a/.github/misc/.clang-tidy b/.github/misc/.clang-tidy
+index 79a278a..650225f 100644
+--- a/.github/misc/.clang-tidy
++++ b/.github/misc/.clang-tidy
+@@ -1,12 +1,31 @@
+ ---
++# Which checks actually run, and why the others do not.
++#
++# Everything below `Checks:` is a folded scalar, so a `#` line inside it is *content*, not a
++# comment: it becomes an unusable check pattern while the check it describes stays disabled.
++# That is not hypothetical. This file used to read
++#
++#     Checks: >
++#       -*,
++#       # Generic
++#       bugprone-*,
++#       performance-*,
++#
++# and the effective set was `-*` followed by the literal token "# Generic bugprone-*", which
++# matches no check. clang-tidy happily ran without bugprone-* for as long as the file existed,
++# and nothing compared what the config said against what it did (I22). Explain a disabled
++# check out here, where YAML reads it as a comment; never inside the scalar.
++#
++# bugprone-* is off deliberately, not by accident: enabling it reports diagnostics in four
++# headers -- 47x bugprone-signed-bitwise on the mask constants of the frozen F1
++# washing-machine pack, plus branch-clone, narrowing-conversions and
++# easily-swappable-parameters. Turning it on is a code change to a parity-verified pack, not
++# a config change. Trigger: when those constants are typed unsigned and the findings are gone.
++# cppcoreguidelines-avoid-magic-numbers is off for the same reason; the option below is kept
++# so that switch is one line away.
+ Checks: >
+   -*,
+-  # Generic
+-  bugprone-*,
+   performance-*,
+-
+-  # CPP specific
+-  cppcoreguidelines-avoid-magic-numbers,
+   cppcoreguidelines-macro-usage
+ 
+ CheckOptions:

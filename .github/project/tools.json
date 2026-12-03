@@ -22,7 +22,8 @@
     "Why clang-format and clang-tidy will never share a pin: they are separate PyPI projects",
     "with independent release cadences. clang-format publishes up to 23.1.5, clang-tidy up to",
     "23.1.6, and no version number is published by both. The apt install was the only thing",
-    "making them look synchronised, and it was an illusion."
+    "making them look synchronised, and it was an illusion.",
+    "`configs` is what T6 reads: a key whose YAML form folds a block (`Key: >`) turns every indented `#` line into content, and a comment that becomes a check pattern disables the check it was meant to introduce. The rule is static -- it needs no tool on PATH -- so it runs on every clean clone, which is the only reason it can be trusted on the CI runner that installs nothing."
   ],
   "schema": 1,
   "invoker": {
@@ -110,6 +111,13 @@
       "version_arg": "--version",
       "why": "ci-build-test.yml pins 3.12 for the build, but the project-gates job runs on the runner's default interpreter, and the gate scripts use nothing newer than 3.9 syntax",
       "exit": "pin `python-version` in the project-gates job if a gate ever needs a language feature, and declare it here at the same time"
+    }
+  ],
+  "configs": [
+    {
+      "file": ".github/misc/.clang-tidy",
+      "key": "Checks",
+      "why": "the whole check set lives in one folded scalar; a comment inside it silently removes every pattern after it"
     }
   ]
 }
