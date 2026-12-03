@@ -86,7 +86,7 @@ msgid ""
 " rule selects only the low or medium setting. It does not return per-"
 "field ``origin`` metadata."
 msgstr ""
-"返回的 ``DryResult`` 包含 ``temperature``（枚举值 50、60 或 "
+"返回的 ``DryResult`` 包含 ``temperature`` （枚举值 50、60 或 "
 "70）、``dry_minutes``、``dry_enabled`` 和 "
 "``certainty``。当前规则只选择低温或中温设置，不返回逐字段的 ``origin`` 元数据。"
 

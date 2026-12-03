@@ -102,7 +102,7 @@ msgid ""
 msgstr ""
 "``tidy`` 门禁需要 ``PATH`` 上有 ``clang-tidy``，并将 ETL 头文件以 "
 "``ETL_INC`` 暴露（CI 两者都从 ``conandata.yml`` 推导）。CI 运行 clang-tidy 18；"
-"本地工具链若只带有 ``clang-tidy-17``（或 ``clang-tidy-18``），可将其链接为 "
+"本地工具链若只带有 ``clang-tidy-17`` （或 ``clang-tidy-18``），可将其链接为 "
 "``clang-tidy`` 指向该门禁。所有版本共用同一份 ``.github/misc/.clang-tidy`` 配置。"
 
 #: ../../source/framework/verification.rst:68 8aad3993d4ab4b85ae9d8c107215c16b

@@ -133,7 +133,7 @@ msgid ""
 "Both pack shapes can declare ``manifest()`` (a ``PackManifest``). A "
 "detected pack shape alone does not establish that it has a runnable "
 "inference path."
-msgstr "两种包结构都可声明 ``manifest()``（``PackManifest``）。通过结构检测并不能证明存在可运行的推理路径。"
+msgstr "两种包结构都可声明 ``manifest()`` （``PackManifest``）。通过结构检测并不能证明存在可运行的推理路径。"
 
 #~ msgid ""
 #~ "Both provide ``manifest()`` (a "

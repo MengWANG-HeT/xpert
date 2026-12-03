@@ -24,6 +24,19 @@ absence a defect rather than an environment difference:
       passed, because the defect lives in the translation, not in its source, and only a
       build was looking. Same rule for `*emphasis*` and ``literal``  (I33)
 
+  D11 a catalog with nothing in it is not a translation. `compliance/index.po` shipped with a
+      header and zero entries while its page carried 26 sentences, so the zh site rendered
+      all of them in English -- and every rule here stayed green. D6 compares the .mo with
+      its .po (both empty, so they agreed); D7 looks each entry's `#:` reference up in the
+      source (no entries, nothing to look up); the build renders the fallback silently. The
+      same shape as D1 refusing a vacuous mirror: an empty artefact passes every rule that
+      checks its contents. D11 requires a catalog to translate something, and prints the
+      per-page coverage so a partial translation is a number a reader can weigh instead of
+      a silence. Coverage is printed, never gated: how much of a page must be translated is
+      a product decision, and this gate does not make product decisions. Measured when the
+      rule landed: 14 of 19 catalogs were complete, `framework/glossary` was at 39% and
+      `compliance/third-party` at 57%, and `compliance/index` at 0% (I35)
+
       Deliberately scoped to the catalogs, not to the .rst sources. In a .rst file `*` is
       also a bullet and a paragraph is spread over lines, so the same scan there reports
       eight fictions in this tree and none of them is a defect. The English sources build
@@ -53,6 +66,7 @@ import re
 import shutil
 import sys
 import tempfile
+import unicodedata
 
 PROJECT = pathlib.Path(".github") / "project"
 DATA = "docsurface.json"
@@ -117,26 +131,56 @@ def _po_entries(text: str) -> dict[str, str]:
     return out
 
 
-# docutils closes an inline marker only when the closing run is followed by something that
-# is not a word character. Probed against docutils 0.23 directly: `**x**上`, `**x**9` and
-# `**x**tail` all warn "start-string without end-string", while `**x**，`, `**x**。`,
-# `**x**）`, `**x**、` and `**x**\u3000` are accepted, and the *opening* side is lenient
-# (`的**x** 侧` is fine). Python's `\w` is exactly that set -- it carries the CJK ranges and
-# excludes the full-width punctuation -- so the rule needs no character class of its own.
-_WORDY = re.compile(r"\w")
+# docutils bounds an inline marker on the *outside* by punctuation, not by "not a word
+# character". The rule was measured, not assumed, and the version matters: sphinx 7.4.7
+# pins docutils < 0.22, so the build renders with 0.20.1 while a fresh `pip install docutils`
+# gives 0.21+, and 0.21 loosened this. The first version of D10 used `\w` as the test --
+# right for letters, wrong for the full-width `（` a Chinese sentence puts after a bold run,
+# which 0.20.1 rejects and 0.21 accepts. That rule passed the gate while the build warned
+# four times, which is why the rule is now derived from docutils itself.
+#
+# Both directions, verified character by character against 0.20.1 with zero mismatches:
+#   closing run: followed by whitespace, end of text, an ASCII character in `'")]}>-/:.,;!?\`,
+#                or a non-ASCII character whose category is Po/Pe/Pd/Pi/Pf
+#   opening run: preceded by whitespace, start of text, an ASCII character in `'"([{<-/:`,
+#                or a non-ASCII character whose category is Po/Ps/Pd/Pi/Pf
+# The asymmetry is real: `（` may open a marker and may not close one, `）` the reverse.
+#
+# One place where this is deliberately STRICTER than the build. Whether `（` after a closing
+# marker warns depends on the rest of the paragraph, because docutils decides it while
+# backtracking over the whole line rather than one character at a time:
+#   `x ``A``（y 和 ``B``   -> no warning
+#   `x ``A`` 和 ``B``（y`  -> `Inline literal start-string without end-string`
+# A static rule cannot follow that, and a rule that is right sometimes is worse than one that
+# always asks for the same fix. So an opening bracket after a closing marker is reported, and
+# the answer is always the same: put a space there. It costs a space and removes the paragraph
+# shape from the equation.
+_ASCII_CLOSE = set("'\")]}>-/:.,;!?\\")
+_ASCII_OPEN = set("'\"([{<-/:")
+_CLOSE_CATS = frozenset({"Po", "Pe", "Pd", "Pi", "Pf"})
+_OPEN_CATS = frozenset({"Po", "Ps", "Pd", "Pi", "Pf"})
+
 # Longest first, and literals before strong: ``**x**`` is a literal that happens to contain
 # asterisks, so the literal pass has to mask it before the strong pass can claim it.
 _DELIMS = (("``", "literal"), ("**", "strong"), ("*", "emphasis"))
 
+# Nesting is legal markup: `**``origin``**` renders a literal inside a strong run, and the
+# literal's neighbour is the `*` of the run that encloses it. Seen from the inside those
+# characters look like unbounded markers, and reporting them reported three real pages.
+_NESTS_WITH = {"literal": "*", "strong": "`", "emphasis": "`"}
+
+
+def _bounds(ch: str, ascii_set: set[str], cats: frozenset[str]) -> bool:
+    """True when `ch` may sit on the outside of a marker in that direction."""
+    if ch.isspace():
+        return True
+    if ch.isascii():
+        return ch in ascii_set
+    return unicodedata.category(ch) in cats
+
 
 def _inline_markup_problems(text: str, rel: str) -> list[str]:
-    """D10: an inline marker that meets a word character on either side is not a marker.
-
-    Two ways to fail, and they look different in a build. A closing run followed by a word
-    character is *loud*: docutils warns `start-string without end-string`. An opening run
-    preceded by a word character is *silent*: docutils never treats it as markup at all, so
-    the page shows the asterisks and CI prints nothing.
-    """
+    """D10: an inline marker that is not bounded by punctuation is not a marker."""
     problems: list[str] = []
     masked = text
     for delim, kind in _DELIMS:
@@ -146,17 +190,22 @@ def _inline_markup_problems(text: str, rel: str) -> list[str]:
             start, end = match.span()
             before = masked[start - 1] if start else ""
             after = masked[end] if end < len(masked) else ""
-            if after and _WORDY.match(after):
+            nest = _NESTS_WITH.get(kind, "")
+            nested_after = bool(nest) and after.startswith(nest)
+            nested_before = bool(nest) and before == nest
+            if after and not nested_after and not _bounds(after, _ASCII_CLOSE, _CLOSE_CATS):
                 problems.append(
                     f"D10 {rel}: inline {kind} `{shown}` is followed by {after!r}. docutils "
-                    f"needs a space or punctuation after the closing {delim}, so it renders "
-                    f"the markers literally and warns 'start-string without end-string'."
+                    f"needs whitespace or closing punctuation after the closing {delim}, so "
+                    f"it renders the markers literally and warns "
+                    f"'start-string without end-string'."
                 )
-            if before and _WORDY.match(before):
+            if before and not nested_before and not _bounds(before, _ASCII_OPEN, _OPEN_CATS):
                 problems.append(
                     f"D10 {rel}: inline {kind} `{shown}` is preceded by {before!r}. docutils "
-                    f"never opens a marker that touches a word character, so the page shows "
-                    f"the {delim} markers literally and the build stays silent about it."
+                    f"never opens a marker that sits against a letter or a closing bracket, "
+                    f"so the page shows the {delim} markers literally and the build stays "
+                    f"silent about it."
                 )
         # Mask what this pass saw so `**` is not re-read as two `*` markers.
         masked = pattern.sub(lambda m: " " * len(m.group(0)), masked)
@@ -175,6 +224,38 @@ def _translated_markup(root: pathlib.Path, doc: dict) -> list[str]:
         for index, (msgid, msgstr) in enumerate(entries.items()):
             rendered = msgstr if msgstr.strip() else msgid
             failures.extend(_inline_markup_problems(rendered, f"{rel} entry {index + 1}"))
+    return failures
+
+
+def _coverage(root: pathlib.Path, doc: dict) -> list[tuple[str, int, int]]:
+    """(page, entries, translated) for every catalog, in path order."""
+    directory = root / str(doc.get("locales") or "")
+    rows = []
+    if not directory.is_dir():
+        return rows
+    for po in sorted(directory.rglob("*.po")):
+        entries = _po_entries(po.read_text(encoding="utf-8"))
+        rows.append((
+            po.relative_to(directory).with_suffix("").as_posix(),
+            len(entries),
+            sum(1 for value in entries.values() if value.strip()),
+        ))
+    return rows
+
+
+def _vacuous_catalogs(root: pathlib.Path, doc: dict) -> list[str]:
+    """D11: an empty catalog renders the source language and says nothing about it."""
+    failures = []
+    for page, entries, translated in _coverage(root, doc):
+        if translated:
+            continue
+        failures.append(
+            f"D11 {page}.po translates none of its {entries} entr"
+            f"{'y' if entries == 1 else 'ies'}. An empty catalog is not a translation: the "
+            f"page renders in the source language and every other rule here stays green, "
+            f"because they check what the catalog contains and it contains nothing. "
+            f"Translate it, or delete the .po so the page is not listed as translated."
+        )
     return failures
 
 
@@ -519,6 +600,9 @@ def check(root: pathlib.Path) -> list[str]:
 
     # D10: inline markup must end at a boundary, checked where the build sees it.
     failures.extend(_translated_markup(root, doc))
+
+    # D11: a catalog with nothing in it is a placeholder, not a translation.
+    failures.extend(_vacuous_catalogs(root, doc))
 
     # D8: a template is not a page. D9: a filled-in one names a real pack.
     failures.extend(_placeholder_pages(root, doc))
@@ -886,7 +970,7 @@ def selftest() -> int:
         ),
         (
             "D10 a marker whose closing run meets a CJK letter fails",
-            "needs a space or punctuation after the closing",
+            "needs whitespace or closing punctuation after the closing",
             lambda t: _fixture_locale(
                 t,
                 po_body=HEADER
@@ -895,7 +979,7 @@ def selftest() -> int:
         ),
         (
             "D10 a marker whose opening run meets a CJK letter fails",
-            "never opens a marker that touches a word character",
+            "never opens a marker that sits against a letter",
             lambda t: _fixture_locale(
                 t,
                 po_body=HEADER
@@ -904,7 +988,7 @@ def selftest() -> int:
         ),
         (
             "D10 a marker whose closing run meets an ASCII letter fails",
-            "needs a space or punctuation after the closing",
+            "needs whitespace or closing punctuation after the closing",
             lambda t: _fixture_locale(
                 t,
                 po_body=HEADER
@@ -940,13 +1024,80 @@ def selftest() -> int:
         ),
         (
             "D10 the fallback msgid is checked when the entry is untranslated",
-            "needs a space or punctuation after the closing",
+            "needs whitespace or closing punctuation after the closing",
             lambda t: _fixture_locale(
                 t,
                 po_body=HEADER
                 + '\n#: ../../source/page.rst:1 abc\nmsgid "x **bold**tail"\nmsgstr ""\n',
                 source="x **bold**tail\n",
             ),
+        ),
+        (
+            "D10 an opening bracket after a closing run fails",
+            "is followed by",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u662f **\u6846\u67b6**\uff08x\uff09"\n',
+            ),
+        ),
+        (
+            "D10 a closing bracket after a closing run is a boundary",
+            "",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u662f\uff08**\u6846\u67b6**\uff09x"\n',
+            ),
+        ),
+        (
+            "D10 a literal nested inside a strong run is not orphaned",
+            "",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "**``origin``** \u2014\u2014 x"\n',
+            ),
+        ),
+        (
+            "D10 a marker glued to a letter on the opening side is silent but still wrong",
+            "never opens a marker",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u636e**\u5148\u4e8e** x"\n',
+            ),
+        ),
+        (
+            "D11 a catalog with no translated entry fails",
+            "translates none of its",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr ""\n',
+            ),
+        ),
+        (
+            "D11 a catalog with one translated entry passes",
+            "",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u4f60\u597d"\n',
+            ),
+        ),
+        (
+            "D11 a partially translated catalog is not a failure",
+            "",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u4f60\u597d"\n'
+                + '\nmsgid "Bye"\nmsgstr ""\n',
+            ),
+        ),
+        (
+            "D11 an empty catalog counts as zero entries, not as complete",
+            "translates none of its",
+            lambda t: _fixture_locale(t, po_body=HEADER),
         ),
         (
             "D5 a restored degradation path fails",
@@ -987,6 +1138,16 @@ def main() -> int:
         f"{len(doc.get('industries') or [])} industri(es), "
         f"{len(doc.get('sources') or [])} pinned source(s)"
     )
+    rows = _coverage(root, doc)
+    if rows:
+        whole = [r for r in rows if r[2] == r[1]]
+        partial = [r for r in rows if r[2] != r[1]]
+        print(
+            f"[docsurface] {len(whole)} of {len(rows)} translation catalog(s) are complete; "
+            f"the rest render their untranslated sentences in the source language"
+        )
+        for page, entries, translated in sorted(partial, key=lambda r: (r[2] / r[1], r[0])):
+            print(f"[docsurface]   {page}: {translated}/{entries} ({100 * translated // entries}%)")
     return 0
 
 
