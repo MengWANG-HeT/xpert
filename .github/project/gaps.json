@@ -6,6 +6,6 @@
     "resolve a local ledger and a silent pass would be a false green."
   ],
   "schema": 1,
-  "scopes": ["include", "src"],
+  "scopes": ["include", "src", "test_package", "docs", "README.md", "benchmark"],
   "statuses": ["已完成", "部分完成", "未完成", "待修", "已登记债务"]
 }

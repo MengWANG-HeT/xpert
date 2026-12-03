@@ -10,7 +10,8 @@
     "Y5 reds when the declared gate is missing or has been opened.",
     "",
     "Judgement (contract 3.2): needs a cross toolchain, an emulator, real hardware or a",
-    "real model.bin, or takes longer than two minutes -> heavy -> local-only."
+    "real model.bin, or takes longer than two minutes -> heavy -> local-only.",
+    "board_source names the directory a heavy check's board list must come from. Y6 refuses a declared board that is not a file stem there: a fictional name reads as a complete inventory of what can be measured, and toolchains.json shipped bench_config_stm32u767 once."
   ],
   "schema": 1,
   "heavy_checks": [
@@ -31,7 +32,8 @@
         "test_package/qemu/build_kat.sh",
         "test_package/qemu/run_kat.py"
       ],
-      "allowed_callers": []
+      "allowed_callers": [],
+      "board_source": "test_package/qemu/boards"
     },
     {
       "id": "renode-sil",
@@ -53,7 +55,8 @@
         "test_package/renode/run_all.sh",
         "test_package/renode/run_renode.py"
       ],
-      "allowed_callers": []
+      "allowed_callers": [],
+      "board_source": "test_package/renode/boards"
     },
     {
       "id": "board-bench",
@@ -90,7 +93,8 @@
           "job": "on-board",
           "condition": "trigger_on_board"
         }
-      ]
+      ],
+      "board_source": "benchmark/platform"
     },
     {
       "id": "real-model-diff",

@@ -119,6 +119,20 @@ def check(root: pathlib.Path) -> list[str]:
         elif name not in seen:
             failures.append(f"{item}: owner {name!r} is not an entry in this inventory")
 
+    # Q6: every entry carries an evidence anchor, and no anchor is orphaned. A gate
+    # whose reason is not recorded is a gate nobody can retire when the reason expires.
+    anchors = {k: v for k, v in (doc.get("evidence_anchors") or {}).items() if not k.startswith("_")}
+    if not anchors:
+        failures.append("Q6 evidence_anchors is empty: a gate set with no recorded reasons")
+    for eid in seen:
+        if eid not in anchors:
+            failures.append(f"Q6 {eid}: no evidence anchor (why does this gate exist?)")
+    for aid in sorted(set(anchors) - set(seen)):
+        failures.append(f"Q6 anchor {aid!r} names no entry in this inventory")
+    for aid, text in sorted(anchors.items()):
+        if aid in seen and not str(text).strip():
+            failures.append(f"Q6 {aid}: anchor is empty")
+
     # Q5: a gate file that no covered entry names is a gate that never runs.
     wired = {str(entry.get("by", "")).partition(":")[0] for entry in entries if entry.get("status") == "covered"}
     for gate in sorted(project_dir.glob("*_gate.py")):
@@ -133,7 +147,8 @@ def check(root: pathlib.Path) -> list[str]:
 BASE_ENTRY = {"id": "demo", "from": "project", "status": "deferred", "why": "w", "trigger": "t"}
 
 
-def _fixture(tmp: pathlib.Path, *, entries=None, targets=None, coverage=None, gates=(), ci_glob=True):
+def _fixture(tmp: pathlib.Path, *, entries=None, targets=None, coverage=None, gates=(), ci_glob=True,
+             anchors="default"):
     project = tmp / PROJECT
     project.mkdir(parents=True, exist_ok=True)
     for name in gates:
@@ -148,6 +163,7 @@ def _fixture(tmp: pathlib.Path, *, entries=None, targets=None, coverage=None, ga
         "plan_targets": targets if targets is not None else ["G0"],
         "plan_coverage": coverage if coverage is not None else {"G0": {"owner": "template", "by": "job.yml"}},
         "entries": entries if entries is not None else [dict(BASE_ENTRY)],
+        "evidence_anchors": {"demo": "fixture reason"} if anchors == "default" else anchors,
     }
     (project / INVENTORY).write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
     return tmp
@@ -227,6 +243,16 @@ def selftest() -> int:
             lambda t: _fixture(t, gates=["stray_gate.py"]),
         ),
         (
+            "Q6 entry without an anchor fails",
+            "no evidence anchor",
+            lambda t: _fixture(t, anchors={}),
+        ),
+        (
+            "Q6 orphan anchor fails",
+            "names no entry",
+            lambda t: _fixture(t, anchors={"demo": "reason", "ghost": "reason"}),
+        ),
+        (
             "duplicate id fails",
             "duplicate id",
             lambda t: _fixture(t, entries=[dict(BASE_ENTRY), dict(BASE_ENTRY)]),
@@ -264,9 +290,11 @@ def main() -> int:
     entries = doc.get("entries") or []
     covered = sum(1 for e in entries if e.get("status") == "covered")
     gates = len(list((root / PROJECT).glob("*_gate.py")))
+    anchors = len([k for k in (doc.get("evidence_anchors") or {}) if not k.startswith("_")])
     print(
         f"[p3] ok {len(entries)} entries ({covered} covered), "
-        f"{len(doc.get('plan_targets') or [])} plan targets, {gates} gate file(s)"
+        f"{len(doc.get('plan_targets') or [])} plan targets, {gates} gate file(s), "
+        f"{anchors} anchor(s)"
     )
     return 0
 

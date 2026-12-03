@@ -88,6 +88,24 @@ def check(root: pathlib.Path) -> list[str]:
             failures.append(f"{hid}: Y2 entry {entry!r} does not exist")
 
     wf_dir = root / WORKFLOWS
+    # Y6: a declared board is a file stem that exists. A fictional name reads as a
+    # complete inventory of what can be measured, which is worse than no list at all.
+    for hid, hc in ids.items():
+        source = hc.get("board_source")
+        if not source:
+            continue
+        board_dir = root / source
+        if not board_dir.is_dir():
+            failures.append(f"{hid}: Y6 board_source {source!r} is not a directory")
+            continue
+        real = {p.stem for p in board_dir.glob("*.json")}
+        if not real:
+            failures.append(f"{hid}: Y6 board_source {source!r} has no board file")
+        for board in hc.get("boards") or []:
+            if board not in real:
+                failures.append(f"{hid}: Y6 declares board {board!r}, which is not a file in {source}")
+
+    wf_dir = root / WORKFLOWS
     workflows = sorted(wf_dir.glob("*.yml")) + sorted(wf_dir.glob("*.yaml"))
     workflow_text = {f"{WORKFLOWS.as_posix()}/{w.name}": _text(w) for w in workflows}
 
@@ -164,7 +182,8 @@ GOOD_CHECK = {
 }
 
 
-def _fixture(root: pathlib.Path, *, checks=None, workflows=None, ci_sh=None, meta=None, entry=True):
+def _fixture(root: pathlib.Path, *, checks=None, workflows=None, ci_sh=None, meta=None, entry=True,
+             boards=None):
     project = root / PROJECT
     project.mkdir(parents=True, exist_ok=True)
     doc = {"schema": 1, "heavy_checks": checks if checks is not None else [dict(GOOD_CHECK)]}
@@ -175,6 +194,11 @@ def _fixture(root: pathlib.Path, *, checks=None, workflows=None, ci_sh=None, met
     wf_dir.mkdir(parents=True, exist_ok=True)
     for name, text in (workflows if workflows is not None else {"push.yml": "jobs:\n  a:\n    runs-on: x\n"}).items():
         (wf_dir / name).write_text(text, encoding="utf-8")
+
+    board_dir = root / "boards"
+    board_dir.mkdir(exist_ok=True)
+    for stem in (boards if boards is not None else []):
+        (board_dir / f"{stem}.json").write_text("{}", encoding="utf-8")
 
     (root / "tools").mkdir(exist_ok=True)
     if entry:
@@ -226,6 +250,32 @@ def selftest() -> int:
             "Y2 stale entry fails",
             "Y2 entry",
             lambda t: _fixture(t, entry=False),
+        ),
+        (
+            "Y6 a fictional board name fails",
+            "Y6 declares board",
+            lambda t: _fixture(
+                t,
+                checks=[dict(GOOD_CHECK, boards=["real-board", "ghost-board"], board_source="boards")],
+                boards=["real-board"],
+            ),
+        ),
+        (
+            "Y6 a real board name passes",
+            "",
+            lambda t: _fixture(
+                t,
+                checks=[dict(GOOD_CHECK, boards=["real-board"], board_source="boards")],
+                boards=["real-board"],
+            ),
+        ),
+        (
+            "Y6 a missing board_source directory fails",
+            "is not a directory",
+            lambda t: _fixture(
+                t,
+                checks=[dict(GOOD_CHECK, boards=[], board_source="no-such-dir")],
+            ),
         ),
         (
             "Y3 wired into a push job fails",
@@ -312,7 +362,8 @@ def main() -> int:
     doc, _ = _load(root)
     checks = doc.get("heavy_checks") or []
     wired = sum(len(hc.get("allowed_callers") or []) for hc in checks)
-    print(f"[ci-policy] ok {len(checks)} heavy check(s), {wired} declared caller(s)")
+    boards = sum(len(hc.get("boards") or []) for hc in checks)
+    print(f"[ci-policy] ok {len(checks)} heavy check(s), {wired} declared caller(s), {boards} board(s)")
     return 0
 
 
