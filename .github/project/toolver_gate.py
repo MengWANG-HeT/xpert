@@ -37,6 +37,11 @@ The rules:
   T6  a config value declares no comment. YAML folds `Key: >` into one string, so a `#` line
       written inside the block becomes a pattern that matches nothing -- which is how
       bugprone-* was off for the life of `.clang-tidy` while the file read as if it were on
+  T7  the version a gate *prints* is the version it compared. T4 reads the tool's own
+      output; T7 reads the line `gates.py` puts in the log, because that line is what a
+      reader cites as evidence that the pinned binary ran. `_version()` returned
+      `lines[0]`, and clang-tidy's first line is "LLVM (http://llvm.org/):", so the tidy
+      gate logged a banner where the version belongs (I26)
 
 `compare: "none"` exists for a pin that is not about the PATH binary -- metadata.json's cmake
 is a conan build_require, so the pinned 4.2.3 lives in the cache while the cmake on PATH is
@@ -54,6 +59,7 @@ nothing would be the false green the whole directory exists to prevent.
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import pathlib
 import re
@@ -255,6 +261,10 @@ def check(root: pathlib.Path) -> list[str]:
                     "move the explanation above the key"
                 )
 
+    # T7: the printed line must be the compared version.
+    printed_failures, _ = printer_failures(root, doc)
+    failures.extend(printed_failures)
+
     # T3: discovery -- a tool the template's runner needs must be described here.
     invoker = doc.get("invoker") or {}
     rel = str(invoker.get("file") or "")
@@ -272,6 +282,68 @@ def check(root: pathlib.Path) -> list[str]:
                     )
 
     return failures
+
+
+def _load_printer(root: pathlib.Path, rel: str):
+    """The function the gate runner prints a tool's version with, or (None, why not).
+
+    T7 has to call the real printer. The defect it exists for is a printer that returns the
+    wrong *line* of output that is otherwise correct, and no amount of reading the tool's
+    own output reveals which line the log will show. Importing the template's runner is the
+    narrowest way to test it; a re-implementation here would test this file instead.
+    """
+    path = root / rel
+    if not rel:
+        return None, "tools.json names no invoker.file, so nothing prints a version"
+    if not path.is_file():
+        return None, f"{rel} is missing, so nothing prints a version"
+    spec = importlib.util.spec_from_file_location("_xpert_gate_printer", path)
+    if spec is None or spec.loader is None:
+        return None, f"{rel} cannot be loaded as a module"
+    module = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(module)
+    except Exception as exc:  # noqa: BLE001 - any import failure is the same finding
+        return None, f"{rel} did not import ({exc.__class__.__name__}: {exc})"
+    printer = getattr(module, "_version", None)
+    if not callable(printer):
+        return None, f"{rel} has no callable `_version`; the printed version cannot be checked"
+    return printer, None
+
+
+def printer_failures(root: pathlib.Path, doc: dict, which=shutil.which) -> tuple[list[str], list[str]]:
+    """(T7 failures, ids whose version could not be printed here)."""
+    failures: list[str] = []
+    not_compared: list[str] = []
+    rel = str((doc.get("invoker") or {}).get("file") or "")
+    printer, err = _load_printer(root, rel)
+    if err:
+        # Not a skip: an unverifiable printer is the state that let I26 live in a green build.
+        failures.append(f"T7 {err}")
+        return failures, not_compared
+
+    for tool in doc.get("tools") or []:
+        tid = str(tool.get("id") or "")
+        pin = tool.get("pin")
+        if not tid or pin is None:
+            continue
+        if str(tool.get("compare") or "path") == "none":
+            continue
+        exe = which(tid)
+        if not exe:
+            not_compared.append(tid)
+            continue
+        try:
+            printed = str(printer(exe))
+        except Exception as exc:  # noqa: BLE001 - a printer that raises prints nothing
+            failures.append(f"T7 {tid}: printing the version raised {exc.__class__.__name__}: {exc}")
+            continue
+        if not _pin_matches(printed, str(pin)):
+            failures.append(
+                f"T7 {tid}: the gate prints {printed!r}, which does not state the pin {pin!r}; "
+                "the line a reader consults cannot confirm which binary ran"
+            )
+    return failures, not_compared
 
 
 def compare(root: pathlib.Path, doc: dict) -> tuple[list[str], list[str], list[str], list[str]]:
@@ -314,7 +386,24 @@ jobs:
           curl -sSL -o /tmp/g.tar.gz https://example/gitleaks_8.18.4_linux_x64.tar.gz
 """
 
-GATES = """def cmd_format():
+GATES = """import re
+import subprocess
+
+VERSION_LIKE = re.compile(r'\\d+\\.\\d+')
+
+
+def _version(exe):
+    out = subprocess.run([exe, '--version'], capture_output=True, text=True)
+    lines = [l.strip() for l in (out.stdout or out.stderr).splitlines() if l.strip()]
+    if not lines:
+        return 'unknown'
+    for line in lines:
+        if VERSION_LIKE.search(line):
+            return line
+    return lines[0]
+
+
+def cmd_format():
     exe = _require('clang-format', 'install it')
 
 def cmd_tidy():
@@ -426,6 +515,83 @@ def _expect_matching() -> int:
     return ok
 
 
+PRINTER_BUGGY = """import subprocess
+
+
+def _version(exe):
+    out = subprocess.run([exe, '--version'], capture_output=True, text=True)
+    lines = (out.stdout or out.stderr).strip().splitlines()
+    return lines[0] if lines else 'unknown'
+"""
+
+PRINTER_FIXED = """import re
+import subprocess
+
+VERSION_LIKE = re.compile(r'\\d+\\.\\d+')
+
+
+def _version(exe):
+    out = subprocess.run([exe, '--version'], capture_output=True, text=True)
+    lines = [l.strip() for l in (out.stdout or out.stderr).splitlines() if l.strip()]
+    if not lines:
+        return 'unknown'
+    for line in lines:
+        if VERSION_LIKE.search(line):
+            return line
+    return lines[0] + ' (no version number in the output)'
+"""
+
+# The shapes the two real builds actually print. Debian's clang-tidy is one line; the pip
+# wheel opens with a banner. A fixture that used only the one-line shape would have passed
+# with the bug in place, which is the trap the first version of the S7 fixtures fell into.
+LLVM_MULTILINE = "LLVM (http://llvm.org/):\n  LLVM version 23.1.6\n  Optimized build.\n"
+DEBIAN_ONE_LINE = "Ubuntu LLVM version 23.1.6\n"
+BANNER_ONLY = "LLVM (http://llvm.org/):\n"
+
+
+def _expect_printer() -> int:
+    """T7's fixtures: a fake binary, a printer, and what the printed line may claim."""
+    import tempfile
+
+    cases = [
+        ("T7 a multi-line version logged from line one fails",
+         "does not state the pin", PRINTER_BUGGY, LLVM_MULTILINE, [23, 1, 6]),
+        ("T7 the version line is found in multi-line output",
+         "", PRINTER_FIXED, LLVM_MULTILINE, [23, 1, 6]),
+        ("T7 a one-line version still passes with either printer",
+         "", PRINTER_BUGGY, DEBIAN_ONE_LINE, [23, 1, 6]),
+        ("T7 output with no version number fails rather than reading as a version",
+         "does not state the pin", PRINTER_FIXED, BANNER_ONLY, [23, 1, 6]),
+        ("T7 a missing printer fails",
+         "no callable `_version`", None, LLVM_MULTILINE, [23, 1, 6]),
+    ]
+    ok = 0
+    for name, marker, printer, output, pin_parts in cases:
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="toolver-t7-"))
+        try:
+            (tmp / "gates.py").write_text(printer if printer is not None else "x = 1\n",
+                                          encoding="utf-8")
+            exe = tmp / "fake-tool"
+            exe.write_text(f"#!/bin/sh\ncat <<'EOF'\n{output}EOF\n", encoding="utf-8")
+            exe.chmod(0o755)
+            doc = {
+                "invoker": {"file": "gates.py"},
+                "tools": [{"id": "fake-tool", "pin": ".".join(str(n) for n in pin_parts),
+                           "pin_form": "exact"}],
+            }
+            failures, _ = printer_failures(tmp, doc, which=lambda _: str(exe))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        hit = any(marker in f for f in failures) if marker else not failures
+        print(f"  [{'ok' if hit else 'MISSED'}] {name}")
+        if not hit:
+            print(f"        expected {'no failure' if not marker else repr(marker)}")
+            for f in failures:
+                print(f"        got: {f}")
+        ok += hit
+    return ok
+
+
 def selftest() -> int:
     print("toolver_gate selftest")
     fmt = _data()["tools"][0]
@@ -513,8 +679,10 @@ def selftest() -> int:
     ]
     passed = sum(1 for name, marker, build in cases if _expect(name, marker, build))
     passed += _expect_matching()
-    print(f"  {passed}/{len(cases) + 3} fixtures behaved")
-    return 0 if passed == len(cases) + 3 else 1
+    passed += _expect_printer()
+    total = len(cases) + 3 + 5
+    print(f"  {passed}/{total} fixtures behaved")
+    return 0 if passed == total else 1
 
 
 def main() -> int:
