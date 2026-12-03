@@ -1,0 +1,76 @@
+{
+  "_comment": [
+    "Every clang-tidy exemption in a tracked source file, with the reason it exists and the",
+    "condition under which it is deleted. An exemption that is not here is a failure (W3), and",
+    "an entry here whose exemption is gone is a failure too (W4) -- both directions, because a",
+    "registry nobody prunes stops describing the tree and starts flattering it.",
+    "`exit` is the condition, not the date: an exemption with no way out is a permanent hole."
+  ],
+  "schema": 1,
+  "scan": {
+    "suffixes": [".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx"],
+    "skip_paths": [
+      "workspace"
+    ],
+    "skip_why": "workspace/ is gitignored and holds a vendored json.hpp with 173 NOLINTs that this project does not own; scanning them would bury four real exemptions under noise. The count is still printed, so moving code there to escape this gate shows up as a number rather than as silence."
+  },
+  "check_names": {
+    "groups": [
+      "abseil",
+      "altera",
+      "android",
+      "boost",
+      "bugprone",
+      "cert",
+      "clang-analyzer",
+      "concurrency",
+      "cppcoreguidelines",
+      "cuda",
+      "darwin",
+      "fuchsia",
+      "google",
+      "hicpp",
+      "linuxkernel",
+      "llvm",
+      "misc",
+      "modernize",
+      "objc",
+      "openmp",
+      "performance",
+      "portability",
+      "readability",
+      "zircon"
+    ],
+    "group_why": "clang-tidy accepts a group name or a glob in a NOLINT, and `--list-checks` prints only the leaves, so a group that clang-tidy documents but the binary does not list would be called a typo. The list is the 24 groups clang-tidy ships."
+  },
+  "waivers": [
+    {
+      "id": "xpert-types-version-macro",
+      "file": "include/xpert/api/xpert_types.h",
+      "checks": ["cppcoreguidelines-macro-usage"],
+      "why": "the four version macros are the C ABI's only way to publish a number at preprocessing time; the header is C11 and has no constexpr, so a macro is the language's answer here rather than a shortcut",
+      "exit": "when the ABI gains a constexpr-safe accessor that C can still read, or when xpert_types.h stops being consumable from C11"
+    },
+    {
+      "id": "xpert-types-enum-size",
+      "file": "include/xpert/api/xpert_types.h",
+      "checks": ["performance-enum-size"],
+      "why": "a C enum has no base-type syntax before C23, so the underlying width is the compiler's choice and sizeof(xpert_status_t) cannot be pinned from this header",
+      "exit": "when the toolchain floor reaches C23 and every enum can name an explicit underlying type"
+    },
+    {
+      "id": "washing-api-array-length-macro",
+      "file": "include/xpert/examples/washing_machine/washing_api.h",
+      "checks": ["cppcoreguidelines-macro-usage"],
+      "why": "the array bounds in the C ABI need a constant expression that C11 can see in an array declarator, which is exactly what a macro is for and what constexpr cannot do here",
+      "exit": "when the header is no longer included from C11, or when the bounds become runtime parameters"
+    },
+    {
+      "id": "clock-posix-feature-macro",
+      "file": "src/platform/clock.cpp",
+      "checks": ["cppcoreguidelines-macro-usage"],
+      "why": "`_POSIX_C_SOURCE` is a feature-test macro POSIX requires to be defined before any system header; it is not a constant this translation unit computes, and the standard gives no non-macro way to ask glibc for usleep",
+      "exit": "when clock.cpp stops using POSIX sleep calls, or when the project targets a libc that exposes them under a compiler flag instead"
+    }
+  ]
+}

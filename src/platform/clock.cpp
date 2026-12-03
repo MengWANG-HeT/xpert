@@ -1,7 +1,8 @@
 /* xpert 平台时钟与睡眠原语（T-54，不忙等）。 */
 
 // 在所有系统头之前声明 POSIX 特性级，解锁 macOS/Linux 的 usleep/nanosleep。
-#define _POSIX_C_SOURCE 200809L // NOLINT(cppcoreguidelines-macro-usage)
+// 只能用宏：POSIX 规定它必须是被预处理器看见的宏，constexpr 在这里没有等价物。
+#define _POSIX_C_SOURCE 200809L // NOLINT(cppcoreguidelines-macro-usage): POSIX 特性测试宏须在任何系统头前定义
 
 #include "xpert/platform/clock.hpp"
 
