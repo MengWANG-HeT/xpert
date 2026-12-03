@@ -396,7 +396,7 @@ commit-base-versioning mechanism has been removed.)
   `macos-latest` only (`.github/workflows/full-test-automation.yml`). A Windows leg needs MSVC
   instrumentation first.
 - P7 simulation scripts (`behaviors.py` / `bayes_adapter.py` / `convergence.py` / `comparison.py` /
-  `figures.py`), the remaining nine F2 domain packs, and the board-measured half of P16 (SiL/KAT runners exist and pass locally; nothing has run on real silicon yet) are still to be delivered.
+  `figures.py`), the remaining 9 F2 domain packs, and the board-measured half of P16 (SiL/KAT runners exist and pass locally; nothing has run on real silicon yet) are still to be delivered.
 
 ## License
 

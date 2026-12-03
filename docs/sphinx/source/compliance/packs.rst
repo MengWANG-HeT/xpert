@@ -24,7 +24,7 @@ Fidelity levels
      - a complete prior study exists and the rules *are* the spec; verified by
        Python parity; may give a parameter table and its basis
    * - **F2 skeleton**
-     - washing machine (Bayesian) + the other 9 domains (dual engine)
+     - dryer (rule + Bayesian schema)
      - runnable, explainable, extensible skeleton; **no accuracy claimed**,
        marked "unverified"
 
