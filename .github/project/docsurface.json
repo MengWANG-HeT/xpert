@@ -7,7 +7,8 @@
     "is why provenance.json is checked rather than trusted.",
     "`generator` is the only thing allowed to write the mirror.",
     "`packs` is the declared set of pack mirrors. D4 checks both directions: a declared pack must have a file (a deleted mirror is drift, not a smaller site) and an undeclared file must not exist (a new pack that was mirrored but never declared is an unreviewed page).",
-    "`locales` is where the D6 rules look: a non-header fuzzy entry renders English inside a Chinese page, and a .mo can serve a sentence its .po has since corrected. Content is compared, not mtime -- git preserves no timestamp, so a fresh checkout dates every file the same and an mtime test would compare nothing on CI. The header's own `#, fuzzy` is the standard sphinx-intl artefact and is not a defect."
+    "`locales` is where the D6 rules look: a non-header fuzzy entry renders English inside a Chinese page, and a .mo can serve a sentence its .po has since corrected. Content is compared, not mtime -- git preserves no timestamp, so a fresh checkout dates every file the same and an mtime test would compare nothing on CI. The header's own `#, fuzzy` is the standard sphinx-intl artefact and is not a defect.",
+    "`source_root` is where D7 looks for the page a .po entry claims to come from. D6 compares the catalog against the .po; neither compares the .po against the source, so a source edit without a regenerated catalog kept three Chinese pages announcing a retired number and a retired domain count (I20). The msgid carries its own `#: ../../source/path.rst:NN` reference, which is enough to look the sentence up with no gettext tooling and no build."
   ],
   "schema": 1,
   "mirror": "docs/sphinx/source/_data/compliance",
@@ -39,5 +40,6 @@
     "dryer_rule",
     "dryer_bayes"
   ],
-  "locales": "docs/sphinx/locales"
+  "locales": "docs/sphinx/locales",
+  "source_root": "docs/sphinx/source"
 }

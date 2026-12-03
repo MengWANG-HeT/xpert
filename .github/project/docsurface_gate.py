@@ -117,6 +117,62 @@ def _catalog_drift(po: pathlib.Path) -> list[str]:
     return problems
 
 
+PO_REF = re.compile(r"^#:\s+(\S+?):(\d+)", re.M)
+
+
+def _po_sources(text: str) -> list[tuple[str, int, str]]:
+    """(source path, line, msgid) for every live entry that names where it came from."""
+    out = []
+    for block in re.split(r"\n\s*\n", _live_po(text)):
+        if "#, fuzzy" in block:
+            continue
+        ref = PO_REF.search(block)
+        if not ref:
+            continue
+        key = _po_strings("msgid", block)
+        if key:
+            out.append((ref.group(1), int(ref.group(2)), key))
+    return out
+
+
+def _flat(text: str) -> str:
+    """Whitespace-collapsed form: sphinx wraps a paragraph, the msgid carries the join."""
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _stale_translations(root: pathlib.Path, doc: dict) -> list[str]:
+    """D7: a .po entry whose msgid the source no longer contains.
+
+    D6 compares the catalog against the .po, so a .po that was never regenerated after a
+    source edit passes both rules while serving a retired sentence to translated readers.
+    The msgid carries its own provenance -- `#: ../../source/path.rst:NN` -- so the sentence
+    can be looked for in the file it claims to come from, with no gettext tooling and no
+    build (I20).
+    """
+    locales = root / str(doc.get("locales") or "docs/sphinx/locales")
+    source_root = root / str(doc.get("source_root") or "docs/sphinx/source")
+    if not locales.is_dir() or not source_root.is_dir():
+        return []
+
+    problems = []
+    for po in sorted(locales.rglob("*.po")):
+        for ref, line, msgid in _po_sources(po.read_text(encoding="utf-8")):
+            rel = ref.split("../../source/", 1)[-1]
+            src = source_root / rel
+            if not src.is_file():
+                problems.append(
+                    f"D7 {po.relative_to(root)}:{line} cites {rel}, which does not exist; "
+                    "the entry outlived its source"
+                )
+                continue
+            if _flat(msgid) not in _flat(src.read_text(encoding="utf-8")):
+                problems.append(
+                    f"D7 {po.relative_to(root)}:{line} still translates {msgid[:50]!r}, "
+                    f"which {rel} no longer says; regenerate the catalog and translate the new sentence"
+                )
+    return problems
+
+
 def check(root: pathlib.Path) -> list[str]:
     doc, err = _load(root)
     if err:
@@ -279,6 +335,12 @@ def check(root: pathlib.Path) -> list[str]:
             # timestamp and a real CI run would compare nothing meaningful.
             failures.extend(_catalog_drift(po))
 
+    # D7: a translation is only as current as the .po it lives in. D6 proves the catalog
+    # agrees with the .po; it cannot see a .po that was never regenerated after a source
+    # edit, and that is how three Chinese pages kept announcing ">=61,172" and "the other 9
+    # domains" long after the English had been corrected (I20).
+    failures.extend(_stale_translations(root, doc))
+
     return failures
 
 
@@ -356,11 +418,12 @@ def _po2mo():
     return module
 
 
+REF_HEADER = 'msgid ""\nmsgstr "Content-Type: text/plain; charset=UTF-8\\n"\n'
 HEADER = 'msgid ""\nmsgstr "Content-Type: text/plain; charset=UTF-8\\n"\n'
 HELLO = 'msgid "Hello"\nmsgstr "你好"\n'
 
 
-def _fixture_locale(root: pathlib.Path, *, po_body=None, mo_body=None, mo_keep_empty=False):
+def _fixture_locale(root: pathlib.Path, *, po_body=None, mo_body=None, mo_keep_empty=False, source=None):
     """A locale tree with one .po and the .mo compiled from it.
 
     `mo_body` says what the catalog actually serves; leaving it out means the .mo agrees
@@ -377,9 +440,16 @@ def _fixture_locale(root: pathlib.Path, *, po_body=None, mo_body=None, mo_keep_e
     if not any(key == "" for key, _ in entries):
         entries.insert(0, ("", "Content-Type: text/plain; charset=UTF-8\n"))
     po.with_suffix(".mo").write_bytes(po2mo.compile_mo(entries, keep_empty=mo_keep_empty))
+    # D7 compares the msgid against the file its `#:` reference names, so a locale fixture
+    # needs the page too -- a fixture without one would prove nothing about D7.
+    page = root / "src" / "page.rst"
+    page.parent.mkdir(parents=True, exist_ok=True)
+    page.write_text(source if source is not None else "Hello\n", encoding="utf-8")
+
     manifest = root / PROJECT / DATA
     data = json.loads(manifest.read_text(encoding="utf-8"))
     data["locales"] = "locale"
+    data["source_root"] = "src"
     manifest.write_text(json.dumps(data, indent=2), encoding="utf-8")
     return root
 
@@ -490,6 +560,49 @@ def selftest() -> int:
                 po_body=HEADER + '\nmsgid "Hello"\nmsgstr ""\n',
                 mo_keep_empty=True,
             ),
+        ),
+        (
+            "D7 a translation the source no longer says fails",
+            "no longer says",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello, world"\nmsgstr "\u4f60\u597d\uff0c\u4e16\u754c"\n',
+                source="Hello, there\n",
+            ),
+        ),
+        (
+            "D7 a translation the source still says passes",
+            "",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello, world"\nmsgstr "\u4f60\u597d\uff0c\u4e16\u754c"\n',
+                source="Hello, world\n",
+            ),
+        ),
+        (
+            "D7 a wrapped source line still matches",
+            "",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid ""\n"Hello, world and goodbye"\nmsgstr "x"\n',
+                source="Hello, world and\ngoodbye\n",
+            ),
+        ),
+        (
+            "D7 an entry whose source is gone fails",
+            "outlived its source",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER + '\n#: ../../source/gone.rst:1 abc\nmsgid "Hello"\nmsgstr "x"\n',
+            ),
+        ),
+        (
+            "D7 an entry with no reference is not compared",
+            "",
+            lambda t: _fixture_locale(t, po_body=HEADER + '\nmsgid "Hello"\nmsgstr "x"\n', source="nothing\n"),
         ),
         (
             "D5 a restored degradation path fails",

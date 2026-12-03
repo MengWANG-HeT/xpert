@@ -893,16 +893,20 @@ msgstr "parity 与证据摘要（F1 额外）"
 #: ../../source/examples/washing_machine.rst:280
 #: 32804fb9cf144822b38760dd4e27fe40
 msgid ""
-"The rule engine matches the Python reference ``washing_machine_expert`` "
-"with zero divergence over **≥ 61,172** inputs (this project measured "
-"**91,745** zero-divergence). The Bayesian engine verifies "
+"The rule engine matches the Python reference ``washing_machine_expert`` with "
+"zero divergence over the **5,000 committed sample cases** "
+"(``test_package/resources/parity_cases.sample.csv``). The larger exhaustive "
+"sweeps (61,172 / 91,745) were run locally against the reference implementation; "
+"their logs live under ``workspace/`` and are not shipped with this repository, "
+"so they are not claimed here. The Bayesian engine verifies "
 "\"implementation = contract\" via differential equivalence plus golden "
 "samples (12 attributes match value for value), but \"contract = real "
 "world\" is unproven (synthetic-data training)."
 msgstr ""
-"规则引擎与 Python 参考实现 ``washing_machine_expert`` 在 **≥ 61,172** 组输入上零差异（本项目实测"
-" **91,745** 组零差异）。贝叶斯引擎经差分等价 + 黄金样例验证「实现 = 契约」（12 属性逐值一致），但「契约 = "
-"真实世界」未证（合成数据训练）。"
+"规则引擎与 Python 参考实现 ``washing_machine_expert`` 在 **仓内 5,000 条样例**上零差异"
+"（``test_package/resources/parity_cases.sample.csv``）。更大规模的全量遍历（61,172 / 91,745）"
+"是对参考实现本地跑的；日志在 ``workspace/`` 下、不随仓交付，因此此处不作声明。贝叶斯引擎经差分等价 + "
+"黄金样例验证「实现 = 契约」（12 属性逐值一致），但「契约 = 真实世界」未证（合成数据训练）。"
 
 #: ../../source/examples/washing_machine.rst:287
 #: c6357a4cb2c54e588408e7e328e58b30

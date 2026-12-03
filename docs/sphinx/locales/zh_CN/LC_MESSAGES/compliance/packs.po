@@ -74,9 +74,9 @@ msgstr "已有完整前期研究，规则*即*规格；经 Python parity 验证�
 msgid "**F2 skeleton**"
 msgstr "**F2 贯通**"
 
-#: ../../source/compliance/packs.rst:25 f30fa53231ef476da78b2d57c5af80cb
-msgid "washing machine (Bayesian) + the other 9 domains (dual engine)"
-msgstr "洗衣机（贝叶斯）+ 其余 9 个域（双引擎）"
+#: ../../source/compliance/packs.rst:26 41d826fea7cd41b5a1edb03107ceecda
+msgid "dryer (rule + Bayesian schema)"
+msgstr "烘干机（规则 + 贝叶斯 schema）"
 
 #: ../../source/compliance/packs.rst:26 41d826fea7cd41b5a1edb03107ceecda
 msgid ""
