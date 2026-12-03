@@ -85,6 +85,19 @@ def _mirror(root: pathlib.Path, rel: str) -> list[dict]:
     return out
 
 
+def _domain_of(pack_id: str, suffixes: list[str]) -> str:
+    """The domain a pack belongs to, i.e. its id without the engine suffix.
+
+    `dryer_rule` and `dryer_bayes` are one domain solved by two engines. The suffixes are
+    declared in domain.json rather than hardcoded, because a rule that strips a suffix nobody
+    declared would silently merge two unrelated domains.
+    """
+    for suffix in suffixes:
+        if suffix and pack_id.endswith(suffix) and len(pack_id) > len(suffix):
+            return pack_id[: -len(suffix)]
+    return pack_id
+
+
 def _pretty(pack_id: str) -> str:
     return pack_id.replace("_", " ")
 
@@ -129,10 +142,34 @@ def facts(root: pathlib.Path, doc: dict) -> tuple[dict | None, list[str]]:
     if not ids:
         return None, failures + ["U2 no mirror file declares an id, so no domain can be counted"]
 
-    skeleton = sorted(_pretty(i) for i in ids if any(r["id"] == i and r["fidelity"] == "Skeleton" for r in mirror))
-    frozen = sorted(_pretty(i) for i in ids if any(r["id"] == i and r["fidelity"] == "Frozen" for r in mirror))
+    # A pack id is an address: `xpert_pack_manifest_json` takes it and resolves rule packs
+    # first, so two packs sharing one id leaves the second unreachable and nothing says so
+    # (I28). The mirror file stem is the second address the same pack must answer to.
+    duplicated = sorted({row["id"] for row in mirror if row["id"] and
+                         sum(1 for r in mirror if r["id"] == row["id"]) > 1})
+    if duplicated:
+        failures.append(
+            f"U2 {', '.join(duplicated)}: more than one mirror file declares this pack id; "
+            "one id cannot address two packs, and the C ABI resolves the rule pack first"
+        )
+    for row in mirror:
+        if row["id"] and row["file"] != f"{row['id']}.yml":
+            failures.append(
+                f"U2 {row['file']} declares id {row['id']!r}: the file stem and the pack id "
+                "must agree, or the mirror has two names for one pack"
+            )
+
+    suffixes = [str(x) for x in (doc.get("engine_suffixes") or [])]
+    domains = {_domain_of(i, suffixes) for i in ids}
+
+    skeleton = sorted(_pretty(d) for d in domains
+                      if any(r["fidelity"] == "Skeleton" for r in mirror
+                             if _domain_of(str(r["id"]), suffixes) == d))
+    frozen = sorted(_pretty(d) for d in domains
+                    if any(r["fidelity"] == "Frozen" for r in mirror
+                           if _domain_of(str(r["id"]), suffixes) == d))
     return {
-        "domains": str(len(ids)),
+        "domains": str(len(domains)),
         "packs": str(registered),
         "planned": str(doc.get("planned")),
         "skeleton": ", ".join(skeleton) or "(none declared)",
@@ -175,9 +212,12 @@ using BayesPackList = TypeList<examples::dryer::DryerBayesPack>;
 } // namespace xpert
 """
 
+# One pack id per file, matching the stem: three packs, two domains. The fixture used to
+# model two files both declaring `id: dryer`, which was the shape of the defect (I28) -- a
+# fixture built on the broken shape can only prove the gate accepts broken input.
 MIRROR = {
-    "dryer_bayes.yml": "id: dryer\nfidelity: Skeleton\n",
-    "dryer_rule.yml": "id: dryer\nfidelity: Skeleton\n",
+    "dryer_bayes.yml": "id: dryer_bayes\nfidelity: Skeleton\n",
+    "dryer_rule.yml": "id: dryer_rule\nfidelity: Skeleton\n",
     "washing_machine.yml": "id: washing_machine\nfidelity: Frozen\n",
 }
 
@@ -198,6 +238,7 @@ def _fixture(root: pathlib.Path, *, source=SOURCE, mirror=None, readme=README, p
         "schema": 1,
         "source": "include/xpert/pack/domain_list.hpp",
         "lists": {"rule": "RulePackList", "bayes": "BayesPackList"},
+        "engine_suffixes": ["_rule", "_bayes"],
         "mirror": "docs/sphinx/source/_data/compliance/packs",
         "planned": 9,
         "surfaces": [
@@ -255,6 +296,31 @@ def selftest() -> int:
     print("domain_gate selftest")
     cases = [
         ("green fixture passes", "", lambda t: _fixture(t)),
+        (
+            "U2 two files declaring one pack id fail",
+            "one id cannot address two packs",
+            lambda t: _fixture(
+                t,
+                mirror={**MIRROR, "dryer_bayes.yml": "id: dryer_rule\nfidelity: Skeleton\n"},
+            ),
+        ),
+        (
+            "U2 a file stem that disagrees with its id fails",
+            "two names for one pack",
+            lambda t: _fixture(
+                t,
+                mirror={
+                    **MIRROR,
+                    "dryer_bayes.yml": "id: dryer_bayes\nfidelity: Skeleton\n",
+                    "renamed.yml": "id: washing_machine\nfidelity: Skeleton\n",
+                },
+            ),
+        ),
+        (
+            "two engines of one domain count as one domain",
+            "",
+            lambda t: _fixture(t),
+        ),
         (
             "U1 an empty pack list fails",
             "must name at least one pack",

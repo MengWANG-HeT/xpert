@@ -53,13 +53,24 @@ TEST(ManifestJsonCAbi, WashingMachineReturnsManifest) {
 }
 
 TEST(ManifestJsonCAbi, DryerReturnsManifest) {
-    const std::string j = dump_pack("dryer");
+    const std::string j = dump_pack("dryer_rule");
     ASSERT_FALSE(j.empty());
-    EXPECT_NE(j.find("\"id\":\"dryer\""), std::string::npos);
+    EXPECT_NE(j.find("\"id\":\"dryer_rule\""), std::string::npos);
     EXPECT_NE(j.find("\"fidelity\":\"Skeleton\""), std::string::npos);
     EXPECT_NE(j.find("\"validity\":\"Unverified\""), std::string::npos);
     EXPECT_NE(j.find("\"claims\":["), std::string::npos);
     EXPECT_NE(j.find("\"sources\":["), std::string::npos);
+}
+
+TEST(ManifestJsonCAbi, BothDryerPacksAreAddressable) {
+    // Both packs used to answer to "dryer", and `xpert_pack_manifest_json` resolves rule packs
+    // first -- so the Bayes manifest could not be fetched at all, and nothing said so.
+    const std::string rule = dump_pack("dryer_rule");
+    const std::string bayes = dump_pack("dryer_bayes");
+    ASSERT_FALSE(rule.empty());
+    ASSERT_FALSE(bayes.empty());
+    EXPECT_NE(rule.find("\"id\":\"dryer_rule\""), std::string::npos);
+    EXPECT_NE(bayes.find("\"id\":\"dryer_bayes\""), std::string::npos);
 }
 
 TEST(ManifestJson, ToJsonEscapesQuotesAndBackslashes) {

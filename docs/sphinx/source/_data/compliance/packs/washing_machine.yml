@@ -4,6 +4,8 @@ version: 0.1.0
 safety_class: ClassA
 fidelity: Frozen
 validity: Reference
+evidence:
+  safety_class: Declared
 standards:
   - id: iec60730-1:2022
     title: "IEC 60730-1:2022 Annex H (software classification)"

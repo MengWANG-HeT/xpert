@@ -63,7 +63,7 @@ struct DryerRulePack {
 
     static PackManifest manifest() {
         PackManifest m;
-        m.id = "dryer";
+        m.id = "dryer_rule";
         m.version = "0.1.0";
         m.safety_class = SafetyClass::ClassA;
         m.fidelity = Fidelity::Skeleton;
@@ -87,7 +87,7 @@ struct DryerBayesPack {
 
     static PackManifest manifest() {
         PackManifest m;
-        m.id = "dryer";
+        m.id = "dryer_bayes";
         m.version = "0.1.0";
         m.safety_class = SafetyClass::ClassA;
         m.fidelity = Fidelity::Skeleton;

@@ -27,7 +27,7 @@ TEST(F2Conformance, DryerRuleConservativeFallback) {
 
 TEST(F2Conformance, DryerManifestIsSkeletonUnverifiedClassA) {
     const auto m = DryerRulePack::manifest();
-    EXPECT_EQ(m.id, "dryer");
+    EXPECT_EQ(m.id, "dryer_rule");
     EXPECT_EQ(m.safety_class, xpert::SafetyClass::ClassA);
     EXPECT_EQ(m.fidelity, xpert::Fidelity::Skeleton);
     EXPECT_EQ(m.validity, xpert::ModelValidity::Unverified);
