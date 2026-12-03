@@ -56,14 +56,9 @@ for gate in "${gates[@]}"; do
     run_check "gate ${gate##*/}" python3 "${gate}"
 done
 
-# Compliance pages. The generator lives under workspace/, which is gitignored, so a
-# clean checkout must SKIP it with a reason rather than pretend it passed.
-if [ -f workspace/tools/gen_compliance.py ]; then
-    run_check "compliance (release-level)" python3 workspace/tools/gen_compliance.py --check
-else
-    skip_check "compliance (release-level)" \
-        "workspace/tools/gen_compliance.py is absent (workspace/ is gitignored)"
-fi
+# Compliance pages. The generator and its output are both tracked now, so this runs on a
+# clean clone; there is no longer a workspace-resident dependency to skip (I10).
+run_check "compliance (release-level)" python3 .github/project/docs/compliance.py --check
 
 # Skills contract: canonical skills and every generated view agree.
 run_check "skills contract" python3 .github/skills/_shared/skillkit/cli.py validate --strict

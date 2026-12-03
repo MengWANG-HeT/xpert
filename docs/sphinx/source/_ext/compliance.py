@@ -1,10 +1,14 @@
 """Compliance rendering extension (plan §7.5.5).
 
-Renders the generated compliance mirror (``workspace/compliance/``) into the
-compliance pages. The mirror is the single source of truth derived from
-``PackManifest`` by ``workspace/tools/gen_compliance.py``; when it is absent
-(e.g. on a clean CI checkout) the directives degrade to a notice line instead
-of failing the docs build (G13: "降级可构建").
+Renders the compliance mirror (``docs/sphinx/source/_data/compliance/``) into the
+compliance pages. The mirror is **tracked**: it is derived from ``PackManifest`` by
+``.github/project/docs/compliance.py`` and committed, so the data a page needs is in the
+repository rather than in a gitignored directory.
+
+That changes the failure mode on purpose. The directives used to degrade to a notice when
+the mirror was absent, which made a clean checkout render a page that told the reader
+nothing while the build stayed green (I10). Absence is now a build failure: a missing
+mirror means the tracked artefact was deleted, not that the environment is different.
 
 The mirror uses a minimal, line-oriented YAML subset written by
 ``gen_compliance.py``, so this extension parses it without a YAML dependency.
@@ -19,9 +23,9 @@ from docutils.parsers.rst import Directive, directives
 
 
 def _mirror_root() -> pathlib.Path:
-    # conf.py lives in docs/sphinx/source; the mirror is at <repo>/workspace/compliance.
+    # conf.py lives in docs/sphinx/source; the mirror sits next to it and is tracked.
     here = pathlib.Path(__file__).resolve()
-    return here.parents[4] / "workspace" / "compliance"
+    return here.parents[1] / "_data" / "compliance"
 
 
 def _unquote(v: str) -> str:
@@ -66,12 +70,17 @@ def _parse_packs() -> list[dict]:
     return packs
 
 
-def _degrade_note(text: str) -> nodes.note:
-    para = nodes.paragraph()
-    para += nodes.Text(text)
-    note = nodes.note()
-    note += para
-    return note
+class MissingMirror(Exception):
+    """The tracked compliance mirror is absent or incomplete.
+
+    Raised instead of rendering a notice: the mirror is committed, so a missing entry
+    means the artefact was deleted or the generator was not re-run — a real defect the
+    docs build must report, not an environment difference to paper over (I10).
+    """
+
+
+def _require(text: str):
+    raise MissingMirror(text)
 
 
 class ComplianceIndustriesDirective(Directive):
@@ -82,11 +91,10 @@ class ComplianceIndustriesDirective(Directive):
     def run(self):
         industries = _parse_standards()
         if not industries:
-            return [_degrade_note(
-                "The eight-industry registry is generated from PackManifest by "
-                "`workspace/tools/gen_compliance.py`. Run it locally to populate this table; "
-                "the CI docs build degrades to this note."
-            )]
+            _require(
+                "the compliance mirror has no standards.yml; run "
+                "`python3 .github/project/docs/compliance.py` and commit the result"
+            )
 
         table = nodes.table()
         group = nodes.tgroup(cols=4)
@@ -125,11 +133,10 @@ class CompliancePacksDirective(Directive):
     def run(self):
         packs = _parse_packs()
         if not packs:
-            return [_degrade_note(
-                "Per-pack fidelity is generated from PackManifest by "
-                "`workspace/tools/gen_compliance.py`. Run it locally to populate this table; "
-                "the CI docs build degrades to this note."
-            )]
+            _require(
+                "the compliance mirror has no pack files; run "
+                "`python3 .github/project/docs/compliance.py` and commit the result"
+            )
 
         table = nodes.table()
         group = nodes.tgroup(cols=4)
@@ -177,11 +184,10 @@ class DomainBannerDirective(Directive):
         packs = _parse_packs()
         match = next((p for p in packs if p.get("id") == domain), None)
         if match is None:
-            return [_degrade_note(
-                f"No fidelity mirror for '{domain}'. Run "
-                "`workspace/tools/gen_compliance.py` to populate it; the CI docs "
-                "build degrades to this note."
-            )]
+            _require(
+                f"no pack mirror for domain '{domain}'; run "
+                "`python3 .github/project/docs/compliance.py` and commit the result"
+            )
 
         fidelity = match.get("fidelity", "?")
         validity = match.get("validity", "?")

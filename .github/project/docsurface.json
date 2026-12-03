@@ -1,0 +1,41 @@
+{
+  "_comment": [
+    "The docs surface is a contract: what a page renders must come from the tree.",
+    "`mirror` is the tracked directory the Sphinx extension reads. `sources` are the files",
+    "the mirror is derived from -- a change to one without re-running the generator is",
+    "drift even on a machine where the C++ dump cannot be compiled (it needs ETL), which",
+    "is why provenance.json is checked rather than trusted.",
+    "`generator` is the only thing allowed to write the mirror.",
+    "`packs` is the declared set of pack mirrors. D4 checks both directions: a declared pack must have a file (a deleted mirror is drift, not a smaller site) and an undeclared file must not exist (a new pack that was mirrored but never declared is an unreviewed page)."
+  ],
+  "schema": 1,
+  "mirror": "docs/sphinx/source/_data/compliance",
+  "generator": ".github/project/docs/compliance.py",
+  "sources": [
+    "include/xpert/examples/washing_machine/rule_pack.hpp",
+    "include/xpert/examples/dryer.hpp",
+    "include/xpert/pack/manifest.hpp"
+  ],
+  "required_mirror_files": [
+    "standards.yml",
+    "packs",
+    "sources",
+    "provenance.json"
+  ],
+  "extension": "docs/sphinx/source/_ext/compliance.py",
+  "industries": [
+    "appliance",
+    "industrial",
+    "automotive",
+    "machinery",
+    "medical",
+    "railway",
+    "aviation",
+    "ai_governance"
+  ],
+  "packs": [
+    "washing_machine",
+    "dryer_rule",
+    "dryer_bayes"
+  ]
+}

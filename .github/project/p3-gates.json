@@ -22,7 +22,7 @@
     "bench": "I7 2026-12-01 2eae0cf -- a hardcoded condition_binning made the real model.bin unloadable",
     "bounds": "I8 9d5f1bc silent dot-path misjudgement, and I14 6634eea sigma 75ms where 150ms was frozen",
     "ci-policy": "I9 2026-12-02 604c37e -- Renode SiL is explicitly release-local, never CI",
-    "docsurface": "I10 2026-12-02 9b7b308+6d1e8fb -- the compliance generator --check lives in gitignored workspace/, so the pages always degrade",
+    "docsurface": "I10 2026-12-02 9b7b308+6d1e8fb -- the compliance pages render a mirror that lived in gitignored workspace/, so the CI docs build always degraded to a notice; the generator existed and never ran in CI",
     "platform": "I11 2026-12-02 8989b35+122ea0d -- two commits were needed to cover the __APPLE__ branch",
     "domain": "I12 2026-12-02 README says 9 domains, To-Do says eight, domain_list.hpp holds 3 packs",
     "claim": "I13 rule_pack.hpp claims parity >= 61172 but its artifact holds 5000 cases and the test floor is 5000",
@@ -131,9 +131,9 @@
     {
       "id": "docsurface",
       "from": "project",
-      "status": "deferred",
-      "why": "no generator --check exists; bilingual doxygen [en]/[zh] markers are not enforced",
-      "trigger": "when docsurface_gate.py lands (Round 2), each generated page carries --check and a drifted page fails the build"
+      "status": "covered",
+      "by": "docsurface_gate.py:D1-D5",
+      "what": "the compliance mirror was generated into a gitignored directory, so a clean clone had no data, the Sphinx extension degraded to a notice and the docs build stayed green (I10). The mirror and its generator are tracked now: D1 refuses an absent or vacuous mirror, D2 pins the eight industries both ways, D3 pins the sha256 of every source header so a pack edit without a re-mirror is red without a compiler, D4 pins the declared pack set both ways, and D5 reads the extension's syntax tree to refuse a restored degradation path -- prose mentioning the history is not evidence"
     },
     {
       "id": "interface",

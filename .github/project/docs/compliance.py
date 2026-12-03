@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""xpert compliance generator — project-owned, runs on a clean checkout.
+
+Moved out of workspace/ (gitignored) because a gate that only exists there is a gate
+that never runs: on a clean clone the mirror was absent, the Sphinx extension degraded
+to a notice, and the docs build stayed green (I10).
+
+The mirror is now **tracked** at docs/sphinx/source/_data/compliance, so:
+  * the Sphinx build never degrades — the data it renders is in the repository;
+  * `--check` compares the tracked mirror against the single source (PackManifest);
+  * `provenance.json` records the sha256 of every header the mirror was derived from,
+    so a pack edit that was not re-mirrored is red even where ETL is unavailable and
+    the C++ dump cannot be compiled.
+
+Generates the tracked mirror from the single source of truth (PackManifest, in code)
+plus the eight-industry registry fixed in plan §7.5.3:
+
+  docs/sphinx/source/_data/compliance/standards.yml      # 8 industry x standard x position
+  docs/sphinx/source/_data/compliance/packs/<pack>.yml   # per-pack manifest
+  docs/sphinx/source/_data/compliance/sources/<pack>.yml # per-pack provenance
+  docs/sphinx/source/_data/compliance/provenance.json    # sha256 of the headers it came from
+
+The manifest side is extracted by compiling and running docs/dump_manifest.cpp next to this file
+(header-only inputs, no Bayesian link). `--check` runs the release-level gate: the
+workspace mirror exists, all eight industries are present, every claim has an
+artifact+falsifier, every source has src/assumption, and no blacklisted phrase
+(over-claim) appears in the docs.
+
+Usage:
+  python3 .github/project/docs/compliance.py            # generate and commit the mirror
+  python3 .github/project/docs/compliance.py --check    # what ci.sh runs
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import pathlib
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+MIRROR = ROOT / "docs" / "sphinx" / "source" / "_data" / "compliance"
+DOCS_SOURCE = ROOT / "docs" / "sphinx" / "source"
+DUMP_CPP = ROOT / ".github" / "project" / "docs" / "dump_manifest.cpp"
+CACHE = ROOT / "workspace" / "qa" / ".cache"
+
+# Eight-industry registry (authoritative: plan §7.5.3). Order is fixed.
+INDUSTRIES = [
+    {"id": "appliance", "industry": "家电 (Appliance)", "standard": "IEC 60730-1:2022 Annex H / IEC 60335-1",
+     "position": "recommender = Class A; limits enforced in the control layer"},
+    {"id": "industrial", "industry": "工业 (Industrial)", "standard": "IEC 61508-3:2010",
+     "position": "no SIL claimed; coverage / mutation evidence provided"},
+    {"id": "automotive", "industry": "汽车 (Automotive)", "standard": "ISO 26262",
+     "position": "no ASIL claimed; delivered in SEooC shape"},
+    {"id": "machinery", "industry": "机械 (Machinery)", "standard": "ISO 13849-1:2023",
+     "position": "takes no part in PL calculation"},
+    {"id": "medical", "industry": "医疗 (Medical)", "standard": "IEC 62304:2006+A1:2015",
+     "position": "no class declared; triage example is explicitly non-medical"},
+    {"id": "railway", "industry": "轨道 (Railway)", "standard": "EN 50716:2023",
+     "position": "reproducibility only, no independence"},
+    {"id": "aviation", "industry": "航空 (Aviation)", "standard": "DO-178C",
+     "position": "not pursued; explicitly out of scope"},
+    {"id": "ai_governance", "industry": "AI 治理 (AI governance)",
+     "standard": "NIST AI RMF 1.0 / ISO/IEC 42001:2023 / EU AI Act Art. 50 / ISO/IEC 25059",
+     "position": "no learning by default; no AI capability claimed"},
+]
+
+# Over-claim phrases (plan §7.5.5): scanned at both CI and release level.
+BLACKLIST = ["conforms to", "certified", "支持 Class", "supports Class"]
+
+
+def find_etl_include() -> str | None:
+    cache = pathlib.Path.home() / ".conan2" / "p"
+    if not cache.is_dir():
+        return None
+    for limits in cache.glob("**/include/etl/limits.h"):
+        return str(limits.parents[1])  # .../include
+    return None
+
+
+def compile_dump(exe: pathlib.Path) -> None:
+    etl = find_etl_include()
+    if not etl:
+        raise RuntimeError("ETL headers not found; run `conan create . --build=missing` first")
+    cmd = ["g++", "-std=c++17", "-I", str(ROOT / "include"), "-isystem", etl,
+           str(DUMP_CPP), "-o", str(exe)]
+    cp = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    if cp.returncode != 0:
+        raise RuntimeError(f"dump_manifest compile failed:\n{cp.stderr}")
+
+
+def run_dump(exe: pathlib.Path) -> list[tuple[str, dict]]:
+    out = subprocess.run([str(exe)], cwd=ROOT, capture_output=True, text=True)
+    if out.returncode != 0:
+        raise RuntimeError(f"dump_manifest run failed: {out.stderr}")
+    rows = []
+    for line in out.stdout.splitlines():
+        if "\t" not in line:
+            continue
+        pack_id, _, payload = line.partition("\t")
+        rows.append((pack_id, json.loads(payload)))
+    return rows
+
+
+def yaml_scalar(v: str) -> str:
+    # Quote only when necessary (contains ':' or leading/trailing space).
+    if any(ch in v for ch in (":", "#")) or v != v.strip():
+        return json.dumps(v, ensure_ascii=False)
+    return v
+
+
+def emit_standards(dest: pathlib.Path) -> None:
+    lines = ["# 8-industry standards registry (generated by gen_compliance.py; source: plan §7.5.3)",
+             "industries:"]
+    for ind in INDUSTRIES:
+        lines.append(f"  - id: {ind['id']}")
+        lines.append(f"    industry: {yaml_scalar(ind['industry'])}")
+        lines.append(f"    standard: {yaml_scalar(ind['standard'])}")
+        lines.append(f"    position: {yaml_scalar(ind['position'])}")
+    dest.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def emit_pack(dest: pathlib.Path, pack_id: str, m: dict) -> None:
+    lines = [f"# manifest mirror for pack '{pack_id}' (generated by gen_compliance.py)",
+             f"id: {m['id']}",
+             f"version: {yaml_scalar(m['version'])}",
+             f"safety_class: {m['safety_class']}",
+             f"fidelity: {m['fidelity']}",
+             f"validity: {m['validity']}"]
+    lines.append("standards:")
+    for s in m.get("standards", []):
+        lines.append(f"  - id: {s['id']}")
+        lines.append(f"    title: {yaml_scalar(s['title'])}")
+    lines.append("thresholds:")
+    for t in m.get("thresholds", []):
+        lines.append(f"  - name: {t['name']}")
+        lines.append(f"    role: {t['role']}")
+        lines.append(f"    learnable: {str(t['learnable']).lower()}")
+    lines.append("claims:")
+    for c in m.get("claims", []):
+        lines.append(f"  - claim: {yaml_scalar(c['claim'])}")
+        lines.append(f"    artifact: {c['artifact']}")
+        lines.append(f"    falsifier: {yaml_scalar(c['falsifier'])}")
+    lines.append("sources:")
+    for s in m.get("sources", []):
+        lines.append(f"  - id: {s['id']}")
+        lines.append(f"    type: {s['type']}")
+        lines.append(f"    title: {yaml_scalar(s['title'])}")
+        lines.append(f"    confidence: {s['confidence']}")
+    dest.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def emit_sources(dest: pathlib.Path, pack_id: str, m: dict) -> None:
+    lines = [f"# provenance for pack '{pack_id}' (generated by gen_compliance.py)", "sources:"]
+    seen = set()
+    for s in m.get("sources", []):
+        if s["id"] in seen:
+            continue
+        seen.add(s["id"])
+        lines.append(f"  - id: {s['id']}")
+        lines.append(f"    type: {s['type']}")
+        lines.append(f"    title: {yaml_scalar(s['title'])}")
+        lines.append(f"    url: {yaml_scalar(s['url'])}")
+        lines.append(f"    accessed_on: {yaml_scalar(s['accessed_on'])}")
+        lines.append(f"    license_note: {yaml_scalar(s['license_note'])}")
+        lines.append(f"    used_for: {yaml_scalar(s['used_for'])}")
+        lines.append(f"    confidence: {s['confidence']}")
+    dest.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+MANIFEST_SOURCES = (
+    "include/xpert/examples/washing_machine/rule_pack.hpp",
+    "include/xpert/examples/dryer.hpp",
+    "include/xpert/pack/manifest.hpp",
+)
+
+
+def emit_provenance(dest: pathlib.Path) -> None:
+    """Record what the mirror was built from, so a pack edit that was not re-mirrored
+    is detectable without a compiler (the C++ dump needs ETL; this does not)."""
+    hashes = {}
+    for rel in MANIFEST_SOURCES:
+        hashes[rel] = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
+    dest.write_text(json.dumps({"source_sha256": hashes}, indent=2, sort_keys=True) + "\n",
+                    encoding="utf-8")
+
+
+def provenance_drift() -> list[str]:
+    path = MIRROR / "provenance.json"
+    if not path.is_file():
+        return ["provenance.json is missing: the mirror cannot be traced to its source"]
+    try:
+        recorded = json.loads(path.read_text(encoding="utf-8")).get("source_sha256") or {}
+    except json.JSONDecodeError as exc:
+        return [f"provenance.json does not parse: {exc}"]
+    problems = []
+    for rel in MANIFEST_SOURCES:
+        want = recorded.get(rel)
+        if not want:
+            problems.append(f"provenance.json does not record {rel}")
+            continue
+        if not (ROOT / rel).is_file():
+            problems.append(f"{rel} is missing")
+            continue
+        got = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
+        if got != want:
+            problems.append(
+                f"{rel} changed since the mirror was generated; run "
+                "`python3 .github/project/docs/compliance.py` and commit the mirror"
+            )
+    return problems
+
+
+def generate() -> int:
+    MIRROR.mkdir(parents=True, exist_ok=True)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    exe = CACHE / "dump_manifest"
+    compile_dump(exe)
+    rows = run_dump(exe)
+
+    emit_standards(MIRROR / "standards.yml")
+    packs_dir = MIRROR / "packs"
+    sources_dir = MIRROR / "sources"
+    packs_dir.mkdir(exist_ok=True)
+    sources_dir.mkdir(exist_ok=True)
+    for pack_id, m in rows:
+        emit_pack(packs_dir / f"{pack_id}.yml", pack_id, m)
+        emit_sources(sources_dir / f"{pack_id}.yml", pack_id, m)
+
+    emit_provenance(MIRROR / "provenance.json")
+
+    print(f"compliance mirror generated: {len(rows)} pack(s), {len(INDUSTRIES)} industries")
+    for pack_id, _ in rows:
+        print(f"  - packs/{pack_id}.yml")
+    return 0
+
+
+def scan_blacklist() -> list[str]:
+    hits = []
+    for path in sorted(DOCS_SOURCE.rglob("*.rst")):
+        text = path.read_text(encoding="utf-8")
+        # Paragraph-level scan: a paragraph that demonstrates "may not say"
+        # deliberately quotes the forbidden phrases, so it is not an over-claim.
+        _demo_markers = ("may not say", "may not claim", "never say", "never says", "may not be said", "must not say")
+        for para in text.split("\n\n"):
+            low = para.lower()
+            if any(k in low for k in _demo_markers):
+                continue
+            for phrase in BLACKLIST:
+                if phrase.lower() in low:
+                    hits.append(f"{path.relative_to(ROOT)}: {phrase}")
+    return hits
+
+
+def check() -> int:
+    failures = []
+    if not (MIRROR / "standards.yml").is_file():
+        failures.append(
+            f"{MIRROR.relative_to(ROOT)}/standards.yml is missing; "
+            "run python3 .github/project/docs/compliance.py"
+        )
+    else:
+        text = (MIRROR / "standards.yml").read_text(encoding="utf-8")
+        for ind in INDUSTRIES:
+            if f"id: {ind['id']}" not in text:
+                failures.append(f"standards.yml missing industry '{ind['id']}'")
+
+    packs_dir = MIRROR / "packs"
+    if not packs_dir.is_dir():
+        failures.append(f"{packs_dir.relative_to(ROOT)} is missing")
+    else:
+        if not list(packs_dir.glob("*.yml")):
+            failures.append(f"{packs_dir.relative_to(ROOT)} has no pack mirror")
+        for pack_yml in sorted(packs_dir.glob("*.yml")):
+            text = pack_yml.read_text(encoding="utf-8")
+            if "claims:" not in text:
+                failures.append(f"{pack_yml.name}: no claims section")
+            if "sources:" not in text:
+                failures.append(f"{pack_yml.name}: no sources section")
+
+    failures.extend(provenance_drift())
+
+    bl = scan_blacklist()
+    if bl:
+        failures.extend(f"blacklisted phrase: {b}" for b in bl)
+
+    if failures:
+        print("[compliance] release-level check FAIL")
+        for f in failures:
+            print(f"  - {f}")
+        return 1
+    print("[compliance] release-level check OK")
+    return 0
+
+
+def main() -> int:
+    if "--check" in sys.argv:
+        return check()
+    return generate()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
