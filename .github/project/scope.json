@@ -116,8 +116,16 @@
       "job": "docs",
       "gated_by": "docs",
       "condition": "trigger_docs",
-      "why": "bilingual documentation build",
-      "exit": "none planned"
+      "why": "bilingual documentation build. It is the only route whose product is checked by nothing else, which is why its starvation (below) matters",
+      "exit": "none planned",
+      "starved": [
+        "docs/sphinx/source",
+        "docs/sphinx/locales",
+        "docs/sphinx/source/_ext",
+        "docs/doxygen"
+      ],
+      "starved_why": "the docs job starts only when a pushed commit carries `:book:` (metadata-controller computes trigger_docs from the gitmoji set), so a change under docs/ or the Sphinx extension without that emoji is never built. Measured: the extension started raising MissingMirror at 30b9773 and the build stayed red for a week, because the next `:book:` push was 4de5000 (I30). D8/D9 now catch the two static classes of that failure on every push, but a bad cross-reference or a broken directive still only surfaces on a `:book:` push",
+      "starved_exit": "when the docs job no longer needs an emoji to start -- either the orchestrator gains a path-based trigger for docs/ and .github/project/docs/, or the docs build becomes cheap enough to run inside ci.sh; at that point delete `starved` and S5 stops asking"
     },
     {
       "name": "security",

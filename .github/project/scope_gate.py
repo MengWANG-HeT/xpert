@@ -12,6 +12,12 @@ wired into the orchestrator. The gate binds that file to the tree:
       and a removal condition is an accident waiting for someone to flip it
   S4  the reverse direction: every `uses: ./.github/workflows/X.yml` in the
       orchestrator is declared, so a new route cannot appear undescribed
+  S5  a route that only an emoji intent can start declares that starvation: `starved`
+      with a `why` and an `exit`. The docs build is the case that produced this rule --
+      it ran only on a `:book:` push, so a docs-breaking commit landed green and the
+      breakage survived a week (I30). A trigger that cannot fire on its own is a fact
+      worth stating in data, because the next person to read the route should not have
+      to rediscover it
 
 S4 is the one that keeps this from becoming a list nobody updates.
 """
@@ -114,6 +120,29 @@ def check(root: pathlib.Path) -> list[str]:
         if gate and gate not in {s.get("switch") for s in switches}:
             failures.append(f"S2 route {name}: gated_by {gate!r} is not a declared switch")
 
+        # S5: a route nothing but an emoji intent can start must say so, and say what would
+        # unstarve it. Silence here is how a weekly-blind build looks like a covered route.
+        starved = route.get("starved")
+        if starved is not None:
+            if not isinstance(starved, list) or not starved:
+                failures.append(
+                    f"S5 route {name}: `starved` must name the paths whose change does not "
+                    f"wake this route"
+                )
+            else:
+                for rel in starved:
+                    if not (root / str(rel)).exists():
+                        failures.append(
+                            f"S5 route {name}: starved path {rel!r} does not exist, so the "
+                            f"declaration describes nothing"
+                        )
+            for field in ("starved_why", "starved_exit"):
+                if not str(route.get(field) or "").strip():
+                    failures.append(
+                        f"S5 route {name}: declares starvation but no `{field}`; a blind spot "
+                        f"without a reason and an exit is an accident waiting to be trusted"
+                    )
+
     if caller_text:
         for target in sorted(set(USES.findall(caller_text))):
             if target not in declared:
@@ -204,6 +233,26 @@ def selftest() -> int:
             "S3 switch without exit fails",
             "missing `exit`",
             lambda t: _fixture(t, switches=[{k: v for k, v in SWITCH.items() if k != "exit"}]),
+        ),
+        (
+            "S5 a starved route without a why fails",
+            "declares starvation but no `starved_why`",
+            lambda t: _fixture(t, routes=[{**ROUTE, "starved": ["docs/"], "starved_exit": "x"}]),
+        ),
+        (
+            "S5 a starved route naming a path that does not exist fails",
+            "describes nothing",
+            lambda t: _fixture(
+                t,
+                routes=[{**ROUTE, "starved": ["nope/"], "starved_why": "w", "starved_exit": "x"}],
+            ),
+        ),
+        (
+            "S5 an empty starved list fails",
+            "must name the paths",
+            lambda t: _fixture(
+                t, routes=[{**ROUTE, "starved": [], "starved_why": "w", "starved_exit": "x"}]
+            ),
         ),
         (
             "S3 route without why fails",

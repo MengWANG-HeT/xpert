@@ -16,6 +16,9 @@ absence a defect rather than an environment difference:
      point is that a missing artefact fails the build instead of printing a notice
   D6 a translated page is translated: no non-header fuzzy entry, and a .mo that serves
      exactly what its .po declares — compared by content, because git keeps no mtime
+  D9 a page that instantiates a domain directive must name a pack that exists: the
+     extension raises MissingMirror for an unknown id, so a typo in a filled-in template
+     turns the whole build red, and until now nothing checked it before the build
   D8 a page carrying an unfilled placeholder is a template, not a page, and must be in
      `exclude_patterns` — Sphinx reads every .rst under source/, so a template with
      `<domain>` in it asks the compliance extension for a pack literally called "<domain>"
@@ -186,7 +189,7 @@ def _stale_translations(root: pathlib.Path, doc: dict) -> list[str]:
 # rule matched the raw shape and produced four false positives, which is how a gate gets
 # switched off instead of trusted.
 _PLACEHOLDER = re.compile(r"<([A-Za-z][A-Za-z0-9_ -]*)>")
-_DIRECTIVE_ARG = re.compile(r"^\s*\.\.\s+[\w-]+::\s+(.+)$")
+_DIRECTIVE_ARG = re.compile(r"^\s*\.\.\s+([\w-]+)::\s*(.*)$")
 _UNDERLINE = re.compile(r"^([=\-~^\"'+*#`:._]{3,})\s*$")
 # `Modal values ``Modal<T>``` is a title whose only angle brackets are inside an inline
 # literal -- C++ template syntax quoted for the reader, not a slot to fill in.
@@ -214,7 +217,10 @@ def _placeholder_pages(root: pathlib.Path, doc: dict) -> list[str]:
             candidates: list[str] = []
             directive = _DIRECTIVE_ARG.match(line)
             if directive:
-                candidates.append(directive.group(1))
+                # group(2): the argument. group(1) became the directive name when D9 needed it,
+                # and reading the wrong group silently turned D8 into a rule about directive
+                # names -- it passed every page and the fixture below caught it.
+                candidates.append(directive.group(2))
             elif index + 1 < len(lines) and _UNDERLINE.match(lines[index + 1]) and line.strip():
                 candidates.append(line)
             for candidate in candidates:
@@ -228,6 +234,44 @@ def _placeholder_pages(root: pathlib.Path, doc: dict) -> list[str]:
                 f"under source/, so a template is built as a page and the build fails on "
                 f"whatever fills the placeholder"
             )
+    return failures
+
+
+def _directive_packs(root: pathlib.Path, doc: dict) -> list[str]:
+    """D9: a directive that names a domain must name one the mirror has."""
+    failures: list[str] = []
+    spec = doc.get("directive_packs") or {}
+    if not spec:
+        return ["D9 docs are checked for domain directives but no `directive_packs` is declared"]
+    mirror_dir = root / str(doc.get("mirror") or "") / "packs"
+    ids: set[str] = set()
+    if mirror_dir.is_dir():
+        for path in mirror_dir.glob("*.yml"):
+            for line in path.read_text(encoding="utf-8").splitlines():
+                if line.startswith("id:"):
+                    ids.add(line.split(":", 1)[1].strip())
+    if not ids:
+        return [f"D9 no pack id in {mirror_dir.relative_to(root)}; no domain directive can resolve"]
+
+    source = root / str(doc.get("source") or "")
+    for path in sorted(source.rglob("*.rst")):
+        rel = path.relative_to(source).as_posix()
+        for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            match = _DIRECTIVE_ARG.match(line)
+            if not match:
+                continue
+            name, _, argument = match.group(1), None, match.group(2).strip()
+            if name not in spec:
+                continue
+            if not argument or _PLACEHOLDER.search(argument):
+                continue  # D8 owns the unfilled case
+            first = argument.split()[0].strip('"\'')
+            if first not in ids:
+                failures.append(
+                    f"D9 {rel}:{lineno} `{name}:: {first}` names no pack in the mirror "
+                    f"({', '.join(sorted(ids))}); the extension raises MissingMirror and the "
+                    f"build fails on a typo instead of here"
+                )
     return failures
 
 
@@ -399,8 +443,9 @@ def check(root: pathlib.Path) -> list[str]:
     # domains" long after the English had been corrected (I20).
     failures.extend(_stale_translations(root, doc))
 
-    # D8: a template is not a page.
+    # D8: a template is not a page. D9: a filled-in one names a real pack.
     failures.extend(_placeholder_pages(root, doc))
+    failures.extend(_directive_packs(root, doc))
 
     return failures
 
@@ -468,6 +513,7 @@ def _fixture(root: pathlib.Path, *, mirror=True, standards=None, packs=None, pro
         "packs": ["p"] if (packs is None or packs) else [],
         "source": "sphinx",
         "conf": "sphinx/conf.py",
+        "directive_packs": {"domain-banner": "packs"},
     }, indent=2), encoding="utf-8")
     return root
 
@@ -678,6 +724,39 @@ def selftest() -> int:
             "D7 an entry with no reference is not compared",
             "",
             lambda t: _fixture_locale(t, po_body=HEADER + '\nmsgid "Hello"\nmsgstr "x"\n', source="nothing\n"),
+        ),
+        (
+            "D9 a directive naming a pack the mirror does not have fails",
+            "names no pack in the mirror",
+            lambda t: _fixture(
+                t,
+                sphinx_pages={
+                    "index.rst": "Index\n=====\n",
+                    "x.rst": ".. domain-banner:: washer\n",
+                },
+            ),
+        ),
+        (
+            "D9 a directive naming a real pack passes",
+            "",
+            lambda t: _fixture(
+                t,
+                sphinx_pages={
+                    "index.rst": "Index\n=====\n",
+                    "x.rst": ".. domain-banner:: p\n",
+                },
+            ),
+        ),
+        (
+            "D9 an unfilled directive argument belongs to D8, not D9",
+            "carries the unfilled placeholder",
+            lambda t: _fixture(
+                t,
+                sphinx_pages={
+                    "index.rst": "Index\n=====\n",
+                    "x.rst": ".. domain-banner:: <domain>\n",
+                },
+            ),
         ),
         (
             "D8 a template page that is not excluded fails",

@@ -43,5 +43,8 @@
   "locales": "docs/sphinx/locales",
   "source_root": "docs/sphinx/source",
   "source": "docs/sphinx/source",
-  "conf": "docs/sphinx/source/conf.py"
+  "conf": "docs/sphinx/source/conf.py",
+  "directive_packs": {
+    "domain-banner": "packs"
+  }
 }
