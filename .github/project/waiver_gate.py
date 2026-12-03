@@ -342,7 +342,11 @@ def _fixture(root: pathlib.Path, *, source=SOURCE, waivers=None, doc=None, extra
             path.write_text(body, encoding="utf-8")
 
     # `git ls-files --others --exclude-standard` needs a repository to answer; without one
-    # W5 would fire on every fixture and hide the rule under test.
+    # W5 would fire on every fixture and hide the rule under test. The ignore rule matters
+    # too: a file is outside the tracked set because something ignores it, and without one
+    # `--others` lists it, the skip count stays 0, and the fixture models a tree where
+    # workspace/ is tracked -- which is not this repository.
+    (root / ".gitignore").write_text("workspace/\n", encoding="utf-8")
     subprocess.run(["git", "init", "-q"], cwd=root, check=True)
     return root
 
@@ -354,6 +358,13 @@ def _expect(name: str, marker: str, builder, available=_AUTO) -> bool:
         failures, notes = check(tmp, available=available)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+    if marker.startswith("skipped="):
+        want = int(marker.split("=", 1)[1])
+        hit = notes.get("skipped") == want and not failures
+        if not hit:
+            print(f"        got skipped={notes.get('skipped')!r}, failures={failures}")
+        print(f"  [{'ok' if hit else 'MISSED'}] {name}")
+        return hit
     hit = any(marker in f for f in failures) if marker else not failures
     print(f"  [{'ok' if hit else 'MISSED'}] {name}")
     if not hit:
@@ -488,7 +499,7 @@ def selftest() -> int:
         ),
         (
             "W5 a skipped file is still counted",
-            "",
+            "skipped=1",
             lambda t: _fixture(t, extra={"workspace/vendor/lib.hpp": "int x; // NOLINT\n"}),
         ),
         (
@@ -531,10 +542,11 @@ def main() -> int:
         f"[waiver] ok {notes['records']} exemption(s) in tracked files, all registered, "
         f"{notes['waivers']} waiver(s) still reach their exemption; {notes['w2']}"
     )
-    print(
-        f"[waiver] {notes['skipped']} source file(s) outside the tracked set were not "
-        f"scanned (vendor/workspace); say so rather than let them read as clean"
-    )
+    if notes["skipped"]:
+        print(
+            f"[waiver] {notes['skipped']} source file(s) outside the tracked set were not "
+            f"scanned (gitignored vendor/workspace); this gate does not vouch for them"
+        )
     return 0
 
 
