@@ -19,7 +19,7 @@
   ],
   "schema": 1,
   "scaffold": "0.3.11",
-  "tolerance_budget": 3,
+  "tolerance_budget": 4,
   "owned_dirs": [
     "include/",
     "src/",
@@ -129,6 +129,12 @@
       "patch": ".github/project/patches/clang-tidy-checks.patch",
       "why": "the template's `Checks: >` folded scalar swallows its own `# Generic` / `# CPP specific` lines as content, so bugprone-* and cppcoreguidelines-avoid-magic-numbers never ran while the file read as if they did (I22). The comment lines move above the key, where YAML reads them as comments, and the checks that stay off say so with the count and the trigger. The effective check set is unchanged by this edit -- verified by running clang-tidy with both configs over the same headers and comparing diagnostic counts",
       "exit": "when the template moves those comments out of the scalar itself; the tolerated entry then matches upstream and S2 refuses it as stale"
+    },
+    {
+      "path": ".github/workflows/security-linters.yml",
+      "patch": ".github/project/patches/pin-clang-tidy.patch",
+      "why": "clang-tidy was installed with apt, so its version was whatever ubuntu-latest shipped that week; a clang-tidy release changes the check set and WarningsAsErrors turns a new check into a red build on a tree nobody touched (I21). The pin moves to `pip install clang-tidy==23.1.6`, whose manylinux_2_28 x86_64 wheel carries the binary and reports 'LLVM version 23.1.6'. Measured before the edit: that binary reports zero diagnostics on every header in include/ and on the src/ TUs with this project's check set",
+      "exit": "when the template pins clang-tidy itself, at which point the patch reverses to the pin and S2 refuses the stale entry"
     }
   ]
 }

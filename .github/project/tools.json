@@ -52,10 +52,16 @@
     },
     {
       "id": "clang-tidy",
-      "pin": null,
+      "pin": "23.1.6",
+      "pin_form": "exact",
       "version_arg": "--version",
-      "why": "installed with `apt-get install -y clang-tidy`, so the version is whatever ubuntu-latest ships that week; a clang-tidy release changes the check set, and WarningsAsErrors turns a new check into a red build on a tree nobody touched",
-      "exit": "pin it in .github/workflows/security-linters.yml (`pip install clang-tidy==23.1.6`, a wheel exists for manylinux_2_27/2_28 x86_64) and add a tolerated fork for that file, raising scaffold.json tolerance_budget from 2 to 3; blocked on the template-file decision, not on the tool"
+      "installs": [
+        {
+          "file": ".github/workflows/security-linters.yml",
+          "must_contain": "clang-tidy==23.1.6"
+        }
+      ],
+      "why": "apt's clang-tidy floated with the runner image, and a release changes the check set, so WarningsAsErrors could turn a new check into a red build on a tree nobody touched; the pip wheel carries the binary and its version prints on the second line, which is why T4 reads the whole output"
     },
     {
       "id": "cmake",
