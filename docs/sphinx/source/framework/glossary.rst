@@ -25,7 +25,9 @@ consistently throughout the documentation. Each entry gives the English term
      - host-triggered evidence (human selection, sensor reading) driving the posterior update
    * - ``ExpertSystem``
      - 专家系统
-     - the single stable interface (decide/adapt/export/import/manifest) implemented by both engines
+     - the detection trait (decide/adapt/export/import/manifest); ``RuleEngine`` implements it on a rule
+       pack's behalf, the Bayesian side does not — the two interfaces are split, and ``interfaces.json``
+       says so
 
 .. list-table:: Engines and domain packs
    :header-rows: 1

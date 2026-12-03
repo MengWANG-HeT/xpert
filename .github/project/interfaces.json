@@ -16,7 +16,10 @@
   "source": "include/xpert/pack/domain_list.hpp",
   "mode": "split",
   "mode_why": "the rule engine implements the interface on behalf of its pack; the Bayesian pack is a schema consumed by free functions, so no single type satisfies the trait for both",
-  "probe_scopes": ["test_package/test", "benchmark"],
+  "probe_scopes": [
+    "test_package/test",
+    "benchmark"
+  ],
   "engines": [
     {
       "kind": "rule",
@@ -29,7 +32,13 @@
       "shape": {
         "trait": "is_rule_pack_v",
         "file": "include/xpert/pack/pack.hpp",
-        "members": ["Vocabulary", "Derivation", "Policy", "ThresholdRoles", "Messages"]
+        "members": [
+          "Vocabulary",
+          "Derivation",
+          "Policy",
+          "ThresholdRoles",
+          "Messages"
+        ]
       }
     },
     {
@@ -67,12 +76,23 @@
     {
       "path": "docs/sphinx/source/framework/core-abstractions.rst",
       "why": "the reference section is where a reader checks the claim the front page makes",
-      "must_contain": ["``RuleEngine`` implements it"]
+      "must_contain": [
+        "``RuleEngine`` implements it"
+      ]
     },
     {
       "path": "docs/sphinx/source/framework/engines.rst",
       "why": "the engines page has to keep stating that the two implementations are separate",
-      "must_contain": ["The rule and Bayesian implementations are separate."]
+      "must_contain": [
+        "The rule and Bayesian implementations are separate."
+      ]
+    },
+    {
+      "path": "docs/sphinx/source/framework/glossary.rst",
+      "why": "the term table said ExpertSystem was \"implemented by both engines\", which contradicts mode=split and was the last surviving copy of the I15 claim; V5 now covers the page a reader uses to look a term up",
+      "must_contain": [
+        "the detection trait (decide/adapt/export/import/manifest)"
+      ]
     }
   ]
 }

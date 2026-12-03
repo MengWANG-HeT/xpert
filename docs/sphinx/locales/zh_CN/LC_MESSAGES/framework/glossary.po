@@ -135,11 +135,14 @@ msgstr ""
 msgid "专家系统"
 msgstr ""
 
-#: ../../source/framework/glossary.rst:28 797fcecd26044a0783f7cef7b3a85a55
+#: ../../source/framework/glossary.rst:30 dc68e2681f944959816aed63962838ab
 msgid ""
-"the single stable interface (decide/adapt/export/import/manifest) "
-"implemented by both engines"
-msgstr "两个引擎共同实现的单一稳定接口（decide/adapt/export/import/manifest）"
+"the detection trait (decide/adapt/export/import/manifest); ``RuleEngine`` "
+"implements it on a rule pack's behalf, the Bayesian side does not — the two "
+"interfaces are split, and ``interfaces.json`` says so"
+msgstr ""
+"检测 trait（decide/adapt/export/import/manifest）；``RuleEngine`` 代为满足规则包的接口，"
+"贝叶斯侧不满足——两条接口是 split 的，``interfaces.json`` 记录这一结论"
 
 #: ../../source/framework/glossary.rst:30 dc68e2681f944959816aed63962838ab
 msgid "Engines and domain packs"
