@@ -170,7 +170,16 @@ def _config_scalars(root: pathlib.Path, rel: str, key: str) -> list[tuple[int, s
     return values
 
 
-def check(root: pathlib.Path) -> list[str]:
+def check(root: pathlib.Path, notes: dict | None = None) -> list[str]:
+    """Every static rule's findings.
+
+    `notes` is an optional out-parameter for counts that are not findings: T7 compares two
+    things (the tool's own output, and the line the gate prints from it) and *neither*
+    comparison can be made for a tool that is not installed here. T4 reports that gap; T7
+    used to discard it, so a run that compared one tool out of three looked exactly like a
+    run that compared all three (I27). A count that only appears when it is interesting is
+    a count nobody can trust, so main() prints it unconditionally.
+    """
     doc, err = _load(root)
     if err:
         return [err]
@@ -262,8 +271,11 @@ def check(root: pathlib.Path) -> list[str]:
                 )
 
     # T7: the printed line must be the compared version.
-    printed_failures, _ = printer_failures(root, doc)
+    printed_failures, printed_compared, printed_absent = printer_failures(root, doc)
     failures.extend(printed_failures)
+    if notes is not None:
+        notes["t7_compared"] = printed_compared
+        notes["t7_absent"] = printed_absent
 
     # T3: discovery -- a tool the template's runner needs must be described here.
     invoker = doc.get("invoker") or {}
@@ -311,16 +323,19 @@ def _load_printer(root: pathlib.Path, rel: str):
     return printer, None
 
 
-def printer_failures(root: pathlib.Path, doc: dict, which=shutil.which) -> tuple[list[str], list[str]]:
-    """(T7 failures, ids whose version could not be printed here)."""
+def printer_failures(
+    root: pathlib.Path, doc: dict, which=shutil.which
+) -> tuple[list[str], list[str], list[str]]:
+    """(T7 failures, ids compared, ids that could not be printed here)."""
     failures: list[str] = []
+    compared: list[str] = []
     not_compared: list[str] = []
     rel = str((doc.get("invoker") or {}).get("file") or "")
     printer, err = _load_printer(root, rel)
     if err:
         # Not a skip: an unverifiable printer is the state that let I26 live in a green build.
         failures.append(f"T7 {err}")
-        return failures, not_compared
+        return failures, compared, not_compared
 
     for tool in doc.get("tools") or []:
         tid = str(tool.get("id") or "")
@@ -338,12 +353,13 @@ def printer_failures(root: pathlib.Path, doc: dict, which=shutil.which) -> tuple
         except Exception as exc:  # noqa: BLE001 - a printer that raises prints nothing
             failures.append(f"T7 {tid}: printing the version raised {exc.__class__.__name__}: {exc}")
             continue
+        compared.append(tid)
         if not _pin_matches(printed, str(pin)):
             failures.append(
                 f"T7 {tid}: the gate prints {printed!r}, which does not state the pin {pin!r}; "
                 "the line a reader consults cannot confirm which binary ran"
             )
-    return failures, not_compared
+    return failures, compared, not_compared
 
 
 def compare(root: pathlib.Path, doc: dict) -> tuple[list[str], list[str], list[str], list[str]]:
@@ -579,7 +595,7 @@ def _expect_printer() -> int:
                 "tools": [{"id": "fake-tool", "pin": ".".join(str(n) for n in pin_parts),
                            "pin_form": "exact"}],
             }
-            failures, _ = printer_failures(tmp, doc, which=lambda _: str(exe))
+            failures, _, _ = printer_failures(tmp, doc, which=lambda _: str(exe))
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
         hit = any(marker in f for f in failures) if marker else not failures
@@ -588,6 +604,111 @@ def _expect_printer() -> int:
             print(f"        expected {'no failure' if not marker else repr(marker)}")
             for f in failures:
                 print(f"        got: {f}")
+        ok += hit
+    return ok + _expect_t7_tally() + _expect_t7_notes()
+
+
+def _expect_t7_notes() -> int:
+    """The wiring: `check()` must hand its tally to whoever reports.
+
+    The rule was right and its count was computed -- and then thrown away, so the log of a
+    run that compared 1 of 4 tools was byte-identical to a run that compared 4 of 4. A
+    fixture on `printer_failures` alone cannot see that: the defect was one discarded
+    return value away from it (I27).
+    """
+    import tempfile
+
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="toolver-notes-"))
+    try:
+        (tmp / PROJECT).mkdir(parents=True, exist_ok=True)
+        doc = {
+            "invoker": {"file": "gates.py"},
+            "tools": [
+                {"id": "definitely-not-installed", "pin": "1.2.3", "pin_form": "exact"},
+                {"id": "cache-only", "pin": "9.9.9", "pin_form": "metadata",
+                 "compare": "none", "compare_why": "lives in a package cache"},
+            ],
+        }
+        (tmp / PROJECT / CONFIG).write_text(json.dumps(doc), encoding="utf-8")
+        (tmp / "gates.py").write_text(PRINTER_FIXED, encoding="utf-8")
+        notes: dict = {}
+        check(tmp, notes)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # Both keys must exist even when they are empty: "compared 0 of 1" and "compared nothing
+    # at all" are different facts, and only a present-but-empty list states the first.
+    checks = [
+        ("T7 check() hands back a compared list, even when it is empty",
+         notes.get("t7_compared") == []),
+        ("T7 check() names the tool it could not compare",
+         notes.get("t7_absent") == ["definitely-not-installed"]),
+        # Both keys must exist first: a check that reads `notes.get(k) or []` is satisfied
+        # by the key being absent, which is exactly the state this fixture exists to catch.
+        ("T7 check() keeps a compare:none pin out of the tally",
+         "t7_compared" in notes and "t7_absent" in notes
+         and "cache-only" not in notes["t7_compared"]
+         and "cache-only" not in notes["t7_absent"]),
+    ]
+    ok = 0
+    for name, hit in checks:
+        print(f"  [{'ok' if hit else 'MISSED'}] {name}")
+        if not hit:
+            print(f"        got notes = {notes}")
+        ok += hit
+    return ok
+
+
+def _expect_t7_tally() -> int:
+    """The count must be reported, and must be the truth (I27).
+
+    A gate that compares 1 of 4 tools and prints nothing about it is indistinguishable from
+    one that compared all 4. These two fixtures hold the tally honest: an installed tool is
+    counted as compared, an uninstalled one is named as not compared, and `compare: none` is
+    in neither because that pin is not about the PATH binary.
+    """
+    import tempfile
+
+    cases = [
+        ("T7 counts an installed tool as compared and names the missing one",
+         ["fake-tool"], 1, 1, ()),
+        ("T7 a run that compared nothing says 0 rather than staying silent",
+         [], 0, 2, ()),
+        ("T7 compare:none is eligible for neither list",
+         [], 0, 2, ("cache-only",)),
+    ]
+    ok = 0
+    for index, (name, present, want_compared, want_absent, excluded) in enumerate(cases):
+        tmp = pathlib.Path(tempfile.mkdtemp(prefix="toolver-tally-"))
+        try:
+            (tmp / "gates.py").write_text(PRINTER_FIXED, encoding="utf-8")
+            exe = tmp / "fake-tool"
+            exe.write_text(f"#!/bin/sh\ncat <<'EOF'\n{LLVM_MULTILINE}EOF\n", encoding="utf-8")
+            exe.chmod(0o755)
+            tools = [
+                {"id": "fake-tool", "pin": "23.1.6", "pin_form": "exact"},
+                {"id": "ghost-tool", "pin": "1.2.3", "pin_form": "exact"},
+            ]
+            if index == 2:
+                tools.append({"id": "cache-only", "pin": "9.9.9", "pin_form": "metadata",
+                              "compare": "none", "compare_why": "lives in a package cache"})
+            doc = {"invoker": {"file": "gates.py"}, "tools": tools}
+            failures, compared, absent = printer_failures(
+                tmp, doc, which=lambda tid: str(exe) if tid in present else None
+            )
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        got = (len(compared), len(absent))
+        want = (want_compared, want_absent)
+        # A missing binary is a count, not a finding: the rule must stay quiet while the
+        # tally reports the gap. `compare: none` belongs to neither list, because that pin
+        # is not about the PATH binary at all.
+        leaked = [tid for tid in excluded if tid in compared or tid in absent]
+        hit = got == want and not failures and not leaked
+        print(f"  [{'ok' if hit else 'MISSED'}] {name}")
+        if not hit:
+            print(f"        expected compared/absent {want} with no failure and no {excluded}, "
+                  f"got {got} / {failures} / leaked {leaked}")
         ok += hit
     return ok
 
@@ -680,7 +801,7 @@ def selftest() -> int:
     passed = sum(1 for name, marker, build in cases if _expect(name, marker, build))
     passed += _expect_matching()
     passed += _expect_printer()
-    total = len(cases) + 3 + 5
+    total = len(cases) + 3 + 5 + 3 + 3
     print(f"  {passed}/{total} fixtures behaved")
     return 0 if passed == total else 1
 
@@ -690,7 +811,8 @@ def main() -> int:
         return selftest()
 
     root = pathlib.Path(".").resolve()
-    failures = check(root)
+    notes: dict = {}
+    failures = check(root, notes)
     doc, _ = _load(root)
     if doc:
         mismatches, compared, absent, skipped = compare(root, doc)
@@ -707,6 +829,23 @@ def main() -> int:
     pinned = [t for t in (doc or {}).get("tools") or [] if t.get("pin") is not None]
     unpinned = [t for t in (doc or {}).get("tools") or [] if t.get("pin") is None]
     print(f"[toolver] ok {len(pinned)} pinned, {len(compared)} compared on this machine")
+    # T7's own tally, printed whether or not it is interesting. The rule compares two things
+    # -- the tool's own output and the line the gate prints from it -- and a tool that is not
+    # installed here gets neither. Saying "printed 1 of 3" is the difference between a check
+    # that passed and a check that never ran (I27).
+    t7_compared = notes.get("t7_compared") or []
+    t7_absent = notes.get("t7_absent") or []
+    t7_eligible = len(t7_compared) + len(t7_absent)
+    if t7_eligible:
+        print(
+            f"[toolver] T7 compared the printed version of {len(t7_compared)} of "
+            f"{t7_eligible} eligible tool(s)"
+        )
+    if t7_absent:
+        print(
+            f"[toolver] T7 could not print {len(t7_absent)} tool(s) that are not on PATH: "
+            f"{', '.join(t7_absent)}"
+        )
     if absent:
         print(
             f"[toolver] {len(absent)} tool(s) not on PATH, so their version was NOT compared: "
