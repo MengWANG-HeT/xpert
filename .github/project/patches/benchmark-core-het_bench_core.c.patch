@@ -1,0 +1,36 @@
+--- a/benchmark/core/het_bench_core.c
++++ b/benchmark/core/het_bench_core.c
+@@ -100,6 +100,12 @@
+ }
+ 
+ int bench_run_all(const Manifest *const pManifest) {
++  /* One failed case must fail the run. `status` used to be reused as the loop variable and
++   * returned at the end, so the exit status was whatever the LAST case reported: a first case
++   * failing and a last case passing returned 1 from here, and main() turned that into exit 0.
++   * Measured before the fix: "CASE_ERROR| rule_pipeline_1 [0 / 100]" followed by
++   * "PROCESS EXIT=0". */
++  int all_passed = 1;
+   int status = 0;
+   __log("BENCHMARK_START\r\n", 17U);
+ 
+@@ -147,10 +153,18 @@
+       bench_put_u32(loops);
+       __log("]\r\n", 3U);
+     }
++    if (!status) {
++      all_passed = 0;
++    }
+     __print_repeat(pCase->name, loops);
+-    __print_result(pCase->name, duration_ns / loops);
++    /* A failed case has no measurement: the loop stopped at `failed_at`, so dividing the
++     * elapsed ticks by `loops` would publish a number for work the case did not do. REPEAT is
++     * kept because it is a count, not a claim; RESULT is withheld. */
++    if (status) {
++      __print_result(pCase->name, duration_ns / loops);
++    }
+   }
+ 
+   __log("BENCHMARK_END\r\n", 15U);
+-  return status;
++  return all_passed;
+ }

@@ -19,7 +19,7 @@
   ],
   "schema": 1,
   "scaffold": "0.3.11",
-  "tolerance_budget": 4,
+  "tolerance_budget": 6,
   "owned_dirs": [
     "include/",
     "src/",
@@ -135,6 +135,18 @@
       "patch": ".github/project/patches/pin-clang-tidy.patch",
       "why": "clang-tidy was installed with apt, so its version was whatever ubuntu-latest shipped that week; a clang-tidy release changes the check set and WarningsAsErrors turns a new check into a red build on a tree nobody touched (I21). The pin moves to `pip install clang-tidy==23.1.6`, whose manylinux_2_28 x86_64 wheel carries the binary and reports 'LLVM version 23.1.6'. Measured before the edit: that binary reports zero diagnostics on every header in include/ and on the src/ TUs with this project's check set",
       "exit": "when the template pins clang-tidy itself, at which point the patch reverses to the pin and S2 refuses the stale entry"
+    },
+    {
+      "path": "benchmark/core/het_bench_core.c",
+      "patch": ".github/project/patches/benchmark-core-het_bench_core.c.patch",
+      "why": "the template's bench_run_all() reuses `status` as its loop variable and returns it, so the exit code is whatever the LAST case reported, and __print_result() is called outside the success branch, so a failed case still printed `RESULT|<case>|<ns/call>`. Measured on the unmodified file with case 0 forced to fail: `CASE_ERROR| failing_first [0 / 100]`, `RESULT|failing_first|1000000`, process exit 0. A benchmark that reports a number for work it did not do, and a green exit code for a run that failed, is worse than no benchmark (B3)",
+      "exit": "when the template aggregates the per-case status and guards the RESULT line itself, at which point the patch reverses to the pin and S2 refuses the stale entry"
+    },
+    {
+      "path": "benchmark/README.md",
+      "patch": ".github/project/patches/benchmark-README.md.patch",
+      "why": "the output-protocol table documented `RESULT` as the machine-readable value without saying it is absent for a failed case, and never stated the exit-code contract, so a reader could not tell a missing measurement from a truncated log. The fork adds both: `RESULT` is emitted only on success, and a single failed case makes the process exit non-zero. `bench_gate.py` B4 reads these two sentences, so the documentation is checked rather than merely written",
+      "exit": "when the template states the exit-code contract and the withheld-RESULT rule, at which point the patch reverses to the pin"
     }
   ]
 }
