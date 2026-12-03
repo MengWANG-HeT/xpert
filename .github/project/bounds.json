@@ -15,10 +15,13 @@
     "the bound is not a guard: the fragments are executable lines.",
     "`scan` is where B4 looks for a seventh container. An undeclared fixed-capacity array",
     "or vector there is red, so the inventory cannot grow by accident -- and cannot shrink",
-    "by deleting an entry, because B1 re-reads every declaration."
+    "by deleting an entry, because B1 re-reads every declaration.",
+    "A capacity reached through a symbol is declared `derived`: the C++ constant is defined from the C macro (`via`) and the macro is read out of `via_file`. B6 then refuses a second bare extent for the same element type and value, so `Garment items[32]` cannot survive next to a `kMaxLoadItems` that says 32 -- and the copy that filled the literal while the guard checked the macro is exactly how the frozen ABI would have been overflowed by a one-line change to the public limit."
   ],
   "schema": 1,
-  "scan": ["include/xpert"],
+  "scan": [
+    "include/xpert"
+  ],
   "containers": [
     {
       "id": "observation-fields",
@@ -79,25 +82,31 @@
     {
       "id": "load-items",
       "declares": "include/xpert/examples/washing_machine/types.hpp",
-      "container": "Garment items[32]",
+      "container": "Garment items[kMaxLoadItems]",
       "capacity": {
-        "symbol": null,
+        "symbol": "kMaxLoadItems",
         "value": 32,
-        "form": "literal"
+        "form": "derived",
+        "via": "XPERT_WASHING_MAX_ITEMS",
+        "via_file": "include/xpert/examples/washing_machine/washing_api.h",
+        "symbol_file": "include/xpert/examples/washing_machine/types.hpp"
       },
       "writer": "include/xpert/examples/washing_machine/rule_pack.hpp",
       "state": "defective",
-      "why": "item_count is a uint8_t (0..255) and every loop is `i < item_count` over items[32]; parsing casts the observation's int straight to uint8_t, so item_count = 40 is accepted and evaluate() reads past the array -- ASan reports READ of size 1",
+      "why": "item_count is a uint8_t (0..255) and every loop is `i < item_count` over items[kMaxLoadItems]; parsing casts the observation's int straight to uint8_t, so item_count = 40 is accepted and evaluate() reads past the array -- ASan reports READ of size 1. The bound itself is unified now: kMaxLoadItems is defined from the C ABI's XPERT_WASHING_MAX_ITEMS, so the C range check and the C++ array can no longer diverge",
       "trigger": "when parse() range-checks item_count against the array extent and returns fail(XPERT_ERR_RANGE), plus a test at kMaxItems and kMaxItems + 1"
     },
     {
       "id": "derived-garments",
       "declares": "include/xpert/examples/washing_machine/rule_pack.hpp",
-      "container": "DerivedGarment derived[32]",
+      "container": "DerivedGarment derived[kMaxLoadItems]",
       "capacity": {
-        "symbol": null,
+        "symbol": "kMaxLoadItems",
         "value": 32,
-        "form": "literal"
+        "form": "derived",
+        "via": "XPERT_WASHING_MAX_ITEMS",
+        "via_file": "include/xpert/examples/washing_machine/washing_api.h",
+        "symbol_file": "include/xpert/examples/washing_machine/types.hpp"
       },
       "writer": "include/xpert/examples/washing_machine/rule_pack.hpp",
       "state": "defective",

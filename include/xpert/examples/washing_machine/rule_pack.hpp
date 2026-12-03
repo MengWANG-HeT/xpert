@@ -677,7 +677,7 @@ struct WashingRulePack {
             return out;
         }
 
-        DerivedGarment derived[32]{};
+        DerivedGarment derived[kMaxLoadItems]{};
         for (std::uint8_t i = 0; i < req.item_count; ++i) {
             derived[i] = derive(req.items[i]);
         }

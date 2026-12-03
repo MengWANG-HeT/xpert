@@ -9,13 +9,24 @@
  * @since 0.1
  */
 
+#include <cstddef>
 #include <cstdint>
 
 #include "xpert/core/decision.hpp"
 #include "xpert/core/names.hpp"
+#include "xpert/examples/washing_machine/washing_api.h"
 #include "xpert/pack/manifest.hpp"
 
 namespace xpert::examples::washing_machine {
+
+/**
+ * @brief 单次装载上限。
+ *
+ * 唯一来源是 C ABI 的 `XPERT_WASHING_MAX_ITEMS`：C 侧用它声明 `items[]` 与做入参范围检查，
+ * C++ 侧必须用同一个值声明 `WashRequest::items[]`，否则「检查守宏、写入填字面量」会让
+ * 一次看似良性的上限调整直接把越界写进冻结 ABI（I19）。
+ */
+inline constexpr std::size_t kMaxLoadItems = XPERT_WASHING_MAX_ITEMS;
 
 // ---------------------------------------------------------------------------
 // 词表：位集 / 枚举（与 Python frozenset 一一对应）
@@ -240,7 +251,7 @@ struct Garment {
 /** 一次装载请求。 */
 struct WashRequest {
     std::uint8_t item_count = 0;
-    Garment items[32]{};
+    Garment items[kMaxLoadItems]{};
     ColorStrategy color_strategy = ColorStrategy::Mixed;
     bool has_color_group = false;
     ColorGroup color_group = ColorGroup::White;

@@ -113,7 +113,36 @@ def _declared(root: pathlib.Path, rel: str, cap: dict, entry_container: str = ""
             if _norm(match.group(0)) == want:
                 return None
         return f"{rel} no longer declares {entry_container!r}"
-    return f"capacity form {form!r} is neither 'constant' nor 'literal'"
+    if form == "derived":
+        # The C++ side of a C ABI bound. One container, one bound: the symbol must be
+        # defined from the macro, the macro must still hold the declared value, and the
+        # container must be sized with the symbol -- not with a copy of the number.
+        via = str(cap.get("via") or "")
+        if not symbol or not via:
+            return "declares a derived capacity with no symbol or no via"
+        # The alias may be defined in a shared header while the container lives elsewhere.
+        symbol_file = str(cap.get("symbol_file") or rel)
+        symbol_text, symbol_err = _read(root, symbol_file)
+        if symbol_err:
+            return symbol_err
+        if not re.search(
+            rf"\b{re.escape(str(symbol))}\s*=\s*{re.escape(via)}\s*;",
+            "\n".join(_code_lines(symbol_text)),
+        ):
+            return f"{symbol_file} no longer defines {symbol} as {via}"
+        macro, macro_err = _read(root, str(cap.get("via_file") or ""))
+        if macro_err:
+            return macro_err
+        if not re.search(
+            rf"#\s*define\s+{re.escape(via)}\s+{re.escape(str(value))}\b", macro
+        ):
+            return f"{cap.get('via_file')} no longer defines {via} as {value}"
+        if not re.search(
+            rf"(?:etl::vector|std::array)\s*<[^,;>]+,\s*{re.escape(str(symbol))}\s*>", code
+        ) and not re.search(rf"\[\s*{re.escape(str(symbol))}\s*\]", code):
+            return f"{rel} declares {symbol} but nothing is sized with it"
+        return None
+    return f"capacity form {form!r} is neither 'constant', 'literal' nor 'derived'"
 
 
 def check(root: pathlib.Path) -> list[str]:
@@ -192,6 +221,37 @@ def check(root: pathlib.Path) -> list[str]:
                     if fragment not in text:
                         failures.append(f"B5 {cid}: {rel} no longer names {fragment!r}")
 
+    # B6: one container, one bound. A capacity reached through a symbol must not also
+    # exist as a bare extent for the same element type -- that is the two-bounds shape
+    # which let a guard protect a macro while the copy filled a literal array (I19).
+    for entry in containers:
+        cap = entry.get("capacity") or {}
+        if cap.get("form") != "derived":
+            continue
+        cid = str(entry.get("id"))
+        element = re.sub(r"\s+", " ", str(entry.get("container") or "")).split(" ")[0]
+        value = str(cap.get("value"))
+        if not element or not element.isidentifier():
+            failures.append(f"B6 {cid}: container text gives no element type to look for")
+            continue
+        for scope in doc.get("scan") or ["include/xpert"]:
+            base = root / scope
+            if not base.is_dir():
+                continue
+            for path in sorted(base.rglob("*")):
+                if not path.is_file() or path.suffix not in (".hpp", ".h", ".c", ".cpp"):
+                    continue
+                code = "\n".join(_code_lines(path.read_text(encoding="utf-8", errors="ignore")))
+                for match in ARRAY.finditer(code):
+                    if match.group("type") != element or match.group("cap") != value:
+                        continue
+                    line = code[: match.start()].count("\n") + 1
+                    failures.append(
+                        f"B6 {cid}: {path.relative_to(root).as_posix()}:{line} declares "
+                        f"{match.group(0).strip()!r} for the same element type and value; size it with "
+                        f"{cap.get('symbol')} so the C and C++ bounds cannot drift apart"
+                    )
+
     # B4: the inventory cannot grow by accident. Every fixed-capacity declaration in the
     # scanned roots must belong to a declared container.
     # A literal container is matched by its declaration text, and the text is consumed:
@@ -253,6 +313,31 @@ class Widgets {
 struct Slots {
     int slots[4]{};
 };
+
+inline constexpr std::size_t kMaxSlots = MAX_SLOTS;
+
+struct Load {
+    Slot slots[kMaxSlots]{};
+};
+"""
+
+ABI = """#pragma once
+#define MAX_SLOTS 4
+"""
+
+SLOT_HEADER = """#pragma once
+#include <cstddef>
+#include "abi.h"
+
+struct Slot {
+    int x;
+};
+
+inline constexpr std::size_t kMaxSlots = MAX_SLOTS;
+
+struct Load {
+    Slot slots[kMaxSlots]{};
+};
 """
 
 GUARD = "if (items_.size() >= kMaxWidgets) {\n            return false;\n        }"
@@ -279,6 +364,22 @@ def _data(**patch):
                 "test": {"file": "test/widgets_test.cpp", "must_contain": ["kMaxWidgets"]},
             },
             {
+                "id": "load",
+                "declares": "include/widgets.hpp",
+                "container": "Slot slots[kMaxSlots]",
+                "capacity": {
+                    "symbol": "kMaxSlots",
+                    "value": 4,
+                    "form": "derived",
+                    "via": "MAX_SLOTS",
+                    "via_file": "include/abi.h",
+                    "symbol_file": "include/widgets.hpp",
+                },
+                "state": "defective",
+                "why": "nothing range-checks the count",
+                "trigger": "when the parser refuses more than kMaxSlots",
+            },
+            {
                 "id": "slots",
                 "declares": "include/widgets.hpp",
                 "container": "int slots[4]",
@@ -293,11 +394,11 @@ def _data(**patch):
     return base
 
 
-def _fixture(root: pathlib.Path, *, header=HEADER, test=TEST, doc=None, drop=()):
+def _fixture(root: pathlib.Path, *, header=HEADER, test=TEST, doc=None, drop=(), abi=ABI):
     project = root / PROJECT
     project.mkdir(parents=True, exist_ok=True)
     (project / CONFIG).write_text(json.dumps(doc if doc is not None else _data(), ensure_ascii=False), encoding="utf-8")
-    files = {"include/widgets.hpp": header}
+    files = {"include/widgets.hpp": header, "include/abi.h": abi}
     if test is not None:
         files["test/widgets_test.cpp"] = test
     for rel, text in files.items():
@@ -329,11 +430,45 @@ def _with(containers):
     return lambda t: _fixture(t, doc=_data(containers=containers))
 
 
+def _slots_doc():
+    """The two-container inventory the derived fixtures use, without the widgets entry."""
+    return _data(containers=[c for c in _data()["containers"] if c["id"] == "load"])
+
+
 def selftest() -> int:
     print("bounds_gate selftest")
-    widgets, slots = _data()["containers"]
+    widgets = _data()["containers"][0]
+    slots = next(c for c in _data()["containers"] if c["id"] == "slots")
     cases = [
         ("green fixture passes", "", lambda t: _fixture(t)),
+        (
+            "green fixture with a derived capacity passes",
+            "",
+            lambda t: _fixture(t, header=SLOT_HEADER, doc=_slots_doc()),
+        ),
+        (
+            "B6 a literal copy of a derived bound fails",
+            "size it with kMaxSlots so the C and C++ bounds cannot drift apart",
+            lambda t: _fixture(
+                t,
+                header=SLOT_HEADER.replace("Slot slots[kMaxSlots]", "Slot slots[4]"),
+                doc=_slots_doc(),
+            ),
+        ),
+        (
+            "B6 an alias defined from the wrong macro fails",
+            "no longer defines kMaxSlots as MAX_SLOTS",
+            lambda t: _fixture(
+                t,
+                header=SLOT_HEADER.replace("= MAX_SLOTS", "= 4"),
+                doc=_slots_doc(),
+            ),
+        ),
+        (
+            "B6 a macro that stopped holding the declared value fails",
+            "no longer defines MAX_SLOTS as 4",
+            lambda t: _fixture(t, abi=ABI.replace("MAX_SLOTS 4", "MAX_SLOTS 8"), doc=_slots_doc()),
+        ),
         (
             "B1 a loosened capacity symbol fails",
             "no longer declares",
