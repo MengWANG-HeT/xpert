@@ -28,10 +28,16 @@
   "core": "benchmark/core/het_bench_core.c",
   "harness_header": "benchmark/core/het_bench_core.h",
   "runner": {
-    "include_dirs": ["benchmark", "include"],
+    "include_dirs": [
+      "benchmark",
+      "include"
+    ],
     "cc": "cc",
     "cxx": "c++",
-    "c_flags": ["-std=c11", "-O0"],
+    "c_flags": [
+      "-std=c11",
+      "-O0"
+    ],
     "fake_failure": {
       "from": "status = pCase->run(pCase->ctx);",
       "to": "status = (i == 0U) ? 0U : pCase->run(pCase->ctx);"
@@ -45,7 +51,17 @@
   "documented_in": [
     {
       "file": "benchmark/README.md",
-      "must_contain": ["退出码", "用例失败时不输出"]
+      "must_contain": [
+        "退出码",
+        "用例失败时不输出"
+      ]
+    },
+    {
+      "file": "docs/sphinx/source/framework/mcu-soc.rst",
+      "must_contain": [
+        "exit status is non-zero if any case failed",
+        "withholds"
+      ]
     }
   ]
 }

@@ -96,10 +96,16 @@ msgstr ""
 
 #: ../../source/framework/mcu-soc.rst:40 1f5754e417eb48a0b4f43ff501dca855
 msgid ""
-"The benchmark framework emits ``CASE_ERROR`` for a failed case, but its "
-"final return value reflects the last case. Inspect the complete output "
-"for failures rather than relying only on the process exit status."
-msgstr "基准框架对失败用例输出 ``CASE_ERROR``，但最终返回值反映的是最后一个用例。应检查完整输出中的失败记录，不能只依赖进程退出状态。"
+"The benchmark framework emits ``CASE_ERROR`` for a failed case and "
+"withholds that case's ``RESULT`` line; its exit status is non-zero if any "
+"case failed. This paragraph used to say the opposite -- that the return "
+"value reflected only the last case -- which was true until that behaviour "
+"was fixed and became a limitation the page kept reporting after it had "
+"stopped existing."
+msgstr ""
+"基准框架对失败用例输出 ``CASE_ERROR`` 且**不输出**该用例的 ``RESULT`` 行；只要有任一用例失败，"
+"退出状态即为非零。本段此前说的正好相反——返回值只反映最后一个用例——那句话在被修复前为真，"
+"修复之后就成了本页仍在报告一个已经不存在的限制。"
 
 #: ../../source/framework/mcu-soc.rst:43 6ba0120785c54630962c929529bd68c4
 msgid ""

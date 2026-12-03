@@ -452,7 +452,13 @@ def _fixture(tmp: Path, core: str, readme: str, cfg: dict) -> dict:
     (root / cfg["harness_header"]).write_text(
         (HERE.parent.parent / cfg["harness_header"]).read_text(encoding="utf-8"), encoding="utf-8"
     )
-    (root / "benchmark" / "README.md").write_text(readme, encoding="utf-8")
+    # Every documented page is created, because B4 walks a list: a fixture that writes only
+    # README.md reports the other page as missing and never reaches the rule it is testing.
+    for entry in cfg.get("documented_in") or []:
+        rel = entry["file"]
+        body = readme if rel == "benchmark/README.md" else " ".join(entry["must_contain"]) + "\n"
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (root / rel).write_text(body, encoding="utf-8")
     return cfg
 
 

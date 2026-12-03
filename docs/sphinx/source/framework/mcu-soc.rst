@@ -37,9 +37,11 @@ Known limitations
   already demonstrated by the QEMU KAT build (``--specs=nosys.specs``, no
   ``-ffreestanding``); the benchmark template's flag set is a separate,
   template-owned compatibility question.
-* The benchmark framework emits ``CASE_ERROR`` for a failed case, but its
-  final return value reflects the last case. Inspect the complete output for
-  failures rather than relying only on the process exit status.
+* The benchmark framework emits ``CASE_ERROR`` for a failed case and withholds
+  that case's ``RESULT`` line; its exit status is non-zero if any case failed.
+  This paragraph used to say the opposite -- that the return value reflected only
+  the last case -- which was true until that behaviour was fixed and became a
+  limitation the page kept reporting after it had stopped existing.
 * File-based ``load_model``, heap-allocation measurements and full benchmark
   image linking remain to be verified on each target.
 
