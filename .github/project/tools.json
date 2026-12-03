@@ -23,7 +23,8 @@
     "with independent release cadences. clang-format publishes up to 23.1.5, clang-tidy up to",
     "23.1.6, and no version number is published by both. The apt install was the only thing",
     "making them look synchronised, and it was an illusion.",
-    "`configs` is what T6 reads: a key whose YAML form folds a block (`Key: >`) turns every indented `#` line into content, and a comment that becomes a check pattern disables the check it was meant to introduce. The rule is static -- it needs no tool on PATH -- so it runs on every clean clone, which is the only reason it can be trusted on the CI runner that installs nothing."
+    "`configs` is what T6 reads: a key whose YAML form folds a block (`Key: >`) turns every indented `#` line into content, and a comment that becomes a check pattern disables the check it was meant to introduce. The rule is static -- it needs no tool on PATH -- so it runs on every clean clone, which is the only reason it can be trusted on the CI runner that installs nothing.",
+    "`provision: \"pip\"` is how a pin reaches PATH where the gates run: `provision.py` reads this file, installs `<id>==<pin>` only when the binary on PATH does not already match, and names every tool that has no route. It holds no version literal, so a pin is never restated -- and a hardcoded one would be caught by T4, which compares the result against the pin. cmake has no route because its 4.2.3 is a conan build_require (see compare:none); gitleaks has none because it ships as a GitHub release tarball, not a wheel."
   ],
   "schema": 1,
   "invoker": {
@@ -48,6 +49,7 @@
           "must_contain": "clang-format==23.1.0"
         }
       ],
+      "provision": "pip",
       "why": "the formatting gate is only meaningful if the binary is the one the tree was formatted with; apt ships 18, which cannot parse the Language: C section the configs use, so this is a pip pin"
     },
     {
@@ -61,6 +63,7 @@
           "must_contain": "clang-tidy==23.1.6"
         }
       ],
+      "provision": "pip",
       "why": "apt's clang-tidy floated with the runner image, and a release changes the check set, so WarningsAsErrors could turn a new check into a red build on a tree nobody touched; the pip wheel carries the binary and its version prints on the second line, which is why T4 reads the whole output"
     },
     {
@@ -89,6 +92,7 @@
           "must_contain": "conan==2.31.2"
         }
       ],
+      "provision": "pip",
       "why": "a conan minor change alters the graph a build resolves; the package must build with the version the CI builds it with"
     },
     {

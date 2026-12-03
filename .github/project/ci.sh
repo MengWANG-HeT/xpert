@@ -65,6 +65,14 @@ skip_check() {
 shopt -s nullglob
 gates=(.github/project/*_gate.py)
 
+# The pinned binaries T4 compares against have to exist where the gates run, and they did
+# not: the project-gates job installs nothing and ubuntu-latest ships clang-format and
+# clang-tidy 21.1.8, so the first real run of these gates reddened on a version nobody had
+# put there (I25). Provisioning here rather than in the workflow keeps this file
+# self-sufficient -- the hook that runs the gates also fulfils their preconditions -- and
+# the versions come from tools.json, so no pin is restated in a second place.
+run_check "provision pinned tools" python3 .github/project/provision.py
+
 # Phase 1: every check.
 for gate in "${gates[@]}"; do
     run_check "gate ${gate##*/}" python3 "${gate}"

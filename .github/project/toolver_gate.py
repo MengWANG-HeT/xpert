@@ -28,8 +28,10 @@ The rules:
   T3  every tool the template's gate runner names through `_require(...)` is declared here,
       so adding a tool without describing its version situation is red in the same commit
   T4  when a pinned tool is on PATH, its `--version` must contain the pin. When it is not,
-      the tool is counted and named as not compared -- the project-gates job runs on a bare
-      runner, so "compared" is a claim only a machine with the tools installed can support
+      the tool is counted and named as not compared, so "compared" is never inferred from
+      silence. This rule has a precondition -- the pinned binary has to be the one on PATH --
+      and that precondition belongs to whoever runs the gates: `provision.py` installs
+      `<id>==<pin>` from tools.json before the checks, and SKIPs with a count where it cannot
   T5  a pinned tool's pin cannot be skipped by a second install site: any workflow line that
       installs it must carry the pin, discovered rather than declared
   T6  a config value declares no comment. YAML folds `Key: >` into one string, so a `#` line
@@ -41,10 +43,13 @@ is a conan build_require, so the pinned 4.2.3 lives in the cache while the cmake
 the distribution's 3.28.3. The first run of this gate compared those two and reported a
 correct machine as broken, which is the one failure mode a version gate must not have.
 
-T4 is where honesty costs something. On the CI runner that runs `ci.sh`, none of
-clang-format, clang-tidy, conan or gitleaks is installed, so this gate prints how many tools
-it could not compare instead of returning a green tick. A gate that reported "versions ok"
-having compared nothing would be the false green the whole directory exists to prevent.
+T4 is where honesty costs something. This file used to claim that the project-gates job is a
+bare runner where none of these tools exist; it is not. `ubuntu-latest` ships clang-format and
+clang-tidy 21.1.8, so the first real run of these gates reddened on a version nobody had
+installed -- the rule was right, the document was wrong. `provision.py` now puts the pinned
+build on PATH, and where it cannot (no pip) this gate counts and names what it did not
+compare instead of returning a green tick. A gate that reported "versions ok" having compared
+nothing would be the false green the whole directory exists to prevent.
 """
 
 from __future__ import annotations

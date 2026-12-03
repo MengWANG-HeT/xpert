@@ -153,10 +153,7 @@ def check(root: pathlib.Path) -> list[str]:
     owned = tuple(doc.get("owned_dirs") or ())
     patterns = _patterns(root)
     if patterns:
-        for path in sorted(root.rglob("*")):
-            rel = path.relative_to(root).as_posix()
-            if rel.startswith(".git/") or not path.is_file():
-                continue
+        for rel in _shipped_paths(root):
             if rel.startswith(owned) or not _matches(rel, patterns):
                 continue
             if rel not in checked and rel not in by_path:
@@ -213,6 +210,40 @@ def check(root: pathlib.Path) -> list[str]:
 
 
 # --- selftest -------------------------------------------------------------
+
+def _shipped_paths(root: pathlib.Path) -> list[str]:
+    """Paths the repository would actually ship.
+
+    S7 must judge the repository, not the working directory. `__pycache__/` appears the
+    moment anyone runs the template's own analyser (`gates.py board` does), so a filesystem
+    walk reds on an artifact git has been told to ignore -- and then the same tree is green
+    on a clean clone and red on the author's machine. That is the Q1 property this gate
+    exists to protect, broken by the gate itself.
+
+    `--cached --others --exclude-standard` is "what a commit would contain": tracked files
+    plus untracked files that are not ignored. So a new file is judged as soon as it exists,
+    while an ignored artifact never is.
+
+    Outside a git work tree (the selftest fixtures) there is no index to consult, so the
+    filesystem walk is the answer -- there, every file is a candidate.
+    """
+    probe = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "--show-toplevel"], capture_output=True, text=True
+    )
+    if probe.returncode == 0:
+        listed = subprocess.run(
+            ["git", "-C", str(root), "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+            capture_output=True,
+            text=True,
+        )
+        if listed.returncode == 0:
+            return sorted(p for p in listed.stdout.split("\0") if p)
+    return sorted(
+        path.relative_to(root).as_posix()
+        for path in root.rglob("*")
+        if path.is_file() and not path.relative_to(root).as_posix().startswith(".git/")
+    )
+
 
 def _fixture(root: pathlib.Path, *, upstream="line one\nline two\n", local=None, tolerated=None,
              budget=2, pinned=True):
@@ -328,6 +359,16 @@ def selftest() -> int:
             lambda t: _fixture(t) and (t / "owned" / "deep.cpp").write_text("// mine\n", encoding="utf-8") or t,
         ),
         (
+            "S7 an ignored artifact in the namespace is not a template file",
+            "",
+            lambda t: _fixture_namespace_repo(t, ignore="sub/cache/", landed="sub/cache/x.pyc"),
+        ),
+        (
+            "S7 an untracked file the repository would ship still fails",
+            "not in `checked`",
+            lambda t: _fixture_namespace_repo(t, ignore=None, landed="sub/new.py"),
+        ),
+        (
             "S8 changed template text fails",
             "template text changed",
             lambda t: _fixture(t) and (t / "LICENSE").write_text("someone edited this\n", encoding="utf-8") or t,
@@ -417,6 +458,26 @@ def _fixture_add_in_namespace(root: pathlib.Path, name: str):
     paths = root / PATHS_FILE
     paths.write_text(paths.read_text(encoding="utf-8") + f"{name}\n", encoding="utf-8")
     (root / name).write_text("added by a fork, never reviewed\n", encoding="utf-8")
+    return root
+
+
+def _fixture_namespace_repo(root: pathlib.Path, *, ignore: str | None, landed: str,
+                            content: bytes = b"x\n"):
+    """A git repository whose template path list owns a directory, plus one new file in it.
+
+    `ignore` is written to .gitignore before staging, so the two fixtures differ only in
+    whether git would ship the new path -- which is the whole question S7 asks.
+    """
+    _fixture(root)
+    paths = root / PATHS_FILE
+    paths.write_text(paths.read_text(encoding="utf-8") + "sub/**\n", encoding="utf-8")
+    if ignore is not None:
+        (root / ".gitignore").write_text(f"{ignore}\n", encoding="utf-8")
+    subprocess.run(["git", "init", "-q"], cwd=root, check=False)
+    subprocess.run(["git", "add", "-A"], cwd=root, check=False)
+    landed_path = root / landed
+    landed_path.parent.mkdir(parents=True, exist_ok=True)
+    landed_path.write_bytes(content)
     return root
 
 
