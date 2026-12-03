@@ -115,14 +115,23 @@
       },
       "writer": "include/xpert/engine/rule/rule.hpp",
       "state": "guarded",
-      "guard": {
-        "file": "include/xpert/engine/rule/rule.hpp",
-        "must_contain": [
-          "if (!written.has_value()) {",
-          "if (n > buffer_.size()) {",
-          "return fail(XPERT_ERR_RANGE);"
-        ]
-      },
+      "guard": [
+        {
+          "file": "include/xpert/engine/rule/rule.hpp",
+          "must_contain": [
+            "if (!written.has_value()) {",
+            "if (n > buffer_.size()) {",
+            "return fail(XPERT_ERR_RANGE);"
+          ]
+        },
+        {
+          "file": "include/xpert/examples/washing_machine/rule_pack.hpp",
+          "must_contain": [
+            "if (out.size() < needed) {",
+            "return fail(XPERT_ERR_RANGE);"
+          ]
+        }
+      ],
       "test": {
         "file": "test_package/test/unit/bounds_test.cpp",
         "must_contain": [
@@ -130,7 +139,8 @@
         ],
         "expects_error": "XPERT_ERR_RANGE",
         "asserts_in": "RuleEngineRefusesAPackThatOverreportsItsFieldCount"
-      }
+      },
+      "why": "the rejection is two-sided and both sides are held: decide refuses a count it cannot fit (I-1) and the pack refuses before writing the field it has no room for (I-3), so a pack that writes first and looks afterwards is red in the file that changed"
     },
     {
       "id": "load-items",

@@ -95,6 +95,15 @@ def _norm(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def _guard_parts(guard) -> list[dict]:
+    """A guard may be one file or a list of files; normalise to a list."""
+    if not guard:
+        return []
+    if isinstance(guard, dict):
+        return [guard]
+    return [part for part in guard if isinstance(part, dict)]
+
+
 def _test_body(text: str, name: str) -> str | None:
     """The body of `TEST(Suite, name)`, brace-matched; None if the test is not there.
 
@@ -224,23 +233,27 @@ def check(root: pathlib.Path) -> list[str]:
             for field in ("why", "trigger"):
                 if not str(entry.get(field) or "").strip():
                     failures.append(f"B3 {cid}: 'defective' with no {field}; a gap must say why and when it closes")
-            if guard or test:
+            if _guard_parts(guard) or test:
                 failures.append(
-                    f"B3 {cid}: marked 'defective' but declares a {'guard' if guard else 'test'}; "
+                    f"B3 {cid}: marked 'defective' but declares a {'guard' if _guard_parts(guard) else 'test'}; "
                     "flip the state when the guard lands"
                 )
 
         # B2: a guard is executable code that is still there, not a sentence about a bound.
-        if guard:
-            rel = str(guard.get("file") or "")
+        # A rejection can span two files -- the engine refuses the count it is told, and the
+        # pack refuses before writing -- so a guard may name more than one. Checking only the
+        # first would let the pack revert to writing before it looks, which is the very order
+        # that turns a check into an after-the-fact note.
+        for part in _guard_parts(guard):
+            rel = str(part.get("file") or "")
             text, err = _read(root, rel)
             if err:
                 failures.append(f"B2 {cid}: {err}")
-            else:
-                code = "\n".join(_code_lines(text))
-                for fragment in guard.get("must_contain") or []:
-                    if fragment not in code:
-                        failures.append(f"B2 {cid}: {rel} no longer contains {fragment!r}")
+                continue
+            code = "\n".join(_code_lines(text))
+            for fragment in part.get("must_contain") or []:
+                if fragment not in code:
+                    failures.append(f"B2 {cid}: {rel} no longer contains {fragment!r}")
 
         # B5: the test still pins the bound this declaration names.
         if test:
@@ -567,6 +580,28 @@ def selftest() -> int:
             "B2 a deleted guard fails",
             "no longer contains",
             lambda t: _fixture(t, header=HEADER.replace(GUARD, "items_.push_back(w);")),
+        ),
+        (
+            "B2 a guard spanning two files catches the second one",
+            "no longer contains 'if (slots_full()) {'",
+            lambda t: _fixture(
+                t,
+                test=TEST.replace("XPERT_ERR_RANGE", "XPERT_ERR_RANGE"),
+                doc=_data(
+                    containers=[
+                        {
+                            **widgets,
+                            "guard": [
+                                {"file": "include/widgets.hpp", "must_contain": [GUARD]},
+                                # Deliberately absent: if only the first part were read, this
+                                # guard would pass while half of it was never looked at.
+                                {"file": "include/widgets.hpp", "must_contain": ["if (slots_full()) {"]},
+                            ],
+                        },
+                        slots,
+                    ]
+                ),
+            ),
         ),
         (
             "B2 a guard reduced to a comment fails",
