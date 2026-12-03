@@ -29,10 +29,24 @@ run_check() {
     local name=$1
     shift
     echo "--- ${name}"
-    if ! "$@"; then
+    local log
+    log=$(mktemp)
+    if ! "$@" 2>&1 | tee "${log}"; then
         status=1
         echo "::error::${name} failed"
     fi
+    # A gate that answers SKIP has not checked what the inventory says it checks. It
+    # printed why and how much it left, and that must reach the summary too: on a clean
+    # clone the ledger is absent, so "0 skipped" next to a silent skip is the false green
+    # this file exists to prevent.
+    local skip
+    skip=$(grep -m1 -E '^\[[a-z0-9_.-]+\] SKIP ' "${log}" || true)
+    if [ -n "${skip}" ]; then
+        skipped=$((skipped + 1))
+        skips="${skips}  - ${name}: ${skip#*] }
+"
+    fi
+    rm -f "${log}"
 }
 
 skip_check() {
