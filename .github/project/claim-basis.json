@@ -1,0 +1,271 @@
+{
+  "_comment": [
+    "Every sentence this project publishes about what it can do lives here, with the level of",
+    "evidence behind it. The rule is not that claims be impressive; it is that a claim and its",
+    "evidence be the same size.",
+    "",
+    "The five levels are ordered by what has actually executed:",
+    "  1  designed                -- stated intent, nothing ran",
+    "  2  host reproducible       -- runs on a development host under an automated step",
+    "  3  simulator / target build -- QEMU or Renode, or cross-compiled for the target",
+    "  4  runs on silicon         -- flashed and executed on a board",
+    "  5  measured on silicon     -- instrumented quantities recorded on a board",
+    "",
+    "Level 3 and above must name the board and the instrument, and the instrument must be a",
+    "heavy check already declared in toolchains.json -- otherwise the evidence came from",
+    "somewhere nobody registered, which is how a local experiment becomes a published number.",
+    "Level 4 and above must name a `hardware` instrument: a simulator cannot prove silicon.",
+    "",
+    "Below level 5 the claim text may not contain performance vocabulary. A simulator will",
+    "happily produce nanoseconds per call; they describe the simulator. The `100 us / 16 KiB`",
+    "figures are absent from `claims` on purpose -- they are targets, and they belong to",
+    "budget.json where `evidence: none` is a legal, honest value. Putting a target here would",
+    "mean asserting an evidence level for something nobody measured.",
+    "",
+    "`gate` is the automated step that would go red if the claim drifted. It must name rules",
+    "that exist in that file, so a claim cannot cite a gate that does not check it. `test` is",
+    "optional and adds the assertion that carries the number, which for most claims is the",
+    "only thing that actually reads it.",
+    "",
+    "`subject` ties a claim to a PackManifest field, which is what lets C7 refuse a manifest",
+    "declaration with no evidence pointer and C8 refuse a safety class rendered above its",
+    "evidence."
+  ],
+  "schema": 1,
+  "levels": {
+    "1": "designed: stated intent, nothing has executed",
+    "2": "host reproducible: runs on a development host under an automated step",
+    "3": "simulator or target build: QEMU or Renode, or cross-compiled for the target",
+    "4": "runs on silicon: flashed and executed on a board",
+    "5": "measured on silicon: instrumented quantities recorded on a board"
+  },
+  "perf_vocabulary": [
+    "µs",
+    "us/call",
+    "us per",
+    "ms/call",
+    "ms per",
+    "ns/call",
+    "ns per",
+    "cycles",
+    "throughput",
+    "mW",
+    "joules",
+    "power draw",
+    "bandwidth"
+  ],
+  "target_markers": [
+    "target",
+    "plan",
+    "pending",
+    "not yet",
+    "acceptance",
+    "budget",
+    "no conclusion",
+    "to be measured"
+  ],
+  "claims": [
+    {
+      "id": "rule-parity-5000",
+      "text": "rule pack parity holds over 5000 committed cases with 0 mismatches",
+      "subject": {
+        "pack": "washing_machine",
+        "field": "claims",
+        "value": "rule parity 5000 committed cases, 0 mismatches"
+      },
+      "level": 2,
+      "gate": "docsurface_gate.py:D3",
+      "test": {
+        "file": "test_package/test/unit/parity_test.cpp",
+        "anchor": "EXPECT_GE(total, 5000u)"
+      },
+      "commit": "a64f14e",
+      "artifact": "test_package/resources/parity_cases.sample.csv",
+      "why": "D3 is the gate that reds when rule_pack.hpp changes without the mirror being regenerated, so the sentence cannot drift from the declaration. The number itself is asserted by the test; the 61,172-case corpus was never committed, which is why this is not a larger number."
+    },
+    {
+      "id": "bayes-golden-kat",
+      "text": "the Bayesian engine reproduces the golden KAT values",
+      "subject": {
+        "pack": "washing_machine",
+        "field": "claims",
+        "value": "bayes golden KAT"
+      },
+      "level": 3,
+      "gate": "ci_policy_gate.py:Y1,Y2",
+      "commit": "c509c8a",
+      "artifact": "test_package/resources/kat/bayes_kat/",
+      "board": "m3-an385",
+      "instrument": "qemu-kat",
+      "why": "the KAT runs on the host as well, but the only run that exercises the target arithmetic is the QEMU chain, and Y2 refuses this entry if the QEMU scripts it names are deleted. Level 3 is the ceiling: a simulator is not silicon, so nothing here says the values hold on a chip."
+    },
+    {
+      "id": "bounded-containers-refuse",
+      "text": "every fixed-capacity container refuses an overflow instead of overwriting",
+      "subject": {
+        "pack": null,
+        "field": null,
+        "value": null
+      },
+      "level": 2,
+      "gate": "bounds_gate.py:B1,B2,B3,B4,B5,B6,B7",
+      "test": {
+        "file": "test_package/test/unit/bounds_test.cpp",
+        "anchor": "EXPECT_EQ(rejected.error(), XPERT_ERR_RANGE)"
+      },
+      "commit": "6152773",
+      "why": "two of the six containers were memory corruption before this, measured with ASan; B7 now requires the refusal code to appear inside the very test that proves it."
+    },
+    {
+      "id": "bench-failure-is-red",
+      "text": "a failed benchmark case fails the run and publishes no measurement",
+      "subject": {
+        "pack": null,
+        "field": null,
+        "value": null
+      },
+      "level": 2,
+      "gate": "bench_gate.py:B1,B2,B3,B4",
+      "commit": "a6037fd",
+      "why": "B3 compiles the core and reads the process exit code, because the defect it exists for was an exit code that said zero over a broken benchmark."
+    },
+    {
+      "id": "interface-split-is-declared",
+      "text": "the two engines do not share one ExpertSystem implementation, and the split is declared",
+      "subject": {
+        "pack": null,
+        "field": null,
+        "value": null
+      },
+      "level": 2,
+      "gate": "interface_gate.py:V1,V2,V3,V4,V5",
+      "commit": "61fad9d",
+      "why": "the README claimed a shared interface that no real pack satisfied; the split is now a declared mode with a probe per engine."
+    },
+    {
+      "id": "domain-list-derived",
+      "text": "the delivered domain count is derived from the registered packs, not written by hand",
+      "subject": {
+        "pack": null,
+        "field": null,
+        "value": null
+      },
+      "level": 2,
+      "gate": "domain_gate.py:U1,U2,U3",
+      "commit": "6b36c69",
+      "why": "package documentation said the other 9 domains while 2 were delivered; U1-U3 reconcile every surface with the single source."
+    },
+    {
+      "id": "safety-class-a",
+      "text": "the washing-machine pack is intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "washing_machine",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "commit": "034b645",
+      "why": "no board-level evidence exists, so this stays at level 1 and renders Declared. It is a statement about the intended role of the recommender, not a certification, and C8 refuses to render it as Verified until a level 4 claim names a hardware instrument."
+    },
+    {
+      "id": "washing-frozen",
+      "text": "the washing-machine pack is the frozen F1 specification; its rules are the spec",
+      "subject": {
+        "pack": "washing_machine",
+        "field": "fidelity",
+        "value": "Frozen"
+      },
+      "level": 2,
+      "gate": "domain_gate.py:U2,U3",
+      "commit": "6b36c69",
+      "why": "Frozen means the rules are what the library is pinned to, not that an outcome was measured. U2/U3 hold the mirror and every surface that states the fidelity to the same source."
+    },
+    {
+      "id": "dryer-skeleton",
+      "text": "the dryer packs are walk-through skeletons: runnable and explained, with no accuracy claimed",
+      "subject": {
+        "pack": "dryer_rule",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "domain_gate.py:U2",
+      "commit": "6b36c69",
+      "why": "the skeleton row in the fidelity table is derived from the mirror, so a pack that quietly became Frozen cannot keep the skeleton sentence."
+    },
+    {
+      "id": "dryer-bayes-skeleton",
+      "text": "the dryer Bayesian pack is a uniform-prior schema, not a trained model",
+      "subject": {
+        "pack": "dryer_bayes",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "domain_gate.py:U2",
+      "commit": "6b36c69",
+      "why": "same derivation as the rule pack; separate claim because the two engines are separate addresses after I28."
+    },
+    {
+      "id": "dryer-class-a-intent",
+      "text": "the dryer packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "dryer_rule",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "commit": "034b645",
+      "why": "intent, and nothing more: no board ran this pack. It renders Declared, and C8 refuses Verified until a level 4 claim names a hardware instrument."
+    },
+    {
+      "id": "dryer-bayes-class-a-intent",
+      "text": "the dryer Bayesian pack is intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "dryer_bayes",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "commit": "034b645",
+      "why": "same posture as the rule pack, stated separately so the two addresses each carry their own basis."
+    },
+    {
+      "id": "dryer-conservative-fallback",
+      "text": "an unknown dryer state falls back to the safest output rather than guessing",
+      "subject": {
+        "pack": "dryer_rule",
+        "field": "claims",
+        "value": "conservative fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6",
+      "test": {
+        "file": "test_package/test/unit/f2_conformance_test.cpp",
+        "anchor": "EXPECT_EQ(unknown.certainty, xpert::Certainty::Fallback);"
+      },
+      "commit": "6b36c69",
+      "why": "the manifest declared this artefact and nothing read it; C6 now requires the assertion to exist inside a compiled test file."
+    },
+    {
+      "id": "dryer-bayes-conservative-fallback",
+      "text": "the dryer Bayesian pack answers through a declared fallback rather than an invented belief",
+      "subject": {
+        "pack": "dryer_bayes",
+        "field": "claims",
+        "value": "conservative fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6",
+      "test": {
+        "file": "test_package/test/unit/f2_conformance_test.cpp",
+        "anchor": "EXPECT_EQ(unknown.certainty, xpert::Certainty::Fallback);"
+      },
+      "commit": "6b36c69",
+      "why": "shares the declaration with the rule pack; the two are separate addresses, so each needs its own basis or the manifest field is a label."
+    }
+  ]
+}

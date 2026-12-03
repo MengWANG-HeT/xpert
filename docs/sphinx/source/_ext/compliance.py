@@ -59,12 +59,28 @@ def _parse_packs() -> list[dict]:
         return packs
     for path in sorted(packs_dir.glob("*.yml")):
         data: dict = {}
+        # The mirror is generated with a fixed shallow shape, so this stays a line reader
+        # rather than a YAML dependency. One level of nesting is enough: `evidence:` carries
+        # the derived renderings that `claim_gate` C8 checks against the claims.
+        section = None
         for line in path.read_text(encoding="utf-8").splitlines():
             stripped = line.strip()
-            if ":" in stripped and not stripped.startswith("-") and not stripped.startswith("#"):
+            if not stripped or stripped.startswith("#"):
+                continue
+            if not line.startswith(" ") and stripped.endswith(":"):
+                section = stripped[:-1]
+                data.setdefault(section, {})
+                continue
+            if ":" in stripped and not stripped.startswith("-"):
                 key, _, val = stripped.partition(":")
-                if key.strip() in ("id", "version", "safety_class", "fidelity", "validity"):
-                    data[key.strip()] = _unquote(val)
+                key = key.strip()
+                if section and line.startswith(" "):
+                    if isinstance(data.get(section), dict):
+                        data[section][key] = _unquote(val)
+                    continue
+                if key in ("id", "version", "safety_class", "fidelity", "validity"):
+                    data[key] = _unquote(val)
+                    section = None
         if data:
             packs.append(data)
     return packs
@@ -191,7 +207,14 @@ class DomainBannerDirective(Directive):
 
         fidelity = match.get("fidelity", "?")
         validity = match.get("validity", "?")
+        # `ClassA` on its own reads as a certification. It is a statement about the role the
+        # recommender plays, and no board has run one -- so the mirror carries how the class
+        # is rendered (claim_gate C8 refuses a rendering above its evidence) and the banner
+        # prints it. Under-claiming is recoverable; an unearned "Class A" is not.
         safety = match.get("safety_class", "?")
+        basis = (match.get("evidence") or {}).get("safety_class")
+        if basis:
+            safety = f"{safety} ({basis})"
 
         title = self.options.get("title", "Fidelity")
         admonition = nodes.admonition()
