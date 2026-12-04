@@ -114,8 +114,17 @@ def check(root: pathlib.Path) -> tuple[list[str], str | None]:
     # G2: a row is a claim about what we proved and what we did not.
     for rid, row in sorted(ledger.items()):
         cells = row["cells"]
-        if len(cells) < 6:
-            failures.append(f"G2 {rid}: row has {len(cells)} cells, need 6 (id/statement/proved/not-proved/evidence/status)")
+        if len(cells) != 6:
+            # `!=`, not `<`. A row with a seventh cell is a row whose table renders wrong, and it
+            # gets that way the honest way: someone quotes command output containing a pipe, or
+            # writes four content sections where three belong. `< 6` let four such rows sit in
+            # this ledger -- I24, I40 and I42 each shipped with 7 to 14 cells and read as a wall
+            # of text in every renderer (I44).
+            failures.append(
+                f"G2 {rid}: row has {len(cells)} cells, need exactly 6 "
+                f"(id/statement/proved/not-proved/evidence/status); a literal `|` inside a cell "
+                f"must be written as `│` so the table keeps its shape"
+            )
             continue
         if not cells[3].strip():
             failures.append(f"G2 {rid}: has no 'not proved' cell")
@@ -158,6 +167,14 @@ def check(root: pathlib.Path) -> tuple[list[str], str | None]:
 LEDGER_OK = """| id | 断言 | 证明了什么 | **没证什么** | 证据 | 状态 |
 |---|---|---|---|---|---|
 | G1 | build | done | not windows | ci | 已完成 |
+| G7 | quality | ho | no local tool | ci | 部分完成 |
+"""
+
+# The shape I24, I40 and I42 really shipped in: a quoted command line carried a literal `|`
+# and split its cell in three. The table read as a wall of text, and `< 6` let it through.
+LEDGER_WIDE = """| id | 断言 | 证明了什么 | **没证什么** | 证据 | 状态 |
+|---|---|---|---|---|---|
+| G1 | build | done: `RESULT|case|ns` observed | not windows | ci | 已完成 |
 | G7 | quality | ho | no local tool | ci | 部分完成 |
 """
 
@@ -208,6 +225,18 @@ def selftest() -> int:
     print("gaps_gate selftest")
     cases = [
         ("green fixture passes", "", lambda t: _fixture(t)),
+        (
+            "G2 a literal pipe in a cell is a wrong cell count",
+            "need exactly 6",
+            lambda t: _fixture(t, ledger=LEDGER_WIDE),
+        ),
+        (
+            "G2 a row with a seventh cell fails even when the first six are fine",
+            "need exactly 6",
+            lambda t: _fixture(t, ledger=LEDGER_OK.replace(
+                "| G1 | build | done | not windows | ci | 已完成 |",
+                "| G1 | build | done | not windows | ci | 已完成 | extra |")),
+        ),
         (
             "G1 a dangling citation fails",
             "which the ledger does not define",
