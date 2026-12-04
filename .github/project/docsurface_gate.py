@@ -64,6 +64,27 @@ absence a defect rather than an environment difference:
      notice (30b9773) and nobody saw it, because the docs job only runs on a `:book:` push
      (I30)
 
+  D13 a catalog has to cover its page, not merely contain entries. D7 reads the catalog in
+      one direction -- no entry may translate a sentence the source dropped. It cannot see a
+      sentence the source gained and the catalog never learned, which renders in English on
+      the translated site and reports as nothing. Two things are decidable without Sphinx and
+      both are exact: a section title is always extracted, so every title of a page with a
+      catalog must be a msgid (91 titles, 0 missing when this landed), and an entry whose
+      msgid is prose may not carry a byte-identical msgstr (575 translated entries, 19
+      identical, all 19 literals or link targets, 0 prose). A catalog whose `#:` references
+      name a different page is a copy of another page's translations. What D13 cannot prove
+      is the paragraph added inside an existing section; the exact check for that is
+      `sphinx-intl update` reporting zero new entries, which the docs job already runs and
+      nobody reads
+  D14 a term the glossary defines must be a term the project has. The page calls itself the
+      single authoritative definition of every xpert term, so a term defined twice is not
+      authoritative, and an identifier-shaped term that appears nowhere in `include/` or
+      `src/` names an entity this repository does not have. `BayesEngine` was exactly that:
+      the glossary defined an engine while `interfaces.json` had already recorded that the
+      Bayesian side is a split interface with no such type (I15). Concepts the project talks
+      about without owning -- SiL/MiL/HiL, QEMU, Renode -- are declared in
+      `glossary_external` with a reason each
+
 D5 is the rule that keeps this from silently reverting: re-adding `_degrade_note` and
 calling it from a directive would restore the false green, and the string check catches
 it in the same commit it is written.
@@ -390,6 +411,204 @@ def _stale_translations(root: pathlib.Path, doc: dict) -> list[str]:
     return problems
 
 
+# A section title is the one thing Sphinx is guaranteed to extract as a message: the text
+# line, and the underline beneath it. That makes it the cheapest honest test of "was this
+# catalog generated from this page", and it needs no extractor, no sphinx and no babel.
+_TITLE_UNDERLINE = re.compile(r"^([=\-~^\"'+*#`:._])\1{2,}\s*$")
+_INLINE_LITERAL_ANY = re.compile(r"``.+?``")
+_ROLE_TARGET = re.compile(r":[a-z:]+:`[^`]*`")
+
+
+def _pages_with_catalogs(root: pathlib.Path, doc: dict) -> list[tuple[str, pathlib.Path, pathlib.Path]]:
+    """(page key, source page, catalog) for every catalog whose page is in this tree."""
+    locales = root / str(doc.get("locales") or "docs/sphinx/locales")
+    source_root = root / str(doc.get("source_root") or "docs/sphinx/source")
+    out = []
+    if not locales.is_dir() or not source_root.is_dir():
+        return out
+    for po in sorted(locales.rglob("*.po")):
+        # The catalog lives under `<locales>/<language>/LC_MESSAGES/`, mirroring `source/`.
+        # Anchoring on LC_MESSAGES rather than on the locales root keeps a second language
+        # adding no path arithmetic of its own; a tree without that layer (a fixture, an
+        # unusual layout) falls back to the locales root and is still resolved.
+        anchor = locales
+        for parent in po.parents:
+            if parent.name == "LC_MESSAGES":
+                anchor = parent
+                break
+        rel = po.relative_to(anchor).with_suffix("").as_posix()
+        src = source_root / f"{rel}.rst"
+        if src.is_file():
+            out.append((rel, src, po))
+    return out
+
+
+def _titles(text: str) -> list[tuple[int, str]]:
+    """(line number, title) for every section title -- text followed by an underline."""
+    lines = text.splitlines()
+    out = []
+    for i in range(1, len(lines)):
+        if _TITLE_UNDERLINE.match(lines[i]) and lines[i - 1].strip() and not _TITLE_UNDERLINE.match(lines[i - 1]):
+            out.append((i + 1, lines[i - 1].strip()))
+    return out
+
+
+def _prose_weight(text: str) -> int:
+    """How many letters survive masking the parts that are *supposed* to stay untranslated.
+
+    Inline literals and `:role:` targets are identifiers: ```` ``program`` / ``program_name`` ````
+    is correctly identical in both languages, and a rule that demanded a difference there would
+    be red on 19 correct entries. What is left after masking is prose.
+    """
+    masked = _ROLE_TARGET.sub(" ", _INLINE_LITERAL_ANY.sub(" ", text))
+    masked = re.sub(r"[`*_|/(){}\[\],.]+", " ", masked)
+    return len(re.sub(r"\s+", "", masked))
+
+
+def _catalog_coverage(root: pathlib.Path, doc: dict) -> list[str]:
+    """D13: a catalog has to cover its page, not merely contain entries.
+
+    D7 reads the catalog in one direction: no entry may translate a sentence the source no
+    longer says. It cannot see the other direction -- a sentence the source gained and the
+    catalog never learned, which renders in English on the translated site and reports as
+    nothing (I20). D11 counts that as partial coverage but is forbidden from gating it,
+    because how much must be translated is a product decision.
+
+    Three things are decidable without an extractor, and each is exact rather than heuristic:
+
+      * a **section title** is always extracted by Sphinx, so every title of a page with a
+        catalog must be a msgid in that catalog. A new section cannot therefore render in
+        English in silence. Measured when this rule landed: 91 titles across 19 pages, 0
+        missing;
+      * an entry whose msgid is **prose** and whose msgstr is identical to it is not a
+        translation -- it is the English sentence wearing a translation's clothes. Inline
+        literals and role targets are masked first, because those are correctly identical.
+        Measured when this rule landed: 575 translated entries, 19 identical, all 19
+        literals or link targets, 0 prose;
+      * a catalog's `#:` reference must name **its own page**. A catalog copied from another
+        page serves that page's sentences under a different page's name.
+
+    What this does not prove, and cannot without running Sphinx: that a paragraph added
+    inside an existing section has an entry. The exact check is `sphinx-intl update`
+    reporting zero new entries, which the docs job already runs and nobody reads; making it
+    fail belongs there, where the tooling exists, not here where it would have to be guessed.
+    """
+    failures = []
+    titles_seen = 0
+    identical_prose = 0
+    for page, src, po in _pages_with_catalogs(root, doc):
+        text = po.read_text(encoding="utf-8")
+        entries = _po_entries(text)
+        flat = {re.sub(r"\s+", " ", key).strip() for key in entries}
+        for line, title in _titles(src.read_text(encoding="utf-8")):
+            titles_seen += 1
+            if re.sub(r"\s+", " ", title).strip() not in flat:
+                failures.append(
+                    f"D13 {page}: the section title {title!r} ({src.name}:{line}) has no entry in "
+                    f"{po.relative_to(root)}; the page gained a section the catalog never learned, "
+                    f"so a translated reader sees it in English and no rule says so"
+                )
+        for key, value in entries.items():
+            if value.strip() and re.sub(r"\s+", " ", value).strip() == re.sub(r"\s+", " ", key).strip():
+                if _prose_weight(key) >= 20:
+                    identical_prose += 1
+                    failures.append(
+                        f"D13 {po.relative_to(root)}: {key[:60]!r} is prose and its translation is "
+                        f"byte-identical to it; an entry that copies the source sentence counts as "
+                        f"translated and renders English"
+                    )
+        for ref, line, _ in _po_sources(text):
+            rel = ref.split("../../source/", 1)[-1]
+            if not rel.endswith(f"{page}.rst"):
+                failures.append(
+                    f"D13 {po.relative_to(root)}:{line} cites {rel}, which is not this catalog's page "
+                    f"({page}.rst); a catalog that carries another page's sentences translates the "
+                    f"wrong document"
+                )
+    _catalog_coverage.titles = titles_seen
+    _catalog_coverage.identical = identical_prose
+    return failures
+
+
+_catalog_coverage.titles = 0
+_catalog_coverage.identical = 0
+
+
+# The glossary calls itself the single authoritative definition of every xpert term, and a
+# term there is a promise: the concept exists, and this is what it means. A term written as
+# an inline literal is being named as an entity, so it has to exist somewhere in the code --
+# unless it is one of the handful of concepts the project talks about without owning:
+# test tiers, external tools, evidence levels. Those are declared in `glossary_external`
+# with a reason each, the same shape as `heavy_checks` and `waivers`, so an exception is a
+# decision someone made rather than a silence. Measured when the rule landed: 38 terms, 37
+# identifier-shaped, 6 declared external, 1 real defect (`BayesEngine`, a type the glossary
+# defined and the repository does not have -- the Bayesian side is a split interface).
+_GLOSSARY_ROW = re.compile(
+    r"^\s*\* - ``(?P<term>[^`]+)``\s*\n\s*- (?P<zh>[^\n]*)\n\s*- (?P<def>[^\n]*)",
+    re.M,
+)
+_IDENT_TERM = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*\Z")
+
+
+def _declared_in_code(root: pathlib.Path, term: str, cache: dict) -> bool:
+    if "text" not in cache:
+        chunks = []
+        for base in ("include", "src"):
+            directory = root / base
+            if directory.is_dir():
+                for path in directory.rglob("*"):
+                    if path.suffix in (".hpp", ".h", ".cpp", ".c") and path.is_file():
+                        chunks.append(path.read_text(encoding="utf-8", errors="replace"))
+        cache["text"] = "\n".join(chunks)
+    return re.search(rf"\b{re.escape(term)}\b", cache["text"]) is not None
+
+
+def _glossary_terms(root: pathlib.Path, doc: dict) -> list[str]:
+    """D14: a term the glossary defines must be a term the project has.
+
+    The page opens by claiming to be "the single authoritative definition of every xpert
+    term". Two things follow, and both are cheap to check: a term defined twice is not
+    authoritative, and an identifier-shaped term that appears nowhere in `include/` or `src/`
+    is a definition of something this repository does not have. `BayesEngine` was exactly
+    that -- the glossary defined an engine, while `interfaces.json` had already recorded that
+    the Bayesian side is a split interface with no such type (I15). Concepts the project talks
+    about without owning (SiL/MiL/HiL, KAT, QEMU, Renode) are declared in `glossary_external`.
+    """
+    page = root / str(doc.get("source_root") or doc.get("source") or "docs/sphinx/source") / "framework" / "glossary.rst"
+    if not page.is_file():
+        return []
+    external = doc.get("glossary_external") or {}
+    rows = _GLOSSARY_ROW.findall(page.read_text(encoding="utf-8"))
+    failures = []
+    seen: dict[str, int] = {}
+    cache: dict = {}
+    for term, zh, definition in rows:
+        seen[term] = seen.get(term, 0) + 1
+        if seen[term] > 1:
+            failures.append(
+                f"D14 {term!r} is defined {seen[term]} times; a page that is the single "
+                f"authoritative definition cannot define one word twice"
+            )
+            continue
+        if not zh.strip() or not definition.strip():
+            failures.append(f"D14 {term!r} has an empty 中文 or definition cell")
+        if not _IDENT_TERM.match(term):
+            continue  # prose term: nothing to look up
+        if term in external:
+            continue
+        if not _declared_in_code(root, term, cache):
+            failures.append(
+                f"D14 {term!r} is defined here as an entity and appears nowhere in include/ or src/; "
+                f"either the repository renamed it and this page did not follow, or it is not a "
+                f"code term and belongs in docs' glossary_external with a reason"
+            )
+    _glossary_terms.count = len(rows)
+    return failures
+
+
+_glossary_terms.count = 0
+
+
 # A placeholder is `<name>`. That shape is everywhere in this documentation and almost
 # never a template: ``Modal<Value>`` is C++ template syntax, ``<cmath>`` is a header, and a
 # toctree entry is `Title <target>`. Only two positions mean "fill this in": a directive
@@ -660,6 +879,12 @@ def check(root: pathlib.Path) -> list[str]:
     # D12: a rule that encodes a library's behaviour pins the version it measured.
     failures.extend(_calibration(root, doc))
 
+    # D13: a catalog has to cover its page, not merely contain entries.
+    failures.extend(_catalog_coverage(root, doc))
+
+    # D14: a term the glossary defines must be a term the project has.
+    failures.extend(_glossary_terms(root, doc))
+
     # D8: a template is not a page. D9: a filled-in one names a real pack.
     failures.extend(_placeholder_pages(root, doc))
     failures.extend(_directive_packs(root, doc))
@@ -798,7 +1023,29 @@ def _fixture_locale(root: pathlib.Path, *, po_body=None, mo_body=None, mo_keep_e
     data = json.loads(manifest.read_text(encoding="utf-8"))
     data["locales"] = "locale"
     data["source_root"] = "src"
+    data["source"] = "src"
     manifest.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    return root
+
+
+def _fixture_glossary(root: pathlib.Path, *, rows, external=None):
+    """A one-page glossary, so D14 can be exercised without the real 45-row table."""
+    body = "Glossary\n========\n\n.. list-table:: Terms\n   :header-rows: 1\n\n"
+    body += "   * - Term\n     - 中文\n     - Definition\n"
+    for term, zh, definition in rows:
+        body += f"   * - ``{term}``\n     - {zh}\n     - {definition}\n"
+    _fixture(root, sphinx_pages={"framework/glossary.rst": body})
+    manifest = root / PROJECT / DATA
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    data["source_root"] = "sphinx"
+    data["source"] = "sphinx"
+    if external is not None:
+        data["glossary_external"] = external
+    manifest.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    # D14 looks the term up in the code, so the fixture needs a header to find it in.
+    inc = root / "include"
+    inc.mkdir(exist_ok=True)
+    (inc / "a.hpp").write_text("struct Observation {};\nstruct Decision {};\n", encoding="utf-8")
     return root
 
 
@@ -1204,6 +1451,98 @@ def selftest() -> int:
                 t,
                 po_body=HEADER + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u4f60\u597d"\n',
             ),
+        ),
+        (
+            "D13 a section title with no catalog entry fails",
+            "has no entry in",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u4f60\u597d"\n',
+                source="Chapter\n=======\n\nHello\n",
+            ),
+        ),
+        (
+            "D13 a catalog that covers its titles passes",
+            "",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Chapter"\nmsgstr "\u7ae0"\n'
+                + '\n#: ../../source/page.rst:3 def\nmsgid "Hello"\nmsgstr "\u4f60\u597d"\n',
+                source="Chapter\n=======\n\nHello\n",
+            ),
+        ),
+        (
+            "D13 prose that is copied into msgstr counts as untranslated",
+            "byte-identical",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Chapter"\nmsgstr "\u7ae0"\n'
+                + '\n#: ../../source/page.rst:3 def\n'
+                + 'msgid "the rule engine answers deterministically and allocates nothing"\n'
+                + 'msgstr "the rule engine answers deterministically and allocates nothing"\n',
+                source="Chapter\n=======\n\nthe rule engine answers deterministically and allocates nothing\n",
+            ),
+        ),
+        (
+            "D13 an inline literal is allowed to be identical in both languages",
+            "",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Chapter"\nmsgstr "\u7ae0"\n'
+                + '\n#: ../../source/page.rst:3 def\n'
+                + 'msgid "``program`` / ``program_name``"\nmsgstr "``program`` / ``program_name``"\n',
+                source="Chapter\n=======\n\n``program`` / ``program_name``\n",
+            ),
+        ),
+        (
+            "D13 a catalog carrying another page's sentences fails",
+            "is not this catalog's page",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Chapter"\nmsgstr "\u7ae0"\n'
+                + '\n#: ../../source/other.rst:1 def\nmsgid "Hello"\nmsgstr "\u4f60\u597d"\n',
+                source="Chapter\n=======\n\nHello\n",
+            ),
+        ),
+        (
+            "D14 an identifier term the code does not have fails",
+            "appears nowhere in include/ or src/",
+            lambda t: _fixture_glossary(
+                t,
+                rows=[("Observation", "\u89c2\u6d4b", "the modal input"), ("BayesEngine", "\u8d1d\u53f6\u65af", "an engine")],
+            ),
+        ),
+        (
+            "D14 a declared external term is allowed",
+            "",
+            lambda t: _fixture_glossary(
+                t,
+                rows=[("Observation", "\u89c2\u6d4b", "the modal input"), ("QEMU", "\u6a21\u62df\u5668", "a simulator")],
+                external={"QEMU": "an external simulator, named by test_package/qemu"},
+            ),
+        ),
+        (
+            "D14 a term defined twice fails",
+            "is defined 2 times",
+            lambda t: _fixture_glossary(
+                t,
+                rows=[("Observation", "\u89c2\u6d4b", "the modal input"),
+                      ("Observation", "\u89c2\u6d4b", "the same word again")],
+            ),
+        ),
+        (
+            "D14 a term with an empty definition cell fails",
+            "empty",
+            lambda t: _fixture_glossary(t, rows=[("Observation", "\u89c2\u6d4b", "")]),
+        ),
+        (
+            "D14 a prose term is not looked up in the code",
+            "",
+            lambda t: _fixture_glossary(t, rows=[("Domain Pack", "\u57df\u5305", "one domain's definition")]),
         ),
         (
             "D11 a partially translated catalog is not a failure",

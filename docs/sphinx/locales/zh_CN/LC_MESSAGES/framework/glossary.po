@@ -169,8 +169,13 @@ msgid "贝叶斯引擎"
 msgstr ""
 
 #: ../../source/framework/glossary.rst:41 0af6babca15f424c842474c39b61e972
-msgid "the conditioned-conjugate-count engine; runtime data-driven, bounded heap"
-msgstr "条件化共轭计数引擎；运行期数据驱动、有界堆"
+msgid ""
+"the conditioned-conjugate-count engine; runtime data-driven, bounded heap. No type "
+"carries this name: the engine is the free functions in ``engine/bayes/infer.hpp`` "
+"over a ``bayes::Model``, and ``interfaces.json`` records the split interface "
+"(``mode: split``) instead of a second class"
+msgstr ""
+"条件化共轭计数引擎；运行期数据驱动、有界堆。没有同名类型：引擎是 ``engine/bayes/infer.hpp`` 里作用于 ``bayes::Model`` 的自由函数，``interfaces.json`` 按拆分接口（``mode: split``）记录，而不是第二个类"
 
 #: ../../source/framework/glossary.rst:42 0400481f452f4bf49da67c1512d68680
 msgid "``Domain Pack``"

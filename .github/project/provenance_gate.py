@@ -32,6 +32,9 @@ questions the emptiness check cannot:
       accessed_on, license_note and used_for
   P5  the mirror is an export, not a second opinion: one pinned header holds every claim of
       a pack verbatim, and that same header names its artifacts and falsifiers
+  P6  the artifact and the evidence that proves the claim are the same thing. P2 asks whether
+      anything reads the artifact; this asks whether what reads it is what `claim-basis.json`
+      calls the proof, at the level the claim states
 
 P2 and P3 abstain on claims they cannot judge -- no reader, no stated count -- and the gate
 prints how many it abstained on. "4 claims checked" and "4 claims, 3 of which there was
@@ -252,6 +255,57 @@ def _readers(root: pathlib.Path, cfg: dict, artifact: str, claim_text: str, decl
     return sorted(hits)
 
 
+def _evidence(root: pathlib.Path) -> dict[str, dict]:
+    """mirror claim text -> its claim-basis entry, keyed the way claim_gate C7 keys it."""
+    try:
+        doc = json.loads((root / PROJECT / "claim-basis.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    out: dict[str, dict] = {}
+    for claim in doc.get("claims") or []:
+        value = (claim.get("subject") or {}).get("value")
+        if value:
+            out[str(value)] = claim
+    return out
+
+
+def _correspondence(root: pathlib.Path, pack_id: str, claim: dict, basis: dict[str, dict]):
+    """P6 findings + whether the rule decided or abstained for this claim."""
+    entry = basis.get(claim["claim"])
+    artifact = claim["artifact"]
+    if entry is None:
+        # C7 owns "a manifest claim with no claim-basis entry"; P6 must not restate it, and
+        # must not read silence as agreement either.
+        return [], False
+    test = entry.get("test") or {}
+    file = str(test.get("file") or "")
+    if not file:
+        return [], False
+    if not (root / file).is_file():
+        return [
+            _f(
+                "P6",
+                f"{pack_id}: claim {claim['claim']!r} is proved by {file!r}, which is not in the tree",
+            )
+        ], True
+    if artifact == file:
+        return [], True
+    body = (root / file).read_text(encoding="utf-8", errors="replace")
+    # The full path is not what a test says: `parity_test.cpp` builds it from RESOURCES_PATH
+    # and a literal file name, so the test names the artifact the way a reader would.
+    if artifact in body or artifact.rstrip("/").rsplit("/", 1)[-1] in body:
+        return [], True
+    return [
+        _f(
+            "P6",
+            f"{pack_id}: claim {claim['claim']!r} names artifact {artifact!r}, while "
+            f"{PROJECT / 'claim-basis.json'} says the proof is {file!r} -- and that file never "
+            f"mentions the artifact. Two pointers, two things: a reader cannot tell which one "
+            f"the claim rests on",
+        )
+    ], True
+
+
 def check(root: pathlib.Path):
     cfg, err = _load(root)
     if cfg is None:
@@ -265,6 +319,8 @@ def check(root: pathlib.Path):
         "counted": 0,
         "no_count": 0,
         "model_knowledge": 0,
+        "corroborated": 0,
+        "no_correspondence": 0,
     }
     findings: list[dict] = []
 
@@ -281,6 +337,7 @@ def check(root: pathlib.Path):
         findings.append(_f("P5", f"{pin_err}; the mirror cannot be traced back to a header"))
 
     vocab = cfg.get("sources") or {}
+    basis = _evidence(root)
     header_rows = cfg.get("count", {}).get("header_rows") or {}
 
     for pack_id, data in packs:
@@ -399,6 +456,14 @@ def check(root: pathlib.Path):
             if agreed:
                 notes["counted"] += 1
 
+        for claim in claims:
+            found, decided = _correspondence(root, pack_id, claim, basis)
+            findings.extend(found)
+            if decided:
+                notes["corroborated"] += 1
+            elif claim["claim"]:
+                notes["no_correspondence"] += 1
+
         for source in _sources(data.get("sources")):
             notes["sources"] += 1
             who = f"{pack_id}: source {source['id'] or '<unnamed>'!r}"
@@ -465,6 +530,7 @@ def _fixture(
     header: str | None = None,
     reader: bool = True,
     reader_text: str | None = None,
+    evidence_file: str | None = None,
     exists: bool = True,
     rows: int = 3,
     source: dict | None = None,
@@ -518,6 +584,27 @@ def _fixture(
     hp = root / HEADER
     hp.parent.mkdir(parents=True, exist_ok=True)
     hp.write_text(header, encoding="utf-8")
+
+    basis = root / PROJECT / "claim-basis.json"
+    basis.write_text(
+        json.dumps(
+            {
+                "schema": 1,
+                "claims": [
+                    {
+                        "id": "fixture-claim",
+                        "text": claim,
+                        "level": 2,
+                        "gate": "provenance_gate.py:P6",
+                        "subject": {"pack": PACK, "field": "claims", "value": claim},
+                        "test": {"file": evidence_file if evidence_file is not None else READER,
+                                 "anchor": "TEST(X, Y)"},
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
 
     if pins:
         pin = root / "docs" / "sphinx" / "source" / "_data" / "compliance" / "provenance.json"
@@ -668,6 +755,32 @@ def selftest() -> int:
             ),
         ),
         (
+            "P6 an artifact the claim-basis evidence never names fails",
+            "never mentions the artifact",
+            # The reader that satisfies P2 and the file claim-basis calls the proof are
+            # deliberately different files: that gap is what P6 exists to see.
+            lambda t: _fixture(
+                t,
+                claim="fixture parity 3 cases, 0 mismatches",
+                extra={"test_package/test/unit/other_test.cpp": "// unrelated\n"},
+                evidence_file="test_package/test/unit/other_test.cpp",
+            ),
+        ),
+        (
+            "P6 an artifact the evidence names by file name passes",
+            "",
+            lambda t: _fixture(
+                t,
+                claim="fixture parity 3 cases, 0 mismatches",
+                reader_text='// reads "/cases.csv"\n',
+            ),
+        ),
+        (
+            "P6 evidence that is not in the tree fails",
+            "which is not in the tree",
+            lambda t: _fixture(t, claim="fixture parity 3 cases", evidence_file="test_package/test/unit/ghost.cpp"),
+        ),
+        (
             "P5 a sentence no pinned header carries fails",
             "the mirror's claim",
             lambda t: _fixture(t, mirror_claim="hand written claim"),
@@ -722,7 +835,9 @@ def main(argv: list[str]) -> int:
         f"{notes['sources']} source(s): every artifact resolves and is read "
         f"({notes['read']}/{notes['claims']}); P3 counted {notes['counted']} claim(s) and abstained "
         f"on {notes['no_count']} (no count stated); {notes['model_knowledge']} source(s) rest on "
-        f"model_knowledge alone and carry no address by design"
+        f"model_knowledge alone and carry no address by design; "
+        f"P6 corroborated {notes['corroborated']} claim(s) against claim-basis.json and abstained "
+        f"on {notes['no_correspondence']} (no test evidence to compare)"
     )
     return 0
 

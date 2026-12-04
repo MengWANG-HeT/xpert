@@ -8,7 +8,8 @@
     "`generator` is the only thing allowed to write the mirror.",
     "`packs` is the declared set of pack mirrors. D4 checks both directions: a declared pack must have a file (a deleted mirror is drift, not a smaller site) and an undeclared file must not exist (a new pack that was mirrored but never declared is an unreviewed page).",
     "`locales` is where the D6 rules look: a non-header fuzzy entry renders English inside a Chinese page, and a .mo can serve a sentence its .po has since corrected. Content is compared, not mtime -- git preserves no timestamp, so a fresh checkout dates every file the same and an mtime test would compare nothing on CI. The header's own `#, fuzzy` is the standard sphinx-intl artefact and is not a defect.",
-    "`source_root` is where D7 looks for the page a .po entry claims to come from. D6 compares the catalog against the .po; neither compares the .po against the source, so a source edit without a regenerated catalog kept three Chinese pages announcing a retired number and a retired domain count (I20). The msgid carries its own `#: ../../source/path.rst:NN` reference, which is enough to look the sentence up with no gettext tooling and no build."
+    "`source_root` is where D7 looks for the page a .po entry claims to come from. D6 compares the catalog against the .po; neither compares the .po against the source, so a source edit without a regenerated catalog kept three Chinese pages announcing a retired number and a retired domain count (I20). The msgid carries its own `#: ../../source/path.rst:NN` reference, which is enough to look the sentence up with no gettext tooling and no build.",
+    "`glossary_external` is why D14 can require every identifier-shaped glossary term to exist in include/ or src/. Test tiers (SiL/MiL/HiL), simulators (QEMU/Renode) and one concept without a type (BayesEngine) are terms the documentation must define and the code has no reason to name. Each carries its reason here, so an exception is a decision rather than a silence -- the same shape as toolchains.json:heavy_checks and waivers.json."
   ],
   "schema": 1,
   "mirror": "docs/sphinx/source/_data/compliance",
@@ -57,5 +58,13 @@
       "installer": ".github/workflows/docs-build.yml",
       "why": "D10's boundary set is measured behaviour, not a specification: on 0.20.1 `**x**（` warns 'start-string without end-string' and on 0.21 it is accepted, so the rule is correct only on the version the build renders with. That version was not requested anywhere -- it arrived because pip backtracked sphinx 7.4.7's `docutils<0.22` against another package, and a first attempt to write the rule from a 0.23 probe produced a gate that was green while the build warned four times (I36). Pinning it here makes the choice explicit and turns a silent behaviour change into a failed install."
     }
-  ]
+  ],
+  "glossary_external": {
+    "BayesEngine": "the concept, not a type. The Bayesian engine is the free functions in engine/bayes/infer.hpp over a bayes::Model, and interfaces.json records the split (mode: split) instead of a second class. The glossary keeps the word because readers look it up; the entry now says there is no such type",
+    "MiL": "a test tier named by the plan, not a symbol. The model-in-the-loop oracle is the Python reference, which lives outside this repository",
+    "HiL": "a test tier: the board route. No identifier carries the name because no code runs only on hardware -- the same binary runs in every tier",
+    "SiL": "a test tier: the QEMU/Renode route. The scripts are test_package/qemu and test_package/renode; the acronym is documentation's",
+    "QEMU": "an external simulator, named by the plan and by test_package/qemu",
+    "Renode": "an external simulator, named by test_package/renode"
+  }
 }
