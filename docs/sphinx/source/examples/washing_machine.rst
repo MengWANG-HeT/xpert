@@ -7,21 +7,49 @@ Bayesian engine is **F2 walk-through** (verified correct, not verified
 accurate). These labels are defined in :doc:`/framework/fidelity`. Reference
 agreement does not prove a real washing outcome.
 
-.. list-table:: Fidelity layering
-   :header-rows: 1
+.. domain-banner:: washing_machine
+   :title: Fidelity
 
-   * - Engine
-     - Fidelity
-     - Validity
-     - Note
-   * - Rule engine
-     - F1 frozen
-     - Reference (has a baseline)
-     - zero divergence from the Python reference ``washing_machine_expert``
-   * - Bayesian engine
-     - F2 skeleton
-     - Unverified (uncalibrated)
-     - trained on synthetic data; correctness verified, accuracy not
+The banner above is rendered from this pack's manifest, and it describes the
+**rule half only** — that is the pack the manifest registers. The Bayesian half
+is a separate model, and its own posture is the one stated at the top of this
+page: correctness verified against the contract, accuracy unverified.
+
+Dual-engine coexistence
+-----------------------
+
+This domain does **not** use the shared ``domain-coexistence`` table, and the
+reason matters. That table says the Bayesian side holds a uniform prior with no
+training data, which is true of the nine F2 skeletons and false here: the
+flagship's Bayesian engine is trained on synthetic data and does move when it
+receives feedback. Printing the shared table on this page would have made ten
+pages look isomorphic by saying something untrue about one of them.
+
+So the two engines relate like this instead:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 16 30 54
+
+   * - Aspect
+     - Rule engine
+     - Bayesian engine
+   * - Decision
+     - a deterministic cascade over garment care facts
+     - a per-attribute posterior; the highest is chosen
+   * - Certainty
+     - ``Deterministic``, or ``Fallback`` on an unknown input
+     - ``Deterministic`` / ``Confident`` / ``Fallback`` / ``Abstain``
+   * - Learning
+     - none: ``adapt`` is a no-op and the output never drifts
+     - explicit feedback updates the concentrations, bounded by the mask
+   * - Evidence
+     - zero divergence from the Python reference over the committed cases
+     - differential equivalence plus golden samples; no accuracy against the real world is measured
+
+The rule engine is the frozen spec and the Bayesian engine is the adaptive one;
+neither is derived from the other, and this page shows both rather than
+collapsing them into one answer.
 
 Input vocabulary
 ----------------
@@ -295,8 +323,8 @@ Provenance and assumptions
   ``washing_machine_expert_bayesian`` ("washing_rec v1"), aligned field by
   field with its model contract.
 
-Disclaimer
-----------
+Disclaimer and "may not say"
+----------------------------
 
 This library promises no real washing, sterilising, shrinkage, deformation, or
 no-damage outcome; temperature/weight limits are suggestions and must be
