@@ -69,10 +69,9 @@ TEST(Conformance, DomainListIsRegistered) {
 TEST(Conformance, IncompletePacksAreNamedNotSilent) {
     // P14 收尾时这张表必须为空。每推进一批就删掉对应的行；
     // 任何包悄悄退化为「契约缺失」都会改变这个集合，测试随即红。
-    const std::vector<std::string> kExpectedIncomplete = {
-        "dryer_rule",  // 缺 input_dim_sizes / output_labels（批次 1 补齐）
-        "dryer_bayes", // 缺 make_uniform_model（批次 1 补齐）
-    };
+    // P14 收尾时这张表必须为空，而现在它已经空了：两个已交付域都实现了完整契约。
+    // 新增域要在同一批里补齐契约，否则这行测试立刻红——这正是它存在的意义。
+    const std::vector<std::string> kExpectedIncomplete = {};
 
     std::vector<std::string> actual;
     xpert::for_each_type(xpert::RulePackList{}, [&actual](auto* tag) {

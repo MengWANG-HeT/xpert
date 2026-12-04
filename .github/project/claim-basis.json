@@ -235,37 +235,37 @@
     },
     {
       "id": "dryer-conservative-fallback",
-      "text": "an unknown dryer state falls back to the safest output rather than guessing",
+      "text": "the dryer rule pack returns the low temperature when a dimension is unknown",
       "subject": {
         "pack": "dryer_rule",
         "field": "claims",
         "value": "conservative fallback"
       },
       "level": 2,
-      "gate": "claim_gate.py:C6",
+      "gate": "claim_gate.py:C6,C7",
       "test": {
-        "file": "test_package/test/unit/f2_conformance_test.cpp",
-        "anchor": "EXPECT_EQ(unknown.certainty, xpert::Certainty::Fallback);"
+        "file": "test_package/test/unit/f2_batch1_test.cpp",
+        "anchor": "EXPECT_EQ(out.temperature, xpert::examples::dryer::DryTemperature::Low);"
       },
       "commit": "6b36c69",
-      "why": "the manifest declared this artefact and nothing read it; C6 now requires the assertion to exist inside a compiled test file."
+      "why": "runs on every test invocation; the anchor is the assertion, not the file name, so deleting the check reds C6"
     },
     {
       "id": "dryer-bayes-conservative-fallback",
-      "text": "the dryer Bayesian pack answers through a declared fallback rather than an invented belief",
+      "text": "the dryer Bayesian pack's uniform prior falls back to its first, conservative category",
       "subject": {
         "pack": "dryer_bayes",
         "field": "claims",
-        "value": "conservative fallback"
+        "value": "uniform prior fallback"
       },
       "level": 2,
-      "gate": "claim_gate.py:C6",
+      "gate": "claim_gate.py:C6,C7",
       "test": {
-        "file": "test_package/test/unit/f2_conformance_test.cpp",
-        "anchor": "EXPECT_EQ(unknown.certainty, xpert::Certainty::Fallback);"
+        "file": "test_package/test/unit/f2_batch1_test.cpp",
+        "anchor": "EXPECT_EQ(dryer.attributes.at(\"temperature\").support.at(\"conservative_index\").get_int(), 0);"
       },
       "commit": "6b36c69",
-      "why": "shares the declaration with the rule pack; the two are separate addresses, so each needs its own basis or the manifest field is a label."
+      "why": "an F2 domain has no training data, so the fallback value is support[0]; this pins which index is conservative"
     },
     {
       "id": "rule-engine-zero-heap",
@@ -282,6 +282,286 @@
       ],
       "commit": "386bc7c",
       "why": "README.md line 23 and rule.hpp both call the rule engine zero-heap and deterministic, and nothing measured either: no gate mentioned an allocator and claim-basis had no entry, so the sentence sat on the tracked surface unbacked (I40). H2 reads the translation unit's undefined symbols with nm -- static, so an allocation on an error path nobody runs still fails -- and H4 compares repeated evaluation within one process and across two. The probe measures `evaluate()` as well as `decide()` because the washing-machine pack's `parse` reads only item_count, so `decide()` always returns the conservative RetryInput and a determinism check on it alone would be a statement about a fallback branch. Level 2, not higher: this is a host measurement of compiled code, not a reading from a board"
+    },
+    {
+      "id": "dryer_rule-class-a-intent",
+      "text": "the dryer packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "dryer_rule",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "intent only: no board ran this pack. It renders Declared, and C8 refuses Verified without a hardware instrument."
+    },
+    {
+      "id": "dryer_rule-skeleton",
+      "text": "the dryer pack is an F2 skeleton that passes its conformance checks",
+      "subject": {
+        "pack": "dryer_rule",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C7",
+      "test": {
+        "file": "test_package/test/unit/conformance_test.cpp",
+        "anchor": "TEST(Conformance, EveryRulePackConforms)"
+      },
+      "why": "the conformance sweep runs on the host; Skeleton is the declaration that the domain is wired, not calibrated"
+    },
+    {
+      "id": "dryer_bayes-class-a-intent",
+      "text": "the dryer packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "dryer_bayes",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "intent only: no board ran this pack. It renders Declared, and C8 refuses Verified without a hardware instrument."
+    },
+    {
+      "id": "dryer_bayes-skeleton",
+      "text": "the dryer pack is an F2 skeleton that passes its conformance checks",
+      "subject": {
+        "pack": "dryer_bayes",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C7",
+      "test": {
+        "file": "test_package/test/unit/conformance_test.cpp",
+        "anchor": "TEST(Conformance, EveryBayesPackConforms)"
+      },
+      "why": "the conformance sweep runs on the host; Skeleton is the declaration that the domain is wired, not calibrated"
+    },
+    {
+      "id": "dishwasher_rule-class-a-intent",
+      "text": "the dishwasher packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "dishwasher_rule",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "intent only: no board ran this pack. It renders Declared, and C8 refuses Verified without a hardware instrument."
+    },
+    {
+      "id": "dishwasher_rule-skeleton",
+      "text": "the dishwasher pack is an F2 skeleton that passes its conformance checks",
+      "subject": {
+        "pack": "dishwasher_rule",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C7",
+      "test": {
+        "file": "test_package/test/unit/conformance_test.cpp",
+        "anchor": "TEST(Conformance, EveryRulePackConforms)"
+      },
+      "why": "the conformance sweep runs on the host; Skeleton is the declaration that the domain is wired, not calibrated"
+    },
+    {
+      "id": "dishwasher_bayes-class-a-intent",
+      "text": "the dishwasher packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "dishwasher_bayes",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "intent only: no board ran this pack. It renders Declared, and C8 refuses Verified without a hardware instrument."
+    },
+    {
+      "id": "dishwasher_bayes-skeleton",
+      "text": "the dishwasher pack is an F2 skeleton that passes its conformance checks",
+      "subject": {
+        "pack": "dishwasher_bayes",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C7",
+      "test": {
+        "file": "test_package/test/unit/conformance_test.cpp",
+        "anchor": "TEST(Conformance, EveryBayesPackConforms)"
+      },
+      "why": "the conformance sweep runs on the host; Skeleton is the declaration that the domain is wired, not calibrated"
+    },
+    {
+      "id": "refrigerator_rule-class-a-intent",
+      "text": "the refrigerator packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "refrigerator_rule",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "intent only: no board ran this pack. It renders Declared, and C8 refuses Verified without a hardware instrument."
+    },
+    {
+      "id": "refrigerator_rule-skeleton",
+      "text": "the refrigerator pack is an F2 skeleton that passes its conformance checks",
+      "subject": {
+        "pack": "refrigerator_rule",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C7",
+      "test": {
+        "file": "test_package/test/unit/conformance_test.cpp",
+        "anchor": "TEST(Conformance, EveryRulePackConforms)"
+      },
+      "why": "the conformance sweep runs on the host; Skeleton is the declaration that the domain is wired, not calibrated"
+    },
+    {
+      "id": "refrigerator_bayes-class-a-intent",
+      "text": "the refrigerator packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "refrigerator_bayes",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "intent only: no board ran this pack. It renders Declared, and C8 refuses Verified without a hardware instrument."
+    },
+    {
+      "id": "refrigerator_bayes-skeleton",
+      "text": "the refrigerator pack is an F2 skeleton that passes its conformance checks",
+      "subject": {
+        "pack": "refrigerator_bayes",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C7",
+      "test": {
+        "file": "test_package/test/unit/conformance_test.cpp",
+        "anchor": "TEST(Conformance, EveryBayesPackConforms)"
+      },
+      "why": "the conformance sweep runs on the host; Skeleton is the declaration that the domain is wired, not calibrated"
+    },
+    {
+      "id": "dryer-rule-conservative-fallback",
+      "text": "an unknown dimension sends the dryer to the low temperature",
+      "subject": {
+        "pack": "dryer_rule",
+        "field": "claims",
+        "value": "conservative fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch1_test.cpp",
+        "anchor": "EXPECT_EQ(out.temperature, xpert::examples::dryer::DryTemperature::Low);"
+      },
+      "why": "same assertion as dryer-conservative-fallback, kept as the manifest-claim pointer"
+    },
+    {
+      "id": "dishwasher-rule-conservative-fallback",
+      "text": "an unknown dimension sends the dishwasher to the glass programme without heat drying",
+      "subject": {
+        "pack": "dishwasher_rule",
+        "field": "claims",
+        "value": "conservative fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch1_test.cpp",
+        "anchor": "EXPECT_EQ(out.program, xpert::examples::dishwasher::Program::Glass40);"
+      },
+      "why": "the gentlest programme is the conservative one for both unknown ware and unknown soil"
+    },
+    {
+      "id": "refrigerator-rule-cold-chain-ceiling",
+      "text": "no refrigerator setpoint exceeds the 4 C cold-chain ceiling",
+      "subject": {
+        "pack": "refrigerator_rule",
+        "field": "claims",
+        "value": "cold chain ceiling"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch1_test.cpp",
+        "anchor": "EXPECT_LE(out.setpoint_c, RefrigeratorRulePack::kNormalC);"
+      },
+      "why": "USDA/FDA publish 4 C as a ceiling, not a target; a domain that only respects it on average would fail this"
+    },
+    {
+      "id": "refrigerator-rule-conservative-fallback",
+      "text": "an unknown dimension sends the refrigerator to its coldest setting",
+      "subject": {
+        "pack": "refrigerator_rule",
+        "field": "claims",
+        "value": "conservative fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch1_test.cpp",
+        "anchor": "EXPECT_EQ(out.level, xpert::examples::refrigerator::CoolLevel::Coldest);"
+      },
+      "why": "cold-chain safety outranks palatability when the input cannot be read"
+    },
+    {
+      "id": "dryer_bayes-uniform-prior-fallback",
+      "text": "the dryer Bayesian pack falls back to its declared conservative category",
+      "subject": {
+        "pack": "dryer_bayes",
+        "field": "claims",
+        "value": "uniform prior fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch1_test.cpp",
+        "anchor": "EXPECT_EQ(dryer.attributes.at(\"temperature\").support.at(\"conservative_index\").get_int(), 0);"
+      },
+      "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
+    },
+    {
+      "id": "dishwasher_bayes-uniform-prior-fallback",
+      "text": "the dishwasher Bayesian pack falls back to its declared conservative category",
+      "subject": {
+        "pack": "dishwasher_bayes",
+        "field": "claims",
+        "value": "uniform prior fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch1_test.cpp",
+        "anchor": "EXPECT_EQ(dw.attributes.at(\"program\").support.at(\"conservative_index\").get_int(), 0);"
+      },
+      "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
+    },
+    {
+      "id": "refrigerator_bayes-uniform-prior-fallback",
+      "text": "the refrigerator Bayesian pack falls back to its declared conservative category",
+      "subject": {
+        "pack": "refrigerator_bayes",
+        "field": "claims",
+        "value": "uniform prior fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch1_test.cpp",
+        "anchor": "EXPECT_EQ(fridge.attributes.at(\"level\").support.at(\"conservative_index\").get_int(), 0);"
+      },
+      "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
     }
   ]
 }

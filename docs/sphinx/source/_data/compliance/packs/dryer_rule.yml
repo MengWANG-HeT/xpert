@@ -14,10 +14,30 @@ standards:
 thresholds:
 claims:
   - claim: conservative fallback
-    artifact: test_package/test/unit/f2_conformance_test.cpp
-    falsifier: Unknown 必须回退最安全输出
+    artifact: test_package/test/unit/f2_batch1_test.cpp
+    falsifier: 任一维度 Unknown 时必须回退低温
 sources:
-  - id: dryer_assumption
+  - id: dryer-laundromat-guide
+    type: vendor_manual
+    title: Tumble dryer settings by fabric (laundromat operator guide)
+    url: "https://laveries-speed-queen.fr/en/blog/tumble-dryer-guide/"
+    accessed_on: 2026-12-04
+    license_note: 公开网页；只摘录面料对应的温度区间，不复制正文
+    used_for: 面料→温度档位区间（约 45/65/80 °C，本包取保守下段）
+    confidence: medium
+  - id: dryer-maytag
+    type: vendor_manual
+    title: "Tumble dry: what it means and how to use it (Maytag)"
+    url: "https://www.maytag.com/blog/washers-and-dryers/what-is-tumble-dry.html"
+    accessed_on: 2026-12-04
+    license_note: 公开网页；只摘录 low/medium/high 的用途描述
+    used_for: 「低温用于针织/娇贵面料」→ 保守档选择依据
+    confidence: medium
+  - id: dryer-assumption
     type: model_knowledge
     title: conservative-fallback schema (F2)
+    url: 
+    accessed_on: 
+    license_note: 
+    used_for: "assumption: Unknown → 低温短时，非实测；时长数值为示例常量，不是安全限值"
     confidence: low

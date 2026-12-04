@@ -1,0 +1,225 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 13:34+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/examples/dishwasher.rst:2 af59e8abc3dd49688d4c453d8631581b
+msgid "Dishwasher: an F2 example"
+msgstr "洗碗机：一个 F2 示例"
+
+#: ../../source/examples/dishwasher.rst:-1 8e9a0d85045a45d6a6c661782b15e5a2
+msgid "Fidelity"
+msgstr "保真度"
+
+#: ../../source/examples/dishwasher.rst:8 e7b8b991969848699f24ad1621657cd3
+msgid "Dual-engine coexistence"
+msgstr "双引擎并存"
+
+#: ../../source/examples/dishwasher.rst:12 c79a3af805314e028361a9f75113a492
+msgid ""
+"This example is **uncalibrated**. It shows how a dishwasher domain is "
+"wired into both engines; it does not establish cleaning performance or "
+"compliance with any standard."
+msgstr "本示例属于 :strong:`未标定` 结构。它只演示洗碗机域如何接入两个引擎，不构成对洗净性能或符合任何标准的结论。"
+
+#: ../../source/examples/dishwasher.rst:17 6d43e6e1c298495bbeadbe8a83ab54d2
+msgid "Input vocabulary"
+msgstr "输入词表"
+
+#: ../../source/examples/dishwasher.rst:23 5cf5754880ae43079d3d0cf76a7f4c4a
+msgid "Dimension"
+msgstr "维度"
+
+#: ../../source/examples/dishwasher.rst:24 75b466c9098a40e097009253521f5978
+msgid "Values"
+msgstr "取值"
+
+#: ../../source/examples/dishwasher.rst:25 65a9c30b17c3419bbe1ff65e9694dd64
+msgid "Unknown means"
+msgstr "未知的含义"
+
+#: ../../source/examples/dishwasher.rst:26 0639f7f3af7a47c584e6154e852c3bc7
+msgid "Ware"
+msgstr "器皿材质"
+
+#: ../../source/examples/dishwasher.rst:27 0cfa85e4b62d40e89c547b3cc1841c22
+msgid "ceramic, glass, plastic, steel"
+msgstr "陶瓷、玻璃、塑料、不锈钢"
+
+#: ../../source/examples/dishwasher.rst:28 ffc2855688ad4a22aa1d8c3fc8c4ff3d
+msgid "the load was not classified"
+msgstr "餐具没有分类"
+
+#: ../../source/examples/dishwasher.rst:29 1140d012505143d5add742bf5330cd1a
+msgid "Soil"
+msgstr "污渍程度"
+
+#: ../../source/examples/dishwasher.rst:30 dac555f0858243f8823605f59665a50a
+msgid "light, medium, heavy"
+msgstr "轻、中、重"
+
+#: ../../source/examples/dishwasher.rst:31 58a1a5d1e3834cdfa33490dfbf9c48bf
+msgid "the soil level was not read"
+msgstr "污渍程度没有读取"
+
+#: ../../source/examples/dishwasher.rst:33 e22a5ea8fa4546548990ab33913d6991
+msgid ""
+"The Bayesian pack declares one categorical target, ``program``, over the "
+"four programmes the rule engine can return."
+msgstr "贝叶斯包声明一个分类目标 ``program``，取值域是规则引擎可能返回的四个程序。"
+
+#: ../../source/examples/dishwasher.rst:37 2b44683f874743d6ba93ea339e2a078b
+msgid "Derived facts and conditions"
+msgstr "派生事实与条件"
+
+#: ../../source/examples/dishwasher.rst:39 88a2b29f621a48a490a84f87a802dcac
+msgid ""
+"No derived facts: the programme depends only on the two declared "
+"dimensions. The ceramic-versus-plastic distinction is modelled as a value"
+" of ``Ware`` rather than as a derived predicate, so every declared "
+"combination has a defined answer."
+msgstr "没有派生事实：程序只依赖这两个声明的维度。陶瓷与塑料的区别被建模为 ``Ware`` 的取值，而不是派生命题，因此每个声明的组合都有确定答案。"
+
+#: ../../source/examples/dishwasher.rst:44 78081d55824a45729e312f8512998128
+msgid "Decision cascade (rule engine)"
+msgstr "决策级联（规则引擎）"
+
+#: ../../source/examples/dishwasher.rst:46 ef204ca6d3764446ad6009bf10ac9ac9
+msgid ""
+"Five ware values by four soil values is 20 cases, and the conformance "
+"suite asserts the declared product equals the declared case count. "
+"Plastic and glass never exceed 50 °C, whatever the soil, because the "
+"temperature is what deforms them. Ceramic and steel follow the soil level"
+" up to the intensive programme. Either unknown value returns the glass "
+"programme at 40 °C with heat drying off: the lowest temperature and the "
+"gentlest cycle."
+msgstr "5 种器皿 × 4 档污渍 = 20 例，符合性套件断言声明的维度乘积等于声明的用例数。塑料与玻璃无论多脏都不超过 50 °C，因为让它们变形的是温度。陶瓷与不锈钢按污渍程度上升，最高到强效程序。任一维未知即返回 40 °C 的玻璃程序并关闭热烘干：最低温度、最温和循环。"
+
+
+#: ../../source/examples/dishwasher.rst:54 24bd46410f1d45ac9bf5cc0c9af074f4
+msgid "Inference topology (Bayesian engine)"
+msgstr "推理拓扑（贝叶斯引擎）"
+
+#: ../../source/examples/dishwasher.rst:56 70eb0fc50586418e8e38e8f648619009
+msgid ""
+"``DishwasherBayesPack`` declares one attribute with no conditioning "
+"dimensions and a uniform prior. Every cell is empty, so inference falls "
+"back to a uniform ``m0_alpha`` and ``argmax`` returns the first index; "
+"the schema lists ``glass40`` first and declares "
+"``support.conservative_index: 0`` beside that order."
+msgstr "``DishwasherBayesPack`` 声明一个无条件维、均匀先验的属性。每个 cell 都是空的，于是推理回退到均匀的 ``m0_alpha``，``argmax`` 返回第一个索引；schema 把 ``glass40`` 排在最前，并在该顺序旁声明 ``support.conservative_index: 0``。"
+
+
+#: ../../source/examples/dishwasher.rst:62 afeaaf2f72de4a69a048a1d91919b350
+msgid "Output vocabulary"
+msgstr "输出词表"
+
+#: ../../source/examples/dishwasher.rst:64 6b312cb31d944b64922835068ad1edfa
+msgid ""
+"The rule engine returns a programme, its temperature, whether heat drying"
+" is on, and a certainty. The Bayesian engine returns the programme as "
+"JSON. No per-field ``origin`` is returned; unknown input is reported as "
+"``Fallback`` certainty."
+msgstr "规则引擎返回程序、其温度、是否开启热烘干，以及置信度。贝叶斯引擎以 JSON 返回程序。不返回逐字段 ``origin``；未知输入由 ``Fallback`` 置信度表达。"
+
+
+#: ../../source/examples/dishwasher.rst:69 c827a03b0fac4a6bb131c50b4a0396c2
+msgid "Thresholds and constraint roles"
+msgstr "阈值与约束角色"
+
+#: ../../source/examples/dishwasher.rst:75 309530d3f036429986ee58692aa219dc
+msgid "Threshold"
+msgstr "阈值"
+
+#: ../../source/examples/dishwasher.rst:76 375c2edba3eb495e90ac0594ef00e989
+msgid "Role"
+msgstr "角色"
+
+#: ../../source/examples/dishwasher.rst:77 55eb7a9c59c340cc98bf7cf229e43a94
+msgid "Note"
+msgstr "说明"
+
+#: ../../source/examples/dishwasher.rst:78 94acfd3637c241d380ea09274cc5d068
+msgid "40 / 50 / 65 / 70 °C"
+msgstr "40 / 50 / 65 / 70 °C"
+
+#: ../../source/examples/dishwasher.rst:79 d6e8da19ca67455190cf86722043023b
+msgid "Engineering"
+msgstr "工程"
+
+#: ../../source/examples/dishwasher.rst:80 037fef98e079442d83a9946ff2a00f9f
+msgid "the four programme temperatures taken from the cited programme guides"
+msgstr "四个程序温度，取自所引用的程序说明"
+
+#: ../../source/examples/dishwasher.rst:81 b3b06c04e1054ad080dc13b91bbe3a19
+msgid "glass and plastic capped at 50 °C"
+msgstr "玻璃与塑料上限 50 °C"
+
+#: ../../source/examples/dishwasher.rst:82
+#: ../../source/examples/dishwasher.rst:85 d1e6456ae0804be5b5fb14e69de94d17
+#: eae31038a7f5462ca772055178d2150b
+msgid "Safety"
+msgstr "安全"
+
+#: ../../source/examples/dishwasher.rst:83 917604ac49f94603812d906237e59a5b
+msgid "a material limit, not a preference"
+msgstr "材料限值，不是偏好"
+
+#: ../../source/examples/dishwasher.rst:84 2022b0ab2a7a4bc0b7e08b6d3bc136cd
+msgid "heat drying off for the fallback"
+msgstr "回退关闭热烘干"
+
+#: ../../source/examples/dishwasher.rst:86 28d946aa1d3146c085f544273740055d
+msgid "never learnable: a preference cannot turn it on"
+msgstr "永不学习：偏好无法把它打开"
+
+#: ../../source/examples/dishwasher.rst:89 5850b4283d754791a44a4aa6c7ab4eb6
+msgid "Learning demonstration"
+msgstr "学习演示"
+
+#: ../../source/examples/dishwasher.rst:91 edd319f0d11247569dad2348d1ce46fe
+msgid ""
+"The rule pack does not learn and the Bayesian pack is not trained. No "
+"feedback path can change a dishwasher answer in this example."
+msgstr "规则包不学习，贝叶斯包未训练。本示例中没有任何反馈路径能改变洗碗机的答案。"
+
+#: ../../source/examples/dishwasher.rst:95 8d699742a2ac4b1c8d6a3125e9ddf5f5
+msgid "Provenance and assumptions"
+msgstr "溯源与假设"
+
+#: ../../source/examples/dishwasher.rst:97 16724c230a894d62b12999fc5366ffcf
+msgid ""
+"Programme temperatures come from two public appliance guides, linked in "
+"the manifest. The mapping from soil level to programme is an assumption "
+"and is marked as one."
+msgstr "程序温度取自两份公开器具指南，链接见 manifest。从污渍程度到程序的映射是假设，并已如此标注。"
+
+#: ../../source/examples/dishwasher.rst:102 f3f803d01725431ca8c6213628a7ef7e
+msgid "Disclaimer and \"may not say\""
+msgstr "免责声明与「不可说」"
+
+#: ../../source/examples/dishwasher.rst:104 c90efe56b9c24b218e698e2d21d309ef
+#, fuzzy
+msgid ""
+"This example does not establish cleaning performance, hygiene, water or "
+"energy consumption, or compliance with a safety standard. No "
+"certification, no hygiene claim, and no measured accuracy may be stated "
+"for it."
+msgstr "本示例不构成对洗净性能、卫生、水耗或能耗，或符合任何安全标准的结论。不得被描述为已认证、卫生，或具有任何实测准确率。"
+

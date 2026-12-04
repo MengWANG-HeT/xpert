@@ -17,7 +17,9 @@
   "sources": [
     "include/xpert/examples/washing_machine/rule_pack.hpp",
     "include/xpert/examples/dryer.hpp",
-    "include/xpert/pack/manifest.hpp"
+    "include/xpert/pack/manifest.hpp",
+    "include/xpert/examples/dishwasher.hpp",
+    "include/xpert/examples/refrigerator.hpp"
   ],
   "required_mirror_files": [
     "standards.yml",
@@ -39,7 +41,11 @@
   "packs": [
     "washing_machine",
     "dryer_rule",
-    "dryer_bayes"
+    "dryer_bayes",
+    "dishwasher_rule",
+    "dishwasher_bayes",
+    "refrigerator_rule",
+    "refrigerator_bayes"
   ],
   "locales": "docs/sphinx/locales",
   "source_root": "docs/sphinx/source",

@@ -1,64 +1,113 @@
-Dryer: an experimental example
-==============================
+Dryer: an F2 example
+=====================
 
-This :doc:`F2 example </framework/fidelity>` illustrates a small rule pack.
-It is uncalibrated and is not suitable for controlling a real dryer without
-independent domain research and validation.
+.. domain-banner:: dryer_rule
+   :title: Fidelity
+
+Dual-engine coexistence
+-----------------------
+
+.. domain-coexistence::
+
+This example is **uncalibrated**. It shows how a dryer domain is wired into both
+engines; it does not establish drying efficacy or garment protection for any real
+machine.
 
 Input vocabulary
 ----------------
 
-The current C++ example accepts one Boolean argument: ``fabric_known``.
-It does not identify a fabric type or expose a dryer C or Python API.
+The rule pack takes two dimensions, each with an explicit unknown value:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 42 40
+
+   * - Dimension
+     - Values
+     - Unknown means
+   * - Fabric
+     - cotton, synthetic, wool
+     - the caller does not know the care label
+   * - Load size
+     - small, medium, large
+     - the drum contents were not classified
+
+The Bayesian pack declares one categorical target, ``temperature``, with the same
+three values in the same order.
 
 Derived facts and conditions
 ----------------------------
 
-The only condition is whether the caller says the fabric is known.
+There are no derived facts: the decision depends only on the two declared
+dimensions. A pack that derived a care fact would have to declare that fact as a
+third dimension so the decision table stayed enumerable.
 
-Decision cascade
-----------------
+Decision cascade (rule engine)
+------------------------------
 
-``DryerRulePack::evaluate(false)`` returns the low temperature setting and
-``Fallback`` certainty. Passing ``true`` returns the medium setting and
-``Deterministic`` certainty. Both results retain the default duration of
-60 minutes and ``dry_enabled = true``.
+The table is exhaustive: 4 fabrics by 4 loads is 16 cases, and the conformance
+suite asserts that the declared product equals the declared case count. Wool and
+synthetic stop at the low temperature; cotton goes to high unless the load is
+large, where medium keeps the drum from over-drying. Either unknown value short
+circuits to low, which is the conservative answer.
 
-Bayesian topology
------------------
+Inference topology (Bayesian engine)
+------------------------------------
 
-``DryerBayesPack`` currently contains placeholder schema types. It does not
-provide a dryer model file or an executable dryer-specific inference flow.
+``DryerBayesPack`` declares one attribute with no conditioning dimensions and a
+uniform prior. With no training data every cell is empty, so inference falls back
+to ``m0_alpha``, which is uniform too: the distribution is flat and ``argmax``
+takes the first index. The schema puts ``low`` first, and declares
+``support.conservative_index: 0`` next to that order, so the fallback is the
+conservative value rather than whichever value happened to be listed first.
 
 Output vocabulary
 -----------------
 
-The returned ``DryResult`` contains ``temperature`` (50, 60 or 70 as enum
-values), ``dry_minutes``, ``dry_enabled`` and ``certainty``. The current rule
-selects only the low or medium setting. It does not return per-field
-``origin`` metadata.
+The rule engine returns a temperature, a duration in minutes, whether drying is
+enabled, and a certainty. The Bayesian engine returns the same categorical value
+as JSON. Neither returns per-field ``origin``: the pack reports ``Fallback``
+certainty for unknown input instead, and the page states which case that covers.
 
-Thresholds and constraints
---------------------------
+Thresholds and constraint roles
+-------------------------------
 
-The temperature values are example constants, not validated safety limits.
-The low setting is used as the example's fallback; this does not establish
-that it is safe for any particular fabric.
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 50
+
+   * - Threshold
+     - Role
+     - Note
+   * - 50 / 60 / 70 °C
+     - Engineering
+     - the three temperature steps; published guides span roughly 45–80 °C and this
+       ladder stays at the conservative end
+   * - 40 / 50 / 60 / 80 min
+     - Engineering
+     - example durations, not validated limits
+   * - low temperature as the unknown fallback
+     - Safety
+     - never learnable: the feedback channel cannot move it
 
 Learning demonstration
 ----------------------
 
-The rule example does not learn. The Bayesian placeholder does not implement
-a dryer-specific training or adaptation demonstration.
+The rule pack does not learn. The Bayesian pack holds a uniform prior and is not
+trained, so feedback cannot change an answer here; the adaptation path is
+demonstrated on the washing-machine domain, which has a trained model.
 
 Provenance and assumptions
 --------------------------
 
-The manifest marks the example as ``Skeleton`` and ``Unverified``. The values
-are placeholder assumptions, not conclusions from independent dryer research.
+The fabric-to-temperature relation is taken from two public appliance guides
+(linked in the manifest). The specific durations are assumptions and are marked
+as such; ``manifest().sources`` carries all of them, including the
+``model_knowledge`` entry that says the fallback is a design choice.
 
-Disclaimer
-----------
+Disclaimer and "may not say"
+----------------------------
 
 This example does not establish drying efficacy, energy performance, garment
-protection or compliance with a safety standard.
+protection or compliance with a safety standard. No certification, no suitability claim for a specific garment, and no measured accuracy may
+be stated for it.

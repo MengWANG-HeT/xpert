@@ -195,6 +195,12 @@ def emit_pack(dest: pathlib.Path, pack_id: str, m: dict) -> None:
         lines.append(f"  - id: {s['id']}")
         lines.append(f"    type: {s['type']}")
         lines.append(f"    title: {yaml_scalar(s['title'])}")
+        # A vendor_manual with no address is a citation, not a source; provenance P4 refuses
+        # it, and the refusal is only possible if the mirror carries the address at all.
+        lines.append(f"    url: {yaml_scalar(s['url'])}")
+        lines.append(f"    accessed_on: {yaml_scalar(s['accessed_on'])}")
+        lines.append(f"    license_note: {yaml_scalar(s['license_note'])}")
+        lines.append(f"    used_for: {yaml_scalar(s['used_for'])}")
         lines.append(f"    confidence: {s['confidence']}")
     dest.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -217,18 +223,26 @@ def emit_sources(dest: pathlib.Path, pack_id: str, m: dict) -> None:
     dest.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-MANIFEST_SOURCES = (
-    "include/xpert/examples/washing_machine/rule_pack.hpp",
-    "include/xpert/examples/dryer.hpp",
-    "include/xpert/pack/manifest.hpp",
-)
+def manifest_sources() -> tuple[str, ...]:
+    """The pack headers, derived from the one place that registers packs.
+
+    A second hand-kept list of headers is the accident `domain.json` exists to stop: it was
+    hardcoded, so adding a domain meant remembering to edit a generator that nobody would
+    notice was stale until P5 reported the mirror had drifted from a header it never pinned.
+    `domain_list.hpp` already names every pack header; read it instead.
+    """
+    text = (ROOT / "include/xpert/pack/domain_list.hpp").read_text(encoding="utf-8")
+    headers = re.findall(r'#include\s+"(xpert/examples/[^"]+)"', text)
+    # manifest.hpp is not a pack, but a change to PackManifest moves every pack's fields and
+    # has to invalidate the mirror too.
+    return tuple(["include/xpert/pack/manifest.hpp"] + [f"include/{h}" for h in headers])
 
 
 def emit_provenance(dest: pathlib.Path) -> None:
     """Record what the mirror was built from, so a pack edit that was not re-mirrored
     is detectable without a compiler (the C++ dump needs ETL; this does not)."""
     hashes = {}
-    for rel in MANIFEST_SOURCES:
+    for rel in manifest_sources():
         hashes[rel] = hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()
     dest.write_text(json.dumps({"source_sha256": hashes}, indent=2, sort_keys=True) + "\n",
                     encoding="utf-8")
@@ -243,7 +257,7 @@ def provenance_drift() -> list[str]:
     except json.JSONDecodeError as exc:
         return [f"provenance.json does not parse: {exc}"]
     problems = []
-    for rel in MANIFEST_SOURCES:
+    for rel in manifest_sources():
         want = recorded.get(rel)
         if not want:
             problems.append(f"provenance.json does not record {rel}")

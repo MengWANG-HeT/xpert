@@ -14,7 +14,9 @@
 #include <optional>
 #include <string_view>
 
+#include "xpert/examples/dishwasher.hpp"
 #include "xpert/examples/dryer.hpp"
+#include "xpert/examples/refrigerator.hpp"
 #include "xpert/examples/washing_machine/rule_pack.hpp"
 #include "xpert/pack/manifest.hpp"
 #include "xpert/pack/registry.hpp"
@@ -22,10 +24,12 @@
 namespace xpert {
 
 /** 全部规则包（F1 + F2）。新增域在末尾加一行。 */
-using RulePackList = TypeList<examples::washing_machine::WashingRulePack, examples::dryer::DryerRulePack>;
+using RulePackList = TypeList<examples::washing_machine::WashingRulePack, examples::dryer::DryerRulePack,
+                              examples::dishwasher::DishwasherRulePack, examples::refrigerator::RefrigeratorRulePack>;
 
 /** 全部 header-only 贝叶斯包（F2）。新增域在末尾加一行。 */
-using BayesPackList = TypeList<examples::dryer::DryerBayesPack>;
+using BayesPackList = TypeList<examples::dryer::DryerBayesPack, examples::dishwasher::DishwasherBayesPack,
+                               examples::refrigerator::RefrigeratorBayesPack>;
 
 namespace detail {
 
