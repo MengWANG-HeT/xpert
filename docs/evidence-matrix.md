@@ -30,7 +30,7 @@ stale audit report, one step earlier.
 | C11 ABI (`xpert_*`) | hand-written header, `XPERT_ABI_VERSION`, no C++ types crossing — `include/xpert/api/xpert_api.h`, `test_package/test/unit/interface_contract_test.cpp` | C++ `<->` C round trip on every exported call — `src/api/bridge.cpp`, `test_package/test/unit/bridge_bayes_test.cpp` | version mismatch and contradictory feedback are refused — `test_package/test/unit/error_test.cpp` | consumer integration: not exercised outside this repository |
 | Bayesian C ABI (`xpert_bayes_*`) | separate prefix, no rule-engine symbol — `include/xpert/api/xpert_api.h` | load / infer / adapt / export / import / free all covered — `test_package/test/unit/bayes_model_test.cpp` | malformed JSON and out-of-range feedback are refused — `test_package/test/unit/json_negative_test.cpp`, `test_package/test/unit/update_error_test.cpp` | not measured |
 | Python bindings (pybind11 over the C ABI, not over C++) | binds the C ABI only, so the binding cannot outrun the ABI — `api/python_bindings.cpp` | `import xpert_python` and every ABI verb callable — `test_package/test/python/test_python_bindings.py` | error codes surface as exceptions with the same code — `test_package/test/python/test_python_bindings.py` | not measured |
-| Washing-machine rule pack (F1) | enumerated thresholds, no magic numbers — `include/xpert/examples/washing_machine/rule_pack.hpp` | parity plus rule-base V&V (dead / conflicting / subsumed / unreachable rules) — `workspace/tests/rule_vv.py` (local: the reference lives in `workspace/`) | seven invariants, boundary loads, unknown modality — `test_package/test/unit/rule_test.cpp` | not measured |
+| Washing-machine rule pack (F1) | enumerated thresholds, no magic numbers — `include/xpert/examples/washing_machine/rule_pack.hpp` | parity plus rule-base V&V (dead / conflicting / subsumed / unreachable rules) — `workspace/tests/rule_vv.py` | seven invariants, boundary loads, unknown modality — `test_package/test/unit/rule_test.cpp` | not measured |
 | Nine F2 domains (rule + Bayesian schema) | one header per domain, each declaring its dimensions and labels — `include/xpert/pack/domain_list.hpp` | exhaustive decision table, vocabulary reachability, conservative index, uniform prior — `test_package/test/unit/conformance_test.cpp` | unknown input returns the conservative category, proven per domain — `test_package/test/unit/f2_batch1_test.cpp`, `test_package/test/unit/f2_batch2_test.cpp`, `test_package/test/unit/f2_batch3_test.cpp` | not measured: every pack is `Unverified` by declaration |
 | Response pacing (default off, never in the safety path) | off unless explicitly constructed; CI builds the `none` policy — `include/xpert/platform/pacing.hpp` | jitter distribution and hard cap — `test_package/test/unit/pacing_test.cpp` | decision output identical with pacing on and off — `test_package/test/unit/pacing_test.cpp` | real scheduling on an SoC/MCU timer: not measured |
 | Error model (`xpert_err_t`, five classes) | five classes, one enum, no exceptions in core — `include/xpert/core/error.hpp` | every failing path returns a code, none throws — `test_package/test/unit/error_test.cpp` | version mismatch, role violation, contradictory feedback, out-of-range — `test_package/test/unit/error_test.cpp`, `test_package/test/unit/update_error_test.cpp` | not measured |
@@ -48,6 +48,24 @@ stale audit report, one step earlier.
   that rather than quoting the larger number.
 - **F2 means uncalibrated.** Every F2 domain is `Fidelity: Skeleton` / `Validity: Unverified`,
   and `.github/project/claim_gate.py` renders a safety class as `Declared` because no board has measured one.
+
+## Where the local-only harness lives
+
+The differential sweeps are driven by three scripts and one property layer:
+`workspace/tests/run_all.py` (the entry point, eight checks with a falsifier each),
+`workspace/tests/rule_vv.py`, `workspace/tests/denim_sweep.py`, and `workspace/tests/pbt/`.
+
+They are **not** in the repository, by decision: their oracle is the Python reference
+implementation, and plan section 6 keeps that out of the delivered library so the runtime stays
+pure C/C++ with zero Python dependency. Two consequences are worth stating rather than
+implying:
+
+- A clean clone cannot run them, so nothing in CI depends on them. What CI does run is their
+  compiled equivalent: the parity sample, the conformance sweep, the adaptive suite and the KAT.
+- The paths above are therefore in a **declared out-of-tree category**. `.github/project/audit_gate.py`
+  A7 checks every artifact this file names and permits a `workspace/` path while counting it, so
+  the omission is printed on every run instead of being silent — the same contract `gaps_gate`
+  uses for its ledger. A path anywhere else must still exist, or A7 reds.
 
 ## How this file stays true
 

@@ -125,7 +125,8 @@
       "Y7-Y10 keep the declaration honest: the input must really be gitignored (an alibi over a",
       "tracked file is an excuse for not checking something checkable), the gate must really read",
       "it, the declaration must not also be a heavy check, and the local entry must name a file",
-      "that exists."
+      "that exists.",
+      "One entry was tried and removed: the L1 suite (`workspace/tests/run_all.py`) is not a local_only gate, because that category means *a tracked gate that abstains when its input is absent*. The L1 harness is itself untracked -- the plan keeps the Python reference out of the delivered library -- so Y7/Y10 correctly refused the declaration on a clean clone: 'gate does not exist', 'a command nobody can run is a note'. Its discoverability comes from `docs/evidence-matrix.md` instead, where its paths sit in the declared out-of-tree category that `audit_gate.py` A7 counts and prints."
     ],
     "checks": [
       {
@@ -138,17 +139,6 @@
         "ci_behaviour": "SKIP",
         "ci_says": "[gaps] SKIP workspace/qa/gaps.md is absent (workspace/ is gitignored); 23 citation(s) in 6 scope(s) were NOT checked",
         "exit": "when the plan's gate list becomes readable from a tracked file, at which point this becomes an ordinary CI gate and the entry is deleted"
-      },
-      {
-        "id": "l1-suite",
-        "gate": "workspace/tests/run_all.py",
-        "needs": "workspace/washing_machine_expert",
-        "where": "a workstation holding the reference implementations and a C++ toolchain",
-        "local_entry": "python3 workspace/tests/run_all.py",
-        "why_local": "the L1 suite is differential against the Python reference, which the plan keeps out of the delivered library (the runtime is pure C/C++ with zero Python dependency); the corpus it sweeps is generated from that reference, so a checkout without `workspace/` cannot run it, and re-implementing the oracle in-repo would make the comparison a tautology",
-        "ci_behaviour": "ABSENT",
-        "ci_says": "absent from ci.sh by declaration: it needs the reference implementations under workspace/ and a C++ toolchain; the tests job runs the compiled equivalent of every check it can reach",
-        "exit": "when the reference implementations are vendored as pinned, reproducible inputs (plan section 6 keeps them out by decision), or when the differential sweeps are replaced by committed golden vectors"
       }
     ]
   }

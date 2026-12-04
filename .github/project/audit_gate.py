@@ -217,6 +217,7 @@ def check(root: pathlib.Path):
                 failures.append(f"A6 {kind}: evidence {rel!r} is not in the tree")
 
     # --- A7 -----------------------------------------------------------------
+    out_of_tree: list[str] = []
     matrix = root / MATRIX
     if not matrix.is_file():
         failures.append(f"A7 {MATRIX} is missing; G11 has no artifact without it")
@@ -233,7 +234,16 @@ def check(root: pathlib.Path):
             failures.append(
                 f"A7 {MATRIX} names no artifact; a matrix with no paths is prose wearing a table"
             )
+        # `workspace/` is gitignored by decision: the plan keeps the Python reference
+        # implementations out of the delivered library, and the sweeps that compare against
+        # them therefore cannot be named by a path a clean clone has. Treating those as dead
+        # would force the matrix to stop naming its strongest evidence, and treating them as
+        # fine would hide a real deletion. So they are a declared category: counted, printed,
+        # never silently accepted -- the same contract `gaps_gate` uses for its ledger.
         for rel in named:
+            if rel.startswith("workspace/"):
+                out_of_tree.append(rel)
+                continue
             if not (root / rel).exists():
                 failures.append(
                     f"A7 {MATRIX} names {rel!r}, which is not in the tree; the evidence a row "
@@ -242,6 +252,7 @@ def check(root: pathlib.Path):
 
     notes = {
         "matrix_rows": matrix_rows,
+        "out_of_tree": len(out_of_tree),
         "kinds": len(kinds),
         "machine": len(claimed),
         "tolerated": len((scaffold or {}).get("tolerated") or []),
@@ -488,6 +499,28 @@ def selftest() -> int:
             ),
         ),
         (
+            "A7 a workspace path is declared out of tree rather than called dead",
+            "",
+            lambda t: _fixture(
+                t,
+                doc={"kinds": {**DOC["kinds"], "aud3": {**DOC["kinds"]["aud3"], "machine": ["A3", "A7"]}}},
+                matrix="| Capability | E1 |\n|---|---|\n| x | `workspace/tests/rule_vv.py` |\n",
+            ),
+        ),
+        (
+            "A7 a missing tracked path still fails next to a declared one",
+            "renamed or deleted",
+            lambda t: _fixture(
+                t,
+                doc={"kinds": {**DOC["kinds"], "aud3": {**DOC["kinds"]["aud3"], "machine": ["A3", "A7"]}}},
+                matrix=(
+                    "| Capability | E1 |\n|---|---|\n"
+                    "| x | `workspace/tests/local_only.py` |\n"
+                    "| y | `gone/file.hpp` |\n"
+                ),
+            ),
+        ),
+        (
             "A7 a matrix with a live path passes",
             "",
             lambda t: _fixture(
@@ -522,6 +555,12 @@ def main(argv: list[str]) -> int:
         f"{notes['deps']} runtime dep(s), {notes['tolerated']} declared fork(s), "
         f"{notes['platforms']} platform floor set(s), {notes['matrix_rows']} matrix row(s)"
     )
+    if notes["out_of_tree"]:
+        print(
+            f"[audit] {notes['out_of_tree']} matrix artifact(s) live under `workspace/`, which the "
+            f"plan keeps out of the delivered library; they are not checked here and their number "
+            f"is printed so the omission is visible rather than silent"
+        )
     print(
         "[audit] AUD-2/3/4 are not decidable from the tracked surface alone: "
         "`workspace/tools/audit.py` generates their report locally and counts what it could not check"
