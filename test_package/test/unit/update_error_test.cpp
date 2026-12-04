@@ -7,12 +7,12 @@
 #include "xpert/engine/bayes/infer.hpp"
 #include "xpert/engine/bayes/update.hpp"
 
+using xpert::bayes::apply_feedback;
 using xpert::bayes::Array;
 using xpert::bayes::Attribute;
 using xpert::bayes::BayesFeedback;
 using xpert::bayes::Json;
 using xpert::bayes::Model;
-using xpert::bayes::apply_feedback;
 
 // 覆盖 update.hpp 的错误分支（反馈更新的健壮性）。
 
@@ -88,7 +88,19 @@ Model make_model() {
     dim.obj["value_type"] = jstr("categorical");
     dim.obj["domain"] = jstr("material");
     dim.obj["source"] = jstr("observed_attributes.material");
+    // 缺省 missing_rule = 物理必需（material 是 safe_abstain，weight_kg 是记录级必需）：
+    // 入口校验现在从 schema 派生，所以这两个维必须在 schema 里出现，否则「缺失即拒绝」
+    // 没有依据可言。
+    dim.obj["missing_rule"] = jstr("safe_abstain");
     a.condition_schema.arr.push_back(dim);
+    Json weight;
+    weight.kind = Json::Kind::Object;
+    weight.obj["name"] = jstr("weight_kg");
+    weight.obj["kind"] = jstr("observed");
+    weight.obj["value_type"] = jstr("binned");
+    weight.obj["domain"] = jstr("weight_kg");
+    weight.obj["source"] = jstr("observed_attributes.weight_kg");
+    a.condition_schema.arr.push_back(weight);
     m.attributes["water_temperature_c"] = a;
     return m;
 }
@@ -103,7 +115,7 @@ BayesFeedback make_feedback(const std::string& target, Json user_value) {
     return fb;
 }
 
-}  // namespace
+} // namespace
 
 TEST(BayesFeedbackError, UnknownTargetReturnsModelShape) {
     Model m = make_model();
@@ -121,14 +133,14 @@ TEST(BayesFeedbackError, MissingAlphaReturnsModelShape) {
 
 TEST(BayesFeedbackError, ValueOutsideSupportReturnsRange) {
     Model m = make_model();
-    BayesFeedback fb = make_feedback("water_temperature_c", jint(99));  // 不在 {20,30,40}
+    BayesFeedback fb = make_feedback("water_temperature_c", jint(99)); // 不在 {20,30,40}
     EXPECT_EQ(apply_feedback(m, fb), XPERT_ERR_FEEDBACK_RANGE);
 }
 
 TEST(BayesFeedbackError, MissingWeightRejectsAtEntry) {
     Model m = make_model();
     BayesFeedback fb = make_feedback("water_temperature_c", jint(30));
-    fb.observed.obj.erase("weight_kg");  // 入口校验 reject
+    fb.observed.obj.erase("weight_kg"); // 入口校验 reject
     EXPECT_EQ(apply_feedback(m, fb), XPERT_ERR_FEEDBACK_RANGE);
 }
 

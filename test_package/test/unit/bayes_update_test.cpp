@@ -257,10 +257,46 @@ TEST(BayesUpdate, BuildOptionsMaskFilter) {
     EXPECT_EQ(opts[1].get_int(), 40);
 }
 
+// --- validate_request：契约在 schema 里，不在引擎里 ---
+
+// 一个「声明了洗衣机观测维」的模型。旧 validate_request 把 weight_kg/material 写死在
+// 引擎里，所以这个 schema 根本不需要存在；现在它必须存在，否则没有任何东西可以校验。
+Model make_schema_model() {
+    Model m = make_shared_model();
+    m.shared.obj["vocabularies"].obj["stain"].kind = Json::Kind::Array;
+    m.shared.obj["vocabularies"].obj["stain"].arr = {jstr("无污渍"), jstr("酒渍")};
+
+    Attribute a;
+    a.target_attribute = "execution_plan.water_temperature_c";
+    a.condition_schema.kind = Json::Kind::Array;
+
+    auto dim = [](const char* name, const char* source, const char* value_type, const char* domain,
+                  const char* missing_rule) {
+        Json d;
+        d.kind = Json::Kind::Object;
+        d.obj["name"] = jstr(name);
+        d.obj["kind"] = jstr("observed");
+        d.obj["value_type"] = jstr(value_type);
+        d.obj["source"] = jstr(source);
+        d.obj["domain"] = jstr(domain);
+        if (missing_rule != nullptr) {
+            d.obj["missing_rule"] = jstr(missing_rule);
+        }
+        return d;
+    };
+    a.condition_schema.arr.push_back(
+        dim("material", "observed_attributes.material", "categorical", "material", "safe_abstain"));
+    a.condition_schema.arr.push_back(dim("weight_kg", "observed_attributes.weight_kg", "binned", "weight_kg", nullptr));
+    a.condition_schema.arr.push_back(dim("stain", "observed_attributes.stain", "categorical", "stain", "m0_fallback"));
+
+    m.attributes[a.target_attribute] = a;
+    return m;
+}
+
 // --- validate_request 更多 reject 分支 ---
 
 TEST(BayesUpdate, ValidateRequestRejectsNonPositiveWeight) {
-    Model m = make_shared_model();
+    Model m = make_schema_model();
     Json obs;
     obs.kind = Json::Kind::Object;
     obs.obj["weight_kg"] = jfloat(0.0); // 非正 → reject
@@ -269,7 +305,7 @@ TEST(BayesUpdate, ValidateRequestRejectsNonPositiveWeight) {
 }
 
 TEST(BayesUpdate, ValidateRequestRejectsOverweight) {
-    Model m = make_shared_model();
+    Model m = make_schema_model();
     Json obs;
     obs.kind = Json::Kind::Object;
     obs.obj["weight_kg"] = jfloat(200.0); // 超上限 100 → reject
@@ -278,12 +314,79 @@ TEST(BayesUpdate, ValidateRequestRejectsOverweight) {
 }
 
 TEST(BayesUpdate, ValidateRequestRejectsUnknownMaterial) {
-    Model m = make_shared_model();
+    Model m = make_schema_model();
     Json obs;
     obs.kind = Json::Kind::Object;
     obs.obj["weight_kg"] = jfloat(2.0);
     obs.obj["material"] = wrap("丝绸"); // 词表外 → reject
     EXPECT_EQ(validate_request(m, obs), XPERT_ERR_FEEDBACK_RANGE);
+}
+
+TEST(BayesUpdate, ValidateRequestRejectsMissingRequiredDimension) {
+    // weight_kg 的 missing_rule 缺省 = 物理必需（训练侧记录级拒绝），缺失即拒绝。
+    Model m = make_schema_model();
+    Json obs;
+    obs.kind = Json::Kind::Object;
+    obs.obj["material"] = wrap("棉");
+    EXPECT_EQ(validate_request(m, obs), XPERT_ERR_FEEDBACK_RANGE);
+}
+
+TEST(BayesUpdate, ValidateRequestAllowsMissingSoftDimension) {
+    Model m = make_schema_model();
+    Json obs;
+    obs.kind = Json::Kind::Object;
+    obs.obj["weight_kg"] = jfloat(2.0);
+    obs.obj["material"] = wrap("棉");
+    EXPECT_EQ(validate_request(m, obs), XPERT_OK);
+}
+
+TEST(BayesUpdate, ValidateRequestAllowsOutOfVocabularySoftDimension) {
+    // m0_fallback 的语义是「读不懂就退」，判成拒绝会把回退变成报错。
+    Model m = make_schema_model();
+    Json obs;
+    obs.kind = Json::Kind::Object;
+    obs.obj["weight_kg"] = jfloat(2.0);
+    obs.obj["material"] = wrap("棉");
+    obs.obj["stain"] = wrap("咖啡渍"); // 不在 stain 词表里
+    EXPECT_EQ(validate_request(m, obs), XPERT_OK);
+}
+
+TEST(BayesUpdate, ValidateRequestIsDomainAgnostic) {
+    // 没有任何洗衣机字段：只有声明了 schema 的域才被校验，引擎不知域名。
+    Model m = make_shared_model();
+    m.shared.obj["vocabularies"].obj["mode"].kind = Json::Kind::Array;
+    m.shared.obj["vocabularies"].obj["mode"].arr = {jstr("off"), jstr("low")};
+    m.shared.obj["condition_binning"].obj["level"].kind = Json::Kind::Array;
+    m.shared.obj["condition_binning"].obj["level"].arr = {jfloat(0.0), jfloat(10.0)};
+
+    Attribute a;
+    a.target_attribute = "output.power";
+    a.condition_schema.kind = Json::Kind::Array;
+    Json d1;
+    d1.kind = Json::Kind::Object;
+    d1.obj["source"] = jstr("observed_attributes.mode");
+    d1.obj["value_type"] = jstr("categorical");
+    d1.obj["domain"] = jstr("mode");
+    d1.obj["missing_rule"] = jstr("safe_abstain");
+    a.condition_schema.arr.push_back(d1);
+    Json d2;
+    d2.kind = Json::Kind::Object;
+    d2.obj["source"] = jstr("observed_attributes.level");
+    d2.obj["value_type"] = jstr("binned");
+    d2.obj["domain"] = jstr("level");
+    a.condition_schema.arr.push_back(d2);
+    m.attributes[a.target_attribute] = a;
+
+    Json obs;
+    obs.kind = Json::Kind::Object;
+    obs.obj["mode"] = wrap("low");
+    obs.obj["level"] = jfloat(5.0);
+    EXPECT_EQ(validate_request(m, obs), XPERT_OK);
+
+    Json missing_mode;
+    missing_mode.kind = Json::Kind::Object;
+    missing_mode.obj["level"] = jfloat(5.0);
+    EXPECT_EQ(validate_request(m, missing_mode), XPERT_ERR_FEEDBACK_RANGE);
 }
 
 // --- apply_feedback 门控哨兵跳过 + 观测缺失只进 m0 ---
@@ -332,6 +435,10 @@ TEST(BayesUpdate, ApplyFeedbackMissingObsOnlyM0) {
     dim.obj["value_type"] = jstr("categorical");
     dim.obj["domain"] = jstr("stain");
     dim.obj["source"] = jstr("observed_attributes.stain");
+    // 软维要在 schema 里说出来：缺省 missing_rule 的含义是「物理必需，缺失即拒绝」，
+    // 而 stain 在真实 model.bin 里是 m0_fallback。测试模型也必须声明它，否则它测的是
+    // 一个数据里不存在的契约。
+    dim.obj["missing_rule"] = jstr("m0_fallback");
     a.condition_schema.arr.push_back(dim);
     m.attributes["water_temperature_c"] = a;
     m.topology_order = {"water_temperature_c"};

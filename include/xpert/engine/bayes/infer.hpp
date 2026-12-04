@@ -899,38 +899,126 @@ inline std::vector<Json> build_options(const Model& model, const Json& obs, cons
 }
 
 /** 入口校验：weight_kg reject + material safe_abstain。 */
-inline xpert_err_t validate_request(const Model& model, const Json& obs) {
-    if (!obs.contains("weight_kg")) {
-        return XPERT_ERR_FEEDBACK_RANGE;
-    }
-    const Json& w = obs.at("weight_kg");
-    if (w.is_null() || w.is_bool() || !w.is_number()) {
-        return XPERT_ERR_FEEDBACK_RANGE;
-    }
-    const float wf = static_cast<float>(w.get_float());
-    if (!(wf > 0.0f) || wf != wf || wf > 1e30f) { // 非正/NaN/Inf
-        return XPERT_ERR_FEEDBACK_RANGE;
-    }
-    const auto& edges = model.shared.at("condition_binning").at("weight_kg").arr;
-    if (!edges.empty() && wf > edges.back().get_float()) {
-        return XPERT_ERR_FEEDBACK_RANGE; // 超重
-    }
+/**
+ * 观测维来源字段：`observed_attributes.material` → `material`。
+ *
+ * 只有 `observed` 维来自请求；`upstream` 维由推理自己给出，不参与校验。
+ */
+inline std::string_view observed_field(std::string_view source) {
+    const auto dot = source.rfind('.');
+    return dot == std::string_view::npos ? source : source.substr(dot + 1);
+}
 
-    if (!obs.contains("material")) {
-        return XPERT_ERR_FEEDBACK_RANGE;
+/** 把请求里的一个观测值解包成裸值；读不到（缺失 / available=0 / null）返回 false。 */
+inline bool unwrap_observed(const Json& obj, bool binarize, Json& value) {
+    if (obj.is_object()) {
+        if (obj.at("available").get_int() != 1) {
+            return false;
+        }
+        value = obj.at("value");
+        return !value.is_null();
     }
-    const Json& mat = obs.at("material");
-    if (!mat.is_object() || mat.at("available").get_int() != 1 || mat.at("value").is_null()) {
-        return XPERT_ERR_FEEDBACK_RANGE;
+    if (binarize) {
+        return false; // 二值化维只接受包装对象
     }
-    const std::string mv = mat.at("value").get_string();
-    const auto& vocab = model.shared.at("vocabularies").at("material").arr;
-    for (const auto& v : vocab) {
-        if (v.get_string() == mv) {
-            return XPERT_OK;
+    value = obj;
+    return value.is_number();
+}
+
+/**
+ * @brief 请求有效性：**从 model 的 condition_schema 派生**，不含任何域名字。
+ *
+ * 旧实现把洗衣机契约写死在引擎里（要求 `weight_kg` 与 `material`），于是任何别的域
+ * 调 `infer` 都得到 `XPERT_ERR_FEEDBACK_RANGE` —— 「换域 = 换一份 model.bin」这句话
+ * 在引擎里不成立。现在每个观测维自己声明它怎么处理缺失：
+ *
+ *   missing_rule == `m0_fallback`   → 软维：缺失或取值域外都允许，交给定位逻辑回退；
+ *   missing_rule == `safe_abstain`  → 硬维：缺失即弃权（整个请求失败）；
+ *   missing_rule 缺省（`null`）     → 物理必需：缺失即拒绝，取值必须在声明域内。
+ *
+ * 取值域检查只对「必需维」做：categorical 必须落在 `shared.vocabularies[domain]`，
+ * binned 必须落在 `shared.condition_binning[domain]` 的**内部**——下边界本身不是可用值，
+ * 这正是洗衣机对 `weight_kg ≤ 0` 的拒绝，而它现在不需要名字叫 weight_kg。
+ *
+ * 软维有值时不在这里校验：`m0_fallback` 的语义就是「读不到/读不懂就退」，把它判成
+ * 拒绝会让 `stain` 词表外的取值从「回退」变成「报错」，与训练侧记录级语义相反。
+ */
+inline xpert_err_t validate_request(const Model& model, const Json& obs) {
+    for (const auto& attr_kv : model.attributes) {
+        const Json& schema = attr_kv.second.condition_schema;
+        if (!schema.is_array()) {
+            continue;
+        }
+        for (const Json& dim : schema.arr) {
+            if (!dim.is_object()) {
+                continue;
+            }
+            const std::string source = dim.at("source").get_string();
+            if (source.empty() || source.rfind("observed", 0) != 0) {
+                continue;
+            }
+            const std::string field(observed_field(source));
+            if (field.empty()) {
+                continue;
+            }
+            const std::string rule = dim.at("missing_rule").get_string();
+            const bool soft = rule == "m0_fallback";
+            const bool binarize = dim.contains("binarize_members");
+
+            bool present = obs.contains(field);
+            Json value;
+            if (present) {
+                present = unwrap_observed(obs.at(field), binarize, value);
+            }
+            if (!present) {
+                if (soft) {
+                    continue; // 软维缺失 → m0 回退
+                }
+                return XPERT_ERR_FEEDBACK_RANGE; // 弃权 / 物理必需
+            }
+            if (soft || binarize) {
+                continue; // 软维取值域外由定位逻辑回退；二值化维任意值都能落到 0/1
+            }
+
+            const std::string value_type = dim.at("value_type").get_string();
+            const std::string domain = dim.at("domain").get_string();
+            if (domain.empty()) {
+                return XPERT_ERR_MODEL_SCHEMA;
+            }
+            if (value_type == "binned") {
+                const Json& edges = model.shared.at("condition_binning").at(domain);
+                if (!edges.is_array() || edges.arr.size() < 2) {
+                    return XPERT_ERR_MODEL_SCHEMA;
+                }
+                if (!value.is_number()) {
+                    return XPERT_ERR_FEEDBACK_RANGE;
+                }
+                const float v = static_cast<float>(value.get_float());
+                const float lo = static_cast<float>(edges.arr.front().get_float());
+                const float hi = static_cast<float>(edges.arr.back().get_float());
+                if (!(v > lo) || v != v || v > hi) { // 下界不可用 / NaN / 超上限
+                    return XPERT_ERR_FEEDBACK_RANGE;
+                }
+                continue;
+            }
+
+            const Json& vocab = model.shared.at("vocabularies").at(domain);
+            if (!vocab.is_array()) {
+                return XPERT_ERR_MODEL_SCHEMA;
+            }
+            bool in_vocab = false;
+            for (const Json& candidate : vocab.arr) {
+                if (json_equal(candidate, value)) {
+                    in_vocab = true;
+                    break;
+                }
+            }
+            if (!in_vocab) {
+                return XPERT_ERR_FEEDBACK_RANGE;
+            }
         }
     }
-    return XPERT_ERR_FEEDBACK_RANGE;
+    return XPERT_OK;
 }
 
 /** 全属性推理（按 topology_order 串行，下游属性对上游维度做方式 B 边缘化）。 */
