@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 13:34+0800\n"
+"POT-Creation-Date: 2026-12-04 13:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -107,8 +107,9 @@ msgid ""
 "middle step, one colder when the room is hot. Produce takes the warmest "
 "step unless the room is hot, which keeps it from freezing. Either unknown"
 " value returns the coldest step."
-msgstr "5 类食材 × 4 档环境 = 20 例，符合性套件断言声明的维度乘积等于声明的用例数。生肉始终取最冷档。即食食品与奶制品取中间档，室温高时再冷一档。蔬果取最暖档，除非室温高，以免冻伤。任一维未知即返回最冷档。"
-
+msgstr ""
+"5 类食材 × 4 档环境 = 20 "
+"例，符合性套件断言声明的维度乘积等于声明的用例数。生肉始终取最冷档。即食食品与奶制品取中间档，室温高时再冷一档。蔬果取最暖档，除非室温高，以免冻伤。任一维未知即返回最冷档。"
 
 #: ../../source/examples/refrigerator.rst:52 470941d4660240e983d0ea79eb62d786
 msgid "Inference topology (Bayesian engine)"
@@ -121,99 +122,105 @@ msgid ""
 "falls back to a uniform ``m0_alpha``; ``argmax`` returns the first index."
 " ``coldest`` is listed first and ``support.conservative_index: 0`` "
 "records that the ordering is deliberate."
-msgstr "``RefrigeratorBayesPack`` 声明一个无条件维、均匀先验的属性，因此每个 cell 都是空的，推理回退到均匀的 ``m0_alpha``；``argmax`` 返回第一个索引。``coldest`` 排在最前，``support.conservative_index: 0`` 记录了该顺序是有意为之。"
+msgstr ""
+"``RefrigeratorBayesPack`` 声明一个无条件维、均匀先验的属性，因此每个 cell 都是空的，推理回退到均匀的 "
+"``m0_alpha``；``argmax`` 返回第一个索引。``coldest`` "
+"排在最前，``support.conservative_index: 0`` 记录了该顺序是有意为之。"
 
+#: ../../source/examples/refrigerator.rst:59 1d573dc1e09d4bbb8953fe5a2805d8b6
+msgid "The bars below are that distribution, not an illustration of one:"
+msgstr "下图画的正是这条分布，不是示意："
 
-#: ../../source/examples/refrigerator.rst:60 70162829dcb44d08b96d80f0d7988c85
+#: ../../source/examples/refrigerator.rst:65 70162829dcb44d08b96d80f0d7988c85
 msgid "Output vocabulary"
 msgstr "输出词表"
 
-#: ../../source/examples/refrigerator.rst:62 f20d82b1b0b5420daeb2e8c5a8db07cd
+#: ../../source/examples/refrigerator.rst:67 f20d82b1b0b5420daeb2e8c5a8db07cd
 msgid ""
 "The rule engine returns a level, a setpoint in degrees Celsius, and a "
 "certainty. The Bayesian engine returns the level as JSON. No per-field "
 "``origin`` is returned; unknown input is reported as ``Fallback`` "
 "certainty."
-msgstr "规则引擎返回档位、摄氏设定温度与置信度。贝叶斯引擎以 JSON 返回档位。不返回逐字段 ``origin``；未知输入由 ``Fallback`` 置信度表达。"
+msgstr ""
+"规则引擎返回档位、摄氏设定温度与置信度。贝叶斯引擎以 JSON 返回档位。不返回逐字段 ``origin``；未知输入由 ``Fallback``"
+" 置信度表达。"
 
-
-#: ../../source/examples/refrigerator.rst:67 f07bfe9f321b441eb2793751decc931d
+#: ../../source/examples/refrigerator.rst:72 f07bfe9f321b441eb2793751decc931d
 msgid "Thresholds and constraint roles"
 msgstr "阈值与约束角色"
 
-#: ../../source/examples/refrigerator.rst:73 c756098aca0a47e3820d518864f57911
+#: ../../source/examples/refrigerator.rst:78 c756098aca0a47e3820d518864f57911
 msgid "Threshold"
 msgstr "阈值"
 
-#: ../../source/examples/refrigerator.rst:74 58800778dafb41a2bcd3a4248592f043
+#: ../../source/examples/refrigerator.rst:79 58800778dafb41a2bcd3a4248592f043
 msgid "Role"
 msgstr "角色"
 
-#: ../../source/examples/refrigerator.rst:75 208d25e8b3d743018e16bd797b9855cf
+#: ../../source/examples/refrigerator.rst:80 208d25e8b3d743018e16bd797b9855cf
 msgid "Note"
 msgstr "说明"
 
-#: ../../source/examples/refrigerator.rst:76 20fbec6aa15341e28da3e29570d94ded
+#: ../../source/examples/refrigerator.rst:81 20fbec6aa15341e28da3e29570d94ded
 msgid "4 °C"
 msgstr "4 °C"
 
-#: ../../source/examples/refrigerator.rst:77
-#: ../../source/examples/refrigerator.rst:83 5f65e45b9c66475681c5f0a05084683a
-#: 6fc30d4406ab4db6b8e74000e410d143
+#: ../../source/examples/refrigerator.rst:82
+#: ../../source/examples/refrigerator.rst:88 5f65e45b9c66475681c5f0a05084683a
 msgid "Safety"
 msgstr "安全"
 
-#: ../../source/examples/refrigerator.rst:78 9231bbfa69f6471087e5c26d5fd7bb3c
+#: ../../source/examples/refrigerator.rst:83 9231bbfa69f6471087e5c26d5fd7bb3c
 msgid "the cold-chain ceiling published by USDA/FDA; every step is at or below it"
 msgstr "USDA/FDA 公布的冷链上限；每一档都不高于它"
 
-#: ../../source/examples/refrigerator.rst:79 54a14f2090d64261adc1d549e491dad3
+#: ../../source/examples/refrigerator.rst:84 54a14f2090d64261adc1d549e491dad3
 msgid "2 / 3 / 4 °C"
 msgstr "2 / 3 / 4 °C"
 
-#: ../../source/examples/refrigerator.rst:80 a4dc8dc258594c3396d5b1351f953b67
+#: ../../source/examples/refrigerator.rst:85 a4dc8dc258594c3396d5b1351f953b67
 msgid "Engineering"
 msgstr "工程"
 
-#: ../../source/examples/refrigerator.rst:81 81dadd1b5bd84017875e91138ad3940d
+#: ../../source/examples/refrigerator.rst:86 81dadd1b5bd84017875e91138ad3940d
 msgid "example setpoints, not a calibration of any appliance"
 msgstr "示例设定值，不是对任何器具的标定"
 
-#: ../../source/examples/refrigerator.rst:82 5c1b0674be394c8f93e423599533cb3b
+#: ../../source/examples/refrigerator.rst:87 5c1b0674be394c8f93e423599533cb3b
 msgid "coldest step as the unknown fallback"
 msgstr "未知输入回退最冷档"
 
-#: ../../source/examples/refrigerator.rst:84 c33807ca653c45d887bcf477a39ffe5c
+#: ../../source/examples/refrigerator.rst:89 c33807ca653c45d887bcf477a39ffe5c
 msgid "never learnable: a preference cannot warm the fallback"
 msgstr "永不学习：偏好无法把回退调暖"
 
-#: ../../source/examples/refrigerator.rst:87 2ee37062290b4e239409856b92d1e551
+#: ../../source/examples/refrigerator.rst:92 2ee37062290b4e239409856b92d1e551
 msgid "Learning demonstration"
 msgstr "学习演示"
 
-#: ../../source/examples/refrigerator.rst:89 bd732aa372834e4b8843f02141c42dad
+#: ../../source/examples/refrigerator.rst:94 bd732aa372834e4b8843f02141c42dad
 msgid ""
 "Neither pack learns. The uniform prior means no feedback can move a "
 "refrigerator answer in this example, and the page says so rather than "
 "implying adaptation."
 msgstr "两个包都不学习。均匀先验意味着本示例中反馈无法改变冰箱的答案，本页明确指出这一点，而不是暗示存在自适应。"
 
-#: ../../source/examples/refrigerator.rst:93 545655813e5a408da001e587287d10ac
+#: ../../source/examples/refrigerator.rst:98 545655813e5a408da001e587287d10ac
 msgid "Provenance and assumptions"
 msgstr "溯源与假设"
 
-#: ../../source/examples/refrigerator.rst:95 dadd23586012407e99c9ce790651e69c
+#: ../../source/examples/refrigerator.rst:100 dadd23586012407e99c9ce790651e69c
 msgid ""
 "The 4 °C ceiling is from a published government food-storage chart, "
 "linked in the manifest. The three setpoints are assumptions and are "
 "marked as such."
 msgstr "4 °C 上限来自公开的政府食品储存图表，链接见 manifest。三个设定值是假设，并已如此标注。"
 
-#: ../../source/examples/refrigerator.rst:99 e0f6f94be9c5414aadad3200adfaf701
+#: ../../source/examples/refrigerator.rst:104 e0f6f94be9c5414aadad3200adfaf701
 msgid "Disclaimer and \"may not say\""
 msgstr "免责声明与「不可说」"
 
-#: ../../source/examples/refrigerator.rst:101 8188dde843804462ba6ce5525a2c7a69
+#: ../../source/examples/refrigerator.rst:106 8188dde843804462ba6ce5525a2c7a69
 #, fuzzy
 msgid ""
 "This example does not establish food safety, shelf life, energy "

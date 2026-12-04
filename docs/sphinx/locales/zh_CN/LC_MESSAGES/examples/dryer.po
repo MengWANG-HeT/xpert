@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 13:34+0800\n"
+"POT-Creation-Date: 2026-12-04 13:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -111,8 +111,9 @@ msgid ""
 "to high unless the load is large, where medium keeps the drum from over-"
 "drying. Either unknown value short circuits to low, which is the "
 "conservative answer."
-msgstr "决策表是穷尽的：4 种面料 × 4 档装载 = 16 例，符合性套件断言声明的维度乘积等于声明的用例数。羊毛与化纤止步于低温；棉在非大装载时走高温，大装载改用中温以免过度烘干。任一维未知即短路到低温，也就是保守答案。"
-
+msgstr ""
+"决策表是穷尽的：4 种面料 × 4 档装载 = 16 "
+"例，符合性套件断言声明的维度乘积等于声明的用例数。羊毛与化纤止步于低温；棉在非大装载时走高温，大装载改用中温以免过度烘干。任一维未知即短路到低温，也就是保守答案。"
 
 #: ../../source/examples/dryer.rst:55 4896c5c5bd0d4b058cc88566df7beefb
 msgid "Inference topology (Bayesian engine)"
@@ -127,79 +128,87 @@ msgid ""
 "puts ``low`` first, and declares ``support.conservative_index: 0`` next "
 "to that order, so the fallback is the conservative value rather than "
 "whichever value happened to be listed first."
-msgstr "``DryerBayesPack`` 声明一个无条件维、均匀先验的属性。没有训练数据意味着每个 cell 都是空的，于是推理回退到 ``m0_alpha``，而它也是均匀的：分布是平的，``argmax`` 取第一个索引。schema 把 ``low`` 排在最前，并在该顺序旁声明 ``support.conservative_index: 0``，所以回退给出的是保守值，而不是碰巧排在第一位的那一个。"
+msgstr ""
+"``DryerBayesPack`` 声明一个无条件维、均匀先验的属性。没有训练数据意味着每个 cell 都是空的，于是推理回退到 "
+"``m0_alpha``，而它也是均匀的：分布是平的，``argmax`` 取第一个索引。schema 把 ``low`` "
+"排在最前，并在该顺序旁声明 ``support.conservative_index: "
+"0``，所以回退给出的是保守值，而不是碰巧排在第一位的那一个。"
 
+#: ../../source/examples/dryer.rst:64 43aed4add56a4204bb538fef1104ecfb
+msgid "The bars below are that distribution, not an illustration of one:"
+msgstr "下图画的正是这条分布，不是示意："
 
-#: ../../source/examples/dryer.rst:65 f9b7d26c362f4a11a6bb2f188cc9f610
+#: ../../source/examples/dryer.rst:70 f9b7d26c362f4a11a6bb2f188cc9f610
 msgid "Output vocabulary"
 msgstr "输出词表"
 
-#: ../../source/examples/dryer.rst:67 55ed1cbf22c740e791ab3d58f67263df
+#: ../../source/examples/dryer.rst:72 55ed1cbf22c740e791ab3d58f67263df
 msgid ""
 "The rule engine returns a temperature, a duration in minutes, whether "
 "drying is enabled, and a certainty. The Bayesian engine returns the same "
 "categorical value as JSON. Neither returns per-field ``origin``: the pack"
 " reports ``Fallback`` certainty for unknown input instead, and the page "
 "states which case that covers."
-msgstr "规则引擎返回温度、分钟时长、是否启用烘干，以及置信度。贝叶斯引擎以 JSON 返回同一个分类值。两者都不返回逐字段 ``origin``：未知输入改由 ``Fallback`` 置信度表达，本页写明了它覆盖哪一种情形。"
+msgstr ""
+"规则引擎返回温度、分钟时长、是否启用烘干，以及置信度。贝叶斯引擎以 JSON 返回同一个分类值。两者都不返回逐字段 "
+"``origin``：未知输入改由 ``Fallback`` 置信度表达，本页写明了它覆盖哪一种情形。"
 
-
-#: ../../source/examples/dryer.rst:73 e50ef9e66984449e9069695a50f663b4
+#: ../../source/examples/dryer.rst:78 e50ef9e66984449e9069695a50f663b4
 msgid "Thresholds and constraint roles"
 msgstr "阈值与约束角色"
 
-#: ../../source/examples/dryer.rst:79 f043fcdcd23c4dc69f2c694a05e63e24
+#: ../../source/examples/dryer.rst:84 f043fcdcd23c4dc69f2c694a05e63e24
 msgid "Threshold"
 msgstr "阈值"
 
-#: ../../source/examples/dryer.rst:80 1239bf52612340bab741a463e3889050
+#: ../../source/examples/dryer.rst:85 1239bf52612340bab741a463e3889050
 msgid "Role"
 msgstr "角色"
 
-#: ../../source/examples/dryer.rst:81 b99776cae9514ebda5c6c9834da3a8ce
+#: ../../source/examples/dryer.rst:86 b99776cae9514ebda5c6c9834da3a8ce
 msgid "Note"
 msgstr "说明"
 
-#: ../../source/examples/dryer.rst:82 ad8e8e2d7b5846f2b6f907a558d40d45
+#: ../../source/examples/dryer.rst:87 ad8e8e2d7b5846f2b6f907a558d40d45
 msgid "50 / 60 / 70 °C"
 msgstr "50 / 60 / 70 °C"
 
-#: ../../source/examples/dryer.rst:83 ../../source/examples/dryer.rst:87
-#: 12b95baf02004846bd3af99dc4450f03 e3c05aa7476740f1b9e0af8914499536
+#: ../../source/examples/dryer.rst:88 ../../source/examples/dryer.rst:92
+#: e3c05aa7476740f1b9e0af8914499536
 msgid "Engineering"
 msgstr "工程"
 
-#: ../../source/examples/dryer.rst:84 7e8ff70cd06d46bcba19310dddcf341b
+#: ../../source/examples/dryer.rst:89 7e8ff70cd06d46bcba19310dddcf341b
 msgid ""
 "the three temperature steps; published guides span roughly 45–80 °C and "
 "this ladder stays at the conservative end"
 msgstr "三档温度；公开指南大致覆盖 45–80 °C，本阶梯停在保守的一端"
 
-#: ../../source/examples/dryer.rst:86 e7afe0c7750341ddb11fb9613a25b158
+#: ../../source/examples/dryer.rst:91 e7afe0c7750341ddb11fb9613a25b158
 msgid "40 / 50 / 60 / 80 min"
 msgstr "40 / 50 / 60 / 80 分钟"
 
-#: ../../source/examples/dryer.rst:88 0fa50fbc327945a0bb424bba060cab0b
+#: ../../source/examples/dryer.rst:93 0fa50fbc327945a0bb424bba060cab0b
 msgid "example durations, not validated limits"
 msgstr "示例时长，不是经验证的限值"
 
-#: ../../source/examples/dryer.rst:89 16136a43e0954ab3bee995d3af6e3701
+#: ../../source/examples/dryer.rst:94 16136a43e0954ab3bee995d3af6e3701
 msgid "low temperature as the unknown fallback"
 msgstr "未知输入回退低温"
 
-#: ../../source/examples/dryer.rst:90 b662fcbf1f574fbe9ea4a26a3483446c
+#: ../../source/examples/dryer.rst:95 b662fcbf1f574fbe9ea4a26a3483446c
 msgid "Safety"
 msgstr "安全"
 
-#: ../../source/examples/dryer.rst:91 ee4cb9bb2db7445dad3d527bf9d853ca
+#: ../../source/examples/dryer.rst:96 ee4cb9bb2db7445dad3d527bf9d853ca
 msgid "never learnable: the feedback channel cannot move it"
 msgstr "永不学习：反馈通道无法移动它"
 
-#: ../../source/examples/dryer.rst:94 d69dbe0cd8334fdeb596c6d73a02058b
+#: ../../source/examples/dryer.rst:99 d69dbe0cd8334fdeb596c6d73a02058b
 msgid "Learning demonstration"
 msgstr "学习演示"
 
-#: ../../source/examples/dryer.rst:96 7c76810313f24d398afd0f7ee138ab1e
+#: ../../source/examples/dryer.rst:101 7c76810313f24d398afd0f7ee138ab1e
 msgid ""
 "The rule pack does not learn. The Bayesian pack holds a uniform prior and"
 " is not trained, so feedback cannot change an answer here; the adaptation"
@@ -207,25 +216,26 @@ msgid ""
 "model."
 msgstr "规则包不学习。贝叶斯包只有均匀先验、未训练，所以反馈在这里无法改变答案；自适应路径由拥有已训练模型的洗衣机域演示。"
 
-#: ../../source/examples/dryer.rst:101 8ac8c30a3f8b4fb188e655b4f2415618
+#: ../../source/examples/dryer.rst:106 8ac8c30a3f8b4fb188e655b4f2415618
 msgid "Provenance and assumptions"
 msgstr "溯源与假设"
 
-#: ../../source/examples/dryer.rst:103 c02c57ceb7254fe59310cea93a65c76c
+#: ../../source/examples/dryer.rst:108 c02c57ceb7254fe59310cea93a65c76c
 msgid ""
 "The fabric-to-temperature relation is taken from two public appliance "
 "guides (linked in the manifest). The specific durations are assumptions "
 "and are marked as such; ``manifest().sources`` carries all of them, "
 "including the ``model_knowledge`` entry that says the fallback is a "
 "design choice."
-msgstr "面料与温度的关系取自两份公开器具指南（链接见 manifest）。具体时长是假设并已如此标注；``manifest().sources`` 全部收录，包括说明回退是设计选择的 ``model_knowledge`` 条目。"
+msgstr ""
+"面料与温度的关系取自两份公开器具指南（链接见 manifest）。具体时长是假设并已如此标注；``manifest().sources`` "
+"全部收录，包括说明回退是设计选择的 ``model_knowledge`` 条目。"
 
-
-#: ../../source/examples/dryer.rst:109 eb1e5ab3253048c6a3205f7708b7d366
+#: ../../source/examples/dryer.rst:114 eb1e5ab3253048c6a3205f7708b7d366
 msgid "Disclaimer and \"may not say\""
 msgstr "免责声明与「不可说」"
 
-#: ../../source/examples/dryer.rst:111 4fa7ebb2568645e79259b20dbe128a27
+#: ../../source/examples/dryer.rst:116 4fa7ebb2568645e79259b20dbe128a27
 #, fuzzy
 msgid ""
 "This example does not establish drying efficacy, energy performance, "

@@ -25,7 +25,8 @@
     "standards.yml",
     "packs",
     "sources",
-    "provenance.json"
+    "provenance.json",
+    "priors.json"
   ],
   "extension": "docs/sphinx/source/_ext/compliance.py",
   "industries": [

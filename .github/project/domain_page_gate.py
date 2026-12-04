@@ -22,6 +22,9 @@ Rules:
       mirror is the single source of truth for fidelity and a hand-written banner is the
       drift `domain_gate` exists to stop
   R4  every F2 page renders the dual-engine table (`.. domain-coexistence::`)
+  R6  every F2 page draws its prior distribution (`.. domain-prior::`) -- plan 7.2 requires a
+      uniform-prior figure per domain, and "the page shows one" was another sentence with no
+      executor until this rule existed
   R5  every checked page carries each required phrase in `required_phrases`, because a page
       can have all ten headings and still imply accuracy it has never measured (DoD 7)
 
@@ -141,6 +144,11 @@ def _findings(root: pathlib.Path, doc: dict) -> tuple[list[str], int, int]:
             )
         if level != "f1" and ".. domain-coexistence::" not in text:
             findings.append(f"{name}: no `.. domain-coexistence::`; plan 7.2 requires the dual-engine statement")
+        if level != "f1" and ".. domain-prior::" not in text:
+            findings.append(
+                f"{name}: no `.. domain-prior::`; plan 7.2 requires the uniform-prior figure, and a page "
+                f"without the directive shows no distribution at all"
+            )
 
         for phrase in (doc.get("required_phrases") or {}).get(level) or []:
             if not any(alt.lower() in text.lower() for alt in phrase.get("any") or []):
@@ -180,6 +188,8 @@ _GOOD = """Doc: an F2 example
    :title: Fidelity
 
 .. domain-coexistence::
+
+.. domain-prior:: p
 
 This example is uncalibrated and falls back to ``m0_alpha`` (Fallback).
 
@@ -249,6 +259,12 @@ def selftest() -> int:
 
     doc, root = _fixture(page=_GOOD.replace(".. domain-coexistence::\n", ""))
     cases.append(("R4 a missing coexistence table fails", False, doc, root))
+
+    doc, root = _fixture(page=_GOOD.replace(".. domain-coexistence::\n", ".. domain-coexistence::\n\n.. domain-prior:: p\n"))
+    cases.append(("R4 a present coexistence table passes", True, doc, root))
+
+    doc, root = _fixture(page=_GOOD.replace("\n.. domain-prior:: p\n", "\n"))
+    cases.append(("R6 a missing prior figure fails", False, doc, root))
 
     doc, root = _fixture(page=_GOOD.replace("uncalibrated and falls back to ``m0_alpha`` (Fallback)", "accurate"))
     cases.append(("R5 a page implying accuracy fails", False, doc, root))

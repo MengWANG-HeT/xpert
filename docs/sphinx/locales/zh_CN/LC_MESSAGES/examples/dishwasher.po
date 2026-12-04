@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 13:34+0800\n"
+"POT-Creation-Date: 2026-12-04 13:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -109,8 +109,10 @@ msgid ""
 " up to the intensive programme. Either unknown value returns the glass "
 "programme at 40 °C with heat drying off: the lowest temperature and the "
 "gentlest cycle."
-msgstr "5 种器皿 × 4 档污渍 = 20 例，符合性套件断言声明的维度乘积等于声明的用例数。塑料与玻璃无论多脏都不超过 50 °C，因为让它们变形的是温度。陶瓷与不锈钢按污渍程度上升，最高到强效程序。任一维未知即返回 40 °C 的玻璃程序并关闭热烘干：最低温度、最温和循环。"
-
+msgstr ""
+"5 种器皿 × 4 档污渍 = 20 例，符合性套件断言声明的维度乘积等于声明的用例数。塑料与玻璃无论多脏都不超过 50 "
+"°C，因为让它们变形的是温度。陶瓷与不锈钢按污渍程度上升，最高到强效程序。任一维未知即返回 40 °C "
+"的玻璃程序并关闭热烘干：最低温度、最温和循环。"
 
 #: ../../source/examples/dishwasher.rst:54 24bd46410f1d45ac9bf5cc0c9af074f4
 msgid "Inference topology (Bayesian engine)"
@@ -123,98 +125,104 @@ msgid ""
 "back to a uniform ``m0_alpha`` and ``argmax`` returns the first index; "
 "the schema lists ``glass40`` first and declares "
 "``support.conservative_index: 0`` beside that order."
-msgstr "``DishwasherBayesPack`` 声明一个无条件维、均匀先验的属性。每个 cell 都是空的，于是推理回退到均匀的 ``m0_alpha``，``argmax`` 返回第一个索引；schema 把 ``glass40`` 排在最前，并在该顺序旁声明 ``support.conservative_index: 0``。"
+msgstr ""
+"``DishwasherBayesPack`` 声明一个无条件维、均匀先验的属性。每个 cell 都是空的，于是推理回退到均匀的 "
+"``m0_alpha``，``argmax`` 返回第一个索引；schema 把 ``glass40`` 排在最前，并在该顺序旁声明 "
+"``support.conservative_index: 0``。"
 
+#: ../../source/examples/dishwasher.rst:61 2ccacab4acaf4e89b0cafb2cfba2c13f
+msgid "The bars below are that distribution, not an illustration of one:"
+msgstr "下图画的正是这条分布，不是示意："
 
-#: ../../source/examples/dishwasher.rst:62 afeaaf2f72de4a69a048a1d91919b350
+#: ../../source/examples/dishwasher.rst:67 afeaaf2f72de4a69a048a1d91919b350
 msgid "Output vocabulary"
 msgstr "输出词表"
 
-#: ../../source/examples/dishwasher.rst:64 6b312cb31d944b64922835068ad1edfa
+#: ../../source/examples/dishwasher.rst:69 6b312cb31d944b64922835068ad1edfa
 msgid ""
 "The rule engine returns a programme, its temperature, whether heat drying"
 " is on, and a certainty. The Bayesian engine returns the programme as "
 "JSON. No per-field ``origin`` is returned; unknown input is reported as "
 "``Fallback`` certainty."
-msgstr "规则引擎返回程序、其温度、是否开启热烘干，以及置信度。贝叶斯引擎以 JSON 返回程序。不返回逐字段 ``origin``；未知输入由 ``Fallback`` 置信度表达。"
+msgstr ""
+"规则引擎返回程序、其温度、是否开启热烘干，以及置信度。贝叶斯引擎以 JSON 返回程序。不返回逐字段 ``origin``；未知输入由 "
+"``Fallback`` 置信度表达。"
 
-
-#: ../../source/examples/dishwasher.rst:69 c827a03b0fac4a6bb131c50b4a0396c2
+#: ../../source/examples/dishwasher.rst:74 c827a03b0fac4a6bb131c50b4a0396c2
 msgid "Thresholds and constraint roles"
 msgstr "阈值与约束角色"
 
-#: ../../source/examples/dishwasher.rst:75 309530d3f036429986ee58692aa219dc
+#: ../../source/examples/dishwasher.rst:80 309530d3f036429986ee58692aa219dc
 msgid "Threshold"
 msgstr "阈值"
 
-#: ../../source/examples/dishwasher.rst:76 375c2edba3eb495e90ac0594ef00e989
+#: ../../source/examples/dishwasher.rst:81 375c2edba3eb495e90ac0594ef00e989
 msgid "Role"
 msgstr "角色"
 
-#: ../../source/examples/dishwasher.rst:77 55eb7a9c59c340cc98bf7cf229e43a94
+#: ../../source/examples/dishwasher.rst:82 55eb7a9c59c340cc98bf7cf229e43a94
 msgid "Note"
 msgstr "说明"
 
-#: ../../source/examples/dishwasher.rst:78 94acfd3637c241d380ea09274cc5d068
+#: ../../source/examples/dishwasher.rst:83 94acfd3637c241d380ea09274cc5d068
 msgid "40 / 50 / 65 / 70 °C"
 msgstr "40 / 50 / 65 / 70 °C"
 
-#: ../../source/examples/dishwasher.rst:79 d6e8da19ca67455190cf86722043023b
+#: ../../source/examples/dishwasher.rst:84 d6e8da19ca67455190cf86722043023b
 msgid "Engineering"
 msgstr "工程"
 
-#: ../../source/examples/dishwasher.rst:80 037fef98e079442d83a9946ff2a00f9f
+#: ../../source/examples/dishwasher.rst:85 037fef98e079442d83a9946ff2a00f9f
 msgid "the four programme temperatures taken from the cited programme guides"
 msgstr "四个程序温度，取自所引用的程序说明"
 
-#: ../../source/examples/dishwasher.rst:81 b3b06c04e1054ad080dc13b91bbe3a19
+#: ../../source/examples/dishwasher.rst:86 b3b06c04e1054ad080dc13b91bbe3a19
 msgid "glass and plastic capped at 50 °C"
 msgstr "玻璃与塑料上限 50 °C"
 
-#: ../../source/examples/dishwasher.rst:82
-#: ../../source/examples/dishwasher.rst:85 d1e6456ae0804be5b5fb14e69de94d17
-#: eae31038a7f5462ca772055178d2150b
+#: ../../source/examples/dishwasher.rst:87
+#: ../../source/examples/dishwasher.rst:90 d1e6456ae0804be5b5fb14e69de94d17
 msgid "Safety"
 msgstr "安全"
 
-#: ../../source/examples/dishwasher.rst:83 917604ac49f94603812d906237e59a5b
+#: ../../source/examples/dishwasher.rst:88 917604ac49f94603812d906237e59a5b
 msgid "a material limit, not a preference"
 msgstr "材料限值，不是偏好"
 
-#: ../../source/examples/dishwasher.rst:84 2022b0ab2a7a4bc0b7e08b6d3bc136cd
+#: ../../source/examples/dishwasher.rst:89 2022b0ab2a7a4bc0b7e08b6d3bc136cd
 msgid "heat drying off for the fallback"
 msgstr "回退关闭热烘干"
 
-#: ../../source/examples/dishwasher.rst:86 28d946aa1d3146c085f544273740055d
+#: ../../source/examples/dishwasher.rst:91 28d946aa1d3146c085f544273740055d
 msgid "never learnable: a preference cannot turn it on"
 msgstr "永不学习：偏好无法把它打开"
 
-#: ../../source/examples/dishwasher.rst:89 5850b4283d754791a44a4aa6c7ab4eb6
+#: ../../source/examples/dishwasher.rst:94 5850b4283d754791a44a4aa6c7ab4eb6
 msgid "Learning demonstration"
 msgstr "学习演示"
 
-#: ../../source/examples/dishwasher.rst:91 edd319f0d11247569dad2348d1ce46fe
+#: ../../source/examples/dishwasher.rst:96 edd319f0d11247569dad2348d1ce46fe
 msgid ""
 "The rule pack does not learn and the Bayesian pack is not trained. No "
 "feedback path can change a dishwasher answer in this example."
 msgstr "规则包不学习，贝叶斯包未训练。本示例中没有任何反馈路径能改变洗碗机的答案。"
 
-#: ../../source/examples/dishwasher.rst:95 8d699742a2ac4b1c8d6a3125e9ddf5f5
+#: ../../source/examples/dishwasher.rst:100 8d699742a2ac4b1c8d6a3125e9ddf5f5
 msgid "Provenance and assumptions"
 msgstr "溯源与假设"
 
-#: ../../source/examples/dishwasher.rst:97 16724c230a894d62b12999fc5366ffcf
+#: ../../source/examples/dishwasher.rst:102 16724c230a894d62b12999fc5366ffcf
 msgid ""
 "Programme temperatures come from two public appliance guides, linked in "
 "the manifest. The mapping from soil level to programme is an assumption "
 "and is marked as one."
 msgstr "程序温度取自两份公开器具指南，链接见 manifest。从污渍程度到程序的映射是假设，并已如此标注。"
 
-#: ../../source/examples/dishwasher.rst:102 f3f803d01725431ca8c6213628a7ef7e
+#: ../../source/examples/dishwasher.rst:107 f3f803d01725431ca8c6213628a7ef7e
 msgid "Disclaimer and \"may not say\""
 msgstr "免责声明与「不可说」"
 
-#: ../../source/examples/dishwasher.rst:104 c90efe56b9c24b218e698e2d21d309ef
+#: ../../source/examples/dishwasher.rst:109 c90efe56b9c24b218e698e2d21d309ef
 #, fuzzy
 msgid ""
 "This example does not establish cleaning performance, hygiene, water or "

@@ -61,6 +61,11 @@ takes the first index. The schema puts ``low`` first, and declares
 ``support.conservative_index: 0`` next to that order, so the fallback is the
 conservative value rather than whichever value happened to be listed first.
 
+The bars below are that distribution, not an illustration of one:
+
+.. domain-prior:: dryer_bayes
+
+
 Output vocabulary
 -----------------
 

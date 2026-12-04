@@ -58,6 +58,11 @@ and a uniform prior. Every cell is empty, so inference falls back to a uniform
 ``m0_alpha`` and ``argmax`` returns the first index; the schema lists ``glass40``
 first and declares ``support.conservative_index: 0`` beside that order.
 
+The bars below are that distribution, not an illustration of one:
+
+.. domain-prior:: dishwasher_bayes
+
+
 Output vocabulary
 -----------------
 

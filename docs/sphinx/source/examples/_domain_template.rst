@@ -15,6 +15,8 @@ Dual-engine coexistence
 
 .. domain-coexistence::
 
+.. domain-prior:: <domain>_bayes
+
 Input vocabulary
 ----------------
 

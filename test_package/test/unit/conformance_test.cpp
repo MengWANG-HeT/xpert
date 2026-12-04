@@ -329,6 +329,21 @@ struct MisorderedBayes : GoodBayes {
     static xpert::bayes::Model make_uniform_model() { return GoodBayes::make_uniform_model_at(2); }
 };
 
+// B5：先验不平（alpha 带偏）却仍声称均匀。argmax 仍是索引 0，所以只有等概率断言能抓到它。
+struct SkewedPriorBayes : GoodBayes {
+    static PackManifest manifest() {
+        PackManifest m = GoodBayes::manifest();
+        m.id = "skewed_prior_bayes";
+        return m;
+    }
+    static xpert::bayes::Model make_uniform_model() {
+        xpert::bayes::Model m = GoodBayes::make_uniform_model_at(0);
+        m.attributes["mode"].arrays["alpha"].f32 = {5.0f, 1.0f, 1.0f};
+        m.attributes["mode"].arrays["m0_alpha"].f32 = {5.0f, 1.0f, 1.0f};
+        return m;
+    }
+};
+
 // A2：根本没声明 conservative_index。
 struct SilentDefaultBayes : GoodBayes {
     static PackManifest manifest() {
@@ -397,6 +412,12 @@ TEST(ConformanceFixtures, A2NonConservativeIndexFails) {
     const auto r = xpert::check_bayes_pack<MisorderedBayes>();
     EXPECT_FALSE(r.ok());
     EXPECT_TRUE(has_failure(r, "not conservative")) << join(r.failures);
+}
+
+TEST(ConformanceFixtures, B5NonUniformPriorFails) {
+    const auto r = xpert::check_bayes_pack<SkewedPriorBayes>();
+    EXPECT_FALSE(r.ok());
+    EXPECT_TRUE(has_failure(r, "is not uniform")) << join(r.failures);
 }
 
 TEST(ConformanceFixtures, A2MissingConservativeIndexFails) {

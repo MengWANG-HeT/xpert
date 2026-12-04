@@ -16,6 +16,7 @@ The mirror uses a minimal, line-oriented YAML subset written by
 
 from __future__ import annotations
 
+import json
 import pathlib
 
 from docutils import nodes
@@ -279,9 +280,128 @@ class DomainCoexistenceDirective(Directive):
         return [table]
 
 
+def _prior_root() -> pathlib.Path:
+    return _mirror_root() / "priors.json"
+
+
+def _load_priors() -> dict:
+    path = _prior_root()
+    if not path.is_file():
+        raise MissingMirror(
+            "the prior distributions are generated from the engine by "
+            "`.github/project/docs/compliance.py`. Run it locally to populate "
+            "`_data/compliance/priors.json`; the F2 pages draw their figure from it (B5)."
+        )
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get("packs") or {}
+    except json.JSONDecodeError as exc:
+        raise MissingMirror(f"{path.name} does not parse: {exc}") from exc
+
+
+_BAR_W = 260
+_BAR_H = 22
+_LABEL_W = 96
+
+
+def _prior_svg(values: list[str], probs: list[float], conservative: str) -> str:
+    """A flat bar chart, drawn as SVG so it needs no matplotlib and no image pipeline.
+
+    The bars are the engine's own probabilities, so a non-uniform prior is visible rather
+    than asserted in prose. The conservative value is marked because the fallback answer is
+    `support[0]` and the reader needs to see which bar that is.
+    """
+    height = _BAR_H * len(values) + 8
+    width = _LABEL_W + _BAR_W + 64
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'role="img" aria-label="uniform prior distribution">',
+        f'<text x="0" y="12" font-size="11" fill="#444">probability</text>',
+    ]
+    for i, (value, prob) in enumerate(zip(values, probs)):
+        y = 18 + i * _BAR_H
+        bar = max(1.0, prob * _BAR_W)
+        fill = "#2b6cb0" if value != conservative else "#276749"
+        parts.append(f'<text x="0" y="{y + 14}" font-size="12">{value}</text>')
+        parts.append(
+            f'<rect x="{_LABEL_W}" y="{y + 3}" width="{bar:.2f}" height="{_BAR_H - 8}" '
+            f'fill="{fill}"/>'
+        )
+        parts.append(
+            f'<text x="{_LABEL_W + bar + 6:.2f}" y="{y + 14}" font-size="11" fill="#333">'
+            f'{prob:.3f}</text>'
+        )
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+class DomainPriorDirective(Directive):
+    """Draw a pack's prior distribution from the generated engine export (B5).
+
+    One positional argument: the Bayesian pack id. The numbers are what
+    `infer_attribute` returns for an empty observation, so the figure and the engine cannot
+    disagree -- `conformance.hpp` asserts the same distribution is uniform, which is why the
+    bars are all one length in an uncalibrated domain.
+    """
+
+    required_arguments = 1
+    has_content = False
+
+    def run(self):
+        pack_id = self.arguments[0]
+        packs = _load_priors()
+        entry = packs.get(pack_id)
+        if entry is None:
+            raise MissingMirror(
+                f"priors.json has no entry for '{pack_id}'; the page would draw an empty figure"
+            )
+        attributes = entry.get("attributes") or []
+        if not attributes:
+            raise MissingMirror(f"priors.json entry for '{pack_id}' declares no attributes")
+
+        out = []
+        for attribute in attributes:
+            values = [str(v) for v in attribute.get("values") or []]
+            probs = [float(p) for p in attribute.get("probs") or []]
+            if not values or len(values) != len(probs):
+                raise MissingMirror(
+                    f"priors.json {pack_id}:{attribute.get('target')}: values and probs differ in length"
+                )
+            conservative = values[0]
+            out.append(nodes.raw("", _prior_svg(values, probs, conservative), format="html"))
+
+            # A table carries the same numbers for non-HTML builders and screen readers; the
+            # figure is the readable form, not the only form.
+            table = nodes.table(classes=["prior-table"])
+            group = nodes.tgroup(cols=3)
+            group += nodes.colspec(colwidth=3)
+            group += nodes.colspec(colwidth=2)
+            group += nodes.colspec(colwidth=3)
+            head = nodes.thead()
+            hrow = nodes.row()
+            for label in ("Value", "Probability", "Role"):
+                entry_node = nodes.entry()
+                entry_node += nodes.strong(text=label)
+                hrow += entry_node
+            head += hrow
+            group += head
+            body = nodes.tbody()
+            for value, prob in zip(values, probs):
+                row = nodes.row()
+                for text in (value, f"{prob:.3f}", "fallback (conservative)" if value == conservative else ""):
+                    cell = nodes.entry()
+                    cell += nodes.paragraph(text=text)
+                    row += cell
+                body += row
+            group += body
+            table += group
+            out.append(table)
+        return out
+
+
 def setup(app):
     app.add_directive("compliance-industries", ComplianceIndustriesDirective)
     app.add_directive("compliance-packs", CompliancePacksDirective)
     app.add_directive("domain-banner", DomainBannerDirective)
     app.add_directive("domain-coexistence", DomainCoexistenceDirective)
+    app.add_directive("domain-prior", DomainPriorDirective)
     return {"version": "0.1", "parallel_read_safe": True, "parallel_write_safe": True}

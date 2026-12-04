@@ -345,6 +345,19 @@ template <typename Pack> ConformanceReport check_bayes_pack() {
             if (bayes::argmax_index(probs) != 0) {
                 r.failures.push_back("target '" + target + "' uniform argmax != 0 (DoD 6)");
             }
+            // B5：页面上那张「均匀先验概率图」画的必须是真实分布。若某个先验其实不平
+            // （例如 alpha 不是全等，或 m0_alpha 带偏），argmax 仍可能是 0 而检查全绿，
+            // 而图会与推理不一致 —— 图和数据各有各的真相。这里断言确实等概率。
+            const float equal_share = 1.0f / static_cast<float>(probs.size());
+            for (std::size_t i = 0; i < probs.size(); ++i) {
+                const float diff = probs[i] - equal_share;
+                if (diff > 1.0e-5f || diff < -1.0e-5f) {
+                    r.failures.push_back("target '" + target + "' is not uniform: p[" + std::to_string(i) + "] = " +
+                                         std::to_string(probs[i]) + ", expected " + std::to_string(equal_share) +
+                                         " (B5: the prior figure would not match the engine)");
+                    break;
+                }
+            }
             // 回退给出的值必须就是 support[0]：这条把「顺序即答案」钉在数据上。
             const bayes::Json expected = bayes::value_at(m.attributes.at(target), 0);
             if (!d.value().values.empty() && !bayes::json_equal(d.value().values[0], expected)) {

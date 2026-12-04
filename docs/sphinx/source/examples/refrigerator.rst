@@ -56,6 +56,11 @@ and a uniform prior, so every cell is empty and inference falls back to a unifor
 ``m0_alpha``; ``argmax`` returns the first index. ``coldest`` is listed first and
 ``support.conservative_index: 0`` records that the ordering is deliberate.
 
+The bars below are that distribution, not an illustration of one:
+
+.. domain-prior:: refrigerator_bayes
+
+
 Output vocabulary
 -----------------
 
