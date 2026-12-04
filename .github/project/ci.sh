@@ -14,8 +14,11 @@
 #      counted, because a silent pass is a false green (contract 6.6).
 #   2. All checks run first, then all `--selftest`: a gate that cannot be shown to
 #      fail is a gate nobody should trust (contract 3.3).
-#   3. The template's own gates (format/tidy/guard) are NOT re-implemented here;
-#      they run in security-linters.yml through `.github/misc/gates.py`.
+#   3. The template's own gates (format/tidy/guard/board) are NOT re-implemented here;
+#      they run in security-linters.yml through `.github/misc/gates.py`. Rule 1 applies to
+#      them too, so the summary names the ones this hook does not run. They are derived from
+#      gates.py rather than listed, because a hand-kept list of "things we do not run" goes
+#      stale in the one direction that matters -- it keeps claiming coverage that moved.
 
 set -uo pipefail
 
@@ -97,6 +100,71 @@ run_check "local runner --selftest" python3 .github/project/local.py --selftest
 
 # Summary. The counts are printed on every run, green or red: "0 selftest(s)" is a
 # fact the reader must see, not something to infer from silence.
+# The template's gates live in `.github/misc/gates.py` and are wired into security-linters.yml,
+# not into this file -- contract 3.1 says not to re-implement them. But a green `ci.sh` that
+# silently omits them invites the reader to conclude the tree is fully checked, which is rule 1's
+# false green wearing a different hat. So: name the ones this hook does not run.
+#
+# Both sides are derived. The subcommand list comes from gates.py itself. Whether a subcommand
+# has a project-side counterpart is read from the covered entries of p3-gates.json rather than
+# from a filename that happens to exist: an empty `format_gate.py` would otherwise let this line
+# claim coverage that does not exist, which is the failure mode this whole directory refuses.
+template_checks() {
+    python3 - <<'PYTHON'
+import contextlib, importlib.util, io, pathlib, re, sys
+
+spec = importlib.util.spec_from_file_location("gates", ".github/misc/gates.py")
+module = importlib.util.module_from_spec(spec)
+buffer = io.StringIO()
+argv = sys.argv
+try:
+    with contextlib.redirect_stdout(buffer), contextlib.redirect_stderr(buffer):
+        sys.argv = ["gates.py", "--help"]
+        spec.loader.exec_module(module)
+        try:
+            module.main()
+        except SystemExit:
+            pass
+finally:
+    sys.argv = argv
+
+match = re.search(r"\{([a-z,]+)\}", buffer.getvalue())
+if not match:
+    print("[ci] the template's gate subcommands could not be read; nothing is claimed about them")
+    raise SystemExit(0)
+
+import json
+
+project = pathlib.Path(".github/project")
+try:
+    inventory = json.loads((project / "p3-gates.json").read_text(encoding="utf-8"))
+    declared = " ".join(
+        str(entry.get("by") or "")
+        for entry in inventory.get("entries") or []
+        if entry.get("status") == "covered"
+    )
+except (OSError, json.JSONDecodeError):
+    declared = ""
+
+uncovered, covered = [], []
+for name in match.group(1).split(","):
+    if name == "all":  # an aggregate of others, not a check of its own
+        continue
+    gate = f"{name}_gate.py"
+    if gate in declared:
+        covered.append(f"{name} ({gate})")
+    else:
+        uncovered.append(name)
+
+if covered:
+    print(f"[ci] template subcommand(s) with a project-side gate: {', '.join(covered)}")
+if uncovered:
+    joined = ", ".join(uncovered)
+    print(f"[ci] NOT run by this hook: {joined} -- they live in .github/misc/gates.py and run in")
+    print(f"     security-linters.yml; run them here with `python3 .github/misc/gates.py <name>`")
+PYTHON
+}
+
 echo "--- summary"
 # Two selftest counts, not one: the gates prove themselves, and the local runner has its own
 # fixtures. Reporting the gate count as "selftests" was right while those were the same
@@ -106,6 +174,7 @@ if [ -n "${skips}" ]; then
     echo "[ci] skipped, with reason:"
     printf '%s' "${skips}"
 fi
+template_checks
 
 if [ "${status}" -ne 0 ]; then
     echo "::error::one or more project-owned gates failed"
