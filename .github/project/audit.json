@@ -70,7 +70,8 @@
       "manual": [
         "read the fork patches and judge whether the reason still holds",
         "decide whether a raised floor is justified by a green line rather than by convenience",
-        "run the gates in a real clean clone before pushing (`git clone . /tmp/x && cd /tmp/x && bash .github/project/ci.sh`): A7 and ci_policy Y7/Y10 caught two declarations in one push that named `workspace/` paths as if they were in the tree, and a local run cannot see that class of error because `workspace/` exists on the machine that wrote it"
+        "run the gates in a real clean clone before pushing (`git clone . /tmp/x && cd /tmp/x && bash .github/project/ci.sh`): A7 and ci_policy Y7/Y10 caught two declarations in one push that named `workspace/` paths as if they were in the tree, and a local run cannot see that class of error because `workspace/` exists on the machine that wrote it",
+        "read the gate output with no filter before pushing. A run piped through `grep -E` with three patterns ('^[ci]' prefix, 'FAIL', two spaces then a dash) hid a real red: claim_gate printed `CLAIM C9: ...` and exited 1, no pattern matched that line, and a pipe returns grep's status -- so the shell reported 0. The finding reached main and reddened run #71; the next commit fixed it, so nothing shipped wrong, but the check that said \"green\" was a filter, not a gate. `ci.sh` already prints one line per red gate and a final `::error::`; read those, or check the exit status directly"
       ],
       "evidence": [
         ".github/project/audit_gate.py",
