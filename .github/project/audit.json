@@ -1,0 +1,133 @@
+{
+  "_comment": [
+    "The audit has four kinds (plan section 9, T-68). This file is the declaration;",
+    "`audit_gate.py` holds the machine-decidable half and `workspace/tools/audit.py`",
+    "generates the local report by running the gates rather than restating their numbers.",
+    "",
+    "The reason a declaration is needed at all: the first version of the audit report lived",
+    "under `workspace/`, which git ignores, so CI could not read it and nothing could make it",
+    "fail. It drifted to `format: OK (35 file(s))` when the same gate printed 44, described the",
+    "nine F2 domains as partly delivered when ten were registered, and still listed eight",
+    "compliance cards as missing after they shipped. Prose with no executor is the defect this",
+    "repository keeps rediscovering; A1-A6 are the part of AUD-1 that can be executed.",
+    "",
+    "`identity` deliberately duplicates a few metadata.json fields. That duplication is the",
+    "mechanism, not an oversight: metadata.json stays the single source of truth (S-1), and this",
+    "file is the second *reader*, so changing the project's identity forces the audit's statement",
+    "to change in the same diff. A rule that only re-read one field would be a tautology.",
+    "",
+    "`runtime_forbidden` is the dependency floor (plan 2.6): the runtime set is ETL, with gtest",
+    "and pybind11 as infrastructure only and `informatics` absent because it names a methodology,",
+    "not a library. `runtime_allow` is compared both ways, so neither a quiet addition nor a",
+    "stale entry survives.",
+    "",
+    "`floor_minimums` is the coverage contract (G5/metadata floors). A5 refuses a floor below it,",
+    "because lowering a floor is the quietest way to turn a red build green."
+  ],
+  "schema": 1,
+  "identity": {
+    "name": "xpert",
+    "build_cstd": "11",
+    "build_cppstd": "17",
+    "component_requires": {
+      "xpert_c": [
+        "xpert_cpp"
+      ]
+    },
+    "baremetal_white_list": [
+      "etl"
+    ],
+    "enable_python_bindings": true
+  },
+  "runtime_allow": {
+    "etl": [
+      "etl::etl"
+    ]
+  },
+  "runtime_forbidden": [
+    "informatics",
+    "eigen3",
+    "zlib",
+    "pcre2"
+  ],
+  "floor_minimums": {
+    "all": 85,
+    "core": 95
+  },
+  "kinds": {
+    "aud1": {
+      "title": "engineering standards (CI)",
+      "owner": "the commit that touches the surface it describes",
+      "scope": "metadata.json identity and dependency policy, template fork declarations, coverage floors, quality-tool pins (toolver_gate), and this audit's own completeness",
+      "machine": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6"
+      ],
+      "manual": [
+        "read the fork patches and judge whether the reason still holds",
+        "decide whether a raised floor is justified by a green line rather than by convenience"
+      ],
+      "evidence": [
+        ".github/project/audit_gate.py",
+        ".github/project/scaffold.json",
+        ".github/project/toolver_gate.py",
+        "metadata.json"
+      ],
+      "exit": "never; AUD-1 is the kind that has to stay green on every push"
+    },
+    "aud2": {
+      "title": "functional review (local)",
+      "owner": "the phase report for P14/P16",
+      "scope": "plan clauses against delivered behaviour: dual engine per domain, the single ExpertSystem interface, three API surfaces, and the domain list the registry derives",
+      "machine": [],
+      "manual": [
+        "read each plan clause and name the artifact that satisfies it",
+        "record any clause with no artifact as a gap instead of a pass"
+      ],
+      "evidence": [
+        ".github/project/domain.json",
+        "include/xpert/pack/domain_list.hpp",
+        "docs/sphinx/source/compliance/packs.rst"
+      ],
+      "exit": "when the plan's clause list stops moving, i.e. after the last WBS phase closes"
+    },
+    "aud3": {
+      "title": "evidence review (local)",
+      "owner": "the phase report for P11/P16",
+      "scope": "E1-E4 per published capability (docs/evidence-matrix.md), parity and differential-equivalence numbers, KAT and SiL results, and which of them a clean clone can reproduce",
+      "machine": [
+        "A7"
+      ],
+      "manual": [
+        "separate what the repository can prove from what only a machine that ran the full corpus can",
+        "keep the non-reproducible numbers out of the claimed set (I13)"
+      ],
+      "evidence": [
+        "docs/evidence-matrix.md",
+        ".github/project/claim-basis.json",
+        "test_package/resources/kat/rule_kat/rule_kat_cases.h"
+      ],
+      "exit": "when G3's full corpus is either committed or permanently declared absent"
+    },
+    "aud4": {
+      "title": "safety and compliance review (local)",
+      "owner": "the phase report for P13/P16",
+      "scope": "Safety thresholds never learn, single-threaded with no internal lock, pacing off and out of the safety path, and the eight-industry compliance pages",
+      "machine": [],
+      "manual": [
+        "re-check that no new pack routes a Safety role into the adaptive channel",
+        "re-read the 'may not say' lines after any wording change on a compliance page"
+      ],
+      "evidence": [
+        "include/xpert/engine/rule/thresholds.hpp",
+        "docs/sphinx/source/compliance/industries.rst",
+        "include/xpert/platform/pacing.hpp"
+      ],
+      "exit": "when a target build has run the packs, which is the point where a class becomes measurable"
+    }
+  }
+}

@@ -39,7 +39,8 @@
     "scaffold": "I16 companion -- the template's scaffold_check cannot accept a tolerated fork (compare_tree result is never subtracted), which is why the upstream home-directory leak could not be fixed in place; this gate owns the contract instead, and infinfer replaced the same checker at b2c7d58f7 for the same reason",
     "heap": "I40 2026-12-04 386bc7c -- README.md:23 and rule.hpp:4 both say the rule engine is 零堆 and deterministic; no gate mentioned an allocator and claim-basis had no entry, so the claim was unbacked. Measured on the tree the day it was written: nm -uC on a rule-only TU reports 8 undefined symbols, none of them an allocator, and repeated evaluate() is byte-identical -- the property was true and nothing said so",
     "provenance": "G11/G14/G16 -- three ledger rows, one defect: conformance.hpp asks whether claims[].artifact, claims[].falsifier and sources[].id are non-empty and stops there. docs/compliance.py --check printed 'release-level check OK' after looking only for the literal strings 'claims:' and 'sources:' in each mirror file, so an empty artifact was invisible on the online path as well; the C++ check that does look runs in the Tests job, which needs :beer: in the commit message, so an ordinary push never ran it. I13 is what that costs: 'rule parity 5000 committed cases, 0 mismatches' over a CSV whose row count nothing compared to 5000 -- it holds 5000 today, by luck, and a stale coverage report still in this tree shows the same line once written '>= 61172'",
-    "domain-page": "G15 2026-12-04 -- the sentence '10 pages isomorphic' had no executor while three pages already disagreed on four section names; I47 in the ledger records the drift, and the same shape as I12 (a claim about a set of artifacts that nothing counted)"
+    "domain-page": "G15 2026-12-04 -- the sentence '10 pages isomorphic' had no executor while three pages already disagreed on four section names; I47 in the ledger records the drift, and the same shape as I12 (a claim about a set of artifacts that nothing counted)",
+    "audit": "I47 2026-12-04 f52765e -- the audit report at workspace/audit/report.md had drifted into three false statements that nothing could fail on: it printed `format: OK (35 file(s))` while the same gate printed 44, described the nine F2 domains as 'partly delivered (dryer example + the general pattern)' after all nine were registered and tested, and listed the eight-industry compliance cards as missing after P13 shipped them. The cause was structural, not careless: the report lived under `workspace/`, which git ignores, so CI could not read it and no command could red it -- prose with no executor, the defect this repository keeps rediscovering. Plan section 9 asks for AUD-1 to be able to red in CI, so A1/A2/A3/A5 now bind the standards AUD-1 states to metadata.json, the dependency floor, the fork declaration and the coverage floors, while A4 and A6/A7 police the audit itself: a claimed automation that does not exist is red, a rule with no owning kind is red, evidence pointing at a deleted file is red, and an evidence-matrix row whose artifact has been renamed is red. AUD-2/3/4 stay local because they need the reference implementations under `workspace/`; workspace/tools/audit.py generates that report by running the gates instead of restating their numbers, and counts what it could not check."
   },
   "plan_targets": [
     "G0",
@@ -207,6 +208,13 @@
       "status": "covered",
       "by": "domain_page_gate.py:R1-R5",
       "what": "G15 says ten domain pages are isomorphic, and nothing executed that sentence. The three pages that existed had already drifted: the template, washing_machine and dryer each used a different name for the rule-cascade section, for the Bayesian-topology section, for the threshold table and for the disclaimer, and dryer had no dual-engine section at all. A reader comparing two domains had no fixed place to look, and a page that had lost a whole section looked exactly like a page that had not. R1 compares the heading sequence of every page under docs/sphinx/source/examples against the canonical sequence in domain_page.json, in order, because a set that is merely complete is not a shape -- the reader's eye needs the same order in both files. R3 requires the fidelity banner to be the directive rather than hand-written text, since domain_gate exists because a hand-written fidelity row drifted once already; R4 requires the dual-engine table F2 pages are supposed to show. R5 is the part a heading list cannot carry: a page can have all ten sections and still imply accuracy it never measured, so each page has to state the DoD 7 sentence in one of the paraphrases the existing pages already use. `pending` is a counted debt and not an exemption -- dryer and washing are named, the run prints how many pages it did not check, and R2 reds when a named page stops existing so a rename cannot quietly remove a page from the check. Nine fixtures pin the rules, including the one that matters most: the expected order is read from the config, so a fixture cannot pass on its own restated text"
+    },
+    {
+      "id": "audit",
+      "from": "project",
+      "status": "covered",
+      "by": "audit_gate.py:A1-A7",
+      "what": "AUD-1 as something CI can red. A1 binds the identity the audit states to metadata.json in both directions, so a changed name/standard/component map cannot leave a stale statement behind; A2 holds the dependency floor (runtime set is ETL, forbidden libraries absent, baremetal whitelist a subset of declared deps); A3 refuses a template fork declaration that cannot be reviewed or that exceeds its budget; A4 refuses an audit that advertises automation it does not have, and refuses a rule with no owning kind; A5 refuses a coverage floor lowered below the agreed minimum, which is the quietest way to turn a red build green; A6 refuses evidence pointing at a deleted script; A7 refuses an evidence-matrix row whose artifact was renamed out from under it. The rest of AUD-2/3/4 is not decidable from the tracked surface and is generated locally by workspace/tools/audit.py, which counts what it could not check instead of passing over it"
     }
   ],
   "plan_coverage": {
@@ -320,7 +328,8 @@
       "the ledger's open rows are all either product work or an authorised/environmental block",
       "-- they are not gate-layer work. K4 is the count that makes 'the gate layer is done'",
       "checkable: 22 plan targets came out of the plan, 19 gates cover them, and the 3 remaining",
-      "are template jobs (conan create, CTest, coverage floors) that this project does not own."
+      "are template jobs (conan create, CTest, coverage floors) that this project does not own.",
+      "K5 moved 20 -> 21 on the same day the freeze was signed, and the diff says why: recording a measured corpus-coverage hole (G3a -- the 5,000 committed parity cases reach 5 of 8 programs and the 91,422-case enumeration never reaches denim, because the case generator does not emit segregated-wash + dark + all-denim) added one open row. It is product work, which is what K5 says every open row is; the freeze is not violated by counting it, and leaving the number at 20 would have made the closure document describe a ledger that no longer existed."
     ],
     "version": "1.0",
     "declared_on": "2026-12-04",
@@ -335,13 +344,13 @@
         "id": "K2",
         "text": "every covered entry names a gate file that ci.sh really runs",
         "fact": "covered",
-        "equals": 20
+        "equals": 21
       },
       {
         "id": "K3",
         "text": "every gate carries a recorded reason, so its expiry is visible",
         "fact": "anchors",
-        "equals": 20
+        "equals": 21
       },
       {
         "id": "K4",
@@ -353,7 +362,7 @@
         "id": "K5",
         "text": "ledger rows still open at the freeze, all of them product work or a declared block",
         "fact": "ledger_open",
-        "equals": 20
+        "equals": 21
       },
       {
         "id": "K6",

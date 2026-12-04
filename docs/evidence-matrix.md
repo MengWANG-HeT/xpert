@@ -1,0 +1,57 @@
+# Evidence matrix — every published capability against E1–E4
+
+Plan section 3.13 replaces the reference project's L1–L4 with E1–E4, because xpert is a
+*port*: its specification is a verified Python implementation, so "is it right?" means
+"does it agree with that reference, line by line?" and not "does the physics model agree
+with reality?".
+
+| Level | Question | What answers it |
+|---|---|---|
+| **E1 constructive** | can it be written wrong? | types, `static_assert`, negative compile probes, no-heap / no-exception gates |
+| **E2 spec agreement** | does it agree with the specification, line by line? | parity against the Python reference, decision-table completeness, mutation, differential equivalence, golden vectors |
+| **E3 uncertain and boundary** | do unknown / contradictory / over-limit inputs converge to defined behaviour? | modality matrix, boundary values, over-limit rejection, fuzz, posterior convergence / clamp / rollback, confirmation bias observable |
+| **E4 runtime and human** | is it usable in the field? | adoption and override rates, explanation quality, latency, RAM/ROM |
+
+E4 is the level this repository **cannot** answer: no board has run a pack. Every row below
+that would need E4 says so instead of borrowing E2 as a substitute.
+
+Artifacts are named as paths because `.github/project/audit_gate.py` A7 refuses a matrix row that points at
+a file somebody deleted — a matrix that outlives its evidence is the same defect as the
+stale audit report, one step earlier.
+
+## Capabilities
+
+| Capability | E1 | E2 | E3 | E4 |
+|---|---|---|---|---|
+| Single `ExpertSystem` interface (decide / adapt / export / import / manifest) | one interface, five verbs, compile-time checked by every pack that instantiates it — `include/xpert/core/system.hpp` | every pack's `manifest()` is the same shape — `include/xpert/pack/conformance.hpp` | export→import round trip preserves state — `test_package/test/unit/adaptive_test.cpp` | not measured: no field deployment |
+| Rule engine (compile-time templates, zero heap) | no heap, no exceptions, no virtual dispatch — `.github/project/heap_gate.py`, `.github/project/bounds_gate.py` | 5,000 committed parity cases, zero divergence — `test_package/resources/parity_cases.sample.csv`, `test_package/test/unit/parity_test.cpp` | unknown input falls back; over-limit load is rejected — `test_package/test/unit/rule_test.cpp`, `test_package/test/unit/bounds_test.cpp` | latency and RAM: cross-build only, no board — `benchmark/README.md` |
+| Bayesian engine (runtime data-driven, bounded heap) | one allocation in `load_model`, none on the inference path — `include/xpert/engine/bayes/model.hpp`, `.github/project/heap_gate.py` | differential equivalence plus golden samples, 12 attributes value for value — `test_package/test/unit/infer_alignment_test.cpp`, `test_package/resources/kat/bayes_kat/bayes_k0_cases.h` | empty cell → `m0_alpha`; `argmax` ties to the first index; gate + mask + marginalise — `test_package/test/unit/bayes_test.cpp`, `test_package/test/unit/infer_boundary_test.cpp` | not measured: no field deployment |
+| Adaptive update (posterior, prior strength, rollback) | concentrations stay positive; Safety role refused at compile time and at runtime — `include/xpert/engine/rule/thresholds.hpp`, `test_package/test/unit/adaptive_test.cpp` | `prior_strength` formula and `DirectPrior` match the contract — `test_package/test/unit/bayes_update_test.cpp` | no-feedback equivalence, bounded, convergent, rollback, confirmation bias observable — `test_package/test/unit/adaptive_test.cpp` | adoption / override rates: requires users, not measured |
+| C11 ABI (`xpert_*`) | hand-written header, `XPERT_ABI_VERSION`, no C++ types crossing — `include/xpert/api/xpert_api.h`, `test_package/test/unit/interface_contract_test.cpp` | C++ `<->` C round trip on every exported call — `src/api/bridge.cpp`, `test_package/test/unit/bridge_bayes_test.cpp` | version mismatch and contradictory feedback are refused — `test_package/test/unit/error_test.cpp` | consumer integration: not exercised outside this repository |
+| Bayesian C ABI (`xpert_bayes_*`) | separate prefix, no rule-engine symbol — `include/xpert/api/xpert_api.h` | load / infer / adapt / export / import / free all covered — `test_package/test/unit/bayes_model_test.cpp` | malformed JSON and out-of-range feedback are refused — `test_package/test/unit/json_negative_test.cpp`, `test_package/test/unit/update_error_test.cpp` | not measured |
+| Python bindings (pybind11 over the C ABI, not over C++) | binds the C ABI only, so the binding cannot outrun the ABI — `api/python_bindings.cpp` | `import xpert_python` and every ABI verb callable — `test_package/test/python/test_python_bindings.py` | error codes surface as exceptions with the same code — `test_package/test/python/test_python_bindings.py` | not measured |
+| Washing-machine rule pack (F1) | enumerated thresholds, no magic numbers — `include/xpert/examples/washing_machine/rule_pack.hpp` | parity plus rule-base V&V (dead / conflicting / subsumed / unreachable rules) — `workspace/tests/rule_vv.py` (local: the reference lives in `workspace/`) | seven invariants, boundary loads, unknown modality — `test_package/test/unit/rule_test.cpp` | not measured |
+| Nine F2 domains (rule + Bayesian schema) | one header per domain, each declaring its dimensions and labels — `include/xpert/pack/domain_list.hpp` | exhaustive decision table, vocabulary reachability, conservative index, uniform prior — `test_package/test/unit/conformance_test.cpp` | unknown input returns the conservative category, proven per domain — `test_package/test/unit/f2_batch1_test.cpp`, `test_package/test/unit/f2_batch2_test.cpp`, `test_package/test/unit/f2_batch3_test.cpp` | not measured: every pack is `Unverified` by declaration |
+| Response pacing (default off, never in the safety path) | off unless explicitly constructed; CI builds the `none` policy — `include/xpert/platform/pacing.hpp` | jitter distribution and hard cap — `test_package/test/unit/pacing_test.cpp` | decision output identical with pacing on and off — `test_package/test/unit/pacing_test.cpp` | real scheduling on an SoC/MCU timer: not measured |
+| Error model (`xpert_err_t`, five classes) | five classes, one enum, no exceptions in core — `include/xpert/core/error.hpp` | every failing path returns a code, none throws — `test_package/test/unit/error_test.cpp` | version mismatch, role violation, contradictory feedback, out-of-range — `test_package/test/unit/error_test.cpp`, `test_package/test/unit/update_error_test.cpp` | not measured |
+| Split independence (rule-only / bayes-only compile, no cross symbols) | two translation units that include only `core/` — `test_package/test/unit/split_probe_rule.cpp`, `test_package/test/unit/split_probe_bayes.cpp` | neither probe references the other engine — `.github/project/interface_gate.py` | not applicable: this is a structural property, not a behaviour under uncertainty | not applicable |
+| SiL / KAT on target architecture | bare-metal link with etl at C++17 — `test_package/qemu/link_probe` | 12 rule cases (8 programs + 4 statuses), 12 Bayesian attributes — `test_package/resources/kat/rule_kat/rule_kat_cases.h` | 100-round long-stability, export/import power-loss recovery — `test_package/qemu/README.md` | **not** performance: QEMU is not cycle-accurate, so this row answers behaviour only |
+
+## What this matrix deliberately does not claim
+
+- **No E4 anywhere.** Latency, RAM, ROM, adoption and override rates need a board and users.
+  `benchmark/results/` is empty; the cross-build proves the target compiles, not that it runs
+  fast enough.
+- **The full parity corpus is not in the repository.** 61,172 / 91,745 are numbers from a
+  local sweep against the Python reference whose logs live under `workspace/` (gitignored),
+  so a clean clone can prove 5,000 cases and nothing more. The washing page says exactly
+  that rather than quoting the larger number.
+- **F2 means uncalibrated.** Every F2 domain is `Fidelity: Skeleton` / `Validity: Unverified`,
+  and `.github/project/claim_gate.py` renders a safety class as `Declared` because no board has measured one.
+
+## How this file stays true
+
+`.github/project/audit_gate.py` A7 parses every backticked path in this file and refuses one that does not
+exist. The gate cannot judge whether a row is *correct*, and does not pretend to: it only
+guarantees the evidence it points at is still there to be read, and the audit report says how
+many rows were checked.
