@@ -2,8 +2,11 @@
   "source_sha256": {
     "include/xpert/examples/dishwasher.hpp": "f645b4fdfe06a8b6fd8c7cd5bd19b87880bd7fec0fa997f4b2c37cb3a012b6e0",
     "include/xpert/examples/dryer.hpp": "73a2280065b20a762ea4681bf717333d56f7d31365cbfadc4b5c97f569165fa9",
+    "include/xpert/examples/hvac_mode.hpp": "cf807159ce2940fc8e605c29d4b4c788b9a8e954b47508e2fd70c3679dab19f2",
+    "include/xpert/examples/irrigation.hpp": "6731fc1872b04cc636b8437d03026d58891ed3fe2ee9156e6b2b025ac010d595",
     "include/xpert/examples/refrigerator.hpp": "93139de0f09d619f29d229e3af8c78b1ce2579d0dbb253a52842686a7fd4710f",
     "include/xpert/examples/washing_machine/rule_pack.hpp": "fb97dd1b5145a63d398cc5eb638409d665ea906926e636e555a2d86d0b9659c6",
+    "include/xpert/examples/water_heater.hpp": "4a5a603942c1a7aa20dcb853d991e4ac5e027688bf46cc63502315a25d11c7cf",
     "include/xpert/pack/manifest.hpp": "bbf72daa3bb8f14388a75e5ccf4b4ac2721ae4717e512782cebcf44ac2bbc437"
   }
 }

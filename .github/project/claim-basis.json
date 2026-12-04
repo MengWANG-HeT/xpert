@@ -562,6 +562,302 @@
         "anchor": "EXPECT_EQ(fridge.attributes.at(\"level\").support.at(\"conservative_index\").get_int(), 0);"
       },
       "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
+    },
+    {
+      "id": "hvac_mode_rule-class-a-intent",
+      "text": "the air-conditioner packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "hvac_mode_rule",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "intent only: no board ran this pack. It renders Declared, and C8 refuses Verified without a hardware instrument."
+    },
+    {
+      "id": "hvac_mode_rule-skeleton",
+      "text": "the air-conditioner rule pack is an F2 skeleton that passes its conformance checks",
+      "subject": {
+        "pack": "hvac_mode_rule",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C7",
+      "test": {
+        "file": "test_package/test/unit/conformance_test.cpp",
+        "anchor": "TEST(Conformance, EveryRulePackConforms)"
+      },
+      "why": "the conformance sweep runs on the host; Skeleton is the declaration that the domain is wired, not calibrated"
+    },
+    {
+      "id": "hvac_mode_bayes-class-a-intent",
+      "text": "the air-conditioner packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "hvac_mode_bayes",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "intent only: no board ran this pack. It renders Declared, and C8 refuses Verified without a hardware instrument."
+    },
+    {
+      "id": "hvac_mode_bayes-skeleton",
+      "text": "the air-conditioner Bayesian pack is an F2 skeleton that passes its conformance checks",
+      "subject": {
+        "pack": "hvac_mode_bayes",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C7",
+      "test": {
+        "file": "test_package/test/unit/conformance_test.cpp",
+        "anchor": "TEST(Conformance, EveryBayesPackConforms)"
+      },
+      "why": "the conformance sweep runs on the host; Skeleton is the declaration that the domain is wired, not calibrated"
+    },
+    {
+      "id": "hvac_mode_rule-conservative-fallback",
+      "text": "the air-conditioner rule pack enforces its \"conservative fallback\" claim",
+      "subject": {
+        "pack": "hvac_mode_rule",
+        "field": "claims",
+        "value": "conservative fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch2_test.cpp",
+        "anchor": "TEST(F2Batch2Hvac, UnknownModeFallsBackToFanWithoutSetpoint)"
+      },
+      "why": "the assertion sweeps every declared input combination, so a rule change that breaks the claim fails the test"
+    },
+    {
+      "id": "hvac_mode_bayes-uniform-prior-fallback",
+      "text": "the air-conditioner Bayesian pack falls back to its declared conservative category",
+      "subject": {
+        "pack": "hvac_mode_bayes",
+        "field": "claims",
+        "value": "uniform prior fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch2_test.cpp",
+        "anchor": "TEST(F2Batch2Bayes, EveryUniformPriorFallsBackToItsFirstCategory)"
+      },
+      "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
+    },
+    {
+      "id": "water_heater_rule-class-a-intent",
+      "text": "the water-heater packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "water_heater_rule",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "intent only: no board ran this pack. It renders Declared, and C8 refuses Verified without a hardware instrument."
+    },
+    {
+      "id": "water_heater_rule-skeleton",
+      "text": "the water-heater rule pack is an F2 skeleton that passes its conformance checks",
+      "subject": {
+        "pack": "water_heater_rule",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C7",
+      "test": {
+        "file": "test_package/test/unit/conformance_test.cpp",
+        "anchor": "TEST(Conformance, EveryRulePackConforms)"
+      },
+      "why": "the conformance sweep runs on the host; Skeleton is the declaration that the domain is wired, not calibrated"
+    },
+    {
+      "id": "water_heater_bayes-class-a-intent",
+      "text": "the water-heater packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "water_heater_bayes",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "intent only: no board ran this pack. It renders Declared, and C8 refuses Verified without a hardware instrument."
+    },
+    {
+      "id": "water_heater_bayes-skeleton",
+      "text": "the water-heater Bayesian pack is an F2 skeleton that passes its conformance checks",
+      "subject": {
+        "pack": "water_heater_bayes",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C7",
+      "test": {
+        "file": "test_package/test/unit/conformance_test.cpp",
+        "anchor": "TEST(Conformance, EveryBayesPackConforms)"
+      },
+      "why": "the conformance sweep runs on the host; Skeleton is the declaration that the domain is wired, not calibrated"
+    },
+    {
+      "id": "water_heater_rule-conservative-fallback",
+      "text": "the water-heater rule pack enforces its \"conservative fallback\" claim",
+      "subject": {
+        "pack": "water_heater_rule",
+        "field": "claims",
+        "value": "conservative fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch2_test.cpp",
+        "anchor": "TEST(F2Batch2WaterHeater, UnknownFallsBackTo49)"
+      },
+      "why": "the assertion sweeps every declared input combination, so a rule change that breaks the claim fails the test"
+    },
+    {
+      "id": "water_heater_rule-scald-ceiling-for-showers",
+      "text": "the water-heater rule pack enforces its \"scald ceiling for showers\" claim",
+      "subject": {
+        "pack": "water_heater_rule",
+        "field": "claims",
+        "value": "scald ceiling for showers"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch2_test.cpp",
+        "anchor": "TEST(F2Batch2WaterHeater, ShowerNeverExceedsTheScaldCeiling)"
+      },
+      "why": "the assertion sweeps every declared input combination, so a rule change that breaks the claim fails the test"
+    },
+    {
+      "id": "water_heater_bayes-uniform-prior-fallback",
+      "text": "the water-heater Bayesian pack falls back to its declared conservative category",
+      "subject": {
+        "pack": "water_heater_bayes",
+        "field": "claims",
+        "value": "uniform prior fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch2_test.cpp",
+        "anchor": "TEST(F2Batch2Bayes, EveryUniformPriorFallsBackToItsFirstCategory)"
+      },
+      "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
+    },
+    {
+      "id": "irrigation_rule-class-a-intent",
+      "text": "the irrigation packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "irrigation_rule",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "intent only: no board ran this pack. It renders Declared, and C8 refuses Verified without a hardware instrument."
+    },
+    {
+      "id": "irrigation_rule-skeleton",
+      "text": "the irrigation rule pack is an F2 skeleton that passes its conformance checks",
+      "subject": {
+        "pack": "irrigation_rule",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C7",
+      "test": {
+        "file": "test_package/test/unit/conformance_test.cpp",
+        "anchor": "TEST(Conformance, EveryRulePackConforms)"
+      },
+      "why": "the conformance sweep runs on the host; Skeleton is the declaration that the domain is wired, not calibrated"
+    },
+    {
+      "id": "irrigation_bayes-class-a-intent",
+      "text": "the irrigation packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "irrigation_bayes",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "intent only: no board ran this pack. It renders Declared, and C8 refuses Verified without a hardware instrument."
+    },
+    {
+      "id": "irrigation_bayes-skeleton",
+      "text": "the irrigation Bayesian pack is an F2 skeleton that passes its conformance checks",
+      "subject": {
+        "pack": "irrigation_bayes",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C7",
+      "test": {
+        "file": "test_package/test/unit/conformance_test.cpp",
+        "anchor": "TEST(Conformance, EveryBayesPackConforms)"
+      },
+      "why": "the conformance sweep runs on the host; Skeleton is the declaration that the domain is wired, not calibrated"
+    },
+    {
+      "id": "irrigation_rule-conservative-fallback",
+      "text": "the irrigation rule pack enforces its \"conservative fallback\" claim",
+      "subject": {
+        "pack": "irrigation_rule",
+        "field": "claims",
+        "value": "conservative fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch2_test.cpp",
+        "anchor": "TEST(F2Batch2Irrigation, UnknownFallsBackToSkip)"
+      },
+      "why": "the assertion sweeps every declared input combination, so a rule change that breaks the claim fails the test"
+    },
+    {
+      "id": "irrigation_rule-skip-when-water-is-not-needed",
+      "text": "the irrigation rule pack enforces its \"skip when water is not needed\" claim",
+      "subject": {
+        "pack": "irrigation_rule",
+        "field": "claims",
+        "value": "skip when water is not needed"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch2_test.cpp",
+        "anchor": "TEST(F2Batch2Irrigation, NeverWatersWhenWaterIsNotNeeded)"
+      },
+      "why": "the assertion sweeps every declared input combination, so a rule change that breaks the claim fails the test"
+    },
+    {
+      "id": "irrigation_bayes-uniform-prior-fallback",
+      "text": "the irrigation Bayesian pack falls back to its declared conservative category",
+      "subject": {
+        "pack": "irrigation_bayes",
+        "field": "claims",
+        "value": "uniform prior fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch2_test.cpp",
+        "anchor": "TEST(F2Batch2Bayes, EveryUniformPriorFallsBackToItsFirstCategory)"
+      },
+      "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
     }
   ]
 }

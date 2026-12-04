@@ -24,7 +24,7 @@ Fidelity levels
      - a complete prior study exists and the rules *are* the spec; verified by
        Python parity; may give a parameter table and its basis
    * - **F2 skeleton**
-     - dishwasher, dryer, refrigerator (rule + Bayesian schema)
+     - dishwasher, dryer, hvac mode, irrigation, refrigerator, water heater (rule + Bayesian schema)
      - runnable, explainable, extensible skeleton; **no accuracy claimed**,
        marked "unverified"
 

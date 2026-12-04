@@ -255,23 +255,32 @@ def _readers(root: pathlib.Path, cfg: dict, artifact: str, claim_text: str, decl
     return sorted(hits)
 
 
-def _evidence(root: pathlib.Path) -> dict[str, dict]:
-    """mirror claim text -> its claim-basis entry, keyed the way claim_gate C7 keys it."""
+def _evidence(root: pathlib.Path) -> dict[tuple[str, str], dict]:
+    """(pack, claim text) -> its claim-basis entry, keyed the way claim_gate C7 keys it.
+
+    The key used to be the claim text alone, which was correct only while every claim
+    string was unique to one pack. F2 domains legitimately share wording -- "conservative
+    fallback" is the same claim in every skeleton -- so the text-only index resolved each
+    of them to whichever pack happened to be last in the file, and P6 passed by ordering
+    rather than by evidence until a batch with different evidence pointers landed.
+    """
     try:
         doc = json.loads((root / PROJECT / "claim-basis.json").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return {}
-    out: dict[str, dict] = {}
+    out: dict[tuple[str, str], dict] = {}
     for claim in doc.get("claims") or []:
-        value = (claim.get("subject") or {}).get("value")
-        if value:
-            out[str(value)] = claim
+        subject = claim.get("subject") or {}
+        pack = subject.get("pack")
+        value = subject.get("value")
+        if pack and value:
+            out[(str(pack), str(value))] = claim
     return out
 
 
-def _correspondence(root: pathlib.Path, pack_id: str, claim: dict, basis: dict[str, dict]):
+def _correspondence(root: pathlib.Path, pack_id: str, claim: dict, basis: dict[tuple[str, str], dict]):
     """P6 findings + whether the rule decided or abstained for this claim."""
-    entry = basis.get(claim["claim"])
+    entry = basis.get((pack_id, claim["claim"]))
     artifact = claim["artifact"]
     if entry is None:
         # C7 owns "a manifest claim with no claim-basis entry"; P6 must not restate it, and
@@ -652,6 +661,31 @@ def _expect(name: str, marker: str, build) -> bool:
     return hit
 
 
+def _two_pack_basis(*entries) -> str:
+    """A claim-basis.json where two packs declare the same claim text.
+
+    Each entry is `(pack, test_file, last)`; `last=True` puts it at the end of the file,
+    which is what the old text-keyed index resolved to regardless of which pack was asking.
+    """
+    claims = []
+    for pack, test_file, last in entries:
+        claims.append(
+            {
+                "id": f"{pack}-shared-claim",
+                "text": UNCOUNTED,
+                "level": 2,
+                "gate": "provenance_gate.py:P6",
+                "subject": {"pack": pack, "field": "claims", "value": UNCOUNTED},
+                "test": {"file": test_file, "anchor": "TEST(X, Y)"},
+                "_last": last,
+            }
+        )
+    claims.sort(key=lambda c: (not c["_last"], c["_last"]))
+    for claim in claims:
+        claim.pop("_last")
+    return json.dumps({"schema": 1, "claims": claims})
+
+
 def selftest() -> int:
     print("provenance_gate selftest")
     cases = [
@@ -752,6 +786,39 @@ def selftest() -> int:
             "",
             lambda t: _fixture(
                 t, source={"id": "s", "type": "model_knowledge", "title": "t", "confidence": "medium"}
+            ),
+        ),
+        (
+            "P6 a claim string two packs share resolves to this pack's own evidence",
+            "",
+            # Every F2 skeleton declares "conservative fallback", so the text is not an
+            # identity. The decoy entry for another pack is written last, which is exactly
+            # the ordering that made the text-keyed index pass by luck.
+            lambda t: _fixture(
+                t,
+                claim=UNCOUNTED,
+                extra={
+                    str(PROJECT / "claim-basis.json"): _two_pack_basis(
+                        (PACK, READER, False),
+                        ("other_rule", "test_package/test/unit/other_test.cpp", True),
+                    ),
+                    "test_package/test/unit/other_test.cpp": "// unrelated\n",
+                },
+            ),
+        ),
+        (
+            "P6 the same shared claim fails when this pack's own evidence is elsewhere",
+            "never mentions the artifact",
+            lambda t: _fixture(
+                t,
+                claim=UNCOUNTED,
+                extra={
+                    str(PROJECT / "claim-basis.json"): _two_pack_basis(
+                        (PACK, "test_package/test/unit/other_test.cpp", False),
+                        ("other_rule", READER, True),
+                    ),
+                    "test_package/test/unit/other_test.cpp": "// unrelated\n",
+                },
             ),
         ),
         (

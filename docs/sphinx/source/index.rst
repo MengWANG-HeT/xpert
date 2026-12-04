@@ -18,7 +18,9 @@ Start here
 * :doc:`getting-started` — build a C consumer and make a first decision.
 * :doc:`framework/index` — understand the data model and engine trade-offs.
 * :doc:`examples/washing_machine`, :doc:`examples/dryer`,
-  :doc:`examples/dishwasher` and :doc:`examples/refrigerator` — inspect the
+  :doc:`examples/dishwasher`, :doc:`examples/refrigerator`,
+  :doc:`examples/hvac_mode`, :doc:`examples/water_heater` and
+  :doc:`examples/irrigation` — inspect the
   implemented domain examples and their limitations.
 * :doc:`framework/verification` — distinguish reference comparisons,
   simulated runs and evidence that is not available.
@@ -74,6 +76,9 @@ Contents
    examples/dryer
    examples/dishwasher
    examples/refrigerator
+   examples/hvac_mode
+   examples/water_heater
+   examples/irrigation
 
 .. toctree::
    :caption: Evidence and dependencies

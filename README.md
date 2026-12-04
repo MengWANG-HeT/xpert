@@ -21,7 +21,7 @@ xpert 是一个「模态语义输入 → 策略输出 → 反馈自适应」的�
 
 - **Language**: C++17 core + C11 ABI bridge
 - **Methods**: 确定性规则引擎（编译期模板、零堆）+ 贝叶斯自适应引擎（运行期数据驱动、有界堆）
-- **Domain packs**: 已交付 4 个——洗衣机（规则 F1 + 贝叶斯 F2，最完善），烘干机、洗碗机、冰箱（规则 + 贝叶斯 F2 骨架）；计划再交付 6 个 F2 域
+- **Domain packs**: 已交付 7 个——洗衣机（规则 F1 + 贝叶斯 F2，最完善），烘干机、洗碗机、冰箱、空调、热水器、灌溉（规则 + 贝叶斯 F2 骨架）；计划再交付 3 个 F2 域
 - **Library Build System**: Python with Conan 2.0
 - **Metadata-Driven**: `metadata.json` is the single source of truth (build, deps, docs, CI)
 - **Skills & Agent**: harness-agnostic Agent Skills + one routing agent (canonical `.github/skills/`,
@@ -396,7 +396,7 @@ commit-base-versioning mechanism has been removed.)
   `macos-latest` only (`.github/workflows/full-test-automation.yml`). A Windows leg needs MSVC
   instrumentation first.
 - P7 simulation scripts (`behaviors.py` / `bayes_adapter.py` / `convergence.py` / `comparison.py` /
-  `figures.py`), the remaining 6 F2 domain packs, and the board-measured half of P16 (SiL/KAT runners exist and pass locally; nothing has run on real silicon yet) are still to be delivered.
+  `figures.py`), the remaining 3 F2 domain packs, and the board-measured half of P16 (SiL/KAT runners exist and pass locally; nothing has run on real silicon yet) are still to be delivered.
 
 ## License
 

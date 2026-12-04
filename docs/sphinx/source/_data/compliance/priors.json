@@ -39,6 +39,44 @@
       ],
       "schema_version": "dryer-uniform-v1"
     },
+    "hvac_mode_bayes": {
+      "attributes": [
+        {
+          "probs": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "target": "mode",
+          "values": [
+            "fan",
+            "cool",
+            "heat",
+            "dry"
+          ]
+        }
+      ],
+      "schema_version": "hvac-uniform-v1"
+    },
+    "irrigation_bayes": {
+      "attributes": [
+        {
+          "probs": [
+            0.333333,
+            0.333333,
+            0.333333
+          ],
+          "target": "plan",
+          "values": [
+            "skip",
+            "medium",
+            "long"
+          ]
+        }
+      ],
+      "schema_version": "irrigation-uniform-v1"
+    },
     "refrigerator_bayes": {
       "attributes": [
         {
@@ -56,6 +94,24 @@
         }
       ],
       "schema_version": "refrigerator-uniform-v1"
+    },
+    "water_heater_bayes": {
+      "attributes": [
+        {
+          "probs": [
+            0.333333,
+            0.333333,
+            0.333333
+          ],
+          "target": "heat_level",
+          "values": [
+            "safe49",
+            "warm55",
+            "store60"
+          ]
+        }
+      ],
+      "schema_version": "water-heater-uniform-v1"
     }
   }
 }
