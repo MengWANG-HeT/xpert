@@ -1,0 +1,89 @@
+{
+  "_comment": [
+    "G15 requires the ten domain pages to be isomorphic, and nothing checked it. The three",
+    "pages that existed already disagreed: dryer.rst said 'Decision cascade' / 'Bayesian",
+    "topology' / 'Thresholds and constraints' / 'Disclaimer', washing_machine.rst said",
+    "'Decision cascade (rule engine)' / 'Inference topology (Bayesian engine)' / 'Thresholds",
+    "and constraint roles' / 'Disclaimer', and the template introduced its own 'Dual-engine",
+    "coexistence' section plus 'Disclaimer and \"may not say\"'. A reader comparing two domains",
+    "had no fixed place to look, and a missing section was invisible because nothing counted",
+    "sections at all. That is the shape this repository keeps finding: a claim in the plan",
+    "(page isomorphism) with no executor.",
+    "",
+    "`sections` is the canonical sequence, taken from plan section 7.3 (eight items) with the",
+    "two headings item 3 necessarily splits into, and section 7.2's dual-engine section placed",
+    "first because it answers the reader's first question. F1 pages carry three extras that",
+    "section 7.3 requires of the flagship only, inserted after the learning demonstration so",
+    "the eight shared sections keep the same relative order in both levels.",
+    "",
+    "`pending` is not an exemption, it is a counted debt: those pages predate the gate and are",
+    "rewritten as their domains are delivered. The gate prints how many it did not check, and",
+    "the list is exact -- a page that silently stops being checked changes the set and reds.",
+    "When the list empties, ten pages are isomorphic and the number stops being printed.",
+    "",
+    "`required_phrases` is the part of DoD 7 that a section list cannot carry: a page can have",
+    "all ten headings and still imply accuracy. Each entry needs one of its alternatives in the",
+    "page body. The alternatives are paraphrases the existing pages already use, not a new",
+    "house style."
+  ],
+  "schema": 1,
+  "pages": "docs/sphinx/source/examples",
+  "canonical": {
+    "f2": [
+      "Dual-engine coexistence",
+      "Input vocabulary",
+      "Derived facts and conditions",
+      "Decision cascade (rule engine)",
+      "Inference topology (Bayesian engine)",
+      "Output vocabulary",
+      "Thresholds and constraint roles",
+      "Learning demonstration",
+      "Provenance and assumptions",
+      "Disclaimer and \"may not say\""
+    ],
+    "f1_extra": [
+      "Deterministic vs adaptive (behaviour comparison)",
+      "Stage-duration breakdown (F1 extra)",
+      "Parity and evidence summary (F1 extra)"
+    ]
+  },
+  "level_by_page": {
+    "washing_machine.rst": "f1"
+  },
+  "pending": [
+    "dryer.rst",
+    "washing_machine.rst"
+  ],
+  "required_phrases": {
+    "f2": [
+      {
+        "id": "no-accuracy",
+        "any": [
+          "no accuracy",
+          "uncalibrated",
+          "not verified accurate"
+        ],
+        "why": "DoD 7: an F2 page may not imply accuracy it has not measured"
+      },
+      {
+        "id": "fallback",
+        "any": [
+          "Fallback",
+          "m0_alpha"
+        ],
+        "why": "DoD 4: the Bayesian half falls back to m0_alpha and argmax takes the first index, so the page has to say so"
+      }
+    ],
+    "f1": [
+      {
+        "id": "no-accuracy",
+        "any": [
+          "no accuracy",
+          "uncalibrated",
+          "not verified accurate"
+        ],
+        "why": "the flagship's Bayesian half is F2 too, and reference agreement is not a real-world outcome"
+      }
+    ]
+  }
+}

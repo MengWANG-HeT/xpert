@@ -79,14 +79,37 @@ def _read(root: pathlib.Path, rel: str) -> tuple[str | None, str | None]:
         return None, f"{rel} cannot be read: {exc}"
 
 
+_STRING = re.compile(r'"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'')
+
+
+def _blank_strings(line: str) -> str:
+    """Replace string-literal contents with spaces, preserving offsets and length.
+
+    A declaration cannot live inside a string, but a diagnostic message can quote one:
+    `"... returns support[0], which is not conservative"` matched ARRAY as `returns support[0]`.
+    The character positions are preserved so reported line numbers stay exact.
+    """
+
+    def blank(match: "re.Match[str]") -> str:
+        body = match.group(0)
+        keep = body[0] + body[-1] if len(body) >= 2 else body
+        return keep[0] + " " * (len(body) - 2) + keep[-1] if len(body) >= 2 else body
+
+    return _STRING.sub(blank, line)
+
+
 def _code_lines(text: str) -> list[str]:
-    """Lines that are not comments, so a mention of a bound is not mistaken for a check."""
+    """Lines that are not comments, with string contents blanked.
+
+    A mention of a bound in a comment or in a message is not a declaration; only the code
+    that would actually size storage counts.
+    """
     out = []
     for line in text.splitlines():
         stripped = line.strip()
         if stripped.startswith(("//", "*", "/*")):
             continue
-        out.append(line)
+        out.append(_blank_strings(line))
     return out
 
 
@@ -650,6 +673,15 @@ def selftest() -> int:
             "B4 a symbolic capacity is not mistaken for a literal",
             "",
             lambda t: _fixture(t, header=HEADER + "\nstruct Extra {\n    etl::vector<int, kMaxWidgets> v{};\n};\n"),
+        ),
+        (
+            "B4 a bound named inside a string literal is not a declaration",
+            "",
+            lambda t: _fixture(
+                t,
+                header=HEADER
+                + '\nstatic const char* kMsg = "the fallback returns support[0], not conservative";\n',
+            ),
         ),
         (
             "B4 a missing scanned root fails",

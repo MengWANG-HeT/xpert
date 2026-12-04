@@ -41,6 +41,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import pathlib
 import subprocess
 import sys
@@ -74,6 +75,17 @@ INDUSTRIES = [
 
 # Over-claim phrases (plan §7.5.5): scanned at both CI and release level.
 BLACKLIST = ["conforms to", "certified", "支持 Class", "supports Class"]
+
+# DoD 7 says an F2 page carries no accuracy or efficacy claim, and the four phrases above cannot
+# see the most likely way that happens: a page reporting a percentage accuracy for a domain
+# nobody calibrated. These terms are legitimate only in a disclaimer ("no accuracy is claimed",
+# "not verified accurate"), which is how every existing page uses them, so the rule is
+# paragraph-level like C9: the term has to share a paragraph with a word that disclaims it. A
+# qualifier list that accepted a bare "不" would pass almost any Chinese sentence, so the CJK
+# side names whole disclaiming phrases instead.
+QUALIFIED = ["accuracy", "accurate", "准确率", "命中率", "胜率", "efficacy"]
+_DISCLAIM_EN = re.compile(r"\b(?:no|not|never|cannot|neither|nor|unsupported)\b|unverified|uncalibrated")
+_DISCLAIM_CJK = ("未验证", "未标定", "不声称", "不声明", "不保证", "无法保证", "不承诺", "未证明")
 
 
 def find_etl_include() -> str | None:
@@ -286,6 +298,14 @@ def scan_blacklist() -> list[str]:
             for phrase in BLACKLIST:
                 if phrase.lower() in low:
                     hits.append(f"{path.relative_to(ROOT)}: {phrase}")
+            disclaimed = bool(_DISCLAIM_EN.search(low)) or any(k in para for k in _DISCLAIM_CJK)
+            if not disclaimed:
+                for term in QUALIFIED:
+                    if term.lower() in low:
+                        hits.append(
+                            f"{path.relative_to(ROOT)}: {term!r} with no disclaimer in its paragraph "
+                            f"(DoD 7: an uncalibrated domain may not report accuracy)"
+                        )
     return hits
 
 
