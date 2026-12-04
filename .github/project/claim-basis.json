@@ -266,6 +266,22 @@
       },
       "commit": "6b36c69",
       "why": "shares the declaration with the rule pack; the two are separate addresses, so each needs its own basis or the manifest field is a label."
+    },
+    {
+      "id": "rule-engine-zero-heap",
+      "text": "the rule engine allocates nothing and decides identically for identical input",
+      "subject": {
+        "pack": null,
+        "field": null,
+        "value": null
+      },
+      "level": 2,
+      "gate": "heap_gate.py:H1,H2,H3,H4,H5",
+      "artifacts": [
+        ".github/project/probes/rule_zero_heap.cpp"
+      ],
+      "commit": "386bc7c",
+      "why": "README.md line 23 and rule.hpp both call the rule engine zero-heap and deterministic, and nothing measured either: no gate mentioned an allocator and claim-basis had no entry, so the sentence sat on the tracked surface unbacked (I40). H2 reads the translation unit's undefined symbols with nm -- static, so an allocation on an error path nobody runs still fails -- and H4 compares repeated evaluation within one process and across two. The probe measures `evaluate()` as well as `decide()` because the washing-machine pack's `parse` reads only item_count, so `decide()` always returns the conservative RetryInput and a determinism check on it alone would be a statement about a fallback branch. Level 2, not higher: this is a host measurement of compiled code, not a reading from a board"
     }
   ]
 }

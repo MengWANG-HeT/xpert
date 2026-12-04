@@ -1,0 +1,48 @@
+{
+  "_comment": [
+    "Q5: the rule path is zero-heap and deterministic. README.md line 23 and rule.hpp both say",
+    "so, and until this gate existed nothing measured it -- an unbacked tick in the one sentence",
+    "the project is named after.",
+    "",
+    "`probe` is compiled on its own and then handed to nm. That half is static: it sees every",
+    "instantiation the object contains, whether or not the code runs, so an allocation on an",
+    "error path nobody exercises still fails.",
+    "",
+    "The probe prints two sections on purpose. `decide()` is the ExpertSystem interface and the",
+    "washing-machine pack's `parse` reads only `item_count`, so it always lands on RetryInput --",
+    "deterministic, but a constant is very deterministic. `evaluate()` is what the C ABI calls",
+    "and it reaches program selection. Measuring only the first would state something true about",
+    "a fallback branch and nothing about the rules.",
+    "",
+    "`etl` is the reason this gate is not free: the probe includes the real headers, and etl is",
+    "not vendored. The ladder below asks, in order, for an ETL_INC already in the environment,",
+    "a conan cache copy, and finally the pinned version named in conandata.yml fetched once --",
+    "the same version and the same source the security job already uses. When every rung fails",
+    "the gate says how many checks it did not run instead of returning a tick."
+  ],
+  "schema": 1,
+  "probe": ".github/project/probes/rule_zero_heap.cpp",
+  "cc": "g++",
+  "cxx_flags": ["-std=c++17", "-O0", "-Wall", "-Wextra"],
+  "includes": ["include"],
+  "etl": {
+    "env": "ETL_INC",
+    "conandata": "conandata.yml",
+    "conan_glob": "~/.conan2/p/etl*/p/include",
+    "cache": "/tmp/xpert-etl",
+    "archive": "https://github.com/ETLCPP/etl/archive/refs/tags/{version}.zip"
+  },
+  "forbidden": [
+    "operator new",
+    "operator new\\[",
+    "\\bmalloc\\b",
+    "\\bcalloc\\b",
+    "\\brealloc\\b",
+    "aligned_alloc",
+    "posix_memalign"
+  ],
+  "forbidden_why": "these are the entry points a C++ translation unit uses to reach the heap; `memcmp` and `strlen` are undefined in this object and are not allocation, which is why the list is entry points rather than a heuristic about library calls",
+  "marker": "engine=RuleEngine<WashingRulePack>",
+  "sections": ["decide", "evaluate"],
+  "min_repeats": 2
+}
