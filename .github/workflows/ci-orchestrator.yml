@@ -274,6 +274,57 @@ jobs:
     uses: ./.github/workflows/semver-release.yml
     secrets: inherit
 
+  # Plan T-67: a release has to ship its evidence, not just a tag. This job is appended here
+  # rather than to semver-release.yml because the orchestrator is already a declared fork
+  # (`scaffold.json` tolerated entry) and one file, one patch keeps the fork reproducible:
+  # `.releaserc.json` is template surface too, and forking it would have meant a ninth budget
+  # slot for what is one extra job.
+  #
+  # It is deliberately not part of `release`'s `needs`: a bundle failure must not be able to
+  # turn a correct release into a red one. It runs after, and if it fails the release stands
+  # and the failure is visible.
+  release-evidence:
+    name: Release evidence
+    needs: [controller, release]
+    if: |
+      always() &&
+      github.event_name == 'push' &&
+      needs.release.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # The coverage summary lives in the tests job's artifact; without it the bundle says so
+      # in EVIDENCE.md instead of quoting a number from somewhere else.
+      - name: Fetch the coverage report
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: Coverage-report
+          path: coverage
+
+      - name: Build the evidence bundle
+        run: python3 .github/project/release_evidence.py --out dist --coverage coverage
+
+      - name: Attach it to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          # The tag, not metadata.json: semantic-release pushed the version bump in a new
+          # commit, so this checkout still carries the previous version.
+          tag="$(gh release view --json tagName --jq .tagName)"
+          test -n "${tag}"
+          zip="dist/xpert-${tag#v}-evidence.zip"
+          test -f "${zip}"
+          gh release upload "${tag}" "${zip}" --clobber
+          echo "::notice::attached ${zip} to ${tag}"
+
   docs:
     name: Documentation
     needs: controller
