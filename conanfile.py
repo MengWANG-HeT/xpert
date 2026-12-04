@@ -242,8 +242,19 @@ class PackageRecipe(ConanFile):
                 f.write(''.join(_new_text))
 
     def _coverage_enabled(self):
-        """Whether this run instruments the library; `-c user.het:run_tests=False` narrows metadata for one run."""
+        """Whether this run instruments the library.
+
+        Instrumentation is a measurement configuration, and the floors in `metadata.json` are
+        measured in the build type that metadata declares (`Debug`), so it follows the build type
+        instead of the switch alone. Tying it to the switch made every consumer build pay for it:
+        `conan install --requires=xpert --build=missing` produced a `Release` library full of
+        `__gcov_init`/`__gcov_exit` calls, so the consumer's link failed with undefined `gcov`
+        symbols -- a failure in a configuration nobody could have chosen to want.
+        `-c user.het:run_tests=False` still describes the build-only leg.
+        """
         if not self.conf.get('user.het:run_tests', default=True, check_type=bool):
+            return False
+        if str(self.settings.build_type) != 'Debug':
             return False
         return bool(self.meta.get("activate_code_coverage"))
 
@@ -259,6 +270,16 @@ class PackageRecipe(ConanFile):
 
     def requirements(self):
         _whitelist = self._baremetal_whitelist()
+        # A dependency that appears in `include/**` has to reach the consumer's compiler. The
+        # generated `cpp_info.components[...].requires` cannot carry it: it names the dependency
+        # as a component of itself (`etl::etl`), Conan splits that into package + component and
+        # checks only that the package is a direct requirement -- "It doesn't check that external
+        # components do exist" -- so a header-only dependency that declares no components
+        # contributes exactly nothing and is dropped in silence. `transitive_headers` is the
+        # documented path for "my public headers use this", so it is set for every dependency
+        # whose headers are actually public. `infra` deps are used by a source file only
+        # (gtest by the tests, pybind11 by the bindings), so they stay private.
+        _infra = {str(_name).lower() for _name in (self.meta.get('dependencies', {}).get('infra') or {})}
         for req in self.conandata.get('requirements'):
             _pkg = req.split('/')[0]
             if cross_building(self) and self.settings.os == "baremetal":
@@ -268,7 +289,7 @@ class PackageRecipe(ConanFile):
                 continue
             if _pkg == 'pybind11' and (not self._python_bindings_enabled() or cross_building(self)):
                 continue
-            self.requires(req)
+            self.requires(req, transitive_headers=_pkg.lower() not in _infra)
 
     def layout(self):
         cmake_layout(self)

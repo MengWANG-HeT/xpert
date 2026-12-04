@@ -36,12 +36,12 @@ harness has a recorded value to compare against later, and so that a change in
 the harness or in the engines shows up as a number rather than as nothing.
 Nothing below answers G9.
 
-.. list-table::
+.. list-table:: Measured on this host, not a target
    :header-rows: 1
    :widths: 34 14 46
 
    * - Case
-     - ns per call
+     - ns per call (measured, not a target)
      - what it runs
    * - ``rule_pipeline_1``
      - 46
@@ -83,14 +83,13 @@ binary is executed in place rather than deployed.
    python3 benchmark/script/run_bench.py \
      --config host/bench_config_host_x86_64.json
 
-Reaching that command took two workarounds, both recorded rather than absorbed,
-because both are properties of the packaging rather than of the benchmark:
-
-* the exported package does not hand ``etl`` to a C++ consumer, so the host
-  config carries the etl include directory in ``extra_cflags``;
-* a package built through the default metadata is coverage-instrumented, so the
-  consumer's link needs ``gcov``; the host run builds the dependency once with
-  ``-c user.het:run_tests=False`` instead.
+That command needs no workaround, and the fact that it once needed two is the
+point of it. The first attempt failed twice over -- no ``etl`` include path for a
+C++ consumer, and ``gcov`` symbols missing from a ``Release`` build -- and both
+were properties of the packaging rather than of the benchmark. They are fixed in
+the declared ``conanfile.py`` fork (see the last bullet under Known limitations),
+so this run is now also the packaging regression proof: it links only
+``xpert::xpert_cpp`` and adds no include path of its own.
 
 What this baseline does **not** support: any statement about an MCU or SoC. A
 desktop core with an out-of-order pipeline and a deep cache is not a stand-in
@@ -113,16 +112,21 @@ Known limitations
   limitation the page kept reporting after it had stopped existing.
 * File-based ``load_model``, heap-allocation measurements and full benchmark
   image linking remain to be verified on each target.
-* A **C++ consumer cannot link the package as exported**. The generated
-  ``xpert_cpp`` component carries no ``etl`` dependency: its ``requires`` is
-  built from the metadata value ``etl::etl``, which names a *component* that
-  etl does not declare, so CMakeDeps drops it and emits no ``etl`` config for
-  the consumer. Nothing failed loudly because the test package re-declares
-  etl in ``conandata.yml`` and the CI cross-compile builds the library rather
-  than a consumer. A pure C consumer is unaffected -- the C ABI headers reach
-  ``stdint.h`` and nothing else -- which is why the getting-started example
-  works. Fixing it needs a fork of ``conanfile.py``, and the scaffold's fork
-  budget is already spent; it is logged as G23 rather than patched quietly.
+* A **C++ consumer could not link the package at all**, and the two reasons are worth
+  keeping because neither was visible from inside this repository. The generated
+  ``xpert_cpp`` component carried no ``etl`` dependency: its ``requires`` was built from the
+  metadata target name ``etl::etl``, which Conan reads as package ``etl`` plus component
+  ``etl``, and it checks only the package half -- a header-only dependency that declares no
+  components therefore contributed nothing, silently. The requires also passed no
+  ``transitive_headers``, so the includes were not propagated either. Measured with a
+  minimal consumer that links only ``xpert::xpert_cpp``: ``fatal error: etl/span.h: no such
+  file or directory``, and no ``etl-config.cmake`` among its generators. In the same run,
+  ``conan install --requires=xpert --build=missing`` in ``Release`` produced a library full
+  of ``__gcov_init`` calls, because instrumentation ignored the build type. Both are fixed in
+  a declared fork of ``conanfile.py``, and ``packaging_gate.py`` reds if either fix is
+  removed. The behavioural proof stays here rather than in CI, since it needs a built package
+  and a compiler: the host baseline above links only ``xpert::xpert_cpp`` and adds no include
+  path of its own, so it cannot compile unless the propagation works.
 
 Acceptance remains pending
 --------------------------

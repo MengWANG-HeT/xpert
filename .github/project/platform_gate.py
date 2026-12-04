@@ -38,6 +38,7 @@ import json
 import pathlib
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -71,16 +72,45 @@ def _read(root: pathlib.Path, rel: str) -> tuple[str | None, str | None]:
         return None, f"{rel} cannot be read: {exc}"
 
 
+def _shipped(root: pathlib.Path, scope: str) -> list[pathlib.Path]:
+    """Source files under `scope` that the repository would actually ship.
+
+    The rules here are about the code, not about the workbench. A bare `rglob` reads
+    whatever happens to be on disk, so a benchmark run (which writes `benchmark/build/`) red
+    with 443 findings about CMake's own `CompilerIdC/CMakeCCompilerId.c` -- a file git has
+    been told to ignore. That is the same defect the P1 rule exists to prevent, committed by
+    the gate itself: a conclusion that depends on who ran what before it.
+
+    `--cached --others --exclude-standard` is "what a commit would contain". Outside a git
+    work tree (the selftest fixtures) there is no index, so the filesystem walk is the only
+    answer and every file is a candidate.
+    """
+    suffixes = (".hpp", ".h", ".c", ".cpp", ".cc")
+    done = subprocess.run(
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard", "--", scope],
+        cwd=root, capture_output=True, text=True, check=False,
+    )
+    if done.returncode != 0:
+        base = root / scope
+        if not base.is_dir():
+            return []
+        return sorted(p for p in base.rglob("*") if p.is_file() and p.suffix in suffixes)
+    out = []
+    for line in done.stdout.splitlines():
+        rel = line.strip()
+        if not rel or not rel.startswith(scope.rstrip("/") + "/"):
+            continue
+        path = root / rel
+        if path.is_file() and path.suffix in suffixes:
+            out.append(path)
+    return sorted(out)
+
+
 def _occurrences(root: pathlib.Path, scopes, watched: set[str]) -> list[tuple[str, str, int, int]]:
     """(file, macro, ordinal, line) for every watched macro in a conditional."""
     found = []
     for scope in scopes:
-        base = root / scope
-        if not base.is_dir():
-            continue
-        for path in sorted(base.rglob("*")):
-            if not path.is_file() or path.suffix not in (".hpp", ".h", ".c", ".cpp", ".cc"):
-                continue
+        for path in _shipped(root, scope):
             rel = path.relative_to(root).as_posix()
             text = path.read_text(encoding="utf-8", errors="ignore")
             counters: dict[str, int] = {}
@@ -160,12 +190,7 @@ def check(root: pathlib.Path) -> tuple[list[str], list[str]]:
 
     # P3: a platform-looking macro nobody listed. Without this the vocabulary lags the code.
     for scope in scopes:
-        base = root / scope
-        if not base.is_dir():
-            continue
-        for path in sorted(base.rglob("*")):
-            if not path.is_file() or path.suffix not in (".hpp", ".h", ".c", ".cpp", ".cc"):
-                continue
+        for path in _shipped(root, scope):
             rel = path.relative_to(root).as_posix()
             for index, line in enumerate(path.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
                 match = CONDITIONAL.match(line)

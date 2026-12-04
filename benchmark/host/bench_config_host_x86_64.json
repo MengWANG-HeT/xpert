@@ -1,5 +1,5 @@
 {
-  "_comment": "Host (x86_64 Linux) baseline run, not a board. Nothing here answers the plan's G9 question: a desktop CPU says nothing about an MCU. It exists so the benchmark has a recorded, reproducible number to compare against when a real target number arrives. deploy_tool=local runs the built ELF in place; no serial port, no flash, no remote. extra_cflags carries the etl include directory because the exported package does not propagate it to a C++ consumer (see workspace/qa/gaps.md G23): cpp_info.components['xpert_cpp'].requires is built from the metadata value 'etl::etl', which names a component that etl does not declare, so CMakeDeps drops it silently and no etl-config.cmake is generated for the consumer. Refresh this path if the etl cache entry moves; when it is stale the build fails loudly rather than silently measuring something else.",
+  "_comment": "Host (x86_64 Linux) baseline run, not a board. Nothing here answers the plan's G9 question: a desktop CPU says nothing about an MCU. It exists so the benchmark has a recorded, reproducible number to compare against when a real target number arrives. deploy_tool=local runs the built ELF in place; no serial port, no flash, no remote. This run is also the packaging regression proof: it links only `xpert::xpert_cpp` and adds no include path of its own, so it fails to compile if the exported package ever stops propagating etl to a C++ consumer. Until the conanfile.py fork it could not be built at all.",
   "target_os": "Linux",
   "target_cpu": "x86_64",
   "profile_arch": "x86_64",
@@ -10,7 +10,5 @@
   "compiler_version": "13",
   "deploy_tool": "local",
   "timeout": 300,
-  "extra_cflags": [
-    "-I/home/leon/.conan2/p/etl6b659f4ffc419/p/include"
-  ]
+  "extra_cflags": []
 }
