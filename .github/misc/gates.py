@@ -71,10 +71,16 @@ def _require(tool, hint):
 
 
 _VERSION_LIKE = re.compile(r'\d+\.\d+')
+# Tools disagree about how to be asked. `--version` is the GNU convention and what every
+# pinned tool here used until gitleaks arrived -- it answers `gitleaks version` and replies
+# `unknown flag: --version` to the flag form. Asking one way and reporting the other way's
+# error as "no version number in the output" reads as a tool with an unversioned banner
+# rather than as the wrong question, so ask both and let the answer decide (I42).
+_VERSION_FORMS = ('--version', 'version')
 
 
 def _version(exe):
-    """The line of `--version` that actually names a version.
+    """The line `<tool> --version` (or `<tool> version`) that names a version.
 
     Not line one. `clang-tidy --version` opens with "LLVM (http://llvm.org/):" and puts
     "  LLVM version 23.1.6" on the next line, so the tidy gate logged
@@ -85,14 +91,16 @@ def _version(exe):
     a version-shaped number, and say so when none does rather than returning a plausible
     banner.
     """
-    out = subprocess.run([exe, '--version'], capture_output=True, text=True)
-    lines = [l.strip() for l in (out.stdout or out.stderr).splitlines() if l.strip()]
-    if not lines:
-        return 'unknown'
-    for line in lines:
-        if _VERSION_LIKE.search(line):
-            return line
-    return f'{lines[0]} (no version number in the output)'
+    banner = ''
+    for form in _VERSION_FORMS:
+        out = subprocess.run([exe, form], capture_output=True, text=True)
+        lines = [l.strip() for l in (out.stdout or out.stderr).splitlines() if l.strip()]
+        for line in lines:
+            if _VERSION_LIKE.search(line):
+                return line
+        if not banner and lines:
+            banner = lines[0]
+    return f'{banner} (no version number in the output)' if banner else 'unknown'
 
 
 def _gated_files(explicit, dirs):

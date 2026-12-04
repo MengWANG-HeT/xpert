@@ -92,7 +92,7 @@ def _read(root: pathlib.Path, rel: str) -> tuple[str | None, str | None]:
         return None, f"{rel} cannot be read: {exc}"
 
 
-def _version_output(root: pathlib.Path, tool: dict) -> str | None:
+def _version_output(root: pathlib.Path, tool: dict, which=shutil.which) -> str | None:
     """The whole `<tool> <version_arg>` output, or None when the tool is not on PATH.
 
     The whole output, not its first line. `clang-tidy --version` opens with
@@ -100,7 +100,7 @@ def _version_output(root: pathlib.Path, tool: dict) -> str | None:
     first-line comparison would have called a correctly pinned machine broken -- the one
     failure mode a version gate must not have.
     """
-    exe = shutil.which(str(tool.get("id") or ""))
+    exe = which(str(tool.get("id") or ""))
     if not exe:
         return None
     arg = str(tool.get("version_arg") or "--version")
@@ -170,7 +170,7 @@ def _config_scalars(root: pathlib.Path, rel: str, key: str) -> list[tuple[int, s
     return values
 
 
-def check(root: pathlib.Path, notes: dict | None = None) -> list[str]:
+def check(root: pathlib.Path, notes: dict | None = None, which=shutil.which) -> list[str]:
     """Every static rule's findings.
 
     `notes` is an optional out-parameter for counts that are not findings: T7 compares two
@@ -271,7 +271,7 @@ def check(root: pathlib.Path, notes: dict | None = None) -> list[str]:
                 )
 
     # T7: the printed line must be the compared version.
-    printed_failures, printed_compared, printed_absent = printer_failures(root, doc)
+    printed_failures, printed_compared, printed_absent = printer_failures(root, doc, which=which)
     failures.extend(printed_failures)
     if notes is not None:
         notes["t7_compared"] = printed_compared
@@ -362,7 +362,8 @@ def printer_failures(
     return failures, compared, not_compared
 
 
-def compare(root: pathlib.Path, doc: dict) -> tuple[list[str], list[str], list[str], list[str]]:
+def compare(root: pathlib.Path, doc: dict,
+            which=shutil.which) -> tuple[list[str], list[str], list[str], list[str]]:
     """(mismatches, compared ids, not-on-PATH ids, not-comparable ids)."""
     mismatches, compared, absent, skipped = [], [], [], []
     for tool in doc.get("tools") or []:
@@ -376,7 +377,7 @@ def compare(root: pathlib.Path, doc: dict) -> tuple[list[str], list[str], list[s
         if str(tool.get("compare") or "path") == "none":
             skipped.append(tid)
             continue
-        output = _version_output(root, tool)
+        output = _version_output(root, tool, which=which)
         if output is None:
             absent.append(tid)
             continue
@@ -497,7 +498,11 @@ def _expect(name: str, marker: str, builder) -> bool:
     tmp = pathlib.Path(__import__("tempfile").mkdtemp(prefix="toolver-"))
     try:
         builder(tmp)
-        failures = check(tmp)
+        # Nothing is on PATH inside a fixture. The first version let `check` ask the host, and
+        # the `green fixture passes` case began failing the moment gitleaks was installed here:
+        # a fixture whose verdict depends on which tools the machine happens to have is not a
+        # fixture, it is a report about the machine (I42).
+        failures = check(tmp, which=lambda _: None)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     hit = any(marker in f for f in failures) if marker else not failures
@@ -513,7 +518,7 @@ def _with(**patch):
     return lambda t: _fixture(t, doc=_data(**{k: v for k, v in patch.items()}))
 
 
-def _expect_matching() -> int:
+def _expect_matching() -> tuple[int, int]:
     """T4's matcher: the version may be on any line, and must match as a whole version."""
     cases = [
         ("a version on the second line still matches", "LLVM (http://llvm.org/):\n  LLVM version 23.1.6", "23.1.6", True),
@@ -528,7 +533,7 @@ def _expect_matching() -> int:
         if not hit:
             print(f"        expected {expected}, got {got} for {output!r} vs {pin!r}")
         ok += hit
-    return ok
+    return ok, len(cases)
 
 
 PRINTER_BUGGY = """import subprocess
@@ -541,6 +546,31 @@ def _version(exe):
 """
 
 PRINTER_FIXED = """import re
+import subprocess
+
+VERSION_LIKE = re.compile(r'\\d+\\.\\d+')
+FORMS = ('--version', 'version')
+
+
+def _version(exe):
+    banner = ''
+    for form in FORMS:
+        out = subprocess.run([exe, form], capture_output=True, text=True)
+        lines = [l.strip() for l in (out.stdout or out.stderr).splitlines() if l.strip()]
+        for line in lines:
+            if VERSION_LIKE.search(line):
+                return line
+        if not banner and lines:
+            banner = lines[0]
+    return banner + ' (no version number in the output)' if banner else 'unknown'
+"""
+
+# The other half of the same question: `--version` is a convention, not a law, and a tool that
+# answers a subcommand replies to the flag form with an error. Asking one way while the
+# inventory declares the other is how gitleaks reported "no version number in the output"
+# locally the moment it was installed -- the message described a titleless banner when the
+# truth was that nobody had asked the question the tool answers (I42).
+PRINTER_FLAG_ONLY = """import re
 import subprocess
 
 VERSION_LIKE = re.compile(r'\\d+\\.\\d+')
@@ -565,7 +595,7 @@ DEBIAN_ONE_LINE = "Ubuntu LLVM version 23.1.6\n"
 BANNER_ONLY = "LLVM (http://llvm.org/):\n"
 
 
-def _expect_printer() -> int:
+def _expect_printer() -> tuple[int, int]:
     """T7's fixtures: a fake binary, a printer, and what the printed line may claim."""
     import tempfile
 
@@ -580,6 +610,14 @@ def _expect_printer() -> int:
          "does not state the pin", PRINTER_FIXED, BANNER_ONLY, [23, 1, 6]),
         ("T7 a missing printer fails",
          "no callable `_version`", None, LLVM_MULTILINE, [23, 1, 6]),
+        # gitleaks is the tool that made this necessary: `tools.json` says its version comes
+        # from the `version` subcommand, `gates.py` asked `--version`, and the disagreement was
+        # invisible while the binary was absent.
+        ("T7 a subcommand-style tool is read by asking that subcommand",
+         "", PRINTER_FIXED, ("unknown flag: --version\n", "8.18.4\n"), [8, 18, 4]),
+        ("T7 asking only the flag form cannot see a subcommand-style tool",
+         "does not state the pin", PRINTER_FLAG_ONLY, ("unknown flag: --version\n", "8.18.4\n"),
+         [8, 18, 4]),
     ]
     ok = 0
     for name, marker, printer, output, pin_parts in cases:
@@ -588,7 +626,20 @@ def _expect_printer() -> int:
             (tmp / "gates.py").write_text(printer if printer is not None else "x = 1\n",
                                           encoding="utf-8")
             exe = tmp / "fake-tool"
-            exe.write_text(f"#!/bin/sh\ncat <<'EOF'\n{output}EOF\n", encoding="utf-8")
+            if isinstance(output, tuple):
+                # A tool that answers a subcommand and rejects the flag. Two different strings
+                # for two different questions, because a fake that printed the same thing for
+                # both could not tell the two printers apart.
+                flag_output, sub_output = output
+                exe.write_text(
+                    "#!/bin/sh\n"
+                    'case "$1" in\n'
+                    f"  --version) cat <<'EOF'\n{flag_output}EOF\n  ;;\n"
+                    f"  *) cat <<'EOF'\n{sub_output}EOF\n  ;;\n"
+                    "esac\n",
+                    encoding="utf-8")
+            else:
+                exe.write_text(f"#!/bin/sh\ncat <<'EOF'\n{output}EOF\n", encoding="utf-8")
             exe.chmod(0o755)
             doc = {
                 "invoker": {"file": "gates.py"},
@@ -605,10 +656,15 @@ def _expect_printer() -> int:
             for f in failures:
                 print(f"        got: {f}")
         ok += hit
-    return ok + _expect_t7_tally() + _expect_t7_notes()
+    tally_pass, tally_total = _expect_t7_tally()
+    notes_pass, notes_total = _expect_t7_notes()
+    return (
+        ok + tally_pass + notes_pass,
+        len(cases) + tally_total + notes_total,
+    )
 
 
-def _expect_t7_notes() -> int:
+def _expect_t7_notes() -> tuple[int, int]:
     """The wiring: `check()` must hand its tally to whoever reports.
 
     The rule was right and its count was computed -- and then thrown away, so the log of a
@@ -656,10 +712,10 @@ def _expect_t7_notes() -> int:
         if not hit:
             print(f"        got notes = {notes}")
         ok += hit
-    return ok
+    return ok, len(checks)
 
 
-def _expect_t7_tally() -> int:
+def _expect_t7_tally() -> tuple[int, int]:
     """The count must be reported, and must be the truth (I27).
 
     A gate that compares 1 of 4 tools and prints nothing about it is indistinguishable from
@@ -710,7 +766,7 @@ def _expect_t7_tally() -> int:
             print(f"        expected compared/absent {want} with no failure and no {excluded}, "
                   f"got {got} / {failures} / leaked {leaked}")
         ok += hit
-    return ok
+    return ok, len(cases)
 
 
 def selftest() -> int:
@@ -799,9 +855,14 @@ def selftest() -> int:
         ),
     ]
     passed = sum(1 for name, marker, build in cases if _expect(name, marker, build))
-    passed += _expect_matching()
-    passed += _expect_printer()
-    total = len(cases) + 3 + 5 + 3 + 3
+    total = len(cases)
+    # Each helper reports its own size. A hand-added total was correct until a fixture was
+    # appended to one of them, at which point the line read `30/28` -- a count that cannot be
+    # true, which is worse than no count at all.
+    for helper in (_expect_matching, _expect_printer):
+        helper_pass, helper_total = helper()
+        passed += helper_pass
+        total += helper_total
     print(f"  {passed}/{total} fixtures behaved")
     return 0 if passed == total else 1
 
