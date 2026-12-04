@@ -664,6 +664,49 @@ def _expect_printer() -> tuple[int, int]:
     )
 
 
+def _expect_summary() -> tuple[int, int]:
+    """The line a reader takes as "were the pins checked here?".
+
+    The defect it holds shut: the summary read `5 pinned, 5 compared` on a machine where
+    gitleaks had not been compared, because the unpinned git and python3 were counted into
+    `compared`. Two adjacent fives answer the question with the wrong number (I43). The
+    fixture states the case the CI log actually showed, not a tidier one.
+    """
+    doc = {
+        "tools": [
+            {"id": "a", "pin": "1.0"},
+            {"id": "b", "pin": "2.0"},
+            {"id": "git", "pin": None},
+            {"id": "python3", "pin": None},
+        ]
+    }
+    cases = [
+        (
+            "the pinned compared count excludes unpinned tools",
+            summary_line(doc, ["a", "git", "python3"], ["b"], []) ==
+            "[toolver] ok 2 pinned: 1 compared on this machine, 1 absent (b); 2 unpinned",
+        ),
+        (
+            "an absent pin is named rather than folded into a total",
+            "absent (b)" in summary_line(doc, ["a"], ["b"], []),
+        ),
+        (
+            "not-comparable pins are named too",
+            "not comparable (c)" in summary_line(doc, ["a"], [], ["c"]),
+        ),
+        (
+            "a machine with nothing installed says zero rather than a plausible number",
+            summary_line({"tools": [{"id": "a", "pin": "1.0"}]}, [], ["a"], []).startswith(
+                "[toolver] ok 1 pinned: 0 compared"),
+        ),
+    ]
+    ok = 0
+    for name, hit in cases:
+        print(f"  [{'ok' if hit else 'MISSED'}] {name}")
+        ok += hit
+    return ok, len(cases)
+
+
 def _expect_t7_notes() -> tuple[int, int]:
     """The wiring: `check()` must hand its tally to whoever reports.
 
@@ -859,12 +902,39 @@ def selftest() -> int:
     # Each helper reports its own size. A hand-added total was correct until a fixture was
     # appended to one of them, at which point the line read `30/28` -- a count that cannot be
     # true, which is worse than no count at all.
-    for helper in (_expect_matching, _expect_printer):
+    for helper in (_expect_matching, _expect_printer, _expect_summary):
         helper_pass, helper_total = helper()
         passed += helper_pass
         total += helper_total
     print(f"  {passed}/{total} fixtures behaved")
     return 0 if passed == total else 1
+
+
+def summary_line(doc: dict, compared: list[str], absent: list[str],
+                 skipped: list[str]) -> str:
+    """The one line a reader takes as "were the pins checked here?".
+
+    It used to read `5 pinned, 5 compared`, where the five compared included the *unpinned*
+    git and python3 while gitleaks had not been compared at all. Two adjacent fives read as
+    "every pin was checked", which is the only thing this line exists to say accurately.
+    A pinned tool that is absent is a gap in the pin's evidence, so it is named as one
+    instead of being folded into a total that looks complete (I43).
+    """
+    tools = doc.get("tools") or []
+    pinned = [t for t in tools if t.get("pin") is not None]
+    unpinned = [t for t in tools if t.get("pin") is None]
+    pinned_ids = {str(t.get("id")) for t in pinned}
+    pinned_compared = [tid for tid in compared if tid in pinned_ids]
+    pinned_absent = [tid for tid in absent if tid in pinned_ids]
+    gap = ""
+    if pinned_absent:
+        gap += f", {len(pinned_absent)} absent ({', '.join(pinned_absent)})"
+    if skipped:
+        gap += f", {len(skipped)} not comparable ({', '.join(skipped)})"
+    return (
+        f"[toolver] ok {len(pinned)} pinned: {len(pinned_compared)} compared on this machine"
+        f"{gap}; {len(unpinned)} unpinned"
+    )
 
 
 def main() -> int:
@@ -887,9 +957,8 @@ def main() -> int:
             print(f"  - {f}")
         return 1
 
-    pinned = [t for t in (doc or {}).get("tools") or [] if t.get("pin") is not None]
     unpinned = [t for t in (doc or {}).get("tools") or [] if t.get("pin") is None]
-    print(f"[toolver] ok {len(pinned)} pinned, {len(compared)} compared on this machine")
+    print(summary_line(doc or {}, compared, absent, skipped))
     # T7's own tally, printed whether or not it is interesting. The rule compares two things
     # -- the tool's own output and the line the gate prints from it -- and a tool that is not
     # installed here gets neither. Saying "printed 1 of 3" is the difference between a check
