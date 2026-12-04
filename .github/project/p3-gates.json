@@ -37,7 +37,8 @@
     "interface": "I15: 'dual engines, one interface' was stated on the front page and implemented by neither pack; Q6 of the contract requires the split to be declared in data and the prose to follow the data",
     "neutral": "I16 current tree -- .github/workflows/hetai-package-matrix.yml:27 hardcodes the upstream author's home directory; the template's neutral gate scans only three paths so it cannot see workflows, and infinfer fixed the same line in b2c7d58f7",
     "scaffold": "I16 companion -- the template's scaffold_check cannot accept a tolerated fork (compare_tree result is never subtracted), which is why the upstream home-directory leak could not be fixed in place; this gate owns the contract instead, and infinfer replaced the same checker at b2c7d58f7 for the same reason",
-    "heap": "I40 2026-12-04 386bc7c -- README.md:23 and rule.hpp:4 both say the rule engine is 零堆 and deterministic; no gate mentioned an allocator and claim-basis had no entry, so the claim was unbacked. Measured on the tree the day it was written: nm -uC on a rule-only TU reports 8 undefined symbols, none of them an allocator, and repeated evaluate() is byte-identical -- the property was true and nothing said so"
+    "heap": "I40 2026-12-04 386bc7c -- README.md:23 and rule.hpp:4 both say the rule engine is 零堆 and deterministic; no gate mentioned an allocator and claim-basis had no entry, so the claim was unbacked. Measured on the tree the day it was written: nm -uC on a rule-only TU reports 8 undefined symbols, none of them an allocator, and repeated evaluate() is byte-identical -- the property was true and nothing said so",
+    "provenance": "G11/G14/G16 -- three ledger rows, one defect: conformance.hpp asks whether claims[].artifact, claims[].falsifier and sources[].id are non-empty and stops there. docs/compliance.py --check printed 'release-level check OK' after looking only for the literal strings 'claims:' and 'sources:' in each mirror file, so an empty artifact was invisible on the online path as well; the C++ check that does look runs in the Tests job, which needs :beer: in the commit message, so an ordinary push never ran it. I13 is what that costs: 'rule parity 5000 committed cases, 0 mismatches' over a CSV whose row count nothing compared to 5000 -- it holds 5000 today, by luck, and a stale coverage report still in this tree shows the same line once written '>= 61172'"
   },
   "plan_targets": [
     "G0",
@@ -191,6 +192,13 @@
       "status": "covered",
       "by": "budget_gate.py:V1-V7",
       "what": "a target and a measurement are different facts, and must look different. `100 us per decision` and `16 KiB static RAM` are acceptance limits from the plan; nobody has measured either, and the risk is not that the numbers are wrong but that they are quotable -- one column turns 'must fit in 100 us' into 'runs in 100 us' in two hops. So the table keeps them apart by construction: `target` is what the design may spend, `measured` stays null and `evidence` stays `none` until a board reports. Each line is pinned to three independent things, because a table pinned to one agrees only with itself -- V4 requires `target_from` to resolve to a file that still contains the anchor, V5 requires the instrument to be a heavy check already declared in toolchains.json and of kind `hardware` when a reading exists, and V7 requires either a test that would fail on an overrun or an exit. V2 refuses a measured value without its board, commit and workload, because a number that does not say what produced it is not reproducible; V3 refuses evidence=none without a reason, because not having measured is a claim that can be wrong; and V6 is the rule the file exists for: a document that states an unmeasured budget number may not dress it in a measurement verb, and must call it a limit. The run prints how many lines nothing enforces, which is 3 of 3 today -- the honest state, and a silent run would read as coverage"
+    },
+    {
+      "id": "provenance",
+      "from": "project",
+      "status": "covered",
+      "by": "provenance_gate.py:P1-P5",
+      "what": "a pointer in a manifest has to point at something that carries it. The conformance framework checks that claims[].artifact, claims[].falsifier and sources[].id are non-empty; G11 was that it never asks whether the artifact exists, G16 that it never asks whether a source reference resolves, and G14 that the mirror and the code could disagree while every check stayed green. The online path was thinner still: compliance.py --check printed OK after looking only for the section headings, and the C++ check runs in a job that needs :beer: to start. So the gate reads the mirror -- the generated export of every PackManifest -- and asks what emptiness cannot. P1: every claim is filled in and its artifact resolves to a real path inside the repository. P2: the artifact is read -- a compiled test glob matches it, or a file under test_package/, src/ or include/ names it and is not the manifest that declares the claim, because a citation the build never touches supports nothing. P3: a count stated in the claim text is the artifact's own size, which is I13 exactly -- the sentence 'rule parity 5000 committed cases' sat over a CSV nothing had counted, and a stale coverage report shows the same line once written '>= 61172'. P4: a source is provenance, not a bibliography -- type and confidence come from declared vocabularies, and a vendor_manual/standard_summary/paper/dataset carries url, accessed_on, license_note and used_for; model_knowledge is the one type with no address by nature, and the gate prints how many sources rest on it rather than passing over them. P5: the mirror is an export, not a second opinion -- one header pinned by provenance.json holds every claim, artifact and falsifier of a pack verbatim, so a hand-edited mirror is red. Red proof on the real tree: pointing an artifact at a file that is not there reddened P1, at a file nobody reads reddened P2, changing 5000 to 61172 reddened P3, declaring a source as vendor_manual reddened P4 for url/accessed_on/license_note/used_for, and editing the mirror's claim text reddened P5; restoring the data made it green. P2 and P3 abstain where they cannot judge and the summary prints the abstention count, since '4 claims checked' and '4 claims, 3 of which there was nothing to check' are different statements. P2's first run also taught it where a reader may live: `test_package/build/.../DependInfo.cmake` counted as a reader of a compiled test, which is a fact about this machine rather than about the repository -- those files exist where someone ran cmake and nowhere else, and the checked-in coverage HTML under `test_package/test/export` is tracked and still not a reader. `reader_skip_dirs` is declared in the data and a fixture pins it, because a rule that answers differently depending on who built what is the same false green in a new coat"
     }
   ],
   "plan_coverage": {
@@ -245,8 +253,8 @@
       "why": "placeholder scan plus every exemption carries id+why+exit"
     },
     "G11": {
-      "owner": "claim",
-      "why": "each claim carries a level, an artifact and a falsifier"
+      "owner": "provenance",
+      "why": "each mirrored manifest claim is filled in and its artifact resolves to a real path inside the repository (P1); claim_gate C7 still owns the pointer from a manifest claim to its claim-basis entry"
     },
     "G12": {
       "owner": "template",
@@ -257,16 +265,16 @@
       "why": "compliance pages are generated; missing mirror fails the release check"
     },
     "G14": {
-      "owner": "claim",
-      "why": "PackManifest claims must resolve to an artifact"
+      "owner": "provenance",
+      "why": "the mirror must be the export of one manifest(): every claim text, artifact and falsifier of a pack appears verbatim in a single header pinned by provenance.json, so a hand-edited mirror is red (P5)"
     },
     "G15": {
       "owner": "domain",
       "why": "domain list is single-sourced from RulePackList/BayesPackList"
     },
     "G16": {
-      "owner": "claim",
-      "why": "every rule carries a source or an assumption"
+      "owner": "provenance",
+      "why": "every source reference resolves: type and confidence in the declared vocabularies, and url/accessed_on/license_note/used_for required unless the type is model_knowledge, which the gate reports as a count (P4)"
     },
     "G17": {
       "owner": "interface",

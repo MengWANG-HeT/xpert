@@ -21,10 +21,16 @@ plus the eight-industry registry fixed in plan §7.5.3:
   docs/sphinx/source/_data/compliance/provenance.json    # sha256 of the headers it came from
 
 The manifest side is extracted by compiling and running docs/dump_manifest.cpp next to this file
-(header-only inputs, no Bayesian link). `--check` runs the release-level gate: the
-workspace mirror exists, all eight industries are present, every claim has an
-artifact+falsifier, every source has src/assumption, and no blacklisted phrase
-(over-claim) appears in the docs.
+(header-only inputs, no Bayesian link). `--check` is the generator's own precondition: the mirror
+exists, all eight industries are present, every pack file has a `claims:` and a `sources:` section,
+each pinned header still hashes to what is recorded, and no blacklisted phrase (over-claim) appears
+in the docs.
+
+What this file does **not** do, and used to claim in this paragraph: parse the entries. It looked
+for the section headings, so a claim with an empty artifact satisfied it, and the sentence above
+said otherwise until G11/G16 were closed. Whether a claim's artifact resolves, is read, and carries
+the number the claim states is `../provenance_gate.py` (P1-P5) — the gate with fixtures, which is
+where a rule that must be able to fail belongs.
 
 Usage:
   python3 .github/project/docs/compliance.py            # generate and commit the mirror

@@ -1,0 +1,101 @@
+{
+  "_comment": [
+    "G11, G14 and G16 are three ledger rows describing one defect: the conformance framework",
+    "asks whether `claims[].artifact`, `claims[].falsifier` and `sources[].id` are non-empty,",
+    "and stops there. `compliance.py --check` claimed to check even that and never parsed an",
+    "entry, while the C++ check runs only in the Tests job, which needs `:beer:` in the commit",
+    "message. So this file names what a pointer has to satisfy to be a pointer, and",
+    "provenance_gate.py enforces it on every push.",
+    "",
+    "`mirror` is the generated per-pack export of PackManifest() -- the same data claim_gate C7",
+    "reads and docsourse D4 pins. It is the single source (code) with one hop in between, which",
+    "is why P5 exists: without it, editing the mirror by hand would edit the manifest.",
+    "",
+    "`header_pins` is `docs/sphinx/source/_data/compliance/provenance.json` -- the sha256 map",
+    "the generator writes over the headers the mirror came from. P5 reads only its key set (do",
+    "the hashes still match is D3's job), because the question here is different: is every",
+    "string in the mirror *derivable* from a header, or did someone type it.",
+    "",
+    "`reader_roots` is where a reader can live. Not `docs/` and not `.github/project/`: a claim",
+    "restated in prose or listed in another gate's config is not evidence that anything reads",
+    "the artifact. `compiled_globs` is the arm that keeps a test artifact honest without a",
+    "reader -- a file the build compiles is read by definition, and claim_gate C6 uses the same",
+    "glob for the same reason.",
+    "",
+    "Rule ids are P1-P5. Exit: 0 clean, 1 findings, 2 cannot run (config absent or unparseable).",
+    "`reader_skip_dirs` is what keeps P2 hermetic. The first run counted `test_package/build/.../DependInfo.cmake` as a reader of a compiled test -- real files on the machine, absent from a clean clone, so the same tree would answer differently depending on who had run cmake where. `export` is the checked-in coverage HTML: tracked, and still not a reader. Build output describes what a build did, never what the repository claims."
+  ],
+  "schema": 1,
+  "mirror": "docs/sphinx/source/_data/compliance/packs",
+  "header_pins": "docs/sphinx/source/_data/compliance/provenance.json",
+  "reader_roots": [
+    "test_package",
+    "src",
+    "include"
+  ],
+  "reader_suffixes": [
+    ".c",
+    ".cc",
+    ".cmake",
+    ".cpp",
+    ".h",
+    ".hpp",
+    ".md",
+    ".py",
+    ".sh",
+    ".txt",
+    ".yml",
+    ".yaml"
+  ],
+  "reader_skip_dirs": [
+    "build",
+    "export",
+    "dist",
+    "out",
+    "__pycache__",
+    "node_modules",
+    ".git"
+  ],
+  "compiled_globs": [
+    "test_package/test/unit/*.cpp"
+  ],
+  "count": {
+    "nouns_en": [
+      "cases",
+      "samples",
+      "rows",
+      "records"
+    ],
+    "nouns_cjk": [
+      "条",
+      "例"
+    ],
+    "header_rows": {
+      ".csv": 1,
+      ".tsv": 1
+    },
+    "why": "I13 is the shape: `rule parity 5000 committed cases, 0 mismatches` over a CSV whose row count nothing had ever compared to 5000. It held 5000 by luck, and a stale coverage report still in the tree shows the same line once written `>= 61172`. The vocabulary is deliberately narrow -- a number next to one of these nouns is a count somebody will quote, and any count in the claim text must be the artifact's own size or the claim is a rumour. A claim with no such noun abstains and is counted, because inventing a count to check would be worse."
+  },
+  "sources": {
+    "type": [
+      "vendor_manual",
+      "standard_summary",
+      "paper",
+      "dataset",
+      "model_knowledge"
+    ],
+    "confidence": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "reachable_required": [
+      "url",
+      "accessed_on",
+      "license_note",
+      "used_for"
+    ],
+    "self_evident": "model_knowledge",
+    "why": "A source that is `vendor_manual`, `standard_summary`, `paper` or `dataset` is a document someone else wrote and this repository cites: without url, access date, licence and what it was used for it is a bibliographic gesture, and neither a reader nor a lawyer can go and check it. `model_knowledge` is the one type that has no address by nature -- it says the knowledge came from the model, which is a weaker claim and is printed as one rather than hidden: the gate reports how many sources rest on it alone."
+  }
+}
