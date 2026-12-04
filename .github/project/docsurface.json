@@ -46,5 +46,16 @@
   "conf": "docs/sphinx/source/conf.py",
   "directive_packs": {
     "domain-banner": "packs"
-  }
+  },
+  "calibration": [
+    {
+      "library": "docutils",
+      "version": "0.20.1",
+      "used_by": [
+        "D10"
+      ],
+      "installer": ".github/workflows/docs-build.yml",
+      "why": "D10's boundary set is measured behaviour, not a specification: on 0.20.1 `**x**（` warns 'start-string without end-string' and on 0.21 it is accepted, so the rule is correct only on the version the build renders with. That version was not requested anywhere -- it arrived because pip backtracked sphinx 7.4.7's `docutils<0.22` against another package, and a first attempt to write the rule from a 0.23 probe produced a gate that was green while the build warned four times (I36). Pinning it here makes the choice explicit and turns a silent behaviour change into a failed install."
+    }
+  ]
 }

@@ -19,7 +19,7 @@
   ],
   "schema": 1,
   "scaffold": "0.3.11",
-  "tolerance_budget": 7,
+  "tolerance_budget": 8,
   "owned_dirs": [
     "include/",
     "src/",
@@ -153,6 +153,12 @@
       "patch": ".github/project/patches/misc-gates-version-line.patch",
       "why": "`_version()` returned `lines[0]`, so the version printed in the log was the first line of the tool's output. `clang-tidy --version` opens with 'LLVM (http://llvm.org/):' and states the version on the next line, so the tidy gate logged `tidy: 5 target(s), LLVM (http://llvm.org/):` -- a banner in the one field a reader consults to confirm which binary ran, next to a format gate that printed its version correctly (I26). Measured with the pinned 23.1.6 wheel: old code returned 'LLVM (http://llvm.org/):', new code returns 'LLVM version 23.1.6'; clang-format's single line was unaffected, and Debian's clang-tidy 21.1.8 also prints one line, so the shape is not the binary's identity. The fork returns the first line that carries a version-shaped number and says so when no line does, instead of returning a plausible banner",
       "exit": "when the template selects the version line itself, at which point the patch reverses to the pin and S2 refuses the stale entry"
+    },
+    {
+      "path": ".github/workflows/docs-build.yml",
+      "patch": ".github/project/patches/docutils-pin.patch",
+      "why": "the docs toolchain pins sphinx, sphinx-intl, sphinx-rtd-theme and numpy but not docutils, and docutils is the library whose parsing behaviour D10 encodes. The build was rendering with 0.20.1 only because pip backtracked sphinx 7.4.7's `docutils<0.22` range against another requirement; 0.21 satisfies the same range and accepts `**x**（`, which 0.20.1 rejects. D10's first version was written from a 0.23 probe and was green while the build warned four times (I36), so leaving the version emergent means the rule can silently become wrong again the next time a dependency moves. Pinning the version the rule was measured on turns that into a failed install instead of a wrong gate",
+      "exit": "when the template names docutils itself, or when docsufrace stops encoding docutils behaviour, at which point the pin reverses and S2 refuses the stale entry"
     }
   ]
 }

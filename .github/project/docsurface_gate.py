@@ -37,6 +37,18 @@ absence a defect rather than an environment difference:
       rule landed: 14 of 19 catalogs were complete, `framework/glossary` was at 39% and
       `compliance/third-party` at 57%, and `compliance/index` at 0% (I35)
 
+  D12 a rule that encodes a library's behaviour declares the version it measured, and the
+      installer pins exactly that version. D10's boundary set is *measured* behaviour, not a
+      specification -- docutils 0.20.1 rejects `**x**（` and 0.21 accepts it -- so the rule is
+      correct only on the version the build renders with. That version was not requested
+      anywhere: it arrived because pip backtracked sphinx 7.4.7's `docutils<0.22` against
+      another requirement, and 0.21 satisfies the same range. D10's first version was written
+      from a 0.23 probe and was green while the build warned four times (I36), which is what a
+      rule does when its ground truth floats. D12 requires the calibrated library to be pinned
+      by exact version on the install line of the workflow that builds the docs, and requires
+      the rule named in `used_by` to still exist -- a calibration that outlives its rule is a
+      note about code that is gone.
+
       Deliberately scoped to the catalogs, not to the .rst sources. In a .rst file `*` is
       also a bullet and a paragraph is spread over lines, so the same scan there reports
       eight fictions in this tree and none of them is a defect. The English sources build
@@ -132,12 +144,13 @@ def _po_entries(text: str) -> dict[str, str]:
 
 
 # docutils bounds an inline marker on the *outside* by punctuation, not by "not a word
-# character". The rule was measured, not assumed, and the version matters: sphinx 7.4.7
-# pins docutils < 0.22, so the build renders with 0.20.1 while a fresh `pip install docutils`
-# gives 0.21+, and 0.21 loosened this. The first version of D10 used `\w` as the test --
-# right for letters, wrong for the full-width `（` a Chinese sentence puts after a bold run,
-# which 0.20.1 rejects and 0.21 accepts. That rule passed the gate while the build warned
-# four times, which is why the rule is now derived from docutils itself.
+# character". The rule was measured, not assumed, and the version matters: the build renders
+# with 0.20.1, which the docs workflow now pins explicitly, while a fresh `pip install
+# docutils` gives 0.21+, and 0.21 loosened this. The first version of D10 used `\w` as the
+# test -- right for letters, wrong for the full-width `（` a Chinese sentence puts after a
+# bold run, which 0.20.1 rejects and 0.21 accepts. That rule passed the gate while the build
+# warned four times, which is why the rule is now derived from docutils itself AND D12
+# refuses to let the calibrated version float again.
 #
 # Both directions, verified character by character against 0.20.1 with zero mismatches:
 #   closing run: followed by whitespace, end of text, an ASCII character in `'")]}>-/:.,;!?\`,
@@ -224,6 +237,46 @@ def _translated_markup(root: pathlib.Path, doc: dict) -> list[str]:
         for index, (msgid, msgstr) in enumerate(entries.items()):
             rendered = msgstr if msgstr.strip() else msgid
             failures.extend(_inline_markup_problems(rendered, f"{rel} entry {index + 1}"))
+    return failures
+
+
+def _calibration(root: pathlib.Path, doc: dict) -> list[str]:
+    """D12: the version a rule was measured on is the version the build installs."""
+    entries = doc.get("calibration")
+    if not entries:
+        return []
+    failures: list[str] = []
+    source = pathlib.Path(__file__).read_text(encoding="utf-8")
+    for item in entries:
+        library = str(item.get("library") or "")
+        version = str(item.get("version") or "")
+        installer = str(item.get("installer") or "")
+        if not (library and version and installer):
+            failures.append(
+                f"D12 calibration entry {item!r} needs a library, a version and an installer"
+            )
+            continue
+        path = root / installer
+        try:
+            text = path.read_text(encoding="utf-8")
+        except OSError:
+            failures.append(f"D12 {installer} cannot be read, so nothing pins {library}")
+            continue
+        want = f"{library}=={version}"
+        if want not in text:
+            failures.append(
+                f"D12 {installer} does not install {want}. The rule was measured on "
+                f"{library} {version}; without the pin the build resolves whatever the range "
+                f"allows, and a rule is only right on the version it was measured against."
+            )
+        for rule in item.get("used_by") or []:
+            # The rule id must still appear as a failure prefix or in the docstring, or the
+            # calibration describes a rule somebody deleted.
+            if f'"{rule} ' not in source and re.search(rf"^  {rule} ", source, re.M) is None:
+                failures.append(
+                    f"D12 calibration names rule {rule!r}, which this gate no longer states. "
+                    f"Delete the entry so the declaration keeps meaning."
+                )
     return failures
 
 
@@ -604,6 +657,9 @@ def check(root: pathlib.Path) -> list[str]:
     # D11: a catalog with nothing in it is a placeholder, not a translation.
     failures.extend(_vacuous_catalogs(root, doc))
 
+    # D12: a rule that encodes a library's behaviour pins the version it measured.
+    failures.extend(_calibration(root, doc))
+
     # D8: a template is not a page. D9: a filled-in one names a real pack.
     failures.extend(_placeholder_pages(root, doc))
     failures.extend(_directive_packs(root, doc))
@@ -628,7 +684,8 @@ def _mirror_root():
 
 
 def _fixture(root: pathlib.Path, *, mirror=True, standards=None, packs=None, provenance=None,
-             extension=None, sources=("src.hpp",), sphinx_pages=None, exclude=None):
+             extension=None, sources=("src.hpp",), sphinx_pages=None, exclude=None,
+             calibration=None, installer=None):
     project = root / PROJECT
     project.mkdir(parents=True, exist_ok=True)
     (root / "src.hpp").write_text("// pack\n", encoding="utf-8")
@@ -676,6 +733,15 @@ def _fixture(root: pathlib.Path, *, mirror=True, standards=None, packs=None, pro
         "conf": "sphinx/conf.py",
         "directive_packs": {"domain-banner": "packs"},
     }, indent=2), encoding="utf-8")
+    if calibration is not None:
+        data = json.loads((project / DATA).read_text(encoding="utf-8"))
+        data["calibration"] = calibration
+        (project / DATA).write_text(json.dumps(data, indent=2), encoding="utf-8")
+        wf = root / ".github" / "workflows"
+        wf.mkdir(parents=True, exist_ok=True)
+        (wf / "docs.yml").write_text(
+            installer if installer is not None else "run: pip install docutils==0.20.1\n",
+            encoding="utf-8")
     return root
 
 
@@ -1066,6 +1132,61 @@ def selftest() -> int:
                 t,
                 po_body=HEADER
                 + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u636e**\u5148\u4e8e** x"\n',
+            ),
+        ),
+        (
+            "D12 a rule whose measured library is not pinned fails",
+            "does not install docutils==0.20.1",
+            lambda t: _fixture(
+                t,
+                calibration=[{"library": "docutils", "version": "0.20.1",
+                              "used_by": ["D10"], "installer": ".github/workflows/docs.yml"}],
+                installer="run: pip install docutils\n",
+            ),
+        ),
+        (
+            "D12 a pin at a different version fails",
+            "does not install docutils==0.20.1",
+            lambda t: _fixture(
+                t,
+                calibration=[{"library": "docutils", "version": "0.20.1",
+                              "used_by": ["D10"], "installer": ".github/workflows/docs.yml"}],
+                installer="run: pip install docutils==0.21\n",
+            ),
+        ),
+        (
+            "D12 a calibration naming a rule that is gone fails",
+            "which this gate no longer states",
+            lambda t: _fixture(
+                t,
+                calibration=[{"library": "docutils", "version": "0.20.1",
+                              "used_by": ["D99"], "installer": ".github/workflows/docs.yml"}],
+            ),
+        ),
+        (
+            "D12 an installer that cannot be read fails",
+            "cannot be read",
+            lambda t: _fixture(
+                t,
+                calibration=[{"library": "docutils", "version": "0.20.1",
+                              "used_by": ["D10"], "installer": ".github/workflows/gone.yml"}],
+            ),
+        ),
+        (
+            "D12 an incomplete entry fails",
+            "needs a library, a version and an installer",
+            lambda t: _fixture(
+                t,
+                calibration=[{"library": "docutils", "installer": ".github/workflows/docs.yml"}],
+            ),
+        ),
+        (
+            "D12 a matching pin passes",
+            "",
+            lambda t: _fixture(
+                t,
+                calibration=[{"library": "docutils", "version": "0.20.1",
+                              "used_by": ["D10"], "installer": ".github/workflows/docs.yml"}],
             ),
         ),
         (
