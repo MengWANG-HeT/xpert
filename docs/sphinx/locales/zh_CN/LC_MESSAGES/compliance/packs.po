@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 14:12+0800\n"
+"POT-Creation-Date: 2026-12-04 14:39+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/compliance/packs.rst:2 026e28a1caf64f398e3db03d87fc3a50
+#: ../../source/compliance/packs.rst:2 ee2d4f28b54648f3a9b4b7e4c0b55174
 msgid "Per-domain fidelity"
 msgstr "每域保真度"
 
-#: ../../source/compliance/packs.rst:4 f0756a7185ce4485938969630d570b0a
+#: ../../source/compliance/packs.rst:4 95a25d9c5500478e96f1ab000ab3ccf1
 msgid ""
 "Every domain pack declares its fidelity in code (``PackManifest``), and "
 "that declaration is the single source of truth for the compliance pages. "
@@ -41,54 +41,54 @@ msgstr ""
 "**入库**。镜像入库后，缺条目会使文档构建失败，而不再降级为提示；``.github/project/docsurface_gate.py`` "
 "会拒绝与来源脱节的镜像。"
 
-#: ../../source/compliance/packs.rst:13 5312f5f7fd7c4683b471f4ccd49ea7d4
+#: ../../source/compliance/packs.rst:13 dd665ad7eaa64eebbbc1ad7eef49adec
 msgid "Fidelity levels"
 msgstr "保真度级别"
 
-#: ../../source/compliance/packs.rst:19 3246cb3754154f13b60d6c8af313ec5d
+#: ../../source/compliance/packs.rst:19 eaffa7646a524172abb89e79a2681633
 msgid "Level"
 msgstr "级别"
 
-#: ../../source/compliance/packs.rst:20 0367d0d0fd0f4093911dd1ff1c4e07fe
+#: ../../source/compliance/packs.rst:20 98ab8048bf1242bb80ff7f6cba7851e0
 msgid "Applies to"
 msgstr "适用于"
 
-#: ../../source/compliance/packs.rst:21 823a5666e5b44b4b8a3bd4495169e67e
+#: ../../source/compliance/packs.rst:21 19d6ce1884fd4cbd817a09ce9cee4783
 msgid "Meaning and documentation posture"
 msgstr "含义与文档口径"
 
-#: ../../source/compliance/packs.rst:22 72e4452e7a1747f6a7c4de967ebfed03
+#: ../../source/compliance/packs.rst:22 5249429fbf5d45af9cb58038281b7827
 msgid "**F1 frozen**"
 msgstr "**F1 定稿**"
 
-#: ../../source/compliance/packs.rst:23 31ad011267b0418680a314bfe2c00d94
+#: ../../source/compliance/packs.rst:23 7c89d1b104334cc4afe2afba3b8af7f4
 msgid "washing machine (rule engine)"
 msgstr "洗衣机（规则引擎）"
 
-#: ../../source/compliance/packs.rst:24 b8143391158146d49809ad84338b2890
+#: ../../source/compliance/packs.rst:24 28a4abc0181645de8501415376bc7161
 msgid ""
 "a complete prior study exists and the rules *are* the spec; verified by "
 "Python parity; may give a parameter table and its basis"
 msgstr "已有完整前期研究，规则 *即* 规格；经 Python parity 验证；可给出参数表与依据"
 
-#: ../../source/compliance/packs.rst:26 bb05d3c984694388926dff998d8440cf
+#: ../../source/compliance/packs.rst:26 6e8523e63fb241f1a77b70bfc170fbf0
 msgid "**F2 skeleton**"
 msgstr "**F2 贯通**"
 
-#: ../../source/compliance/packs.rst:27 d066c92df50b433caddbfd53fe8052cc
+#: ../../source/compliance/packs.rst:27 7c6d8d674cb34f969b1e5af49c3b90ed
 #, fuzzy
 msgid ""
-"dishwasher, dryer, hvac mode, irrigation, refrigerator, water heater "
-"(rule + Bayesian schema)"
+"dishwasher, dryer, ev charging, hvac mode, irrigation, maintenance, "
+"refrigerator, triage, water heater (rule + Bayesian schema)"
 msgstr "洗碗机、烘干机、冰箱（规则 + 贝叶斯 schema）"
 
-#: ../../source/compliance/packs.rst:28 e73b64bd09124193af1ec30cb94676f9
+#: ../../source/compliance/packs.rst:28 5c4bf891d92044d1b2a298b7963e1a21
 msgid ""
 "runnable, explainable, extensible skeleton; **no accuracy claimed**, "
 "marked \"unverified\""
 msgstr "可运行、可解释、可扩展的骨架；**不声称精度**，标记为「未标定」"
 
-#: ../../source/compliance/packs.rst:31 8f4e29ad3df148d89b8ddcd6b04b7c14
+#: ../../source/compliance/packs.rst:31 4fcd677e73d3400191217d4bd231d1fe
 msgid ""
 "The washing-machine Bayesian pack is marked ``validity=Unverified``: it "
 "has verified that *implementation equals contract* (differential "
@@ -99,11 +99,11 @@ msgstr ""
 "洗衣机贝叶斯包标记为 ``validity=Unverified``：已验证 *实现等于契约* （差分等价 + 黄金样例），但未验证 "
 "*契约等于真实世界* （它用合成数据训练）。口径为「已验证正确性，未验证准确性」。"
 
-#: ../../source/compliance/packs.rst:37 d573344733db499e8311c17efb9c62af
+#: ../../source/compliance/packs.rst:37 782733a785034a3e86f83ce065d29c06
 msgid "Current packs"
 msgstr "当前域包"
 
-#: ../../source/compliance/packs.rst:41 b2d82da337dd45ababc46cb640ead682
+#: ../../source/compliance/packs.rst:41 dc9e25cf4c494ab49b9a6eb25c5b6491
 msgid ""
 "The eight-industry registry rendered from the same mirror is on "
 ":doc:`industries`."

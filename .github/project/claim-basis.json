@@ -858,6 +858,346 @@
         "anchor": "TEST(F2Batch2Bayes, EveryUniformPriorFallsBackToItsFirstCategory)"
       },
       "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
+    },
+    {
+      "id": "ev_charging_rule-class-a-intent",
+      "text": "the EV-charging packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "ev_charging_rule",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "intent only: no board ran this pack. It renders Declared, and C8 refuses Verified without a hardware instrument."
+    },
+    {
+      "id": "ev_charging_rule-skeleton",
+      "text": "the EV-charging rule pack is an F2 skeleton that passes its conformance checks",
+      "subject": {
+        "pack": "ev_charging_rule",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C7",
+      "test": {
+        "file": "test_package/test/unit/conformance_test.cpp",
+        "anchor": "TEST(Conformance, EveryRulePackConforms)"
+      },
+      "why": "the conformance sweep runs on the host; Skeleton is the declaration that the domain is wired, not calibrated"
+    },
+    {
+      "id": "ev_charging_bayes-class-a-intent",
+      "text": "the EV-charging packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "ev_charging_bayes",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "intent only: no board ran this pack. It renders Declared, and C8 refuses Verified without a hardware instrument."
+    },
+    {
+      "id": "ev_charging_bayes-skeleton",
+      "text": "the EV-charging Bayesian pack is an F2 skeleton that passes its conformance checks",
+      "subject": {
+        "pack": "ev_charging_bayes",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C7",
+      "test": {
+        "file": "test_package/test/unit/conformance_test.cpp",
+        "anchor": "TEST(Conformance, EveryBayesPackConforms)"
+      },
+      "why": "the conformance sweep runs on the host; Skeleton is the declaration that the domain is wired, not calibrated"
+    },
+    {
+      "id": "ev_charging_rule-conservative-fallback",
+      "text": "the EV-charging rule pack enforces its \"conservative fallback\" claim",
+      "subject": {
+        "pack": "ev_charging_rule",
+        "field": "claims",
+        "value": "conservative fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch3_test.cpp",
+        "anchor": "TEST(F2Batch3Ev, UnknownFallsBackToTrickle)"
+      },
+      "why": "the assertion sweeps every declared input combination, so a rule change that breaks the claim fails the test"
+    },
+    {
+      "id": "ev_charging_rule-no-fast-charging-above-the-daily-band",
+      "text": "the EV-charging rule pack enforces its \"no fast charging above the daily band\" claim",
+      "subject": {
+        "pack": "ev_charging_rule",
+        "field": "claims",
+        "value": "no fast charging above the daily band"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch3_test.cpp",
+        "anchor": "TEST(F2Batch3Ev, NeverFastChargesAboveTheDailyBand)"
+      },
+      "why": "the assertion sweeps every declared input combination, so a rule change that breaks the claim fails the test"
+    },
+    {
+      "id": "ev_charging_bayes-uniform-prior-fallback",
+      "text": "the EV-charging Bayesian pack falls back to its declared conservative category",
+      "subject": {
+        "pack": "ev_charging_bayes",
+        "field": "claims",
+        "value": "uniform prior fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch3_test.cpp",
+        "anchor": "TEST(F2Batch3, EveryUniformPriorFallsBackToItsFirstCategory)"
+      },
+      "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
+    },
+    {
+      "id": "maintenance_rule-class-a-intent",
+      "text": "the maintenance packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "maintenance_rule",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "intent only: no board ran this pack. It renders Declared, and C8 refuses Verified without a hardware instrument."
+    },
+    {
+      "id": "maintenance_rule-skeleton",
+      "text": "the maintenance rule pack is an F2 skeleton that passes its conformance checks",
+      "subject": {
+        "pack": "maintenance_rule",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C7",
+      "test": {
+        "file": "test_package/test/unit/conformance_test.cpp",
+        "anchor": "TEST(Conformance, EveryRulePackConforms)"
+      },
+      "why": "the conformance sweep runs on the host; Skeleton is the declaration that the domain is wired, not calibrated"
+    },
+    {
+      "id": "maintenance_bayes-class-a-intent",
+      "text": "the maintenance packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "maintenance_bayes",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "intent only: no board ran this pack. It renders Declared, and C8 refuses Verified without a hardware instrument."
+    },
+    {
+      "id": "maintenance_bayes-skeleton",
+      "text": "the maintenance Bayesian pack is an F2 skeleton that passes its conformance checks",
+      "subject": {
+        "pack": "maintenance_bayes",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C7",
+      "test": {
+        "file": "test_package/test/unit/conformance_test.cpp",
+        "anchor": "TEST(Conformance, EveryBayesPackConforms)"
+      },
+      "why": "the conformance sweep runs on the host; Skeleton is the declaration that the domain is wired, not calibrated"
+    },
+    {
+      "id": "maintenance_rule-conservative-fallback",
+      "text": "the maintenance rule pack enforces its \"conservative fallback\" claim",
+      "subject": {
+        "pack": "maintenance_rule",
+        "field": "claims",
+        "value": "conservative fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch3_test.cpp",
+        "anchor": "TEST(F2Batch3Maintenance, UnknownFallsBackToImmediate)"
+      },
+      "why": "the assertion sweeps every declared input combination, so a rule change that breaks the claim fails the test"
+    },
+    {
+      "id": "maintenance_rule-same-condition-different-consequence",
+      "text": "the maintenance rule pack enforces its \"same condition, different consequence\" claim",
+      "subject": {
+        "pack": "maintenance_rule",
+        "field": "claims",
+        "value": "same condition, different consequence"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch3_test.cpp",
+        "anchor": "TEST(F2Batch3Maintenance, SameConditionDifferentConsequence)"
+      },
+      "why": "the assertion sweeps every declared input combination, so a rule change that breaks the claim fails the test"
+    },
+    {
+      "id": "maintenance_bayes-uniform-prior-fallback",
+      "text": "the maintenance Bayesian pack falls back to its declared conservative category",
+      "subject": {
+        "pack": "maintenance_bayes",
+        "field": "claims",
+        "value": "uniform prior fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch3_test.cpp",
+        "anchor": "TEST(F2Batch3, EveryUniformPriorFallsBackToItsFirstCategory)"
+      },
+      "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
+    },
+    {
+      "id": "triage_rule-class-a-intent",
+      "text": "the work-item triage packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "triage_rule",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "intent only: no board ran this pack. It renders Declared, and C8 refuses Verified without a hardware instrument."
+    },
+    {
+      "id": "triage_rule-skeleton",
+      "text": "the work-item triage rule pack is an F2 skeleton that passes its conformance checks",
+      "subject": {
+        "pack": "triage_rule",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C7",
+      "test": {
+        "file": "test_package/test/unit/conformance_test.cpp",
+        "anchor": "TEST(Conformance, EveryRulePackConforms)"
+      },
+      "why": "the conformance sweep runs on the host; Skeleton is the declaration that the domain is wired, not calibrated"
+    },
+    {
+      "id": "triage_bayes-class-a-intent",
+      "text": "the work-item triage packs are intended for a Class A appliance safety context",
+      "subject": {
+        "pack": "triage_bayes",
+        "field": "safety_class",
+        "value": "ClassA"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "intent only: no board ran this pack. It renders Declared, and C8 refuses Verified without a hardware instrument."
+    },
+    {
+      "id": "triage_bayes-skeleton",
+      "text": "the work-item triage Bayesian pack is an F2 skeleton that passes its conformance checks",
+      "subject": {
+        "pack": "triage_bayes",
+        "field": "fidelity",
+        "value": "Skeleton"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C7",
+      "test": {
+        "file": "test_package/test/unit/conformance_test.cpp",
+        "anchor": "TEST(Conformance, EveryBayesPackConforms)"
+      },
+      "why": "the conformance sweep runs on the host; Skeleton is the declaration that the domain is wired, not calibrated"
+    },
+    {
+      "id": "triage_rule-conservative-fallback",
+      "text": "the work-item triage rule pack enforces its \"conservative fallback\" claim",
+      "subject": {
+        "pack": "triage_rule",
+        "field": "claims",
+        "value": "conservative fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch3_test.cpp",
+        "anchor": "TEST(F2Batch3Triage, UnknownFallsBackToImmediate)"
+      },
+      "why": "the assertion sweeps every declared input combination, so a rule change that breaks the claim fails the test"
+    },
+    {
+      "id": "triage_rule-blocked-work-outranks-degraded-work",
+      "text": "the work-item triage rule pack enforces its \"blocked work outranks degraded work\" claim",
+      "subject": {
+        "pack": "triage_rule",
+        "field": "claims",
+        "value": "blocked work outranks degraded work"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch3_test.cpp",
+        "anchor": "TEST(F2Batch3Triage, BlockedWorkOutranksDegradedWork)"
+      },
+      "why": "the assertion sweeps every declared input combination, so a rule change that breaks the claim fails the test"
+    },
+    {
+      "id": "triage_rule-fallback-is-the-strongest-priority",
+      "text": "the work-item triage rule pack enforces its \"fallback is the strongest priority\" claim",
+      "subject": {
+        "pack": "triage_rule",
+        "field": "claims",
+        "value": "fallback is the strongest priority"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch3_test.cpp",
+        "anchor": "TEST(F2Batch3Triage, FallbackIsTheStrongestPriority)"
+      },
+      "why": "the assertion sweeps every declared input combination, so a rule change that breaks the claim fails the test"
+    },
+    {
+      "id": "triage_bayes-uniform-prior-fallback",
+      "text": "the work-item triage Bayesian pack falls back to its declared conservative category",
+      "subject": {
+        "pack": "triage_bayes",
+        "field": "claims",
+        "value": "uniform prior fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_batch3_test.cpp",
+        "anchor": "TEST(F2Batch3, EveryUniformPriorFallsBackToItsFirstCategory)"
+      },
+      "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
+    },
+    {
+      "id": "triage-not-a-medical-device",
+      "text": "the triage domain is not a medical device and does not triage patients",
+      "subject": {
+        "pack": "triage_rule",
+        "field": "non_medical",
+        "value": "true"
+      },
+      "level": 1,
+      "gate": "claim_gate.py:C7,C8",
+      "why": "the statement is true of the vocabulary rather than of a disclaimer: triage_rule consumes impact and blocking only, and no clinical field exists to be misread. It is declared at level 1 because nothing measured it -- it is a scope statement, not an accuracy claim."
     }
   ]
 }

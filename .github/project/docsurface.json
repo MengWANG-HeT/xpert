@@ -22,7 +22,10 @@
     "include/xpert/examples/refrigerator.hpp",
     "include/xpert/examples/hvac_mode.hpp",
     "include/xpert/examples/water_heater.hpp",
-    "include/xpert/examples/irrigation.hpp"
+    "include/xpert/examples/irrigation.hpp",
+    "include/xpert/examples/ev_charging.hpp",
+    "include/xpert/examples/maintenance.hpp",
+    "include/xpert/examples/triage.hpp"
   ],
   "required_mirror_files": [
     "standards.yml",
@@ -55,7 +58,13 @@
     "water_heater_rule",
     "water_heater_bayes",
     "irrigation_rule",
-    "irrigation_bayes"
+    "irrigation_bayes",
+    "ev_charging_rule",
+    "ev_charging_bayes",
+    "maintenance_rule",
+    "maintenance_bayes",
+    "triage_rule",
+    "triage_bayes"
   ],
   "locales": "docs/sphinx/locales",
   "source_root": "docs/sphinx/source",

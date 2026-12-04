@@ -1,0 +1,199 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 14:39+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/examples/maintenance.rst:2 3253b730effc4116ac4f0cf3702b3b15
+msgid "Maintenance decision: an F2 example"
+msgstr "维护决策：一个 F2 示例"
+
+#: ../../source/examples/maintenance.rst:-1 70e90ffe2c7c44b8a5b1c21f9db28ade
+msgid "Fidelity"
+msgstr "保真度"
+
+#: ../../source/examples/maintenance.rst:8 8ee4111d88924285b1af2b0b222a2c88
+msgid "Dual-engine coexistence"
+msgstr "双引擎共存"
+
+#: ../../source/examples/maintenance.rst:12 eeffcfca8e5340a9bc0375f69791beb1
+msgid "This example is **uncalibrated**. It shows how a condition-based maintenance decision is wired into both engines; it does not establish equipment reliability, availability, or compliance with any inspection regime."
+msgstr "本示例属于 :strong:`未标定` 结构。它演示基于状态的维护决策如何同时接入两个引擎；它不为任何设备确立可靠性、可用性，也不确立对任何巡检制度的符合性。"
+
+#: ../../source/examples/maintenance.rst:17 59d27ecadde24956859141e01be2d18d
+msgid "Input vocabulary"
+msgstr "输入词表"
+
+#: ../../source/examples/maintenance.rst:23 f4d67acab545487eb5fe970488f8ceec
+msgid "Dimension"
+msgstr "维度"
+
+#: ../../source/examples/maintenance.rst:24 491c3a34e8b14b8187c5cf3c427a77dc
+msgid "Values"
+msgstr "取值"
+
+#: ../../source/examples/maintenance.rst:25 659c5bc4f3864d8c91b794ff85593cb1
+msgid "Unknown means"
+msgstr "Unknown 的含义"
+
+#: ../../source/examples/maintenance.rst:26 ae22fac6fc93442581a97c9af7b8d7a3
+msgid "Condition"
+msgstr "设备状态"
+
+#: ../../source/examples/maintenance.rst:27 f633763db6ca4e769f72801bb2884f01
+msgid "critical, degraded, nominal"
+msgstr "危急、退化、正常"
+
+#: ../../source/examples/maintenance.rst:28 d64e439bc8174a3c8d866a4f99881121
+msgid "no condition monitoring result was available"
+msgstr "没有可用的状态监测结果"
+
+#: ../../source/examples/maintenance.rst:29 8c8fb0b18a764f24b31212cc83ee318b
+msgid "Criticality"
+msgstr "设备关键度"
+
+#: ../../source/examples/maintenance.rst:30 eeeed213a8e94eb0906c58fb561f55d2
+msgid "line stopping, supporting, non-essential"
+msgstr "停机即停线、辅助、非必要"
+
+#: ../../source/examples/maintenance.rst:31 5dc43a4a2a3445c484c225a4a8c1c6dc
+msgid "the consequence of this machine failing was not classified"
+msgstr "没有判定这台机器失效的后果等级"
+
+#: ../../source/examples/maintenance.rst:33 3dfd6b3834cc4bc38b9f67c1b1239945
+msgid "Criticality is a property of the machine, not of the reading: the same reading on two identical fans can call for different action, which is the point of the domain. The Bayesian pack declares one categorical target, ``action``, over the three actions the rule engine can return."
+msgstr "关键度是机器的属性，不是读数的属性：同样读数落在两台同型号风机上可以要求不同动作，这正是本域要说明的事。贝叶斯包声明一个有类别目标 ``action``，覆盖规则引擎可能返回的三种动作。"
+
+#: ../../source/examples/maintenance.rst:39 4d4ad0f5d0214e2ca3a2681198e83cf0
+msgid "Derived facts and conditions"
+msgstr "派生事实与条件"
+
+#: ../../source/examples/maintenance.rst:41 a9f239d2a07d490fb68377c35844308e
+msgid "No derived facts. The action is a function of condition and criticality, so it is the only thing the decision produces."
+msgstr "没有派生事实。动作是状态与关键度的函数，所以决策真正产出的只有动作。"
+
+#: ../../source/examples/maintenance.rst:45 0bbc828ca08244aaa6b8f11fdc1e76d1
+msgid "Decision cascade (rule engine)"
+msgstr "决策级联（规则引擎）"
+
+#: ../../source/examples/maintenance.rst:47 11fef5cee159406a9ff6d2f85dc84161
+msgid "Four condition values by four criticality values is 16 cases, and the conformance suite asserts the declared product equals the declared case count. A nominal machine is only monitored whatever it supports. A critical machine is attended immediately unless it is non-essential, where the work is scheduled instead. A degraded machine is scheduled unless it is non-essential, where monitoring continues."
+msgstr "四种状态 × 四种关键度是 16 个用例，一致性套件会断言声明的乘积等于声明的用例数。正常的机器无论支撑什么，都只做监测。危急的机器若非非必要设备就立即派人，非必要设备则排期。退化的机器若非非必要设备就排期，非必要设备则继续监测。"
+
+#: ../../source/examples/maintenance.rst:53 d55f4660468646f8bdbf7e7ae46c0be1
+msgid "The sweep test asserts the property the citation makes: for a fixed condition, a line-stopping machine never gets a weaker action than a non-essential one. That is the reliability-centred idea that maintenance is chosen by the consequence of failure, not by the reading alone."
+msgstr "扫描测试断言了所引来源的主张：在固定状态下，停线设备的动作永远不会弱于非必要设备。这就是可靠性中心维护的核心想法——维护方式由失效后果决定，而不是只看读数。"
+
+#: ../../source/examples/maintenance.rst:58 9577232400694cfc94d6466553bee4bf
+msgid "Either unknown value returns ``immediate``. The conservative choice is to send someone now: an unnecessary visit can be absorbed, while a machine that should have stopped and did not cannot."
+msgstr "任一维为 Unknown 都返回立即介入档 ``immediate`` 。保守选择是现在就派人：多跑一趟可以吸收，而该停没停的机器不能。"
+
+#: ../../source/examples/maintenance.rst:63 3f6eaabca013421dbb011058cbe5ea91
+msgid "Inference topology (Bayesian engine)"
+msgstr "推理拓扑（贝叶斯引擎）"
+
+#: ../../source/examples/maintenance.rst:65 57b0eade34c5491182ae9f7e87cb2450
+msgid "``MaintenanceBayesPack`` declares one attribute with no conditioning dimensions and a uniform prior, so every cell is empty and inference falls back to a uniform ``m0_alpha``; ``argmax`` returns the first index. ``immediate`` is listed first and ``support.conservative_index: 0`` records that the ordering is deliberate."
+msgstr "``MaintenanceBayesPack`` 声明一个没有条件维度的属性并配均匀先验，因此每个 cell 都是空的，推理回退到均匀的 ``m0_alpha``；``argmax`` 返回第一个索引。``immediate`` 排在首位，``support.conservative_index: 0`` 记录了这个顺序是刻意的。"
+
+#: ../../source/examples/maintenance.rst:70 08116092cecc49c2b3038ea353b6c848
+msgid "The bars below are that distribution, not an illustration of one:"
+msgstr "下面的柱状图就是那个分布，不是对某个分布的示意图："
+
+#: ../../source/examples/maintenance.rst:76 bc77398066ac43849a894fe2d3c26b69
+msgid "Output vocabulary"
+msgstr "输出词表"
+
+#: ../../source/examples/maintenance.rst:78 32770c1b3497470da8a48fb31a80d471
+msgid "The rule engine returns an action and a certainty. The Bayesian engine returns the action as JSON. No per-field ``origin`` is returned; unknown input is reported as ``Fallback`` certainty."
+msgstr "规则引擎返回动作和一个确定性。贝叶斯引擎以 JSON 返回动作。这里不返回逐字段的 ``origin``；未知输入以 ``Fallback`` 确定性上报。"
+
+#: ../../source/examples/maintenance.rst:83 1cf4d367dd0c423d9670f756c43fde55
+msgid "Thresholds and constraint roles"
+msgstr "阈值与约束角色"
+
+#: ../../source/examples/maintenance.rst:89 72fddfb79d1d4a9db1ed26fed7bfad0a
+msgid "Threshold"
+msgstr "阈值"
+
+#: ../../source/examples/maintenance.rst:90 2b271e2f4537436db0ceecdb9fa4b173
+msgid "Role"
+msgstr "角色"
+
+#: ../../source/examples/maintenance.rst:91 02cd2598d39a4d7eb5fbb0cad3adeb9d
+msgid "Note"
+msgstr "说明"
+
+#: ../../source/examples/maintenance.rst:92 31e04d6004564105a3ef58c3a678702d
+msgid "a critical reading on a line-stopping machine"
+msgstr "停线设备出现危急读数"
+
+#: ../../source/examples/maintenance.rst:93
+#: ../../source/examples/maintenance.rst:99 8c7b467f3d9d4d508445805c409d4e77
+#: c5b711d703e24b0e8e9257a7f5d3a900
+msgid "Safety"
+msgstr "安全"
+
+#: ../../source/examples/maintenance.rst:94 33b22fafbc6c4337ade63d700675e3dc
+msgid "never learnable: no preference may keep a failing essential machine running"
+msgstr "永不可学习：不允许偏好让一台正在失效的关键设备继续运行"
+
+#: ../../source/examples/maintenance.rst:95 a0b919181860459c98188450ba405378
+msgid "three condition bands"
+msgstr "三档设备状态"
+
+#: ../../source/examples/maintenance.rst:96 fe3b4264c18e4767b1fb53d5ae681bfb
+msgid "Engineering"
+msgstr "工程"
+
+#: ../../source/examples/maintenance.rst:97 88dc47b234b647708b686af833bd23a0
+msgid "example bands, not a vibration or thermography threshold from any standard"
+msgstr "示例分级，不是任何标准里的振动或热像阈值"
+
+#: ../../source/examples/maintenance.rst:98 bc8b41eee5764a0c955c14eecb15385e
+msgid "unknown input returns immediate"
+msgstr "未知输入回退立即介入"
+
+#: ../../source/examples/maintenance.rst:100 d29aaf600b9b42aa8ddd7461df958ea2
+msgid "never learnable: a preference cannot turn a missing reading into \"carry on\""
+msgstr "永不可学习：偏好不能把缺失的读数变成「照常运行」"
+
+#: ../../source/examples/maintenance.rst:103 1066a6f8c4c14632847f7d5468523cac
+msgid "Learning demonstration"
+msgstr "学习演示"
+
+#: ../../source/examples/maintenance.rst:105 e495b91114ec4731a9fd7b2b89a4c893
+msgid "Neither pack learns. The uniform prior means no feedback can move a maintenance answer in this example, and the page says so rather than implying adaptation. That matters more here than elsewhere: a deployment that learned \"we usually keep running\" from past deferrals would learn exactly the wrong thing."
+msgstr "两个包都不学习。均匀先验意味着在本示例中没有任何反馈能改变维护的答案，页面如实说明这一点，而不是暗示存在自适应。这一点在本域比别处更要紧：一个从以往推迟记录里学会「我们通常让它继续跑」的部署，学到的正好是错的东西。"
+
+#: ../../source/examples/maintenance.rst:111 b870fec2b8254e0fb844f6f4bb5dd59b
+msgid "Provenance and assumptions"
+msgstr "溯源与假设"
+
+#: ../../source/examples/maintenance.rst:113 43cc57f25d5e42e49756043f6be9d348
+msgid "The four-way maintenance taxonomy (reactive, preventive, predictive, reliability-centred) comes from the US DOE FEMP operations-and-maintenance guide, and the consequence-based choice of strategy — an identical fan supporting a restroom versus a smoke-purge system — comes from the NASA reliability-centred maintenance guide, both linked in the manifest with an access date. The three condition bands, the three criticality classes and the mapping between them are assumptions and are marked as such."
+msgstr "维护方式的四分法（事后、预防、预测、可靠性中心）取自美国能源部 FEMP 的运行与维护指南；按后果选择维护方式这一条（同样的风机，支撑卫生间与用作排烟系统时维护方式不同）取自 NASA 的可靠性中心维护指南，两者都在 manifest 中带访问日期链接。三档状态、三档关键度以及它们之间的映射属于假设，并已如此标注。"
+
+#: ../../source/examples/maintenance.rst:121 504a0fd0cc0543578a023f2ec9ca3c1d
+msgid "Disclaimer and \"may not say\""
+msgstr "免责声明与“不可宣称”"
+
+#: ../../source/examples/maintenance.rst:123 eba6d94810c0453e9ce25f3a69277f4f
+msgid "This example does not establish equipment reliability, availability, failure probability, or compliance with ISO 13374-1 or IEC 60079-17. No certification, no failure-rate claim, and no measured accuracy may be stated for it."
+msgstr "本示例不确立设备可靠性、可用性、失效概率，也不确立对 ISO 13374-1 或 IEC 60079-17 的符合性。对它不得声明认证、不得声明失效率，也不得声明任何实测准确率。"
+

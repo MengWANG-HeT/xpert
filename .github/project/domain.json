@@ -26,8 +26,8 @@
   ],
   "engine_suffixes_why": "A domain is one problem, and a pack is one engine solving it: `dryer` is one delivered domain carrying a rule pack and a Bayesian pack. PackManifest.id is the pack address (it is what `xpert_pack_manifest_json` takes), so it must be unique, and the domain is derived by stripping the engine suffix. The convention is declared here rather than assumed in code because it is now load-bearing: `docs/dump_manifest.cpp` used to append these suffixes to make duplicate ids work, which is how the Bayes pack became unreachable through the C ABI (I28).",
   "mirror": "docs/sphinx/source/_data/compliance/packs",
-  "planned": 3,
-  "planned_why": "plan section 7.2 targets nine F2 domains beyond the flagship; seven domains are delivered (washing machine plus dryer, dishwasher, refrigerator, air conditioner, water heater and irrigation), so three remain",
+  "planned": 0,
+  "planned_why": "plan section 7.2 targets nine F2 domains beyond the flagship and all nine are delivered (dryer, dishwasher, refrigerator, air conditioner, water heater, irrigation, EV charging, maintenance, work-item triage), so the count is a fact rather than a target and the two count sentences in README state zero remaining",
   "surfaces": [
     {
       "path": "README.md",

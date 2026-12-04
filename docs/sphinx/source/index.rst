@@ -19,8 +19,9 @@ Start here
 * :doc:`framework/index` — understand the data model and engine trade-offs.
 * :doc:`examples/washing_machine`, :doc:`examples/dryer`,
   :doc:`examples/dishwasher`, :doc:`examples/refrigerator`,
-  :doc:`examples/hvac_mode`, :doc:`examples/water_heater` and
-  :doc:`examples/irrigation` — inspect the
+  :doc:`examples/hvac_mode`, :doc:`examples/water_heater`,
+  :doc:`examples/ev_charging`, :doc:`examples/maintenance` and
+  :doc:`examples/triage` — inspect the
   implemented domain examples and their limitations.
 * :doc:`framework/verification` — distinguish reference comparisons,
   simulated runs and evidence that is not available.
@@ -79,6 +80,9 @@ Contents
    examples/hvac_mode
    examples/water_heater
    examples/irrigation
+   examples/ev_charging
+   examples/maintenance
+   examples/triage
 
 .. toctree::
    :caption: Evidence and dependencies

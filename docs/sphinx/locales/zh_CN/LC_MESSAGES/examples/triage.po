@@ -1,0 +1,186 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-04 14:39+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/examples/triage.rst:2 eabc23b10e834b539eacc8382f4e9895
+msgid "Work-item triage: an F2 example"
+msgstr "工作项分诊：一个 F2 示例"
+
+#: ../../source/examples/triage.rst:-1 65b96f7a2aff44d0a9e12bb8a498ca11
+msgid "Fidelity"
+msgstr "保真度"
+
+#: ../../source/examples/triage.rst:7 bbc2cf6e42c64846877686c96275991f
+msgid "**This is not a medical device, and it does not triage patients.** It triages service-desk and field-service work items. The inputs are how many people are affected and whether their work is stopped; no clinical information enters the vocabulary at all."
+msgstr ":strong:`这既不是医疗器械，也不对病人分诊。` 它分诊的是服务台与现场服务的工作项。输入是「影响了多少人」与「他们的工作是否被卡住」；词表里根本没有任何临床信息。"
+
+#: ../../source/examples/triage.rst:12 a044eb49641f46558856c86e9d22092c
+msgid "Dual-engine coexistence"
+msgstr "双引擎共存"
+
+#: ../../source/examples/triage.rst:16 12928fd886c24abe823ecce6d128f770
+msgid "This example is **uncalibrated**. It shows how a work-item triage domain is wired into both engines; it does not establish service levels, response times, or agreement with any organisation's priority scheme."
+msgstr "本示例属于 :strong:`未标定` 结构。它演示工作项分诊这一域如何同时接入两个引擎；它不为任何组织确立服务等级、响应时间，也不确立与其优先级体系的吻合度。"
+
+#: ../../source/examples/triage.rst:21 cd25cd332fe84b07b898d4b87e2da948
+msgid "Input vocabulary"
+msgstr "输入词表"
+
+#: ../../source/examples/triage.rst:27 5ee63ec4381c4cad9ee91c65e5513fff
+msgid "Dimension"
+msgstr "维度"
+
+#: ../../source/examples/triage.rst:28 717d30299bcb4f979abcde16050fb63a
+msgid "Values"
+msgstr "取值"
+
+#: ../../source/examples/triage.rst:29 550ac4b019c74c91839a92d7e759f885
+msgid "Unknown means"
+msgstr "Unknown 的含义"
+
+#: ../../source/examples/triage.rst:30 6dde24a157ef48b9939e7bb49553bfc9
+msgid "Impact"
+msgstr "影响面"
+
+#: ../../source/examples/triage.rst:31 aac9d2137f6c4f0490fd837287bca7b5
+msgid "widespread, department, single"
+msgstr "大范围、单部门、单人"
+
+#: ../../source/examples/triage.rst:32 12ee9f36f1514b9baf5b601d170d186b
+msgid "the reach of the fault was not established"
+msgstr "没有确定故障波及的范围"
+
+#: ../../source/examples/triage.rst:33 a62ecce1a2a14a9cb3e08cf6e05e09eb
+msgid "Blocking"
+msgstr "阻塞度"
+
+#: ../../source/examples/triage.rst:34 1ccc3cd0316c4f28b1015f33c661b39c
+msgid "blocked, degraded, cosmetic"
+msgstr "完全阻塞、降级、仅影响观感"
+
+#: ../../source/examples/triage.rst:35 fcca3b9925ca49c4b8d441ecf9ea111c
+msgid "the reporter could not say whether work had stopped"
+msgstr "报障人无法说明工作是否已经停下"
+
+#: ../../source/examples/triage.rst:37 c6a40f3bb79b4e46a62be9b86d6b9ad0
+msgid "Both dimensions are ordinary service-desk facts. There is no severity-of-illness field, no symptom field and no patient field: the non-medical statement at the top of this page is true of the vocabulary, not just of a disclaimer. The Bayesian pack declares one categorical target, ``priority``, over the four priorities the rule engine can return."
+msgstr "两个维度都是普通服务台事实。这里没有病情严重度字段、没有症状字段、没有病人字段：本页开头那句非医疗声明对词表本身成立，而不只是一句免责。贝叶斯包声明一个有类别目标 ``priority``，覆盖规则引擎可能返回的四种优先级。"
+
+#: ../../source/examples/triage.rst:43 bd6d9c6040a5490685623963e570e51c
+msgid "Derived facts and conditions"
+msgstr "派生事实与条件"
+
+#: ../../source/examples/triage.rst:45 23a1371ea72f4fb58dd14e3cb49076cb
+msgid "No derived facts. The priority is a function of impact and blocking, so it is the only thing the decision produces."
+msgstr "没有派生事实。优先级是影响面与阻塞度的函数，所以决策真正产出的只有优先级。"
+
+#: ../../source/examples/triage.rst:49 a861d4242678420cb3c2440264957d5e
+msgid "Decision cascade (rule engine)"
+msgstr "决策级联（规则引擎）"
+
+#: ../../source/examples/triage.rst:51 f5eb67f6508a4930bfe4229e2a70de99
+msgid "Four impact values by four blocking values is 16 cases, and the conformance suite asserts the declared product equals the declared case count. Blocked work on a widespread impact is immediate; blocked work anywhere else is high. Degraded work is high when widespread and normal otherwise. Cosmetic work is normal when widespread — many people noticing the same cosmetic fault is still a signal — and deferred otherwise."
+msgstr "四种影响面 × 四种阻塞度是 16 个用例，一致性套件会断言声明的乘积等于声明的用例数。大范围影响下的完全阻塞是立即处理；其他范围的完全阻塞是高。降级在大范围时是高，否则是常规。仅影响观感的问题在大范围时仍算常规（很多人注意到同一处观感问题，本身就是一个信号），否则延后。"
+
+#: ../../source/examples/triage.rst:57 2bf8c24bb47840c082e23a2450a9d044
+msgid "Either unknown value returns ``immediate``. This is the one domain in this library where the conservative answer is also the most urgent one: the cost of waking somebody for a ticket that could have waited is a few minutes, while the cost of leaving a global outage in a queue behind a cosmetic one is the outage. A page that assumed \"conservative means gentle\" would get this domain exactly backwards, which is why the fallback is stated rather than inherited."
+msgstr "任一维为 Unknown 都返回立即处理档 ``immediate`` 。这是本库中唯一「保守答案同时也是最紧急答案」的域：为一张本可以等的工单叫醒一个人，代价是几分钟；而把一次全局中断排在观感问题后面，代价是那次中断本身。若照抄「保守即温和」这个印象，本域会正好做反，所以回退值是写明的，而不是继承来的。"
+
+#: ../../source/examples/triage.rst:65 7e3797f9cb2b4de89f384d20bd545d91
+msgid "Inference topology (Bayesian engine)"
+msgstr "推理拓扑（贝叶斯引擎）"
+
+#: ../../source/examples/triage.rst:67 ae45be0d85ed4785938564fddf0da716
+msgid "``TriageBayesPack`` declares one attribute with no conditioning dimensions and a uniform prior, so every cell is empty and inference falls back to a uniform ``m0_alpha``; ``argmax`` returns the first index. ``immediate`` is listed first and ``support.conservative_index: 0`` records that the ordering is deliberate — here the first index is also the top of the priority ladder."
+msgstr "``TriageBayesPack`` 声明一个没有条件维度的属性并配均匀先验，因此每个 cell 都是空的，推理回退到均匀的 ``m0_alpha``；``argmax`` 返回第一个索引。``immediate`` 排在首位，``support.conservative_index: 0`` 记录了这个顺序是刻意的——在这里第一个索引同时也是优先级阶梯的顶端。"
+
+#: ../../source/examples/triage.rst:73 b3cf5033ae264adf950c1d36b398bd9e
+msgid "The bars below are that distribution, not an illustration of one:"
+msgstr "下面的柱状图就是那个分布，不是对某个分布的示意图："
+
+#: ../../source/examples/triage.rst:79 dd12608f87df4176ad43f4d016649f2a
+msgid "Output vocabulary"
+msgstr "输出词表"
+
+#: ../../source/examples/triage.rst:81 1f3fa029e9ce4aa89c6b2d3dfdf46d63
+msgid "The rule engine returns a priority and a certainty. The Bayesian engine returns the priority as JSON. No per-field ``origin`` is returned; unknown input is reported as ``Fallback`` certainty."
+msgstr "规则引擎返回优先级和一个确定性。贝叶斯引擎以 JSON 返回优先级。这里不返回逐字段的 ``origin``；未知输入以 ``Fallback`` 确定性上报。"
+
+#: ../../source/examples/triage.rst:86 6be150e12cb84c329ea03da043a04069
+msgid "Thresholds and constraint roles"
+msgstr "阈值与约束角色"
+
+#: ../../source/examples/triage.rst:92 e9d291ddde0d4e238fae7a281a0b4253
+msgid "blocked work on a widespread impact"
+msgstr "大范围影响下的完全阻塞"
+
+#: ../../source/examples/triage.rst:93 ../../source/examples/triage.rst:96
+#: 021db0bdb74348448f37bba445668a93 c022bcc5bdeb4fd99ec524d5b6bf670f
+msgid "Safety"
+msgstr "安全"
+
+#: ../../source/examples/triage.rst:94 cdc1d0735f29421ea5652dc63ecc28d8
+msgid "never learnable: no preference may let a global outage be queued as routine"
+msgstr "永不可学习：不允许偏好把一次全局中断当成例行排队"
+
+#: ../../source/examples/triage.rst:95 71e68f6511c6471487b3f700ab1b0ea2
+msgid "unknown input returns immediate"
+msgstr "未知输入回退立即处理"
+
+#: ../../source/examples/triage.rst:97 83208c376d2147e88a153287e417b020
+msgid "never learnable: a preference cannot turn a missing field into \"it can wait\""
+msgstr "永不可学习：偏好不能把缺失的字段变成「可以等」"
+
+#: ../../source/examples/triage.rst:98 16d7b9631b05455181ebf94483085766
+msgid "high / normal / deferred boundaries"
+msgstr "高／常规／延后的分界"
+
+#: ../../source/examples/triage.rst:99 7bf585d3e83242fc8ee921c845d01c5a
+msgid "Engineering"
+msgstr "工程"
+
+#: ../../source/examples/triage.rst:100 6a05b79117a74357843d6e85638cdc5d
+msgid "the ladder is an example; it is not calibrated to any service-level objective"
+msgstr "这条阶梯是示例，没有对任何服务等级目标做标定"
+
+#: ../../source/examples/triage.rst:103 a82ca811a8fb4ee29045b01a2f2f0188
+msgid "Learning demonstration"
+msgstr "学习演示"
+
+#: ../../source/examples/triage.rst:105 ec11ac929a454892b51000ef2a967e11
+msgid "Neither pack learns. The uniform prior means no feedback can move a triage answer in this example, and the page says so rather than implying adaptation — which is the right posture here too, because a queue that learned \"we usually defer these\" from its own deferrals would digitise its backlog rather than clear it."
+msgstr "两个包都不学习。均匀先验意味着在本示例中没有任何反馈能改变分诊的答案，页面如实说明这一点，而不是暗示存在自适应——本域同样应当如此，因为一个从自身延后记录里学会「这类我们通常延后」的队列，只会把积压数字化，而不是清掉它。"
+
+#: ../../source/examples/triage.rst:111 7047908b6493488b98214d9d45ba76df
+msgid "Provenance and assumptions"
+msgstr "溯源与假设"
+
+#: ../../source/examples/triage.rst:113 2baacd2df3fe40a8afee5178773566a9
+msgid "The priority-matrix idea, that an internal priority is looked up from impact and urgency rather than reported by the requester, comes from a vendor's service-management documentation and a service-desk guide, both linked in the manifest with an access date. Replacing urgency with blocking degree, the three impact bands and the four-rung ladder are assumptions and are marked as such."
+msgstr "「内部优先级由影响面与紧急度查表得出、而不是由报障人自报」这一优先级矩阵思路，取自一份厂商服务管理文档和一份服务台指南，两者都在 manifest 中带访问日期链接。用阻塞度替代紧急度、三档影响面以及四档阶梯，属于假设，并已如此标注。"
+
+#: ../../source/examples/triage.rst:120 cae5a641628f4549bd856089f4186062
+msgid "Disclaimer and \"may not say\""
+msgstr "免责声明与“不可宣称”"
+
+#: ../../source/examples/triage.rst:122 80efef9d9cfc47758314374612e29271
+msgid "**This is not a medical device.** It does not triage patients, does not assess the severity of any condition, and must not be deployed in any clinical pathway. Beyond that, this example does not establish service levels, response times, or compliance with ISO/IEC 20000-1. No certification, no clinical-use claim, and no measured accuracy may be stated for it."
+msgstr ":strong:`这不是医疗器械。` 它不对病人分诊、不评估任何病情的严重程度，也不得部署进任何临床路径。除此之外，本示例不确立服务等级、响应时间，也不确立对 ISO/IEC 20000-1 的符合性。对它不得声明认证、不得声明临床用途，也不得声明任何实测准确率。"
+

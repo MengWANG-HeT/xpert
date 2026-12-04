@@ -39,6 +39,26 @@
       ],
       "schema_version": "dryer-uniform-v1"
     },
+    "ev_charging_bayes": {
+      "attributes": [
+        {
+          "probs": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "target": "plan",
+          "values": [
+            "trickle",
+            "standard",
+            "fast",
+            "defer"
+          ]
+        }
+      ],
+      "schema_version": "ev-charging-uniform-v1"
+    },
     "hvac_mode_bayes": {
       "attributes": [
         {
@@ -77,6 +97,24 @@
       ],
       "schema_version": "irrigation-uniform-v1"
     },
+    "maintenance_bayes": {
+      "attributes": [
+        {
+          "probs": [
+            0.333333,
+            0.333333,
+            0.333333
+          ],
+          "target": "action",
+          "values": [
+            "immediate",
+            "scheduled",
+            "monitor"
+          ]
+        }
+      ],
+      "schema_version": "maintenance-uniform-v1"
+    },
     "refrigerator_bayes": {
       "attributes": [
         {
@@ -94,6 +132,26 @@
         }
       ],
       "schema_version": "refrigerator-uniform-v1"
+    },
+    "triage_bayes": {
+      "attributes": [
+        {
+          "probs": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "target": "priority",
+          "values": [
+            "immediate",
+            "high",
+            "normal",
+            "deferred"
+          ]
+        }
+      ],
+      "schema_version": "triage-uniform-v1"
     },
     "water_heater_bayes": {
       "attributes": [

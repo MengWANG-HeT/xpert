@@ -16,6 +16,9 @@
 
 #include "xpert/examples/dishwasher.hpp"
 #include "xpert/examples/dryer.hpp"
+#include "xpert/examples/ev_charging.hpp"
+#include "xpert/examples/maintenance.hpp"
+#include "xpert/examples/triage.hpp"
 #include "xpert/examples/hvac_mode.hpp"
 #include "xpert/examples/irrigation.hpp"
 #include "xpert/examples/water_heater.hpp"
@@ -30,12 +33,15 @@ namespace xpert {
 using RulePackList = TypeList<examples::washing_machine::WashingRulePack, examples::dryer::DryerRulePack,
                               examples::dishwasher::DishwasherRulePack, examples::refrigerator::RefrigeratorRulePack,
                               examples::hvac_mode::HvacRulePack, examples::water_heater::WaterHeaterRulePack,
-                              examples::irrigation::IrrigationRulePack>;
+                              examples::irrigation::IrrigationRulePack, examples::ev_charging::EvChargingRulePack,
+                              examples::maintenance::MaintenanceRulePack, examples::triage::TriageRulePack>;
 
 /** 全部 header-only 贝叶斯包（F2）。新增域在末尾加一行。 */
 using BayesPackList = TypeList<examples::dryer::DryerBayesPack, examples::dishwasher::DishwasherBayesPack,
                                examples::refrigerator::RefrigeratorBayesPack, examples::hvac_mode::HvacBayesPack,
-                               examples::water_heater::WaterHeaterBayesPack, examples::irrigation::IrrigationBayesPack>;
+                               examples::water_heater::WaterHeaterBayesPack, examples::irrigation::IrrigationBayesPack,
+                               examples::ev_charging::EvChargingBayesPack, examples::maintenance::MaintenanceBayesPack,
+                               examples::triage::TriageBayesPack>;
 
 namespace detail {
 
