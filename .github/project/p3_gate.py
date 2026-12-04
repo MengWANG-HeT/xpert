@@ -9,6 +9,12 @@ An inventory that cannot fail is a note. This file makes three things true:
     `plan_coverage`, so deleting an entry is not how a requirement disappears.
   * **Q5** — every `*_gate.py` in this directory is named by a covered entry, so a
     gate that is written and never wired is red instead of forgotten.
+  * **Q7** — a `closure` block may declare this inventory frozen, and then every number
+    it states is recomputed here. Freezing is a claim like any other: "19 covered, 0
+    deferred" is a fact about this file today, and the day it stops being true the
+    document that said it should be red rather than quietly historical. The document
+    the block is summarising (`workspace/qa/CLOSURE.md`) lives where CI cannot see it,
+    so the numbers that can only come from it are reported as unchecked, with the count.
 
 `--selftest` builds one inventory per rule that must go red. A rule whose failure has
 never been observed is a rule nobody should trust (contract 3.3).
@@ -59,7 +65,108 @@ def _run_problem(by, project_dir: pathlib.Path, ci_text: str):
     return f"{name!r} is neither a *_gate.py nor an inline ci.sh check"
 
 
-def check(root: pathlib.Path) -> list[str]:
+LEDGER = pathlib.Path("workspace") / "qa" / "gaps.md"
+
+# A fact either is derivable from the inventory, or needs the ledger (`workspace/`, which a
+# clean clone does not have). The second group is reported as unchecked rather than guessed.
+INVENTORY_FACTS = (
+    "entries",
+    "covered",
+    "deferred",
+    "anchors",
+    "gate_files",
+    "plan_targets",
+    "plan_owned",
+)
+LEDGER_FACTS = ("ledger_rows", "ledger_done", "ledger_partial", "ledger_open")
+
+
+def _ledger_facts(root: pathlib.Path) -> dict[str, int] | None:
+    path = root / LEDGER
+    if not path.is_file():
+        return None
+    rows = 0
+    status: dict[str, int] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) != 6 or cells[0] in ("id",) or set(cells[0]) <= set("-: "):
+            continue
+        rows += 1
+        status[cells[5]] = status.get(cells[5], 0) + 1
+    return {
+        "ledger_rows": rows,
+        "ledger_done": status.get("已完成", 0),
+        "ledger_partial": status.get("部分完成", 0),
+        # "open" is every row that is not closed: partial work, work not started, and
+        # registered debt. One number, because the closure question is "is anything left".
+        "ledger_open": rows - status.get("已完成", 0),
+    }
+
+
+def _closure(root: pathlib.Path, doc: dict, entries: list[dict], anchors: int,
+             project_dir: pathlib.Path) -> tuple[list[str], int]:
+    """Q7: the numbers a frozen inventory states must still be the numbers it has."""
+    block = doc.get("closure")
+    if not block:
+        return [], 0
+
+    failures: list[str] = []
+    covered = sum(1 for e in entries if e.get("status") == "covered")
+    derived = {
+        "entries": len(entries),
+        "covered": covered,
+        "deferred": len(entries) - covered,
+        "anchors": anchors,
+        "gate_files": len(list(project_dir.glob("*_gate.py"))),
+        "plan_targets": len(doc.get("plan_targets") or []),
+        "plan_owned": len([k for k in (doc.get("plan_coverage") or {}) if not k.startswith("_")]),
+    }
+
+    if not block.get("version"):
+        failures.append("Q7 closure without a `version`: a freeze nobody can name is a note")
+    criteria = block.get("criteria") or []
+    if not criteria:
+        failures.append("Q7 closure with no criteria: freezing without saying what was frozen")
+
+    ledger = _ledger_facts(root)
+    unchecked = 0
+    for criterion in criteria:
+        cid = str(criterion.get("id") or "?")
+        fact = str(criterion.get("fact") or "")
+        if not criterion.get("text"):
+            failures.append(f"Q7 {cid}: no text, so the reader cannot tell what was declared")
+        if fact in INVENTORY_FACTS:
+            want = criterion.get("equals")
+            if not isinstance(want, int):
+                failures.append(f"Q7 {cid}: `equals` must be an integer, got {want!r}")
+            elif derived[fact] != want:
+                failures.append(
+                    f"Q7 {cid}: closure states {fact}={want}, this inventory has "
+                    f"{derived[fact]}; the frozen document is now describing a different file"
+                )
+        elif fact in LEDGER_FACTS:
+            if ledger is None:
+                unchecked += 1
+                continue
+            want = criterion.get("equals")
+            if not isinstance(want, int):
+                failures.append(f"Q7 {cid}: `equals` must be an integer, got {want!r}")
+            elif ledger[fact] != want:
+                failures.append(
+                    f"Q7 {cid}: closure states {fact}={want}, {LEDGER} has {ledger[fact]}; the "
+                    f"ledger moved without the freeze being revisited"
+                )
+        else:
+            failures.append(
+                f"Q7 {cid}: fact {fact!r} is not one this gate can compute, so the number is "
+                f"asserted rather than checked (known: {', '.join(INVENTORY_FACTS + LEDGER_FACTS)})"
+            )
+    return failures, unchecked
+
+
+def check(root: pathlib.Path, notes: dict | None = None) -> list[str]:
     doc, err = _load(root)
     if err:
         return [err]
@@ -133,6 +240,13 @@ def check(root: pathlib.Path) -> list[str]:
         if aid in seen and not str(text).strip():
             failures.append(f"Q6 {aid}: anchor is empty")
 
+    # Q7: a closure declaration is a claim about this file, and claims are recomputed.
+    closure_failures, unchecked = _closure(root, doc, entries, len(anchors), project_dir)
+    failures.extend(closure_failures)
+    if notes is not None:
+        notes["closure_unchecked"] = unchecked
+        notes["frozen"] = bool(doc.get("closure"))
+
     # Q5: a gate file that no covered entry names is a gate that never runs.
     wired = {str(entry.get("by", "")).partition(":")[0] for entry in entries if entry.get("status") == "covered"}
     for gate in sorted(project_dir.glob("*_gate.py")):
@@ -148,7 +262,7 @@ BASE_ENTRY = {"id": "demo", "from": "project", "status": "deferred", "why": "w",
 
 
 def _fixture(tmp: pathlib.Path, *, entries=None, targets=None, coverage=None, gates=(), ci_glob=True,
-             anchors="default"):
+             anchors="default", closure=None, ledger=None):
     project = tmp / PROJECT
     project.mkdir(parents=True, exist_ok=True)
     for name in gates:
@@ -165,6 +279,12 @@ def _fixture(tmp: pathlib.Path, *, entries=None, targets=None, coverage=None, ga
         "entries": entries if entries is not None else [dict(BASE_ENTRY)],
         "evidence_anchors": {"demo": "fixture reason"} if anchors == "default" else anchors,
     }
+    if closure is not None:
+        doc["closure"] = closure
+    if ledger is not None:
+        path = tmp / LEDGER
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(ledger, encoding="utf-8")
     (project / INVENTORY).write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
     return tmp
 
@@ -243,6 +363,63 @@ def selftest() -> int:
             lambda t: _fixture(t, gates=["stray_gate.py"]),
         ),
         (
+            "Q7 a frozen count that no longer holds fails",
+            "the frozen document is now describing a different file",
+            lambda t: _fixture(
+                t,
+                closure={"version": "1.0", "criteria": [{"id": "K1", "text": "x", "fact": "entries", "equals": 3}]},
+            ),
+        ),
+        (
+            "Q7 a frozen count that still holds passes",
+            "",
+            lambda t: _fixture(
+                t,
+                closure={"version": "1.0", "criteria": [{"id": "K1", "text": "x", "fact": "entries", "equals": 1}]},
+            ),
+        ),
+        (
+            "Q7 a fact this gate cannot compute fails rather than passing",
+            "is not one this gate can compute",
+            lambda t: _fixture(
+                t,
+                closure={"version": "1.0", "criteria": [{"id": "K1", "text": "x", "fact": "vibes", "equals": 1}]},
+            ),
+        ),
+        (
+            "Q7 a closure with no version fails",
+            "without a `version`",
+            lambda t: _fixture(
+                t,
+                closure={"criteria": [{"id": "K1", "text": "x", "fact": "entries", "equals": 1}]},
+            ),
+        ),
+        (
+            "Q7 a closure with no criteria fails",
+            "no criteria",
+            lambda t: _fixture(t, closure={"version": "1.0", "criteria": []}),
+        ),
+        (
+            "Q7 a ledger fact is unchecked when the ledger is absent",
+            "",
+            lambda t: _fixture(
+                t,
+                closure={"version": "1.0",
+                         "criteria": [{"id": "K1", "text": "x", "fact": "ledger_rows", "equals": 42}]},
+            ),
+        ),
+        (
+            "Q7 a ledger fact that disagrees with the ledger fails",
+            "the ledger moved",
+            lambda t: _fixture(
+                t,
+                closure={"version": "1.0",
+                         "criteria": [{"id": "K1", "text": "x", "fact": "ledger_rows", "equals": 1}]},
+                ledger="| id | a | b | c | d | 状态 |\n|---|---|---|---|---|---|\n"
+                       "| G1 | x | y | z | w | 已完成 |\n| G2 | x | y | z | w | 部分完成 |\n",
+            ),
+        ),
+        (
             "Q6 entry without an anchor fails",
             "no evidence anchor",
             lambda t: _fixture(t, anchors={}),
@@ -279,7 +456,8 @@ def main() -> int:
         return selftest()
 
     root = pathlib.Path(".").resolve()
-    failures = check(root)
+    notes: dict = {}
+    failures = check(root, notes)
     if failures:
         print(f"[p3] FAIL {len(failures)} problem(s)")
         for f in failures:
@@ -295,6 +473,24 @@ def main() -> int:
         f"[p3] ok {len(entries)} entries ({covered} covered), "
         f"{len(doc.get('plan_targets') or [])} plan targets, {gates} gate file(s), "
         f"{anchors} anchor(s)"
+    )
+    # The freeze is printed on every run, and so is what it could not check. A frozen
+    # inventory that reports nothing is indistinguishable from one whose closure block was
+    # deleted, which is the shape this whole directory keeps finding.
+    block = doc.get("closure") or {}
+    if not block:
+        print("[p3] not frozen: no `closure` block, so nothing here says the set is finished")
+        return 0
+    unchecked = notes.get("closure_unchecked", 0)
+    print(
+        f"[p3] frozen at v{block.get('version')} ({block.get('declared_on')}): "
+        f"{len([c for c in block.get('criteria') or [] if c.get('fact') in INVENTORY_FACTS])} "
+        f"criterion(a) recomputed from this file"
+        + (
+            f"; {unchecked} NOT checked here because they need {LEDGER}"
+            if unchecked
+            else ""
+        )
     )
     return 0
 
