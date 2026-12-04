@@ -70,6 +70,26 @@ The rule engine returns a programme, its temperature, whether heat drying is on,
 and a certainty. The Bayesian engine returns the programme as JSON. No per-field
 ``origin`` is returned; unknown input is reported as ``Fallback`` certainty.
 
+
+How to run it, in this build's own numbers:
+
+.. code-block:: python
+
+   import xpert_python as x
+
+   x.rule_shape("dishwasher_rule")                      = [5, 4]
+   x.rule_decide("dishwasher_rule", [0, 0])             = "eco50"
+   x.rule_decide("dishwasher_rule", [4, 3])             = "glass40"
+
+   blob = x.bayes_uniform_model("dishwasher_bayes")
+   open("/tmp/dishwasher_rule.bin", "wb").write(blob)
+   model = x.BayesModel("/tmp/dishwasher_rule.bin")
+   model.infer("{}")                           # no observation: frozen prior
+
+Indices are per dimension with dimension 0 varying fastest, the same convention the pack's
+own ``input_case()`` uses. An out-of-range index raises instead of being clamped, because a
+clamped index answers a different question than the one that was asked.
+
 Thresholds and constraint roles
 -------------------------------
 
@@ -93,8 +113,12 @@ Thresholds and constraint roles
 Learning demonstration
 ----------------------
 
-The rule pack does not learn and the Bayesian pack is not trained. No feedback
-path can change a dishwasher answer in this example.
+The rule pack does not learn. The Bayesian pack is a two-dimensional conditional model
+(ware type x soil level) with a uniform prior, so ``adapt()`` does move the cell the last
+observation picked while the empty-cell fallback stays frozen. Nothing here is calibrated:
+the prior is uniform and no training data was used, so what learning shows is that the loop
+is wired, not that a preference is worth following.
+
 
 Provenance and assumptions
 --------------------------

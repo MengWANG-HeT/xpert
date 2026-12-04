@@ -157,6 +157,8 @@ struct RefrigeratorBayesPack {
 
     static bayes::Model make_uniform_model() {
         return pack::UniformModelBuilder("refrigerator-uniform-v1")
+            .add_condition("food", "food", {"raw_meat", "ready_to_eat", "produce", "dairy", "unknown"})
+            .add_condition("ambient", "ambient", {"hot", "normal", "cold", "unknown"})
             .add_categorical("level", {"coldest", "cold", "normal"})
             .finish();
     }

@@ -529,7 +529,7 @@
         "file": "test_package/test/unit/f2_batch1_test.cpp",
         "anchor": "EXPECT_EQ(dryer.attributes.at(\"temperature\").support.at(\"conservative_index\").get_int(), 0);"
       },
-      "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
+      "why": "the empty cell resolves to m0_alpha, which is uniform and frozen, so the answer is whichever index the schema puts first -- and adaptation cannot move it"
     },
     {
       "id": "dishwasher_bayes-uniform-prior-fallback",
@@ -545,7 +545,7 @@
         "file": "test_package/test/unit/f2_batch1_test.cpp",
         "anchor": "EXPECT_EQ(dw.attributes.at(\"program\").support.at(\"conservative_index\").get_int(), 0);"
       },
-      "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
+      "why": "the empty cell resolves to m0_alpha, which is uniform and frozen, so the answer is whichever index the schema puts first -- and adaptation cannot move it"
     },
     {
       "id": "refrigerator_bayes-uniform-prior-fallback",
@@ -561,7 +561,7 @@
         "file": "test_package/test/unit/f2_batch1_test.cpp",
         "anchor": "EXPECT_EQ(fridge.attributes.at(\"level\").support.at(\"conservative_index\").get_int(), 0);"
       },
-      "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
+      "why": "the empty cell resolves to m0_alpha, which is uniform and frozen, so the answer is whichever index the schema puts first -- and adaptation cannot move it"
     },
     {
       "id": "hvac_mode_rule-class-a-intent",
@@ -649,7 +649,7 @@
         "file": "test_package/test/unit/f2_batch2_test.cpp",
         "anchor": "TEST(F2Batch2Bayes, EveryUniformPriorFallsBackToItsFirstCategory)"
       },
-      "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
+      "why": "the empty cell resolves to m0_alpha, which is uniform and frozen, so the answer is whichever index the schema puts first -- and adaptation cannot move it"
     },
     {
       "id": "water_heater_rule-class-a-intent",
@@ -753,7 +753,7 @@
         "file": "test_package/test/unit/f2_batch2_test.cpp",
         "anchor": "TEST(F2Batch2Bayes, EveryUniformPriorFallsBackToItsFirstCategory)"
       },
-      "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
+      "why": "the empty cell resolves to m0_alpha, which is uniform and frozen, so the answer is whichever index the schema puts first -- and adaptation cannot move it"
     },
     {
       "id": "irrigation_rule-class-a-intent",
@@ -857,7 +857,7 @@
         "file": "test_package/test/unit/f2_batch2_test.cpp",
         "anchor": "TEST(F2Batch2Bayes, EveryUniformPriorFallsBackToItsFirstCategory)"
       },
-      "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
+      "why": "the empty cell resolves to m0_alpha, which is uniform and frozen, so the answer is whichever index the schema puts first -- and adaptation cannot move it"
     },
     {
       "id": "ev_charging_rule-class-a-intent",
@@ -961,7 +961,7 @@
         "file": "test_package/test/unit/f2_batch3_test.cpp",
         "anchor": "TEST(F2Batch3, EveryUniformPriorFallsBackToItsFirstCategory)"
       },
-      "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
+      "why": "the empty cell resolves to m0_alpha, which is uniform and frozen, so the answer is whichever index the schema puts first -- and adaptation cannot move it"
     },
     {
       "id": "maintenance_rule-class-a-intent",
@@ -1065,7 +1065,7 @@
         "file": "test_package/test/unit/f2_batch3_test.cpp",
         "anchor": "TEST(F2Batch3, EveryUniformPriorFallsBackToItsFirstCategory)"
       },
-      "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
+      "why": "the empty cell resolves to m0_alpha, which is uniform and frozen, so the answer is whichever index the schema puts first -- and adaptation cannot move it"
     },
     {
       "id": "triage_rule-class-a-intent",
@@ -1185,7 +1185,7 @@
         "file": "test_package/test/unit/f2_batch3_test.cpp",
         "anchor": "TEST(F2Batch3, EveryUniformPriorFallsBackToItsFirstCategory)"
       },
-      "why": "uniform prior means every category is equally likely, so the answer is whichever index the schema puts first"
+      "why": "the empty cell resolves to m0_alpha, which is uniform and frozen, so the answer is whichever index the schema puts first -- and adaptation cannot move it"
     },
     {
       "id": "triage-not-a-medical-device",
@@ -1198,6 +1198,54 @@
       "level": 1,
       "gate": "claim_gate.py:C7,C8",
       "why": "the statement is true of the vocabulary rather than of a disclaimer: triage_rule consumes impact and blocking only, and no clinical field exists to be misread. It is declared at level 1 because nothing measured it -- it is a scope statement, not an accuracy claim."
+    },
+    {
+      "id": "f2-bayes-frozen-fallback",
+      "text": "in a nine-domain Bayesian pack the observed cell learns while the missing-observation fallback does not",
+      "subject": {
+        "pack": "dryer_bayes",
+        "field": "claims",
+        "value": "frozen m0 fallback"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/bayes_update_test.cpp",
+        "anchor": "EXPECT_FLOAT_EQ(a.arrays.at(\"m0_alpha\").f1(0), 1.0f);"
+      },
+      "why": "DoD 4 says an unreadable input must still get the safest answer; if the fallback learned, the first adaptation would silently make the conservative answer depend on training data (D-09). The paired unfrozen test in the same file proves the frozen assertion is not vacuous"
+    },
+    {
+      "id": "f2-bayes-observation-discriminates",
+      "text": "a nine-domain Bayesian pack is a real conditional model, not a dimensionless uniform prior",
+      "subject": {
+        "pack": "dryer_bayes",
+        "field": "claims",
+        "value": "conditional schema"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_abi_test.cpp",
+        "anchor": "ASSERT_EQ(xpert_bayes_uniform_export(pack, nullptr, 0, &needed), XPERT_OK) << pack;"
+      },
+      "why": "before this the exported model had zero conditioning dimensions, so infer() could not tell two observations apart and adapt() only touched m0_alpha; the export test walks every pack and the C++ update tests pin the cell-versus-fallback split"
+    },
+    {
+      "id": "f2-rule-decidable-from-c",
+      "text": "each nine-domain rule pack is decidable from C by index, without a hand-written wrapper per domain",
+      "subject": {
+        "pack": "triage_rule",
+        "field": "claims",
+        "value": "generic rule entry"
+      },
+      "level": 2,
+      "gate": "claim_gate.py:C6,C7",
+      "test": {
+        "file": "test_package/test/unit/f2_abi_test.cpp",
+        "anchor": "EXPECT_EQ(decide(\"triage_rule\", unknown), \"immediate\");"
+      },
+      "why": "the F2 rule halves previously existed only as C++ templates, so no shipped ABI caller could reach them; out-of-range indices are refused rather than clamped because a clamped answer replies to a different question"
     }
   ]
 }

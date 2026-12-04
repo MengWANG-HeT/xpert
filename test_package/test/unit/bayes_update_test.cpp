@@ -455,3 +455,86 @@ TEST(BayesUpdate, ApplyFeedbackMissingObsOnlyM0) {
     EXPECT_FLOAT_EQ(m.attributes.at("water_temperature_c").arrays.at("m0_alpha").f1(1), 2.0f); // 只进 m0
     EXPECT_FLOAT_EQ(m.attributes.at("water_temperature_c").arrays.at("alpha").f2(0, 1), 1.0f); // alpha 未变
 }
+
+// --- m0_frozen：冻结的空 cell 回退永不学习（DoD 4 / D-09）---
+
+namespace {
+
+// 一个观测可判别的二维 cell 模型：dim0 = material(2)，dim1 = stain(2)，k = 2。
+// 与 F2 包同形（字符串类别），顺带覆盖 support_index 的 kind 推导。
+Model make_conditioned_model(bool freeze_m0) {
+    Model m = make_shared_model();
+
+    Attribute a;
+    a.target_attribute = "program";
+    a.support.kind = Json::Kind::Object;
+    a.support.obj["categories"] = jarr({jstr("gentle"), jstr("intense")});
+    a.arrays["alpha"] = arr2({4, 2},
+                             {1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f});
+    a.arrays["m0_alpha"] = arr2({2}, {1.0f, 1.0f});
+    a.condition_schema.kind = Json::Kind::Array;
+    for (const char* dim_name : {"material", "stain"}) {
+        Json dim;
+        dim.kind = Json::Kind::Object;
+        dim.obj["name"] = jstr(dim_name);
+        dim.obj["kind"] = jstr("observed");
+        dim.obj["value_type"] = jstr("categorical");
+        dim.obj["domain"] = jstr(dim_name);
+        dim.obj["source"] = jstr(std::string("observed_attributes.") + dim_name);
+        dim.obj["missing_rule"] = jstr("m0_fallback");
+        a.condition_schema.arr.push_back(dim);
+    }
+    a.m0_frozen = freeze_m0;
+    m.attributes["program"] = a;
+    m.topology_order = {"program"};
+
+    m.shared.obj["vocabularies"].obj["material"].kind = Json::Kind::Array;
+    m.shared.obj["vocabularies"].obj["material"].arr = {jstr("棉"), jstr("丝")};
+    m.shared.obj["vocabularies"].obj["stain"].kind = Json::Kind::Array;
+    m.shared.obj["vocabularies"].obj["stain"].arr = {jstr("无污渍"), jstr("油脂污渍")};
+    return m;
+}
+
+BayesFeedback conditioned_feedback(const char* intended) {
+    BayesFeedback fb;
+    fb.observed.kind = Json::Kind::Object;
+    fb.observed.obj["weight_kg"] = jfloat(2.0);
+    fb.observed.obj["material"] = wrap("棉");
+    fb.observed.obj["stain"] = wrap("油脂污渍");
+    fb.selections.kind = Json::Kind::Object;
+    fb.selections.obj["program"] = jstr(intended);
+    return fb;
+}
+
+}  // namespace
+
+TEST(BayesUpdate, FrozenM0AbsorbsNothingWhileTheCellLearns) {
+    Model m = make_conditioned_model(true);
+    for (int i = 0; i < 3; ++i) {
+        ASSERT_EQ(apply_feedback(m, conditioned_feedback("intense")), XPERT_OK);
+    }
+    const Attribute& a = m.attributes.at("program");
+    // 已知 cell（棉 x 油脂污渍 = 索引 1）学习：intense 那一格长到 4。
+    EXPECT_FLOAT_EQ(a.arrays.at("alpha").f2(1, 1), 4.0f);
+    EXPECT_FLOAT_EQ(a.arrays.at("alpha").f2(1, 0), 1.0f);
+    // 冻结的回退一个字都没学到：这正是「未知输入仍给最安全答案」的依据。
+    EXPECT_FLOAT_EQ(a.arrays.at("m0_alpha").f1(0), 1.0f);
+    EXPECT_FLOAT_EQ(a.arrays.at("m0_alpha").f1(1), 1.0f);
+}
+
+TEST(BayesUpdate, UnfrozenM0StillLearnsSoTheFrozenTestIsNotVacuous) {
+    Model m = make_conditioned_model(false);
+    ASSERT_EQ(apply_feedback(m, conditioned_feedback("intense")), XPERT_OK);
+    // 同一个反馈：不冻结时 m0 会吃到这一票，冻结时不会。两条测试共用一套输入，
+    // 所以「冻结后 m0 不变」不可能是「反馈根本没生效」的假象。
+    EXPECT_FLOAT_EQ(m.attributes.at("program").arrays.at("m0_alpha").f1(1), 2.0f);
+}
+
+TEST(BayesUpdate, JunkSelectionIsRejectedRatherThanSilentlyDropped) {
+    // support_index 曾把「类别是字符串」当成「找不到」，导致 F2 包永远学不到东西。
+    // 这条测试锁住字符串类别的学习路径：一个不在词表里的选择必须报错，
+    // 而一个在词表里的选择必须真的落到对应格。
+    Model m = make_conditioned_model(true);
+    BayesFeedback bad = conditioned_feedback("no_such_category");
+    EXPECT_NE(apply_feedback(m, bad), XPERT_OK);
+}

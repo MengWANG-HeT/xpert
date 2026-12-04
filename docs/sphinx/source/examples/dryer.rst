@@ -74,6 +74,26 @@ enabled, and a certainty. The Bayesian engine returns the same categorical value
 as JSON. Neither returns per-field ``origin``: the pack reports ``Fallback``
 certainty for unknown input instead, and the page states which case that covers.
 
+
+How to run it, in this build's own numbers:
+
+.. code-block:: python
+
+   import xpert_python as x
+
+   x.rule_shape("dryer_rule")                      = [4, 4]
+   x.rule_decide("dryer_rule", [0, 0])             = "high"
+   x.rule_decide("dryer_rule", [3, 3])             = "low"
+
+   blob = x.bayes_uniform_model("dryer_bayes")
+   open("/tmp/dryer_rule.bin", "wb").write(blob)
+   model = x.BayesModel("/tmp/dryer_rule.bin")
+   model.infer("{}")                           # no observation: frozen prior
+
+Indices are per dimension with dimension 0 varying fastest, the same convention the pack's
+own ``input_case()`` uses. An out-of-range index raises instead of being clamped, because a
+clamped index answers a different question than the one that was asked.
+
 Thresholds and constraint roles
 -------------------------------
 
@@ -98,9 +118,12 @@ Thresholds and constraint roles
 Learning demonstration
 ----------------------
 
-The rule pack does not learn. The Bayesian pack holds a uniform prior and is not
-trained, so feedback cannot change an answer here; the adaptation path is
-demonstrated on the washing-machine domain, which has a trained model.
+The rule pack does not learn. The Bayesian pack is a two-dimensional conditional model
+(fabric x load size) with a uniform prior, so ``adapt()`` does move the cell the
+last observation picked while the empty-cell fallback stays frozen. Nothing here is
+calibrated: the prior is uniform and no training data was used, so what learning shows is
+that the loop is wired, not that a preference is worth following.
+
 
 Provenance and assumptions
 --------------------------

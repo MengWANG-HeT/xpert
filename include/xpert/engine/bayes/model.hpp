@@ -56,6 +56,10 @@ struct Attribute {
     Json support;          // {"categories":[...]} 或 {"bin_edges":[...]}
     Json gate;             // null 或 {"type","upstream","positive_when","else_value"}
     Json constraints;      // null 或列表
+    // 空 cell 回退是否冻结。为 true 时 `adapt()` 不更新 `m0_alpha`：观测缺失永远落回
+    // 声明时的保守分布，于是"未知输入 → 最安全输出"（DoD 4）不会因为学习而失效。
+    // `alpha[cell]` 不受影响，已知观测仍可学。
+    bool m0_frozen = false;
     std::map<std::string, Array> arrays;
 };
 

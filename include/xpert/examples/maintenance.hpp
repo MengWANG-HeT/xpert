@@ -158,6 +158,8 @@ struct MaintenanceBayesPack {
 
     static bayes::Model make_uniform_model() {
         return pack::UniformModelBuilder("maintenance-uniform-v1")
+            .add_condition("condition", "condition", {"critical", "degraded", "nominal", "unknown"})
+            .add_condition("criticality", "criticality", {"line_stopping", "supporting", "non_essential", "unknown"})
             .add_categorical("action", {"immediate", "scheduled", "monitor"})
             .finish();
     }

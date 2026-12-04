@@ -74,6 +74,26 @@ The rule engine returns a plan, a target state of charge, and a certainty. The B
 engine returns the plan as JSON. No per-field ``origin`` is returned; unknown input is
 reported as ``Fallback`` certainty.
 
+
+How to run it, in this build's own numbers:
+
+.. code-block:: python
+
+   import xpert_python as x
+
+   x.rule_shape("ev_charging_rule")                      = [4, 4]
+   x.rule_decide("ev_charging_rule", [0, 0])             = "standard"
+   x.rule_decide("ev_charging_rule", [3, 3])             = "trickle"
+
+   blob = x.bayes_uniform_model("ev_charging_bayes")
+   open("/tmp/ev_charging_rule.bin", "wb").write(blob)
+   model = x.BayesModel("/tmp/ev_charging_rule.bin")
+   model.infer("{}")                           # no observation: frozen prior
+
+Indices are per dimension with dimension 0 varying fastest, the same convention the pack's
+own ``input_case()`` uses. An out-of-range index raises instead of being clamped, because a
+clamped index answers a different question than the one that was asked.
+
 Thresholds and constraint roles
 -------------------------------
 
@@ -97,8 +117,12 @@ Thresholds and constraint roles
 Learning demonstration
 ----------------------
 
-Neither pack learns. The uniform prior means no feedback can move a charging answer in
-this example, and the page says so rather than implying adaptation.
+The rule pack does not learn. The Bayesian pack is a two-dimensional conditional model
+(state of charge x departure window) with a uniform prior, so ``adapt()`` does move the cell the
+last observation picked while the empty-cell fallback stays frozen. Nothing here is
+calibrated: the prior is uniform and no training data was used, so what learning shows is
+that the loop is wired, not that a charging preference is worth following.
+
 
 Provenance and assumptions
 --------------------------

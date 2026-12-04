@@ -79,6 +79,26 @@ The rule engine returns an action and a certainty. The Bayesian engine returns t
 as JSON. No per-field ``origin`` is returned; unknown input is reported as ``Fallback``
 certainty.
 
+
+How to run it, in this build's own numbers:
+
+.. code-block:: python
+
+   import xpert_python as x
+
+   x.rule_shape("maintenance_rule")                      = [4, 4]
+   x.rule_decide("maintenance_rule", [0, 0])             = "immediate"
+   x.rule_decide("maintenance_rule", [3, 3])             = "immediate"
+
+   blob = x.bayes_uniform_model("maintenance_bayes")
+   open("/tmp/maintenance_rule.bin", "wb").write(blob)
+   model = x.BayesModel("/tmp/maintenance_rule.bin")
+   model.infer("{}")                           # no observation: frozen prior
+
+Indices are per dimension with dimension 0 varying fastest, the same convention the pack's
+own ``input_case()`` uses. An out-of-range index raises instead of being clamped, because a
+clamped index answers a different question than the one that was asked.
+
 Thresholds and constraint roles
 -------------------------------
 
@@ -102,10 +122,13 @@ Thresholds and constraint roles
 Learning demonstration
 ----------------------
 
-Neither pack learns. The uniform prior means no feedback can move a maintenance answer in
-this example, and the page says so rather than implying adaptation. That matters more here
-than elsewhere: a deployment that learned "we usually keep running" from past deferrals
-would learn exactly the wrong thing.
+The rule pack does not learn. The Bayesian pack is a two-dimensional conditional model
+(condition band x criticality) with a uniform prior, so ``adapt()`` does move the cell the
+last observation picked while the empty-cell fallback stays frozen. That split matters more
+here than elsewhere: a deployment whose *fallback* learned "we usually keep running" from
+past deferrals would learn exactly the wrong thing, so the fallback is the one part that is
+not allowed to move.
+
 
 Provenance and assumptions
 --------------------------

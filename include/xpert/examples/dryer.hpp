@@ -173,6 +173,8 @@ struct DryerBayesPack {
 
     static bayes::Model make_uniform_model() {
         return pack::UniformModelBuilder("dryer-uniform-v1")
+            .add_condition("fabric", "fabric", {"cotton", "synthetic", "wool", "unknown"})
+            .add_condition("load_size", "load_size", {"small", "medium", "large", "unknown"})
             .add_categorical("temperature", {"low", "medium", "high"})
             .finish();
     }

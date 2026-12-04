@@ -168,6 +168,8 @@ struct DishwasherBayesPack {
 
     static bayes::Model make_uniform_model() {
         return pack::UniformModelBuilder("dishwasher-uniform-v1")
+            .add_condition("ware", "ware", {"ceramic", "glass", "plastic", "steel", "unknown"})
+            .add_condition("soil", "soil", {"light", "medium", "heavy", "unknown"})
             .add_categorical("program", {"glass40", "eco50", "normal65", "intensive70"})
             .finish();
     }

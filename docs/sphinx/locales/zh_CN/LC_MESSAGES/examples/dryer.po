@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 13:48+0800\n"
+"POT-Creation-Date: 2026-12-04 16:27+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,91 +19,91 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/examples/dryer.rst:2 b16118a607174b589026cf84e07beb06
+#: ../../source/examples/dryer.rst:2 0462188768be4f91ae99047481127ad6
 msgid "Dryer: an F2 example"
 msgstr "烘干机：一个 F2 示例"
 
-#: ../../source/examples/dryer.rst:-1 5877a9a8fe14475a93d3da3e81644c28
+#: ../../source/examples/dryer.rst:-1 3f530daed2ec484a898458fc34cf4ef3
 msgid "Fidelity"
 msgstr "保真度"
 
-#: ../../source/examples/dryer.rst:8 871c803cd4d04b8e838596da911f31e5
+#: ../../source/examples/dryer.rst:8 fec5dde1cb5f45d3af42af4f669a5b94
 msgid "Dual-engine coexistence"
 msgstr "双引擎并存"
 
-#: ../../source/examples/dryer.rst:12 93616d6b807f498a90559227a5098c76
+#: ../../source/examples/dryer.rst:12 7e2338f76fbd44f98faeb8dc53a3de04
 msgid ""
 "This example is **uncalibrated**. It shows how a dryer domain is wired "
 "into both engines; it does not establish drying efficacy or garment "
 "protection for any real machine."
 msgstr "本示例属于 :strong:`未标定` 结构。它只演示烘干机域如何接入两个引擎，不构成对任何真实机器的烘干效果或衣物保护结论。"
 
-#: ../../source/examples/dryer.rst:17 73a13a5449ac49f48768904059bc5018
+#: ../../source/examples/dryer.rst:17 1909b4dfc7e9457bbe864640b613818f
 msgid "Input vocabulary"
 msgstr "输入词表"
 
-#: ../../source/examples/dryer.rst:19 b56bea2405f8422480ee205f9edb7d61
+#: ../../source/examples/dryer.rst:19 a5301cf3fe98406684fc944a64bfb92a
 msgid "The rule pack takes two dimensions, each with an explicit unknown value:"
 msgstr "规则包接收两个维度，每个维度都有显式的未知取值："
 
-#: ../../source/examples/dryer.rst:25 0d9aff0b77ae4363af7fae8d1b980091
+#: ../../source/examples/dryer.rst:25 2d4c92323fd74745ad2d5bae04909bb6
 msgid "Dimension"
 msgstr "维度"
 
-#: ../../source/examples/dryer.rst:26 d77830f6cf394184b26044f31c4b2db8
+#: ../../source/examples/dryer.rst:26 ebd8705a747348f8a18e83f1cab0d91d
 msgid "Values"
 msgstr "取值"
 
-#: ../../source/examples/dryer.rst:27 50000b4c733644b7ac7bf5b2f145744e
+#: ../../source/examples/dryer.rst:27 549e33599b5e44939447ca99a1e8ca6f
 msgid "Unknown means"
 msgstr "未知的含义"
 
-#: ../../source/examples/dryer.rst:28 b376e8abe3a44617b9df0ffa7e29e1c7
+#: ../../source/examples/dryer.rst:28 5255ac63f1b245589f8e647b50a9e4cc
 msgid "Fabric"
 msgstr "面料"
 
-#: ../../source/examples/dryer.rst:29 465108442cef40ec941519defea704e0
+#: ../../source/examples/dryer.rst:29 8ddbc9f3e3b44f09afd593f5eefd5d82
 msgid "cotton, synthetic, wool"
 msgstr "棉、化纤、羊毛"
 
-#: ../../source/examples/dryer.rst:30 962aa29034cf4e4d8411088ca9309fc2
+#: ../../source/examples/dryer.rst:30 819b4b5096dd485d993d8f05281d757d
 msgid "the caller does not know the care label"
 msgstr "调用方不知道洗涤标签"
 
-#: ../../source/examples/dryer.rst:31 d4b55b88df634638bb106284badb80a6
+#: ../../source/examples/dryer.rst:31 2c09155677794d6bb3074dbab4596a7a
 msgid "Load size"
 msgstr "装载量"
 
-#: ../../source/examples/dryer.rst:32 9ca605c9e26449c7a130a67beb4c88aa
+#: ../../source/examples/dryer.rst:32 4dabd1ba8f864847ae29262c63f58c2a
 msgid "small, medium, large"
 msgstr "小、中、大"
 
-#: ../../source/examples/dryer.rst:33 df79f93d622f4499b63d7c11bab301b5
+#: ../../source/examples/dryer.rst:33 c353256c9a7d46ef8f17f4279c74cdf5
 msgid "the drum contents were not classified"
 msgstr "滚筒内的衣物没有分类"
 
-#: ../../source/examples/dryer.rst:35 35bb95b3c4fb46b9b5b7d7304b93882a
+#: ../../source/examples/dryer.rst:35 72bf95abce864712b9a664863d95c79b
 msgid ""
 "The Bayesian pack declares one categorical target, ``temperature``, with "
 "the same three values in the same order."
 msgstr "贝叶斯包声明一个分类目标 ``temperature``，三个取值及其顺序与规则侧一致。"
 
-#: ../../source/examples/dryer.rst:39 71c90a8935b94a58823ca3cd2e6ad259
+#: ../../source/examples/dryer.rst:39 45b67c853e1c4cabac8ec99d6838835b
 msgid "Derived facts and conditions"
 msgstr "派生事实与条件"
 
-#: ../../source/examples/dryer.rst:41 29d9b8bee6344943bb9775841795739d
+#: ../../source/examples/dryer.rst:41 97b08c5d1bdc49d1aede16675213209e
 msgid ""
 "There are no derived facts: the decision depends only on the two declared"
 " dimensions. A pack that derived a care fact would have to declare that "
 "fact as a third dimension so the decision table stayed enumerable."
 msgstr "没有派生事实：决策只依赖这两个声明的维度。若某个域要派生一个护理事实，就必须把它声明为第三个维度，否则决策表无法穷尽。"
 
-#: ../../source/examples/dryer.rst:46 fbb5a742b87b4a6d862d5cbc98a304da
+#: ../../source/examples/dryer.rst:46 c8eba70dfd2645ff9a114358a5425b7f
 msgid "Decision cascade (rule engine)"
 msgstr "决策级联（规则引擎）"
 
-#: ../../source/examples/dryer.rst:48 23ce02d8f064448c96ec983304943eea
+#: ../../source/examples/dryer.rst:48 e9b445b7ce1f4624b3ae8269598c8d41
 msgid ""
 "The table is exhaustive: 4 fabrics by 4 loads is 16 cases, and the "
 "conformance suite asserts that the declared product equals the declared "
@@ -115,11 +115,11 @@ msgstr ""
 "决策表是穷尽的：4 种面料 × 4 档装载 = 16 "
 "例，符合性套件断言声明的维度乘积等于声明的用例数。羊毛与化纤止步于低温；棉在非大装载时走高温，大装载改用中温以免过度烘干。任一维未知即短路到低温，也就是保守答案。"
 
-#: ../../source/examples/dryer.rst:55 4896c5c5bd0d4b058cc88566df7beefb
+#: ../../source/examples/dryer.rst:55 951b02ee423942d6a727f8cf6c93985d
 msgid "Inference topology (Bayesian engine)"
 msgstr "推理拓扑（贝叶斯引擎）"
 
-#: ../../source/examples/dryer.rst:57 47fd2ebfb5eb4699b67aeeb0f794cc0f
+#: ../../source/examples/dryer.rst:57 b52f57d3fb204b59974f81e8d2db45ea
 msgid ""
 "``DryerBayesPack`` declares one attribute with no conditioning dimensions"
 " and a uniform prior. With no training data every cell is empty, so "
@@ -134,15 +134,15 @@ msgstr ""
 "排在最前，并在该顺序旁声明 ``support.conservative_index: "
 "0``，所以回退给出的是保守值，而不是碰巧排在第一位的那一个。"
 
-#: ../../source/examples/dryer.rst:64 43aed4add56a4204bb538fef1104ecfb
+#: ../../source/examples/dryer.rst:64 e131f7e3fbbd4d0984523d44ea59855e
 msgid "The bars below are that distribution, not an illustration of one:"
 msgstr "下图画的正是这条分布，不是示意："
 
-#: ../../source/examples/dryer.rst:70 f9b7d26c362f4a11a6bb2f188cc9f610
+#: ../../source/examples/dryer.rst:70 ba6003e96dd346418aabb64299ee58e1
 msgid "Output vocabulary"
 msgstr "输出词表"
 
-#: ../../source/examples/dryer.rst:72 55ed1cbf22c740e791ab3d58f67263df
+#: ../../source/examples/dryer.rst:72 7a19e22d78224a6d83ed6c681ec7fa40
 msgid ""
 "The rule engine returns a temperature, a duration in minutes, whether "
 "drying is enabled, and a certainty. The Bayesian engine returns the same "
@@ -153,74 +153,91 @@ msgstr ""
 "规则引擎返回温度、分钟时长、是否启用烘干，以及置信度。贝叶斯引擎以 JSON 返回同一个分类值。两者都不返回逐字段 "
 "``origin``：未知输入改由 ``Fallback`` 置信度表达，本页写明了它覆盖哪一种情形。"
 
-#: ../../source/examples/dryer.rst:78 e50ef9e66984449e9069695a50f663b4
+#: ../../source/examples/dryer.rst:78 2eb819e4f1b044c7bc0cea8f1cf8a265
+msgid "How to run it, in this build's own numbers:"
+msgstr ""
+
+#: ../../source/examples/dryer.rst:93 c9ef394cec874a2da0c47b2625432ea6
+msgid ""
+"Indices are per dimension with dimension 0 varying fastest, the same "
+"convention the pack's own ``input_case()`` uses. An out-of-range index "
+"raises instead of being clamped, because a clamped index answers a "
+"different question than the one that was asked."
+msgstr ""
+
+#: ../../source/examples/dryer.rst:98 0fcd8453cb6c4cda935ec429cc56575b
 msgid "Thresholds and constraint roles"
 msgstr "阈值与约束角色"
 
-#: ../../source/examples/dryer.rst:84 f043fcdcd23c4dc69f2c694a05e63e24
+#: ../../source/examples/dryer.rst:104 e94bd1a09024443e933f3667c0d05971
 msgid "Threshold"
 msgstr "阈值"
 
-#: ../../source/examples/dryer.rst:85 1239bf52612340bab741a463e3889050
+#: ../../source/examples/dryer.rst:105 9e86a700a6b64862aef6093e5001dd58
 msgid "Role"
 msgstr "角色"
 
-#: ../../source/examples/dryer.rst:86 b99776cae9514ebda5c6c9834da3a8ce
+#: ../../source/examples/dryer.rst:106 b88f9c8444334efbb070bad1ab94ba29
 msgid "Note"
 msgstr "说明"
 
-#: ../../source/examples/dryer.rst:87 ad8e8e2d7b5846f2b6f907a558d40d45
+#: ../../source/examples/dryer.rst:107 d7470e9e21ac4a829f7ce66f6f976b0f
 msgid "50 / 60 / 70 °C"
 msgstr "50 / 60 / 70 °C"
 
-#: ../../source/examples/dryer.rst:88 ../../source/examples/dryer.rst:92
-#: e3c05aa7476740f1b9e0af8914499536
+#: ../../source/examples/dryer.rst:108 ../../source/examples/dryer.rst:112
+#: 009ee68322b24f449d2b317def1e029d 8d7f907cbc0540afa9f8f216aac28d4a
 msgid "Engineering"
 msgstr "工程"
 
-#: ../../source/examples/dryer.rst:89 7e8ff70cd06d46bcba19310dddcf341b
+#: ../../source/examples/dryer.rst:109 a942d2b11e614e61b693f3fc73585a05
 msgid ""
 "the three temperature steps; published guides span roughly 45–80 °C and "
 "this ladder stays at the conservative end"
 msgstr "三档温度；公开指南大致覆盖 45–80 °C，本阶梯停在保守的一端"
 
-#: ../../source/examples/dryer.rst:91 e7afe0c7750341ddb11fb9613a25b158
+#: ../../source/examples/dryer.rst:111 5c5cf0f2f5cd4b298dfdd6620fbac6e5
 msgid "40 / 50 / 60 / 80 min"
 msgstr "40 / 50 / 60 / 80 分钟"
 
-#: ../../source/examples/dryer.rst:93 0fa50fbc327945a0bb424bba060cab0b
+#: ../../source/examples/dryer.rst:113 7131702328c34391a8e26f79c65c58ce
 msgid "example durations, not validated limits"
 msgstr "示例时长，不是经验证的限值"
 
-#: ../../source/examples/dryer.rst:94 16136a43e0954ab3bee995d3af6e3701
+#: ../../source/examples/dryer.rst:114 d08e12336eb64155b49b1e52ac6c7832
 msgid "low temperature as the unknown fallback"
 msgstr "未知输入回退低温"
 
-#: ../../source/examples/dryer.rst:95 b662fcbf1f574fbe9ea4a26a3483446c
+#: ../../source/examples/dryer.rst:115 5e90726412ec47a9a292aec75a6ee95c
 msgid "Safety"
 msgstr "安全"
 
-#: ../../source/examples/dryer.rst:96 ee4cb9bb2db7445dad3d527bf9d853ca
+#: ../../source/examples/dryer.rst:116 bef47f72ee5a439ea2fadb3cf9c2a31a
 msgid "never learnable: the feedback channel cannot move it"
 msgstr "永不学习：反馈通道无法移动它"
 
-#: ../../source/examples/dryer.rst:99 d69dbe0cd8334fdeb596c6d73a02058b
+#: ../../source/examples/dryer.rst:119 215d9c548d37429bb69550c7decb3231
 msgid "Learning demonstration"
 msgstr "学习演示"
 
-#: ../../source/examples/dryer.rst:101 7c76810313f24d398afd0f7ee138ab1e
+#: ../../source/examples/dryer.rst:121 e49da22d99654e53b5cbc1249ae8cbe5
 msgid ""
-"The rule pack does not learn. The Bayesian pack holds a uniform prior and"
-" is not trained, so feedback cannot change an answer here; the adaptation"
-" path is demonstrated on the washing-machine domain, which has a trained "
-"model."
-msgstr "规则包不学习。贝叶斯包只有均匀先验、未训练，所以反馈在这里无法改变答案；自适应路径由拥有已训练模型的洗衣机域演示。"
+"The rule pack does not learn. The Bayesian pack is a two-dimensional "
+"conditional model (fabric x load size) with a uniform prior, so "
+"``adapt()`` does move the cell the last observation picked while the "
+"empty-cell fallback stays frozen. Nothing here is calibrated: the prior "
+"is uniform and no training data was used, so what learning shows is that "
+"the loop is wired, not that a preference is worth following."
+msgstr ""
+"规则包不学习。贝叶斯包是二维条件模型（面料 × 装载量）配均匀先验，所以 ``adapt()`` 确实会移动上一次观测"
+"所选中那一格，而空 cell 回退保持冻结。这里没有任何标定：先验均匀、没有用训练数据，因此学习所展示的只是"
+"闭环已接通，而不是某个偏好值得被采纳。"
 
-#: ../../source/examples/dryer.rst:106 8ac8c30a3f8b4fb188e655b4f2415618
+#: ../../source/examples/dryer.rst:129 2d816abe95f54b05a02152784dcb5136
 msgid "Provenance and assumptions"
 msgstr "溯源与假设"
 
-#: ../../source/examples/dryer.rst:108 c02c57ceb7254fe59310cea93a65c76c
+#: ../../source/examples/dryer.rst:131 ebc6083ad8f5445981672721ea7fa6df
 msgid ""
 "The fabric-to-temperature relation is taken from two public appliance "
 "guides (linked in the manifest). The specific durations are assumptions "
@@ -231,11 +248,11 @@ msgstr ""
 "面料与温度的关系取自两份公开器具指南（链接见 manifest）。具体时长是假设并已如此标注；``manifest().sources`` "
 "全部收录，包括说明回退是设计选择的 ``model_knowledge`` 条目。"
 
-#: ../../source/examples/dryer.rst:114 eb1e5ab3253048c6a3205f7708b7d366
+#: ../../source/examples/dryer.rst:137 df6fd9904c2c4c21a3ce4ff11ba7b7fd
 msgid "Disclaimer and \"may not say\""
 msgstr "免责声明与「不可说」"
 
-#: ../../source/examples/dryer.rst:116 4fa7ebb2568645e79259b20dbe128a27
+#: ../../source/examples/dryer.rst:139 f275494ce89c490c862dee57afd728c7
 #, fuzzy
 msgid ""
 "This example does not establish drying efficacy, energy performance, "
@@ -517,4 +534,14 @@ msgstr "本示例不构成对烘干效果、能耗、衣物保护或符合任何
 
 #~ msgid "Disclaimer"
 #~ msgstr "免责声明"
+
+#~ msgid ""
+#~ "The rule pack does not learn. The"
+#~ " Bayesian pack holds a uniform prior"
+#~ " and is not trained, so feedback "
+#~ "cannot change an answer here; the "
+#~ "adaptation path is demonstrated on the"
+#~ " washing-machine domain, which has a"
+#~ " trained model."
+#~ msgstr "规则包不学习。贝叶斯包只有均匀先验、未训练，所以反馈在这里无法改变答案；自适应路径由拥有已训练模型的洗衣机域演示。"
 

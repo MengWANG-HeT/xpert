@@ -96,6 +96,111 @@ def test_bayes_distribution():
         assert abs(entry["probs"][1] - 0.25) < 1e-6
 
 
+# --- 9 个 F2 域：从 Python 真的能跑（不是只有 C++ 模板能调） -----------------
+
+F2_RULE_PACKS = [
+    "dryer_rule", "dishwasher_rule", "refrigerator_rule", "hvac_mode_rule",
+    "water_heater_rule", "irrigation_rule", "ev_charging_rule",
+    "maintenance_rule", "triage_rule",
+]
+
+F2_BAYES_PACKS = [
+    "dryer_bayes", "dishwasher_bayes", "refrigerator_bayes", "hvac_mode_bayes",
+    "water_heater_bayes", "irrigation_bayes", "ev_charging_bayes",
+    "maintenance_bayes", "triage_bayes",
+]
+
+
+def test_every_f2_rule_pack_decides():
+    """九个域的规则引擎从 Python 可决策，且保守回退取得到。
+
+    这条测试的意义不在于"能调用"，而在于它原来**不能**：通用规则入口存在之前，
+    装了库的 Python 使用者只能跑洗衣机。
+    """
+    for pack in F2_RULE_PACKS:
+        shape = xpert_python.rule_shape(pack)
+        assert len(shape) >= 1, pack
+        assert all(s >= 1 for s in shape), pack
+
+        first = [0] * len(shape)
+        label = xpert_python.rule_decide(pack, first)
+        assert isinstance(label, str) and label, pack
+
+        last = [s - 1 for s in shape]
+        assert xpert_python.rule_decide(pack, last), pack
+
+
+def test_triage_fallback_is_the_most_urgent():
+    """未知输入 → immediate。本库唯一「保守 = 最高优先级」的域。"""
+    shape = xpert_python.rule_shape("triage_rule")
+    unknown = [s - 1 for s in shape]
+    assert xpert_python.rule_decide("triage_rule", unknown) == "immediate"
+
+
+def test_out_of_range_index_raises():
+    """越界下标必须报错，而不是被夹紧——夹紧会让调用方拿到另一个问题的答案。"""
+    shape = xpert_python.rule_shape("triage_rule")
+    try:
+        xpert_python.rule_decide("triage_rule", [shape[0]] + [0] * (len(shape) - 1))
+    except RuntimeError:
+        return
+    raise AssertionError("an out-of-range index was accepted instead of refused")
+
+
+def test_every_f2_bayes_pack_round_trips_through_a_real_model():
+    """每个 F2 贝叶斯包导出的均匀模型都能落盘、加载、推理、更新。"""
+    for pack in F2_BAYES_PACKS:
+        blob = xpert_python.bayes_uniform_model(pack)
+        assert isinstance(blob, (bytes, bytearray)) and len(blob) > 0, pack
+
+        with tempfile.NamedTemporaryFile(suffix=".bin", delete=False) as fh:
+            fh.write(blob)
+            path = fh.name
+        try:
+            model = xpert_python.BayesModel(path)
+            # 空观测也必须能推理：软维缺失 → 回退冻结的 m0_alpha（DoD 4）
+            out = json.loads(model.infer("{}"))
+            assert out, pack
+        finally:
+            os.unlink(path)
+
+
+def test_f2_adaptation_moves_the_answer_but_not_the_fallback():
+    """方法论闭环：已知观测学得动，未知观测仍落在保守档。
+
+    这是 S3 那条冻结语义的可执行说明——
+    如果 `m0_alpha` 跟着反馈走，第二个断言会失败，而"未知输入 → 最安全输出"
+    （DoD 4）与 Safety 永不可学习（D-09）会同时被破坏。
+    """
+    blob = xpert_python.bayes_uniform_model("triage_bayes")
+    with tempfile.NamedTemporaryFile(suffix=".bin", delete=False) as fh:
+        fh.write(blob)
+        path = fh.name
+    try:
+        model = xpert_python.BayesModel(path)
+        known = json.dumps({
+            "impact": {"available": 1, "value": "single"},
+            "blocking": {"available": 1, "value": "cosmetic"},
+        })
+        before = json.loads(model.distribution(known))["priority"]["probs"]
+        assert max(before) - min(before) < 1e-6, "the prior must start uniform"
+
+        for _ in range(8):
+            model.adapt(json.dumps({
+                "observed": json.loads(known),
+                "selections": {"priority": "immediate"},
+            }))
+
+        after = json.loads(model.distribution(known))["priority"]["probs"]
+        assert max(after) > max(before), "known observation did not learn"
+
+        fallback = json.loads(model.distribution("{}"))["priority"]["probs"]
+        assert max(fallback) - min(fallback) < 1e-6, \
+            "the empty-cell fallback moved: unknown input would stop returning the conservative answer"
+    finally:
+        os.unlink(path)
+
+
 if __name__ == "__main__":
     for name in sorted(globals()):
         if name.startswith("test_") and callable(globals()[name]):

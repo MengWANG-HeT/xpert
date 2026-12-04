@@ -166,6 +166,8 @@ struct WaterHeaterBayesPack {
 
     static bayes::Model make_uniform_model() {
         return pack::UniformModelBuilder("water-heater-uniform-v1")
+            .add_condition("use", "use", {"shower", "dishwashing", "unknown"})
+            .add_condition("inlet", "inlet", {"cold", "normal", "unknown"})
             .add_categorical("heat_level", {"safe49", "warm55", "store60"})
             .finish();
     }

@@ -82,6 +82,26 @@ The rule engine returns a priority and a certainty. The Bayesian engine returns 
 as JSON. No per-field ``origin`` is returned; unknown input is reported as ``Fallback``
 certainty.
 
+
+How to run it, in this build's own numbers:
+
+.. code-block:: python
+
+   import xpert_python as x
+
+   x.rule_shape("triage_rule")                      = [4, 4]
+   x.rule_decide("triage_rule", [0, 0])             = "immediate"
+   x.rule_decide("triage_rule", [3, 3])             = "immediate"
+
+   blob = x.bayes_uniform_model("triage_bayes")
+   open("/tmp/triage_rule.bin", "wb").write(blob)
+   model = x.BayesModel("/tmp/triage_rule.bin")
+   model.infer("{}")                           # no observation: frozen prior
+
+Indices are per dimension with dimension 0 varying fastest, the same convention the pack's
+own ``input_case()`` uses. An out-of-range index raises instead of being clamped, because a
+clamped index answers a different question than the one that was asked.
+
 Thresholds and constraint roles
 -------------------------------
 
@@ -102,10 +122,12 @@ Thresholds and constraint roles
 Learning demonstration
 ----------------------
 
-Neither pack learns. The uniform prior means no feedback can move a triage answer in this
-example, and the page says so rather than implying adaptation — which is the right posture
-here too, because a queue that learned "we usually defer these" from its own deferrals would
-digitise its backlog rather than clear it.
+The rule pack does not learn. The Bayesian pack is a two-dimensional conditional model
+(impact x blocking degree) with a uniform prior, so ``adapt()`` does move the cell the last
+observation picked while the empty-cell fallback stays frozen. The frozen fallback is the
+part that matters: a queue that learned from its own deferrals would digitise its backlog
+rather than clear it, so an unreadable work item keeps the urgent answer.
+
 
 Provenance and assumptions
 --------------------------

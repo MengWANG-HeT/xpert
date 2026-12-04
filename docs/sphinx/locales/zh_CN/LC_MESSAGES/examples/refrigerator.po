@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 13:48+0800\n"
+"POT-Creation-Date: 2026-12-04 16:27+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,87 +19,87 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/examples/refrigerator.rst:2 4f5867f1a79a4286891199014bde9683
+#: ../../source/examples/refrigerator.rst:2 6925aca64e584cffa988e34e27870321
 msgid "Refrigerator: an F2 example"
 msgstr "冰箱：一个 F2 示例"
 
-#: ../../source/examples/refrigerator.rst:-1 afcf81da9bc64955804d60dc056819dd
+#: ../../source/examples/refrigerator.rst:-1 149e517e5d934f02ab8639099a5d31b8
 msgid "Fidelity"
 msgstr "保真度"
 
-#: ../../source/examples/refrigerator.rst:8 8cb7c8a673f042d7b9dfdb9a7463e93c
+#: ../../source/examples/refrigerator.rst:8 4da77a1f78c948e4bd6f0a8be34cceb4
 msgid "Dual-engine coexistence"
 msgstr "双引擎并存"
 
-#: ../../source/examples/refrigerator.rst:12 730611f2ae174333b5b51cd99261899d
+#: ../../source/examples/refrigerator.rst:12 764d9d9c0c914fca80387f0b0445831b
 msgid ""
 "This example is **uncalibrated**. It shows how a refrigerator domain is "
 "wired into both engines; it does not establish food safety for any real "
 "appliance."
 msgstr "本示例属于 :strong:`未标定` 结构。它只演示冰箱域如何接入两个引擎，不构成对任何真实器具的食品安全结论。"
 
-#: ../../source/examples/refrigerator.rst:16 0b2e0cf07d5e420bac08b5b2eff8b446
+#: ../../source/examples/refrigerator.rst:16 e2950bcf38bf41e2b403e995a39b568b
 msgid "Input vocabulary"
 msgstr "输入词表"
 
-#: ../../source/examples/refrigerator.rst:22 e9671a5989ff4dc1a6fae765c0ede8a3
+#: ../../source/examples/refrigerator.rst:22 b7228a4b939e4439a258d6d3191a7260
 msgid "Dimension"
 msgstr "维度"
 
-#: ../../source/examples/refrigerator.rst:23 fbbc5e1c0d014616aa25c4a6c6c9efd0
+#: ../../source/examples/refrigerator.rst:23 732c3f01682c4a79b7b0d3867d9db506
 msgid "Values"
 msgstr "取值"
 
-#: ../../source/examples/refrigerator.rst:24 021c8bad8a1043e7a0bc42b24a6c3a4f
+#: ../../source/examples/refrigerator.rst:24 311eb9312bec4acfa141d5ed32026f25
 msgid "Unknown means"
 msgstr "未知的含义"
 
-#: ../../source/examples/refrigerator.rst:25 dfd5c31ba49a46bb906bcab9bc151592
+#: ../../source/examples/refrigerator.rst:25 d8f068f457d5496aa3a19ac5dcecaee8
 msgid "Food"
 msgstr "食材类别"
 
-#: ../../source/examples/refrigerator.rst:26 37614232581240e68d82b1aa67a47e8e
+#: ../../source/examples/refrigerator.rst:26 0257d58104244d5699dc44343c9a62fe
 msgid "raw meat, ready to eat, produce, dairy"
 msgstr "生肉、即食食品、蔬果、奶制品"
 
-#: ../../source/examples/refrigerator.rst:27 1332a06948674794817eb94ed2fd3a00
+#: ../../source/examples/refrigerator.rst:27 8eeb2638d4584247a67671177ec647c0
 msgid "the contents were not identified"
 msgstr "内容物没有识别"
 
-#: ../../source/examples/refrigerator.rst:28 c3aae41ab1224bf5b5f225b9cc4c5479
+#: ../../source/examples/refrigerator.rst:28 0c1337bacc7a405498e401605761c686
 msgid "Ambient"
 msgstr "环境温度"
 
-#: ../../source/examples/refrigerator.rst:29 47201df39de442949cacd354a13845a8
+#: ../../source/examples/refrigerator.rst:29 3ca712ca94d94a88acec50aacc262c19
 msgid "hot, normal, cold"
 msgstr "热、常温、冷"
 
-#: ../../source/examples/refrigerator.rst:30 46f5865da4e34fa2a118772d462a0394
+#: ../../source/examples/refrigerator.rst:30 256d09ea9cec4a69a9e42917d08cd13a
 msgid "the room temperature was not read"
 msgstr "环境温度没有读取"
 
-#: ../../source/examples/refrigerator.rst:32 3137ed33fe5747af9b707b8f545e946b
+#: ../../source/examples/refrigerator.rst:32 f999b6b81c6d4f6aa122fe369ab58287
 msgid ""
 "The Bayesian pack declares one categorical target, ``level``, over the "
 "three cooling steps the rule engine can return."
 msgstr "贝叶斯包声明一个分类目标 ``level``，取值域是规则引擎可能返回的三个制冷档。"
 
-#: ../../source/examples/refrigerator.rst:36 0f279967ee2442448874ea9fe659f65e
+#: ../../source/examples/refrigerator.rst:36 7cfb13bd14644867995b94a3e563ab8d
 msgid "Derived facts and conditions"
 msgstr "派生事实与条件"
 
-#: ../../source/examples/refrigerator.rst:38 da4063584c93420492eedb415bbc64d2
+#: ../../source/examples/refrigerator.rst:38 8501198b53f94a65bc23c6b8320ca09b
 msgid ""
 "No derived facts. The setpoint is a function of the level, so the level "
 "is the only thing the decision produces; the page shows both because a "
 "reader needs the number, not the label."
 msgstr "没有派生事实。设定温度是档位的函数，所以决策只产出档位；本页两者都列，因为读者要的是数字而不是标签。"
 
-#: ../../source/examples/refrigerator.rst:43 81aae1dfad204f94ae552d1654190335
+#: ../../source/examples/refrigerator.rst:43 3d9e414688214271ac003d7f23e6e3e1
 msgid "Decision cascade (rule engine)"
 msgstr "决策级联（规则引擎）"
 
-#: ../../source/examples/refrigerator.rst:45 1d86eb554ed84534bf130cf836742648
+#: ../../source/examples/refrigerator.rst:45 a6f77c5bf2af46b29a0e66a8ca27b1e6
 msgid ""
 "Five food values by four ambient values is 20 cases, and the conformance "
 "suite asserts the declared product equals the declared case count. Raw "
@@ -111,11 +111,11 @@ msgstr ""
 "5 类食材 × 4 档环境 = 20 "
 "例，符合性套件断言声明的维度乘积等于声明的用例数。生肉始终取最冷档。即食食品与奶制品取中间档，室温高时再冷一档。蔬果取最暖档，除非室温高，以免冻伤。任一维未知即返回最冷档。"
 
-#: ../../source/examples/refrigerator.rst:52 470941d4660240e983d0ea79eb62d786
+#: ../../source/examples/refrigerator.rst:52 801d73358ac048499d5906373b6686ca
 msgid "Inference topology (Bayesian engine)"
 msgstr "推理拓扑（贝叶斯引擎）"
 
-#: ../../source/examples/refrigerator.rst:54 b6eb86dd5a7742808e4834e300af1b80
+#: ../../source/examples/refrigerator.rst:54 ff9544f273134b71bdb8e22b232cbd4d
 msgid ""
 "``RefrigeratorBayesPack`` declares one attribute with no conditioning "
 "dimensions and a uniform prior, so every cell is empty and inference "
@@ -127,15 +127,15 @@ msgstr ""
 "``m0_alpha``；``argmax`` 返回第一个索引。``coldest`` "
 "排在最前，``support.conservative_index: 0`` 记录了该顺序是有意为之。"
 
-#: ../../source/examples/refrigerator.rst:59 1d573dc1e09d4bbb8953fe5a2805d8b6
+#: ../../source/examples/refrigerator.rst:59 c9252fb072af4baf876678be09ab41ba
 msgid "The bars below are that distribution, not an illustration of one:"
 msgstr "下图画的正是这条分布，不是示意："
 
-#: ../../source/examples/refrigerator.rst:65 70162829dcb44d08b96d80f0d7988c85
+#: ../../source/examples/refrigerator.rst:65 df1d17c923964c95991786165276aa79
 msgid "Output vocabulary"
 msgstr "输出词表"
 
-#: ../../source/examples/refrigerator.rst:67 f20d82b1b0b5420daeb2e8c5a8db07cd
+#: ../../source/examples/refrigerator.rst:67 09617facbb1842ec8dcd2c2983fff8d6
 msgid ""
 "The rule engine returns a level, a setpoint in degrees Celsius, and a "
 "certainty. The Bayesian engine returns the level as JSON. No per-field "
@@ -145,86 +145,113 @@ msgstr ""
 "规则引擎返回档位、摄氏设定温度与置信度。贝叶斯引擎以 JSON 返回档位。不返回逐字段 ``origin``；未知输入由 ``Fallback``"
 " 置信度表达。"
 
-#: ../../source/examples/refrigerator.rst:72 f07bfe9f321b441eb2793751decc931d
+#: ../../source/examples/refrigerator.rst:72 55881e70e023466d9d6bd9fa9e7ddcf4
+msgid "How to run it, in this build's own numbers:"
+msgstr ""
+
+#: ../../source/examples/refrigerator.rst:87 c1a82492b9d54bbcbacb1a502bcd94dd
+msgid ""
+"Indices are per dimension with dimension 0 varying fastest, the same "
+"convention the pack's own ``input_case()`` uses. An out-of-range index "
+"raises instead of being clamped, because a clamped index answers a "
+"different question than the one that was asked."
+msgstr ""
+
+#: ../../source/examples/refrigerator.rst:92 ad20a878d3b04c25867cca05880b4f01
 msgid "Thresholds and constraint roles"
 msgstr "阈值与约束角色"
 
-#: ../../source/examples/refrigerator.rst:78 c756098aca0a47e3820d518864f57911
+#: ../../source/examples/refrigerator.rst:98 e4ae978efd4f495ea19488395ab23b2d
 msgid "Threshold"
 msgstr "阈值"
 
-#: ../../source/examples/refrigerator.rst:79 58800778dafb41a2bcd3a4248592f043
+#: ../../source/examples/refrigerator.rst:99 efbc4087c42347a599c698fe4a734491
 msgid "Role"
 msgstr "角色"
 
-#: ../../source/examples/refrigerator.rst:80 208d25e8b3d743018e16bd797b9855cf
+#: ../../source/examples/refrigerator.rst:100 49656310ddbd44368d7ef3e4034854b0
 msgid "Note"
 msgstr "说明"
 
-#: ../../source/examples/refrigerator.rst:81 20fbec6aa15341e28da3e29570d94ded
+#: ../../source/examples/refrigerator.rst:101 7031a17171744a1899367aa8252c3c4e
 msgid "4 °C"
 msgstr "4 °C"
 
-#: ../../source/examples/refrigerator.rst:82
-#: ../../source/examples/refrigerator.rst:88 5f65e45b9c66475681c5f0a05084683a
+#: ../../source/examples/refrigerator.rst:102
+#: ../../source/examples/refrigerator.rst:108 22e1cc5f8873432b8869e7d12c140294
+#: 5ede234fa0274d54a8c9cae1a54b5447
 msgid "Safety"
 msgstr "安全"
 
-#: ../../source/examples/refrigerator.rst:83 9231bbfa69f6471087e5c26d5fd7bb3c
+#: ../../source/examples/refrigerator.rst:103 e1f0a7a34fc149869780462ded118bf8
 msgid "the cold-chain ceiling published by USDA/FDA; every step is at or below it"
 msgstr "USDA/FDA 公布的冷链上限；每一档都不高于它"
 
-#: ../../source/examples/refrigerator.rst:84 54a14f2090d64261adc1d549e491dad3
+#: ../../source/examples/refrigerator.rst:104 3f9aba92f61442d0a27e6c6919f0bb0f
 msgid "2 / 3 / 4 °C"
 msgstr "2 / 3 / 4 °C"
 
-#: ../../source/examples/refrigerator.rst:85 a4dc8dc258594c3396d5b1351f953b67
+#: ../../source/examples/refrigerator.rst:105 d0cb1cc43ca44145889f13fcfc2e76d9
 msgid "Engineering"
 msgstr "工程"
 
-#: ../../source/examples/refrigerator.rst:86 81dadd1b5bd84017875e91138ad3940d
+#: ../../source/examples/refrigerator.rst:106 2e8240756d624b7ca5fd6c55f62e1e0e
 msgid "example setpoints, not a calibration of any appliance"
 msgstr "示例设定值，不是对任何器具的标定"
 
-#: ../../source/examples/refrigerator.rst:87 5c1b0674be394c8f93e423599533cb3b
+#: ../../source/examples/refrigerator.rst:107 a31205c71fe64155838b3d28eaff949a
 msgid "coldest step as the unknown fallback"
 msgstr "未知输入回退最冷档"
 
-#: ../../source/examples/refrigerator.rst:89 c33807ca653c45d887bcf477a39ffe5c
+#: ../../source/examples/refrigerator.rst:109 0d68e045bc7248098c64e9e6d99d980a
 msgid "never learnable: a preference cannot warm the fallback"
 msgstr "永不学习：偏好无法把回退调暖"
 
-#: ../../source/examples/refrigerator.rst:92 2ee37062290b4e239409856b92d1e551
+#: ../../source/examples/refrigerator.rst:112 1f108fa4c5314d07b01ad6c237d1df67
 msgid "Learning demonstration"
 msgstr "学习演示"
 
-#: ../../source/examples/refrigerator.rst:94 bd732aa372834e4b8843f02141c42dad
+#: ../../source/examples/refrigerator.rst:114 ed9c4e016af14cc5ab74b401a1749bfb
 msgid ""
-"Neither pack learns. The uniform prior means no feedback can move a "
-"refrigerator answer in this example, and the page says so rather than "
-"implying adaptation."
-msgstr "两个包都不学习。均匀先验意味着本示例中反馈无法改变冰箱的答案，本页明确指出这一点，而不是暗示存在自适应。"
+"The rule pack does not learn. The Bayesian pack is a two-dimensional "
+"conditional model (food band x ambient band) with a uniform prior, so "
+"``adapt()`` does move the cell the last observation picked while the "
+"empty-cell fallback stays frozen. Nothing here is calibrated: the prior "
+"is uniform and no training data was used, so what learning shows is that "
+"the loop is wired, not that a preference is worth following."
+msgstr ""
+"规则包不学习。贝叶斯包是二维条件模型（食材档 × 环境温度档）配均匀先验，所以 ``adapt()`` 确实会移动上一次"
+"观测所选中那一格，而空 cell 回退保持冻结。这里没有任何标定：先验均匀、没有用训练数据，因此学习所展示的"
+"只是闭环已接通，而不是某个偏好值得被采纳。"
 
-#: ../../source/examples/refrigerator.rst:98 545655813e5a408da001e587287d10ac
+#: ../../source/examples/refrigerator.rst:122 71502011388e4b939710faa29b52e0a0
 msgid "Provenance and assumptions"
 msgstr "溯源与假设"
 
-#: ../../source/examples/refrigerator.rst:100 dadd23586012407e99c9ce790651e69c
+#: ../../source/examples/refrigerator.rst:124 4fefa267fa404aad821a1d22f6bdf30e
 msgid ""
 "The 4 °C ceiling is from a published government food-storage chart, "
 "linked in the manifest. The three setpoints are assumptions and are "
 "marked as such."
 msgstr "4 °C 上限来自公开的政府食品储存图表，链接见 manifest。三个设定值是假设，并已如此标注。"
 
-#: ../../source/examples/refrigerator.rst:104 e0f6f94be9c5414aadad3200adfaf701
+#: ../../source/examples/refrigerator.rst:128 31d8db51f8ea43f89875fe7ce0712796
 msgid "Disclaimer and \"may not say\""
 msgstr "免责声明与「不可说」"
 
-#: ../../source/examples/refrigerator.rst:106 8188dde843804462ba6ce5525a2c7a69
+#: ../../source/examples/refrigerator.rst:130 bbd170a3629f447fa1f3c2759bffebec
 #, fuzzy
 msgid ""
 "This example does not establish food safety, shelf life, energy "
 "performance, or compliance with a safety standard. No certification, no "
 "food-safety claim, and no measured accuracy may be stated for it."
 msgstr "本示例不构成对食品安全、保质期、能耗或符合任何安全标准的结论。不得被描述为已认证、食品级安全，或具有任何实测准确率。"
+
+#~ msgid ""
+#~ "Neither pack learns. The uniform prior"
+#~ " means no feedback can move a "
+#~ "refrigerator answer in this example, and"
+#~ " the page says so rather than "
+#~ "implying adaptation."
+#~ msgstr "两个包都不学习。均匀先验意味着本示例中反馈无法改变冰箱的答案，本页明确指出这一点，而不是暗示存在自适应。"
 

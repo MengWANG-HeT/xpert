@@ -37,7 +37,7 @@ Inference topology (Bayesian engine)
 ------------------------------------
 
 <!-- TODO: schema (target attribute + conditions + support + gate + shared
-vocabulary) + uniform prior; empty cell -> m0_alpha (DoD 4). -->
+vocabulary) + uniform prior over cells, frozen empty-cell fallback (DoD 4). -->
 
 Output vocabulary
 -----------------

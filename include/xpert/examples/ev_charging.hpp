@@ -164,6 +164,8 @@ struct EvChargingBayesPack {
 
     static bayes::Model make_uniform_model() {
         return pack::UniformModelBuilder("ev-charging-uniform-v1")
+            .add_condition("soc", "soc", {"low", "medium", "high", "unknown"})
+            .add_condition("window", "window", {"overnight", "short", "unavailable", "unknown"})
             .add_categorical("plan", {"trickle", "standard", "fast", "defer"})
             .finish();
     }

@@ -34,10 +34,22 @@ struct BayesFeedback {
 /** user_value → support 索引（categories 精确匹配 / binned clip 落箱）；非法返回 -1。 */
 inline int support_index(const Attribute& attr, const Json& value) {
     if (attr.support.contains("categories")) {
-        if (value.is_bool() || value.kind != Json::Kind::Int) {
+        if (value.is_bool()) {
             return -1;
         }
         const auto& cats = attr.support.at("categories").arr;
+        if (cats.empty()) {
+            return -1;
+        }
+        // 类别取值类型由数据决定，**不是**由这里硬编码成整数。原来的实现要求
+        // `value.kind == Int`，那对训练出来的 model.bin 成立（它把类别编码成 0/1/2），
+        // 但一个声明了人类可读类别（"immediate"/"trickle"）的域包就永远匹配不上，
+        // 于是 adapt 静默返回 XPERT_ERR_FEEDBACK_RANGE —— 域"能编译"但学不动。
+        // 现在按 support 自己的类型去比：字符类别比字符，整数类别比整数。
+        const Json::Kind want = cats.front().kind;
+        if (value.kind != want) {
+            return -1;
+        }
         for (std::size_t i = 0; i < cats.size(); ++i) {
             if (json_equal(cats[i], value)) {
                 return static_cast<int>(i);
@@ -147,10 +159,15 @@ inline xpert_err_t apply_feedback(Model& model, const BayesFeedback& feedback) {
             return XPERT_ERR_FEEDBACK_RANGE;
         }
 
-        // m0_alpha 无条件 +1（与训练侧 m0_count[k] += w 先于 cell 定位一致）
-        auto m0_it = attr.arrays.find("m0_alpha");
-        if (m0_it != attr.arrays.end()) {
-            m0_it->second.f32[static_cast<std::size_t>(bin)] += 1.0f;
+        // m0_alpha 是"观测缺失"落回的那个分布。它默认随反馈更新（与训练侧
+        // m0_count[k] += w 先于 cell 定位一致）；但声明了 `m0_frozen` 的属性不更新它 ——
+        // 否则学几次之后，「未知输入 → 最安全输出」（DoD 4）会悄悄失效，而这正是
+        // Safety 永不可学习（D-09）防的事。alpha[cell] 照常学，所以闭环不受影响。
+        if (!attr.m0_frozen) {
+            auto m0_it = attr.arrays.find("m0_alpha");
+            if (m0_it != attr.arrays.end()) {
+                m0_it->second.f32[static_cast<std::size_t>(bin)] += 1.0f;
+            }
         }
 
         auto alpha_it = attr.arrays.find("alpha");

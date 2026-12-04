@@ -239,9 +239,13 @@ class DomainBannerDirective(Directive):
 class DomainCoexistenceDirective(Directive):
     """Render the dual-engine coexistence table shared by every F2 domain (§7.2).
 
-    The rule engine gives a deterministic answer; the Bayesian engine, with no
-    training data, holds a uniform prior so an empty cell falls back to m0_alpha
-    and argmax picks the first index (labelled ``Fallback``).
+    The rule engine gives a deterministic answer. The Bayesian engine is a
+    conditional model over the observed dimensions: an observation selects a
+    cell, argmax reads that cell, and the selected cell learns from feedback.
+    Two things stay fixed: the prior is uniform (no training data), and the
+    empty-cell fallback ``m0_alpha`` is frozen, so a load whose observation
+    cannot be read keeps getting the conservative category no matter how much
+    the neighbouring cells have learned (DoD 4, D-09).
     """
 
     has_content = False
@@ -263,9 +267,23 @@ class DomainCoexistenceDirective(Directive):
         group += head
 
         rows = [
-            ("Decision", "deterministic rule cascade", "uniform prior; empty cell -> m0_alpha"),
-            ("Certainty", "Deterministic / Fallback", "Fallback (argmax takes the first index)"),
-            ("Learning", "none (fixed rules)", "none (uniform prior, no training data)"),
+            (
+                "Decision",
+                "deterministic rule cascade",
+                "observed dimensions select a cell, argmax reads that cell",
+            ),
+            (
+                "Certainty",
+                "Deterministic / Fallback",
+                "Fallback when the observation is missing or the cell is empty; "
+                "Confident once one category leads by the declared margin",
+            ),
+            (
+                "Learning",
+                "none (fixed rules)",
+                "the selected cell learns; the empty-cell fallback stays frozen, "
+                "so unreadable input still gets the conservative answer",
+            ),
         ]
         body = nodes.tbody()
         for cells in rows:

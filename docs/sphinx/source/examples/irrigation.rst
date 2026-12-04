@@ -70,6 +70,26 @@ The rule engine returns a plan, a duration in minutes, and a certainty. The Baye
 returns the plan as JSON. No per-field ``origin`` is returned; unknown input is reported as
 ``Fallback`` certainty.
 
+
+How to run it, in this build's own numbers:
+
+.. code-block:: python
+
+   import xpert_python as x
+
+   x.rule_shape("irrigation_rule")                      = [4, 4]
+   x.rule_decide("irrigation_rule", [0, 0])             = "long"
+   x.rule_decide("irrigation_rule", [3, 3])             = "skip"
+
+   blob = x.bayes_uniform_model("irrigation_bayes")
+   open("/tmp/irrigation_rule.bin", "wb").write(blob)
+   model = x.BayesModel("/tmp/irrigation_rule.bin")
+   model.infer("{}")                           # no observation: frozen prior
+
+Indices are per dimension with dimension 0 varying fastest, the same convention the pack's
+own ``input_case()`` uses. An out-of-range index raises instead of being clamped, because a
+clamped index answers a different question than the one that was asked.
+
 Thresholds and constraint roles
 -------------------------------
 
@@ -93,8 +113,12 @@ Thresholds and constraint roles
 Learning demonstration
 ----------------------
 
-Neither pack learns. The uniform prior means no feedback can move an irrigation answer in
-this example, and the page says so rather than implying adaptation.
+The rule pack does not learn. The Bayesian pack is a two-dimensional conditional model
+(soil band x weather) with a uniform prior, so ``adapt()`` does move the cell the last
+observation picked while the empty-cell fallback stays frozen -- an unreadable soil probe
+keeps getting the conservative schedule rather than the one the season has been nudging
+towards.
+
 
 Provenance and assumptions
 --------------------------

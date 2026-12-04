@@ -162,6 +162,8 @@ struct TriageBayesPack {
 
     static bayes::Model make_uniform_model() {
         return pack::UniformModelBuilder("triage-uniform-v1")
+            .add_condition("impact", "impact", {"widespread", "department", "single", "unknown"})
+            .add_condition("blocking", "blocking", {"blocked", "degraded", "cosmetic", "unknown"})
             .add_categorical("priority", {"immediate", "high", "normal", "deferred"})
             .finish();
     }

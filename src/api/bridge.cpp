@@ -14,6 +14,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <string_view>
+#include <type_traits>
 #include <optional>
 #include <string>
 #include <utility>
@@ -31,6 +33,155 @@ using xpert::examples::washing_machine::WashRequest;
 using xpert::examples::washing_machine::WashResult;
 
 const char* to_cstr(xpert::Name n) { return n.empty() ? nullptr : n.data(); }
+
+} // namespace
+
+// ---- 通用规则决策：一条入口覆盖全部 19 个规则包 ----
+//
+// 为什么是"下标式"而不是 JSON 式：19 个包的 Input 结构体各不相同，JSON 式要为每个域
+// 写一套序列化（约 600 行、9 份各自维护的映射）。而每个包已经声明了 `input_dim_sizes()`
+// `input_case()` `output_label()`——这三分声明本来就是一致性套件用的，所以下标式只需
+// 一段通用的注册表分派，零逐域代码，且新增域自动可用。
+namespace {
+
+/** 一维/多维下标 → 线性下标（第 0 维变化最快，与各包的 `input_case()` 一致）。 */
+/** 维度上限：19 个包目前最多 2 维，留足余量，同时把栈上数组定长。 */
+constexpr std::size_t kMaxRuleDims = 8;
+
+std::optional<std::size_t> linear_index(const std::uint32_t* shape, std::size_t dims, const std::uint16_t* indices) {
+    std::size_t linear = 0;
+    std::size_t stride = 1;
+    for (std::size_t d = 0; d < dims; ++d) {
+        if (indices[d] >= shape[d]) {
+            return std::nullopt; // 越界：夹紧会让调用方拿到另一个问题的答案
+        }
+        linear += static_cast<std::size_t>(indices[d]) * stride;
+        stride *= shape[d];
+    }
+    return linear;
+}
+
+/** 规则包的能力探测：有这三分声明才走通用入口。 */
+template <typename Pack, typename = void> struct HasRuleSurface : std::false_type {};
+
+template <typename Pack>
+struct HasRuleSurface<Pack, std::void_t<decltype(Pack::input_dim_sizes()), decltype(Pack::input_case(std::size_t{})),
+                                        decltype(Pack::output_label(Pack::evaluate(Pack::input_case(0)))),
+                                        decltype(Pack::input_case_count())>> : std::true_type {};
+
+template <typename Pack>
+xpert_err_t rule_shape(std::uint32_t* out_shape, std::uint32_t shape_cap, std::uint32_t* out_dims) {
+    if constexpr (HasRuleSurface<Pack>::value) {
+        const auto dims = Pack::input_dim_sizes();
+        if (static_cast<std::uint32_t>(dims.size()) > shape_cap) {
+            return XPERT_ERR_RANGE;
+        }
+        for (std::size_t i = 0; i < dims.size(); ++i) {
+            out_shape[i] = static_cast<std::uint32_t>(dims[i]);
+        }
+        *out_dims = static_cast<std::uint32_t>(dims.size());
+        return XPERT_OK;
+    } else {
+        return XPERT_ERR_RANGE;
+    }
+}
+
+template <typename Pack>
+xpert_err_t rule_decide(const std::uint16_t* indices, std::uint16_t n, char* out_label, std::uint32_t label_cap) {
+    if constexpr (HasRuleSurface<Pack>::value) {
+        const auto dims = Pack::input_dim_sizes();
+        if (static_cast<std::size_t>(n) != dims.size()) {
+            return XPERT_ERR_RANGE;
+        }
+        std::uint32_t shape[kMaxRuleDims]{};
+        std::size_t d = 0;
+        for (auto s : dims) {
+            if (d >= kMaxRuleDims) {
+                return XPERT_ERR_RANGE;
+            }
+            shape[d++] = static_cast<std::uint32_t>(s);
+        }
+        const auto linear = linear_index(shape, dims.size(), indices);
+        if (!linear.has_value() || *linear >= Pack::input_case_count()) {
+            return XPERT_ERR_RANGE;
+        }
+        const auto out = Pack::evaluate(Pack::input_case(*linear));
+        const std::string label(Pack::output_label(out));
+        if (label.size() + 1 > label_cap) {
+            return XPERT_ERR_RANGE;
+        }
+        std::copy(label.begin(), label.end(), out_label);
+        out_label[label.size()] = '\0';
+        return XPERT_OK;
+    } else {
+        return XPERT_ERR_RANGE;
+    }
+}
+
+template <typename Pack>
+xpert_err_t bayes_uniform_export(char* out_buf, std::uint32_t buf_cap, std::uint32_t* out_len) {
+    const xpert::bayes::Model model = Pack::make_uniform_model();
+    const std::string bytes = xpert::bayes::serialize_model(model);
+    if (out_buf == nullptr) {
+        *out_len = static_cast<std::uint32_t>(bytes.size());
+        return XPERT_OK;
+    }
+    if (bytes.size() > buf_cap) {
+        return XPERT_ERR_RANGE;
+    }
+    std::copy(bytes.begin(), bytes.end(), out_buf);
+    *out_len = static_cast<std::uint32_t>(bytes.size());
+    return XPERT_OK;
+}
+
+/** 按 pack id 分派到某个规则包；命中返回 XPERT_OK。 */
+template <typename... Packs>
+xpert_err_t dispatch_shape(std::string_view id, xpert::TypeList<Packs...>, std::uint32_t* shape,
+                           std::uint32_t shape_cap, std::uint32_t* dims) {
+    xpert_err_t result = XPERT_ERR_RANGE;
+    bool found = false;
+    xpert::for_each_type(xpert::TypeList<Packs...>{}, [&](auto tag) {
+        using Pack = std::remove_pointer_t<decltype(tag)>;
+        if (found || id != Pack::manifest().id) {
+            return;
+        }
+        found = true;
+        result = rule_shape<Pack>(shape, shape_cap, dims);
+    });
+    return result;
+}
+
+template <typename... Packs>
+xpert_err_t dispatch_decide(std::string_view id, xpert::TypeList<Packs...>, const std::uint16_t* indices,
+                            std::uint16_t n, char* label, std::uint32_t label_cap) {
+    xpert_err_t result = XPERT_ERR_RANGE;
+    bool found = false;
+    xpert::for_each_type(xpert::TypeList<Packs...>{}, [&](auto tag) {
+        using Pack = std::remove_pointer_t<decltype(tag)>;
+        if (found || id != Pack::manifest().id) {
+            return;
+        }
+        found = true;
+        result = rule_decide<Pack>(indices, n, label, label_cap);
+    });
+    return result;
+}
+
+template <typename... Packs>
+xpert_err_t dispatch_uniform_export(std::string_view id, xpert::TypeList<Packs...>, char* buf, std::uint32_t cap,
+                                    std::uint32_t* len) {
+    xpert_err_t result = XPERT_ERR_RANGE;
+    bool found = false;
+    xpert::for_each_type(xpert::TypeList<Packs...>{}, [&](auto tag) {
+        using Pack = std::remove_pointer_t<decltype(tag)>;
+        if (found || id != Pack::manifest().id) {
+            return;
+        }
+        found = true;
+        result = bayes_uniform_export<Pack>(buf, cap, len);
+    });
+    return result;
+}
 
 } // namespace
 
@@ -212,6 +363,30 @@ xpert_err_t xpert_pack_manifest_json(const char* pack_id, char* out_json, uint32
     std::copy(j.begin(), j.end(), out_json);
     out_json[j.size()] = '\0';
     return XPERT_OK;
+}
+
+extern "C" xpert_err_t xpert_rule_shape(const char* pack_id, std::uint32_t* out_shape, std::uint32_t shape_cap,
+                                        std::uint32_t* out_dims) {
+    if (pack_id == nullptr || out_shape == nullptr || out_dims == nullptr) {
+        return XPERT_ERR_NULL;
+    }
+    return dispatch_shape(pack_id, xpert::RulePackList{}, out_shape, shape_cap, out_dims);
+}
+
+extern "C" xpert_err_t xpert_rule_decide(const char* pack_id, const std::uint16_t* indices, std::uint16_t n,
+                                         char* out_label, std::uint32_t label_cap) {
+    if (pack_id == nullptr || indices == nullptr || out_label == nullptr) {
+        return XPERT_ERR_NULL;
+    }
+    return dispatch_decide(pack_id, xpert::RulePackList{}, indices, n, out_label, label_cap);
+}
+
+extern "C" xpert_err_t xpert_bayes_uniform_export(const char* pack_id, char* out_buf, std::uint32_t buf_cap,
+                                                  std::uint32_t* out_len) {
+    if (pack_id == nullptr || out_len == nullptr) {
+        return XPERT_ERR_NULL;
+    }
+    return dispatch_uniform_export(pack_id, xpert::BayesPackList{}, out_buf, buf_cap, out_len);
 }
 
 } // extern "C"

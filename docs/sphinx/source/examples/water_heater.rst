@@ -72,6 +72,26 @@ The rule engine returns a level, a setpoint in degrees Celsius, and a certainty.
 Bayesian engine returns the level as JSON. No per-field ``origin`` is returned; unknown
 input is reported as ``Fallback`` certainty.
 
+
+How to run it, in this build's own numbers:
+
+.. code-block:: python
+
+   import xpert_python as x
+
+   x.rule_shape("water_heater_rule")                      = [3, 3]
+   x.rule_decide("water_heater_rule", [0, 0])             = "safe49"
+   x.rule_decide("water_heater_rule", [2, 2])             = "safe49"
+
+   blob = x.bayes_uniform_model("water_heater_bayes")
+   open("/tmp/water_heater_rule.bin", "wb").write(blob)
+   model = x.BayesModel("/tmp/water_heater_rule.bin")
+   model.infer("{}")                           # no observation: frozen prior
+
+Indices are per dimension with dimension 0 varying fastest, the same convention the pack's
+own ``input_case()`` uses. An out-of-range index raises instead of being clamped, because a
+clamped index answers a different question than the one that was asked.
+
 Thresholds and constraint roles
 -------------------------------
 
@@ -98,8 +118,12 @@ Thresholds and constraint roles
 Learning demonstration
 ----------------------
 
-Neither pack learns. The uniform prior means no feedback can move a water-heater answer in
-this example, and the page says so rather than implying adaptation.
+The rule pack does not learn. The Bayesian pack is a two-dimensional conditional model
+(use case x inlet temperature) with a uniform prior, so ``adapt()`` does move the cell the
+last observation picked while the empty-cell fallback stays frozen -- and here the frozen
+fallback is the whole point, because an unreadable draw has to keep landing on the safe
+setting rather than on whatever the household has been picking lately.
+
 
 Provenance and assumptions
 --------------------------

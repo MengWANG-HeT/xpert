@@ -107,6 +107,7 @@ Expected<Model> load_model_bytes(const std::string& data) {
         attr.support = a.contains("support") ? a.at("support") : Json::null();
         attr.gate = a.contains("gate") ? a.at("gate") : Json::null();
         attr.constraints = a.contains("constraints") ? a.at("constraints") : Json::null();
+        attr.m0_frozen = a.contains("m0_frozen") && a.at("m0_frozen").is_bool() && a.at("m0_frozen").as_bool;
 
         for (const auto& arr : a.at("arrays").arr) {
             const std::string name = arr.at("name").get_string();
@@ -166,6 +167,12 @@ std::string serialize_model(const Model& model) {
         a.obj["support"] = attr.support;
         a.obj["gate"] = attr.gate;
         a.obj["constraints"] = attr.constraints;
+        {
+            Json frozen;
+            frozen.kind = Json::Kind::Bool;
+            frozen.as_bool = attr.m0_frozen;
+            a.obj["m0_frozen"] = frozen;
+        }
 
         Json arrs = json_arr();
         for (const auto& akv : attr.arrays) {

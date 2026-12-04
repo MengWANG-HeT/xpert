@@ -161,6 +161,8 @@ struct IrrigationBayesPack {
 
     static bayes::Model make_uniform_model() {
         return pack::UniformModelBuilder("irrigation-uniform-v1")
+            .add_condition("soil", "soil", {"dry", "adequate", "wet", "unknown"})
+            .add_condition("weather", "weather", {"clear", "cloudy", "rain", "unknown"})
             .add_categorical("plan", {"skip", "medium", "long"})
             .finish();
     }

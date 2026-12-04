@@ -1,8 +1,10 @@
 #include <pybind11/pybind11.h>
+#include <pybind11/stl.h>
 
 #include <cstdint>
 #include <limits>
 #include <string>
+#include <vector>
 
 #include "xpert/api/xpert_api.h"
 #include "xpert/examples/washing_machine/washing_api.h"
@@ -63,8 +65,7 @@ class BayesModel {
         // 后验 < 256 KiB（真实 model.bin ~106 KB + 头），预留余量。
         std::string buf(262144, '\0');
         uint32_t out_len = 0;
-        const xpert_err_t err = xpert_bayes_export(handle_, buf.data(),
-                                                   static_cast<uint32_t>(buf.size()), &out_len);
+        const xpert_err_t err = xpert_bayes_export(handle_, buf.data(), static_cast<uint32_t>(buf.size()), &out_len);
         if (err != XPERT_OK) {
             throw std::runtime_error(std::string("export failed: ") + xpert_err_str(err));
         }
@@ -161,4 +162,53 @@ PYBIND11_MODULE(xpert_python, m) {
 
     m.def("washing_evaluate", &washing_evaluate, py::arg("request"),
           "Deterministic washing rule engine: dict in → dict out (via C ABI).");
+
+    m.def(
+        "rule_shape",
+        [](const std::string& pack) {
+            std::uint32_t shape[8] = {};
+            std::uint32_t dims = 0;
+            const xpert_err_t err = xpert_rule_shape(pack.c_str(), shape, 8, &dims);
+            if (err != XPERT_OK) {
+                throw std::runtime_error("rule_shape(" + pack + ") failed: " + std::to_string(err));
+            }
+            std::vector<std::uint32_t> out(shape, shape + dims);
+            return out;
+        },
+        py::arg("pack"), "Per-dimension value counts for a rule pack (empty → not a generic pack).");
+
+    m.def(
+        "rule_decide",
+        [](const std::string& pack, const std::vector<std::uint16_t>& indices) {
+            char label[64] = {};
+            const xpert_err_t err = xpert_rule_decide(pack.c_str(), indices.data(),
+                                                      static_cast<std::uint16_t>(indices.size()), label, sizeof(label));
+            if (err != XPERT_OK) {
+                throw std::runtime_error("rule_decide(" + pack + ") failed: " + std::to_string(err));
+            }
+            return std::string(label);
+        },
+        py::arg("pack"), py::arg("indices"),
+        "Decide with a rule pack by per-dimension indices (via C ABI). The flagship is not one of "
+        "these: it takes a garment array through washing_evaluate.");
+
+    m.def(
+        "bayes_uniform_model",
+        [](const std::string& pack) {
+            std::uint32_t needed = 0;
+            xpert_err_t err = xpert_bayes_uniform_export(pack.c_str(), nullptr, 0, &needed);
+            if (err != XPERT_OK) {
+                throw std::runtime_error("bayes_uniform_model(" + pack + ") failed: " + std::to_string(err));
+            }
+            std::vector<char> bytes(needed);
+            std::uint32_t written = 0;
+            err = xpert_bayes_uniform_export(pack.c_str(), bytes.data(), needed, &written);
+            if (err != XPERT_OK) {
+                throw std::runtime_error("bayes_uniform_model(" + pack + ") export failed: " + std::to_string(err));
+            }
+            return py::bytes(bytes.data(), written);
+        },
+        py::arg("pack"),
+        "model.bin bytes for an F2 domain's uniform prior. Without this a C/Python user could never "
+        "load one of them: xpert_bayes_load_model only takes a path.");
 }

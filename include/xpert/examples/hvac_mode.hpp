@@ -190,6 +190,8 @@ struct HvacBayesPack {
 
     static bayes::Model make_uniform_model() {
         return pack::UniformModelBuilder("hvac-uniform-v1")
+            .add_condition("mode", "mode", {"cool", "heat", "dry", "fan", "unknown"})
+            .add_condition("room_temp", "room_temp", {"hot", "comfortable", "cold", "unknown"})
             .add_categorical("mode", {"fan", "cool", "heat", "dry"})
             .finish();
     }
