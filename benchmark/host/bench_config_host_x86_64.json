@@ -1,0 +1,16 @@
+{
+  "_comment": "Host (x86_64 Linux) baseline run, not a board. Nothing here answers the plan's G9 question: a desktop CPU says nothing about an MCU. It exists so the benchmark has a recorded, reproducible number to compare against when a real target number arrives. deploy_tool=local runs the built ELF in place; no serial port, no flash, no remote. extra_cflags carries the etl include directory because the exported package does not propagate it to a C++ consumer (see workspace/qa/gaps.md G23): cpp_info.components['xpert_cpp'].requires is built from the metadata value 'etl::etl', which names a component that etl does not declare, so CMakeDeps drops it silently and no etl-config.cmake is generated for the consumer. Refresh this path if the etl cache entry moves; when it is stale the build fails loudly rather than silently measuring something else.",
+  "target_os": "Linux",
+  "target_cpu": "x86_64",
+  "profile_arch": "x86_64",
+  "target_abi": "x86_64-linux-gnu",
+  "conan_arch": "x86_64",
+  "profile_os": "Linux",
+  "artifact_kind": "linux-elf",
+  "compiler_version": "13",
+  "deploy_tool": "local",
+  "timeout": 300,
+  "extra_cflags": [
+    "-I/home/leon/.conan2/p/etl6b659f4ffc419/p/include"
+  ]
+}

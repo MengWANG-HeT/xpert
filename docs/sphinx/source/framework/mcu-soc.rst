@@ -27,6 +27,75 @@ establish that those requirements are met. Capture the model allocation,
 state size and section sizes separately; timing output alone does not measure
 RAM or ROM.
 
+Host baseline
+-------------
+
+These are the only measured numbers in this repository, and they are **not
+target numbers**. They were taken on an x86-64 desktop so that the benchmark
+harness has a recorded value to compare against later, and so that a change in
+the harness or in the engines shows up as a number rather than as nothing.
+Nothing below answers G9.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 14 46
+
+   * - Case
+     - ns per call
+     - what it runs
+   * - ``rule_pipeline_1``
+     - 46
+     - one-garment ``WashingRulePack::evaluate``, full cascade
+   * - ``rule_pipeline_8``
+     - 143
+     - eight-garment cascade (inputs prepared before timing)
+   * - ``rule_derive_only``
+     - 3
+     - load derivation only
+   * - ``rule_route_only``
+     - 35
+     - program routing only
+   * - ``bayes_normalize``
+     - 81
+     - posterior normalisation over one attribute
+   * - ``bayes_marginalize``
+     - 1003
+     - marginalisation across an upstream dimension
+   * - ``bayes_update_alpha``
+     - 187
+     - one ``apply_feedback``
+   * - ``bayes_load_model_bytes``
+     - 15471
+     - parsing an in-memory model blob (not filesystem I/O)
+   * - ``state_export``
+     - 4059
+     - serialising the posterior
+
+Measurement conditions, because a number without them is not a measurement:
+Intel Core i7-14650HX, Linux 7.0.0-28-generic, gcc 13.3.0, ``Release``,
+``-O2`` as the conan profile provides it, single run per repeat block, three
+consecutive runs agreeing within 2% (the table quotes the middle run). The
+Bayesian fixtures are illustrative, not the washing reference model, and the
+binary is executed in place rather than deployed.
+
+.. code-block:: sh
+
+   python3 benchmark/script/run_bench.py \
+     --config host/bench_config_host_x86_64.json
+
+Reaching that command took two workarounds, both recorded rather than absorbed,
+because both are properties of the packaging rather than of the benchmark:
+
+* the exported package does not hand ``etl`` to a C++ consumer, so the host
+  config carries the etl include directory in ``extra_cflags``;
+* a package built through the default metadata is coverage-instrumented, so the
+  consumer's link needs ``gcov``; the host run builds the dependency once with
+  ``-c user.het:run_tests=False`` instead.
+
+What this baseline does **not** support: any statement about an MCU or SoC. A
+desktop core with an out-of-order pipeline and a deep cache is not a stand-in
+for a 64 MHz Cortex-M4, and the ratio between the two is not a constant.
+
 Known limitations
 -----------------
 
@@ -44,6 +113,16 @@ Known limitations
   limitation the page kept reporting after it had stopped existing.
 * File-based ``load_model``, heap-allocation measurements and full benchmark
   image linking remain to be verified on each target.
+* A **C++ consumer cannot link the package as exported**. The generated
+  ``xpert_cpp`` component carries no ``etl`` dependency: its ``requires`` is
+  built from the metadata value ``etl::etl``, which names a *component* that
+  etl does not declare, so CMakeDeps drops it and emits no ``etl`` config for
+  the consumer. Nothing failed loudly because the test package re-declares
+  etl in ``conandata.yml`` and the CI cross-compile builds the library rather
+  than a consumer. A pure C consumer is unaffected -- the C ABI headers reach
+  ``stdint.h`` and nothing else -- which is why the getting-started example
+  works. Fixing it needs a fork of ``conanfile.py``, and the scaffold's fork
+  budget is already spent; it is logged as G23 rather than patched quietly.
 
 Acceptance remains pending
 --------------------------

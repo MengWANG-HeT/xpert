@@ -147,7 +147,8 @@ msgstr ""
 
 #: ../../source/examples/refrigerator.rst:72 55881e70e023466d9d6bd9fa9e7ddcf4
 msgid "How to run it, in this build's own numbers:"
-msgstr ""
+msgstr "在本次构建自己的数字下如何跑："
+
 
 #: ../../source/examples/refrigerator.rst:87 c1a82492b9d54bbcbacb1a502bcd94dd
 msgid ""
@@ -155,7 +156,8 @@ msgid ""
 "convention the pack's own ``input_case()`` uses. An out-of-range index "
 "raises instead of being clamped, because a clamped index answers a "
 "different question than the one that was asked."
-msgstr ""
+msgstr "下标按维度给出，维度 0 变化最快，与包自己的 ``input_case()`` 使用同一约定。越界的下标会抛错而不是被截断，因为被截断的下标回答的是另一个问题。"
+
 
 #: ../../source/examples/refrigerator.rst:92 ad20a878d3b04c25867cca05880b4f01
 msgid "Thresholds and constraint roles"

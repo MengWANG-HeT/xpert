@@ -301,18 +301,91 @@ def _calibration(root: pathlib.Path, doc: dict) -> list[str]:
     return failures
 
 
-def _coverage(root: pathlib.Path, doc: dict) -> list[tuple[str, int, int]]:
-    """(page, entries, translated) for every catalog, in path order."""
+def _bilingual_cells(source: pathlib.Path) -> set[str]:
+    """msgids a bilingual table already answers, so translating them would be wrong.
+
+    A glossary row carries the English term, its Chinese translation and the definition. Only
+    the definition needs a catalog entry; the two term cells are the translation. Counting them
+    as untranslated prose is not a conservative estimate, it is a wrong one: it reported the
+    glossary at 39% while every definition on the page was translated.
+
+    Detection is by structure rather than by page name: a `list-table` whose header row names a
+    `中文` column is bilingual, and the cells of that column plus the first column of the same
+    table are exempt. A page is exempt only where the reader can see the second language, which
+    is the property that makes the exemption honest.
+    """
+    try:
+        text = source.read_text(encoding="utf-8")
+    except OSError:
+        return set()
+    exempt: set[str] = set()
+    tables = text.split(".. list-table::")[1:]
+    for table in tables:
+        rows = re.findall(r"(?ms)^\s*\* - (.*?)(?=^\s*\* - |\Z)", table)
+        if not rows:
+            continue
+        header = [_flat(re.sub(r"^\s*- ", "", line))
+                  for line in rows[0].splitlines() if line.strip()]
+        if "中文" not in header:
+            continue
+        cn = header.index("中文")
+        # The column header itself names the second language, so it is the same string in
+        # every catalog; translating "中文" would be inventing a synonym for a language name.
+        exempt.add(header[cn])
+        for row in rows[1:]:
+            cells = [_flat(re.sub(r"^\s*- ", "", line))
+                     for line in row.splitlines() if line.strip()]
+            for index in (0, cn):
+                if index < len(cells) and cells[index]:
+                    exempt.add(cells[index])
+    return exempt
+
+
+_INLINE = re.compile(r"``.*?``|:[a-z:]+:`.*?`|\*\*|`[^`]+`")
+
+
+def _is_prose(text: str) -> bool:
+    """Whether an entry is a sentence someone must translate.
+
+    An entry that is only an identifier, a number or an inline literal is not prose: the
+    benchmark table's case names and its ns values need no Chinese, and demanding one invites
+    a translator to invent a synonym for ``rule_pipeline_1``. Masking the inline literals first
+    is what separates "``Fallback``" (a term, stays) from "Fallback is the safe answer" (prose,
+    must be translated) -- the same masking D7 already relies on to tell a literal from prose.
+    """
+    masked = _INLINE.sub("", text)
+    return bool(re.search(r"[^\W\d_]", masked, re.UNICODE))
+
+
+def _coverage(root: pathlib.Path, doc: dict) -> list[tuple[str, int, int, int]]:
+    """(page, entries, translated, exempt) for every catalog, in path order.
+
+    `entries` and `translated` both exclude the cells a bilingual table already answers, so
+    the percentage is over prose that a translator is actually responsible for.
+    """
     directory = root / str(doc.get("locales") or "")
+    # Keyed by catalog path, not by page key: `directory` is the locales root, so a page key
+    # computed against it carries the `zh_CN/LC_MESSAGES/` layer that the pairing does not.
+    sources = {po.resolve(): src for _key, src, po in _pages_with_catalogs(root, doc)}
     rows = []
     if not directory.is_dir():
         return rows
     for po in sorted(directory.rglob("*.po")):
+        key = po.relative_to(directory).with_suffix("").as_posix()
         entries = _po_entries(po.read_text(encoding="utf-8"))
+        src = sources.get(po.resolve())
+        exempt = _bilingual_cells(src) if src is not None else set()
+        # Exempt cells are satisfied by construction, so they leave both sides of the ratio.
+        # An entry that is exempt *and* translated leaves the numerator too -- otherwise the
+        # count could exceed the denominator it is printed against.
+        keeping = {k: v for k, v in entries.items()
+                   if _flat(k) not in exempt and _is_prose(k)}
+        counted = keeping
         rows.append((
-            po.relative_to(directory).with_suffix("").as_posix(),
-            len(entries),
-            sum(1 for value in entries.values() if value.strip()),
+            key,
+            len(counted),
+            sum(1 for value in counted.values() if value.strip()),
+            len(entries) - len(counted),
         ))
     return rows
 
@@ -320,7 +393,7 @@ def _coverage(root: pathlib.Path, doc: dict) -> list[tuple[str, int, int]]:
 def _vacuous_catalogs(root: pathlib.Path, doc: dict) -> list[str]:
     """D11: an empty catalog renders the source language and says nothing about it."""
     failures = []
-    for page, entries, translated in _coverage(root, doc):
+    for page, entries, translated, _exempt in _coverage(root, doc):
         if translated:
             continue
         failures.append(
@@ -1054,6 +1127,8 @@ def _expect(name: str, marker: str, builder) -> bool:
     try:
         builder(tmp)
         failures = check(tmp)
+    except _CoverageMismatch as exc:
+        failures = [str(exc)]
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     hit = any(marker in f for f in failures) if marker else not failures
@@ -1063,6 +1138,56 @@ def _expect(name: str, marker: str, builder) -> bool:
         for f in failures:
             print(f"        got: {f}")
     return hit
+
+
+class _CoverageMismatch(Exception):
+    """A coverage case that disagrees with its expected numbers."""
+
+
+def _expect_coverage(root: pathlib.Path, *, entries: int, translated: int, exempt: int,
+                     extra: str = "") -> None:
+    """Build a page with a bilingual table, then read `_coverage` the way `main()` does.
+
+    The exemption rules exist because a percentage is a claim about work left to do. A page
+    whose second language is already in the table has none -- and a page with a real English
+    sentence beside those cells still does, which is what the third case proves. Without that
+    case the exemption would be a hole hiding untranslated prose behind a narrower denominator.
+
+    Cell entries are in the catalog on purpose: a cell that was never extracted is invisible to
+    every rule here, so a fixture without them would prove nothing about the accounting.
+    """
+    cells = (
+        '\n#: ../../source/page.rst:5 c1\nmsgid "Term"\nmsgstr "\u672f\u8bed"\n'
+        '\n#: ../../source/page.rst:6 c2\nmsgid "\u4e2d\u6587"\nmsgstr ""\n'
+        '\n#: ../../source/page.rst:7 c3\nmsgid "Definition"\nmsgstr "\u5b9a\u4e49"\n'
+        '\n#: ../../source/page.rst:9 c4\nmsgid "``Observation``"\nmsgstr ""\n'
+        '\n#: ../../source/page.rst:10 c5\nmsgid "\u89c2\u6d4b"\nmsgstr ""\n'
+    )
+    _fixture_locale(
+        root,
+        po_body=HEADER
+        + '\n#: ../../source/page.rst:1 abc\nmsgid "Glossary"\nmsgstr "\u672f\u8bed\u8868"\n'
+        + cells
+        + '\n#: ../../source/page.rst:11 d1\nmsgid "the modal input of one decision"\nmsgstr ""\n'
+        + extra,
+        source=(
+            "Glossary\n========\n\n"
+            ".. list-table:: Terms\n   :header-rows: 1\n\n"
+            "   * - Term\n     - \u4e2d\u6587\n     - Definition\n"
+            "   * - ``Observation``\n     - \u89c2\u6d4b\n"
+            "     - the modal input of one decision\n"
+        ),
+    )
+    doc, _ = _load(root)
+    _page, got_entries, got_translated, got_exempt = _coverage(root, doc)[0]
+    # The green case proves the accounting; the others exist so a change in either direction
+    # becomes a failed fixture instead of a slightly different percentage.
+    got = (got_entries, got_translated, got_exempt)
+    want = (entries, translated, exempt)
+    if got != want:
+        # A mismatch has to read as a failed fixture, not as a traceback: a case that dies
+        # before `_expect` prints an [ok]/[MISSED] line leaves the reader without a verdict.
+        raise _CoverageMismatch(f"wanted (entries, translated, exempt)={want}, got {got}")
 
 
 def selftest() -> int:
@@ -1560,6 +1685,26 @@ def selftest() -> int:
             lambda t: _fixture_locale(t, po_body=HEADER),
         ),
         (
+            "D11 a bilingual table's cells are neither translated nor missing",
+            "",
+            lambda t: _expect_coverage(t, entries=4, translated=3, exempt=3),
+        ),
+        (
+            "D11 an identifier and a number need no translation",
+            "",
+            lambda t: _expect_coverage(t, entries=4, translated=3, exempt=5,
+                                       extra='\nmsgid "``rule_pipeline_1``"\nmsgstr ""\n'
+                                             '\nmsgid "46"\nmsgstr ""\n'),
+        ),
+        (
+            "D11 a sentence beside those exemptions is still counted as missing",
+            "",
+            lambda t: _expect_coverage(t, entries=5, translated=3, exempt=4,
+                                       extra='\nmsgid "``rule_pipeline_1``"\nmsgstr ""\n'
+                                             '\nmsgid "the cascade answers in constant time"\n'
+                                             'msgstr ""\n'),
+        ),
+        (
             "D5 a restored degradation path fails",
             "still defines _degrade_note",
             lambda t: _fixture(t, extension="def _degrade_note(t):\n    pass\n"),
@@ -1576,6 +1721,25 @@ def selftest() -> int:
     passed = sum(1 for name, marker, build in cases if _expect(name, marker, build))
     print(f"  {passed}/{len(cases)} fixtures behaved")
     return 0 if passed == len(cases) else 1
+
+
+def _missing_entries(root: pathlib.Path, doc: dict) -> dict[str, list[str]]:
+    """page -> the prose entries that still render in the source language."""
+    directory = root / str(doc.get("locales") or "")
+    sources = {po.resolve(): src for _key, src, po in _pages_with_catalogs(root, doc)}
+    out: dict[str, list[str]] = {}
+    if not directory.is_dir():
+        return out
+    for po in sorted(directory.rglob("*.po")):
+        page = po.relative_to(directory).with_suffix("").as_posix()
+        entries = _po_entries(po.read_text(encoding="utf-8"))
+        src = sources.get(po.resolve())
+        exempt = _bilingual_cells(src) if src is not None else set()
+        gone = [_flat(k) for k, v in entries.items()
+                if not v.strip() and _flat(k) not in exempt and _is_prose(k)]
+        if gone:
+            out[page] = gone
+    return out
 
 
 def main() -> int:
@@ -1606,8 +1770,23 @@ def main() -> int:
             f"[docsurface] {len(whole)} of {len(rows)} translation catalog(s) are complete; "
             f"the rest render their untranslated sentences in the source language"
         )
-        for page, entries, translated in sorted(partial, key=lambda r: (r[2] / r[1], r[0])):
-            print(f"[docsurface]   {page}: {translated}/{entries} ({100 * translated // entries}%)")
+        missing = _missing_entries(root, doc)
+        for page, entries, translated, _exempt in sorted(partial, key=lambda r: (r[2] / max(r[1], 1), r[0])):
+            print(f"[docsurface]   {page}: {translated}/{entries} ({100 * translated // max(entries, 1)}%)")
+            # A percentage alone cannot be judged. Naming what is missing turns "68%" into a
+            # fact a reader can act on -- here the three package names of the licence table.
+            if missing.get(page):
+                shown = ", ".join(repr(m) for m in missing[page][:3])
+                print(f"[docsurface]     not translated: {shown}")
+        exempt = sum(r[3] for r in rows)
+        if exempt:
+            print(
+                f"[docsurface] {exempt} entr{'y' if exempt == 1 else 'ies'} across "
+                f"{len(rows)} catalog(s) need no translation -- a bilingual table already "
+                f"carries both languages, an identifier is not a sentence, a number is not a "
+                f"sentence. They leave both sides of every ratio above and are counted here "
+                f"rather than dropped quietly"
+            )
     return 0
 
 

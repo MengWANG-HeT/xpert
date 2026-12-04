@@ -176,7 +176,8 @@ msgstr ""
 
 #: ../../source/examples/triage.rst:86 1c179d2b41a4452ab1985c6f30fe7ce6
 msgid "How to run it, in this build's own numbers:"
-msgstr ""
+msgstr "在本次构建自己的数字下如何跑："
+
 
 #: ../../source/examples/triage.rst:101 57faa88aed614408b78672fe1c73e01f
 msgid ""
@@ -184,7 +185,8 @@ msgid ""
 "convention the pack's own ``input_case()`` uses. An out-of-range index "
 "raises instead of being clamped, because a clamped index answers a "
 "different question than the one that was asked."
-msgstr ""
+msgstr "下标按维度给出，维度 0 变化最快，与包自己的 ``input_case()`` 使用同一约定。越界的下标会抛错而不是被截断，因为被截断的下标回答的是另一个问题。"
+
 
 #: ../../source/examples/triage.rst:106 79278f1bb48a4e37a24c347961dfc5db
 msgid "Thresholds and constraint roles"

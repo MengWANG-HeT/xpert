@@ -338,7 +338,8 @@
         "id": "K1",
         "text": "no plan target is deferred: every mechanism the plan names runs on a clean clone",
         "fact": "deferred",
-        "equals": 0
+        "equals": 0,
+        "moved": "K5 moved 21 -> 22 and K6 36 -> 37 in the same change that added G23: a C++ consumer cannot link the exported package, because cpp_info.components['xpert_cpp'].requires is built from the metadata target name 'etl::etl' rather than a package name, so CMakeDeps drops it and the consumer never sees etl. It is registered as debt rather than fixed because repairing it needs a fork of conanfile.py and the scaffold fork budget is spent; changing metadata alone makes conan reject 'etl' as an undefined internal component. G22 also changed status 完成 -> 已完成 so it now counts as closed, which is the +1 on K6."
       },
       {
         "id": "K2",
@@ -362,13 +363,13 @@
         "id": "K5",
         "text": "ledger rows still open at the freeze, all of them product work or a declared block",
         "fact": "ledger_open",
-        "equals": 21
+        "equals": 22
       },
       {
         "id": "K6",
         "text": "ledger rows closed by a gate rather than by a fix",
         "fact": "ledger_done",
-        "equals": 36
+        "equals": 37
       }
     ]
   }
