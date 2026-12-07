@@ -134,7 +134,10 @@ xpert_toolchain_report() {
     local key path src ver
     while IFS=$'\t' read -r key path src; do
         [ -n "$key" ] || continue
-        ver=$("$path" --version 2>/dev/null | head -1)
+        # 探测失败不能终止脚本：`set -e` 下 `ver=$(...)` 一旦非零就直接退出，而且
+        # 此时还没打印任何一行，调用方看到的是「无声的 99」而不是「哪套工具链坏了」。
+        # 一个连 --version 都跑不通的编译器本身就是要报出来的事实。
+        ver=$("$path" --version 2>/dev/null | head -1) || ver="(version probe failed)"
         case "$src" in
             PATH)
                 echo "[toolchain] WARNING ${key}: 来自 PATH，不是发布口径（workspace/toolchains）" >&2

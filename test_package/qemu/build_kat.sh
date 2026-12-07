@@ -25,6 +25,15 @@ CPU="${2:-m4}"
 OUT="${OUT:-/tmp/xpert-qemu}"
 XPERT_TC_ROOT="${XPERT_TC_ROOT:-$ROOT/workspace/toolchains}"
 
+# 先按链别删掉上一次的产物，再做任何别的事——包括解析工具链。
+# 各 build_* 函数内部也有同一个删除，但那只覆盖「已经走到编译」的失败；工具链解析
+# 失败、参数错误、版本探测失败都在到达那里之前就退出，旧镜像会留下来，而 run_kat.py
+# 会跑它并报 PASS。构建失败看起来全绿，是这一层唯一不能接受的失败方式。
+case "$CHAIN:$CPU" in
+    smoke:*|link_probe:*|rule_kat:*) rm -f "$OUT/${CHAIN}_${CPU}.elf" "$OUT/${CHAIN}_${CPU}.bin" ;;
+    bayes_kat:*) rm -f "$OUT/bayes_kat.elf" ;;
+esac
+
 . "$ROOT/test_package/toolchain.sh"
 
 _resolve() { # <triplet> <exe> [override]

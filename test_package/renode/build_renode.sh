@@ -29,6 +29,10 @@ CPU="${2:-m4}"
 OUT="${OUT:-/tmp/xpert-renode}"
 
 XPERT_TC_ROOT="${XPERT_TC_ROOT:-$ROOT/workspace/toolchains}"
+# 同 qemu/build_kat.sh：先在解析工具链之前删掉本链的旧产物。否则工具链解析失败时
+# 旧 ELF 还在，run_renode.py 会加载并报 PASS——构建失败被读成通过。
+rm -f "$OUT/${CHAIN}.elf" "$OUT/${CHAIN}_${CPU}.elf" 2>/dev/null || true
+
 . "$ROOT/test_package/toolchain.sh"
 
 # 编译器来源：显式变量 → workspace/toolchains/dist（发布口径）→ PATH → /opt/tools（两者都会打印 WARNING）。
