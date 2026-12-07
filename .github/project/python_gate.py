@@ -30,6 +30,9 @@ The rules:
       would manufacture a red nobody may fix. The generated harness views under
       `.agents/skills/` are copies of `.github/skills/_shared/skillkit/`; linting both
       reports every finding twice and trains the reader to ignore the second one.
+  P3a an exclusion must name something that exists. A mistyped path skips nothing while the
+      config reads as if the file were handled, which is the count-blind failure P3's
+      bookkeeping cannot see. Two of them were live when this rule was written.
   P4  a finding is reported with file, line and rule, and the gate exits non-zero. The bare
       count ruff prints by default is not enough to act on.
 
@@ -41,6 +44,7 @@ next, not now, and `python.json` names them as not covered.
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -150,13 +154,13 @@ def check(root: pathlib.Path) -> tuple[list[str], dict]:
     for name in doc.get("exclude_scaffold") or []:
         if not (root / str(name)).is_file():
             failures.append(
-                f"P3 exclude_scaffold names {name!r}, which is not a file; a mistyped path "
+                f"P3a exclude_scaffold names {name!r}, which is not a file; a mistyped path "
                 "skips nothing and reads as if it did"
             )
     for prefix in doc.get("exclude_generated") or []:
         if not (root / str(prefix)).exists():
             failures.append(
-                f"P3 exclude_generated names {prefix!r}, which does not exist; a mistyped "
+                f"P3a exclude_generated names {prefix!r}, which does not exist; a mistyped "
                 "prefix hides the fact that the generated view was linted anyway"
             )
 
@@ -237,12 +241,34 @@ CLEAN = "import sys\n\nprint(sys.argv)\n"
 UNUSED = "import re\nimport sys\n\nprint(sys.argv)\n"
 
 
+def _fake_ruff(directory: pathlib.Path, version: str) -> pathlib.Path:
+    """A stand-in `ruff` so the pin rule can be seen to fail without installing one.
+
+    `check()` finds ruff through PATH, so a fixture that answers `--version` with the wrong
+    number and `check` with an empty JSON list isolates P2: everything else in the run stays
+    green, which is what makes the fixture about the pin rather than about linting.
+    """
+    bin_dir = directory / "bin"
+    bin_dir.mkdir(parents=True, exist_ok=True)
+    exe = bin_dir / "ruff"
+    exe.write_text(
+        "#!/bin/sh\n"
+        f'case "$1" in --version) echo "ruff {version}"; exit 0;; esac\n'
+        'echo "[]"\n',
+        encoding="utf-8",
+    )
+    exe.chmod(0o755)
+    return bin_dir
+
+
 def _expect(name: str, marker: str, builder) -> bool:
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="py-"))
+    saved = os.environ.get("PATH", "")
     try:
         builder(tmp)
         failures, _ = check(tmp)
     finally:
+        os.environ["PATH"] = saved
         shutil.rmtree(tmp, ignore_errors=True)
     hit = any(marker in f for f in failures) if marker else not failures
     print(f"  [{'ok' if hit else 'MISSED'}] {name}")
@@ -297,6 +323,35 @@ def selftest() -> int:
                     "include": [".github/project/**/*.py"],
                     "exclude_generated": [".github/project/_gen/"],
                 },
+            ),
+        ),
+        (
+            "P3a an exclusion naming a path that is not there fails",
+            "skips nothing",
+            lambda t: _fixture(
+                t,
+                files={".github/project/a.py": CLEAN},
+                config={"exclude_scaffold": [".github/project/gone.py"]},
+            ),
+        ),
+        (
+            "P2 a ruff that disagrees with the pin fails",
+            "but python.json pins",
+            lambda t: (
+                _fixture(t, files={".github/project/a.py": CLEAN}),
+                os.environ.__setitem__(
+                    "PATH", f"{_fake_ruff(t, '0.15.0')}{os.pathsep}{os.environ.get('PATH', '')}"
+                ),
+            ),
+        ),
+        (
+            "P2 a ruff that matches the pin passes",
+            "",
+            lambda t: (
+                _fixture(t, files={".github/project/a.py": CLEAN}),
+                os.environ.__setitem__(
+                    "PATH", f"{_fake_ruff(t, '0.14.10')}{os.pathsep}{os.environ.get('PATH', '')}"
+                ),
             ),
         ),
     ]
