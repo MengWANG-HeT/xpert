@@ -82,6 +82,20 @@
       "compare_why": "the 4.2.3 is a conan build_require, so the pinned cmake lives in the conan cache; the cmake on PATH is the distribution's (3.28.3 on ubuntu-24.04) and comparing it would report a correct machine as broken"
     },
     {
+      "id": "ruff",
+      "pin": "0.14.10",
+      "pin_form": "exact",
+      "version_arg": "--version",
+      "installs": [
+        {
+          "file": ".github/workflows/security-linters.yml",
+          "must_contain": "ruff==0.14.10"
+        }
+      ],
+      "provision": "pip",
+      "why": "the gate scripts under .github/project/ decide every other claim in this repository and no linter read one of them: .mega-linter.yml enables C,CPP with FILTER_REGEX_INCLUDE of (include|src)/, so its counts are the same 44 files gates.py format covers. ruff is the linter because a rule-set change in a different release can turn an untouched tree red, which is the same reason clang-tidy is pinned rather than trusted to apt"
+    },
+    {
       "id": "conan",
       "pin": "2.31.2",
       "pin_form": "exact",

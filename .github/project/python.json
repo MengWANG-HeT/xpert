@@ -1,0 +1,34 @@
+{
+  "_comment": [
+    "What the Python gate reads and what it may claim. Scope is the gate scripts, because",
+    "those are the files whose bugs change other gates' verdicts -- and until this gate existed",
+    "no linter read one of them. MegaLinter's counts (4 C + 40-43 C++) are exactly the 44 that",
+    "`exclude_scaffold` lists files the template pins byte-for-byte: scaffold_gate already proves they are unmodified, and fixing one would cost a fork slot this project does not have, so linting them would create a red nobody may act on. `exclude_generated` covers the harness views, which are copies of the canonical skill body -- linting both reports each finding twice. P3a refuses an exclusion that names nothing, because a mistyped path skips nothing while reading as if it did.",
+    "leaves the whole language unread.",
+    "",
+    "`expected_files` is a fact about the tree, checked by P1 so an include pattern that stops",
+    "matching cannot pass as a smaller tree. `exclude_scaffold` lists files the template pins",
+    "byte-for-byte: scaffold_gate already proves they are unmodified, and fixing one would cost",
+    "a fork slot this project does not have, so linting them would create a red nobody may act",
+    "on. `exclude_generated` covers the harness views, which are copies of the canonical skill",
+    "body -- linting both reports each finding twice."
+  ],
+  "schema": 1,
+  "include": [
+    ".github/project/**/*.py"
+  ],
+  "exclude_scaffold": [],
+  "exclude_generated": [
+    ".agents/skills/"
+  ],
+  "args": [
+    "--select=E,F,W",
+    "--ignore=E501"
+  ],
+  "pin": "0.14.10",
+  "not_covered_here": [
+    "docs/sphinx/source/**/*.py, docs/build.py and test_package/**/*.py -- real Python, deliberately out of this first scope; naming them here keeps the omission a stated fact rather than an assumption",
+    "style and import-order rules (I, B, UP) -- the first pass selects the defect classes that change behaviour (undefined names, unused imports, ambiguous identifiers, placeholder-less f-strings); widening the selection is a separate decision with its own red-proof",
+    "that ruff's rule set is complete -- a rule that is off cannot fire, and this file states which selection it runs"
+  ]
+}

@@ -54,7 +54,7 @@ def _patterns(root: pathlib.Path) -> list[str]:
         text = (root / PATHS_FILE).read_text(encoding="utf-8")
     except OSError:
         return []
-    return [l.strip() for l in text.splitlines() if l.strip() and not l.startswith("#")]
+    return [line.strip() for line in text.splitlines() if line.strip() and not line.startswith("#")]
 
 
 def _matches(rel: str, patterns: list[str]) -> bool:
@@ -515,8 +515,8 @@ def main() -> int:
         if not source.is_dir():
             print(f"[scaffold] --pin needs a directory, got {source}")
             return 1
-        patterns = [l.strip() for l in paths_file.read_text(encoding="utf-8").splitlines()
-                    if l.strip() and not l.startswith("#")]
+        patterns = [line.strip() for line in paths_file.read_text(encoding="utf-8").splitlines()
+                    if line.strip() and not line.startswith("#")]
 
         def owned(rel: str) -> bool:
             return any((p.endswith("/**") and rel.startswith(p[:-2])) or p == rel for p in patterns)

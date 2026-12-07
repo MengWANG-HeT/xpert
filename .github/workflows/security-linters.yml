@@ -46,7 +46,9 @@ jobs:
           # apt clang-format 18 lacks the "Language: C" section (< 19) -- pin the pip build.
           # apt clang-tidy floats with the runner image, and a release changes the check set:
           # WarningsAsErrors then turns a new check into a red build on an untouched tree.
-          python3 -m pip install --only-binary :all: clang-format==23.1.0 clang-tidy==23.1.6
+          # ruff lints the gate scripts: MegaLinter's FILTER_REGEX_INCLUDE is (include|src)/
+          # and ENABLE is C,CPP, so the whole Python surface is outside its reach.
+          python3 -m pip install --only-binary :all: clang-format==23.1.0 clang-tidy==23.1.6 ruff==0.14.10
 
       # ETL is header-only with no apt package: fetch the version declared in conandata.yml
       - name: Install ETL headers (version from conandata.yml)

@@ -52,7 +52,7 @@ def _load(root: pathlib.Path):
 
 
 def citations(root: pathlib.Path, scopes) -> tuple[list[tuple[str, int, str]], str | None]:
-    pattern = "|".join(rf"\bG[0-9]{{1,2}}\b" for _ in [0])
+    pattern = r"\bG[0-9]{1,2}\b"
     done = subprocess.run(
         ["git", "grep", "-n", "-I", "-E", pattern, "--", *scopes],
         cwd=root,

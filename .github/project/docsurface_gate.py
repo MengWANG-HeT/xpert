@@ -92,6 +92,8 @@ it in the same commit it is written.
 
 from __future__ import annotations
 
+import ast
+import gettext
 import hashlib
 import json
 import pathlib
@@ -103,8 +105,6 @@ import unicodedata
 
 PROJECT = pathlib.Path(".github") / "project"
 DATA = "docsurface.json"
-import ast
-import gettext
 
 
 def _load(root: pathlib.Path):
