@@ -393,7 +393,8 @@
         "id": "K6",
         "text": "ledger rows closed by a gate rather than by a fix",
         "fact": "ledger_done",
-        "equals": 40
+        "equals": 41,
+        "moved": "40 -> 41 in the change that recorded I52: adding a ledger row moves ledger_done, and Q7 recomputes it from workspace/qa/gaps.md rather than trusting this block. That is what reddened two runs of ci.sh during this session, the second one with its log kept -- so the earlier note that a red ci.sh 'could not be reproduced' was wrong about the cause, not about the fact: the freeze had been left behind by a ledger edit."
       }
     ]
   }

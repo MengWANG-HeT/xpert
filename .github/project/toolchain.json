@@ -22,10 +22,18 @@
     "test_package/renode/build_renode.sh"
   ],
   "declarations": ".github/project/toolchains.json",
-  "rules": ["C1", "C2", "C3", "C4", "C5", "C6"],
+  "rules": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6"
+  ],
   "not_proven_here": [
     "that the artifact on disk is the one upstream published beyond its sha256 -- that is what the hash is for, and it was checked once at download time",
     "that the emulator is pinned -- Renode and QEMU are still whatever the workstation has, which tools.json records for the gate tooling but not for these",
-    "that a SiL run happened -- the gate reads the resolver and the manifest, it does not build anything; the run is the local heavy check that does"
+    "that a SiL run happened -- the gate reads the resolver and the manifest, it does not build anything; the run is the local heavy check that does",
+    "that a linter reads .github/project/toolchain_gate.py. Nothing does: .github/misc/.mega-linter.yml sets FILTER_REGEX_INCLUDE to (include|src)/ and ENABLE to \"C,CPP\", and REPOSITORY_SEMGREP / REPOSITORY_DEVSKIM repeat the same include filter, so the linter counts are 4 C files and 40-43 C++ files -- exactly the 44 that gates.py format covers. What does exercise this file is ci.sh running it, its own --selftest fixtures, gitleaks at project scope and checkov (which scans .github/). Python style and static analysis (ruff / pylint / black / mypy) are off by config, not by oversight"
   ]
 }
