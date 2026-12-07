@@ -31,6 +31,7 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import socket
 import subprocess
 import sys
@@ -65,7 +66,7 @@ def load_board(name):
 
 
 def find_renode():
-    """Launcher resolution: RENODE_BIN, then ~/.cache/renode portable, then PATH.
+    """Launcher resolution: RENODE_BIN, /opt/tools, ~/.cache/renode, PATH.
 
     A missing tool raises rather than skipping -- an explicitly requested board
     that did not run is a failure, not a pass.
@@ -75,18 +76,18 @@ def find_renode():
         if not pathlib.Path(explicit).is_file():
             raise SystemExit(f"run_renode: RENODE_BIN={explicit} does not exist")
         return explicit
-    cache = pathlib.Path.home() / ".cache/renode"
-    if cache.is_dir():
-        found = sorted(cache.glob("renode_*/renode"))
-        if found:
-            return str(found[-1])
-    for candidate in ("renode",):
-        path = pathlib.Path("/usr/local/bin") / candidate
-        if path.is_file():
-            return str(path)
+    for root in (pathlib.Path("/opt/tools"), pathlib.Path.home() / ".cache/renode"):
+        if root.is_dir():
+            found = sorted(root.glob("renode*/renode"))
+            if found:
+                return str(found[-1])
+    on_path = shutil.which("renode")
+    if on_path:
+        return on_path
     raise SystemExit(
-        "run_renode: no Renode launcher found (set RENODE_BIN, or unpack a portable "
-        "release into ~/.cache/renode/). The kat-renode track is local-only on purpose."
+        "run_renode: no Renode launcher found (set RENODE_BIN, or install the portable "
+        "release under /opt/tools/ or ~/.cache/renode/). The kat-renode track is "
+        "local-only on purpose."
     )
 
 

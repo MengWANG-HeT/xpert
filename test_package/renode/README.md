@@ -9,23 +9,31 @@ QEMU（`test_package/qemu/`）回答「编译产物在 ARM ISA 上行为正确�
 
 | 工具 | 用途 |
 |---|---|
-| Renode（v1.17.x，portable `~/.cache/renode/`） | MCU / RISC-V 板级模拟 |
+| Renode（v1.17.x，portable `/opt/tools/renode-1.17.1`；`~/.cache/renode/` 为回退） | MCU / RISC-V 板级模拟 |
 | `arm-none-eabi-g++` | Cortex-M 交叉编译（规则引擎裸机） |
 | `riscv-none-elf-g++`（xpack，含 newlib + libstdc++） | RISC-V 64 交叉编译（规则 + 贝叶斯裸机） |
 
-Ubuntu（apt 只有 C 的 riscv64-unknown-elf，无 libstdc++；RISC-V C++ 需 xpack）：
+**交叉编译器不按 PATH 取。** `build_renode.sh` 经 `test_package/toolchain.sh` 解析，顺序是
+显式环境变量 → `workspace/toolchains/dist/` → PATH → `/opt/tools`（后两者都打 WARNING）。
+发布口径是 `dist/`，由配方锁定的上游 artifact 物化而成：
 
 ```sh
-sudo apt-get install -y gcc-arm-none-eabi
-# Renode portable
-mkdir -p ~/.cache/renode && cd ~/.cache/renode
-curl -sSL -o renode.tar.gz https://github.com/renode/renode/releases/download/v1.17.1/renode-1.17.1.linux-portable.tar.gz
-tar xzf renode.tar.gz
-# xpack RISC-V bare-metal 工具链（含 g++ + newlib + libstdc++）
-mkdir -p ~/.cache/riscv-toolchain && cd ~/.cache/riscv-toolchain
-curl -sSL -o xpack.tar.gz https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack/releases/download/v15.2.0-1/xpack-riscv-none-elf-gcc-15.2.0-1-linux-x64.tar.gz
-tar xzf xpack.tar.gz   # 解出 xpack-riscv-none-elf-gcc-15.2.0-1/
+python3 workspace/toolchains/provision.py --all     # 首次；约 720 MB 下载
+python3 workspace/toolchains/provision.py --verify  # 校验版本未漂移
 ```
+
+Renode 本身是模拟器，不在这套工具链口径里，单独装一次即可：
+
+```sh
+# Renode portable：装到全系统共享目录 /opt/tools，软链进 /usr/local/bin
+sudo mkdir -p /opt/tools && cd /opt/tools
+sudo curl -sSLO https://github.com/renode/renode/releases/download/v1.17.1/renode-1.17.1.linux-portable.tar.gz
+sudo tar xzf renode-1.17.1.linux-portable.tar.gz && sudo mv renode_1.17.1-portable renode-1.17.1
+sudo ln -sfn /opt/tools/renode-1.17.1/renode /usr/local/bin/renode
+```
+
+> Renode 也可不装系统目录：解包到 `~/.cache/renode/`，`run_renode.py` 会探测
+> `/opt/tools` 与 `~/.cache/renode` 两处。
 
 ## 目录结构
 
@@ -39,8 +47,10 @@ test_package/renode/
 └── driver/                # 冒烟探针 + 规则/贝叶斯 RISC-V driver + 裸机运行时
 
 test_package/resources/kat/
-├── rule_kat/rule_kat_check.hpp   # 规则 KAT 比对逻辑（QEMU/Renode 共享）
-└── bayes_kat/bayes_k0_check.hpp  # 贝叶斯 KAT 比对逻辑（QEMU/Renode 共享）
+├── rule_kat/rule_kat_check.hpp   # 规则 KAT 判定逻辑（宿主单测/QEMU/Renode 共用）
+├── bayes_kat/bayes_kat_check.hpp # 贝叶斯 KAT 判定逻辑（宿主单测/QEMU/Renode 共用）
+├── bayes_kat/bayes_kat_cases.h   # 78 条 × 12 属性冻结向量
+└── bayes_kat/model.bin           # 内嵌进 RISC-V 镜像的冻结模型
 ```
 
 ## 板卡矩阵（尽量广：5 核 Cortex-M + RISC-V 64）
@@ -75,8 +85,8 @@ done
 python3 test_package/renode/run_renode.py renode-rv64-virt /tmp/xpert-renode/rule_kat_riscv.elf rule_k1_riscv --chain rule_k1
 
 # 贝叶斯引擎 KAT：RISC-V 64 裸机（model.bin 内嵌，含 export/import 掉电恢复）
-./test_package/renode/build_renode.sh bayes_k0_riscv
-python3 test_package/renode/run_renode.py renode-rv64-virt /tmp/xpert-renode/bayes_k0_riscv.elf bayes_k0_riscv --chain bayes_k0
+./test_package/renode/build_renode.sh bayes_kat_riscv
+python3 test_package/renode/run_renode.py renode-rv64-virt /tmp/xpert-renode/bayes_kat_riscv.elf bayes_kat_riscv --chain bayes_kat
 ```
 
 每条 `run_renode.py` 输出 `PASS` 即该链在目标板卡上行为正确。
@@ -85,8 +95,8 @@ python3 test_package/renode/run_renode.py renode-rv64-virt /tmp/xpert-renode/bay
 
 | 链 | 目标 | 验证内容 |
 |---|---|---|
-| `rule_k1` | 6 核 | 12 组规则 KAT + 100 轮长稳无漂移 |
-| `bayes_k0` | RISC-V 64 | 12 属性逐值 + export/import 掉电恢复往返一致 |
+| `rule_k1` | 6 核 | 256 条规则 KAT + 100 轮长稳无漂移 |
+| `bayes_kat` | RISC-V 64 | 78 条 × 12 属性逐值 + 掉电恢复后整表复跑一致 |
 
 ## 判定协议
 
