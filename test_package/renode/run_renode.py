@@ -151,7 +151,7 @@ class Monitor:
             pass
 
 
-def run(board, image, label, verbose=False):
+def run(board, image, label, verbose=False, chain=None):
     platform = PLATFORMS / f"{board['platform']}.repl"
     if not platform.is_file():
         raise SystemExit(f"run_renode: missing platform description {platform}")
@@ -176,7 +176,15 @@ def run(board, image, label, verbose=False):
         if "There was an error" in out:
             raise RuntimeError(f"image rejected: {out.strip()}")
         timeout_s = board.get("timeout_s", 120)
-        out = monitor.cmd('emulation RunFor "00:00:02"', timeout=timeout_s)
+        # 仿真时间预算是板型参数：慢链（贝叶斯在 RISC-V 软浮点下要跑全表 78 条）
+        # 需要更多虚拟时间，否则程序还没到 finisher 就被判 FAIL——那是预算错了，
+        # 不是程序错了。默认保留 2 s，只有显式声明的链才加预算；
+        # 写法可以是整数（整个板型）或 {chain: 秒}（按链，避免别的链白等）。
+        budget = board.get("virtual_seconds", 2)
+        if isinstance(budget, dict):
+            budget = budget.get(chain, budget.get("default", 2))
+        seconds = int(budget)
+        out = monitor.cmd('emulation RunFor "00:00:%02d"' % seconds, timeout=timeout_s)
         if "There was an error" in out:
             raise RuntimeError(f"emulation failed: {out.strip()}")
 
@@ -262,7 +270,7 @@ def main():
 
     label = args.label or board["id"]
     try:
-        return run(board, image, label, args.verbose)
+        return run(board, image, label, args.verbose, args.chain)
     except RuntimeError as exc:
         print(f"[run_renode] FAIL {label}: {exc}", file=sys.stderr)
         return 1

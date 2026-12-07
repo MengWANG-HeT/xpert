@@ -1,0 +1,12 @@
+{
+  "_comment": "What the KAT gate reads and what it may claim. The KAT header is generated from the corpus, so the gate re-derives the containment from the two committed files instead of trusting the generator. No oracle is needed, which is why this can run in CI where the Python reference is not present.",
+  "schema": 1,
+  "kat": "test_package/resources/kat/rule_kat/rule_kat_cases.h",
+  "corpus": "test_package/resources/parity_cases.sample.csv",
+  "host_test": "test_package/test/unit/kat_shared_test.cpp",
+  "rules": ["K1", "K2", "K3", "K4", "K5"],
+  "not_proven_here": [
+    "that the target executed these vectors -- the SiL run answers that, and it needs a cross toolchain and an emulator",
+    "that the vectors are a good sample of the input space -- they are stratified over (status, program), which bounds the branch coverage, not the input-space coverage"
+  ]
+}

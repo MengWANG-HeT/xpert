@@ -5,7 +5,7 @@
 #       → 贝叶斯 RISC-V 64（12 属性 + export/import 掉电恢复）。
 # 任一链失败即中止（set -e），退出码非零。工具链缺失 → 明确报错而非跳过（fail-not-skip）。
 #
-# 前置：Renode（~/.cache/renode）、arm-none-eabi、xpack riscv-none-elf（见 README.md）。
+# 前置：Renode（/opt/tools 或 ~/.cache/renode）、arm-none-eabi、xpack riscv-none-elf（见 README.md）。
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -40,8 +40,8 @@ r "$HERE/build_renode.sh" rule_kat_riscv
 r python3 "$HERE/run_renode.py" renode-rv64-virt "$OUT/rule_kat_riscv.elf" rule_k1_riscv --chain rule_k1
 
 # 贝叶斯引擎 RISC-V 64（model.bin 内嵌 + 掉电恢复）
-r "$HERE/build_renode.sh" bayes_k0_riscv
-r python3 "$HERE/run_renode.py" renode-rv64-virt "$OUT/bayes_k0_riscv.elf" bayes_k0_riscv --chain bayes_k0
+r "$HERE/build_renode.sh" bayes_kat_riscv
+r python3 "$HERE/run_renode.py" renode-rv64-virt "$OUT/bayes_kat_riscv.elf" bayes_kat_riscv --chain bayes_kat
 
 echo ""
 echo "===== Renode SiL 全链通过：$PASS 项 ====="
