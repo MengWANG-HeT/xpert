@@ -128,7 +128,10 @@ def probe_resolver(root: pathlib.Path, resolver: pathlib.Path) -> tuple[list[str
     """
     failures: list[str] = []
     notes: list[str] = []
-    empty = pathlib.Path(tempfile.mkdtemp(prefix="tc-empty-", dir=root))
+    # 不在仓库根下建临时目录：platform_gate 用 `git ls-files --others` 枚举未跟踪文件，
+    # 一个活在仓库里的临时目录会被它看见。顺序执行时一般来不及碰上，但「一般」不是保证，
+    # 而这条探针本来也不需要待在仓库里——它只需要一个没有 provision.py 的目录。
+    empty = pathlib.Path(tempfile.mkdtemp(prefix="xpert-tc-empty-"))
     # 两步都要跑：xp_toolchain_cc 决定成败，xpert_toolchain_report 才是打 WARNING 的地方。
     # 只调前者会把「回退但不告警」判成通过，那正是这条规则要抓的东西。
     script = (
@@ -163,14 +166,23 @@ def probe_resolver(root: pathlib.Path, resolver: pathlib.Path) -> tuple[list[str
     return failures, notes
 
 
-def check(root: pathlib.Path) -> tuple[list[str], list[str], list[str]]:
-    """Returns (failures, skips, notes). `notes` is not a pass: it is a count of what ran."""
+def check(root: pathlib.Path) -> tuple[list[str], list[str], list[str], list[str]]:
+    """Returns (failures, decided, abstained, notes).
+
+    `decided` and `abstained` are rule ids, not input paths. The distinction matters: on a
+    clean clone C2/C6 still decide while C1/C3/C5 cannot, and a summary that reports "ok 6
+    rule(s)" would claim six verdicts where two exist. `notes` is not a pass either -- it
+    records a rule that ran but could only answer half its question.
+    """
     doc, err = _load(root)
     if err:
-        return [f"C0 {err}"], [], []
+        return [f"C0 {err}"], [], [], []
     failures: list[str] = []
-    skips: list[str] = []
+    decided: list[str] = []
+    abstained: list[str] = []
     notes: list[str] = []
+    absent: list[str] = []
+    skips_absent: list[str] = []
 
     recipes_cfg = doc.get("recipes") or {}
     provisioner = root / str(doc.get("provisioner") or "workspace/toolchains/provision.py")
@@ -183,7 +195,7 @@ def check(root: pathlib.Path) -> tuple[list[str], list[str], list[str]]:
     for kind, rel in recipes_cfg.items():
         path = root / str(rel)
         if not path.is_file():
-            skips.append(f"{path.relative_to(root)} is absent (workspace/ is gitignored)")
+            absent.append(str(path.relative_to(root)))
             continue
         try:
             parsed[kind] = parse_recipe(path)
@@ -202,6 +214,8 @@ def check(root: pathlib.Path) -> tuple[list[str], list[str], list[str]]:
                 f"C1 {provisioner.relative_to(root)} declares no WANTED entry; the gate would "
                 "then verify nothing and report green"
             )
+        else:
+            decided.append("C1")
         for kind, version, triplet in wanted:
             if kind not in parsed:
                 continue  # already counted as a skip
@@ -212,9 +226,11 @@ def check(root: pathlib.Path) -> tuple[list[str], list[str], list[str]]:
                     f"{recipes_cfg[kind]} does not pin with a sha256"
                 )
     else:
-        skips.append(f"{provisioner.relative_to(root)} is absent (workspace/ is gitignored)")
+        abstained.append("C1")
+        skips_absent.append(f"{provisioner.relative_to(root)} is absent (workspace/ is gitignored)")
 
-    # C2: no build script restates a version.
+    # C2: no build script restates a version. Reads tracked files, so it always decides.
+    decided.append("C2")
     for rel in doc.get("build_scripts") or []:
         path = root / str(rel)
         if not path.is_file():
@@ -233,13 +249,15 @@ def check(root: pathlib.Path) -> tuple[list[str], list[str], list[str]]:
 
     # C3: what is provisioned is what the recipe pins.
     if not manifest_path.is_file():
-        skips.append(f"{manifest_path.relative_to(root)} is absent (nothing provisioned here)")
+        abstained.append("C3")
+        absent.append(str(manifest_path.relative_to(root)))
     else:
         try:
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
             failures.append(f"C3 {manifest_path.relative_to(root)} cannot be read: {exc}")
             manifest = {}
+        decided.append("C3")
         entries = manifest.get("toolchains") or {}
         if not entries:
             failures.append(
@@ -265,8 +283,11 @@ def check(root: pathlib.Path) -> tuple[list[str], list[str], list[str]]:
                     f"pins {pinned[:16]}…; the artifact and the pin disagree"
                 )
 
-    # C5: the declaration names recipes the provisioner can materialise.
-    if declaration.is_file():
+    # C5: the declaration names recipes the provisioner can materialise. Without a parsed
+    # recipe there is nothing to compare the names against, so it abstains rather than
+    # deciding the shapes it happens to be able to see.
+    if declaration.is_file() and parsed:
+        decided.append("C5")
         try:
             declared = json.loads(declaration.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
@@ -297,6 +318,11 @@ def check(root: pathlib.Path) -> tuple[list[str], list[str], list[str]]:
                         f"{sorted(f'{k}/{v}' for k, v in wanted_pairs)}; the declaration would "
                         "credit an artifact nobody installs"
                     )
+    else:
+        # 没有 declaration 或没有可解析的 recipe：C5 弃权而不是「消失」。少了这一支，
+        # 汇总会出现 decided+abstained 之和小于分母的缺口——一条规则凭空不见了，
+        # 而它看起来还是绿的。
+        abstained.append("C5")
 
     # C4: the fallback is refused unless asked for. Behavioural, so it needs bash.
     if not resolver.is_file():
@@ -304,6 +330,7 @@ def check(root: pathlib.Path) -> tuple[list[str], list[str], list[str]]:
     elif shutil.which("bash") is None:
         notes.append("C4 bash is not installed here, so the resolver was not probed")
     else:
+        decided.append("C4")
         probe_failures, probe_notes = probe_resolver(root, resolver)
         failures.extend(probe_failures)
         notes.extend(probe_notes)
@@ -313,6 +340,7 @@ def check(root: pathlib.Path) -> tuple[list[str], list[str], list[str]]:
         resolver_text = resolver.read_text(encoding="utf-8")
     except OSError:
         resolver_text = ""
+    decided.append("C6")
     if resolver_text:
         if "xpert_toolchain_report" not in resolver_text:
             failures.append(
@@ -337,7 +365,28 @@ def check(root: pathlib.Path) -> tuple[list[str], list[str], list[str]]:
                     "which compiler produced the numbers"
                 )
 
-    return failures, skips, notes
+    # C0: 声明的规则必须都有归属——决定或弃权，不能有第三种状态。
+    # 这条自检是真的抓到过一次：给 C5 加 else 分支时把它的主体吞进了弃权路径，
+    # 于是 C5 在「recipe 在场」时既不决定也不弃权，汇总成了 3 decided + 2 abstained
+    # 却分母是 6，而所有 fixture 仍然全绿。计数缺口必须自己变红。
+    declared_rules = set(doc.get("rules") or [])
+    covered = set(decided) | set(abstained)
+    for missing in sorted(declared_rules - covered):
+        failures.append(
+            f"C0 {missing} is declared in {PROJECT / CONFIG} but neither decided nor abstained; "
+            "a rule that answers nothing reads as a rule that passed"
+        )
+    for extra in sorted(covered - declared_rules):
+        failures.append(
+            f"C0 {extra} produced a verdict but is not declared in {PROJECT / CONFIG}"
+        )
+    overlap = set(decided) & set(abstained)
+    for both in sorted(overlap):
+        failures.append(f"C0 {both} is recorded as both decided and abstained")
+
+    if absent:
+        notes.append("absent here: " + ", ".join(sorted(set(absent))))
+    return failures, decided, abstained, notes
 
 
 def _fixture(root: pathlib.Path, *, overrides: dict[str, str | None] | None = None):
@@ -354,6 +403,7 @@ def _fixture(root: pathlib.Path, *, overrides: dict[str, str | None] | None = No
         "resolver": "test_package/toolchain.sh",
         "build_scripts": ["test_package/qemu/build_kat.sh"],
         "declarations": PROJECT.as_posix() + "/toolchains.json",
+        "rules": ["C1", "C2", "C3", "C4", "C5", "C6"],
     }
     (project / CONFIG).write_text(json.dumps(data), encoding="utf-8")
 
@@ -410,7 +460,7 @@ def _expect(name: str, marker: str, builder) -> bool:
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="tc-"))
     try:
         builder(tmp)
-        failures, _, _ = check(tmp)
+        failures, _, _, _ = check(tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     hit = any(marker in f for f in failures) if marker else not failures
@@ -499,6 +549,25 @@ def selftest() -> int:
             }),
         ),
         (
+            "C0 a rule declared but never decided or abstained fails",
+            "neither decided nor abstained",
+            lambda t: _fixture(t, overrides={
+                (PROJECT.as_posix() + "/toolchain.json"): json.dumps({
+                    "schema": 1,
+                    "provisioner": "workspace/toolchains/provision.py",
+                    "manifest": "workspace/toolchains/dist/MANIFEST.json",
+                    "recipes": {
+                        "arm": "workspace/toolchains/arm-toolchain/conandata.yml",
+                        "rv": "workspace/toolchains/rv-toolchain/conandata.yml",
+                    },
+                    "resolver": "test_package/toolchain.sh",
+                    "build_scripts": ["test_package/qemu/build_kat.sh"],
+                    "declarations": PROJECT.as_posix() + "/toolchains.json",
+                    "rules": ["C1", "C2", "C3", "C4", "C5", "C6", "C7"],
+                }),
+            }),
+        ),
+        (
             "C6 a build script that never reports provenance fails",
             "never calls xpert_toolchain_report",
             lambda t: _fixture(t, overrides={
@@ -521,22 +590,30 @@ def main() -> int:
     if "--selftest" in sys.argv:
         return selftest()
     root = pathlib.Path(".").resolve()
-    failures, skips, notes = check(root)
+    failures, decided, abstained, notes = check(root)
     if failures:
         print(f"[toolchain] FAIL {len(failures)} problem(s)")
         for f in failures:
             print(f"  - {f}")
         return 1
     doc, _ = _load(root)
-    print(
-        f"[toolchain] ok {len(doc.get('rules') or [])} rule(s); "
-        f"{len(skips)} abstained, {len(notes)} partial"
-    )
-    for note in skips:
-        print(f"[toolchain] SKIP {note}")
-    for note in notes:
-        print(f"[toolchain] note {note}")
-    if not skips:
+    total = len(doc.get("rules") or [])
+
+    # 说清楚「几条规则真的给出了判定」。旧写法是 `ok {total} rule(s)`，在干净克隆上它
+    # 声称 6 条全部通过，而实际只有 C2/C6 能决定——一个把「没检查」读成「通过了」的
+    # 汇总，正是这个仓库反复抓到的同一类缺陷。
+    print(f"[toolchain] ok {len(decided)} of {total} rule(s) decided"
+          + (f", {len(abstained)} abstained ({', '.join(sorted(abstained))})" if abstained else ""))
+
+    # ci.sh 只在整条门禁什么都没决定时才把它记成 SKIP。部分弃权不是 SKIP：它决定了
+    # 一部分问题，把整条记成 SKIP 会让总结少报这条门禁在 CI 里真实的效力。
+    if not decided:
+        for note in notes:
+            print(f"[toolchain] SKIP {note}")
+    else:
+        for note in notes:
+            print(f"[toolchain] note {note}")
+    if not abstained:
         print(
             "[toolchain] the pinned artifacts were present, so C1/C3/C5 compared them against "
             "the recipes too"
