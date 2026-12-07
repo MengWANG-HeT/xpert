@@ -1,0 +1,31 @@
+{
+  "_comment": [
+    "What the toolchain gate reads and what it may claim. The pin is the sha256 in each recipe;",
+    "nothing here restates a version, and C2 refuses a build script that does.",
+    "",
+    "`provisioner`, `manifest` and `recipes` live under workspace/, which is gitignored. C1/C3/C5",
+    "therefore SKIP with a printed reason on a clean clone and decide on a workstation. C2/C4/C6",
+    "read tracked files and always run -- C4 by executing the resolver rather than grepping it,",
+    "because 'a pin that holds only while nobody moves a directory' is exactly what a grep cannot",
+    "see."
+  ],
+  "schema": 1,
+  "provisioner": "workspace/toolchains/provision.py",
+  "manifest": "workspace/toolchains/dist/MANIFEST.json",
+  "recipes": {
+    "arm": "workspace/toolchains/arm-toolchain/conandata.yml",
+    "rv": "workspace/toolchains/rv-toolchain/conandata.yml"
+  },
+  "resolver": "test_package/toolchain.sh",
+  "build_scripts": [
+    "test_package/qemu/build_kat.sh",
+    "test_package/renode/build_renode.sh"
+  ],
+  "declarations": ".github/project/toolchains.json",
+  "rules": ["C1", "C2", "C3", "C4", "C5", "C6"],
+  "not_proven_here": [
+    "that the artifact on disk is the one upstream published beyond its sha256 -- that is what the hash is for, and it was checked once at download time",
+    "that the emulator is pinned -- Renode and QEMU are still whatever the workstation has, which tools.json records for the gate tooling but not for these",
+    "that a SiL run happened -- the gate reads the resolver and the manifest, it does not build anything; the run is the local heavy check that does"
+  ]
+}
