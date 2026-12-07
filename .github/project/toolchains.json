@@ -9,8 +9,8 @@
     "off every ordinary push. ci_policy_gate Y3 reds on any other workflow mention, and",
     "Y5 reds when the declared gate is missing or has been opened.",
     "",
-    "Judgement (contract 3.2): needs a cross toolchain, an emulator, real hardware or a",
-    "real model.bin, or takes longer than two minutes -> heavy -> local-only.",
+    "Judgement (contract 3.2): needs a cross toolchain the repository does not carry, an emulator, real hardware or a real model.bin -> heavy -> local-only. Runtime alone is",
+    "not the test: the QEMU sweep is 14 s yet still needs workspace/toolchains/dist, which is gitignored, so it stays local. \"It is slow\" would be a false reason for a correct call.",
     "board_source names the directory a heavy check's board list must come from. Y6 refuses a declared board that is not a file stem there: a fictional name reads as a complete inventory of what can be measured, and toolchains.json shipped bench_config_stm32u767 once."
   ],
   "schema": 1,
@@ -25,15 +25,18 @@
         "m4-an386",
         "aarch64-linux"
       ],
-      "where": "workstation with arm-none-eabi + qemu-system-arm",
-      "why_not_ci": "needs a cross toolchain and an emulator; build plus run is minutes, and the verdict depends on the local QEMU build",
+      "where": "workstation with the pinned cross toolchains (arm-toolchain/14.3.rel1 + rv-toolchain/15.3.rel1) and QEMU",
+      "why_not_ci": "needs three cross toolchains and an emulator that CI does not carry: workspace/toolchains/dist is gitignored and is ~3.4 GB provisioned. Time is NOT the reason -- all six chains measured 14.3 s on this host (2026-12-07) -- and the old text saying 'build plus run is minutes' was wrong.",
       "local_entry": "bash test_package/qemu/build_kat.sh && python3 test_package/qemu/run_kat.py <board> <image> <label>",
       "markers": [
         "test_package/qemu/build_kat.sh",
         "test_package/qemu/run_kat.py"
       ],
       "allowed_callers": [],
-      "board_source": "test_package/qemu/boards"
+      "board_source": "test_package/qemu/boards",
+      "toolchains": [
+        "arm-toolchain/14.3.rel1"
+      ]
     },
     {
       "id": "renode-sil",
@@ -48,15 +51,19 @@
         "renode-m7-stm32f767",
         "renode-rv64-virt"
       ],
-      "where": "workstation with Renode + xpack riscv-none-elf + arm-none-eabi",
-      "why_not_ci": "needs Renode, a ~414 MB xpack RISC-V toolchain and cross compilers; commit 604c37e records the release-local decision (D5)",
+      "where": "workstation with Renode plus the pinned cross toolchains (arm-toolchain/14.3.rel1 + rv-toolchain/15.3.rel1)",
+      "why_not_ci": "needs Renode and the pinned toolchains; workspace/toolchains/dist is gitignored (~3.4 GB provisioned, xpack artifact alone is 433 MB). Measured 1m29s for all 18 chains on this host (2026-12-07), so the decision rests on provisioning, not on runtime; commit 604c37e records the release-local call (D5).",
       "local_entry": "bash test_package/renode/run_all.sh",
       "markers": [
         "test_package/renode/run_all.sh",
         "test_package/renode/run_renode.py"
       ],
       "allowed_callers": [],
-      "board_source": "test_package/renode/boards"
+      "board_source": "test_package/renode/boards",
+      "toolchains": [
+        "arm-toolchain/14.3.rel1",
+        "rv-toolchain/15.3.rel1"
+      ]
     },
     {
       "id": "board-bench",
@@ -102,8 +109,8 @@
       "entry": "workspace/washing_machine_expert_bayesian/data/models/model.bin",
       "runner": "test_package/test/unit/infer_alignment_test.cpp",
       "boards": [],
-      "where": "workstation holding the reference model, which is gitignored",
-      "why_not_ci": "the real model.bin lives under workspace/ (gitignored), so a clean checkout has no copy; incident 2eae0cf is what this catches",
+      "where": "workstation holding the reference model under workspace/, plus the frozen copy committed as test_package/resources/kat/bayes_kat/model.bin",
+      "why_not_ci": "re-baking the vectors runs the Python oracle against the reference model, which lives under workspace/ (gitignored). The frozen copy IS committed with a pinned sha256, so the host test that consumes it does run on a clean clone -- what a clean clone cannot do is regenerate it. Incident 2eae0cf is what the old version of this entry was about.",
       "local_entry": "conan create . -s build_type=Debug && ./build/.../infer_alignment_test",
       "markers": [
         "workspace/washing_machine_expert_bayesian"

@@ -36,8 +36,8 @@ XPERT_TC_ROOT="${XPERT_TC_ROOT:-$ROOT/workspace/toolchains}"
 _resolve() { # <triplet> <exe> [override]
     local out
     out=$(xp_toolchain_cc "$1" "$2" "${3:-}") || {
-        echo "build_renode: 找不到 $2（会依次尝试显式变量、$XPERT_TC_ROOT/dist、PATH、/opt/tools）" >&2
-        echo "build_renode: 先运行 python3 workspace/toolchains/provision.py --all" >&2
+        echo "build_renode: 找不到 $2（来源只接受显式变量或 $XPERT_TC_ROOT/dist；PATH 回退已禁用）" >&2
+        echo "build_renode: 先运行 python3 workspace/toolchains/provision.py --all（临时排查可设 XPERT_TC_ALLOW_PATH=1）" >&2
         exit 2
     }
     printf '%s' "$out"

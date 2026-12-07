@@ -5,14 +5,18 @@
 # 某个发行版包。理由很具体——发行版的 arm-none-eabi 会随 apt upgrade 变，而「这次
 # 上板验证用的到底是哪套编译器」必须能从输出里读出来，且可复现。
 #
-# 解析顺序（显式优先于隐式，隐式回退必须留痕）：
-#   1. 显式环境变量（ARM_EABI_GXX / RISCV_BIN / AARCH64_GXX …）——调用者当场指定
+# 解析顺序（显式优先；隐式回退默认**不允许**）：
+#   1. 显式环境变量（ARM_EABI_GXX / RISCV_BIN / AARCH64_GXX …）——调用者当场指定，
+#      记录为 env。这是唯一能在 dist 之外指定编译器的途径。
 #   2. workspace/toolchains/dist/ 下已物化的工具链（sha256 校验过的上游 artifact，
 #      版本由 MANIFEST.json 给出，脚本不自己拼版本号）
-#   3. PATH 上的编译器——**打印 WARNING**，因为这不是发布口径
-#   4. /opt/tools 下的系统级安装——**最后回退**，同样打印 WARNING。它只是本机
-#      跨项目共用的便捷安装，既不是发布口径，也没有 workspace/toolchains 的
-#      sha256 校验，所以只在前三层都拿不到时才用。
+#   3. 否则**失败**。
+#
+# 为什么不回退 PATH：回退会静默换掉编译器。实测过——dist 不在时，发行版
+# arm-none-eabi-g++ 13.2.1 顶上来，只打一行 WARNING 就继续构建，于是「SiL 报告
+# 说用固定工具链跑的」与事实不符。版本 pin 只在拒绝回退时才成立。
+# 确实需要用发行版编译器时（例如临时排查），显式设 XPERT_TC_ALLOW_PATH=1；
+# 那时会打印 WARNING，且报告里来源写作 PATH / opt-tools，不会冒充发布口径。
 #
 # 每个可执行文件都会打印一行来源与一行版本，写进 SiL 日志，作为「用了哪套工具链」的证据。
 #
@@ -76,6 +80,24 @@ _xp_tc_implicit() { # <triplet> <exe> -> echoes path
     _xp_tc_system_tool "$triplet" "$exe"
 }
 
+# dist 里没有、又没允许回退时的报错。它必须能让人当场修好，所以列出：
+# 找的是哪个三元组/可执行文件、搜过哪些目录、以及一条能直接粘贴的命令。
+_xp_tc_missing() { # <triplet> <exe>
+    local triplet="$1" exe="$2" root="${XPERT_TC_ROOT:-<unset>}" rootdir
+    rootdir="${XPERT_TC_ROOT:-}"
+    if [ -n "$rootdir" ] && [ -f "$rootdir/provision.py" ]; then
+        echo "[toolchain] ERROR ${triplet}: 没有已物化的 ${exe}。" >&2
+        echo "[toolchain]   dist 根目录: ${rootdir}/dist（--print-path ${triplet} 返回空）" >&2
+        echo "[toolchain]   修复: python3 ${rootdir}/provision.py --all" >&2
+    else
+        echo "[toolchain] ERROR ${triplet}: 没有已物化的 ${exe}，且找不到 provision.py。" >&2
+        echo "[toolchain]   XPERT_TC_ROOT=${root}（需要它指向仓库内的 workspace/toolchains）" >&2
+        echo '[toolchain]   修复: 在仓库根目录运行 python3 workspace/toolchains/provision.py --all' >&2
+    fi
+    echo "[toolchain]   已禁止回退到 PATH：那会静默换掉编译器，让「用固定工具链跑的」变成一句空话。" >&2
+    echo "[toolchain]   确要用发行版编译器（仅限临时排查）: XPERT_TC_ALLOW_PATH=1" >&2
+}
+
 # 解析一个可执行文件：<triplet> <exe> [<env-override-value>]
 # 成功时把路径写到 stdout；失败返回 1。
 xp_toolchain_cc() { # <triplet> <exe> [override]
@@ -91,7 +113,7 @@ xp_toolchain_cc() { # <triplet> <exe> [override]
     elif bindir=$(_xp_tc_provisioned_bin "$triplet") && [ -x "$bindir/$exe" ]; then
         resolved="$bindir/$exe"
         _xp_tc_record "$triplet/$exe" "$resolved" "workspace/toolchains"
-    else
+    elif [ "${XPERT_TC_ALLOW_PATH:-0}" = "1" ]; then
         resolved=$(_xp_tc_implicit "$triplet" "$exe") || resolved=""
         [ -n "$resolved" ] || return 1
         if command -v "$exe" >/dev/null 2>&1 && [ "$(command -v "$exe")" = "$resolved" ]; then
@@ -99,6 +121,9 @@ xp_toolchain_cc() { # <triplet> <exe> [override]
         else
             _xp_tc_record "$triplet/$exe" "$resolved" "opt-tools"
         fi
+    else
+        _xp_tc_missing "$triplet" "$exe"
+        return 1
     fi
     printf '%s' "$resolved"
 }
