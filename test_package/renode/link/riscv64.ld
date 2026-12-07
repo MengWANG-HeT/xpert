@@ -27,6 +27,21 @@ SECTIONS
         . = ALIGN(8);
     } > DRAM
 
+    /* 全局 C++ 对象的构造函数表：_start 清完 .bss 后调用 __libc_init_array，
+     * 而后者靠 __init_array_start/__init_array_end 界定区间。缺这两个符号时
+     * newlib 的弱声明退化为空区间，构造函数一个都不跑——一个全局 std::string
+     * 于是保持全零（内部指针 0），首次 clear()/append() 就写地址 0。 */
+    .init_array : {
+        __preinit_array_start = .;
+        KEEP(*(.preinit_array))
+        __preinit_array_end = .;
+        __init_array_start = .;
+        KEEP(*(SORT(.init_array.*)))
+        KEEP(*(.init_array))
+        __init_array_end = .;
+        . = ALIGN(8);
+    } > DRAM
+
     .bss : {
         _sbss = .;
         *(.bss*)
