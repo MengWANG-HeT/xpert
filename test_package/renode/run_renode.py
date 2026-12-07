@@ -46,6 +46,26 @@ EXIT_RE = re.compile(r"Program exited with reason (\d+)\(0x([0-9a-fA-F]+)\)")
 EXIT_LONG_RE = re.compile(r"Program exited with reason \S+\(0x[0-9a-fA-F]+\) and return code (\d+)")
 FINISHER_MAGIC = 0x5555
 
+# Renode abandons the machine instead of ending the run: "This machine has aborted.
+# Emulation cannot continue until this machine is removed." `emulation RunFor` then
+# never answers, so the command would burn the whole timeout before reporting nothing.
+ABORT_MARKERS = ("This machine has aborted", "CPU abort")
+
+
+def abort_note(text):
+    """The abort line in a Renode log, or None when the machine is still running."""
+    for line in text.splitlines():
+        if any(marker in line for marker in ABORT_MARKERS):
+            return line.strip()
+    return None
+
+
+def read_log(path):
+    try:
+        return pathlib.Path(path).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+
 
 def semihost_exit(text):
     """The last exit code Renode reported, in either printing form, or None."""
@@ -124,7 +144,14 @@ class Monitor:
         except socket.timeout:
             pass
 
-    def read_until_prompt(self, timeout=30.0):
+    def read_until_prompt(self, timeout=30.0, watch=None):
+        """Read until the monitor prompt; `watch` may abort the wait early.
+
+        Renode does not answer `emulation RunFor` after a machine abort -- not with an
+        error, with nothing at all -- so a run that crashed is indistinguishable from a
+        slow one unless something outside the socket notices. `watch` is called on every
+        idle poll and returns a message to fail with, or None to keep waiting.
+        """
         deadline = time.time() + timeout
         out = ""
         while time.time() < deadline:
@@ -132,6 +159,10 @@ class Monitor:
             try:
                 chunk = self.sock.recv(65536)
             except socket.timeout:
+                if watch is not None:
+                    problem = watch()
+                    if problem:
+                        raise RuntimeError(problem)
                 continue
             if not chunk:
                 break
@@ -140,9 +171,9 @@ class Monitor:
                 break
         return out
 
-    def cmd(self, text, timeout=30.0):
+    def cmd(self, text, timeout=30.0, watch=None):
         self.sock.sendall((text + "\n").encode())
-        return self.read_until_prompt(timeout)
+        return self.read_until_prompt(timeout, watch)
 
     def close(self):
         try:
@@ -185,7 +216,19 @@ def run(board, image, label, verbose=False, chain=None):
         if isinstance(budget, dict):
             budget = budget.get(chain, budget.get("default", 2))
         seconds = int(budget)
-        out = monitor.cmd('emulation RunFor "00:00:%02d"' % seconds, timeout=timeout_s)
+
+        # A machine that aborts leaves `emulation RunFor` unanswered forever, so watch the
+        # log while waiting: a real failure then costs one poll instead of the whole
+        # timeout (900 s on the RISC-V board), and the message names the aborting PC.
+        def watch_abort():
+            note = abort_note(read_log(log.name))
+            if note is None:
+                return None
+            return (f"the machine aborted during the run, so `emulation RunFor` never "
+                    f"returns: {note}")
+
+        out = monitor.cmd('emulation RunFor "00:00:%02d"' % seconds, timeout=timeout_s,
+                          watch=watch_abort)
         if "There was an error" in out:
             raise RuntimeError(f"emulation failed: {out.strip()}")
 
