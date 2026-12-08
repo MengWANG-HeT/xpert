@@ -83,7 +83,8 @@ Three surfaces into the same loop
        (``bridge.cpp:315``)
    * - Python
      - what the C ABI reaches; the indexed entry exists so that callers other
-       than C++ can decide packs other than the flagship (``xpert_api.h:66``)
+       than C++ can decide packs other than the washing machine
+       (``xpert_api.h:66``)
      - anything the C ABI cannot reach
 
 The three surfaces are not three implementations. The C ABI's entry points

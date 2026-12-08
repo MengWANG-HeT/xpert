@@ -67,8 +67,8 @@ output, which ticks recommended something and which simply refused.
      - the generic by-id door. ``washing_machine`` is not reachable through it
    * - ``bayes_uniform_model``
      - ``pack → bytes``
-     - the uniform prior of an F2 domain, as ``model.bin`` bytes. Without it a
-       Python caller could never feed ``BayesModel`` an F2 model
+     - the uniform prior of an example domain, as ``model.bin`` bytes. Without it
+       a Python caller could not build a model for those domains
 
 What you need
 -------------

@@ -61,8 +61,8 @@ unusable.
      - an exhaustive enumeration whose declared product matches its count
 
 Only one pack in this repository implements the middle row —
-``include/xpert/examples/washing_machine/rule_pack.hpp``. The nine F2 packs
-implement the third row instead and are not drivable by ``RuleEngine``. That is
+``include/xpert/examples/washing_machine/rule_pack.hpp``. The nine example rule
+packs implement the third row instead and are not drivable by ``RuleEngine``. That is
 a real gap and not a page's mistake: it is why the split between the two
 engines is declared in data rather than left to prose. If you want both, you
 have to write both rows.

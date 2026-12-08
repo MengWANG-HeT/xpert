@@ -169,7 +169,7 @@ How it goes wrong
      - ``WashingRulePack`` declares none of the ``HasRuleSurface`` members, so
        the generic door refuses it — with the same code it uses for a typo'd id
      - call ``xpert_rule_shape`` first. ``f2_abi_test.cpp`` pins this
-       deliberately: the flagship has its own richer entry point and is not
+       deliberately: the washing machine has its own richer entry point and is not
        reachable by index
    * - a fallback is treated as a decision
      - ``xpert_rule_decide`` returns a label and a code. ``certainty`` lives in
@@ -193,7 +193,7 @@ How it goes wrong
 Evidence
 --------
 
-``f2-rule-decidable-from-c`` covers the claim that each F2 rule pack is
+``f2-rule-decidable-from-c`` covers the claim that each example rule pack is
 decidable from C by index without a per-domain wrapper; its test is
 ``test_package/test/unit/f2_abi_test.cpp``, and this page calls the same two
 functions that test calls. ``interface-split-is-declared`` covers why the two

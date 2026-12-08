@@ -1,6 +1,5 @@
 What the zero-heap design costs
-===============================
-
+========================
 This page answers what "zero heap, bounded heap" commits a caller to: which
 engine holds how much, which call spends memory, and which of those costs has
 ever been measured. It does not answer whether the library fits your part; that
@@ -57,7 +56,7 @@ overflow before writing (``observation.hpp:54``, ``vocabulary.hpp:81``,
 The budget ledger
 -----------------
 
-One row per entry in ``budget.json``. Every row is a limit from the plan and none
+One row per entry in ``budget.json``. Every row is a declared limit and none
 is a reading: the file records no measured value and no enforcing assertion, and
 requires a written reason for each empty measurement (``budget_gate.py:25``). The
 gate prints how many entries nothing enforces (``budget_gate.py:34``) and refuses
@@ -97,7 +96,7 @@ a page that states such a number as though it had been read
        on a part
      - ``none``
 
-``evidence/mcu-soc.rst`` owns those limits as a plan; this page repeats them
+``evidence/mcu-soc.rst`` states those limits; this page repeats them
 only beside the column that file cannot hold, which is whether a reading exists.
 
 Where a call spends memory
@@ -165,7 +164,7 @@ Related
 
 - the task page that turns these limits into a decision:
   :doc:`/guides/mcu-and-zero-heap`
-- the page that owns them as a plan: :doc:`/evidence/mcu-soc`
+- the page that states them: :doc:`/evidence/mcu-soc`
 - which containers refuse, and at what capacity: :doc:`/evidence/boundaries`
 
 What this page does not claim

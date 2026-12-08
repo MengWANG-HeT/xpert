@@ -124,7 +124,7 @@ over an emptied table returns 0 and an empty loop is always correct.
 cannot replay it; what CI runs is the 5,000-row sample, stratified so that all
 eight programme ids, all four status codes and the non-recommendation status
 appear. The oracle itself is out of tree by decision — it is the Python
-reference, and plan section 6 keeps Python out of the delivered library.
+reference, and the delivered library does not include Python.
 :doc:`../evidence/verification` states that boundary; the row in
 ``docs/evidence-matrix.md`` names the paths.
 
