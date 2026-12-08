@@ -10,6 +10,6 @@
     "include/xpert/examples/triage.hpp": "33b275cef2e7684734e261081cf03351053964f9563a5966bf5618edf44f61b8",
     "include/xpert/examples/washing_machine/rule_pack.hpp": "fb97dd1b5145a63d398cc5eb638409d665ea906926e636e555a2d86d0b9659c6",
     "include/xpert/examples/water_heater.hpp": "979fd64ed0372933d314f1b926f2dd99148ae0963dac9c1d6c11b363f19761e2",
-    "include/xpert/pack/manifest.hpp": "bbf72daa3bb8f14388a75e5ccf4b4ac2721ae4717e512782cebcf44ac2bbc437"
+    "include/xpert/pack/manifest.hpp": "7c7db4326275c25ed7a11b32e67a566ce1f0535d64b135f80111e14892686edf"
   }
 }

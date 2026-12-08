@@ -1,12 +1,15 @@
 #pragma once
 
 /**
- * @brief `PackManifest` → JSON 序列化（header-only，core 层不依赖
- * bayes::Json）。
+ * @ingroup group_pack
+ * @file manifest_json.hpp
  *
- * 供 C ABI（xpert_pack_manifest_json）与合规生成工具（workspace/tools）共用，
- * 保证「单一事实源在 PackManifest」的导出只有一份实现。
- *
+ * @brief [en] `PackManifest` to one compact JSON string, escaped by hand, no third-party parser.
+ * @brief [zh] 把 `PackManifest` 写成一条紧凑 JSON：转义在本文件里实现，不依赖第三方解析器。
+ * @warning [en] The escaper handles five characters -- quote, backslash, newline, carriage return, tab -- and copies every other byte through, so a manifest string holding any other control character yields text no JSON parser accepts.
+ * @warning [zh] 转义只处理五个字符——引号、反斜杠、换行、回车、制表——其余字节原样拷贝，于是 manifest 字符串里若含别的控制字符，写出的文本任何 JSON 解析器都不接受。
+ * @note [en] There is no parser and no error channel on this side: `manifest_to_json` returns a `std::string`, builds it with literal concatenation in a fixed field order, and cannot report that a value was unrepresentable.
+ * @note [zh] 这一侧既没有解析器也没有错误通道：`manifest_to_json` 返回 `std::string`，按固定字段顺序用字面量拼接而成，无法报告某个值表示不出来。
  * @since 0.1
  */
 

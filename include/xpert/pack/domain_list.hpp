@@ -1,12 +1,15 @@
 #pragma once
 
 /**
- * @brief xpert 编译期域包清单（唯一注册点，D-08 / G15）。
+ * @ingroup group_pack
+ * @file domain_list.hpp
  *
- * 新增域 = 在对应 `TypeList` 里加一行，不改 core、不改 bridge、不改 conformance。
- * `RulePackList` 收纳所有规则包（F1 Frozen + F2 Skeleton）；`BayesPackList` 收纳
- * 所有 header-only 贝叶斯包（F2）。洗衣机贝叶斯是运行时 model.bin 视图，不在列。
- *
+ * @brief [en] The two registers of delivered packs, and the by-id manifest lookup over them.
+ * @brief [zh] 已交付域包的两张清单，以及按 id 查询 manifest 的入口。
+ * @warning [en] The lookup returns the first registered pack whose `id` matches and then stops, so two packs sharing an `id` resolve to whichever the list declares first: swapping the two lines changes the answer and nothing reports the clash.
+ * @warning [zh] 查询返回第一个 `id` 匹配的已注册包，然后就不再往下看，所以两个包共用同一个 `id` 时，得到的是清单里先声明的那个：交换两行就换了答案，而没有任何地方报告这次冲突。
+ * @note [en] The answer is a copy: `find_rule_manifest` and `find_bayes_manifest` each search one list and return the manifest by value, and the `etl::span` members of that copy still point at the pack's own `static constexpr` arrays.
+ * @note [zh] 返回的是副本：`find_rule_manifest` 与 `find_bayes_manifest` 各查一张清单并按值返回 manifest，副本里的 `etl::span` 成员仍指向该包自己的 `static constexpr` 数组。
  * @since 0.1
  */
 

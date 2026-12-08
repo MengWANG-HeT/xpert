@@ -1,10 +1,15 @@
 #pragma once
 
 /**
- * @brief xpert 域级输入/输出词表（canonical + 别名 + 单位归一化，G1）。
+ * @ingroup group_pack
+ * @file vocabulary.hpp
  *
- * 输入词表 = 各引擎输入字段并集；输出词表 = 各引擎产出字段并集（每字段带 origin + certainty）。
- *
+ * @brief [en] The domain vocabulary: field descriptions, their aliases and authoritative units.
+ * @brief [zh] 域级词表：字段描述、它们的别名与权威单位。
+ * @warning [en] Aliases are resolved on the output side only: the class offers `resolve_output`, `find_input` compares `canonical` alone, and the input list has no iterator, so a `rule_alias` stored on an input can never be turned back into the canonical name it belongs to.
+ * @warning [zh] 只有输出侧能解析别名：类里唯一解析别名的成员是 `resolve_output`，`find_input` 只比较 `canonical`，输入清单也没有遍历器，所以存在输入上的 `rule_alias` 永远无法换回它所属的规范名。
+ * @note [en] `kMaxVocabularyFields` bounds each list separately: `add_input` and `add_output` write different containers, so one vocabulary holds up to 64 inputs and 64 outputs, and a new canonical past 64 on either side is refused with `XPERT_ERR_RANGE` while an existing one is overwritten.
+ * @note [zh] `kMaxVocabularyFields` 对两张清单各自设限：`add_input` 与 `add_output` 写不同的容器，所以一个词表可容纳 64 个输入加 64 个输出；任一侧超过 64 且是新规范名时以 `XPERT_ERR_RANGE` 拒绝，而已有的规范名则被覆盖。
  * @since 0.1
  */
 
