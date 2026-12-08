@@ -1,0 +1,19 @@
+# xpert decision table v1
+# domain=thresholds_and_safety
+# dims=gate:4,role:3
+# values=gate:frozen|update|guard|manifest
+# values=role:Safety|Engineering|Preference
+# labels=refused|allowed|unchecked
+case,d0,d1,label
+0,0,0,allowed
+1,0,1,allowed
+2,0,2,refused
+3,1,0,refused
+4,1,1,refused
+5,1,2,allowed
+6,2,0,refused
+7,2,1,refused
+8,2,2,allowed
+9,3,0,unchecked
+10,3,1,unchecked
+11,3,2,unchecked

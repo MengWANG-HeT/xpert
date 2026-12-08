@@ -1,0 +1,16 @@
+thresholds_and_safety: 3 roles x 4 gates
+role         frozen     update     guard    manifest
+Safety       allowed    refused    40       unchecked
+Engineering  allowed    refused    40       unchecked
+Preference   refused    allowed    0        unchecked
+  frozen: Safety and Engineering instantiate; Preference is a static_assert, not a run
+  guard:  Safety=40 Engineering=40 Preference=0, and nothing in the library calls it
+the learnable type does not ask what it holds:
+  ExternalThreshold<int>{9000}: expected=9000 role=Preference is_learnable=1
+  update(9500) -> 9500, reset() -> 9000
+washing_machine thresholds, from the pack's own manifest:
+  total_dry_weight_limit_g   Safety       learnable=0
+  load_tier_boundary_g       Engineering  learnable=0
+  soil_index_boundary        Preference   learnable=1
+probe: Safety and Engineering declared learnable, Preference declared frozen
+  check_rule_pack -> ok=1 failures=0 skipped=1

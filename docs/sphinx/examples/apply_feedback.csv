@@ -1,0 +1,25 @@
+# xpert decision table v1
+# domain=apply_feedback
+# dims=feedback:6,cell:3
+# values=feedback:0|1|2|3|4|5
+# values=cell:no-prior|prior-4|unobserved
+# labels=glass40|eco50|normal65|intensive70
+case,d0,d1,label
+0,0,0,glass40
+1,0,1,eco50
+2,0,2,glass40
+3,1,0,eco50
+4,1,1,eco50
+5,1,2,glass40
+6,2,0,eco50
+7,2,1,eco50
+8,2,2,glass40
+9,3,0,eco50
+10,3,1,eco50
+11,3,2,glass40
+12,4,0,eco50
+13,4,1,eco50
+14,4,2,glass40
+15,5,0,eco50
+16,5,1,intensive70
+17,5,2,glass40

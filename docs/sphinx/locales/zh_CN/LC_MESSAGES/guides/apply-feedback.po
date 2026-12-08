@@ -1,0 +1,489 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 17:14+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/guides/apply-feedback.rst:2 2b0475502ee549f2918eb9c1f0ebfe17
+msgid "Applying feedback"
+msgstr "应用反馈"
+
+#: ../../source/guides/apply-feedback.rst:4 3964b2479a3948f79ea4195e5fe59ef3
+msgid ""
+"One call to ``apply_feedback`` increments counts. Which counts is the "
+"whole subject: the same call writes two different arrays depending on a "
+"flag inside the model, writes neither of them when the input cannot be "
+"placed, and can return an error after having already written one. This "
+"page answers what a single feedback changes and what it refuses. It does "
+"not answer how to pick a prior strength for your domain, and it does not "
+"claim that feedback makes a model correct."
+msgstr ""
+"对 ``apply_feedback`` "
+"的一次调用会增加计数。增加哪一组计数才是全部主题：同一个调用会依模型里的一个标志写两个不同的数组，在输入无法定位时两个都不写，而且可能在已经写过一个之后返回错误。本页回答一次反馈改变了什么、又拒绝了什么。它不回答如何为你的域挑选先验强度，也不主张反馈能让模型变正确。"
+
+#: ../../source/guides/apply-feedback.rst:12 1a244de319e844c5bc6648899827ee2a
+msgid "Page card"
+msgstr "页面卡片"
+
+#: ../../source/guides/apply-feedback.rst:17 8299e37e0074490ab5fcc707589997ca
+msgid "**Audience**"
+msgstr "**读者**"
+
+#: ../../source/guides/apply-feedback.rst:18 9115d687df9c4fd890d4303cfa89dcbf
+msgid ""
+"an engineer wiring the \"that was wrong, it should be this\" button "
+"behind a recommendation"
+msgstr "正在为推荐结果接上「这次不对，应该是这个」按钮的工程师"
+
+#: ../../source/guides/apply-feedback.rst:20 17e192df2e18431195856cbc01ee85c7
+msgid "**Question**"
+msgstr "**问题**"
+
+#: ../../source/guides/apply-feedback.rst:21 8274576c913c44a49774b6b671cb3cbb
+msgid "what does one feedback change, and what does it silently not change?"
+msgstr "一次反馈改变了什么，又悄悄没有改变什么？"
+
+#: ../../source/guides/apply-feedback.rst:22 889079e9dca841e7a89a5ffbf6fbfa87
+msgid "**Before you start**"
+msgstr "**开始之前**"
+
+#: ../../source/guides/apply-feedback.rst:23 c14590f3d39b44cbbaa9bb25046b6440
+msgid "a loaded model, a C++17 compiler and the ETL headers"
+msgstr "一个已加载的模型、C++17 编译器和 ETL 头文件"
+
+#: ../../source/guides/apply-feedback.rst:24 35a0c64e9b4a4845858e16c05ed6c257
+msgid "**After this page**"
+msgstr "**读完本页**"
+
+#: ../../source/guides/apply-feedback.rst:25 98d75476cd3648eebcf5a1018b367481
+msgid "you can say which array moves on the next call, and which stays frozen"
+msgstr "你能说出下一次调用会动哪个数组，哪个保持冻结"
+
+#: ../../source/guides/apply-feedback.rst:26 e99fcfe5ded9467c8dc6a2927bdd3d09
+msgid "**Evidence**"
+msgstr "**证据**"
+
+#: ../../source/guides/apply-feedback.rst:27 1629af592318407ab7de5e34f2e00ab5
+msgid "``f2-bayes-frozen-fallback``, ``dishwasher_bayes-uniform-prior-fallback``"
+msgstr "``f2-bayes-frozen-fallback``、``dishwasher_bayes-uniform-prior-fallback``"
+
+#: ../../source/guides/apply-feedback.rst:28 3614e4ae910442b4b9f47c8f8acc7d7f
+msgid "**Out of range**"
+msgstr "**不在本页范围**"
+
+#: ../../source/guides/apply-feedback.rst:29 71db9ef2d4f84934ae181e1c7eb53091
+msgid ""
+"calibrating a model or choosing a prior for a real appliance; see "
+":doc:`../reference/bayes` for the entry points only"
+msgstr "标定模型或为真实家电挑选先验；入口列表只在 :doc:`../reference/bayes`"
+
+#: ../../source/guides/apply-feedback.rst:33 3682087a25e740e88481a74773426b05
+msgid "The task"
+msgstr "任务"
+
+#: ../../source/guides/apply-feedback.rst:35 a18e4fd1283c4441862818cc03ce9b0a
+msgid ""
+"The loop is: recommend, someone disagrees, record what they chose "
+"instead. The record has to survive the next request or the model is not "
+"adaptive, and it has to be one integer wide per count or it will not fit "
+"where the library runs."
+msgstr "闭环是：给出推荐，有人不同意，记录他改选了什么。记录必须活过下一次请求，否则模型就不自适应；每个计数又必须只有一个整数宽，否则在库运行的地方放不下。"
+
+#: ../../source/guides/apply-feedback.rst:39 e75b6143fde34d429c23ee3f141c6cc5
+msgid ""
+"A feedback is a request to move evidence, not a request to be right. The "
+"call walks a fixed path and each step can end it:"
+msgstr "反馈是请求移动证据，不是请求正确。调用沿固定路径走，每一步都可能终止它："
+
+#: ../../source/guides/apply-feedback.rst:42 afaade5e72f6457ebee4fe16c0b1de7f
+msgid "One call, five decisions"
+msgstr "一次调用，五个判断"
+
+#: ../../source/guides/apply-feedback.rst:46 2e27b6f637c948beaf528406c9186687
+msgid "Step"
+msgstr "步骤"
+
+#: ../../source/guides/apply-feedback.rst:47 0984a7c73cac45f9ae851651431283d9
+msgid "What decides"
+msgstr "由什么决定"
+
+#: ../../source/guides/apply-feedback.rst:48 db564eec4ff04df9bf9de92f9a977772
+msgid "What happens to the model"
+msgstr "模型发生什么"
+
+#: ../../source/guides/apply-feedback.rst:49 20f19ee7c26c498cb97d30ac2e8f0103
+msgid "validate the observation"
+msgstr "校验观测"
+
+#: ../../source/guides/apply-feedback.rst:50 f0d51e198ed34270bd114511c9e83b59
+msgid "``validate_request`` against the model's own schema"
+msgstr "用模型自己的 schema 调 ``validate_request``"
+
+#: ../../source/guides/apply-feedback.rst:51 abf3c8b89e4846bc98c1b2d923dc6b72
+msgid ""
+"nothing is written; a required dimension that is absent or out of "
+"vocabulary returns ``XPERT_ERR_FEEDBACK_RANGE`` (``update.hpp:133``)"
+msgstr "什么都不写；必需维度缺失或不在词表内返回 ``XPERT_ERR_FEEDBACK_RANGE`` （``update.hpp:133``）"
+
+#: ../../source/guides/apply-feedback.rst:53 917ebdccd8624154af8d9df050417c9e
+msgid "check the selections for contradiction"
+msgstr "检查选值是否自相矛盾"
+
+#: ../../source/guides/apply-feedback.rst:54 246ff8014f5c4844b5a73c34f7ea2de3
+msgid "``structural_conflicts``, which knows five washing-machine field names"
+msgstr "``structural_conflicts``，它认识五个洗衣机字段名"
+
+#: ../../source/guides/apply-feedback.rst:55 b14afe1135f446738d026d6d6ad1c61b
+msgid ""
+"nothing is written; a contradiction returns "
+"``XPERT_ERR_FEEDBACK_INCONSISTENT`` (``update.hpp:139``)"
+msgstr "什么都不写；矛盾返回 ``XPERT_ERR_FEEDBACK_INCONSISTENT`` （``update.hpp:139``）"
+
+#: ../../source/guides/apply-feedback.rst:57 9a98aab1db454068b89afbb4c02011f9
+msgid "skip a gated sentinel"
+msgstr "跳过门控哨兵"
+
+#: ../../source/guides/apply-feedback.rst:58 afd01e4a38544aadb945e90af29d92aa
+msgid "the attribute's ``gate.else_value``"
+msgstr "属性的 ``gate.else_value``"
+
+#: ../../source/guides/apply-feedback.rst:59 260f0ee7de6d428da1145a6625da989d
+msgid "that selection is dropped before any counting (``update.hpp:155``)"
+msgstr "该选值在任何计数之前被丢弃（``update.hpp:155``）"
+
+#: ../../source/guides/apply-feedback.rst:60 fd20305f27d7434393292f24aab499f5
+msgid "map the value to a bin"
+msgstr "把取值映射到档位"
+
+#: ../../source/guides/apply-feedback.rst:61 68e588d2f384485ba640ded407a57e74
+msgid "``support_index`` over the attribute's own support"
+msgstr "按属性自己的 support 调 ``support_index``"
+
+#: ../../source/guides/apply-feedback.rst:62 15c61f8446ef4717b452aea72ab91d23
+msgid ""
+"outside the support returns ``XPERT_ERR_FEEDBACK_RANGE`` "
+"(``update.hpp:160``)"
+msgstr "超出 support 返回 ``XPERT_ERR_FEEDBACK_RANGE`` （``update.hpp:160``）"
+
+#: ../../source/guides/apply-feedback.rst:64 e12cb1b9c673432bab3e103739badf5c
+msgid "increment"
+msgstr "递增"
+
+#: ../../source/guides/apply-feedback.rst:65 07a7b8209fdb448cad4dfc7b4013ec3d
+msgid "``m0_frozen``, then whether the cell can be located"
+msgstr "``m0_frozen``，以及 cell 能否定位"
+
+#: ../../source/guides/apply-feedback.rst:66 2b7fdc2baa2b4e3c8ffff14dfd04955a
+msgid ""
+"``m0_alpha[bin] += 1`` unless frozen (``update.hpp:170``); ``alpha[cell, "
+"bin] += 1`` only if every observed dimension was found "
+"(``update.hpp:216``)"
+msgstr ""
+"未冻结时 ``m0_alpha[bin] += 1`` （``update.hpp:170``）；只有当每个观测维都找到时才 "
+"``alpha[cell, bin] += 1`` （``update.hpp:216``）"
+
+#: ../../source/guides/apply-feedback.rst:70 ca5ec8a1d94e4da9b7350770da5f8d2c
+msgid ""
+"Nothing else changes. There is no version counter, no timestamp, no "
+"record of what was fed, and no way to undo a call. The model in memory is"
+" the only evidence that a feedback ever happened, and it is a row of "
+"floats."
+msgstr "其他什么都不会变。没有版本计数器、没有时间戳、没有喂过什么的记录，也没有撤销一次调用的方式。内存里的模型是反馈发生过的唯一证据，而它是一行浮点数。"
+
+#: ../../source/guides/apply-feedback.rst:75 5151a99396a440e98ee38347a338905d
+msgid "What you need"
+msgstr "你需要什么"
+
+#: ../../source/guides/apply-feedback.rst:81 fc893f767a7947b1b32f9ee2de5b589b
+msgid "Header"
+msgstr "头文件"
+
+#: ../../source/guides/apply-feedback.rst:82 a17c3ca050b54cd3bf84c0b2f70f12c3
+msgid "What it is responsible for"
+msgstr "它负责什么"
+
+#: ../../source/guides/apply-feedback.rst:83 d96228b8a00842628fa15fdd6cdf156a
+msgid "``xpert/engine/bayes/update.hpp``"
+msgstr "``xpert/engine/bayes/update.hpp``"
+
+#: ../../source/guides/apply-feedback.rst:84 7cca5df2c48a4f81bcd7a8f91bc87474
+msgid ""
+"``BayesFeedback``, ``apply_feedback``, and the two helpers that decide "
+"whether a selection reaches a count at all"
+msgstr "``BayesFeedback``、``apply_feedback``，以及决定一个选值能否到达计数的两个辅助函数"
+
+#: ../../source/guides/apply-feedback.rst:86 e00fe19a1085401c8dde85764017a361
+msgid "``xpert/engine/bayes/prior.hpp``"
+msgstr "``xpert/engine/bayes/prior.hpp``"
+
+#: ../../source/guides/apply-feedback.rst:87 d53765f02d3d499395bbdcd81e77c50b
+msgid "``inject_direct_prior``, the only place ``prior_strength`` appears"
+msgstr "``inject_direct_prior``，``prior_strength`` 出现的唯一位置"
+
+#: ../../source/guides/apply-feedback.rst:88 4c89b5a3a4e545e5ae969c1e4254130e
+msgid "``xpert/engine/bayes/infer.hpp``"
+msgstr "``xpert/engine/bayes/infer.hpp``"
+
+#: ../../source/guides/apply-feedback.rst:89 38ca306b91f44a8993c640dcdbdc149e
+msgid "``infer``, so each state can be shown answering rather than only counted"
+msgstr "``infer``，让每个状态都能被演示成在作答，而不仅是被计数"
+
+#: ../../source/guides/apply-feedback.rst:90 53071751e2204b6e8832312014c1e5b8
+msgid "``xpert/examples/dishwasher.hpp``"
+msgstr "``xpert/examples/dishwasher.hpp``"
+
+#: ../../source/guides/apply-feedback.rst:91 0827ff2574ac4fe3bdc7047eaa0560ae
+msgid ""
+"``DishwasherBayesPack::make_uniform_model()``, a delivered model to "
+"update, so the page is not also a lesson in building one"
+msgstr "``DishwasherBayesPack::make_uniform_model()``，一个可更新的交付模型，本页因此不必再教怎么构建"
+
+#: ../../source/guides/apply-feedback.rst:95 91592876beb44cb4a138d9ae51bd2ccc
+msgid "A minimal program"
+msgstr "一个最小程序"
+
+#: ../../source/guides/apply-feedback.rst:97 46386aa2dc3746a4bfeab1a56bfc7c4e
+msgid ""
+"The model is the delivered dishwasher pack, and the cell is ceramic ware "
+"on light soil — one of twenty. Four scenarios run over that one cell "
+"because the same call means four different things depending on how the "
+"attribute was declared."
+msgstr "模型是交付的洗碗机包，cell 是陶瓷器皿加轻度污渍——二十格中的一格。四个场景都跑在这一格上，因为同一个调用依属性如何声明而有四种含义。"
+
+#: ../../source/guides/apply-feedback.rst:102 0e91025cc0534774b6b745eaf6974c51
+msgid "docs/sphinx/examples/apply_feedback.cxx — four scenarios over one cell"
+msgstr "docs/sphinx/examples/apply_feedback.cxx — 同一格上的四个场景"
+
+#: ../../source/guides/apply-feedback.rst:110 3999644016b946b3817b352c06067f4e
+msgid "It prints:"
+msgstr "它打印："
+
+#: ../../source/guides/apply-feedback.rst:112 9596976acb0e484694ee2e4f8adec260
+msgid ""
+"docs/sphinx/examples/apply_feedback.expected — the row, and the answer, "
+"after each call"
+msgstr "docs/sphinx/examples/apply_feedback.expected — 每次调用之后的行与答案"
+
+#: ../../source/guides/apply-feedback.rst:116 08ea6d392f6648559134e645aabcc092
+msgid ""
+"Scenario A is the whole update in one line: ``[1 1 1 1]`` becomes ``[1 2 "
+"1 1]`` and the answer moves from ``glass40`` to ``eco50``. Scenario B "
+"shows what an expert prior costs. Scenario C is the one worth stopping "
+"on: five feedback calls, six prints of ``glass40``, and a row that never "
+"moved. Scenario D is C with one boolean changed."
+msgstr "场景 A 就是整个更新的一行：``[1 1 1 1]`` 变成 ``[1 2 1 1]``，答案从 ``glass40`` 移到 ``eco50``。场景 B 展示专家先验的代价。场景 C 才是值得停下来看的：五次反馈、六次 ``glass40``、行一次也没动。场景 D 是 C 改了一个布尔值。"
+
+#: ../../source/guides/apply-feedback.rst:123 8483b3e7139b468a83fe415d6c10c393
+msgid "Where the numbers come from"
+msgstr "数字从哪来"
+
+#: ../../source/guides/apply-feedback.rst:125 7755311842a64455ab12973a80c7d929
+msgid ""
+"The base is one float per label (``uniform_model.hpp:179``), so a cell "
+"with no evidence holds ``[1 1 1 1]`` and each call adds exactly ``1.0`` "
+"to one position (``update.hpp:216``). That is why one call is one count: "
+"there is no weight, no learning rate and no decay anywhere in the path."
+msgstr ""
+"基数是每个标签一个浮点（``uniform_model.hpp:179``），所以没有证据的 cell 是 ``[1 1 1 "
+"1]``，每次调用恰好给一个位置加 ``1.0`` "
+"（``update.hpp:216``）。这就是一次调用一个计数的由来：整条路径上没有权重、没有学习率、没有衰减。"
+
+#: ../../source/guides/apply-feedback.rst:130 afa3c9082a0b41369d22b3e0b377208a
+msgid ""
+"``prior_strength`` is not part of the update. It belongs to "
+"``inject_direct_prior`` (``prior.hpp:23``), which writes one cell's row "
+"as ``base_prior`` everywhere plus ``prior_strength`` on the preferred "
+"label (``prior.hpp:27``). With the base at 1 and a strength of 4, the row"
+" is ``[1 5 1 1]``, which sums to 8 — the arithmetic of four imaginary "
+"observations, not a different mechanism. The rival label needs six counts"
+" to overtake five, so it takes five calls, and the fifth is the one that "
+"matters:"
+msgstr ""
+"``prior_strength`` 不属于更新。它属于 ``inject_direct_prior`` "
+"（``prior.hpp:23``），把某格整行写成 ``base_prior``，再在偏好标签上加 ``prior_strength`` "
+"（``prior.hpp:27``）。基数取 1、强度取 4 时该行是 ``[1 5 1 1]``，和为 "
+"8——那是四次想象观测的算术，不是另一种机制。对手标签需要六个计数才能超过五个，所以需要五次调用，而决定性的正是第五次："
+
+#: ../../source/guides/apply-feedback.rst:138 41d9a74e62e54673bc62c31021db4d03
+msgid ""
+"at four calls the row is ``[1 5 1 5]``, a tie, and a tie goes to the "
+"lower index (``infer.hpp:156``), which is why ``eco50`` still answers;"
+msgstr "四次调用时该行是 ``[1 5 1 5]``，平局；平局取较小下标（``infer.hpp:156``），所以 ``eco50`` 仍然是答案；"
+
+#: ../../source/guides/apply-feedback.rst:140 0bb717ad1aaa4e929ffe5f33731e7bc9
+msgid "at five calls it is ``[1 5 1 6]`` and ``intensive70`` wins."
+msgstr "五次调用时是 ``[1 5 1 6]``，``intensive70`` 胜出。"
+
+#: ../../source/guides/apply-feedback.rst:142 03d460d85c8247d08c7e74c19a61f84d
+msgid ""
+"Scenario C is frozen because ``UniformModelBuilder`` sets ``m0_frozen`` "
+"on every attribute it emits (``uniform_model.hpp:171``). The flag is not "
+"a property of the role or the label; it is a boolean in the header, "
+"defaulting to false when absent (``model.hpp:67``), and D shows that "
+"clearing it makes an unreadable input learnable in one call. That is the "
+"mechanism the threshold page calls \"Safety does not learn\", and it is "
+"worth being precise: the flag is not derived from a safety class and "
+"nothing prevents a writer from clearing it."
+msgstr ""
+"场景 C 冻结，是因为 ``UniformModelBuilder`` 给它产出的每个属性都设了 ``m0_frozen`` "
+"（``uniform_model.hpp:171``）。这个标志不是角色或标签的属性，而是头部里的一个布尔值，缺失时默认为 "
+"false（``model.hpp:67``）；D 表明清掉它会让一个读不出的输入在一次调用后就能学。这正是阈值页所说的 Safety "
+"不学习的机制，值得说准确：这个标志并非由安全等级推导而来，也没有任何东西阻止写入者清掉它。"
+
+#: ../../source/guides/apply-feedback.rst:151 cd18287413c447f1a6c9f0c92d248aee
+msgid "How it goes wrong"
+msgstr "出错时是什么样"
+
+#: ../../source/guides/apply-feedback.rst:157 667b9637b87040e883a00697c2c919d5
+msgid "Symptom"
+msgstr "症状"
+
+#: ../../source/guides/apply-feedback.rst:158 92fa06dded8f4ad5a49563a34b272f25
+msgid "Cause"
+msgstr "原因"
+
+#: ../../source/guides/apply-feedback.rst:159 b824e8846c804cf1baa5a98d6776bb7a
+msgid "Check"
+msgstr "检查"
+
+#: ../../source/guides/apply-feedback.rst:160 74f35c89d9f142dd8f2873f14d45063a
+msgid "a call returns 31 and the posterior has already changed"
+msgstr "调用返回 31，而后验已经变了"
+
+#: ../../source/guides/apply-feedback.rst:161 2e0fdcebf22e4cc5b608c346d3372221
+msgid ""
+"the loop edits the model as it iterates and there is no rollback, so an "
+"error on a later attribute leaves the earlier increments in place "
+"(``update.hpp:160``, ``update.hpp:216``)"
+msgstr "循环边遍历边修改模型，没有回滚，所以后面某个属性报错时，前面的递增已经留下（``update.hpp:160``、``update.hpp:216``）"
+
+#: ../../source/guides/apply-feedback.rst:164 ac480001fde14af38a2a791fd1170329
+msgid ""
+"snapshot the rows before the call. The program adds an attribute that "
+"sorts after ``program``, and prints the row before and after a refusal"
+msgstr "调用前给行拍快照。程序加了一个排在 ``program`` 之后的属性，打印拒绝前后那一行"
+
+#: ../../source/guides/apply-feedback.rst:166 da13bbbd0bde4a06b9ce73c9a80792b3
+msgid "feedback on an input you could not read changes nothing, and reports 0"
+msgstr "对你读不出的输入做反馈，什么都没变，却返回 0"
+
+#: ../../source/guides/apply-feedback.rst:167 5378db6e6b2d4edda2dc77ad82d3aea7
+msgid ""
+"the increment is guarded twice: ``m0_frozen`` skips the fallback row "
+"(``update.hpp:167``), and a missing observation skips the cell "
+"(``update.hpp:188``)"
+msgstr ""
+"递增有两道保护：``m0_frozen`` 跳过回退行（``update.hpp:167``），观测缺失跳过 "
+"cell（``update.hpp:188``）"
+
+#: ../../source/guides/apply-feedback.rst:170 30ca6a7e13fc41d8bcf7dc2bad4362fb
+msgid ""
+"print both arrays. Both unchanged means the freeze is on *and* the cell "
+"was never located; the program prints both cases side by side"
+msgstr "打印两个数组。两个都没变，说明冻结开着，而且 cell 从未定位成功；程序把两种情形并排打印"
+
+#: ../../source/guides/apply-feedback.rst:172 9c57309a37a1482fa1294e6fe19ca8f7
+msgid "a selection equal to the gate's ``else_value`` is dropped without a word"
+msgstr "选值等于门控的 ``else_value`` 时被无声丢弃"
+
+#: ../../source/guides/apply-feedback.rst:173 1cb1a6b648364652ae1e5adc090b7b49
+msgid ""
+"the sentinel branch continues before counting (``update.hpp:155``), so "
+"the record is accepted and nothing moves"
+msgstr "哨兵分支在计数之前就继续（``update.hpp:155``），于是记录被接受，什么都没动"
+
+#: ../../source/guides/apply-feedback.rst:175 9c4d220c9ab541dda7c3ccd352f77b14
+msgid ""
+"compare counts, not the return code. A return of 0 is not a promise that "
+"anything was incremented"
+msgstr "比较计数，而不是返回码。返回 0 并不承诺有任何递增"
+
+#: ../../source/guides/apply-feedback.rst:177 89617c4cf2fb4225b620854e89240530
+msgid "a rival overtakes one call earlier or later than you predicted"
+msgstr "对手比你预测的早一次或晚一次反超"
+
+#: ../../source/guides/apply-feedback.rst:178 344e0f8636994325a329f8e39e2ec121
+msgid ""
+"the tie-break is strict greater-than (``infer.hpp:156``), so a row at "
+"equal counts keeps the lower index, and the number of calls depends on "
+"where the rival's index sits relative to the leader's"
+msgstr "平局规则是严格大于（``infer.hpp:156``），所以计数相等时保留较小下标，而调用次数取决于对手下标相对领先者的位置"
+
+#: ../../source/guides/apply-feedback.rst:181 b248d24656144e8e82129f3c979d876f
+msgid ""
+"predict with the tie-break in mind, or pick a rival with a higher index "
+"as this page does"
+msgstr "把平局规则算进去再做预测，或者像本页一样选一个下标更高的对手"
+
+#: ../../source/guides/apply-feedback.rst:185 23c705ea497c4a839da999e2a37c46e8
+msgid "Evidence"
+msgstr "证据"
+
+#: ../../source/guides/apply-feedback.rst:187 0d9a69b7495f4d56a8ae8db812df72e5
+msgid ""
+"Two claim ids cover part of this page. ``f2-bayes-frozen-fallback`` is "
+"exactly scenario C: in a delivered pack the observed cell learns while "
+"the missing-observation fallback does not. ``dishwasher_bayes-uniform-"
+"prior-fallback`` covers the starting state that makes A readable — the "
+"uniform prior answers its first declared category."
+msgstr ""
+"两个 claim id 覆盖本页的一部分。``f2-bayes-frozen-fallback`` 正是场景 C：在交付的包里，被观测到的 "
+"cell 会学，而观测缺失的回退不会。``dishwasher_bayes-uniform-prior-fallback`` 覆盖让 A "
+"可读的初始状态——均匀先验回答它第一个声明的类别。"
+
+#: ../../source/guides/apply-feedback.rst:193 a8833400864341a6bdd4363888c0c81c
+msgid ""
+"No claim in the ledger covers the update itself: there is no id for \"one"
+" call is one count\", none for \"a call is not transactional\", and none "
+"for the conflict check being written against one domain. This page does "
+"not claim that feedback makes a model correct or calibrated, and it does "
+"not claim that a refusal left the model untouched — the program prints a "
+"case where it did not."
+msgstr ""
+"台账里没有 claim 覆盖更新本身：没有「一次调用一个计数」的 id，没有「调用不是事务」的 id，也没有「冲突检查是照一个域写死的」的 "
+"id。本页不主张反馈能让模型变正确或经过标定，也不主张一次拒绝没有动过模型——程序打印了一个它动过的例子。"
+
+#: ../../source/guides/apply-feedback.rst:200 40593c92a610401cb6bded5945d29918
+msgid "Figure"
+msgstr "图"
+
+#: ../../source/guides/apply-feedback.rst:207 ef51378f911a4e7583247cfc82736eff
+msgid ""
+"three learning lanes over six feedback counts, coloured by the answer "
+"each returns"
+msgstr "三条学习通道跨六个反馈次数，按各自返回的答案着色"
+
+#: ../../source/guides/apply-feedback.rst:207 469dcafaf6c74f3f97b259c8bdce34a8
+msgid ""
+"Columns are the number of calls and rows are the three scenarios that "
+"differ; ``no-prior`` sits at the bottom because that is index 0. The "
+"bottom row moves on the first call, the middle one on the fifth, the top "
+"one never — the same call, three different costs. **It does not show that"
+" the model becomes right: the labels are the model's own answers after "
+"counting, the counts come from a uniform prior, and nothing here was "
+"compared against a real dishwasher.**"
+msgstr ""
+"列是调用次数，行是三个互不相同的场景；``no-prior`` 在最下面，因为它是下标 "
+"0。最下面一行第一次调用就变，中间一行第五次变，最上面一行从不变——同一个调用，三种代价。**它不显示模型变得正确：标签是计数之后模型自己的答案，计数来自均匀先验，这里没有任何东西与真实洗碗机比较过。**"
+
+#: ../../source/guides/apply-feedback.rst:215 97ae1a7c48f9499f8b6836f56aa6330b
+msgid ""
+"docs/sphinx/examples/apply_feedback.csv — the eighteen rows behind the "
+"figure"
+msgstr "docs/sphinx/examples/apply_feedback.csv — 图背后的十八行"
+
