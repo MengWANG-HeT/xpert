@@ -1,0 +1,482 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 15:29+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/guides/choose-engine.rst:2 9996b79acebc47359fe1f1ca8cebb389
+msgid "Choosing an engine for this task"
+msgstr "为这项任务选择引擎"
+
+#: ../../source/guides/choose-engine.rst:4 0610634b7135407cab183a3f91705791
+msgid ""
+"The library offers a deterministic rule pipeline and a Bayesian one, and "
+"they are not two implementations of one thing: a rule pack is driven by "
+"an engine, while a Bayesian pack is a schema read by free functions. This"
+" page answers which of them your evidence supports. It does not answer "
+"how to build a model file, and it does not claim the two produce the same"
+" answers."
+msgstr ""
+"本库提供一条确定性规则管道和一条贝叶斯管道，二者不是同一件事的两种实现：规则包由引擎驱动，而贝叶斯包是由自由函数读取的 "
+"schema。本页回答你的证据支持哪一个。它不回答如何构建模型文件，也不主张两者给出相同答案。"
+
+#: ../../source/guides/choose-engine.rst:10 2403916493eb40a98fa8743c8af29e2f
+msgid "Page card"
+msgstr "页面卡片"
+
+#: ../../source/guides/choose-engine.rst:15 c6654ac94e6d469691ffa4b356e36252
+msgid "**Audience**"
+msgstr "**读者**"
+
+#: ../../source/guides/choose-engine.rst:16 011f6fe6c06f4dd98cf5748d7a18edb2
+msgid ""
+"an engineer holding a policy table or a pile of feedback, deciding which "
+"to encode"
+msgstr "握着策略表或一堆反馈、正在决定把哪一个写进代码的工程师"
+
+#: ../../source/guides/choose-engine.rst:18 e9eaad253f1545238097476abd9aa6e9
+msgid "**Question**"
+msgstr "**问题**"
+
+#: ../../source/guides/choose-engine.rst:19 af776d08ddc34e54be3191885d3410d8
+msgid "rule engine or Bayesian engine, for this decision, on this machine?"
+msgstr "针对这个决策、在这台机器上，用规则引擎还是贝叶斯引擎？"
+
+#: ../../source/guides/choose-engine.rst:20 df3dc7733c1b496faefdc63bbd4a02f0
+msgid "**Before you start**"
+msgstr "**开始之前**"
+
+#: ../../source/guides/choose-engine.rst:21 f988692be0234112bcbe22c2eb395e94
+msgid "the ``include/`` tree, a C++17 compiler and the ETL headers"
+msgstr "``include/`` 目录树、C++17 编译器，以及 ETL 头文件"
+
+#: ../../source/guides/choose-engine.rst:22 6737ebb5e19045fd9ad10e0708c70c9b
+msgid "**After this page**"
+msgstr "**读完本页**"
+
+#: ../../source/guides/choose-engine.rst:23 6527098aced34b5b86b003b1850374b9
+msgid ""
+"you can name the engine your evidence supports, and what the other one "
+"costs you"
+msgstr "你能说出证据支持哪个引擎，以及另一个要付出什么代价"
+
+#: ../../source/guides/choose-engine.rst:25 289dd9c019944f0b8969d9e3ce94907a
+msgid "**Evidence**"
+msgstr "**证据**"
+
+#: ../../source/guides/choose-engine.rst:26 b1be50cd85084ea8a483dad186a6a077
+msgid ""
+"``interface-split-is-declared``, ``rule-engine-zero-heap``, ``f2-bayes-"
+"observation-discriminates``"
+msgstr ""
+"``interface-split-is-declared``、``rule-engine-zero-heap``、``f2-bayes-"
+"observation-discriminates``"
+
+#: ../../source/guides/choose-engine.rst:28 0b3cf0d911a54d5a9705f26626ab30b9
+msgid "**Out of range**"
+msgstr "**超出范围**"
+
+#: ../../source/guides/choose-engine.rst:29 1b744f2c8d354c06bb27b1f6e432f3e1
+msgid ""
+"building or loading a model file; see :doc:`../reference/bayes` until "
+"that page exists"
+msgstr "构建或加载模型文件；在该页写出之前，见 :doc:`../reference/bayes`"
+
+#: ../../source/guides/choose-engine.rst:33 2fa04a51366341abbb23b4c8e3b3a275
+msgid "The task"
+msgstr "任务"
+
+#: ../../source/guides/choose-engine.rst:35 8fb2c1f6b1d04792b52fc0dd29773656
+msgid ""
+"A policy that somebody can write down — \"glass and thin plastic never go"
+" above fifty degrees\" — is a rule table. A decision that depends on "
+"counts nobody has written down, and that should move when a user corrects"
+" it, is a model. Most domains here carry both, as two packs over one "
+"vocabulary."
+msgstr "有人能签字写下的策略——「玻璃与薄塑料永不超过五十度」——就是一张规则表。取决于没人写下来的计数、并且应当随用户纠正而改变的决策，是一个模型。本库多数领域两者都有，用两套包共用一个词表。"
+
+#: ../../source/guides/choose-engine.rst:40 4cad1906d24d48918b9b7074705e7fda
+msgid ""
+"They fail differently, which is why the choice is worth making "
+"explicitly. A wrong rule table is wrong the same way every time; a model "
+"with no evidence is not wrong, it is empty, and it answers anyway. You "
+"are done here when you can say which failure you can afford, having run "
+"the comparison below."
+msgstr "两者失败的方式不同，正因为如此才值得把选择明确下来。错的规则表每次都错得一模一样；没有证据的模型不是错，而是空的，可它照样给出答案。当你能说出自己承担得起哪一种失败，并在自己的领域词表上跑过下面的比较，本页就读完了。"
+
+#: ../../source/guides/choose-engine.rst:45 d29eac28fead438f94305b7b59777e9f
+msgid "Which engine the evidence supports"
+msgstr "证据支持哪个引擎"
+
+#: ../../source/guides/choose-engine.rst:49 245ffda6cb87409588745c88b06a8537
+msgid "What you have"
+msgstr "你手上有什么"
+
+#: ../../source/guides/choose-engine.rst:50 7f40f32c8f30433c905b4de325b9654d
+msgid "Engine"
+msgstr "引擎"
+
+#: ../../source/guides/choose-engine.rst:51 c97261b863354986b31eab0e49dc9b28
+msgid "What it costs"
+msgstr "代价"
+
+#: ../../source/guides/choose-engine.rst:52 75a69ef824914d74a14ca75ec0519d19
+msgid "a signed policy table, and identical input that must decide identically"
+msgstr "一张可签字的策略表，且相同输入必须给出相同决策"
+
+#: ../../source/guides/choose-engine.rst:54 f8f57a7c9da7484f9010d4ba4908d955
+msgid "a rule pack driven by ``rule::RuleEngine``"
+msgstr "由 ``rule::RuleEngine`` 驱动的规则包"
+
+#: ../../source/guides/choose-engine.rst:55 a5c27e5d794c4fc5b02cb7173cdd0013
+msgid "the table must cover every combination you enumerate, and it never learns"
+msgstr "表必须覆盖你枚举的每一种组合，而且它从不学习"
+
+#: ../../source/guides/choose-engine.rst:57 68add1ed466a4b099c6a3db4fb573833
+msgid "counts or corrections, and a willingness to call the prior empty"
+msgstr "计数或纠正记录，并愿意承认先验是空的"
+
+#: ../../source/guides/choose-engine.rst:58 a0eedfe068dc4e7282ebaa379d549e99
+msgid "a Bayesian pack plus ``bayes::infer`` / ``bayes::update``"
+msgstr "贝叶斯包，加 ``bayes::infer`` / ``bayes::update``"
+
+#: ../../source/guides/choose-engine.rst:59 04256dd532b4461e822a3083005a6385
+msgid ""
+"it is a schema read by free functions, so no compiler checks that your "
+"pack is well formed"
+msgstr "它是由自由函数读取的 schema，所以没有编译器替你检查包是否成形"
+
+#: ../../source/guides/choose-engine.rst:61 59ee830af1954b0a87c5f5d9f4944d3c
+msgid "both, because part of the decision is declared and part is learned"
+msgstr "两者都要，因为决策一部分是声明的、一部分是学来的"
+
+#: ../../source/guides/choose-engine.rst:62 2b3d64fb47204ab8806e8e0504184dca
+msgid "two packs over one vocabulary"
+msgstr "两套包共用一个词表"
+
+#: ../../source/guides/choose-engine.rst:63 2949bdc072554bb19c9e7dd7cb7d40d2
+msgid "two artefacts to keep in step, and a rule for which half owns a cell"
+msgstr "两件要对齐的产物，外加一条规定哪一半拥有哪一格的规则"
+
+#: ../../source/guides/choose-engine.rst:64 07fbebd1b33c451fb24a6b60070cdf7e
+msgid "neither: the decision needs a fact nobody recorded"
+msgstr "都不要：这个决策需要一个没人记录过的事实"
+
+#: ../../source/guides/choose-engine.rst:65 06ae4b84442641a2a0c89583d2b88c1f
+msgid "stop"
+msgstr "停下"
+
+#: ../../source/guides/choose-engine.rst:66 a896ec077f4a481fa71079b28f1f680c
+msgid ""
+"an engine will still return something, which is the failure this table "
+"exists to prevent"
+msgstr "引擎仍然会返回点什么，而这正是本表要避免的失败"
+
+#: ../../source/guides/choose-engine.rst:70 4e8bb56e3eaa4c81b294e8a48fe76d46
+msgid "What you need"
+msgstr "你需要什么"
+
+#: ../../source/guides/choose-engine.rst:76 6cdd69b676ae48e185d5ffb974c8180a
+msgid "Header"
+msgstr "头文件"
+
+#: ../../source/guides/choose-engine.rst:77 c31b9b0212f7457ea2ce8a7b593b2b41
+msgid "What it is responsible for"
+msgstr "它负责什么"
+
+#: ../../source/guides/choose-engine.rst:78 bf0e040c32ce4ffb88989f276b3edfa0
+msgid "``xpert/engine/rule/rule.hpp``"
+msgstr "``xpert/engine/rule/rule.hpp``"
+
+#: ../../source/guides/choose-engine.rst:79 32e1118f3f774d7aaa8d814fad29d278
+msgid ""
+"the pipeline. It calls the pack's ``parse``, ``evaluate`` and "
+"``write_decision`` into a fixed 64-slot buffer, and returns the fields "
+"the pack says it wrote. It owns the buffer, not the domain."
+msgstr ""
+"管道本身。它调用包的 ``parse``、``evaluate`` 与 ``write_decision``，写进固定的 64 "
+"槽缓冲，并返回包自报写入的字段数。它拥有缓冲，不拥有领域。"
+
+#: ../../source/guides/choose-engine.rst:82 870e64f033fe481698f060ea172a46f0
+msgid "``xpert/engine/bayes/infer.hpp``"
+msgstr "``xpert/engine/bayes/infer.hpp``"
+
+#: ../../source/guides/choose-engine.rst:83 81c0ebd7414242a48a426b37555a7645
+msgid ""
+"inference as a free function over a ``Model``: locate the cell, "
+"normalise, take the mode, apply gate and mask. It is a function, not a "
+"class your pack satisfies."
+msgstr "以自由函数形式作用于 ``Model`` 的推理：定位格子、归一化、取众数、应用门控与掩码。它是函数，不是你的包去满足的类。"
+
+#: ../../source/guides/choose-engine.rst:86 20d8a29756264fd2a798590c1d519bc3
+msgid "``xpert/engine/bayes/update.hpp``"
+msgstr "``xpert/engine/bayes/update.hpp``"
+
+#: ../../source/guides/choose-engine.rst:87 67158261de4d437aa231c38c97d02a90
+msgid ""
+"``apply_feedback``, the only thing that changes what a model answers "
+"tomorrow."
+msgstr "``apply_feedback``，本库中唯一能改变模型明天答案的东西。"
+
+#: ../../source/guides/choose-engine.rst:89 f7c05ce8699d403da837940f5ddc6d32
+msgid "``xpert/pack/uniform_model.hpp``"
+msgstr "``xpert/pack/uniform_model.hpp``"
+
+#: ../../source/guides/choose-engine.rst:90 88f95682a8584822b38481645114f7d2
+msgid ""
+"the builder that turns a domain's declarations into a model where every "
+"cell is equal — what a domain with no data can honestly start from."
+msgstr "把领域的声明变成一个每格相等的模型的构建器——这就是一个没有数据的领域能够诚实地起步的地方。"
+
+#: ../../source/guides/choose-engine.rst:93 2259d89d3e7642698626ee80ccd163bd
+msgid "``xpert/examples/dishwasher.hpp``"
+msgstr "``xpert/examples/dishwasher.hpp``"
+
+#: ../../source/guides/choose-engine.rst:94 7c28429d6fe84ffca74cb6d0d71f70f6
+msgid "the pair this page runs: one domain, both halves, one header."
+msgstr "本页运行的那一对：一个领域，两半，一个头文件。"
+
+#: ../../source/guides/choose-engine.rst:97 7f8011abc6f642c284a5045059474b68
+msgid "A minimal program"
+msgstr "一个最小程序"
+
+#: ../../source/guides/choose-engine.rst:99 236a08385c3449b9828f83338ec46d8c
+msgid ""
+"One program decides the same twenty cells with both engines. Two "
+"programs, one per engine, would let one side drift and still print a "
+"table."
+msgstr "一个程序用两个引擎判定同样的二十格。若改成每个引擎一个程序，一边漂移了也照样能打印出一张表。"
+
+#: ../../source/guides/choose-engine.rst:102 708982f4a5744207af8a37e65df3c540
+msgid "docs/sphinx/examples/choose_engine.cxx — one domain, both engines"
+msgstr "docs/sphinx/examples/choose_engine.cxx — 一个领域，两个引擎"
+
+#: ../../source/guides/choose-engine.rst:110 72e6c6df37634bc08a3360b041e50d78
+msgid "It prints:"
+msgstr "它打印："
+
+#: ../../source/guides/choose-engine.rst:112 be2bb690d0dc4becad83259c94cc3663
+msgid "docs/sphinx/examples/choose_engine.expected — the two halves, side by side"
+msgstr "docs/sphinx/examples/choose_engine.expected — 两半并排"
+
+#: ../../source/guides/choose-engine.rst:116 389ef63a806c4a9c884fe36df58209e8
+msgid ""
+"Twelve cells agree and eight do not: the eight are the four known wares of "
+"the ``heavy`` row, plus ceramic and steel against a light or medium soil. "
+"The ``unknown`` band agrees everywhere, in both directions, because both "
+"engines answer their gentlest value when nothing is observed. It is not "
+"noise — the uniform prior answers the first declared programme in every "
+"cell."
+msgstr ""
+"十二格一致，八格不一致：这八格是 "
+"``heavy`` 那一行里四个已知器皿，再加上陶瓷或钢材遇到轻污或中污的四处。"
+"``unknown`` 那一带无论横竖全部一致，因为没有观测时两个引擎都回答各自最温和的取值。"
+"这不是噪声——均匀先验在每一格都回答第一个声明的程序。"
+
+#: ../../source/guides/choose-engine.rst:122 b4c6a56f5c0648718e768f71694b6953
+msgid "Where the numbers come from"
+msgstr "这些数字从哪来"
+
+#: ../../source/guides/choose-engine.rst:124 d2fc8655a27b423dac1a3b235da3a6cc
+msgid ""
+"Twenty is not a number anybody typed. It is ``input_case_count()``, which"
+" is ``kWareCount * kSoilCount`` in "
+"``include/xpert/examples/dishwasher.hpp``; ``input_dim_sizes()`` returns "
+"the same two factors so the conformance check can compare product with "
+"count. The figure's axis labels are the model's own ``vocabularies``, "
+"read out of ``model.shared`` in ``--csv``, not a second list written "
+"beside the chart."
+msgstr ""
+"二十不是谁敲进去的数。它是 ``input_case_count()``，也就是 "
+"``include/xpert/examples/dishwasher.hpp`` 里的 ``kWareCount * "
+"kSoilCount``；``input_dim_sizes()`` 返回同样两个因子，好让符合性检查把乘积与计数对上。图的轴标签是模型自己的 "
+"``vocabularies``，由 ``--csv`` 从 ``model.shared`` 读出，而不是写在图旁边的第二份清单。"
+
+#: ../../source/guides/choose-engine.rst:131 bfd720a00f65411fb368f030a9a30af7
+msgid ""
+"The four programme names come from a different place on each side, which "
+"is worth knowing before you write a comparison of your own. "
+"``output_labels()`` returns a ``static constexpr`` array in the rule "
+"pack. The Bayesian side's labels are the ``support.categories`` list of "
+"the target attribute, written by ``add_categorical`` when the model is "
+"built; they are not in ``shared.vocabularies``, which holds only the "
+"conditioning dimensions."
+msgstr ""
+"四个程序名在两边来源不同，在你写自己的比较之前值得知道。``output_labels()`` 返回规则包里的 ``static "
+"constexpr`` 数组。贝叶斯那边的标签是目标属性的 ``support.categories`` 列表，由建模时的 "
+"``add_categorical`` 写入；它们不在 ``shared.vocabularies`` 里，那里只放条件维度。"
+
+#: ../../source/guides/choose-engine.rst:138 926988c0bf86404a869a15123cb27397
+msgid ""
+"Retyping those names into a comparison table is how a second machine "
+"appears: right the day it was written, wrong the first time a programme "
+"was renamed, and derived from nothing."
+msgstr "把这些名字重新敲进一张比较表，就是第二台机器出现的方式：写下的那天是对的，第一次改名就错了，而且它不派生自任何东西。"
+
+#: ../../source/guides/choose-engine.rst:143 a742ba09c4e544959286a03a727394ff
+msgid "How it goes wrong"
+msgstr "它会怎么出错"
+
+#: ../../source/guides/choose-engine.rst:149 9732a8b895644d25850211a20a58fe7a
+msgid "Symptom"
+msgstr "症状"
+
+#: ../../source/guides/choose-engine.rst:150 7f4cf20c2b504402a698c8153614b65d
+msgid "Cause"
+msgstr "原因"
+
+#: ../../source/guides/choose-engine.rst:151 c6051414ac3c42f680d081ad9fd8e6ed
+msgid "Check"
+msgstr "检查"
+
+#: ../../source/guides/choose-engine.rst:152 1f5eeae683c745d29766779a6516c8fb
+msgid "the Bayesian column is one label repeated, in every cell"
+msgstr "贝叶斯那一列在每一格都是同一个标签"
+
+#: ../../source/guides/choose-engine.rst:153 f599f87699ad4feeb66e6f58ac761ffe
+msgid ""
+"every cell of a uniform model holds the same counts and the mode is taken"
+" at the lowest index, so with no evidence the answer cannot be anything "
+"but the first declared value"
+msgstr "均匀模型的每一格计数相同，而众数取最低下标，所以在没有证据时答案只能是第一个声明的值"
+
+#: ../../source/guides/choose-engine.rst:156 ab0ea5169cdb447b9f7bdbc39431e98e
+msgid ""
+"run both halves over ``input_case_count()`` and count the verdicts, as "
+"the program does: twelve of twenty here. A model that agrees everywhere "
+"is either trained or not reading its observation"
+msgstr ""
+"用两个引擎各跑一遍 ``input_case_count()`` "
+"并数判决，程序就是这么做的：这里是二十格里的十二格。处处一致的模型，要么训练过，要么根本没读观测"
+
+#: ../../source/guides/choose-engine.rst:159 f8e1f8c516c1416caa35f5a152c6d23e
+msgid "feedback changes nothing and reports nothing"
+msgstr "反馈什么都没改变，也没有报错"
+
+#: ../../source/guides/choose-engine.rst:160 61e940455df144eb8e48e61123c8f7e6
+msgid ""
+"``RuleEngine::adapt`` has an empty body; the rule path discards feedback "
+"while still satisfying the expert-system interface"
+msgstr "``RuleEngine::adapt`` 是空函数体；规则路径把反馈丢掉，却仍然满足专家系统接口"
+
+#: ../../source/guides/choose-engine.rst:162 6d71f53cc4d44ede94dc2948b3ecc910
+msgid ""
+"send feedback to ``bayes::apply_feedback`` on the Bayesian half only. On "
+"the rule half there is no state to change"
+msgstr "只把反馈送到贝叶斯那一半的 ``bayes::apply_feedback``。规则那一半没有可改变的状态"
+
+#: ../../source/guides/choose-engine.rst:164 afba6bf1caf4408da4abfdfead49640d
+msgid "``apply_feedback`` returns 31"
+msgstr "``apply_feedback`` 返回 31"
+
+#: ../../source/guides/choose-engine.rst:165 a5ff4b70083b453d8675fff524ee2ba6
+#, python-brace-format
+msgid ""
+"the selection was passed wrapped, ``{\"available\":1,\"value\":...}``, "
+"where the function expects the bare value; observations are wrapped and "
+"selections are not"
+msgstr "选择值被包了一层 ``{\"available\":1,\"value\":...}`` 传进去，而函数要的是裸值；观测是包着的，选择值不是"
+
+#: ../../source/guides/choose-engine.rst:168 8e80841ea4c94fc1b5f09b74c6b551e7
+msgid ""
+"read the return code: a wrapped selection answers 31, a bare one 0, and "
+"neither is an exception you would see in a log"
+msgstr "读返回码：包着传回 31，裸传回 0，两者都不是你在日志里能看见的异常"
+
+#: ../../source/guides/choose-engine.rst:170 329c6151c89242fba708a7b0642c28ca
+msgid "the same index decides ``cool`` on one engine and ``fan`` on the other"
+msgstr "同一个下标在一个引擎上是 ``cool``，在另一个上是 ``fan``"
+
+#: ../../source/guides/choose-engine.rst:171 b9d231da6efa4477b5f98b8b2979fdb6
+msgid ""
+"the halves declare output values in different orders, and both are legal:"
+" in ``hvac_mode.hpp`` the rule labels start ``cool`` while "
+"``add_categorical`` starts ``fan``"
+msgstr ""
+"两半声明输出值的顺序不同，而两种顺序都合法：在 ``hvac_mode.hpp`` 里规则标签以 ``cool`` "
+"开头，``add_categorical`` 却以 ``fan`` 开头"
+
+#: ../../source/guides/choose-engine.rst:174 459ea13171d94c159d44a3952fd6a5d0
+msgid ""
+"compare by label text, never by enumerator value or array position. A "
+"pack whose halves disagree on order still compiles, still passes "
+"conformance, and disagrees about what it recommended"
+msgstr "按标签文本比较，绝不要按枚举值或数组位置。两半顺序不一致的包照样编译、照样通过符合性检查，然后对「它推荐了什么」给出不同答案"
+
+#: ../../source/guides/choose-engine.rst:179 ddc77f08160744b185d559083eb839a8
+msgid "Evidence"
+msgstr "证据"
+
+#: ../../source/guides/choose-engine.rst:181 95a72cde710444f0824c14efe3bc7a68
+msgid ""
+"Three claim ids cover part of this page. ``interface-split-is-declared`` "
+"covers the fact that the rule engine implements the expert-system "
+"interface on a pack's behalf and the Bayesian side does not. ``rule-"
+"engine-zero-heap`` covers the rule engine's allocation behaviour and its "
+"determinism. ``f2-bayes-observation-discriminates`` covers the claim that"
+" a delivered Bayesian pack is a conditional model rather than a "
+"dimensionless uniform prior — which is exactly what this page's own "
+"example does *not* yet show, because its model is uniform on purpose."
+msgstr ""
+"三个 claim id 覆盖本页的一部分。``interface-split-is-declared`` "
+"覆盖这一点：规则引擎代包实现专家系统接口，而贝叶斯那边没有。``rule-engine-zero-heap`` "
+"覆盖规则引擎的分配行为与确定性。``f2-bayes-observation-discriminates`` "
+"覆盖「已交付的贝叶斯包是条件模型而非无量纲均匀先验」这一主张——而这恰恰是本页自己的例子目前 *没有* 展示的，因为它的模型是刻意均匀的。"
+
+#: ../../source/guides/choose-engine.rst:190 5d04c15527bd48adaf019559eda3aa8c
+msgid ""
+"No claim in the ledger covers the comparison itself: the twenty-cell "
+"table is produced by this page's program, not measured against a "
+"reference. This page does not claim either engine decides correctly for a"
+" real appliance, and it does not claim a rule pack and a Bayesian model "
+"over one domain agree on any case — the eight disagreements are the "
+"evidence against that reading."
+msgstr ""
+"台账里没有 claim "
+"覆盖这次比较本身：二十格的表由本页的程序产生，没有与任何基准比对。本页不主张任一引擎对真实家电判断正确，也不主张同一领域的规则包与贝叶斯模型在任何一个用例上一致——上面八处不一致正是反对这种读法的证据。"
+
+#: ../../source/guides/choose-engine.rst:197 20f35bf6d3ea45deb7a0b8152aa5a2e2
+msgid "Figure"
+msgstr "图"
+
+#: ../../source/guides/choose-engine.rst:204 abd8777afd8542b290761da42609a676
+msgid "the twenty dishwasher cells, coloured by whether the two engines agree"
+msgstr "洗碗机的二十格，按两个引擎是否一致着色"
+
+#: ../../source/guides/choose-engine.rst:204 a1691e501e8f477ba83c8b4171cfb9a9
+msgid ""
+"Each cell is one call to each engine over the same pair of values; "
+"``same`` and ``differs`` are verdicts, not a scale. The ``unknown`` row "
+"and column agree because both sides fall back to the gentlest programme; "
+"the ``heavy`` row disagrees because the rule table raises the temperature"
+" while the untrained model cannot. The name "
+"``OUT_choose_engine_decision.png`` follows the convention for every "
+"figure drawn from a decision table, though its subject is a comparison. "
+"**It does not show a trained model, a probability or a confidence: the "
+"Bayesian column is the uniform prior's mode, which cannot leave the first"
+" declared value.**"
+msgstr ""
+"每格是对两个引擎各一次调用；``same`` 与 ``differs`` 是判决，不是刻度。``unknown`` "
+"行与列一致，因为两边都回退到最温和的程序；``heavy`` 行全部不一致，因为规则表抬高温度，而未训练的模型做不到。文件名 "
+"``OUT_choose_engine_decision.png`` "
+"沿用「凡由决策表画出的图」的约定，尽管它的主题是一次比较。**它不显示训练过的模型、概率或置信度：贝叶斯那一列是均匀先验的众数，离不开第一个声明的值。**"
+
+#: ../../source/guides/choose-engine.rst:214 833de0fe731c4ec6ba0e9692486ee7c2
+msgid "docs/sphinx/examples/choose_engine.csv — the twenty rows behind the figure"
+msgstr "docs/sphinx/examples/choose_engine.csv — 图背后的二十行"
+

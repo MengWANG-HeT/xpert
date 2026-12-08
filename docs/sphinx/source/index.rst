@@ -85,6 +85,15 @@ Contents
    examples/triage
 
 .. toctree::
+   :caption: Guides by task
+   :maxdepth: 2
+   :numbered: 2
+
+   guides/index
+   guides/choose-engine
+   guides/write-a-rule-pack
+
+.. toctree::
    :caption: Reference
    :maxdepth: 1
 

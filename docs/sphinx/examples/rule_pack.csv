@@ -1,0 +1,16 @@
+# xpert decision table v1
+# domain=rule_pack
+# dims=fabric:3,load:3
+# values=fabric:cotton|wool|unknown
+# values=load:light|heavy|unknown
+# labels=quick30|normal40|wool30
+case,d0,d1,label
+0,0,0,quick30
+1,1,0,wool30
+2,2,0,quick30
+3,0,1,normal40
+4,1,1,wool30
+5,2,1,quick30
+6,0,2,quick30
+7,1,2,quick30
+8,2,2,quick30

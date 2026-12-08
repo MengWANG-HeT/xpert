@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 14:39+0800\n"
+"POT-Creation-Date: 2026-12-08 15:33+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/index.rst:16 ../../source/index.rst:57
-#: 13e856d65c214505abe5771fff43e498
+#: c0d9cd7557be4f049e0c6d6f50c640bf
 msgid "Start here"
 msgstr "开始使用"
 
@@ -33,14 +33,22 @@ msgid "Domain examples"
 msgstr "领域案例"
 
 #: ../../source/index.rst:87
+msgid "Guides by task"
+msgstr "任务指南"
+
+#: ../../source/index.rst:96
+msgid "Reference"
+msgstr "参考"
+
+#: ../../source/index.rst:109
 msgid "Evidence and dependencies"
 msgstr "验证证据与依赖"
 
-#: ../../source/index.rst:2 3db0043961bb40d2ada8caca0ca8594a
+#: ../../source/index.rst:2 284d9d09f06e42f9ab03b31395fc8cd7
 msgid "xpert: decisions from rules and feedback"
 msgstr "xpert：基于规则与反馈的决策"
 
-#: ../../source/index.rst:4 944f33fd3a2b4b8c9280b8d2a595b37a
+#: ../../source/index.rst:4 93a697d0ea704d2fb5f8d979294e7ead
 msgid ""
 "xpert is a C++ library for applications that need to turn observations "
 "into recommendations. A domain supplies the meaning of its inputs and "
@@ -51,7 +59,7 @@ msgstr ""
 "xpert 是一个 C++ "
 "库，帮助应用将观测转化为建议。领域定义输入与输出的含义，引擎则应用明确的规则或贝叶斯模型。应用仍须自行检查建议并决定如何执行。"
 
-#: ../../source/index.rst:9 eb5afba93bd14ad1a2cb732b0215b6ba
+#: ../../source/index.rst:9 ad9c5dcbdb34490e97922a908137688d
 msgid ""
 "For example, the washing-machine rule implementation accepts a load's "
 "fabric, weight and other properties and returns a program and settings, "
@@ -63,15 +71,15 @@ msgstr ""
 "例如，洗衣机规则实现接收衣物的材质、重量等属性，返回程序及参数，或要求调用方拆分或重新输入。独立的贝叶斯推理 API "
 "可以加载兼容模型并根据显式反馈更新。两种引擎都不会操作设备，也不保证真实世界的效果。"
 
-#: ../../source/index.rst:18 25e9cd00bbb547e18f09ed0e29e5b7ec
+#: ../../source/index.rst:18 628d2645d9e04314aeb11b550c663b68
 msgid ":doc:`getting-started` — build a C consumer and make a first decision."
 msgstr ":doc:`getting-started` —— 构建 C 客户端，完成第一次决策。"
 
-#: ../../source/index.rst:19 067acf71819e4ddeb91cc6abd147a317
+#: ../../source/index.rst:19 24257a12e3a44b40b5d59e25c91784b0
 msgid ":doc:`framework/index` — understand the data model and engine trade-offs."
 msgstr ":doc:`framework/index` —— 了解数据模型和引擎的取舍。"
 
-#: ../../source/index.rst:20 e6008f15e10f41f7a14ec27499c86f2e
+#: ../../source/index.rst:20 86ceacd8dded43219329b424f8a70982
 #, fuzzy
 msgid ""
 ":doc:`examples/washing_machine`, :doc:`examples/dryer`, "
@@ -82,17 +90,17 @@ msgid ""
 "their limitations."
 msgstr ":doc:`examples/washing_machine` 和 :doc:`examples/dryer` —— 查看已实现的领域案例及其局限。"
 
-#: ../../source/index.rst:26 40655dab132e43699080aa70a8108ed0
+#: ../../source/index.rst:26 bb84d32174954cdc8a2bef9364219323
 msgid ""
 ":doc:`framework/verification` — distinguish reference comparisons, "
 "simulated runs and evidence that is not available."
 msgstr ":doc:`framework/verification` —— 区分参考比较、模拟运行和尚缺的证据。"
 
-#: ../../source/index.rst:30 367507235e9c4baabff50b7ababdb1c0
+#: ../../source/index.rst:30 8de3a3faee804089b5450d148e6ebf15
 msgid "What is available today"
 msgstr "当前提供的能力"
 
-#: ../../source/index.rst:32 db259eebaee44200b8b33b223d87974f
+#: ../../source/index.rst:32 b0389a708ae744ecbe4a7a7e35747d17
 msgid ""
 "The washing example has a rule implementation exposed through C++, C and "
 "the optional Python module. Bayesian inference and feedback are exposed "
@@ -105,37 +113,37 @@ msgstr ""
 "使用，但需要兼容的模型文件。烘干机包含实验性规则案例和贝叶斯 schema "
 "占位，而不是可直接使用的贝叶斯模型。其他领域仍在规划中，尚未纳入本文档。"
 
-#: ../../source/index.rst:39 2c79565726174b9684e7f0bd11267bd5
+#: ../../source/index.rst:39 f4702a68e92c4477beba8b2a4b9947a0
 msgid "The examples use two project-specific fidelity labels:"
 msgstr "案例使用两个项目内部的保真度标签："
 
-#: ../../source/index.rst:41 eca77785167744a18ff92a17411ba89c
+#: ../../source/index.rst:41 67a4963c0a0a44fabaf9b7c9b5c49e5c
 msgid ""
 "**F1 (reference-aligned)** means a domain's specification is frozen and "
 "its implementation is compared with a reference. It does not by itself "
 "prove a real appliance will achieve a particular outcome."
 msgstr "**F1（参考对齐）** 表示领域规格已经冻结，实现会与参考进行比较。这本身不能证明真实设备能取得特定效果。"
 
-#: ../../source/index.rst:44 a0dce6e3674448ab9ff43fc237f89748
+#: ../../source/index.rst:44 e2e330c9d26b46c9bbbfbaedbc2ac448
 msgid ""
 "**F2 (experimental skeleton)** means an uncalibrated example intended to "
 "demonstrate integration. Its assumptions and outputs are not validated "
 "for real-world effectiveness."
 msgstr "**F2（实验性骨架）** 表示未经标定、用于展示集成方式的案例。其假设和输出尚未验证真实世界效果。"
 
-#: ../../source/index.rst:48 5b696d4bf33d49caa5eb5075edfef755
+#: ../../source/index.rst:48 41c86e8bbda9433db297b7b6432d5be7
 msgid ""
 "These are documentation maturity labels, not safety ratings. For details,"
 " see :doc:`framework/fidelity`."
 msgstr "这些是文档成熟度标签，不是安全等级。详情见 :doc:`framework/fidelity`。"
 
-#: ../../source/index.rst:51 29d9257d06274f2bb8185c6e597ffa68
+#: ../../source/index.rst:51 c9125f25276e4886a1560385afa3a824
 msgid ""
 "The library does not enforce hardware safety limits. Integrators must "
 "provide their own independent controls and validation."
 msgstr "本库不强制硬件安全限值。集成方必须提供独立的控制与验证。"
 
-#: ../../source/index.rst:55 a07f94dffee14a48abba472ea6ad6dd7
+#: ../../source/index.rst:55 d4da7806ac314cde910b185a23afd26f
 msgid "Contents"
 msgstr "目录"
 

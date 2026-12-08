@@ -46,8 +46,27 @@ Rules:
      `unknown`, row by row in the pack's declared dimension order. Everything else in the
      chain is generated; X8 is what keeps the one hand-written table honest
 
-`--selftest` builds one tree per rule that must go red, including X7's one-character diff and
-X5's wrong figure name.
+`guides_page.json` and X9 extend the same idea to the task chapter. A guide page is a
+promise that a reader can do the task, and the promise is made of parts -- a program that
+exists and runs, a figure drawn from it, the seven sections in order, at least three
+failures that compile cleanly, and a sentence saying what the page does not claim. Every
+one of those is countable, and until now none of them was counted: the chapter had zero
+pages, so there was nothing to drift, which is the accident this rule prevents.
+
+  X9.1 a guide page includes a program, the file is tracked, and exactly one distinct
+       `.cxx` is involved -- options included, because an unlabelled snippet is unreadable
+  X9.2 a guide page draws exactly one figure of its own, under `../../images/`
+  X9.3 the seven part headings are present, once each, in the order guides_page.json
+       declares; extra headings are reported, never failed, because a guide page is not
+       one template copied ten times
+  X9.4 `How it goes wrong` is a three-column table with at least three body rows
+  X9.5 `Evidence` contains the sentence that says what the page does not claim
+  X9.6 the page card carries Before you start / After this page / Out of range
+  X9.7 the door page ships no `literalinclude` at all: it is a door, not a tutorial
+  X9.8 the door's task table names a `Because` column and fills it in every row
+
+`--selftest` builds one tree per rule that must go red, including X7's one-character diff,
+X5's wrong figure name and X9's page missing a part.
 
 Exit: 0 clean, 1 findings, 2 cannot run.
 """
@@ -67,7 +86,9 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CONFIG = pathlib.Path(__file__).with_name("domain_page.json")
+GUIDE_CONFIG = pathlib.Path(__file__).with_name("guides_page.json")
 PAGES = "docs/sphinx/source/examples"
+GUIDE_PAGES = "docs/sphinx/source/guides"
 EXAMPLES = "docs/sphinx/examples"
 PINS = f"{EXAMPLES}/figures.json"
 IMAGES = "docs/images"
@@ -76,6 +97,10 @@ SPHINX_IMAGES = "docs/sphinx/images"
 _DIRECTIVE = re.compile(r"^(\s*)\.\.\s+([a-z0-9_-]+)::\s*(.*)$")
 _OPTION = re.compile(r"^\s*:([a-zA-Z0-9_+-]+):\s*(.*)$")
 _UNDERLINE = re.compile(r"^-{3,}$")
+# Every underline character docutils accepts. `_headings` needs the general form because a
+# page's H1 uses `=` and its parts use `-`; the canonical sequence is compared against the
+# `-` ones only.
+_ANY_UNDERLINE = re.compile(r"^([=\-~^\"'+*#`:._]{3,})\s*$")
 _ROW_START = re.compile(r"^(\s*)\* - (.*)$")
 _CELL = re.compile(r"^(\s*)- (.*)$")
 
@@ -207,7 +232,207 @@ def _find_etl(env: dict, home: pathlib.Path) -> tuple[str | None, str]:
     return None, "; ".join(looked)
 
 
-def _findings(root: pathlib.Path, doc: dict) -> tuple[list[str], list[str]]:
+def _guide_findings(root: pathlib.Path, guide: dict, pages: list[pathlib.Path],
+                    tracked: set[str] | None) -> list[str]:
+    """X9: a task page promises a program, a figure, seven parts and three failures."""
+    findings: list[str] = []
+    canonical = [str(item) for item in guide.get("canonical") or []]
+    door_name = str(guide.get("door") or "index.rst")
+    figure_prefix = str(guide.get("figure_prefix") or "")
+    card_cells = [str(item) for item in guide.get("page_card") or []]
+    fail_columns = [str(item) for item in guide.get("failure_table_columns") or []]
+    min_rows = int(guide.get("min_failure_rows") or 0)
+    no_claim = str(guide.get("does_not_claim") or "")
+    door_spec = guide.get("door_task_table") or {}
+    options = guide.get("include_options") or {}
+
+    if not pages:
+        return [f"X9 {guide.get('pages')} holds no .rst; a chapter that promises pages and ships none is the "
+                f"defect this rule exists for"]
+    if not canonical:
+        return ["X9 guides_page.json declares no `canonical` part sequence; the seven parts cannot be checked"]
+
+    for page in pages:
+        text = page.read_text(encoding="utf-8")
+        directives = _directives(text)
+        includes = [item for item in directives if item["name"] == "literalinclude"]
+        figures = [item for item in directives if item["name"] == "figure"]
+
+        if page.name == door_name:
+            # X9.7: a door, not a tutorial. Two branches because they mean different things:
+            # a literalinclude is a page shipping a file (never allowed here), while the
+            # compile command is a short block the design puts on this page on purpose.
+            limit = int(door_spec.get("max_code_blocks", 0))
+            blocks = [item for item in directives if item["name"] in ("code-block", "code")]
+            if includes:
+                findings.append(
+                    f"X9.7 {page.name}:{includes[0]['line']} includes {includes[0]['arg']} on the door page; a "
+                    f"door ships no literalinclude at all. A reader who needs the file is on the page the "
+                    f"table names"
+                )
+            if len(blocks) > limit:
+                findings.append(
+                    f"X9.7 {page.name}:{blocks[limit]['line']} is code block {limit + 1} on the door page; it hosts "
+                    f"at most {limit} — the compile command — because a door that teaches is a tutorial"
+                )
+            # X9.8: every task row says why.
+            rows = _table(text)
+            if len(rows) < 1 + int(door_spec.get("min_rows", 1)):
+                findings.append(
+                    f"X9.8 {page.name} has {len(rows)} table row(s); the door carries at least "
+                    f"{int(door_spec.get('min_rows', 1))} tasks, one per page that exists"
+                )
+                continue
+            header = _cells(rows[0])
+            column = str(door_spec.get("because_column") or "Because")
+            if column not in header:
+                findings.append(f"X9.8 {page.name}: the task table has no {column!r} column; a row without a "
+                                f"reason is a link, and this page is a door")
+                continue
+            at = header.index(column)
+            for row in rows[1:]:
+                cells = _cells(row)
+                if at >= len(cells) or not cells[at]:
+                    findings.append(f"X9.8 {page.name}: the row for {cells[0] if cells else '?'!r} leaves "
+                                    f"{column!r} empty; every task has a reason it is on this page")
+            continue
+
+        # X9.1: one tracked program per page, shown with the options that make it readable.
+        programs: set[str] = set()
+        for item in includes:
+            target = page.parent / item["arg"]
+            try:
+                rel = target.resolve().relative_to(root.resolve()).as_posix()
+            except ValueError:
+                rel = item["arg"]
+            if not target.is_file():
+                findings.append(f"X9.1 {page.name}:{item['line']} includes {item['arg']}, which does not exist")
+            elif tracked is not None and rel not in tracked:
+                findings.append(
+                    f"X9.1 {page.name}:{item['line']} includes {rel}, which `git ls-files` does not report; a page "
+                    f"may not link a file the repository does not ship"
+                )
+            suffix = pathlib.Path(item["arg"]).suffix
+            if suffix == ".cxx":
+                programs.add(pathlib.Path(item["arg"]).name)
+            for key in options.get(suffix) or []:
+                if key not in item["options"]:
+                    findings.append(
+                        f"X9.1 {page.name}:{item['line']} includes {item['arg']} without :{key}:; a snippet with no "
+                        f"language or no caption is the shape the nine transcripts had (I54)"
+                    )
+        if not programs:
+            findings.append(
+                f"X9.1 {page.name} includes no .cxx program; a task page shows a program that compiles, and a page "
+                f"whose only includes are its own transcripts is an essay with samples"
+            )
+        if len(programs) > 1:
+            findings.append(
+                f"X9.1 {page.name} shows {len(programs)} different programs ({', '.join(sorted(programs))}); one "
+                f"page, one program, so the figure and the transcript cannot come from different builds"
+            )
+
+        # X9.2: one figure of this page's own data.
+        if len(figures) != 1:
+            findings.append(f"X9.2 {page.name} has {len(figures)} `.. figure::`; a task page draws exactly one, "
+                            f"produced by the program it shows")
+        else:
+            figure = figures[0]
+            if not figure["arg"].startswith(figure_prefix):
+                findings.append(f"X9.2 {page.name}:{figure['line']} points at {figure['arg']}; the figure belongs "
+                                f"under {figure_prefix}")
+            if not (page.parent / figure["arg"]).is_file():
+                findings.append(f"X9.2 {page.name}:{figure['line']} points at {figure['arg']}, which does not exist")
+
+        # X9.3: the seven parts, in order, once each.
+        parts = [title for _line, title, mark in _headings(text) if mark == "-"]
+        found: list[int] = []
+        for part in canonical:
+            hits = [index for index, title in enumerate(parts) if title == part]
+            if not hits:
+                findings.append(f"X9.3 {page.name} has no {part!r} section; the seven parts are the page, and a "
+                                f"missing one is an unfinished page rather than a shorter one")
+            elif len(hits) > 1:
+                findings.append(f"X9.3 {page.name} repeats the {part!r} section; the gate cannot tell which body "
+                                f"is the one the claim belongs to")
+            else:
+                found.append(hits[0])
+        if len(found) == len(canonical) and found != sorted(found):
+            findings.append(f"X9.3 {page.name} has all seven parts out of order; a reader comparing two pages "
+                            f"needs the same order in both")
+
+        # X9.4: the failures are a table with a check in it.
+        rows = _table(_section(text, "How it goes wrong"))
+        start = next((index for index, row in enumerate(rows) if _cells(row) == fail_columns), None)
+        if start is None:
+            findings.append(f"X9.4 {page.name} has no {fail_columns} table under `How it goes wrong`; a failure "
+                            f"listed without its check is a warning, not a failure mode")
+        elif len(rows) - start - 1 < min_rows:
+            findings.append(f"X9.4 {page.name} lists {len(rows) - start - 1} failure mode(s), the rule asks for "
+                            f"{min_rows}; the ones that compile cleanly are the point")
+
+        # X9.5: the page says what it does not claim. Paragraphs are wrapped, so the search
+        # collapses whitespace first -- the alternative is a rule that passes or fails on
+        # where an author happened to break a line.
+        evidence = re.sub(r"\s+", " ", _section(text, "Evidence"))
+        if no_claim and no_claim not in evidence:
+            findings.append(f"X9.5 {page.name} never says {no_claim!r} in `Evidence`; a page that only lists what "
+                            f"covers it leaves the reader to infer a scope it never stated")
+
+        # X9.6: the page card.
+        first_part = min((line for line, title, mark in _headings(text) if title in canonical),
+                         default=len(text.splitlines()))
+        head = "\n".join(text.splitlines()[:first_part])
+        card = [cell for row in _table(head) for cell in _cells(row)]
+        for label in card_cells:
+            if label not in card:
+                findings.append(f"X9.6 {page.name} has no {label!r} in its page card; the reader decides whether "
+                                f"to read from those three answers")
+    return findings
+
+
+def _guide_facts(guide: dict, pages: list[pathlib.Path]) -> list[str]:
+    """What X9 saw, printed whether or not anything failed."""
+    canonical = [str(item) for item in guide.get("canonical") or []]
+    door_name = str(guide.get("door") or "index.rst")
+    facts: list[str] = []
+    checked = 0
+    for page in pages:
+        text = page.read_text(encoding="utf-8")
+        parts = [title for _line, title, mark in _headings(text) if mark == "-"]
+        words = len([word for line in text.splitlines() if not line.lstrip().startswith("..")
+                     for word in line.split()])
+        if page.name == door_name:
+            facts.append(f"X9 door {page.name}: {words} word(s), {len(_table(text)) - 1} task row(s)")
+            continue
+        checked += 1
+        extras = [title for title in parts if title not in canonical]
+        facts.append(f"X9 {page.name}: {words} word(s)" + (f"; extra section(s) {extras}" if extras else ""))
+    facts.append(f"X9 {checked} task page(s) and 1 door checked against {len(canonical)} part(s)")
+    return facts
+
+
+def _headings(text: str) -> list[tuple[int, str, str]]:
+    """(line, title, underline character) for every section title in a page."""
+    lines = text.splitlines()
+    found: list[tuple[int, str, str]] = []
+    for index, line in enumerate(lines[:-1]):
+        title = line.strip()
+        if not title or title.startswith(".."):
+            continue
+        underline = _ANY_UNDERLINE.match(lines[index + 1].strip())
+        if underline is None:
+            continue
+        found.append((index + 1, title, underline.group(1)[0]))
+    return found
+
+
+def _cells(row: list[str]) -> list[str]:
+    """A table row's cells with the markup a page card uses removed."""
+    return [cell.replace("*", "").strip() for cell in row]
+
+
+def _findings(root: pathlib.Path, doc: dict, guide: dict | None = None) -> tuple[list[str], list[str]]:
     """Return (findings, facts). Facts are printed whether or not anything failed."""
     findings: list[str] = []
     facts: list[str] = []
@@ -217,6 +442,11 @@ def _findings(root: pathlib.Path, doc: dict) -> tuple[list[str], list[str]]:
         return [f"{pages_dir} is not a directory; the page set cannot be read"], facts
 
     pages = sorted(pages_dir.glob("*.rst"))
+    guide_dir = root / str((guide or {}).get("pages") or "")
+    # X2 asks whether a generated file is shown by a page at all; a guide page shows one for
+    # the same reason a domain page does, so the map it builds has to see both directories.
+    # Leaving the guides out made every program added for that chapter report as unread.
+    guide_pages = sorted(guide_dir.glob("*.rst")) if guide and guide_dir.is_dir() else []
     tracked, tracked_error = _tracked(root)
 
     # --- X1 -------------------------------------------------------------------------
@@ -251,7 +481,7 @@ def _findings(root: pathlib.Path, doc: dict) -> tuple[list[str], list[str]]:
 
     # --- X2 -------------------------------------------------------------------------
     included: dict[str, set[str]] = {}
-    for page in pages:
+    for page in [*pages, *guide_pages]:
         for directive in _directives(page.read_text(encoding="utf-8")):
             if directive["name"] == "literalinclude":
                 included.setdefault(pathlib.Path(directive["arg"]).name, set()).add(page.name)
@@ -486,16 +716,22 @@ def _findings(root: pathlib.Path, doc: dict) -> tuple[list[str], list[str]]:
                     f"{csv_values} (from {EXAMPLES}/{page.stem}.csv `# values={dimension}:...`); the page table and the "
                     f"figure's axis labels come from the same place and must not disagree"
                 )
+
+    # --- X9 -------------------------------------------------------------------------
+    if guide:
+        findings.extend(_guide_findings(root, guide, guide_pages, tracked))
+        facts.extend(_guide_facts(guide, guide_pages))
     return findings, facts
 
 
 def check(root: pathlib.Path) -> int:
     try:
         doc = json.loads(CONFIG.read_text(encoding="utf-8"))
+        guide = json.loads(GUIDE_CONFIG.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
-        print(f"[docsexamples] cannot run: {CONFIG.name}: {exc}")
+        print(f"[docsexamples] cannot run: {exc}")
         return 2
-    findings, facts = _findings(root, doc)
+    findings, facts = _findings(root, doc, guide)
     for fact in facts:
         print(f"[docsexamples] {fact}")
     if findings:
@@ -648,6 +884,124 @@ No accuracy is claimed.
 """
 
 
+_GUIDE_DOOR = """Guides by task
+==============
+
+The door.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Task
+     - Page
+     - Because
+   * - do the thing
+     - doc-guide
+     - the program on that page is the shortest proof it works
+   * - look the thing up
+     - reference
+     - a contract answers what a call returns, not what to do first
+   * - understand the thing
+     - framework
+     - the comparison lives there
+
+.. code-block:: sh
+
+   g++ -std=c++17 docs/sphinx/examples/doc.cxx
+"""
+
+_GUIDE_PAGE = """Doing the thing
+===============
+
+The lead.
+
+.. list-table:: Page card
+   :header-rows: 0
+
+   * - **Before you start**
+     - a table
+     - **After this page**
+     - a pack
+   * - **Evidence**
+     - ``interface-split-is-declared``
+     - **Out of range**
+     - proof
+
+The task
+--------
+
+What finishing means.
+
+What you need
+-------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Header
+     - Responsible for
+   * - ``doc.hpp``
+     - the thing
+
+A minimal program
+-----------------
+
+.. literalinclude:: ../../examples/doc.cxx
+   :language: cpp
+   :linenos:
+   :dedent: 4
+   :caption: doc.cxx — the program
+
+.. literalinclude:: ../../examples/doc.expected
+   :language: text
+   :caption: doc.expected — what it prints
+
+Where the numbers come from
+---------------------------
+
+From the pack.
+
+How it goes wrong
+-----------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Symptom
+     - Cause
+     - Check
+   * - one
+     - two
+     - three
+   * - four
+     - five
+     - six
+   * - seven
+     - eight
+     - nine
+
+Evidence
+--------
+
+One claim id covers part of this page. This page does not claim the thing is
+correct.
+
+Figure
+------
+
+.. figure:: ../../images/OUT_doc_guide_decision.png
+   :alt: the thing
+
+   Cells. **It does not show a confidence.**
+"""
+
+
+def _guide_doc(doc: dict | None = None) -> dict:
+    guide = json.loads(json.dumps(doc or json.loads(GUIDE_CONFIG.read_text(encoding="utf-8"))))
+    guide["pages"] = GUIDE_PAGES
+    return guide
+
+
 def _fixture(doc: dict | None = None) -> tuple[dict, pathlib.Path]:
     """A one-domain tree that passes every rule until a fixture breaks one of them."""
     doc = json.loads(json.dumps(doc or json.loads(CONFIG.read_text(encoding="utf-8"))))
@@ -666,6 +1020,11 @@ def _fixture(doc: dict | None = None) -> tuple[dict, pathlib.Path]:
     sphinx_images = tmp / SPHINX_IMAGES
     sphinx_images.mkdir(parents=True, exist_ok=True)
     (sphinx_images / "OUT_doc_decision.png").write_bytes(b"\x89PNG\r\n\x1a\nfixture")
+    guide_pages = tmp / GUIDE_PAGES
+    guide_pages.mkdir(parents=True, exist_ok=True)
+    (guide_pages / "index.rst").write_text(_GUIDE_DOOR, encoding="utf-8")
+    (guide_pages / "doc-guide.rst").write_text(_GUIDE_PAGE, encoding="utf-8")
+    (sphinx_images / "OUT_doc_guide_decision.png").write_bytes(b"\x89PNG\r\n\x1a\nfixture")
     (examples / "figures.json").write_text(
         json.dumps({"figures": {"doc": {"csv_sha256": _sha(examples / "doc.csv"), "png_sha256": _sha(images / "OUT_doc_decision.png")}}}),
         encoding="utf-8",
@@ -690,6 +1049,14 @@ def _examples(root: pathlib.Path) -> pathlib.Path:
     return root / EXAMPLES
 
 
+def _guide_page(root: pathlib.Path) -> pathlib.Path:
+    return root / GUIDE_PAGES / "doc-guide.rst"
+
+
+def _guide_door(root: pathlib.Path) -> pathlib.Path:
+    return root / GUIDE_PAGES / "index.rst"
+
+
 def _add_page(root: pathlib.Path, name: str, text: str) -> None:
     (root / PAGES / name).write_text(text, encoding="utf-8")
     subprocess.run(["git", "add", "-A"], cwd=root, capture_output=True, check=False)
@@ -697,7 +1064,7 @@ def _add_page(root: pathlib.Path, name: str, text: str) -> None:
 
 def _verdict(root: pathlib.Path, doc: dict, needle: str | None = None) -> tuple[bool, str]:
     """True when the tree passes (or fails with `needle`); plus what to print when it does not."""
-    findings, _facts = _findings(root, doc)
+    findings, _facts = _findings(root, doc, _guide_doc())
     if needle is None:
         return not findings, (findings[0] if findings else "")
     hits = [item for item in findings if needle in item]
@@ -736,6 +1103,14 @@ def selftest() -> int:
         _rewrite(
             _page(root),
             ".. literalinclude:: ../../examples/doc.expected\n   :language: text\n   :caption: doc.expected\n",
+            "",
+        )
+        # The guide page includes the same transcript, so dropping it from the domain page is
+        # no longer enough to make the file unread: X2 asks whether *a* page shows it.
+        _rewrite(
+            _guide_page(root),
+            ".. literalinclude:: ../../examples/doc.expected\n   :language: text\n"
+            "   :caption: doc.expected — what it prints\n",
             "",
         )
         return _verdict(root, doc, "not included by any page")
@@ -862,6 +1237,121 @@ def selftest() -> int:
     cases.append(("X8 a value renamed on the page fails", x8_renamed))
     cases.append(("X8 the unknown value listed on the page fails", x8_unknown))
     cases.append(("X8 a reordered page table fails", x8_reordered))
+
+    # --- X9 --------------------------------------------------------------------------
+    def x9_no_program(root: pathlib.Path, doc: dict):
+        _rewrite(
+            _guide_page(root),
+            ".. literalinclude:: ../../examples/doc.cxx\n   :language: cpp\n   :linenos:\n"
+            "   :dedent: 4\n   :caption: doc.cxx — the program\n\n",
+            "",
+        )
+        return _verdict(root, doc, "includes no .cxx program")
+
+    def x9_untracked(root: pathlib.Path, doc: dict):
+        subprocess.run(["git", "rm", "--cached", "-q", f"{EXAMPLES}/doc.cxx"], cwd=root, capture_output=True, check=False)
+        return _verdict(root, doc, "X9.1")
+
+    def x9_two_figures(root: pathlib.Path, doc: dict):
+        _rewrite(
+            _guide_page(root),
+            "   Cells. **It does not show a confidence.**\n",
+            "   Cells.\n\n.. figure:: ../../images/OUT_doc_guide_decision.png\n   :alt: again\n\n   Again.\n",
+        )
+        return _verdict(root, doc, "`.. figure::`")
+
+    def x9_figure_outside(root: pathlib.Path, doc: dict):
+        _rewrite(_guide_page(root), "../../images/OUT_doc_guide_decision.png", "../../examples/OUT_doc_guide_decision.png")
+        return _verdict(root, doc, "belongs under ../../images/")
+
+    def x9_figure_absent(root: pathlib.Path, doc: dict):
+        (root / SPHINX_IMAGES / "OUT_doc_guide_decision.png").unlink()
+        return _verdict(root, doc, "which does not exist")
+
+    def x9_missing_part(root: pathlib.Path, doc: dict):
+        _rewrite(_guide_page(root), "Where the numbers come from\n---------------------------\n\nFrom the pack.\n\n", "")
+        return _verdict(root, doc, "Where the numbers come from")
+
+    def x9_out_of_order(root: pathlib.Path, doc: dict):
+        text = _guide_page(root).read_text(encoding="utf-8")
+        where = "Where the numbers come from\n---------------------------\n\nFrom the pack.\n\n"
+        how = (
+            "How it goes wrong\n-----------------\n\n.. list-table::\n   :header-rows: 1\n\n"
+            "   * - Symptom\n     - Cause\n     - Check\n   * - one\n     - two\n     - three\n"
+            "   * - four\n     - five\n     - six\n   * - seven\n     - eight\n     - nine\n\n"
+        )
+        assert where in text and how in text
+        _guide_page(root).write_text(
+            text.replace(where, "\x00").replace(how, where).replace("\x00", how), encoding="utf-8"
+        )
+        return _verdict(root, doc, "out of order")
+
+    def x9_two_failures(root: pathlib.Path, doc: dict):
+        _rewrite(_guide_page(root), "   * - seven\n     - eight\n     - nine\n", "")
+        return _verdict(root, doc, "failure mode(s)")
+
+    def x9_no_disclaimer(root: pathlib.Path, doc: dict):
+        _rewrite(
+            _guide_page(root),
+            "One claim id covers part of this page. This page does not claim the thing is\ncorrect.",
+            "One claim id covers part of this page.",
+        )
+        return _verdict(root, doc, "does not claim")
+
+    def x9_no_card(root: pathlib.Path, doc: dict):
+        text = _guide_page(root).read_text(encoding="utf-8")
+        start = text.index(".. list-table:: Page card")
+        end = text.index("The task\n--------")
+        _guide_page(root).write_text(text[:start] + text[end:], encoding="utf-8")
+        return _verdict(root, doc, "page card")
+
+    def x9_door_code(root: pathlib.Path, doc: dict):
+        _rewrite(
+            _guide_door(root),
+            "   g++ -std=c++17 docs/sphinx/examples/doc.cxx\n",
+            "   g++ -std=c++17 docs/sphinx/examples/doc.cxx\n\n"
+            ".. literalinclude:: ../../examples/doc.cxx\n   :language: cpp\n",
+        )
+        return _verdict(root, doc, "ships no literalinclude at all")
+
+    def x9_door_two_blocks(root: pathlib.Path, doc: dict):
+        _rewrite(
+            _guide_door(root),
+            "   g++ -std=c++17 docs/sphinx/examples/doc.cxx\n",
+            "   g++ -std=c++17 docs/sphinx/examples/doc.cxx\n\n.. code-block:: sh\n\n   ./a.out\n",
+        )
+        return _verdict(root, doc, "is code block 2")
+
+    def x9_no_because(root: pathlib.Path, doc: dict):
+        _rewrite(
+            _guide_door(root),
+            "   * - understand the thing\n     - framework\n     - the comparison lives there\n",
+            "   * - understand the thing\n     - framework\n     - \n",
+        )
+        return _verdict(root, doc, "leaves 'Because' empty")
+
+    def x9_no_linenos(root: pathlib.Path, doc: dict):
+        _rewrite(
+            _guide_page(root),
+            "   :linenos:\n   :dedent: 4\n   :caption: doc.cxx — the program\n",
+            "   :dedent: 4\n   :caption: doc.cxx — the program\n",
+        )
+        return _verdict(root, doc, "without :linenos:")
+
+    cases.append(("X9 a guide page with no program fails", x9_no_program))
+    cases.append(("X9 a guide include git does not report fails", x9_untracked))
+    cases.append(("X9 a guide page with two figures fails", x9_two_figures))
+    cases.append(("X9 a guide figure outside ../../images/ fails", x9_figure_outside))
+    cases.append(("X9 a guide figure whose file is absent fails", x9_figure_absent))
+    cases.append(("X9 a guide page missing a part fails", x9_missing_part))
+    cases.append(("X9 a guide page whose parts are out of order fails", x9_out_of_order))
+    cases.append(("X9 a guide page with two failure rows fails", x9_two_failures))
+    cases.append(("X9 a guide page whose Evidence claims without limit fails", x9_no_disclaimer))
+    cases.append(("X9 a guide page with no page card fails", x9_no_card))
+    cases.append(("X9 the door page shipping code fails", x9_door_code))
+    cases.append(("X9 the door page with a second code block fails", x9_door_two_blocks))
+    cases.append(("X9 a door row with an empty Because fails", x9_no_because))
+    cases.append(("X9 a guide include without :linenos: fails", x9_no_linenos))
 
     # --- X7's lookup, which is pure and decides whether X7 may run at all --------------
     def x7_lookup() -> list[tuple[str, bool, str]]:

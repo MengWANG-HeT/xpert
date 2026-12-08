@@ -1,0 +1,6 @@
+choose_engine: 20 cases over 5 x 4
+rule    glass40=12 eco50=4 normal65=2 intensive70=2
+bayes   glass40=20 eco50=0 normal65=0 intensive70=0
+       uniform model: every cell ties and argmax takes the first index
+same 12  differs 8
+first differ: case 0 ware=ceramic soil=light -> rule eco50 / bayes glass40
