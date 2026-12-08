@@ -1,5 +1,5 @@
-Work-item triage: an F2 example
-===============================
+Work-item triage
+================
 
 .. domain-banner:: triage_rule
    :title: Fidelity
@@ -203,6 +203,40 @@ observation the four are ``0.2500`` again, and the argmax is ``immediate``.
 .. literalinclude:: ../../examples/triage.expected
    :language: text
    :caption: examples/triage.expected — this page's numbers
+
+Behaviour comparison
+--------------------
+
+Both engines were asked the same question: ``widespread`` and ``blocked``. The
+rule engine reads that cell of the decision table and returns ``immediate`` —
+case 0 of ``triage.csv``. The Bayesian engine is handed the same two values as
+observations:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 50
+
+   * - Call
+     - Answer
+     - What produced it
+   * - Rule engine, ``widespread``/``blocked``
+     - ``immediate``
+     - blocked work affecting everyone is the top rung
+   * - Bayesian, prior
+     - ``immediate``
+     - uniform, so the argmax is index 0 and says nothing yet about this input
+   * - Bayesian, after one feedback
+     - ``immediate``
+     - the feedback named ``immediate``, which is the rule engine's own answer
+   * - Bayesian, no observation
+     - ``immediate``
+     - the frozen fallback, unchanged by that feedback
+
+``blocked`` on ``widespread`` is the single cell the ladder puts at the top,
+and all four lines say ``immediate``. That agreement is cheap here: ``immediate``
+is both index 0 and the fallback, so a uniform prior could hardly report
+anything else. The feedback sharpens ``0.2500`` to ``0.4000`` without moving the
+answer, which is a wiring check rather than validation.
 
 Provenance and assumptions
 --------------------------

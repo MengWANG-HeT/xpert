@@ -1,5 +1,5 @@
-Dishwasher: an F2 example
-==========================
+Dishwasher
+==========
 
 .. domain-banner:: dishwasher_rule
    :title: Fidelity
@@ -14,9 +14,9 @@ programme fixes both the temperature and whether heat drying runs. Neither
 input is a preference, which is why a wrong guess is not a matter of taste.
 
 This page is the washing-machine loop with a different vocabulary and a
-different conservative answer: where the flagship falls back to the gentlest
-cycle it can still call a wash, this domain falls back to the one programme
-that exists to protect what is being washed.
+different conservative answer: where the washing machine falls back to the
+gentlest cycle it can still call a wash, this domain falls back to the one
+programme that exists to protect what is being washed.
 
 Dual-engine coexistence
 -----------------------
@@ -207,6 +207,41 @@ still answer ``glass40`` for a load it cannot.
 .. literalinclude:: ../../examples/dishwasher.expected
    :language: text
    :caption: examples/dishwasher.expected — this page's numbers
+
+Behaviour comparison
+--------------------
+
+Both engines were asked the same question: ``ceramic`` and ``heavy``. The rule
+engine reads that cell of the decision table and returns ``intensive70`` —
+case 10 of ``dishwasher.csv``. The Bayesian engine is handed the same two
+values as observations:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 50
+
+   * - Call
+     - Answer
+     - What produced it
+   * - Rule engine, ``ceramic``/``heavy``
+     - ``intensive70``
+     - the soil switch reaches the hottest programme for ceramic on heavy soil
+   * - Bayesian, prior
+     - ``glass40``
+     - uniform, so the argmax is index 0 and says nothing yet about this input
+   * - Bayesian, after one feedback
+     - ``intensive70``
+     - the feedback named ``intensive70``, which is the rule engine's own answer
+   * - Bayesian, no observation
+     - ``glass40``
+     - the frozen fallback, unchanged by that feedback
+
+On this input the two engines disagree until the feedback arrives: uniform
+probabilities make ``glass40`` the argmax, while the cascade reads heavy soil
+and goes to ``intensive70``. The third line matches only because that selection
+was fed in. The fourth is the one worth quoting: twelve of the twenty cells
+return ``glass40``, and after learning the model still answers it for a load it
+cannot read.
 
 Provenance and assumptions
 --------------------------

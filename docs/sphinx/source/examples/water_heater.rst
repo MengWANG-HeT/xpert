@@ -1,5 +1,5 @@
-Water heater: an F2 example
-===========================
+Water heater
+============
 
 .. domain-banner:: water_heater_rule
    :title: Fidelity
@@ -200,6 +200,41 @@ unheated answer stays available no matter how often somebody has asked for 60
 .. literalinclude:: ../../examples/water_heater.expected
    :language: text
    :caption: examples/water_heater.expected — this page's numbers
+
+Behaviour comparison
+--------------------
+
+Both engines were asked the same question: ``shower`` and ``cold``. The rule
+engine reads that cell of the decision table and returns ``safe49`` — case 0
+of ``water_heater.csv``. The Bayesian engine is handed the same two values as
+observations:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 50
+
+   * - Call
+     - Answer
+     - What produced it
+   * - Rule engine, ``shower``/``cold``
+     - ``safe49``
+     - the shower branch returns before the inlet is read at all
+   * - Bayesian, prior
+     - ``safe49``
+     - uniform, so the argmax is index 0 and says nothing yet about this input
+   * - Bayesian, after one feedback
+     - ``safe49``
+     - the feedback named ``safe49``, which is the rule engine's own answer
+   * - Bayesian, no observation
+     - ``safe49``
+     - the frozen fallback, unchanged by that feedback
+
+Four agreeing lines here are four statements of one constant. The shower
+branch returns before the inlet is read, so the rule engine cannot answer
+anything but ``safe49`` for this input; ``safe49`` is also the prior's argmax
+and the frozen fallback. Learning shows as a sharper distribution, not a
+different answer, and nothing on this page can make the two engines disagree —
+worth saying plainly rather than presenting as corroboration.
 
 Provenance and assumptions
 --------------------------
