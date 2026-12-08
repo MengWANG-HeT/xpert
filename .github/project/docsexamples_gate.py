@@ -22,13 +22,19 @@ a renamed enum value, a hand-edited table, a figure regenerated from stale data.
 
 Rules:
 
-  X1 every `.. literalinclude::` target resolves and is tracked — a link to a file that only
-     exists in the author's working copy is a page that will not build
-  X2 every `docs/sphinx/examples/<name>.cxx` has its `.expected` and `.csv` siblings, and all
-     three are included by at least one page; a generated file nobody shows drifts unread
-  X3 an include carries the options that make it readable: `:language:`, `:linenos:`,
-     `:caption:` and `:dedent:` for a snippet cut out of `main()`; `:language: text` and a
-     caption for the two generated files
+  X1 every `.. literalinclude::` target on every page under `docs/sphinx/source` resolves and
+     is tracked — a link to a file that only exists in the author's working copy is a page
+     that will not build, and on 2026-12-08 the front page had two of them (`../../examples/`
+     from a page one directory up) while this rule looked only at `source/examples/`
+  X2 every program in `docs/sphinx/examples/` (a `.cxx` or a `.c`) has its `.expected`
+     transcript, and the program and its transcript are included by at least one page — any
+     page, because the front page shows one too. A `.csv` is required only when a page shows
+     it, and is forbidden to sit there unshown: the rule is "no generated file nobody reads",
+     and forcing a one-row table onto a page whose argument is a single decision would make
+     the page worse without making it safer
+  X3 an include carries the options that make it readable: `:language: cpp` / `:language: c`,
+     `:linenos:`, `:caption:` and `:dedent:` for a snippet cut out of `main()`; `:language:
+     text` and a caption for the generated files
   X4 no page under `source/examples/` carries `.. code-block::` at all. The nine transcripts
      were the defect; "no raw code block on a domain page" is what keeps them gone
   X5 an F2 page draws exactly one figure of its own decision, under `../../images/`, named
@@ -42,6 +48,10 @@ Rules:
      reported as unchecked with the reason and the places it looked, while a fixture that
      includes only `<cstdio>` still compiles — a gate whose selftest cannot run is a selftest
      that passes by refusing to look.
+     A `.c` is compiled with the C compiler and linked with the C++ one, which is exactly what
+     the front page tells the reader to do. Compiling it as C++ would accept `void *`
+     conversions the language it is written in rejects, so the check would pass on a program
+     that builds nowhere; the fixture for this is a `malloc` assigned without a cast.
      The compile LINKS the library's translation units. It did not, until 2026-12-08, and the
      cost was invisible because every page had quietly been written around it: a page could
      show header-only code and nothing else, so `xpert_rule_decide` and `xpert_bayes_load_model`
@@ -97,6 +107,10 @@ GUIDE_CONFIG = pathlib.Path(__file__).with_name("guides_page.json")
 PAGES = "docs/sphinx/source/examples"
 GUIDE_PAGES = "docs/sphinx/source/guides"
 EXAMPLES = "docs/sphinx/examples"
+# A page may show a C program or a C++ one, and the gate has to compile each with the
+# compiler it claims: a C file built as C++ accepts `void*` conversions the language it
+# is written in rejects, so the check would pass on code that does not compile anywhere.
+PROGRAM_SUFFIXES = (".cxx", ".c")
 PINS = f"{EXAMPLES}/figures.json"
 IMAGES = "docs/images"
 SPHINX_IMAGES = "docs/sphinx/images"
@@ -335,7 +349,7 @@ def _guide_findings(root: pathlib.Path, guide: dict, pages: list[pathlib.Path],
                     f"may not link a file the repository does not ship"
                 )
             suffix = pathlib.Path(item["arg"]).suffix
-            if suffix == ".cxx":
+            if suffix in PROGRAM_SUFFIXES:
                 programs.add(pathlib.Path(item["arg"]).name)
             for key in options.get(suffix) or []:
                 if key not in item["options"]:
@@ -491,7 +505,10 @@ def _findings(root: pathlib.Path, doc: dict, guide: dict | None = None) -> tuple
         findings.append(f"X1 {tracked_error}")
     else:
         skipped_pages = 0
-        for page in pages:
+        # Every page, for the same reason X2 scans every page: the front page links a file too,
+        # and an unresolved include there produced eight build warnings while this rule -- which
+        # exists to catch exactly that -- was looking only at `source/examples/`.
+        for page in [*pages, *guide_pages, *sorted((root / "docs/sphinx/source").glob("*.rst"))]:
             if page.name == "_domain_template.rst":
                 # The template's includes name `<domain>.cxx`, which is a placeholder and not a
                 # path: the page is `:orphan:` and excluded from the build, so there is nothing
@@ -518,26 +535,51 @@ def _findings(root: pathlib.Path, doc: dict, guide: dict | None = None) -> tuple
 
     # --- X2 -------------------------------------------------------------------------
     included: dict[str, set[str]] = {}
-    for page in [*pages, *guide_pages]:
+    # Every page, not only the two chapters this gate otherwise walks. The front page shows a
+    # program too, and a rule that asks "does any page show this" has to mean any page.
+    every_page = [*pages, *guide_pages, *sorted((root / "docs/sphinx/source").glob("*.rst"))]
+    for page in every_page:
         for directive in _directives(page.read_text(encoding="utf-8")):
             if directive["name"] == "literalinclude":
                 included.setdefault(pathlib.Path(directive["arg"]).name, set()).add(page.name)
-    programs = sorted(examples_dir.glob("*.cxx")) if examples_dir.is_dir() else []
+    programs = (
+        sorted(p for suffix in PROGRAM_SUFFIXES for p in examples_dir.glob(f"*{suffix}"))
+        if examples_dir.is_dir()
+        else []
+    )
     if not programs:
-        findings.append(f"X2 {EXAMPLES} holds no .cxx; the pages show nothing runnable")
+        findings.append(f"X2 {EXAMPLES} holds no {' or '.join(PROGRAM_SUFFIXES)}; the pages show nothing runnable")
     for program in programs:
-        for suffix in (".expected", ".csv"):
-            sibling = program.with_suffix(suffix)
-            if not sibling.is_file():
-                findings.append(
-                    f"X2 {sibling.relative_to(root).as_posix()} is missing; {program.name} has no generated "
-                    f"{suffix.lstrip('.')} and the page would show output nobody produced"
-                )
-        for name in (program.name, program.with_suffix(".expected").name, program.with_suffix(".csv").name):
+        # `.expected` is unconditional: a page that shows a program shows what it prints, and
+        # a transcript nobody generates is a transcript that drifts (I54).
+        if not program.with_suffix(".expected").is_file():
+            findings.append(
+                f"X2 {program.with_suffix('.expected').relative_to(root).as_posix()} is missing; {program.name} "
+                f"has no generated transcript and the page would show output nobody produced"
+            )
+        # `.csv` is required only when a page shows one. A page whose argument is a single
+        # decision needs no table, and demanding one would either force a decorative table
+        # onto it or force the program to grow a `--csv` mode that prints a one-row file
+        # pretending to be data. What the rule still forbids is the other direction: a `.csv`
+        # that exists and that no page reads.
+        table = program.with_suffix(".csv")
+        shown = table.name in included
+        if shown and not table.is_file():
+            findings.append(
+                f"X2 {table.relative_to(root).as_posix()} is missing; a page shows it and {program.name} "
+                f"does not produce it"
+            )
+        for name in (program.name, program.with_suffix(".expected").name):
             if name not in included:
                 findings.append(f"X2 {EXAMPLES}/{name} is not included by any page; generated output nobody shows drifts unread")
+        if table.is_file() and not shown:
+            findings.append(
+                f"X2 {EXAMPLES}/{table.name} is generated and included by no page; generated output nobody shows "
+                f"drifts unread"
+            )
     if programs:
-        facts.append(f"X2 {len(programs)} program(s), each with .expected and .csv")
+        tables = sum(1 for prog in programs if prog.with_suffix(".csv").is_file())
+        facts.append(f"X2 {len(programs)} program(s), each with .expected; {tables} with a .csv table")
 
     # --- X3 -------------------------------------------------------------------------
     for page in pages:
@@ -547,6 +589,8 @@ def _findings(root: pathlib.Path, doc: dict, guide: dict | None = None) -> tuple
             suffix = pathlib.Path(directive["arg"]).suffix
             if suffix == ".cxx":
                 required = (("language", "cpp"), ("linenos", None), ("caption", None), ("dedent", None))
+            elif suffix == ".c":
+                required = (("language", "c"), ("linenos", None), ("caption", None), ("dedent", None))
             elif suffix in (".expected", ".csv"):
                 required = (("language", "text"), ("caption", None))
             else:
@@ -563,7 +607,7 @@ def _findings(root: pathlib.Path, doc: dict, guide: dict | None = None) -> tuple
                         f"X3 {where} includes {directive['arg']} with :{key}: {directive['options'][key]!r}, "
                         f"the rule wants {value!r}"
                     )
-            if suffix == ".cxx" and "dedent" in directive["options"] and not directive["options"]["dedent"].isdigit():
+            if suffix in PROGRAM_SUFFIXES and "dedent" in directive["options"] and not directive["options"]["dedent"].isdigit():
                 findings.append(f"X3 {where} :dedent: must be a number, got {directive['options']['dedent']!r}")
 
     # --- X4 -------------------------------------------------------------------------
@@ -662,6 +706,7 @@ def _findings(root: pathlib.Path, doc: dict, guide: dict | None = None) -> tuple
     if programs:
         etl, why = _find_etl(dict(os.environ), pathlib.Path.home())
         compiler = shutil.which("g++") or shutil.which("c++")
+        c_compiler = shutil.which("gcc") or shutil.which("cc")
         if compiler is None:
             facts.append("[skip] X7 no C++ compiler on PATH, so the programs cannot be run here")
         else:
@@ -681,8 +726,40 @@ def _findings(root: pathlib.Path, doc: dict, guide: dict | None = None) -> tuple
                         skipped.append(program.name)
                         continue
                     exe = work / program.stem
-                    command = [compiler, "-std=c++17", "-Wall", "-Wextra", "-Werror"]
-                    if needs_project:
+                    # A `.c` page is compiled as C and linked as C++, because that is what the
+                    # page tells the reader to do: "the C interface is implemented by C++ code,
+                    # the final executable must link the C++ runtime". Compiling it as C++ would
+                    # accept `void *` conversions the language it is written in rejects, so the
+                    # check would pass on a program that does not build anywhere.
+                    is_c = program.suffix == ".c"
+                    if is_c and c_compiler is None:
+                        skipped.append(program.name)
+                        continue
+                    obj = work / f"{program.stem}.o"
+                    if is_c:
+                        cargs = [c_compiler, "-std=c11", "-Wall", "-Wextra", "-Werror"]
+                        if needs_project:
+                            cargs += ["-I", str(root / "include"), "-isystem", etl]
+                        build = subprocess.run(
+                            [*cargs, "-c", str(program), "-o", str(obj)],
+                            capture_output=True, text=True, check=False,
+                        )
+                        if build.returncode == 0:
+                            link = [compiler, "-std=c++17", str(obj)]
+                            if needs_project:
+                                link += ["-I", str(root / "include"), "-isystem", etl]
+                                link += [str(tu) for tu in _library_tus(root)]
+                            build = subprocess.run(
+                                [*link, "-o", str(exe)], capture_output=True, text=True, check=False,
+                            )
+                        if build.returncode != 0:
+                            first = (build.stderr or "").strip().splitlines()[:2]
+                            findings.append(f"X7 {program.name} does not compile: {' / '.join(first)}")
+                            continue
+                        command = []  # already built
+                    else:
+                        command = [compiler, "-std=c++17", "-Wall", "-Wextra", "-Werror"]
+                    if needs_project and not is_c:
                         command += ["-I", str(root / "include"), "-isystem", etl]
                         # Link the library's translation units. Without them a page could only
                         # show header-only code, so `xpert_rule_decide` and `xpert_bayes_load_model`
@@ -693,14 +770,15 @@ def _findings(root: pathlib.Path, doc: dict, guide: dict | None = None) -> tuple
                         # does not widen the gate's dependencies. A program must not `#include`
                         # one of them, or the symbol is defined twice.
                         command += [str(tu) for tu in _library_tus(root)]
-                    build = subprocess.run(
-                        [*command, str(program), "-o", str(exe)],
-                        capture_output=True, text=True, check=False,
-                    )
-                    if build.returncode != 0:
-                        first = (build.stderr or "").strip().splitlines()[:2]
-                        findings.append(f"X7 {program.name} does not compile: {' / '.join(first)}")
-                        continue
+                    if command:
+                        build = subprocess.run(
+                            [*command, str(program), "-o", str(exe)],
+                            capture_output=True, text=True, check=False,
+                        )
+                        if build.returncode != 0:
+                            first = (build.stderr or "").strip().splitlines()[:2]
+                            findings.append(f"X7 {program.name} does not compile: {' / '.join(first)}")
+                            continue
                     ok = True
                     for args, suffix, what in (([], ".expected", "stdout"), (["--csv"], ".csv", "--csv")):
                         sibling = program.with_suffix(suffix)
@@ -1289,6 +1367,34 @@ def selftest() -> int:
         return _verdict(root, doc)
 
     cases.append(("X7 links the library, so a page may call an entry point", x7_links_a_tu))
+
+    def x7_c_is_c(root: pathlib.Path, doc: dict) -> tuple[bool, str]:
+        # `malloc` returns `void *`. Assigning it to `int *` without a cast is valid C and a
+        # hard error in C++, so this file compiles only if the gate used the C compiler. It is
+        # the difference between checking that a page's C builds and checking that some C-like
+        # text builds.
+        src = root / EXAMPLES / "doc_c.c"
+        src.write_text(
+            "#include <stdio.h>\n#include <stdlib.h>\n"
+            "int main(void) {\n    int *p = malloc(sizeof *p);\n"
+            "    if (p == NULL) { return 1; }\n    *p = 4;\n"
+            '    printf("%d\\n", *p);\n    free(p);\n    return 0;\n}\n',
+            encoding="utf-8",
+        )
+        src.with_suffix(".expected").write_text("4\n", encoding="utf-8")
+        _rewrite(
+            _page(root),
+            ".. literalinclude:: ../../examples/doc.cxx",
+            ".. literalinclude:: ../../examples/doc_c.c\n"
+            "   :language: c\n   :linenos:\n   :dedent: 4\n   :caption: doc_c.c\n\n"
+            ".. literalinclude:: ../../examples/doc_c.expected\n"
+            "   :language: text\n   :caption: doc_c.expected\n\n"
+            ".. literalinclude:: ../../examples/doc.cxx",
+        )
+        subprocess.run(["git", "add", "-A"], cwd=root, capture_output=True, check=False)
+        return _verdict(root, doc)
+
+    cases.append(("X7 compiles a .c with the C compiler, not as C++", x7_c_is_c))
 
     # --- X8 --------------------------------------------------------------------------
     def x8_removed(root: pathlib.Path, doc: dict):
