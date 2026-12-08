@@ -1,26 +1,15 @@
 #pragma once
 
 /**
- * @brief F2 均匀先验模型的构建助手（代码共用，数据每域自持）。
+ * @ingroup group_pack
+ * @file uniform_model.hpp
  *
- * 每个 F2 域自己声明 schema 与取值顺序（域自治，D-26/G17）；这里只提供「把声明变成
- * `bayes::Model`」的那段代码，避免 9 份复制粘贴，也避免把某个域的取值写进共享层。
- *
- * 三条不变量写在这里，因为它们是 `infer` 的冻结契约而不是域的偏好：
- *  - `support` 的第 0 项就是回退答案（argmax 平局取最小索引），所以调用方必须把
- *    **最保守的取值排在第一个**，助手会写 `conservative_index: 0` 把这件事记录在
- *    决定答案的那份数据里（A2）。
- *  - `alpha` = `base_prior` 全等 ⇒ 空 cell ⇒ 回退 `m0_alpha`（也全等）⇒ 均匀分布。
- *    F2 域没有训练数据，这是**唯一**诚实的先验。
- *  - **`m0_alpha` 是冻结的**（`m0_frozen: true`）。它是"观测缺失"时要落到的那个分布，
- *    所以它必须是保守值；一旦让它跟着反馈走，「未知输入 → 最安全输出」（DoD 4）就会在
- *    学了几次之后悄悄失效——而这正是 Safety 永不可学习（D-09）要防的事。已知观测落到
- *    的 `alpha[cell]` 照常学习，所以闭环依然可见。
- *
- * **条件维度**让贝叶斯半边真的能区分：没有 `condition_schema` 时 `alpha` 只有 1 个 cell，
- * `infer()` 对任何观测都返回同一个分布——那是一个计数器，不是模型。`add_condition()` 把
- * 域自己的输入维登记进来（`cells = Π dim sizes`），`infer` 才能把观测定位到某个 cell。
- *
+ * @brief [en] The uniform-prior model builder: declare dimensions, then one target per attribute.
+ * @brief [zh] 均匀先验模型构建器：先声明条件维度，再逐个声明目标属性。
+ * @warning [en] `cell_count()` multiplies the declared dimension sizes in a `std::int64_t` with no overflow check, so a long enough `add_condition` list makes that product undefined before `alpha` is allocated at all; the builder returns `*this` and has no status to report it with.
+ * @warning [zh] `cell_count()` 在 `std::int64_t` 里累乘所声明的维度尺寸，没有溢出检查，所以 `add_condition` 列得足够长时，那个乘积在 `alpha` 分配之前就已经是未定义行为；而构建器返回 `*this`，没有任何状态可用来报告它。
+ * @note [en] Every attribute it emits carries `m0_frozen = true`, `conservative_index = 0` and `alpha` starting at `1.0f` in every cell, so the uniform prior's frozen invariants are set by this builder rather than declared by the domain.
+ * @note [zh] 它产出的每个属性都带 `m0_frozen = true`、`conservative_index = 0`，且 `alpha` 每个 cell 都从 `1.0f` 起算，所以均匀先验的冻结不变量由这个构建器落定，而不是由域自己声明。
  * @since 0.1
  */
 

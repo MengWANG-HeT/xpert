@@ -1,38 +1,17 @@
 #pragma once
 
 /**
- * @brief xpert F2 域包符合性检测框架（G15，7 条 DoD 的代码侧）。
+ * @ingroup group_pack
+ * @file conformance.hpp
  *
- * 框架只做「遍历 + 断言」，语义由每域自持（域自治，D-26 / G17）。契约如下：
- *
- *  RulePack（F2，五件套之外）：
- *   - `using Input` / `using Output`
- *   - `static Output evaluate(const Input&)`
- *   - `static std::size_t input_case_count()`          // DoD 3 穷举
- *   - `static Input input_case(std::size_t)`           // DoD 3 穷举
- *   - `static etl::span<const std::size_t> input_dim_sizes()`  // DoD 3 穷尽性分母
- *   - `static etl::span<const Name> output_labels()`   // DoD 2 每个值有名字
- *   - `static Name output_label(const Output&)`        // DoD 2 输出已定义
- *   - `static bool input_is_unknown(const Input&)`     // DoD 4 保守回退
- *   - `static bool is_conservative(const Output&)`     // DoD 4 保守回退
- *   - `static PackManifest manifest()`
- *
- *  BayesPack（F2，七件套之外）：
- *   - `static bayes::Model make_uniform_model()`       // DoD 4/6 均匀先验
- *   - `static PackManifest manifest()`
- *
- * 扩展契约用 void_t 探测（C++17 无 concept）。**缺契约不是通过，也不是失败**：
- * 它进 `ConformanceReport::skipped` 并被计数。`conformance_test.cpp` 里有一张
- * 显式的「还不完整的包」清单，P14 每推进一批就少一行，清空即 9/9 —— 于是
- * 「还没做」是被点名的，而不是静默消失的。
- *
- * 两条判据值得单独说明，因为它们都是「绿而不真」的历史形状：
- *  - DoD 3 只信 `input_case_count()` 等于「域自述穷尽」，那句话无法证伪；
- *    声明 `input_dim_sizes()` 后，笛卡尔积是分母，两者不等即红（A1）。
- *  - DoD 4 的贝叶斯侧：argmax 平局取最小索引是冻结契约，所以回退值恒为
- *    `support[0]`；「它是保守的」只能由 `support.conservative_index == 0`
- *    在**决定答案的那份数据里**声明并检查，否则把 categories 重排一次就静默变危险（A2）。
- *
+ * @brief [en] The F2 conformance check: a pack against the contract it declares about itself.
+ * @brief [zh] F2 符合性检查：按包自己声明的契约逐条求证，把差距写成句子回报。
+ * @warning [en] `ok()` is `failures.empty()` and ignores `skipped`, so a pack that implements none of the optional members reports as ok: the checks that could not run are listed in `skipped` and counted nowhere.
+ * @warning [zh] `ok()` 就是 `failures.empty()`，不看 `skipped`，所以一个可选成员都没实现的包也报告为 ok：跑不了的检查只是列在 `skipped` 里，不参与任何判断。
+ * @warning [en] `check_rule_pack` returns at the fidelity gate before it records anything, so an F1 rule pack's report has an empty `skipped` too: a fully checked report and one where the case-count, conservative-fallback and exhaustiveness checks never ran differ only in `failures`. `check_bayes_pack` has no such gate.
+ * @warning [zh] `check_rule_pack` 在保真度闸门处就返回，还没有记录任何跳过项，所以 F1 规则包的 `skipped` 也是空的：一份完整检查过的报告，和一份用例计数、保守回退、穷尽性都没跑的报告，只在 `failures` 上不同。`check_bayes_pack` 没有这道闸门。
+ * @note [en] Every capability here is a `void_t` probe on a pack's members and both entry points are header-only templates, so nothing in this file allocates per call beyond the `std::string` and `std::vector` sentences it builds in the report.
+ * @note [zh] 这里每项能力都是对包成员做 `void_t` 探测，两个入口都是 header-only 模板；除了报告里拼出的 `std::string` 与 `std::vector` 句子，本文件每次调用不再额外分配。
  * @since 0.1
  */
 
@@ -324,9 +303,9 @@ template <typename Pack> ConformanceReport check_bayes_pack() {
         }
         // 空观测 → 每属性走「缺失回退」→ m0_alpha（均匀）→ argmax 取最小索引（DoD 4/6）。
         //
-        // 这里调 infer_attribute（单属性）而不是 infer()：后者当前的入参校验是洗衣机形状的
-        // （weight_kg / material），拿任何别的域去问都会得到 XPERT_ERR_FEEDBACK_RANGE，
-        // 于是「9 个 F2 域的贝叶斯侧」只有编译、没有推理。这条限制已在 gaps 台账登记。
+        // 这里调 infer_attribute（单属性）而不是 infer()：本检查只关心「空观测落到均匀先验」
+        // 这一条，不需要整条请求的组装与门控。infer() 的入参校验自 infer.hpp:929 起已由
+        // model 的 condition_schema 派生，不再含域名字，所以别的域也能问。
         bayes::Json empty_obs;
         empty_obs.kind = bayes::Json::Kind::Object;
         std::map<std::string, bayes::AttrDist> dists;

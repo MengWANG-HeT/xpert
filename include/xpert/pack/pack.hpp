@@ -1,10 +1,15 @@
 #pragma once
 
 /**
- * @brief xpert 域包契约：`RulePack`（五件套）与 `BayesPack`（model.bin schema）。
+ * @ingroup group_pack
+ * @file pack.hpp
  *
- * 两者都提供 `manifest()` 与域级输入/输出词表；新增域 = 新增域包，不改 core。
- *
+ * @brief [en] The two pack traits: `RulePack` needs five member types, `BayesPack` needs seven.
+ * @brief [zh] 两个包特征：`RulePack` 需五个成员类型，`BayesPack` 需七个。
+ * @warning [en] The traits look only for member types, never for behaviour: a struct whose five members are all `using Vocabulary = int;` satisfies `is_rule_pack_v`, so a pass says nothing about what a pack produces and does not involve `manifest()` at all.
+ * @warning [zh] 这两个特征只找成员类型，不找行为：五个成员都写成 `using Vocabulary = int;` 的结构体也满足 `is_rule_pack_v`，所以通过并不能说明这个包产出什么，也完全不涉及 `manifest()`。
+ * @note [en] `std::void_t<...>` over nested type names evaluates at compile time and stores nothing, and this is a different question from the expression probe in `system.hpp`: this one asks what a pack declares, that one asks what a pack can be called with.
+ * @note [zh] 对嵌套类型名做 `std::void_t<...>` 在编译期求值、不占存储；这和 `system.hpp` 里的表达式探测回答的是不同的问题：这里问包声明了什么，那里问包能被怎样调用。
  * @since 0.1
  */
 
