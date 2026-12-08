@@ -52,7 +52,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SOURCE = "docs/sphinx/source"
 # A citation is `name.ext:NNN` inside backticks or bare. The extension list is closed on
 # purpose: a gate that matches any `word:123` would fire on `Step:3` and on prose.
-CITATION = re.compile(r"`{0,2}([A-Za-z0-9_]+\.(?:cpp|c|hpp|h|py|yml)):(\d+)`{0,2}")
+CITATION = re.compile(r"`{0,2}([A-Za-z0-9_][A-Za-z0-9_-]*\.(?:cpp|c|hpp|h|py|yml)):(\d+)`{0,2}")
 # A row cell that is one backticked identifier: `xpert_bayes_adapt`. Whether it names a
 # *function* is decided later, against the cited file's own definitions — a row may name a
 # type or a constant, and demanding punctuation here would have guessed wrong.
@@ -288,13 +288,37 @@ int other() {
 """
 
 
-def _fixture(page: str = _PAGE, cxx: str = _CXX, staged: bool = True) -> pathlib.Path:
+_WORKFLOW = """name: CI
+on:
+  push:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo build
+  test:
+    runs-on: ubuntu-latest
+"""
+_WORKFLOW_PAGE = """A page
+======
+
+The build leg covers three OS legs (``ci-build-legs.yml:4``) and the test leg
+covers two.
+"""
+
+
+def _fixture(page: str = _PAGE, cxx: str = _CXX, staged: bool = True,
+             workflow: str | None = None) -> pathlib.Path:
     root = pathlib.Path(tempfile.mkdtemp())
     src = root / SOURCE / "ref"
     src.mkdir(parents=True, exist_ok=True)
     (src / "page.rst").write_text(page, encoding="utf-8")
     (root / "src").mkdir(parents=True, exist_ok=True)
     (root / "src" / "doc.cpp").write_text(cxx, encoding="utf-8")
+    if workflow is not None:
+        wf = root / ".github" / "workflows"
+        wf.mkdir(parents=True, exist_ok=True)
+        (wf / "ci-build-legs.yml").write_text(workflow, encoding="utf-8")
     subprocess.run(["git", "init", "-q"], cwd=root, capture_output=True, check=False)
     if staged:
         subprocess.run(["git", "add", "-A"], cwd=root, capture_output=True, check=False)
@@ -386,6 +410,22 @@ def selftest() -> int:
         (
             "C3 one hop of delegation is allowed",
             lambda: _verdict(_fixture(page=_PAGE.replace("doc.cpp:5", "doc.cpp:1")), "clean"),
+        )
+    )
+    # A hyphenated filename could not be named at all until 2026-12-08: the pattern took
+    # `[A-Za-z0-9_]+` before the extension, so `ci-build-test.yml:29` was read as
+    # `test.yml:29` and failed as "not in the tree". Every workflow file in this repository
+    # has a hyphen, so no page could cite the one artifact that says what CI runs.
+    cases.append(
+        (
+            "C1 a hyphenated filename resolves",
+            lambda: _verdict(_fixture(page=_WORKFLOW_PAGE, workflow=_WORKFLOW), "clean"),
+        )
+    )
+    cases.append(
+        (
+            "C1 a hyphenated filename still has to be a real file",
+            lambda: _verdict(_fixture(page=_WORKFLOW_PAGE), "is not in the tree"),
         )
     )
 
