@@ -1,17 +1,17 @@
 #pragma once
 
 /**
- * @brief xpert 贝叶斯引擎：推理（定位 cell → 归一化 → argmax → 门控 → 掩码）。
+ * @ingroup group_bayes
+ * @file infer.hpp
  *
- * 逐字段对齐 `inference-algorithm.md` 与参考实现 `washing_inference`：
- * - 维度解析：categorical→vocabularies、binned→condition_binning、upstream→上游输出域、binarize_members→派生；
- * - 方式 B 边缘化（上游取值维：Σ Π P(u) · alpha[cell]/Z）；
- * - 缺失规则 safe_abstain / m0_fallback / weight_missing + 保守掩码交集；
- * - 概率门（复用上游后验）+ 确定性门（positive_when）。
- *
- * argmax tie-break 契约：alpha 全相等时取最小索引（A1）。空 cell 回退 m0_alpha（H1）。
- * 运行时分配有界（K≤6 的临时数组），不引入无界堆。
- *
+ * @brief [en] The Bayesian decision pipeline: cell, marginalisation, gate, mask, argmax.
+ * @brief [zh] 贝叶斯管道：定位 cell、边缘化、门控、掩码，最后取 argmax。
+ * @warning [en] `validate_request` does not hold every dimension to the same standard: it returns `XPERT_ERR_FEEDBACK_RANGE` for a hard dimension that is absent or outside its vocabulary, but skips the check entirely for a `m0_fallback` or `binarize_members` dimension, so the same out-of-vocabulary value is refused on one attribute and accepted on another.
+ * @warning [zh] `validate_request` 并不用同一把尺子衡量所有维：硬维缺失或超出词表时它返回 `XPERT_ERR_FEEDBACK_RANGE`，而对 `m0_fallback` 或 `binarize_members` 维直接跳过校验，于是同一个词表外的取值在一个属性上被拒绝、在另一个属性上被接受。
+ * @warning [en] `locate_observed_dim` answers `-1` for four different facts -- the field is absent, the wrapper says unavailable, a binned value falls below the first edge, or a category is not in the vocabulary -- and every caller folds them into one `missing` list, so "was not sent" and "was sent but cannot be placed" are the same state.
+ * @warning [zh] `locate_observed_dim` 对四种不同的事实都回答 `-1`：字段缺失、包装对象说自己不可用、分箱值低于第一个边界、类别不在词表里；而每个调用方都把它们并进同一个 `missing` 列表，于是「没有送」与「送了但放不进去」是同一个状态。
+ * @note [en] Every function here is `inline`, and each call builds its distributions and candidate lists in `std::vector` and `std::map` -- no fixed-size array appears in the file.
+ * @note [zh] 本头文件的函数全是 `inline`，每次调用都用 `std::vector` 与 `std::map` 构造分布与候选集；文件里没有任何固定尺寸数组。
  * @since 0.1
  */
 

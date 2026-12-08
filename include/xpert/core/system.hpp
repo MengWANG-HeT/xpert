@@ -1,11 +1,15 @@
 #pragma once
 
 /**
- * @brief xpert 稳定 core：`ExpertSystem` 唯一接口（C++17 检测实现）。
+ * @ingroup group_core
+ * @file system.hpp
  *
- * 规则引擎与贝叶斯引擎都实现此接口，外部不区分内部（D-05）。
- * C++17 无 concept，用检测惯用法表达 §3.4 的接口约束；缺件由 `static_assert` 编译期报错（E1）。
- *
+ * @brief [en] The one interface a pack must satisfy: five expressions and a static manifest.
+ * @brief [zh] 一个包必须满足的唯一接口：五个表达式与一个静态清单。
+ * @warning [en] The trait asks only that the five expressions are well-formed, never what they return, so a pack whose `decide`, `export_state` and `manifest` all return `int` satisfies `is_expert_system_v` exactly as a real pack does.
+ * @warning [zh] 这个特征只要求那五个表达式成立，从不检查它们返回什么，所以 `decide`、`export_state`、`manifest` 全都返回 `int` 的包也会像真正的包一样通过 `is_expert_system_v`。
+ * @note [en] Nothing here runs and nothing here asserts: the primary template is `std::false_type`, the specialisation is `std::true_type`, and the result is a compile-time constant with no storage and no emitted code.
+ * @note [zh] 本头文件既不运行也不做断言：主模板是 `std::false_type`，特化是 `std::true_type`，结果是编译期常量，不占存储、不产生代码。
  * @since 0.1
  */
 

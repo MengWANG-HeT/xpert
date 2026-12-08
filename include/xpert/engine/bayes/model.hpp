@@ -1,12 +1,17 @@
 #pragma once
 
 /**
- * @brief xpert 贝叶斯引擎：条件化模型契约（运行期数据驱动）。
+ * @ingroup group_bayes
+ * @file model.hpp
  *
- * 逐字段对齐 `model-contract.md`：attributes[] / condition_schema / support / gate /
- * constraints / topology_order / shared。换域 = 换一份 model.bin，推理代码零改动。
- * 有界堆：load_model 一次性分配，推理路径不分配（A2）。
- *
+ * @brief [en] The model in memory: per-attribute row-major arrays, two loaders and one saver.
+ * @brief [zh] 内存中的模型：每个属性的行主序数组，两个加载入口与一个保存入口。
+ * @warning [en] The four accessors index the vectors directly: none checks a bound and none consults `dtype`, so `f1` on an `int32` array reads the empty `f32` vector and `f2` on a one-dimensional array reads `shape[1]` past the end -- both were a crash under AddressSanitizer, not an error.
+ * @warning [zh] 四个访问函数都直接对 vector 取下标：既不检查范围，也不看 `dtype`，于是对 `int32` 数组调用 `f1` 会去读空的 `f32`，对一维数组调用 `f2` 会越界读 `shape[1]`；两者在 AddressSanitizer 下都是崩溃，而不是错误。
+ * @warning [en] `serialize_model` is not byte-exact: the header goes through `serialize_json`, which writes a double with six decimals, so `1.2345678901234` comes back as `1.234568` and a float in `shared` survives an export-import round trip changed.
+ * @warning [zh] `serialize_model` 不是逐位精确的：头部经过 `serialize_json`，而它只用六位小数写一个 double，于是 `1.2345678901234` 回来变成 `1.234568`，`shared` 里的浮点值经历一次导出导入就被改变了。
+ * @note [en] A `Model` is loaded once and then updated in place: `apply_feedback` takes a `Model&` and rewrites the stored arrays, and nothing here copies a model before editing it.
+ * @note [zh] `Model` 只加载一次，之后原地更新：`apply_feedback` 接受 `Model&` 并改写已存下的数组，本头文件里没有任何地方在修改前复制模型。
  * @since 0.1
  */
 
@@ -101,7 +106,7 @@ Expected<Model> load_model_bytes(const std::string& data);
  * @brief 当前后验 Model → model.bin 格式字节流（掉电保持 export 用）。
  *
  * 序列化全部 attributes[].arrays（alpha/m0_alpha/mask 等，含 adapt 后的更新），
- * 输出与 load_model 可逆；数组 offset 按 attributes/arrays 顺序重算。
+ * 输出与 load_model 兼容但非逐位精确：头部经 serialize_json，浮点走 std::to_string，只保留六位小数；数组 offset 按 attributes/arrays 顺序重算。
  */
 std::string serialize_model(const Model& model);
 

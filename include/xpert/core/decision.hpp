@@ -1,11 +1,17 @@
 #pragma once
 
 /**
- * @brief xpert 稳定 core：决策输出（origin + certainty 双维度）+ 审计记录 + 状态快照。
+ * @ingroup group_core
+ * @file decision.hpp
  *
- * `Decision` 是域级输出词表上的偏赋值；`origin` 回答「值从哪来」，
- * `certainty` 回答「值多可信」，二者正交（F3）。
- *
+ * @brief [en] Decision output, its provenance and certainty, and the audit record kept with it.
+ * @brief [zh] 决策输出、它的来源、它的置信度，以及随身的审计记录。
+ * @warning [en] `Value` keeps all three payloads in one struct and no accessor checks the tag, so reading the field that `kind` does not name returns that field's default instead of failing.
+ * @warning [zh] `Value` 把三种载荷放在同一个结构体里，而没有任何访问函数检查标签，于是读到 `kind` 没有指明的那个字段时，得到的是该字段的默认值，而不是一次失败。
+ * @warning [en] `Decision` and `StateBlob` hold `etl::span` views rather than storage, so what they point at has to outlive the value that views it.
+ * @warning [zh] `Decision` 与 `StateBlob` 持有的是 `etl::span` 视图而不是存储，所以它们指向的东西必须比持有视图的那个值活得更久。
+ * @note [en] Origin and certainty are two independent fields with independent defaults, so nothing in the type stops any combination; an aggregate-initialised `FieldValue` starts at `Unsupported` with `Abstain`.
+ * @note [zh] 来源与置信度是两个各自带默认值的独立字段，类型本身不阻止任何组合；聚合初始化的 `FieldValue` 从 `Unsupported` 与 `Abstain` 开始。
  * @since 0.1
  */
 
@@ -32,7 +38,7 @@ enum class Certainty : std::uint8_t {
     Abstain        // 弃权（硬约束维缺失，拒绝推荐）
 };
 
-/** 标量值（零堆 tagged union；覆盖 int / float / 字符串）。 */
+/** 标量值（零堆 tagged struct：`kind` 标签 + int / double / 字符串三个载荷并存）。 */
 struct Value {
     enum class Kind : std::uint8_t { None, Int, Float, Str };
 

@@ -1,11 +1,17 @@
 #pragma once
 
 /**
- * @brief xpert 稳定 core：观测（域级输入词表，来源开放）。
+ * @ingroup group_core
+ * @file observation.hpp
  *
- * `Observation` 携带域级输入词表的全字段；人类输入与传感器读数都归一化为 `Modal<Value>`。
- * 引擎各自声明消费的子集（required/optional/ignored）。
- *
+ * @brief [en] A fixed-capacity map from field name to modal value, read by linear scan.
+ * @brief [zh] 字段名到模态值的定容映射，按线性扫描读取。
+ * @warning [en] `get` answers "no value" in two different shapes: `nullptr` for a name that was never set, and a non-null `Modal` in state `Unknown` or `NotApplicable` for a name that was set, so a null check alone says nothing about whether the field carries a value.
+ * @warning [zh] `get` 用两种不同形态回答「没有值」：从未写过的名字得到 `nullptr`，写过但状态为 `Unknown` 或 `NotApplicable` 的名字得到一个非空的 `Modal`，所以只做空指针检查并不能说明该字段是否带值。
+ * @warning [en] `set` returns the same empty `Expected` on the insert path and on the overwrite path, so only `size()` separates them; its one refusal, `XPERT_ERR_RANGE`, fires for a new name once the 64 slots are full, while an existing name still overwrites at capacity.
+ * @warning [zh] `set` 在插入路径与覆盖路径上返回同一个空的 `Expected`，只有 `size()` 能区分二者；它唯一的拒绝 `XPERT_ERR_RANGE` 只在 64 个槽位已满且名字是新的时触发，而已有的名字在满载时仍然可以覆盖。
+ * @note [en] `ObservedField::name` is a `Name`, a view and not a copy: a caller that passes a temporary's name leaves a dangling view, the entry still counts in `size()`, and every later comparison reads freed memory, so what `get` answers is undefined.
+ * @note [zh] `ObservedField::name` 是 `Name`，是视图而不是副本：调用方若传入临时对象的名字，就留下一个悬空视图，这条记录仍计入 `size()`，此后每次比较都读已释放的内存，因此 `get` 的答案是未定义的。
  * @since 0.1
  */
 

@@ -1,13 +1,15 @@
 #pragma once
 
 /**
- * @brief xpert 表现层响应节奏整形（内部，默认关闭）。
+ * @ingroup group_platform
+ * @file pacing.hpp
  *
- * 不参与决策、不改变输出字节；只在 UI/通信适配层调用。CI/测试/维护强制 none()。
- * 纯整数：手写 xorshift32 + Irwin-Hall(3) 近似 N(0,1)，无 exp/log；
- * 不用 etl::random_xorshift，因 etl/random.h 经 binary.h→limits.h 间接引入 <math.h>
- * （与 freestanding 干净相悖）。xorshift32 算法与 etl::random_xorshift 等价。
- *
+ * @brief [en] A delay shaper for the presentation layer; off by default, repeatable once seeded.
+ * @brief [zh] 表现层的延迟整形器：默认关闭，给定种子后可复现。
+ * @warning [en] The name reads like a wait and it is not one: `next_delay_ms` only returns a duration, so nothing is delayed unless the caller waits, and the statistics count the values it returned rather than any time that actually passed.
+ * @warning [zh] 这个名字读起来像等待，而它不是：`next_delay_ms` 只返回一个时长，除非调用方自己去等，否则什么都不会被延迟；统计记的是它返回过的值，而不是真实流逝的时间。
+ * @note [en] The object starts disabled, and the generator's only entropy input is `seed`, which turns 0 into 1 so that two objects seeded alike stay repeatable.
+ * @note [zh] 这个对象初始为关闭；发生器的唯一熵输入是 `seed`，它把 0 换成 1，于是同种子的两个对象保持可复现。
  * @since 0.1
  */
 

@@ -1,11 +1,17 @@
 #pragma once
 
 /**
- * @brief xpert 规则引擎：阈值分区（ThresholdRole / Fixed / Engineering / External）。
+ * @ingroup group_rule
+ * @file thresholds.hpp
  *
- * 学习只在 Preference 行生效；Safety 永不学习（D-09）：编译期 static_assert +
- * 运行期 XPERT_ERR_ROLE 双重拒绝进入可更新通道。
- *
+ * @brief [en] Threshold roles and types: Safety and Engineering frozen, Preference updatable.
+ * @brief [zh] 阈值角色与类型：Safety 与 Engineering 冻结，Preference 可更新。
+ * @warning [en] The runtime half of the role guard is not wired in: `guard_learnable` is the only producer of `XPERT_ERR_ROLE` and nothing in the library calls it, so the compile-time refusal is the only one that runs here.
+ * @warning [zh] 角色门禁的运行期那一半没有接线：`guard_learnable` 是 `XPERT_ERR_ROLE` 的唯一产生者，而库内没有任何代码调用它，所以在这里真正生效的只有编译期的那道拒绝。
+ * @warning [en] `ExternalThreshold::update` takes any value and returns `void` without consulting `role`, and `role` is a `static constexpr` the type asserts about itself, so nothing at run time stops a `Safety` threshold from being held here and updated.
+ * @warning [zh] `ExternalThreshold::update` 接受任意值并返回 `void`，从不查 `role`；而 `role` 是该类型对自身的 `static constexpr` 声明，所以运行期没有任何东西阻止把 `Safety` 阈值放进这个类型并更新它。
+ * @note [en] `FrozenThreshold` refuses `Preference` at instantiation, and `ExternalThreshold` copies `fallback_` into `current_`, so `expected()` equals `fallback()` until the first `update`.
+ * @note [zh] `FrozenThreshold` 在实例化时拒绝 `Preference`；`ExternalThreshold` 把 `fallback_` 复制进 `current_`，所以在第一次 `update` 之前 `expected()` 等于 `fallback()`。
  * @since 0.1
  */
 

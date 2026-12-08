@@ -1,11 +1,19 @@
 #pragma once
 
 /**
- * @brief xpert 规则引擎：确定性决策管道（编译期模板，零堆）。
+ * @ingroup group_rule
+ * @file rule.hpp
  *
- * `RuleEngine<RulePack>` 把域包的「五件套」编排为：parse → evaluate → write_decision。
- * 规则引擎结构独立、零堆（MCU）；默认无学习，`adapt` 为 no-op。
- *
+ * @brief [en] The deterministic decision pipeline: parse, evaluate, write the domain's fields.
+ * @brief [zh] 确定性决策管道：解析、评估、写出域级输出字段。
+ * @warning [en] `adapt` is an empty body and the engine has no state to change, so the rule path never learns: feedback handed to it is discarded silently while the class still satisfies the expert-system interface.
+ * @warning [zh] `adapt` 是空函数体，引擎也没有可改的状态，所以规则路径从不学习：传给它的反馈被静默丢弃，而该类仍然满足专家系统接口。
+ * @warning [en] A `Decision` from `decide` points into the engine's own `buffer_`, so the next `decide` on that same engine overwrites the fields the earlier `Decision` still refers to, and reading it afterwards returns the new values.
+ * @warning [zh] `decide` 返回的 `Decision` 指向引擎自己的 `buffer_`，所以在同一个引擎上再调用一次 `decide` 就会改写先前那个 `Decision` 仍然引用的字段，之后再读它得到的是新的值。
+ * @warning [en] `export_state` reports schema version 1 with an empty byte range and `import_state` ignores the blob, so no version is ever compared, a blob from another version is accepted silently, and the interface's `void` return leaves no way to refuse.
+ * @warning [zh] `export_state` 报告 schema 版本 1 并给出空的字节区间，而 `import_state` 忽略传入的 blob，所以版本从不比较，别的版本的 blob 被静默接受，而接口的 `void` 返回也没有留下拒绝的途径。
+ * @note [en] `RuleEngine` holds exactly one member, the fixed 64-slot `buffer_`, and allocates nothing on any path; two runs on identical input produce identical output (`rule-engine-zero-heap`, level 2, artifact .github/project/probes/rule_zero_heap.cpp).
+ * @note [zh] `RuleEngine` 只有一个成员，即固定 64 槽的 `buffer_`，任何路径都不分配内存；相同输入两次运行得到相同输出（`rule-engine-zero-heap`，level 2，证据文件 .github/project/probes/rule_zero_heap.cpp）。
  * @since 0.1
  */
 
@@ -88,7 +96,7 @@ template <typename RulePack> class RuleEngine {
     /** 状态快照：确定性引擎无状态体。 */
     [[nodiscard]] StateBlob export_state() const noexcept { return StateBlob{kRuleStateSchemaVersion, {}}; }
 
-    /** 导入状态：确定性引擎无状态，仅校验版本。 */
+    /** 导入状态：确定性引擎无状态，本实现直接忽略 blob，也不校验版本。 */
     void import_state(const StateBlob& /*blob*/) const noexcept {}
 
     /** 域包清单。 */

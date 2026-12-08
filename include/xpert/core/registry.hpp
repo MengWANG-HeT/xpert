@@ -1,11 +1,17 @@
 #pragma once
 
 /**
- * @brief xpert 稳定 core：运行期注册表（域内词表 / 属性 / 引擎 / 反馈 / 注入）。
+ * @ingroup group_core
+ * @file registry.hpp
  *
- * 域包清单（哪些域存在）是编译期 TypeList；域内词表/属性是运行期注册表（E1）。
- * 新增属性 = 追加数据，零 core 改动。
- *
+ * @brief [en] A fixed-capacity table of field declarations, looked up by canonical name or alias.
+ * @brief [zh] 字段声明的定容表，按规范名或别名查找。
+ * @warning [en] `add` deduplicates on `canonical` alone, so two declarations may both claim one `rule_alias` or `bayes_alias`; both calls succeed and `find_by_alias` returns whichever was added first, with nothing anywhere reporting the collision.
+ * @warning [zh] `add` 只按 `canonical` 去重，所以两条声明可以同时占有一个 `rule_alias` 或 `bayes_alias`；两次调用都成功，`find_by_alias` 返回先加入的那一条，而没有任何地方报告这次冲突。
+ * @warning [en] `kNoName` is `""` and `""` is a legal canonical, so a default-constructed `FieldDecl` can be registered and `find("")` can return a real entry: the value that means "missing" is also a usable key.
+ * @warning [zh] `kNoName` 是 `""`，而 `""` 是合法的规范名，所以默认构造的 `FieldDecl` 可以被注册，`find("")` 会返回一条真实记录：表示「缺失」的值同时也是一个可用的键。
+ * @note [en] `FieldDecl::resolve` returns the stored `canonical` view itself, never a copy and never a normalised form, so a successful lookup hands back the same bytes the declaration was built from.
+ * @note [zh] `FieldDecl::resolve` 返回的就是存下来的 `canonical` 视图本身，既不是副本也不做规范化，所以查找成功时交回的就是构造该声明时的那串字节。
  * @since 0.1
  */
 

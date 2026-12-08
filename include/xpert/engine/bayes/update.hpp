@@ -1,16 +1,17 @@
 #pragma once
 
 /**
- * @brief xpert 贝叶斯引擎：后验更新（adapt = alpha[cell, bin] += 1，level-1）。
+ * @ingroup group_bayes
+ * @file update.hpp
  *
- * 逐字段对齐参考实现 `washing_inference.update`：
- * - 门控哨兵（user_value == else_value）不记账；
- * - m0_alpha[k] 无条件 +1，alpha[cell,k] 在 cell 可定位时 +1；
- * - 观测缺失 → 不进 alpha（只进 m0）；上游维用 user_value 点值定位（非边缘化）；
- * - 结构约束矛盾（prewash↔soak、dry↔dry_temp/dry_minutes）→ 拒绝整次。
- *
- * 仅更新内存中的当前后验；was_modified 由上层统计（确认偏置可观测）。
- *
+ * @brief [en] The posterior update a feedback performs: counts go up, or the record is refused.
+ * @brief [zh] 一条反馈所做的后验更新：计数加一，或整条记录被拒绝。
+ * @warning [en] `structural_conflicts` is written against five washing-machine field names, so a selection set from any other domain produces an empty conflict list and no structural refusal, while the same contradiction expressed in those five keys is caught.
+ * @warning [zh] `structural_conflicts` 是针对五个洗衣机字段名写死的，所以别的域的选值集合得到的是空的冲突列表、不会触发结构拒绝，而同样的矛盾换成那五个键就能被抓到。
+ * @warning [en] `apply_feedback` edits the model as it iterates and has no rollback: an error on a later attribute leaves the earlier ones already incremented, so a call that returns `XPERT_ERR_FEEDBACK_RANGE` can still have changed the posterior.
+ * @warning [zh] `apply_feedback` 边遍历边修改模型，而且没有回滚：后面的属性报错时，前面的属性已经被加过，所以一次返回 `XPERT_ERR_FEEDBACK_RANGE` 的调用照样可能改变了后验。
+ * @note [en] An `m0_frozen` attribute skips the `m0_alpha` increment while `alpha` still learns, and every increment is exactly `1.0f` per attribute per call.
+ * @note [zh] 声明了 `m0_frozen` 的属性跳过 `m0_alpha` 的加一，而 `alpha` 照常学习；每次调用每个属性的增量都恰好是 `1.0f`。
  * @since 0.1
  */
 

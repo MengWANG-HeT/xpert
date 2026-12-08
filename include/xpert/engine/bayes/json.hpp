@@ -1,11 +1,17 @@
 #pragma once
 
 /**
- * @brief xpert 贝叶斯引擎：最小 JSON 解析器（model.bin 头，自包含零依赖）。
+ * @ingroup group_bayes
+ * @file json.hpp
  *
- * 只覆盖 model.bin JSON 头所需子集：object / array / string / number / bool / null。
- * 运行时零堆外依赖；推理路径只读，不复制。
- *
+ * @brief [en] A minimal JSON parser for the model.bin header: objects, arrays, strings, numbers.
+ * @brief [zh] model.bin 头部所需的最小 JSON 解析器：对象、数组、字符串、数字。
+ * @warning [en] `at` never reports absence: each overload returns its own `static const Json` null, so a missing key, an out-of-range index and a key that is present but null all reach the caller as the same value, and only `contains` separates them.
+ * @warning [zh] `at` 从不报告缺失：两个重载各自返回自己的 `static const Json` 空值，所以缺键、越界下标与「有键但值为空」到达调用方时都是同一个值，只有 `contains` 能区分它们。
+ * @warning [en] The getters coerce instead of reporting a mismatch: `get_int` returns 0 for a string and turns a bool into 0 or 1, `get_string` returns "" for anything that is not a string, so a misspelled key reads as a legitimate zero.
+ * @warning [zh] 取值函数做强制转换而不报告类型不符：`get_int` 对字符串返回 0、把布尔变成 0 或 1，`get_string` 对任何非字符串返回空串，于是一个拼错的键读出来就像合法的 0。
+ * @note [en] The type has no error channel of its own: `parse_json` is the only thing here that can fail, and every accessor returns a value rather than an `Expected`.
+ * @note [zh] 这个类型自身没有错误通道：本头文件里唯一会失败的是 `parse_json`，其余访问函数都返回值而不是 `Expected`。
  * @since 0.1
  */
 
