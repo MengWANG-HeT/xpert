@@ -21,7 +21,7 @@ msgstr ""
 
 #: ../../source/evidence/boundaries.rst:2 e503103bce95489b8b0c742eafd23cef
 msgid "What the library does not do"
-msgstr ""
+msgstr "这个库不做什么"
 
 #: ../../source/evidence/boundaries.rst:4 b78152e2d54c49a89e0f4c3e371af729
 msgid ""
@@ -31,10 +31,12 @@ msgid ""
 "— that is :doc:`/evidence/capabilities` — and it does not grade the "
 "evidence behind a claim, which is :doc:`/evidence/usage`."
 msgstr ""
+"对库携带的每一条限制，本页回答两个问题：它对集成它的人意味着什么，以及这句话若不再成立，什么会变红。它不回答这个库能做什么——那是 "
+":doc:`/evidence/capabilities` ——也不给一条主张背后的证据评级，那是 :doc:`/evidence/usage`。"
 
 #: ../../source/evidence/boundaries.rst:11 46c21e1b4188481ca7cfd3339d61129a
 msgid "Why this page exists"
-msgstr ""
+msgstr "为什么有本页"
 
 #: ../../source/evidence/boundaries.rst:13 2c51b077f36449fcaba849cd0a1e67fe
 msgid ""
@@ -43,7 +45,7 @@ msgid ""
 "verification page says what has not run, and the task pages say what to "
 "check before flashing. A reader who wants the whole list has to assemble "
 "it, and an assembled list carries no pins."
-msgstr ""
+msgstr "本站把限制散在各处：领域页说它的包不会判定什么，符合性页说哪些句子不许写，验证页说哪些还没跑过，任务页说烧板之前要检查什么。想要完整清单的读者只能自己拼，而自己拼出来的清单，一条钉都没有。"
 
 #: ../../source/evidence/boundaries.rst:19 8dd1a513e7d64d56a9ea1fcb0b715dc6
 msgid ""
@@ -52,37 +54,39 @@ msgid ""
 " that would notice a change. Where the third column reads ``none``, that "
 "is the finding rather than a gap in the table."
 msgstr ""
+"一条没有钉的限制不是限制——它只是一段记忆。下面那一行就是单位：一句话、它让你付出什么、以及会察觉变化的那条断言或门禁规则。第三列写着 "
+"``none`` 的地方，那是本页的发现，而不是表格的缺口。"
 
 #: ../../source/evidence/boundaries.rst:25 53835262d7044e8c887389510fcd208b
 msgid "The limits"
-msgstr ""
+msgstr "限制清单"
 
 #: ../../source/evidence/boundaries.rst:27 339b115c8c1b4a3d977feec4066e7033
 msgid "Every limit, what it costs, and what pins it"
-msgstr ""
+msgstr "每一条限制、它的代价，以及是什么把它钉住"
 
 #: ../../source/evidence/boundaries.rst:31 a8ac13b3c29248c5b0a236b48ee3ef22
 msgid "Limitation"
-msgstr ""
+msgstr "限制"
 
 #: ../../source/evidence/boundaries.rst:32 a025e8356b574066890b9c7af120ff53
 msgid "What it means for you"
-msgstr ""
+msgstr "对你意味着什么"
 
 #: ../../source/evidence/boundaries.rst:33 7f65900926dd40339efe6ab728f5ed5e
 msgid "Pinned by"
-msgstr ""
+msgstr "靠什么钉住"
 
 #: ../../source/evidence/boundaries.rst:34 0e586d83bfe74fb4b2bdec8bad9d678d
 msgid "**It does not enforce a limit.**"
-msgstr ""
+msgstr "**它不执行限值。**"
 
 #: ../../source/evidence/boundaries.rst:35 f217b17ceb3841728500bbdec1897d2f
 msgid ""
 "The library reads no sensor and drives no actuator. A temperature, weight"
 " or time limit in your product is enforced by your control layer, or it "
 "is not enforced at all."
-msgstr ""
+msgstr "这个库不读传感器，也不驱动执行器。你产品里的温度、重量或时间限值，要么由你的控制层执行，要么根本没有被执行。"
 
 #: ../../source/evidence/boundaries.rst:38 23380bb00dfb40e89cb4d5eecf00523e
 msgid ""
@@ -90,32 +94,34 @@ msgid ""
 "nearest gate blocks four compliance phrases in prose "
 "(``.github/project/docs/compliance.py:77``), which is wording, not code"
 msgstr ""
+"无——没有任何断言能证明一条执行路径不存在；最接近的门禁只是拦下正文里的四个符合性措辞 "
+"（``.github/project/docs/compliance.py:77``），那是措辞，不是代码"
 
 #: ../../source/evidence/boundaries.rst:41 384dfa94eb6b48cf9994ffd04412ebb9
 msgid "**No reading has been taken on silicon.**"
-msgstr ""
+msgstr "**没有任何读数取自硅片。**"
 
 #: ../../source/evidence/boundaries.rst:42 2ac8a18e7d8a4fd8b217b7b340844b5d
 msgid ""
 "Every timing and RAM number on this site is either a target or a host "
 "figure. Neither tells you what your part does."
-msgstr ""
+msgstr "本站每一个时序和 RAM 数字，要么是目标，要么是宿主数字。两者都不能告诉你你那颗芯片会怎样。"
 
 #: ../../source/evidence/boundaries.rst:44 af9877ec67ed41c99788e7d1d4af103a
 msgid ""
 "V6 and V3 of ``budget_gate.py`` (``budget_gate.py:31``, "
 "``budget_gate.py:25``)"
-msgstr ""
+msgstr "``budget_gate.py`` 的 V6 与 V3 （``budget_gate.py:31``、``budget_gate.py:25``）"
 
 #: ../../source/evidence/boundaries.rst:46 76a94b66b9664af3ad36703fd451ad2c
 msgid "**Zero heap is the engine's property, not the archive's.**"
-msgstr ""
+msgstr "**零堆是这个引擎的属性，不是整个归档包的属性。**"
 
 #: ../../source/evidence/boundaries.rst:47 e5084499a04a453f8b0c39145438ee9c
 msgid ""
 "Linking the C ABI brings an allocator with it. A firmware that must not "
 "allocate links the header-only engine, or accepts one."
-msgstr ""
+msgstr "链接 C ABI 就会连带引入一个分配器。一个不许分配的固件，要么链接纯头文件的引擎，要么接受一个分配器。"
 
 #: ../../source/evidence/boundaries.rst:49 ba8623f1e64848b09b8de94be9eaf3be
 msgid ""
@@ -123,33 +129,35 @@ msgid ""
 " pins the positive half; the archive is the counter-example "
 "(``bridge.cpp:267``)"
 msgstr ""
+"``heap_gate.py`` 的 H2 作用于探针目标文件 （``heap_gate.py:11``），它钉住的是肯定的一半；归档包正是反例 "
+"（``bridge.cpp:267``）"
 
 #: ../../source/evidence/boundaries.rst:52 ef2aba046dc44375a8636490cfa6355d
 msgid "**The Bayesian path allocates on every call.**"
-msgstr ""
+msgstr "**贝叶斯路径每次调用都分配。**"
 
 #: ../../source/evidence/boundaries.rst:53 2585c512ce2f41a8ac75ef3011b7c115
 msgid ""
 "Parsing, distributions and candidate lists are built per call, and the "
 "budget file has no heap entry for that path."
-msgstr ""
+msgstr "解析、分布与候选列表都是每次调用现构建，而预算文件里没有那条路径的堆条目。"
 
 #: ../../source/evidence/boundaries.rst:55 3cc07a06b84044d38cbaf9122f6a6df8
 msgid ""
 "none -- ``infer.hpp:13`` states it and nothing counts it; the project's "
 "evidence matrix now says the same sentence, and a sentence repeated in "
 "two places is still not an assertion"
-msgstr ""
+msgstr "无——``infer.hpp:13`` 写了这句话，而没有东西统计它；项目的证据矩阵现在也写同一句话，而一句话在两个地方重复，仍然不是断言"
 
 #: ../../source/evidence/boundaries.rst:58 fe291df4a1ef473e96ff2480b9dd3643
 msgid "**Capacity is fixed at compile time.**"
-msgstr ""
+msgstr "**容量在编译期固定。**"
 
 #: ../../source/evidence/boundaries.rst:59 5da0b4e7b3a542b5813175075c9e5280
 msgid ""
 "A field past the declared capacity is an error, not a reallocation. Size "
 "the observation around the capacity rather than the other way round."
-msgstr ""
+msgstr "超出声明容量的字段是错误，不是重新分配。请围绕容量来定观测的大小，而不是反过来。"
 
 #: ../../source/evidence/boundaries.rst:61 4b6f36154b9c40b4a1a80722fe8c6002
 msgid ""
@@ -157,44 +165,47 @@ msgid ""
 "(``bounds_gate.py:29``), and "
 "``Bounds.ObservationRefusesTheFieldPastItsCapacity``"
 msgstr ""
+"``bounded-containers-refuse``、``bounds_gate.py`` 的 B1 "
+"（``bounds_gate.py:29``），以及 "
+"``Bounds.ObservationRefusesTheFieldPastItsCapacity``"
 
 #: ../../source/evidence/boundaries.rst:64 587d59cc002d436999cf78bd207a8c67
 msgid "**A decision is invalidated by the next decision.**"
-msgstr ""
+msgstr "**一次决策会被下一次决策作废。**"
 
 #: ../../source/evidence/boundaries.rst:65 718d67401718439eb93767f86d92c5ea
 msgid "Copy the fields if you need them later; the span points into the engine."
-msgstr ""
+msgstr "以后还要用就把字段复制出来；那个 span 指向引擎内部。"
 
 #: ../../source/evidence/boundaries.rst:66 de0e19a8d54d4d53a56fdad9ef1a6013
 msgid ""
 "none -- the overwrite is documented (``rule.hpp:11``) and no assertion "
 "reads a stale span afterwards"
-msgstr ""
+msgstr "无——覆盖行为有文档记载 （``rule.hpp:11``），而没有断言在事后读取一个过期的 span"
 
 #: ../../source/evidence/boundaries.rst:68 f8bc7dc885c3432cacc36cf4afbd8af3
 msgid "**The rule path discards feedback.**"
-msgstr ""
+msgstr "**规则路径丢弃反馈。**"
 
 #: ../../source/evidence/boundaries.rst:69 d508d7f76876497e84346bb7242ec430
 msgid "Handing it a feedback changes nothing and reports nothing."
-msgstr ""
+msgstr "喂给它一条反馈，什么都不会改变，也不会报告任何东西。"
 
 #: ../../source/evidence/boundaries.rst:70 e37853610f884701a2db7cbe53360fe9
 msgid ""
 "none -- ``adapt`` is an empty body (``rule.hpp:94``); nothing asserts "
 "that feedback arrived, and nothing asserts that it did not"
-msgstr ""
+msgstr "无——``adapt`` 是空函数体 （``rule.hpp:94``）；没有东西断言反馈到达了，也没有东西断言它没到"
 
 #: ../../source/evidence/boundaries.rst:72 0550d48849884298bff4b126bc3d8601
 msgid "**Rule-engine state export carries nothing.**"
-msgstr ""
+msgstr "**规则引擎的状态导出不携带任何东西。**"
 
 #: ../../source/evidence/boundaries.rst:73 8167db5c568e42c49e42b17308b79f75
 msgid ""
 "You cannot checkpoint a rule engine, and importing a blob checks neither "
 "version nor length."
-msgstr ""
+msgstr "你无法给一个规则引擎做检查点，而导入一段 blob 既不检查版本，也不检查长度。"
 
 #: ../../source/evidence/boundaries.rst:75 7d58f59d354c46408a008ce050720231
 msgid ""
@@ -202,16 +213,20 @@ msgid ""
 "``import_state`` ignores its argument (``rule.hpp:100``); the ``void`` "
 "return leaves no channel for a refusal"
 msgstr ""
+"无——``export_state`` 返回一个空区间 （``rule.hpp:97``），``import_state`` 忽略它的参数 "
+"（``rule.hpp:100``）；``void`` 返回没有给拒绝留下任何通道"
 
 #: ../../source/evidence/boundaries.rst:78 3079fc2e66f64bf1afcc093f911485f6
 msgid "**Three error codes are never produced.**"
-msgstr ""
+msgstr "**有三个错误码从不产出。**"
 
 #: ../../source/evidence/boundaries.rst:79 19057f4bde44479a9b8215021bb7b362
 msgid ""
 "A branch on ``XPERT_ERR_STATE``, ``XPERT_ERR_MODEL_VERSION`` or "
 "``XPERT_ERR_STATE_VERSION`` cannot fire."
 msgstr ""
+"针对 ``XPERT_ERR_STATE``、``XPERT_ERR_MODEL_VERSION`` 或 "
+"``XPERT_ERR_STATE_VERSION`` 的分支永远不会触发。"
 
 #: ../../source/evidence/boundaries.rst:81 5374c65d59bf48b8995416648e2b1f60
 msgid ""
@@ -219,32 +234,34 @@ msgid ""
 "``ErrorCodes.FiveCategoriesDistinct`` pins that their strings differ, "
 "which is a different property"
 msgstr ""
+"无——缺失有记录 （``error.hpp:13``）；``ErrorCodes.FiveCategoriesDistinct`` "
+"钉住的是它们的字符串互不相同，那是另一个性质"
 
 #: ../../source/evidence/boundaries.rst:84 fa4a3f5a94304d8da747a484f40b0848
 msgid "**The run-time threshold guard is not wired in.**"
-msgstr ""
+msgstr "**运行期的阈值守卫没有接线。**"
 
 #: ../../source/evidence/boundaries.rst:85 75fa63307b91498ba28a8680582d1ed1
 msgid ""
 "The only refusal that runs is the compile-time one; a path expecting a "
 "run-time role violation will not get one from the library."
-msgstr ""
+msgstr "真正会跑的拒绝只有编译期那一个；指望库在运行期给出角色违规的路径，得不到它。"
 
 #: ../../source/evidence/boundaries.rst:87 8f7d7174146c47aa90648cbd0f62abd5
 msgid ""
 "none -- the guard is defined (``thresholds.hpp:29``) and has no caller in"
 " the library (``thresholds.hpp:9``)"
-msgstr ""
+msgstr "无——守卫有定义 （``thresholds.hpp:29``），而库里没有调用方 （``thresholds.hpp:9``）"
 
 #: ../../source/evidence/boundaries.rst:89 9b2ce3ae60eb45bfb4c2dc5c151c4960
 msgid "**A failed feedback may already have changed the posterior.**"
-msgstr ""
+msgstr "**一次失败的反馈可能已经改动了后验。**"
 
 #: ../../source/evidence/boundaries.rst:90 918a6f5106684de28c2adb8b0536c691
 msgid ""
 "A call that returns an error can leave earlier attributes incremented. Do"
 " not retry blind."
-msgstr ""
+msgstr "一个返回错误的调用，可能已经让更早的属性被递增了。不要盲目重试。"
 
 #: ../../source/evidence/boundaries.rst:92 6144d23692ac46d386277802789d0736
 msgid ""
@@ -252,58 +269,62 @@ msgid ""
 "reset in the rule path restores a threshold object "
 "(``thresholds.hpp:75``), not a posterior"
 msgstr ""
+"无——缺失的回滚有文档记载 （``update.hpp:11``）；规则路径里唯一的一次重置恢复的是一个阈值对象 "
+"（``thresholds.hpp:75``），不是后验"
 
 #: ../../source/evidence/boundaries.rst:95 8b737665563747709a893b6d01506691
 msgid "**A soft dimension is accepted without validation.**"
-msgstr ""
+msgstr "**软维度不经校验就被接受。**"
 
 #: ../../source/evidence/boundaries.rst:96 e443c0ac1e2b4f5fa2aad72a7ad467c0
 msgid ""
 "An out-of-vocabulary value on a dimension declared as falling back is let"
 " through on purpose; the refusal, if any, happens later."
-msgstr ""
+msgstr "一个声明为回退的维度上，词表外的取值会被有意放行；若有拒绝，也发生在其后。"
 
 #: ../../source/evidence/boundaries.rst:98 a571c3b2b9c543b287aca3567423fe7d
 msgid ""
 "``BayesUpdate.ValidateRequestAllowsOutOfVocabularySoftDimension``, whose "
 "skip the header states (``infer.hpp:9``)"
 msgstr ""
+"``BayesUpdate.ValidateRequestAllowsOutOfVocabularySoftDimension``，它的跳过由头文件写明"
+" （``infer.hpp:9``）"
 
 #: ../../source/evidence/boundaries.rst:100 3034dc23165f4759b6b25544bf047044
 msgid "**The JSON parser has no depth limit.**"
-msgstr ""
+msgstr "**JSON 解析器没有深度限制。**"
 
 #: ../../source/evidence/boundaries.rst:101 6dd4569ff982407c8cd93634e9fe4f35
 msgid ""
 "Deeply nested input exhausts the stack instead of returning a code, and "
 "the input need not come from a model file."
-msgstr ""
+msgstr "深层嵌套的输入会耗尽栈，而不是返回一个错误码；而且这类输入不必来自模型文件。"
 
 #: ../../source/evidence/boundaries.rst:103 235103260c574e8bbff3b3104efad620
 msgid ""
 "none -- ``json.cpp:7`` states it, and a test cannot express it: the "
 "failure kills the runner before an assertion can run"
-msgstr ""
+msgstr "无——``json.cpp:7`` 写了这句话，而测试表达不了它：失败会在断言能跑之前就杀掉 runner"
 
 #: ../../source/evidence/boundaries.rst:105 3717bcc5048c4414b7c86b68c68975e5
 msgid "**Structural conflict detection is written for one domain's keys.**"
-msgstr ""
+msgstr "**结构冲突检测只为一个领域的键而写。**"
 
 #: ../../source/evidence/boundaries.rst:106 9af3d516d3984d098a7e47df5ab2e238
 msgid ""
 "The same contradiction expressed in another domain's vocabulary produces "
 "an empty conflict list and no refusal."
-msgstr ""
+msgstr "同一个矛盾，用另一个领域的词表表达，产出的是一份空的冲突列表，没有任何拒绝。"
 
 #: ../../source/evidence/boundaries.rst:108 8ad3b6cf66824dab8dbf339e8f2aaa29
 msgid ""
 "none -- ``update.hpp:9`` states the scope; no assertion exercises a "
 "second domain's conflict set"
-msgstr ""
+msgstr "无——``update.hpp:9`` 写明了范围；没有断言跑过第二个领域的冲突集"
 
 #: ../../source/evidence/boundaries.rst:112 9de99d4b23df43108414d67544e9ab04
 msgid "A pin is the whole difference"
-msgstr ""
+msgstr "区别全在有没有钉"
 
 #: ../../source/evidence/boundaries.rst:114 23caa8f509bc409683370058ed57e0fc
 msgid ""
@@ -313,6 +334,8 @@ msgid ""
 "comment that restates the limitation is not a pin — it is the thing this "
 "column exists to replace."
 msgstr ""
+"钉是这样一种东西：它上面那句话若不再成立，它就会变红。表里出现三种形式：一个具名测试、一个由门禁重读代码来支撑的 claim "
+"id、以及门禁内一条带编号的规则。一条复述限制的注释不是钉——它正是这一列要替换掉的东西。"
 
 #: ../../source/evidence/boundaries.rst:119 df815fa872e04cc5972aac0ca9310f18
 msgid ""
@@ -322,6 +345,8 @@ msgid ""
 "checks that the name still exists and still contains its anchor "
 "(``claim_gate.py:27``)."
 msgstr ""
+"具名测试不带行号，这不是疏忽：测试文件在引用可以指向的文件集之外，所以名字本身就是指针。若某个 claim "
+"指名同一个测试，它的门禁会重新检查这个名字仍然存在、且仍然包含它的锚点 （``claim_gate.py:27``）。"
 
 #: ../../source/evidence/boundaries.rst:124 6c0202628c594bffadde59876c495e86
 msgid ""
@@ -331,14 +356,16 @@ msgid ""
 "sentence this repository publishes while nothing would notice it "
 "changing."
 msgstr ""
+"写着 ``none`` "
+"的那些行，就是本页的发现。每一行都写明了它为什么没有，没有一行被软化成一个更含糊的句子好让这一列好看些。把它们当作工作清单来读：每一句都是本仓库在发布、而没有任何东西会察觉它改变的句子。"
 
 #: ../../source/evidence/boundaries.rst:130 4fbde021b5c94d75872108bcd1560c6f
 msgid "Method properties are not evidence gaps"
-msgstr ""
+msgstr "方法属性不是证据缺口"
 
 #: ../../source/evidence/boundaries.rst:132 7909305d291d4907999ba7dda3418008
 msgid "Two kinds of \"cannot\" are in the table, and they are not the same thing."
-msgstr ""
+msgstr "表里有两种「不能」，它们不是一回事。"
 
 #: ../../source/evidence/boundaries.rst:134 719c4d84768b444ea61bdd96e0e121b1
 msgid ""
@@ -347,6 +374,8 @@ msgid ""
 " a non-owning view does not keep its storage alive. You can plan around "
 "those, and a pin is needed only to keep the sentence from drifting."
 msgstr ""
+"**方法属性** "
+"是这套设计本来就不做的事。定容容器不会增长，显式规则引擎不会学习，非拥有视图不会让它的存储保持存活。这些你可以绕着规划，而钉只是用来防止句子漂移的。"
 
 #: ../../source/evidence/boundaries.rst:139 c3ccfe379dc04ce18c0004520d7e4b41
 msgid ""
@@ -355,39 +384,41 @@ msgid ""
 "stack reading. Those do not change your design; they change what the "
 "project may say."
 msgstr ""
+"**证据缺口** "
+"是这个项目展示不出来的东西，因为没有人测量过它：没有板子、没有贝叶斯路径的分配探针、没有栈读数。这些不改变你的设计；它们改变的是这个项目可以说的话。"
 
 #: ../../source/evidence/boundaries.rst:143 4c432d60bcf247c0a2f0c3789ba7144a
 msgid ""
 "The four gaps that no amount of tooling can close are a third category; "
 "they belong to the compliance line, and this page does not repeat them: "
 ":doc:`/compliance/evidence`."
-msgstr ""
+msgstr "再多工具也弥合不了的四个缺口是第三类；它们属于符合性那条线，本页不复述：:doc:`/compliance/evidence`。"
 
 #: ../../source/evidence/boundaries.rst:148 a63482ad6c3940e19e8f0880957a3611
 msgid "Related"
-msgstr ""
+msgstr "相关页面"
 
 #: ../../source/evidence/boundaries.rst:150 473e6fb2087148179ee97b070b972e32
 msgid "what each capability owes, cell by cell: :doc:`/evidence/capabilities`"
-msgstr ""
+msgstr "每项能力各欠什么，逐格来说：:doc:`/evidence/capabilities`"
 
 #: ../../source/evidence/boundaries.rst:151 23d01277d44249fdbcfcc21d5c87f612
 msgid "which claim is behind which sentence: :doc:`/evidence/usage`"
-msgstr ""
+msgstr "哪一句背后是哪条 claim：:doc:`/evidence/usage`"
 
 #: ../../source/evidence/boundaries.rst:152 0bf7596e5136403da6b6955ff1524c8b
 msgid ""
 "what has actually run, and how to reproduce it: "
 ":doc:`/evidence/verification`"
-msgstr ""
+msgstr "实际跑过什么，以及如何重放：:doc:`/evidence/verification`"
 
 #: ../../source/evidence/boundaries.rst:154 d0baf40a7d4a4094825e5753be5b58f7
 msgid "what an allocation check can and cannot see: :doc:`/framework/cost-model`"
-msgstr ""
+msgstr "分配检查能看见什么、看不见什么：:doc:`/framework/cost-model`"
 
 #: ../../source/evidence/boundaries.rst:157 61dbb8bb1fa24a91845993e8531eec22
 msgid "What this page does not claim"
-msgstr ""
+msgstr "本页不主张什么"
 
 #: ../../source/evidence/boundaries.rst:159 201cbf584d6946f99da952084ca1cbc4
 msgid ""
@@ -396,6 +427,8 @@ msgid ""
 " it is, and that a row whose pin reads ``none`` is a sentence the "
 "repository cannot yet defend."
 msgstr ""
+"本页既不主张这个库是安全的，也不主张它不安全：它只主张上表每条限制都钉在表中所说的位置，并主张钉子一栏写着 ``none`` "
+"的那一行，是本仓库还辩护不了的一句话。"
 
 #~ msgid ""
 #~ "what has actually run, and how to"
