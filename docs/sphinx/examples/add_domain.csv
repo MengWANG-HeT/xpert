@@ -1,0 +1,19 @@
+# xpert decision table v1
+# domain=add_domain
+# dims=surface:6,pack:2
+# values=surface:conform|infer|registry|rule-abi|bayes-registry|bayes-abi
+# values=pack:declared|registered
+# labels=yes|no
+case,d0,d1,label
+0,0,0,yes
+1,0,1,yes
+2,1,0,yes
+3,1,1,yes
+4,2,0,no
+5,2,1,yes
+6,3,0,no
+7,3,1,yes
+8,4,0,no
+9,4,1,yes
+10,5,0,no
+11,5,1,yes

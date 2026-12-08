@@ -1,0 +1,37 @@
+# xpert decision table v1
+# domain=verify_pack
+# dims=pack:10,question:3
+# values=pack:washing_machine|dryer_rule|dishwasher_rule|refrigerator_rule|hvac_mode_rule|water_heater_rule|irrigation_rule|ev_charging_rule|maintenance_rule|triage_rule
+# values=question:conform|table|c-abi
+# labels=yes|no
+case,d0,d1,label
+0,0,0,yes
+1,0,1,no
+2,0,2,no
+3,1,0,yes
+4,1,1,yes
+5,1,2,yes
+6,2,0,yes
+7,2,1,yes
+8,2,2,yes
+9,3,0,yes
+10,3,1,yes
+11,3,2,yes
+12,4,0,yes
+13,4,1,yes
+14,4,2,yes
+15,5,0,yes
+16,5,1,yes
+17,5,2,yes
+18,6,0,yes
+19,6,1,yes
+20,6,2,yes
+21,7,0,yes
+22,7,1,yes
+23,7,2,yes
+24,8,0,yes
+25,8,1,yes
+26,8,2,yes
+27,9,0,yes
+28,9,1,yes
+29,9,2,yes

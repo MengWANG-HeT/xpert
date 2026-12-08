@@ -1,0 +1,604 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 17:21+0800\n"
+"PO-Revision-Date: 2026-12-08 17:30+0800\n"
+"Last-Translator: xpert docs <docs@example.invalid>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/guides/add-a-domain.rst:2 d3dd64d5ed7142c1919aaff9fc324a56
+msgid "Adding a domain"
+msgstr "新增一个域"
+
+#: ../../source/guides/add-a-domain.rst:4 4759ce028f274448a114c23c72be07cc
+msgid ""
+"A new domain is a header, two lines in one list, and eight files that "
+"already have a slot for it. The header is the easy half: the gates will "
+"tell you what you forgot, but only after you run them, and three items "
+"are invisible until something compiles them. This page is the checklist "
+"in the order that fails first. It does not answer how to write the "
+"decision table itself (that is :doc:`write-a-rule-pack`), and it does not"
+" claim that a domain which passes every gate decides correctly."
+msgstr ""
+"新域是一个头文件、同一张清单里的两行，以及八个早就留好位置的文件。头文件是容易的一半：门禁会告诉你漏了什么，但要等你先跑它们，而其中三项在有人编译它之前根本看不见。本页是按「最先失败」排序的清单。它不回答决策表本身怎么写成（那是"
+" :doc:`write-a-rule-pack`），也不声称通过全部门禁的域就判断正确。"
+
+#: ../../source/guides/add-a-domain.rst:12 e89ae67d018e4bff8321301f8c27a5e3
+msgid "Page card"
+msgstr "页面卡片"
+
+#: ../../source/guides/add-a-domain.rst:17 421d2de7884848208c2019645a550e7a
+msgid "**Audience**"
+msgstr "**读者**"
+
+#: ../../source/guides/add-a-domain.rst:18 7585782b392d4d17b01a1b9e48438179
+msgid "a contributor with a policy table and two dimensions to declare"
+msgstr "手上有一张策略表、要声明两个维度的贡献者"
+
+#: ../../source/guides/add-a-domain.rst:19 a2c2fc561db34815b50d0207d45ac260
+msgid "**Question**"
+msgstr "**问题**"
+
+#: ../../source/guides/add-a-domain.rst:20 b833a9d3604f42fcacc66676d19a52ad
+msgid "which files must I touch, and which of them does a gate notice?"
+msgstr "我必须动哪些文件，其中哪些会被门禁注意到？"
+
+#: ../../source/guides/add-a-domain.rst:21 bae2bb14c8594a7393bccac536aba7f1
+msgid "**Before you start**"
+msgstr "**开始之前**"
+
+#: ../../source/guides/add-a-domain.rst:22 47adae37689041b795e8b403f5feb97a
+msgid ""
+"one delivered F2 header to copy, a C++17 compiler, the ETL headers and "
+"the repository's gates runnable locally"
+msgstr "一个可照抄的已交付 F2 头文件、C++17 编译器、ETL 头文件，以及本地可运行的本仓库门禁"
+
+#: ../../source/guides/add-a-domain.rst:24 d2721ce533e840b598521f20a98a2531
+msgid "**After this page**"
+msgstr "**读完本页**"
+
+#: ../../source/guides/add-a-domain.rst:25 1193167da99a42e495a85a47ca2c3616
+msgid ""
+"a declared domain that conforms, and a list of the six surfaces the "
+"registry turns on"
+msgstr "一个自洽的已声明域，以及注册表会点亮的六个表面的清单"
+
+#: ../../source/guides/add-a-domain.rst:27 6811fd74601d4d6e8c61a6c8af2aae5f
+msgid "**Evidence**"
+msgstr "**证据**"
+
+#: ../../source/guides/add-a-domain.rst:28 63d3a2929ca647b8ae2fe2d39b9dbbfa
+msgid ""
+"``domain-list-derived``, ``f2-rule-decidable-from-c``, ``interface-split-"
+"is-declared``"
+msgstr ""
+"``domain-list-derived``、``f2-rule-decidable-from-c``、``interface-split-"
+"is-declared``"
+
+#: ../../source/guides/add-a-domain.rst:30 6802d0a7d0164653956bab87a251f642
+msgid "**Out of range**"
+msgstr "**超出范围**"
+
+#: ../../source/guides/add-a-domain.rst:31 9951dc977e9540ea9e15326a0821cba2
+msgid ""
+"calibration and thresholds; no accuracy claim; see "
+":doc:`../framework/fidelity`"
+msgstr "标定与阈值；不作精度声明；见 :doc:`../framework/fidelity`"
+
+#: ../../source/guides/add-a-domain.rst:35 7eba6c3e59604f43834993ebba808299
+msgid "The task"
+msgstr "任务"
+
+#: ../../source/guides/add-a-domain.rst:37 7a36b2d2c76d4581b342ed3fe52e15f4
+msgid ""
+"Thirteen edits, in five groups. Three of them are in the same file and "
+"one of them is a JSON ledger that a contributor reliably forgets, because"
+" nothing about a header suggests it exists."
+msgstr "十三处改动，分五组。其中三处在同一个文件里，还有一份 JSON 账本，贡献者一定会忘，因为头文件本身看不出它存在。"
+
+#: ../../source/guides/add-a-domain.rst:41 c6a87dd6d20a4351a44602ab3bb578d0
+msgid "The complete list"
+msgstr "完整清单"
+
+#: ../../source/guides/add-a-domain.rst:45 411724d5b0d2434999bdd069865147da
+msgid "#"
+msgstr "#"
+
+#: ../../source/guides/add-a-domain.rst:46 aa8b8e31c2a54d29a7b461f2a40e7352
+msgid "What you write"
+msgstr "你写什么"
+
+#: ../../source/guides/add-a-domain.rst:47 e7ca53ed46cd437c99d6efc61ea34ecb
+msgid "What notices it"
+msgstr "谁会发现它"
+
+#: ../../source/guides/add-a-domain.rst:48 ed5de5322ff4428293bc6d34fa58e733
+msgid "1"
+msgstr "1"
+
+#: ../../source/guides/add-a-domain.rst:49 52eaad2c0bb944d8a08f664085acddb4
+msgid ""
+"``include/xpert/examples/<domain>.hpp`` — enumerators, ``evaluate``, the "
+"seven decision-table members, ``manifest()``, ``make_uniform_model()``"
+msgstr "``include/xpert/examples/<domain>.hpp``——枚举、``evaluate``、七个决策表成员、``manifest()``、``make_uniform_model()``"
+
+#: ../../source/guides/add-a-domain.rst:51 9c28f1fc74f4487099abaed04ffdffcd
+msgid "your compiler, then ``check_rule_pack`` / ``check_bayes_pack``"
+msgstr "你的编译器，然后是 ``check_rule_pack`` 与 ``check_bayes_pack``"
+
+#: ../../source/guides/add-a-domain.rst:52 c04c434ad56248bdbb94142664018d8d
+msgid "2"
+msgstr "2"
+
+#: ../../source/guides/add-a-domain.rst:53 3583beea33da408486a66f99f35eda44
+msgid "``include/xpert/pack/domain_list.hpp`` — the ``#include`` block"
+msgstr "``include/xpert/pack/domain_list.hpp``——``#include`` 区块"
+
+#: ../../source/guides/add-a-domain.rst:54 d451f039e0de436caa64510226e7cba5
+msgid "the build, at the first use of the type name"
+msgstr "构建，在首次使用该类型名时"
+
+#: ../../source/guides/add-a-domain.rst:55 a690ab419b274d9280d0dc86ce0284fe
+msgid "3"
+msgstr "3"
+
+#: ../../source/guides/add-a-domain.rst:56 fb2e09b3c9cc4e07a77d2cb27b9df948
+msgid "the same file — one line appended to ``RulePackList``"
+msgstr "同一个文件——在 ``RulePackList`` 末尾加一行"
+
+#: ../../source/guides/add-a-domain.rst:57 96e547de3b5144ea8620d938909ec674
+msgid "``domain_gate.py`` U1, ``xpert_rule_shape``"
+msgstr "``domain_gate.py`` U1、``xpert_rule_shape``"
+
+#: ../../source/guides/add-a-domain.rst:58 12fe7b6e55a44fd7a71748ae2b3b538e
+msgid "4"
+msgstr "4"
+
+#: ../../source/guides/add-a-domain.rst:59 4091e7e28e9645668b46c7e3a2cdc340
+msgid "the same file — one line appended to ``BayesPackList``"
+msgstr "同一个文件——在 ``BayesPackList`` 末尾加一行"
+
+#: ../../source/guides/add-a-domain.rst:60 615cfe79da364864baed3cc82bb4afa5
+msgid "``domain_gate.py`` U2, ``xpert_bayes_uniform_export``"
+msgstr "``domain_gate.py`` U2、``xpert_bayes_uniform_export``"
+
+#: ../../source/guides/add-a-domain.rst:61 0f789e15d87c4028ae2276ca60ef5aff
+msgid "5"
+msgstr "5"
+
+#: ../../source/guides/add-a-domain.rst:62 649dba2929284342832989da6ee48314
+msgid "``test_package/test/unit/f2_batchN_test.cpp`` — the per-domain block"
+msgstr "``test_package/test/unit/f2_batchN_test.cpp``——该域的那一段"
+
+#: ../../source/guides/add-a-domain.rst:63 5928d9c7b5ce44ea86ff2d47654f25bb
+msgid "the tests job"
+msgstr "测试作业"
+
+#: ../../source/guides/add-a-domain.rst:64 4b0753d204cd45e6b2986ff99044d1cc
+msgid "6"
+msgstr "6"
+
+#: ../../source/guides/add-a-domain.rst:65 ac377d3743a34e969b1254f54dd12a18
+msgid "``test_package/test/unit/f2_abi_test.cpp`` — two hand-written id arrays"
+msgstr "``test_package/test/unit/f2_abi_test.cpp``——两个手写的 id 数组"
+
+#: ../../source/guides/add-a-domain.rst:66 187568d4b9a34f20be2c1233e86a4788
+msgid "the tests job, and only there: these arrays are not derived"
+msgstr "只由测试作业发现：这两个数组不是推导出来的"
+
+#: ../../source/guides/add-a-domain.rst:67 93d1a14458454bd79c69891c6639f448
+msgid "7"
+msgstr "7"
+
+#: ../../source/guides/add-a-domain.rst:68 843504257d484590a7f8df7269f0d57c
+msgid ""
+"``.github/project/claim-basis.json`` — three entries per pack: the "
+"``safety_class`` subject, the ``fidelity`` subject, and one per "
+"``claims[]`` value"
+msgstr ""
+"``.github/project/claim-basis.json``——每个包三条：``safety_class`` "
+"主体、``fidelity`` 主体，以及每个 ``claims[]`` 取值一条"
+
+#: ../../source/guides/add-a-domain.rst:71 8aab2a97c690428ea32b99d138a3cf11
+msgid "``claim_gate.py`` C7, which reds a manifest declaration with no ledger row"
+msgstr "``claim_gate.py`` C7，它会让没有账本行的 manifest 声明变红"
+
+#: ../../source/guides/add-a-domain.rst:72 d212b476ffba48609c223873e0ddef7c
+msgid "8–10"
+msgstr "8–10"
+
+#: ../../source/guides/add-a-domain.rst:73 a543669f2d964100bfa2deee812442f1
+msgid "``docs/sphinx/examples/<domain>.cxx`` and its ``.expected`` and ``.csv``"
+msgstr "``docs/sphinx/examples/<domain>.cxx`` 及其 ``.expected`` 与 ``.csv``"
+
+#: ../../source/guides/add-a-domain.rst:74 114c26858153461a81014f8583e45984
+msgid "``docsexamples_gate.py`` X2 and X7"
+msgstr "``docsexamples_gate.py`` X2 与 X7"
+
+#: ../../source/guides/add-a-domain.rst:75 2f9fbd5ac55b4f9fbc21acbe17ddae33
+msgid "11"
+msgstr "11"
+
+#: ../../source/guides/add-a-domain.rst:76 7c7b0ebe9e824ae9bd3f7bb60601df6a
+msgid "``docs/sphinx/source/examples/<domain>.rst`` — the ten canonical sections"
+msgstr "``docs/sphinx/source/examples/<domain>.rst``——十个规范小节"
+
+#: ../../source/guides/add-a-domain.rst:77 04d8a4e15ab943bc98d4fe1b75bce2ab
+msgid "``domain_page_gate.py`` R1–R6"
+msgstr "``domain_page_gate.py`` R1–R6"
+
+#: ../../source/guides/add-a-domain.rst:78 6c93664c587b4a3d93688855140a5824
+msgid "12"
+msgstr "12"
+
+#: ../../source/guides/add-a-domain.rst:79 4e5ce42ea9b74ff9aeb855d20726def1
+msgid "``docs/sphinx/source/index.rst`` — one toctree line"
+msgstr "``docs/sphinx/source/index.rst``——一行 toctree"
+
+#: ../../source/guides/add-a-domain.rst:80 86f9ca0a68664e6aad8ab8c4bc2b919c
+msgid "Sphinx, as a warning rather than an error"
+msgstr "Sphinx，以警告而非错误的形式"
+
+#: ../../source/guides/add-a-domain.rst:81 97f9b3b8abe246168eb6afa8cc5a97df
+msgid "13"
+msgstr "13"
+
+#: ../../source/guides/add-a-domain.rst:82 6852def989c9419cb661cb082ec2d50f
+msgid ""
+"``README.md`` and ``docs/sphinx/source/compliance/packs.rst`` — the "
+"counts and the fidelity row"
+msgstr "``README.md`` 与 ``docs/sphinx/source/compliance/packs.rst``——计数与保真度那一行"
+
+#: ../../source/guides/add-a-domain.rst:84 cc268ae8d9834a49bcda097af53906b5
+msgid "``domain_gate.py`` U3, which substitutes the counts from the registry"
+msgstr "``domain_gate.py`` U3，它把注册表里的计数代入"
+
+#: ../../source/guides/add-a-domain.rst:86 dd0c1edb7aab479c959c13722d4d0187
+msgid ""
+"Four more artefacts are generated, never hand-edited: "
+"``docs/sphinx/source/_data/compliance/`` (from "
+"``.github/project/docs/compliance.py``), the figure plus ``figures.json``"
+" (from ``docs/sphinx/examples/make_figures.py``), and the ``.po`` catalog"
+" (from ``sphinx-intl update``)."
+msgstr ""
+"另有三类产物是生成的，永不手改：``docs/sphinx/source/_data/compliance/`` 来自 "
+"``.github/project/docs/compliance.py``；图与 ``figures.json`` 来自 "
+"``docs/sphinx/examples/make_figures.py``；``.po`` 目录来自 ``sphinx-intl "
+"update``。"
+
+#: ../../source/guides/add-a-domain.rst:91 28bf0a0f5b3941358b44add69f9b8134
+msgid ""
+"Item 7 is the one to budget time for. Three entries per pack: the safety "
+"class, the fidelity, and one per ``claims[]`` value. Omit them and C7 "
+"reds with the exact manifest string it found no row for — a good error "
+"message arriving at the worst moment, after everything else is green."
+msgstr ""
+"第 7 项要留出时间。每个包三条：安全等级、保真度、以及每个 ``claims[]`` 取值一条。漏掉它们，C7 会变红并报出它找不到对应行的那个"
+" manifest 字符串——错误信息很好，只是来得最晚，等到别的都绿了才出现。"
+
+#: ../../source/guides/add-a-domain.rst:97 99bc557fd4914cfa87e951de31cc9090
+msgid "What you need"
+msgstr "你需要什么"
+
+#: ../../source/guides/add-a-domain.rst:103 dd63823e124f460b97feaccbe2eed006
+msgid "Header"
+msgstr "头文件"
+
+#: ../../source/guides/add-a-domain.rst:104 48372d88a3944de2852cdb03a8f4eaec
+msgid "What it is responsible for"
+msgstr "它负责什么"
+
+#: ../../source/guides/add-a-domain.rst:105 53be6d47875e42229793494b77488a93
+msgid "``xpert/pack/domain_list.hpp``"
+msgstr "``xpert/pack/domain_list.hpp``"
+
+#: ../../source/guides/add-a-domain.rst:106 1104ab41583749648da636ef56735fcf
+msgid ""
+"the two registers. Appending a type here is what makes the domain exist "
+"for every by-id lookup in the library"
+msgstr "两张清单。在这里追加一个类型，域才在库内每一个按 id 的查询里存在"
+
+#: ../../source/guides/add-a-domain.rst:108 bb8dcfecac094fc78be540e522f0aad4
+msgid "``xpert/pack/manifest.hpp``"
+msgstr "``xpert/pack/manifest.hpp``"
+
+#: ../../source/guides/add-a-domain.rst:109 1ca97c1b1db94dfc9e7a3edd90b025fe
+msgid ""
+"id, version, safety class, fidelity, validity, and four declaration "
+"spans. ``check_manifest_fields`` reads all of them"
+msgstr "id、版本、安全等级、保真度、有效性，以及四段声明区间。``check_manifest_fields`` 把它们全部读一遍"
+
+#: ../../source/guides/add-a-domain.rst:111 2cfc145a6fa14fa387598ed5d0b58ea9
+msgid "``xpert/pack/conformance.hpp``"
+msgstr "``xpert/pack/conformance.hpp``"
+
+#: ../../source/guides/add-a-domain.rst:112 763ee9f39ba0476f9ded7b3f14375245
+msgid ""
+"exhaustiveness, label reachability, and the conservative-answer rule. It "
+"runs only for ``Fidelity::Skeleton``"
+msgstr "穷尽性、标签可达性，以及保守答案规则。它只在 ``Fidelity::Skeleton`` 时运行"
+
+#: ../../source/guides/add-a-domain.rst:114 cea56a192f514e1c98176d0642cdbbc5
+msgid "``xpert/pack/uniform_model.hpp``"
+msgstr "``xpert/pack/uniform_model.hpp``"
+
+#: ../../source/guides/add-a-domain.rst:115 6ad3350484ae4f55a3e7c9520936e573
+msgid ""
+"the builder behind ``make_uniform_model``. Every attribute it emits "
+"starts at ``1.0f`` per cell, frozen at ``m0``, conservative index 0"
+msgstr "``make_uniform_model`` 背后的构建器。它产出的每个属性逐格从 ``1.0f`` 起算，``m0`` 冻结，保守索引为 0"
+
+#: ../../source/guides/add-a-domain.rst:117 bc8dc4b5be704d3494f01be7ec3d885b
+msgid "``xpert/examples/dryer.hpp``"
+msgstr "``xpert/examples/dryer.hpp``"
+
+#: ../../source/guides/add-a-domain.rst:118 59853cfe62fb4e52bc3be5e149b5c9ec
+msgid ""
+"the delivered pair this page measures beside the new one: a rule pack and"
+" a Bayesian pack in one header, three lines of registry away from "
+"addressable"
+msgstr "本页放在新包旁边对照的已交付一对：同一个头文件里的规则包与贝叶斯包，与「可寻址」之间隔三行注册表"
+
+#: ../../source/guides/add-a-domain.rst:122 402fa754cb2848ee8307ad341d2762a0
+msgid "A minimal program"
+msgstr "一个最小程序"
+
+#: ../../source/guides/add-a-domain.rst:124 7d122282e526498db1e4dc7e884dcebb
+msgid ""
+"The pack below is complete and unregistered on purpose — a domain added "
+"to the registry to teach would be counted as a delivered domain by "
+"``domain-list-derived``. The six questions are asked of it, and of a "
+"delivered pack, through library entry points only:"
+msgstr ""
+"下面这个包是完整且故意未注册的——为了让教学而进注册表的域，会被 ``domain-list-derived`` "
+"算作已交付域。六个问题只通过库入口，分别问它和一个已交付的包："
+
+#: ../../source/guides/add-a-domain.rst:129 8f2390aae1b0494e80532cda77b75763
+msgid "docs/sphinx/examples/add_domain.cxx — six surfaces, two packs"
+msgstr "docs/sphinx/examples/add_domain.cxx — 六个表面，两个包"
+
+#: ../../source/guides/add-a-domain.rst:137 e8bc4e78a4174abcaf38de456223a41b
+msgid "It prints:"
+msgstr "它打印："
+
+#: ../../source/guides/add-a-domain.rst:139 6a2827a43b77428ba0d646886592a699
+msgid ""
+"docs/sphinx/examples/add_domain.expected — the same six questions, two "
+"packs"
+msgstr "docs/sphinx/examples/add_domain.expected — 同样六个问题，两个包"
+
+#: ../../source/guides/add-a-domain.rst:143 c6a02bc164ab4bc98701b457b1deb871
+msgid ""
+"Read the ``declared`` row against the ``registered`` one. Two surfaces "
+"are true before any registry edit; four are false, for one reason — the "
+"id is in no list. That is the difference between a header that compiles "
+"and a domain the library can address."
+msgstr ""
+"把 ``declared`` 行与 ``registered`` 行对着读。任何注册表改动之前已有两个表面为真；四个为假，原因只有一个——id "
+"不在任何清单里。这就是「能编译的头文件」与「库能寻址的域」之间的差别。"
+
+#: ../../source/guides/add-a-domain.rst:149 25c2d2fee2fd432f83d69c0ef980095e
+msgid "Where the numbers come from"
+msgstr "这些数字从哪来"
+
+#: ../../source/guides/add-a-domain.rst:151 aeba17d920fb47de8840bab64e4988f0
+msgid ""
+"Six is the number of surfaces because there are two dispatch paths and "
+"two lookups over two registers. ``conform`` and ``infer`` are the "
+"compile-time side; ``registry`` and ``rule-abi`` both mean \"the id "
+"resolves\", once as a ``std::optional<PackManifest>`` and once as a "
+"``uint32_t`` shape; and the last two do the same for the "
+"``<domain>_bayes`` id. Splitting them is not padding: item 4 of the "
+"checklist turns on the last two and nothing else, and a contributor who "
+"appends to ``RulePackList`` alone sees exactly half a green row."
+msgstr ""
+"表面数是六，因为存在两条分派路径和两次跨两张清单的查询。``conform`` 与 ``infer`` 是编译期一侧；``registry`` 与"
+" ``rule-abi`` 都表示「id 能解析」，一次返回 ``std::optional<PackManifest>``，一次返回 "
+"``uint32_t`` 形状；最后两个对 ``<domain>_bayes`` 这个 id 做同样的事。拆开不是凑数：清单第 4 "
+"项只点亮最后两个，只往 ``RulePackList`` 追加的贡献者看到的正好是半行绿。"
+
+#: ../../source/guides/add-a-domain.rst:159 d7a0ed772298402886218d3303638348
+msgid ""
+"The ``_bayes`` suffix is load-bearing. ``domain_gate.py`` derives a "
+"domain by stripping ``_rule`` or ``_bayes``, ``claim_gate.py`` C7 groups "
+"claims by the pack id, and ``docs/compliance.py`` writes one mirror file "
+"per id — so an id without the suffix becomes a domain of its own in the "
+"count, and the README's number of delivered domains moves by one with no "
+"pack added."
+msgstr ""
+"``_bayes`` 后缀是承重的。``domain_gate.py`` 去掉 ``_rule`` 或 ``_bayes`` "
+"得到域名，``claim_gate.py`` C7 按 pack id 归组 claim，``docs/compliance.py`` 每个 id"
+" 写一份镜像——所以不带后缀的 id 在计数里会变成另一个域，README 的已交付域数量会凭空加一。"
+
+#: ../../source/guides/add-a-domain.rst:165 bff0aaa2922f4f228e104220192874e6
+msgid ""
+"Three values are not numbers and are read from the manifest rather than "
+"restated: the safety class, the fidelity and the validity. All nine F2 "
+"domains declare ``ClassA`` / ``Skeleton`` / ``Unverified``, and "
+"``claim_gate.py`` C8 renders the class as ``Declared`` because no board "
+"has measured one — so a new pack's ledger entry is level 1, not a copy of"
+" a neighbour's level 2."
+msgstr ""
+"有三个值不是数字，且读自 manifest 而非复述：安全等级、保真度、有效性。九个 F2 域都声明 ``ClassA`` / "
+"``Skeleton`` / ``Unverified``，而 ``claim_gate.py`` C8 把等级渲染为 "
+"``Declared``，因为没有板子测过——所以新包的账本条目是 level 1，不是抄邻居的 level 2。"
+
+#: ../../source/guides/add-a-domain.rst:172 0cae4297af6246e69fd2c930347546e3
+msgid "How it goes wrong"
+msgstr "它会怎么出错"
+
+#: ../../source/guides/add-a-domain.rst:178 ad2b4f7b7b7e45c0bb7a88bc8ce3bf16
+msgid "Symptom"
+msgstr "症状"
+
+#: ../../source/guides/add-a-domain.rst:179 0b3f39b845c14800a3bfac684d359638
+msgid "Cause"
+msgstr "原因"
+
+#: ../../source/guides/add-a-domain.rst:180 49b304e60e36460d9fdf22ee1913b2f2
+msgid "Check"
+msgstr "检查"
+
+#: ../../source/guides/add-a-domain.rst:181 503c74aad0af412a97f1b8f25faf4f53
+msgid ""
+"the header compiles, the tests pass, and ``domain_gate.py`` reds on a "
+"count"
+msgstr "头文件编译通过、测试通过，而 ``domain_gate.py`` 在一个计数上变红"
+
+#: ../../source/guides/add-a-domain.rst:183 e351a0ec96c4454aaefb2979399e3a29
+msgid ""
+"the compliance mirror is generated from ``PackManifest`` and was not re-"
+"run, so ``_data/compliance/packs/`` describes fewer packs than "
+"``domain_list.hpp`` registers. U2 checks that direction precisely because"
+" ``domain_list.hpp`` is not a pinned source and D3 cannot see it"
+msgstr ""
+"符合性镜像是从 ``PackManifest`` 生成的，而没有重跑，于是 ``_data/compliance/packs/`` 描述的包比 "
+"``domain_list.hpp`` 注册的少。U2 检查的正是这个方向，因为 ``domain_list.hpp`` 不是被钉住的源文件、D3"
+" 看不见它"
+
+#: ../../source/guides/add-a-domain.rst:187 3cec0508785847cd93b886e62327606d
+msgid ""
+"run ``python3 .github/project/docs/compliance.py``, then "
+"``domain_gate.py``. U2 names the pack type with no mirror file"
+msgstr ""
+"先跑 ``python3 .github/project/docs/compliance.py``，再跑 "
+"``domain_gate.py``。U2 会点名那个没有镜像文件的包类型"
+
+#: ../../source/guides/add-a-domain.rst:189 9678f289e1264bd786d46f7d5fdaa48b
+msgid "every gate is green and the new page's build raises"
+msgstr "所有门禁都是绿的，而新页面的构建抛异常"
+
+#: ../../source/guides/add-a-domain.rst:190 1da1696dd4754fbaabc5b4c26b8654c2
+msgid ""
+"the page carries ``.. domain-prior::`` for a Bayesian pack whose entry is"
+" absent from ``priors.json``; the extension raises rather than degrading"
+msgstr "页面为某个贝叶斯包写了 ``.. domain-prior::``，而它在 ``priors.json`` 里没有条目；扩展会抛异常而不是降级"
+
+#: ../../source/guides/add-a-domain.rst:192 c25f85bf2a2b46a69d833dd4c1a37240
+msgid ""
+"``grep <domain>_bayes docs/sphinx/source/_data/compliance/priors.json``. "
+"The entry is written by the same generator, so a missing one means the "
+"generator ran before the pack existed"
+msgstr ""
+"``grep <domain>_bayes "
+"docs/sphinx/source/_data/compliance/priors.json``。条目由同一个生成器写出，缺失就说明生成器在包出现之前跑过"
+
+#: ../../source/guides/add-a-domain.rst:195 bbbb9aa756464e7283590ff46911b880
+msgid "the tests pass in your branch and ``claim_gate.py`` reds in CI"
+msgstr "你的分支里测试全过，而 ``claim_gate.py`` 在 CI 变红"
+
+#: ../../source/guides/add-a-domain.rst:196 7d65bc532d5543f4b968546ae8fc4c52
+msgid ""
+"a manifest ``claims[]`` value, or the ``safety_class`` / ``fidelity`` "
+"field, with no row in ``claim-basis.json``. C7 is the only rule that "
+"reads the two files together"
+msgstr ""
+"某个 manifest ``claims[]`` 取值，或 ``safety_class`` / ``fidelity`` 字段，在 "
+"``claim-basis.json`` 里没有对应行。C7 是唯一把这两个文件放在一起读的规则"
+
+#: ../../source/guides/add-a-domain.rst:199 bdc7fd58efd848b48a09c237f3f7f213
+msgid ""
+"run ``claim_gate.py --check``. It prints the pack id and the exact "
+"declaration string it could not find a subject for"
+msgstr "跑 ``claim_gate.py --check``。它会打印包 id，以及它找不到主体的那个声明字符串原文"
+
+#: ../../source/guides/add-a-domain.rst:201 7ef7c07606114e42ab9e197caa4cfad1
+msgid "``xpert_rule_decide(\"<domain>_rule\", …)`` answers ``XPERT_ERR_RANGE``"
+msgstr "``xpert_rule_decide(\"<domain>_rule\", …)`` 返回 ``XPERT_ERR_RANGE``"
+
+#: ../../source/guides/add-a-domain.rst:202 acbe712cdb1a408393ef2534374e4ca4
+msgid ""
+"the pack declares ``evaluate`` but not the four members the dispatch "
+"probes — ``input_dim_sizes``, ``input_case``, ``output_label``, "
+"``input_case_count``. Note that ``is_rule_pack_v`` is true either way: it"
+" asks about five member *type names* and nothing about behaviour"
+msgstr ""
+"包声明了 "
+"``evaluate``，却没有分派探测的那四个成员——``input_dim_sizes``、``input_case``、``output_label``、``input_case_count``。注意"
+" ``is_rule_pack_v`` 两种情况都为真：它只问五个成员类型名，不问行为"
+
+#: ../../source/guides/add-a-domain.rst:206 3ffba4f48298400f9f1ab71e48318336
+msgid ""
+"call ``xpert_rule_shape`` first. If it refuses, the probe did not find "
+"the four members, and no index you pass will be interpreted"
+msgstr "先调 ``xpert_rule_shape``。它若拒绝，说明探测没找到那四个成员，你传什么下标都不会被解释"
+
+#: ../../source/guides/add-a-domain.rst:210 ccb888f62fab4fc09fbbc8684065cd2b
+msgid "Evidence"
+msgstr "证据"
+
+#: ../../source/guides/add-a-domain.rst:212 33e2518bd79f4957953865a0ae427e74
+msgid ""
+"Three claim ids cover part of this page. ``domain-list-derived`` covers "
+"the statement that the counts come from the registry and that every prose"
+" surface is reconciled with it — that is U1–U3, and it is why items 3, 4 "
+"and 13 are one mechanical chain rather than three manual edits. ``f2"
+"-rule-decidable-from-c`` covers the by-id dispatch this program calls for"
+" the delivered pack. ``interface-split-is-declared`` covers the split the"
+" page relies on: a rule pack is driven by an engine and a Bayesian pack "
+"is a schema read by free functions, so \"both halves\" is two artefacts "
+"in one header, not one object with two modes."
+msgstr ""
+"三个 claim id 覆盖本页的一部分。``domain-list-derived`` 覆盖「计数来自注册表、每处散文表述都与它核对」这句——即"
+" U1–U3，也正是第 3、4、13 项构成一条机械链而不是三次手改的原因。``f2-rule-decidable-from-c`` "
+"覆盖本程序对已交付包调用的按 id 分派。``interface-split-is-declared`` "
+"覆盖本页依赖的拆分：规则包由引擎驱动，贝叶斯包是由自由函数读取的 schema，所以「两半」是同一头文件里的两件产物，不是一个对象带两种模式。"
+
+#: ../../source/guides/add-a-domain.rst:221 ec224b01decf4c67b35421cf31bd5eae
+msgid ""
+"No claim id covers the checklist itself, the six-surface count, or the "
+"requirement that each pack carry a ledger row — that last one is a rule "
+"in ``claim_gate.py`` (C7) and a paragraph here, and the rule is the "
+"enforceable half. This page does not claim that a domain which passes all"
+" thirteen items decides correctly: every generated artefact proves "
+"agreement with a declaration, and the declaration is what a human signed."
+" It also does not claim that the unregistered pack above is a domain — it"
+" appears in no list, no manifest mirror and no count."
+msgstr ""
+"清单本身、六个表面的计数、以及「每个包都要有账本行」这一要求，都没有 claim id 覆盖——最后一条是 ``claim_gate.py`` "
+"的一条规则（C7）加本页一段话，可执行的只有规则那一半。本页不声称通过全部十三项的域就判断正确：每一件生成产物证明的都是与声明一致，而声明是人签的。它也不声称上面那个未注册的包是一个域——它不出现在任何清单、任何"
+" manifest 镜像、任何计数里。"
+
+#: ../../source/guides/add-a-domain.rst:230 4ae02879beb0420b90e97a254bc430d0
+msgid "Figure"
+msgstr "图"
+
+#: ../../source/guides/add-a-domain.rst:237 ddda4b2838644905a21b5557fe9f85e0
+msgid ""
+"six surfaces against two packs, coloured by whether the surface is "
+"satisfied"
+msgstr "六个表面对两个包，按表面是否满足着色"
+
+#: ../../source/guides/add-a-domain.rst:237 d9e207cad739429fa3bc7d148a110dfa
+msgid ""
+"The same twelve cells the program prints. The bottom row is the pack this"
+" page declares and never registers; the top row is a delivered one. The "
+"four yellow cells are exactly items 3, 4 and the two ``.hpp``-adjacent "
+"ones — appending two lines to ``domain_list.hpp`` turns all four, and "
+"nothing else does. It does not show a decision, a probability or a test "
+"result. A ``yes`` in the ``conform`` column means the declaration is "
+"self-consistent, which is what ``check_rule_pack`` measures and all that "
+"it measures."
+msgstr ""
+"就是程序打印的那十二个格。下面一行是本页声明却从不注册的包，上面一行是已交付的包。四个黄格正是第 3、4 项与紧邻头文件的那两项——往 "
+"``domain_list.hpp`` 追加两行会让四个一起变绿，别的都做不到。它不展示决策、概率或测试结果。``conform`` "
+"列里的「是」只表示声明自洽，这正是 ``check_rule_pack`` 所测，也是它测的全部。"
+
+#: ../../source/guides/add-a-domain.rst:245 6ef4d88388d743d6a4c9a3a0300c0e96
+msgid ""
+"docs/sphinx/examples/add_domain.csv — six surfaces, two packs, one answer"
+" each"
+msgstr "docs/sphinx/examples/add_domain.csv — 六个表面、两个包，各一个答案"
+

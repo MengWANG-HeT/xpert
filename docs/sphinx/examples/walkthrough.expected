@@ -1,0 +1,15 @@
+walkthrough: one dishwasher load, ware=steel soil=heavy
+step 1  observation  2 field(s) named: ware=steel soil=heavy
+step 2  case count   20 case(s) = 5 x 4
+step 3  rule path    xpert_rule_shape -> XPERT_OK dims=2 [0]=5 [1]=4
+        {3,2} is case 13 because dimension 0 varies fastest
+        xpert_rule_decide("dishwasher_rule", {3,2}) -> intensive70
+step 4  conformance  0 failure(s), 0 skipped, fidelity=Skeleton
+step 5  prior        target=program, 4 categories: glass40=0.25 eco50=0.25 normal65=0.25 intensive70=0.25
+        this load before any feedback -> glass40
+step 6  one feedback selecting intensive70 -> XPERT_OK
+        this load after the feedback -> intensive70
+        0 of the other 19 cell(s) moved to intensive70
+        cells still on the first declared programme: 19 of 20
+step 7  both engines 1 pack(s) declare parse (washing_machine); of those, 0 register a Bayes pack
+        is_rule_pack_v<DishwasherRulePack> = 1, and the engine still cannot drive it

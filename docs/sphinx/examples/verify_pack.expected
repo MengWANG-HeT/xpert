@@ -1,0 +1,24 @@
+verify_pack: 10 rule pack(s), 9 bayes pack(s)
+             table = the decision-table section of the report actually ran
+rule  washing_machine    fidelity=Frozen   failures=0 skipped=0 table=0 c-abi=0
+rule  dryer_rule         fidelity=Skeleton failures=0 skipped=0 table=1 c-abi=1
+rule  dishwasher_rule    fidelity=Skeleton failures=0 skipped=0 table=1 c-abi=1
+rule  refrigerator_rule  fidelity=Skeleton failures=0 skipped=0 table=1 c-abi=1
+rule  hvac_mode_rule     fidelity=Skeleton failures=0 skipped=0 table=1 c-abi=1
+rule  water_heater_rule  fidelity=Skeleton failures=0 skipped=0 table=1 c-abi=1
+rule  irrigation_rule    fidelity=Skeleton failures=0 skipped=0 table=1 c-abi=1
+rule  ev_charging_rule   fidelity=Skeleton failures=0 skipped=0 table=1 c-abi=1
+rule  maintenance_rule   fidelity=Skeleton failures=0 skipped=0 table=1 c-abi=1
+rule  triage_rule        fidelity=Skeleton failures=0 skipped=0 table=1 c-abi=1
+bayes dryer_bayes        failures=0 skipped=0
+bayes dishwasher_bayes   failures=0 skipped=0
+bayes refrigerator_bayes failures=0 skipped=0
+bayes hvac_mode_bayes    failures=0 skipped=0
+bayes water_heater_bayes failures=0 skipped=0
+bayes irrigation_bayes   failures=0 skipped=0
+bayes ev_charging_bayes  failures=0 skipped=0
+bayes maintenance_bayes  failures=0 skipped=0
+bayes triage_bayes       failures=0 skipped=0
+kat   rule vectors=256 first_differing=0
+      the vectors are the ones test_package/qemu and test_package/renode compile
+summary 10 of 10 conform, 9 of 10 had their table enumerated
