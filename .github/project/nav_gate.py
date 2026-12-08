@@ -183,9 +183,19 @@ def _prose(line: str) -> str:
     return _ROLE.sub(" ", _LITERAL.sub(" ", line))
 
 
+README = "README.md"
+
+
 def n2_jargon(root: pathlib.Path) -> list[str]:
     findings = []
-    for page in sorted((root / SOURCE).rglob("*.rst")):
+    # README.md is the first page a reader meets and no toctree lists it, so a rule that
+    # walked only `source/*.rst` would leave the one surface a stranger reads first
+    # ungoverned. Its sentences are pinned by domain.json, which is why it needs the same
+    # vocabulary rule as the site rather than a separate one.
+    pages = list(sorted((root / SOURCE).rglob("*.rst")))
+    if (root / README).is_file():
+        pages.append(root / README)
+    for page in pages:
         rel = page.relative_to(root).as_posix()
         if rel in JARGON_EXEMPT:
             continue
@@ -438,6 +448,13 @@ def selftest() -> int:
     cases.append(("N4 a domain page with no program fails", lambda: _verdict(_site(pathlib.Path(tempfile.mkdtemp()), domain_program=False), "shows no program")))
     cases.append(("N5 a two-page Bayesian chapter fails", lambda: _verdict(_site(pathlib.Path(tempfile.mkdtemp()), bayes_pages=2), "N5")))
     cases.append(("N5 a stub Bayesian chapter fails", lambda: _verdict(_site(pathlib.Path(tempfile.mkdtemp()), bayes_words=200), "under 2500")))
+
+    def readme_jargon():
+        root = _site(pathlib.Path(tempfile.mkdtemp()))
+        _write(root, "README.md", "# Title\n\nThe flagship domain is the one we built.\n")
+        return _verdict(root, "README.md")
+
+    cases.append(("N2 jargon in the README fails, because no toctree lists it", readme_jargon))
 
     def orphan():
         root = pathlib.Path(tempfile.mkdtemp())
