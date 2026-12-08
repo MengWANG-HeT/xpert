@@ -21,7 +21,7 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:2 b461c1fd1b1641ba9e6d5db6b4eed0b2
 msgid "The claim ledger"
-msgstr ""
+msgstr "claim 账本"
 
 #: ../../source/evidence/usage.rst:4 35971cb02deb40ef94ed0a207c7e1a20
 msgid ""
@@ -30,34 +30,36 @@ msgid ""
 "that any claim is true: every cell below is a field of ``.github/project"
 "/claim-basis.json``, the only place a level is written."
 msgstr ""
+"本页回答一条关于 xpert 的 claim 住在哪里、它记录在哪个级别、以及哪道门禁会察觉它改变。它不论证任何 claim 为真：下面每一格都是 "
+"``.github/project/claim-basis.json`` 的一个字段，那是级别唯一被写下的地方。"
 
 #: ../../source/evidence/usage.rst:10 37e39e1979514c0480f5e587ae06a2b7
 msgid "The five levels"
-msgstr ""
+msgstr "五个级别"
 
 #: ../../source/evidence/usage.rst:12 8ad53c0c79ae44a09776b57f3b5af71c
 msgid ""
 "The scale is ordered by what has actually executed. A level describes the"
 " run behind a claim, not whether the answer is right."
-msgstr ""
+msgstr "这把尺子按实际执行过什么来排序。级别描述的是 claim 背后那次运行，而不是答案对不对。"
 
 #: ../../source/evidence/usage.rst:15 63d717af88da45338a332a1710a6742c
 msgid "The scale, as the file defines it"
-msgstr ""
+msgstr "这把尺子，如文件所定义"
 
 #: ../../source/evidence/usage.rst:19 ../../source/evidence/usage.rst:75
 #: ../../source/evidence/usage.rst:166 30b2ab04118f458da3cef70b1c0d376a
 #: 929722c63f5e46e48e204975979544de e72f1c19bfa547a087ba5be6f8342f73
 msgid "Level"
-msgstr ""
+msgstr "级别"
 
 #: ../../source/evidence/usage.rst:20 2691046652134b679b55e3c57f57f5a1
 msgid "What it means"
-msgstr ""
+msgstr "它的含义"
 
 #: ../../source/evidence/usage.rst:21 a31b01f08f404550aa54451ae1bae25c
 msgid "What has to exist"
-msgstr ""
+msgstr "必须存在什么"
 
 #: ../../source/evidence/usage.rst:22 ../../source/evidence/usage.rst:126
 #: ../../source/evidence/usage.rst:149 ../../source/evidence/usage.rst:174
@@ -68,13 +70,13 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:23 07dbdf1e2fd14c37b7be43ce8f368bfb
 msgid "designed: stated intent, nothing has executed"
-msgstr ""
+msgstr "设计级：只是声明的意图，没有任何东西执行过"
 
 #: ../../source/evidence/usage.rst:24 57fe025462e34901ab8b4360ee9f2a9c
 msgid ""
 "a sentence and a gate that would red if the intent changed "
 "(``claim_gate.py:20``)"
-msgstr ""
+msgstr "一句话，以及一道在意图改变时会变红的门禁 （``claim_gate.py:20``）"
 
 #: ../../source/evidence/usage.rst:26 ../../source/evidence/usage.rst:80
 #: ../../source/evidence/usage.rst:91 ../../source/evidence/usage.rst:97
@@ -95,13 +97,13 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:27 06005d565a324f328ad59b79f58bbfd6
 msgid "host reproducible: runs on a development host under an automated step"
-msgstr ""
+msgstr "宿主可复现：在开发宿主上、由一个自动化步骤运行"
 
 #: ../../source/evidence/usage.rst:28 8afb3f7ac4c34c93bab4d96690a11fa9
 msgid ""
 "an automated host step that fails when the claim drifts "
 "(``claim_gate.py:27``)"
-msgstr ""
+msgstr "一个自动化的宿主步骤，在 claim 漂移时失败 （``claim_gate.py:27``）"
 
 #: ../../source/evidence/usage.rst:30 ../../source/evidence/usage.rst:86
 #: 0d86062a937c4887b608d2fbc83298f3 4ff3d82a3f4d45dca59097b80273f6ea
@@ -112,13 +114,13 @@ msgstr ""
 msgid ""
 "simulator or target build: QEMU or Renode, or cross-compiled for the "
 "target"
-msgstr ""
+msgstr "模拟器或目标构建：QEMU 或 Renode，或为目标交叉编译"
 
 #: ../../source/evidence/usage.rst:33 f23a2a2e40ee47f5a12ec949095b11f0
 msgid ""
 "a named board and a heavy check already registered in ``toolchains.json``"
 " (``claim_gate.py:15``)"
-msgstr ""
+msgstr "一块具名板子，以及一项已经登记在 ``toolchains.json`` 里的重型检查 （``claim_gate.py:15``）"
 
 #: ../../source/evidence/usage.rst:35 034f81e9127b4a7c897782a4c452f13f
 msgid "4"
@@ -126,11 +128,11 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:36 f83d88c048524ef48fc60430ca1afd62
 msgid "runs on silicon: flashed and executed on a board"
-msgstr ""
+msgstr "在硅片上运行：烧进板子并执行"
 
 #: ../../source/evidence/usage.rst:37 956ac44b7b374100b12dff5e8b0a3e14
 msgid "the same, with an instrument of kind ``hardware`` (``claim_gate.py:15``)"
-msgstr ""
+msgstr "同上，但带一个 ``hardware`` 类型的仪器 （``claim_gate.py:15``）"
 
 #: ../../source/evidence/usage.rst:38 46da221595ae48e1851de8ad9c8913e3
 msgid "5"
@@ -138,17 +140,17 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:39 ea7c489129c24d27b7d1a3f78fe6e7bf
 msgid "measured on silicon: instrumented quantities recorded on a board"
-msgstr ""
+msgstr "在硅片上测量：在板子上记录仪器测量到的量"
 
 #: ../../source/evidence/usage.rst:40 de316d5d85b44427aa374b5e100d29e0
 msgid ""
 "the same, and the claim's own text may carry performance vocabulary "
 "(``claim_gate.py:18``)"
-msgstr ""
+msgstr "同上，且该 claim 自己的文字可以携带性能词汇 （``claim_gate.py:18``）"
 
 #: ../../source/evidence/usage.rst:44 284ea38a87a540f39a1bcd93549dbd99
 msgid "Where every field comes from"
-msgstr ""
+msgstr "每个字段从哪来"
 
 #: ../../source/evidence/usage.rst:46 2713fd7c70f94514b407a79147c92b56
 msgid ""
@@ -157,6 +159,8 @@ msgid ""
 "``artifact``. The page prints the level rather than paraphrasing it, but "
 "nothing compares this copy with the file, which is the weakest link here."
 msgstr ""
+"各列对应文件里的字段：``id``、原样照抄的 ``text``、``level``、缩写成文件加规则号的 ``gate``，以及 ``test``"
+" 或 ``artifact``。本页打印级别而不是改写它，但没有任何东西把这处副本与文件对比，这是这里最弱的一环。"
 
 #: ../../source/evidence/usage.rst:51 84c0a22c23a04d108455ac84d70ca947
 msgid ""
@@ -165,6 +169,8 @@ msgid ""
 "proves that a named test still exists and still contains its anchor "
 "(``claim_gate.py:27``)."
 msgstr ""
+"测试钉子是一个名字，而不是一个行号：测试文件在引用可以指向的文件集之外，所以名字就是指针，而 C6 证明一个具名测试仍然存在、且仍然包含它的锚点 "
+"（``claim_gate.py:27``）。"
 
 #: ../../source/evidence/usage.rst:55 bdfd57c4a4d242e9bb6dd4ec6192d412
 msgid ""
@@ -173,6 +179,8 @@ msgid ""
 "(``claim_gate.py:22``); ``why`` explains that level and no higher, "
 "nothing checks it, and it is what a reviewer should read first."
 msgstr ""
+"有两个字段不是表格行。``commit`` 是 claim 得以成立的那个修订，门禁要求它是 HEAD 的祖先 "
+"（``claim_gate.py:22``）；``why`` 解释的是为什么是这个级别、不能更高，没有任何东西检查它，而它正是评审者应当最先读的。"
 
 #: ../../source/evidence/usage.rst:60 7c0c8fedb1904abfb431a0c8b9304c19
 msgid ""
@@ -182,30 +190,32 @@ msgid ""
 "ceilings and orderings are not listed one by one; the family table "
 "describes their mechanism and each domain page cites its own."
 msgstr ""
+"两条规则挑选这些行：所有 ``subject`` 不指名任何包的 claim，以及各领域 claim "
+"中那些陈述某领域角色或范围、而非某个输入必须产出的取值的 claim。逐领域的上限与排序不逐条列出；家族表描述它们的机制，各领域页各自引用自己的。"
 
 #: ../../source/evidence/usage.rst:67 7d7296cff6e840a29ecaf75110eff0ae
 msgid "The claims the whole site leans on"
-msgstr ""
+msgstr "整个站点倚靠的那些 claim"
 
 #: ../../source/evidence/usage.rst:69 01a5063981884dd3b280ac252aac7e62
 msgid "Statements about the library, and the per-domain role and scope statements"
-msgstr ""
+msgstr "关于本库的陈述，以及各领域的角色与范围陈述"
 
 #: ../../source/evidence/usage.rst:73 9ce363cd3bfe46e2b4ccc9a842ae4c96
 msgid "Claim id"
-msgstr ""
+msgstr "claim id"
 
 #: ../../source/evidence/usage.rst:74 79aaed1919724a638c67246ef95a934e
 msgid "What it says"
-msgstr ""
+msgstr "它说的是什么"
 
 #: ../../source/evidence/usage.rst:76 d6b818bcfba0456bb60daf20d2ed7e1a
 msgid "Gate"
-msgstr ""
+msgstr "门禁"
 
 #: ../../source/evidence/usage.rst:77 697f9cb8f89c447b98760db2ac813bab
 msgid "Evidence"
-msgstr ""
+msgstr "证据"
 
 #: ../../source/evidence/usage.rst:78 c8ef47a2a5ed478daa12d24bc0f222a4
 msgid "``rule-parity-5000``"
@@ -213,7 +223,7 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:79 80b783314b69473885f8a1ec58556f7a
 msgid "rule pack parity holds over 5000 committed cases with 0 mismatches"
-msgstr ""
+msgstr "规则包对等性在 5000 条已提交用例上成立，0 处不符"
 
 #: ../../source/evidence/usage.rst:81 8a5775e75cff4210a72dd96d115fc836
 msgid "``docsurface_gate.py:11`` D3"
@@ -223,7 +233,7 @@ msgstr ""
 msgid ""
 "``WashingRuleParity.SampleCsvMatchesPythonOracle`` over the committed "
 "corpus"
-msgstr ""
+msgstr "``WashingRuleParity.SampleCsvMatchesPythonOracle`` 在已提交语料上的结果"
 
 #: ../../source/evidence/usage.rst:84 a059aeb20e8346e59b092cc94b82d2c2
 msgid "``bayes-golden-kat``"
@@ -231,7 +241,7 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:85 78e48dafe29d449f95c2f743b4b5d4fd
 msgid "the Bayesian engine reproduces the golden KAT values"
-msgstr ""
+msgstr "贝叶斯引擎复现黄金 KAT 取值"
 
 #: ../../source/evidence/usage.rst:87 16545d8d5f9943ac829c892c0e3a84e0
 msgid "``ci_policy_gate.py:7`` Y1, Y2"
@@ -239,7 +249,7 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:88 0503f380e96841f1bed4188e7d844bb4
 msgid "the artifact directory ``test_package/resources/kat/bayes_kat/``"
-msgstr ""
+msgstr "产物目录 ``test_package/resources/kat/bayes_kat/``"
 
 #: ../../source/evidence/usage.rst:89 e197149978e64de99b20aa80a885604c
 msgid "``bounded-containers-refuse``"
@@ -247,7 +257,7 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:90 b8a22f3239cf41ee96e3c24d3bfdb637
 msgid "every fixed-capacity container refuses an overflow instead of overwriting"
-msgstr ""
+msgstr "每个定容容器都拒绝溢出，而不是覆盖"
 
 #: ../../source/evidence/usage.rst:92 5e525b561d174c9e9d6c4e0b43c423b1
 msgid "``bounds_gate.py:29`` B1–B7"
@@ -265,7 +275,7 @@ msgstr ""
 msgid ""
 "the rule engine allocates nothing and decides identically for identical "
 "input"
-msgstr ""
+msgstr "规则引擎不分配，且对相同输入给出相同的判定"
 
 #: ../../source/evidence/usage.rst:98 5ca5239aab5e4922b2564e8f4c173b0c
 msgid "``heap_gate.py:9`` H1–H5"
@@ -273,7 +283,7 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:99 26b7341f08354a1d8b48cc368b852c31
 msgid "the artifact ``.github/project/probes/rule_zero_heap.cpp``"
-msgstr ""
+msgstr "产物 ``.github/project/probes/rule_zero_heap.cpp``"
 
 #: ../../source/evidence/usage.rst:100 591a2c71c1be4b209c85440ee22c83ba
 msgid "``bench-failure-is-red``"
@@ -281,7 +291,7 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:101 47af011fc0f445ed9a5ac308e74c7aef
 msgid "a failed benchmark case fails the run and publishes no measurement"
-msgstr ""
+msgstr "一个失败的基准用例会让整次运行失败，且不发布任何测量"
 
 #: ../../source/evidence/usage.rst:103 23410c0fafb349f19d8604c5b25ddf05
 msgid "``bench_gate.py:10`` B1–B4"
@@ -289,7 +299,7 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:104 d48b9185e4504afa9c311326a1dab109
 msgid "the gate, which compiles and runs the core"
-msgstr ""
+msgstr "门禁本身，它编译并运行核心"
 
 #: ../../source/evidence/usage.rst:105 fae6d9ac03b24ac3ab651630fe666d14
 msgid "``interface-split-is-declared``"
@@ -299,7 +309,7 @@ msgstr ""
 msgid ""
 "the two engines do not share one ExpertSystem implementation, and the "
 "split is declared"
-msgstr ""
+msgstr "两个引擎不共享同一个 ExpertSystem 实现，而且这一拆分是被声明出来的"
 
 #: ../../source/evidence/usage.rst:109 fdca107fb9b0448dbdf9859a08b29319
 msgid "``interface_gate.py:12`` V1–V5"
@@ -317,7 +327,7 @@ msgstr ""
 msgid ""
 "the delivered domain count is derived from the registered packs, not "
 "written by hand"
-msgstr ""
+msgstr "交付的领域数由已注册的包推导而来，不是手写的"
 
 #: ../../source/evidence/usage.rst:115 6294fc403bdf4ffa99a9af4769449f8e
 msgid "``domain_gate.py:13`` U1–U3"
@@ -325,7 +335,7 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:116 fb837f46b8f04737a05da009288c1f17
 msgid "the gate, which reconciles every surface with one source"
-msgstr ""
+msgstr "门禁本身，它把每个表面与同一个来源对齐"
 
 #: ../../source/evidence/usage.rst:117 812c5ea2dd2d4b20bf2aad487c40173e
 msgid "``washing-frozen``"
@@ -335,7 +345,7 @@ msgstr ""
 msgid ""
 "the washing-machine pack is the frozen F1 specification; its rules are "
 "the spec"
-msgstr ""
+msgstr "洗衣机包就是冻结的 F1 规格；它的规则就是规格"
 
 #: ../../source/evidence/usage.rst:121 506a84f345c1408190c485ffc460b52e
 msgid "``domain_gate.py:13`` U2, U3"
@@ -344,7 +354,7 @@ msgstr ""
 #: ../../source/evidence/usage.rst:122 ../../source/evidence/usage.rst:151
 #: 9fb82bf6663d4249b0e3106ed008d4e8 c533f68aeeeb46c09f6a0fa90ad2398e
 msgid "the gate, which reads the declaration"
-msgstr ""
+msgstr "门禁本身，它读取那条声明"
 
 #: ../../source/evidence/usage.rst:123 9f5cedfe978c40cd9100163bf6a5bcfa
 msgid "``safety-class-a``"
@@ -354,7 +364,7 @@ msgstr ""
 msgid ""
 "the washing-machine pack is intended for a Class A appliance safety "
 "context"
-msgstr ""
+msgstr "洗衣机包面向 Class A 家电安全语境"
 
 #: ../../source/evidence/usage.rst:127 54720857b2dd4efdb072971f35886842
 msgid "``claim_gate.py:31`` C7, C8"
@@ -362,7 +372,7 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:128 d92641a9e0684ba39d26a16c28d09978
 msgid "C8 renders it ``Declared`` until a level 4 claim exists"
-msgstr ""
+msgstr "C8 把它渲染为 ``Declared``，直到出现级别 4 的 claim"
 
 #: ../../source/evidence/usage.rst:129 6574c87486f2483a86358a3aaed5ef87
 msgid "``f2-bayes-frozen-fallback``"
@@ -372,7 +382,7 @@ msgstr ""
 msgid ""
 "in a nine-domain Bayesian pack the observed cell learns while the "
 "missing-observation fallback does not"
-msgstr ""
+msgstr "在九域贝叶斯包里，被观测到的 cell 会学习，而缺观测回退不会"
 
 #: ../../source/evidence/usage.rst:133 ../../source/evidence/usage.rst:139
 #: ../../source/evidence/usage.rst:145 6d4e056fa511404999b9c6a1e7cbbda5
@@ -392,7 +402,7 @@ msgstr ""
 msgid ""
 "a nine-domain Bayesian pack is a real conditional model, not a "
 "dimensionless uniform prior"
-msgstr ""
+msgstr "一个九域贝叶斯包是真正的条件模型，不是无维度的均匀先验"
 
 #: ../../source/evidence/usage.rst:140 8e61510f976c4d63ac52f3108a738fa7
 msgid "``F2Abi.EveryBayesPackExportsALoadableUniformModel``"
@@ -406,7 +416,7 @@ msgstr ""
 msgid ""
 "each nine-domain rule pack is decidable from C by index, without a hand-"
 "written wrapper per domain"
-msgstr ""
+msgstr "每个九域规则包都能从 C 按索引判定，不需要逐领域手写包装"
 
 #: ../../source/evidence/usage.rst:146 7735b4be88144e62b37cd1ca81af8c63
 msgid "``F2Abi.TriageRuleDecidesTheDocumentedFallback``"
@@ -418,7 +428,7 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:148 562cdb0e0c90455b815cc5e182dcac8f
 msgid "the triage domain is not a medical device and does not triage patients"
-msgstr ""
+msgstr "分诊域不是医疗器械，也不对病人做分诊"
 
 #: ../../source/evidence/usage.rst:150 62546407c6e34bc28c98dbbca4514be8
 msgid "``claim_gate.py:29`` C7, C8"
@@ -426,7 +436,7 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:154 ff4eeca286c24fc48f840afc84202092
 msgid "The per-domain families"
-msgstr ""
+msgstr "逐领域的家族"
 
 #: ../../source/evidence/usage.rst:156 294ce0176f5246358a95233ab8e5d52a
 msgid ""
@@ -434,23 +444,23 @@ msgid ""
 "name changed, and sometimes the separator too. The suffixes below cover "
 "most of it; the rest are the rows above plus the ceilings each domain "
 "page cites."
-msgstr ""
+msgstr "文件的大部分是每域一个家族：同一句话换个名字，有时连分隔符也换。下面的后缀覆盖了其中的大部分；其余是上面那些行，加上各领域页引用的上限。"
 
 #: ../../source/evidence/usage.rst:160 499ba42a4b904ddbb5e9c4f8b86ff1c0
 msgid "One row per family suffix"
-msgstr ""
+msgstr "每个家族后缀一行"
 
 #: ../../source/evidence/usage.rst:164 c8b17057f78741948a3696b91c43357c
 msgid "Suffix"
-msgstr ""
+msgstr "后缀"
 
 #: ../../source/evidence/usage.rst:165 86e9602e7a7546c09ef830348b3668cc
 msgid "What the family says"
-msgstr ""
+msgstr "这个家族说的是什么"
 
 #: ../../source/evidence/usage.rst:167 a082be0c9ec04b2f9e5999c795c4dfb3
 msgid "Pinned by"
-msgstr ""
+msgstr "靠什么钉住"
 
 #: ../../source/evidence/usage.rst:168 b9d99f2fd6af450fa093d2daa89f3b31
 msgid "``-skeleton``"
@@ -458,11 +468,11 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:169 2a56ec7319c94649a3c1d3385dc76802
 msgid "the pack exists and satisfies the members its trait tests"
-msgstr ""
+msgstr "包存在，并满足它的特征所测试的那些成员"
 
 #: ../../source/evidence/usage.rst:171 a86f10c4832c45ca9fe64e469511927c
 msgid "``Conformance.EveryRulePackConforms`` and its Bayes twin"
-msgstr ""
+msgstr "``Conformance.EveryRulePackConforms`` 及其贝叶斯孪生"
 
 #: ../../source/evidence/usage.rst:172 55ff2590fde64f899201782c1789dd45
 msgid "``-class-a-intent``"
@@ -470,13 +480,13 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:173 66f4239f3dd143aab523df24e70f0bde
 msgid "the pack is intended for a Class A role"
-msgstr ""
+msgstr "包面向 Class A 角色"
 
 #: ../../source/evidence/usage.rst:175 b5f75e8712a94c0f86d1d3cf662e97a4
 msgid ""
 "nothing asserts the intent; C8 is what stops it rendering as more than "
 "``Declared`` (``claim_gate.py:31``)"
-msgstr ""
+msgstr "没有东西断言这个意图；是 C8 阻止它被渲染成比 ``Declared`` 更强的说法 （``claim_gate.py:31``）"
 
 #: ../../source/evidence/usage.rst:177 163a43841e5a43c0bc2a26be8633b6d4
 msgid "``-conservative-fallback``"
@@ -484,13 +494,13 @@ msgstr ""
 
 #: ../../source/evidence/usage.rst:178 4cf399dd65cd4cdabb555004177855e6
 msgid "an unknown input yields the conservative answer"
-msgstr ""
+msgstr "未知输入给出保守答案"
 
 #: ../../source/evidence/usage.rst:180 1da593349a3445f3bea28504d24fe4b7
 msgid ""
 "the batch tests, one per domain, for example "
 "``F2Batch1Dryer.UnknownFabricIsLow``"
-msgstr ""
+msgstr "批量测试，每域一个，例如 ``F2Batch1Dryer.UnknownFabricIsLow``"
 
 #: ../../source/evidence/usage.rst:182 e918064018474b19956064d2d5425773
 msgid "``-uniform-prior-fallback``"
@@ -500,43 +510,47 @@ msgstr ""
 msgid ""
 "the uniform prior falls back to its first, conservative category; the ids"
 " spell the separator both ways, so the suffix matches either form"
-msgstr ""
+msgstr "均匀先验回退到它的第一个、最保守的类别；这些 id 两种写法都用了分隔符，所以后缀两种形式都匹配"
 
 #: ../../source/evidence/usage.rst:186 a2acdd3cd4dd4e1d9d30f37ac410dbd5
 msgid ""
 "the batch tests, one per domain, for example "
 "``F2Batch1Bayes.EveryUniformPriorFallsBackToItsFirstCategory``"
 msgstr ""
+"批量测试，每域一个，例如 "
+"``F2Batch1Bayes.EveryUniformPriorFallsBackToItsFirstCategory``"
 
 #: ../../source/evidence/usage.rst:190 bfb65c026f8648ca824c624a67797e7b
 msgid "Citing a claim"
-msgstr ""
+msgstr "引用一条 claim"
 
 #: ../../source/evidence/usage.rst:192 67f369513ce946219f1df9a72293a745
 msgid "Write the id, not the level: ``claim:rule-engine-zero-heap``."
-msgstr ""
+msgstr "写 id，不要写级别：``claim:rule-engine-zero-heap``。"
 
 #: ../../source/evidence/usage.rst:193 ed1ed7cb13114eb1b47b57843f413b8a
 msgid ""
 "A level-1 claim is intent. Repeat it as intent — \"intended for\" — never"
 " as a result."
-msgstr ""
+msgstr "级别 1 的 claim 是意图。复述它时就复述成意图——「面向」——永远不要当成结果。"
 
 #: ../../source/evidence/usage.rst:195 d6f8348118be446c80a28dd96acf34ce
 msgid ""
 "With no ``test`` and no ``artifact``, the gate holds a declaration rather"
 " than the behaviour: a file is not a run. Say so when you lean on it."
 msgstr ""
+"既没有 ``test`` 也没有 ``artifact`` "
+"时，门禁手里的是一条声明，而不是行为：一个文件不是一次运行。倚靠它的时候就把这一点说出来。"
 
 #: ../../source/evidence/usage.rst:197 23772a7cf10c48ca813acc940205c229
 msgid ""
 "A sentence that is not in the file is a new claim. Do not borrow a level "
 "from a neighbour: get it recorded, or drop it."
-msgstr ""
+msgstr "一句不在文件里的话就是一条新 claim。不要从邻居那里借级别：要么把它记录下来，要么删掉它。"
 
 #: ../../source/evidence/usage.rst:201 c0a951480a1542c2abbdfd582529d3e4
 msgid "Targets are not claims"
-msgstr ""
+msgstr "目标不是 claim"
 
 #: ../../source/evidence/usage.rst:203 135bc9f52ad34fae8dad9eba0d073e3e
 msgid ""
@@ -546,15 +560,18 @@ msgid ""
 "one. They live in ``budget.json`` with an empty measurement and a written"
 " reason; :doc:`/framework/cost-model` prints them as limits."
 msgstr ""
+"每次决策的时间限制、静态 RAM 限制和零堆字节预算被有意地排除在外：级别 5 以下的 claim 不得携带性能词汇 "
+"（``claim_gate.py:18``），而且没有人测量过其中任何一项。它们住在 ``budget.json`` "
+"里，带着一处空白的测量和一条书面理由；:doc:`/framework/cost-model` 把它们作为限制打印出来。"
 
 #: ../../source/evidence/usage.rst:210 c6096d79340a4adc80c21687bfb21b80
 msgid "What this page does not claim"
-msgstr ""
+msgstr "本页不主张什么"
 
 #: ../../source/evidence/usage.rst:212 790d7d7d4ed94927b648931a0a3256df
 msgid ""
 "This page does not claim that a level is a result: it repeats the level "
 "each claim was recorded at, and a level says what ran, not whether the "
 "answer is right."
-msgstr ""
+msgstr "本页不主张一个级别就是结果：它复述每条 claim 记录的级别，而级别说的是跑过什么，不是答案对不对。"
 
