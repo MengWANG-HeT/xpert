@@ -64,26 +64,35 @@ not as a runtime gate.
 The Bayesian engine: runtime data-driven
 ----------------------------------------
 
-Inference runs four stages, and the order matters (``infer.hpp``): locate the
-cell → build and mask the distribution → gate → take the mode.
+Each target is answered in three stages, and the order is not the obvious one:
+the **gate runs first**, before any distribution exists. An attribute that does
+not apply is settled without being modelled, which is why a closed gate costs
+one comparison rather than a table walk.
 
-* **Locate the cell** — index the ``alpha`` table by the observed dimensions.
-  What happens to a dimension that cannot be placed is decided by the model, not
-  by the caller: a dimension declared ``m0_fallback`` continues with its stored
-  prior, while one declared ``safe_abstain`` — or with no rule at all — makes the
-  whole call abstain with ``XPERT_ERR_FEEDBACK_RANGE`` (``infer.hpp:645``). The
-  fallback is not a universal safety net.
-* **Build and mask** — the distribution is normalised over the cell and the
-  ``mask`` zeroes the physically impossible values (``infer.hpp:98``).
-* **Gate** — a separate deterministic check that decides whether a field applies
-  at all: a drying temperature is ``not_applicable`` when drying is off. A gate
-  whose observation is missing sets the field invalid and the target is skipped
-  before any distribution is built for it (``infer.hpp:800``).
-* **Take the mode** — ``argmax`` over the gated distribution, tie-broken by the
-  lowest index (``infer.hpp:1052``).
+* **Gate** — a deterministic check that decides whether the field applies at
+  all; a drying temperature is ``not_applicable`` when drying is off. A missing
+  gate observation marks the field invalid, and a closed gate returns its
+  sentinel with probability one — both inside ``infer_attribute``, before
+  ``conditional_dist`` is called (``infer.hpp:799``, ``infer.hpp:805``). A
+  *probabilistic* gate instead reads the upstream attribute's distribution and
+  mixes over it, and an upstream that abstained makes this one abstain too
+  (``infer.hpp:759``).
+* **Build the conditional distribution** — only reached for a field that
+  applies. Observed dimensions are located (``infer.hpp:618``); what happens to
+  one that cannot be placed is decided by the model, not by the caller: a
+  dimension declared ``m0_fallback`` continues on its stored prior, while one
+  declared ``safe_abstain`` — or with no rule at all — aborts with
+  ``XPERT_ERR_FEEDBACK_RANGE`` (``infer.hpp:645``). Then the single row is read
+  or the answer is mixed over upstream distributions (``infer.hpp:676``,
+  ``infer.hpp:678``), normalised, and masked so the physically impossible values
+  carry zero (``infer.hpp:130``, ``infer.hpp:134``).
+* **Take the mode** — ``argmax`` over the result, tie-broken by the lowest index
+  (``infer.hpp:1052``). An attribute that abstained is returned as null rather
+  than as an error, so one unusable attribute does not fail the call
+  (``infer.hpp:1046``).
 * **Posterior update** (``update.hpp``) — ``alpha[cell, bin] += 1`` for the
   observed cell, plus ``m0_alpha`` for the fallback row when it is learnable
-  (``update.hpp:170``).
+  (``update.hpp:216``, ``update.hpp:170``).
 
 The ``prior_strength`` continuum
 --------------------------------

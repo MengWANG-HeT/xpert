@@ -82,15 +82,21 @@ entry points and their failure codes; this is the order of the work.
    vocabulary (``infer.hpp:965``).
 #. Targets run in ``topology_order``, so one may condition on an earlier one
    (``infer.hpp:1031``).
-#. Each observed dimension is located (``infer.hpp:618``); one that cannot be
-   located ends the attribute or sends it to the fallback, per its declared rule
-   (``infer.hpp:644``).
+#. The gate is evaluated **before** any distribution is built
+   (``infer.hpp:799``). A closed deterministic gate returns only its sentinel
+   value, with probability one, and a gate whose observation is missing marks
+   the field invalid — both without modelling the attribute at all
+   (``infer.hpp:805``). A probabilistic gate reads the upstream attribute's
+   distribution instead, and an upstream that abstained makes this one abstain
+   (``infer.hpp:759``).
+#. Only a field that applies is modelled. Each observed dimension is located
+   (``infer.hpp:618``); one that cannot be located either continues on its
+   stored fallback prior or aborts, per its declared rule (``infer.hpp:644``).
 #. With no upstream dimension the single row is read (``infer.hpp:676``); with
    upstream dimensions the answer is mixed over their distributions
    (``infer.hpp:678``).
-#. A deterministic gate that is closed returns only its sentinel value, with
-   probability one (``infer.hpp:805``).
-#. The mask removes the values the physics forbids (``infer.hpp:134``).
+#. The distribution is normalised and the mask removes the values the physics
+   forbids (``infer.hpp:130``, ``infer.hpp:134``).
 #. The value is the largest entry of the final distribution (``infer.hpp:1052``);
    an abstaining attribute is returned as null, not as an error
    (``infer.hpp:1046``).
