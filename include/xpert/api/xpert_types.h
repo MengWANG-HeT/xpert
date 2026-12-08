@@ -1,11 +1,17 @@
 #pragma once
 
 /**
- * @brief xpert C11 冻结 ABI 基础类型。
+ * @ingroup group_api
+ * @file xpert_types.h
  *
- * 本头文件是 C11 可消费的稳定 ABI：不含 C++ 特性，跨 ABI 结构体带 size 供运行时探测（H3）。
- * 下游（非 C++ 主控 / 脚本 / 第三方固件）通过此头文件 + xpert_api.h 消费 xpert。
- *
+ * @brief [en] The C ABI scalars: the version macro, and the error type the surface hands back.
+ * @brief [zh] C ABI 的标量：版本宏，以及这条表面交回给调用方的错误类型。
+ * @warning [en] The width of `xpert_err_t` is chosen by the compiler -- 4 bytes by default, 1 under `-fshort-enums` -- and `xpert_bayes_load_model` writes through a caller-owned `xpert_err_t *`, so a caller built with the narrow enum hands over a one-byte object and the library writes four bytes into it.
+ * @warning [zh] `xpert_err_t` 的宽度由编译器决定——默认 4 字节，加 `-fshort-enums` 则是 1 字节——而 `xpert_bayes_load_model` 会往调用方自己持有的 `xpert_err_t *` 里写，于是用窄枚举编译的调用方交出一个 1 字节对象，库却往里面写了 4 字节。
+ * @warning [en] `XPERT_ABI_VERSION` is compared only with `xpert_abi_version()`, which returns that same macro, so the two checks in the tree cannot fail and a breaking change that forgets to bump the number ships green: callers gate on it, and nothing else reads it.
+ * @warning [zh] `XPERT_ABI_VERSION` 只与 `xpert_abi_version()` 比较，而后者返回的就是这个宏，于是仓库里的两处检查都不可能失败，破坏性变更忘改这个数字也照样过关：调用方靠它做判断，却没有别的东西读它。
+ * @note [en] The agreement between caller and library is the twelve enumerator values, and exactly one of them is pinned by a test; the other eleven can be renumbered and every check stays green, because `xpert_err_str` branches on the enumerator rather than on the number.
+ * @note [zh] 调用方与库之间的约定就是这十二个枚举数的取值，而其中只有一个被测试钉住；另外十一个可以随意改号而所有检查照旧通过，因为 `xpert_err_str` 是按枚举名分支，而不是按数值。
  * @since 0.1
  */
 

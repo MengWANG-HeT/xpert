@@ -1,10 +1,17 @@
 #pragma once
 
 /**
- * @brief xpert C11 冻结 ABI 入口（版本探测 + 错误字符串）。
+ * @ingroup group_api
+ * @file xpert_api.h
  *
- * C 消费者仍需链接 C++ 运行时（与 foc 一致）；本头文件只声明稳定 C 入口。
- *
+ * @brief [en] The C ABI: identity, engine handles, and the four entry points that take a pack id.
+ * @brief [zh] C ABI：版本与错误码描述、引擎句柄，以及四个按 pack id 调用的入口。
+ * @warning [en] Seven entry points write into a caller-supplied output buffer and only `xpert_bayes_uniform_export` can say how large it must be, by taking a null `out_buf`; the other six refuse a short one and never report the size that would have sufficed -- sharpest in `xpert_bayes_export`, whose `out_len` is filled only after the buffer already fits.
+ * @warning [zh] 有七个入口往调用方给的输出缓冲区里写，而只有 `xpert_bayes_uniform_export` 能说出它需要多大——传入 `out_buf = NULL` 即可；其余六个缓冲不够时直接拒绝，却从不报告本该多大的尺寸。`xpert_bayes_export` 最典型：它的 `out_len` 要等缓冲区已经够大之后才写入。
+ * @warning [en] `xpert_version_string` returns a literal written into the source, not a value derived from the release metadata, and no gate compares the two, so a release that bumps one and not the other ships a library reporting a version it is not.
+ * @warning [zh] `xpert_version_string` 返回的是写死在源码里的字面量，而不是从发布元数据推导出来的值，也没有任何门禁比对两者，所以只改一边的发布会让库报告一个它并不是的版本。
+ * @note [en] The declarations are C but the library behind them is C++, so a C caller still links the C++ runtime; `xpert_bayes_model_t` is an incomplete type here, and only `xpert_bayes_free` releases one.
+ * @note [zh] 这些声明是 C，但它们背后的库是 C++，所以 C 调用方仍需链接 C++ 运行期；`xpert_bayes_model_t` 在本头文件里是不完整类型，只有 `xpert_bayes_free` 能释放它。
  * @since 0.1
  */
 
