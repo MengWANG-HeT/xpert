@@ -43,7 +43,7 @@ Entry points
    * - ``ResponsePacing::next_delay_ms``
      - nothing
      - the next delay
-     - cannot fail; returns zero while disabled and otherwise clamps to the declared ceiling (``pacing.hpp:44``)
+     - cannot fail; returns zero while disabled and otherwise clamps to the declared ceiling (``pacing.hpp:46``)
    * - ``ResponsePacing::seed``
      - a seed
      - nothing

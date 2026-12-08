@@ -72,7 +72,7 @@ Data shapes
      - Default meaning
    * - ``Array``
      - a dtype tag, a shape, and float or int32 payload
-     - float32 or int32, little-endian, row-major (``model.hpp:23``)
+     - float32 or int32, little-endian, row-major (``model.hpp:28``)
      - an empty shape with empty payload
    * - ``Model``
      - schema and model versions, shared vocabularies, an order, the attributes
@@ -100,7 +100,72 @@ support: the counts start equal, so an unseen cell falls back to that same
 distribution (claim ``dryer-bayes-skeleton``). Nine domains have such a pack and
 the tenth, washing machine, does not, because its Bayesian side is a runtime
 model file rather than a compiled schema — the rule list carries all ten and the
-Bayesian list carries nine (``domain_list.hpp:33``, ``domain_list.hpp:40``).
+Bayesian list carries nine (``domain_list.hpp:36``, ``domain_list.hpp:43``).
+
+Missing observations
+--------------------
+
+A dimension of `condition_schema` says what to do when its field does not
+arrive, in a `missing_rule` member. The library recognises **one** value that
+changes the answer:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 28 28 20
+
+   * - `missing_rule`
+     - the field is absent
+     - the field is sent but cannot be placed
+     - vocabulary check
+   * - ``"m0_fallback"``
+     - accepted; the attribute falls back to its `m0_alpha` array
+     - accepted; the locator answers ``-1`` and it is the same fallback
+     - skipped
+   * - anything else, including nothing
+     - ``XPERT_ERR_FEEDBACK_RANGE``
+     - ``XPERT_ERR_FEEDBACK_RANGE``
+     - enforced
+
+`validate_request` reads the rule at ``infer.hpp:964`` and turns exactly one
+string into permission — ``soft`` is ``rule == "m0_fallback"``
+(``infer.hpp:965``). An absent field on a dimension that is not soft is refused
+there (``infer.hpp:977``), and a dimension carrying `binarize_members` skips the
+same check for a different reason (``infer.hpp:979``). Where a check does run, a
+categorical has to be a member of ``shared.vocabularies[domain]``
+(``infer.hpp:1005``, ``infer.hpp:1016``), and a binned value has to satisfy
+``lo < v <= hi`` against the first and last edge: the lower edge itself is not a
+usable value, the upper one is (``infer.hpp:999``). Only a dimension whose
+`source` begins with `observed` is checked at all; an `upstream` dimension is
+not (``infer.hpp:957``).
+
+Two cases the schema's own comment describes as three
+-----------------------------------------------------
+
+The comment above `validate_request` names three cases — `m0_fallback`,
+`safe_abstain`, and a default it calls `weight_missing`. Two of them are the
+same case:
+
+- **`safe_abstain` and an absent `missing_rule` are refused identically.** The
+  fallback compares against the literal ``"safe_abstain"`` (``infer.hpp:644``)
+  and against the empty string (``infer.hpp:647``), and both return
+  ``XPERT_ERR_FEEDBACK_RANGE`` — as `validate_request` does for both. A model
+  that writes `safe_abstain` and one that writes nothing cannot be told apart
+  by their behaviour.
+- **``"weight_missing"`` is not a literal this library compares.** It is the
+  name the fallback gives its own empty-string branch, so writing it as a
+  *value* reaches neither named branch: `validate_request` treats it as strict,
+  because it is not `m0_fallback`, while `conditional_dist` treats it as soft,
+  because it is not `safe_abstain` and not empty. `infer` and `apply_feedback`
+  validate first (``infer.hpp:1026``, ``update.hpp:133``) and refuse;
+  `infer_attribute` does not validate (``infer.hpp:730``) and falls back. The
+  same model file answers differently depending on which entry point you call.
+
+Both statements were measured rather than read off the comment. With a
+one-attribute categorical model and the observation absent: `m0_fallback`
+passes `validate_request` and `conditional_dist` returns the `m0_alpha`
+distribution; absent, `safe_abstain` and `weight_missing` all return
+`XPERT_ERR_FEEDBACK_RANGE` from `validate_request`; and `conditional_dist`
+refuses the first two while returning the fallback for `weight_missing`.
 
 When it says no
 ---------------
@@ -122,7 +187,7 @@ When it says no
      - a required observation is absent or outside its vocabulary (``infer.hpp:977``), or a feedback value is not in the target's support
      - supply a value the vocabulary contains, or mark the dimension as one that may fall back
    * - ``XPERT_ERR_FEEDBACK_INCONSISTENT``
-     - the selections contradict each other structurally (``update.hpp:138``)
+     - the selections contradict each other structurally (``update.hpp:139``)
      - drop or correct one selection; a whole feedback is refused, not repaired
    * - ``XPERT_ERR_STATE_CORRUPT``
      - a stored distribution sums to zero or otherwise cannot be normalised (``infer.hpp:127``)

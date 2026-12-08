@@ -25,15 +25,15 @@ Entry points
    * - ``DishwasherRulePack::manifest``
      - nothing
      - a ``PackManifest``
-     - cannot fail; it fills a struct from constants and returns it (``dishwasher.hpp:145``)
+     - cannot fail; it fills a struct from constants and returns it (``dishwasher.hpp:149``)
    * - ``DishwasherBayesPack::make_uniform_model``
      - nothing
      - a ``bayes::Model``
-     - cannot fail; it builds from declared dimensions and a fixed prior (``dishwasher.hpp:169``)
+     - cannot fail; it builds from declared dimensions and a fixed prior (``dishwasher.hpp:173``)
    * - ``DryerBayesPack::make_uniform_model``
      - nothing
      - a ``bayes::Model``
-     - cannot fail; same construction as the other eight (``dryer.hpp:174``)
+     - cannot fail; same construction as the other eight (``dryer.hpp:176``)
    * - ``TriageRulePack::manifest``
      - nothing
      - a ``PackManifest``
@@ -41,11 +41,11 @@ Entry points
    * - ``WashingRulePack::manifest``
      - nothing
      - a ``PackManifest``
-     - cannot fail; the frozen manifest is a constant set (``rule_pack.hpp:773``)
+     - cannot fail; the frozen manifest is a constant set (``rule_pack.hpp:777``)
    * - ``xpert_washing_evaluate``
      - a request struct and a result struct
      - a status code
-     - ``XPERT_ERR_NULL`` for a missing argument, ``XPERT_ERR_RANGE`` for more items than the array holds (``washing_api.h:57``)
+     - ``XPERT_ERR_NULL`` for a missing argument, ``XPERT_ERR_RANGE`` for more items than the array holds (``washing_api.h:64``)
 
 The table shows one representative call per shape rather than all of them. Each
 of the nine skeletons exposes the same two hooks, so nine manifest builders and
@@ -88,15 +88,15 @@ Data shapes
      - the same units
      - sentinels as in the C++ shape
 
-The C array holds a fixed number of items (``washing_api.h:32``), and the C++
+The C array holds a fixed number of items (``washing_api.h:39``), and the C++
 side derives its own bound from that same macro rather than declaring a second
-one (``types.hpp:29``).
+one (``types.hpp:33``).
 
 Every Bayesian pack here is a uniform-prior skeleton, not a trained model
 (claim ``dryer-bayes-skeleton``). Nine domains carry one and the washing machine
 does not: its Bayesian side is a runtime model file, which is why the rule list
-and the Bayesian list differ in length (``domain_list.hpp:33``,
-``domain_list.hpp:40``).
+and the Bayesian list differ in length (``domain_list.hpp:36``,
+``domain_list.hpp:43``).
 
 When it says no
 ---------------

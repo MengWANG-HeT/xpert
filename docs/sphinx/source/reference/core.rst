@@ -60,10 +60,10 @@ operation is total, the cell says so.
 
 "Cannot fail" above means the body has no error path: no allocation and no
 refusal branch. The two accessors answer with ``nullptr`` instead of an error
-(``observation.hpp:56``, ``registry.hpp:62``, ``registry.hpp:72``), and
-``FieldDecl::resolve`` answers with ``kNoName`` (``registry.hpp:31``). The two
-calls that can refuse are ``Observation::set`` (``observation.hpp:48``) and
-``FieldRegistry::add`` (``registry.hpp:54``).
+(``observation.hpp:62``, ``registry.hpp:68``, ``registry.hpp:78``), and
+``FieldDecl::resolve`` answers with ``kNoName`` (``registry.hpp:41``). The two
+calls that can refuse are ``Observation::set`` (``observation.hpp:54``) and
+``FieldRegistry::add`` (``registry.hpp:60``).
 
 Data shapes
 -----------
@@ -106,7 +106,7 @@ Data shapes
      - empty name, ``Unknown`` modal
    * - ``Observation``
      - a fixed-capacity vector of ``ObservedField``
-     - capacity 64 fields (``observation.hpp:24``)
+     - capacity 64 fields (``observation.hpp:30``)
      - empty
    * - ``FieldDecl``
      - a canonical name and two engine aliases
@@ -114,7 +114,7 @@ Data shapes
      - all three empty, so ``resolve`` returns ``kNoName``
    * - ``FieldRegistry``
      - a fixed-capacity vector of ``FieldDecl``
-     - capacity 128 entries (``registry.hpp:22``)
+     - capacity 128 entries (``registry.hpp:28``)
      - empty
    * - ``Modal<T>``
      - a state and a value of type ``T``
@@ -138,7 +138,7 @@ When it says no
      - Condition
      - What to do
    * - ``XPERT_ERR_RANGE``
-     - ``Observation::set`` on a full container with a name that is not already present, or ``FieldRegistry::add`` on a full registry with a new canonical name (``observation.hpp:48``, ``registry.hpp:54``)
+     - ``Observation::set`` on a full container with a name that is not already present, or ``FieldRegistry::add`` on a full registry with a new canonical name (``observation.hpp:54``, ``registry.hpp:60``)
      - reuse a name that is already present, which overwrites in place; otherwise raise the capacity constant and rebuild
 
 The rest of the group returns a value, a pointer or a compile-time constant, and
