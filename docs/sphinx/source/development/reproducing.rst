@@ -31,7 +31,7 @@ shown to fail is a gate nobody should trust (``p3_gate.py:19``). CI reaches the 
 through the project-gates job (``ci-orchestrator.yml:230``).
 
 The script does not run the emulator sweeps, and that is a rule, not an omission: a heavy
-check may only run in the caller declared for it (``ci_policy_gate.py:32``).
+check may only run in the caller declared for it (``ci_policy_gate.py:10``).
 
 The package and its suite
 -------------------------
@@ -80,7 +80,7 @@ The document gates
      - ``docsurface_gate.py:1911``, ``docsurface_gate.py:1920``
    * - ``python3 .github/misc/gates.py format``
      - the formatted file count
-     - ``gates.py:497``
+     - ``gates.py:173``
 
 Figures and the KAT pins
 ------------------------

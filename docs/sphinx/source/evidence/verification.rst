@@ -49,7 +49,7 @@ builds two targets, one A-core Linux image and one M-core bare-metal image
 whether the toolchain produces an archive of the right architecture, not to enumerate
 every core this library might fit. The emulator sweep covers more cores, and it is
 local-only by decision: wiring it into an ordinary push job is the shape the CI policy
-gate refuses (``ci_policy_gate.py:32``).
+gate refuses (``ci_policy_gate.py:10``).
 
 Reproducing each tier
 ---------------------
@@ -69,7 +69,7 @@ QEMU
 
 Needs ``qemu-system-arm``, the ``arm-none-eabi`` toolchain and the ETL headers. Neither
 script runs in CI: a heavy check may only run in the caller declared for it
-(``ci_policy_gate.py:32``).
+(``ci_policy_gate.py:10``).
 
 .. code-block:: bash
 
@@ -82,7 +82,7 @@ Renode
 
 Needs Renode, the same ``arm-none-eabi`` toolchain, and the xpack ``riscv-none-elf``
 toolchain for the RISC-V image. The sweep is local-only by the same rule
-(``ci_policy_gate.py:32``).
+(``ci_policy_gate.py:10``).
 
 .. code-block:: bash
 
@@ -126,7 +126,7 @@ in :doc:`../compliance/evidence`; this page does not repeat it.
 Every project gate is discovered from one directory and has to be named by an inventory
 entry, so a gate that exists but is not wired is red rather than forgotten
 (``p3_gate.py:6``, ``p3_gate.py:10``). The native quality gates are separate commands —
-``format``, ``tidy`` and ``guard`` (``gates.py:497``, ``gates.py:499``) — and CI reaches
+``format``, ``tidy`` and ``guard`` (``gates.py:496``) — and CI reaches
 the project gates through one script (``ci-orchestrator.yml:230``). A gate that answers
 "not checked" says so with a count; that distinction is what this page depends on.
 

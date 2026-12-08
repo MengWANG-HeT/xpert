@@ -112,11 +112,10 @@ msgid ""
 msgstr ""
 
 #: ../../source/index.rst:31 42b5ebd34427402895cedae4a0b190f8
-#, fuzzy
 msgid ""
 ":doc:`evidence/verification` — distinguish reference comparisons, "
 "simulated runs and evidence that is not available."
-msgstr ":doc:`framework/verification` —— 区分参考比较、模拟运行和尚缺的证据。"
+msgstr ":doc:`evidence/verification` —— 区分参考比较、模拟运行和尚缺的证据。"
 
 #: ../../source/index.rst:35 2bb3c206ea214ed69f85a90b0c3a3b33
 msgid "What is available today"

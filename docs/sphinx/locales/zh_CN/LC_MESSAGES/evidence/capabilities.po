@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 19:00+0800\n"
+"POT-Creation-Date: 2026-12-08 19:23+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/evidence/capabilities.rst:2 d166b93339b74d48a312596d63ddb7fc
+#: ../../source/evidence/capabilities.rst:2 c3b4d62bcf1c4df8b079b7c73284939b
 msgid "What each capability owes"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:4 91a9ba5a4aca4ecab9481e0a938039c3
+#: ../../source/evidence/capabilities.rst:4 f54885fff3c04275b8fd41c4b24a9e98
 msgid ""
 "This page answers one question per capability: what it says when it "
 "fails, what it refuses before it starts, what it does not cover, which "
@@ -33,71 +33,71 @@ msgid ""
 "that is a property this page can check while \"strong\" is not."
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:11 7f993c049b7846f88eff17ce3808e92d
+#: ../../source/evidence/capabilities.rst:11 1ed83836d9404c6fb6cd72e0d371fa30
 msgid "Page card"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:16 f38845d1420d41228aafd0051da6ea13
+#: ../../source/evidence/capabilities.rst:16 ae0bf527eded4693a74ee125b4cc494e
 msgid "**Audience**"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:17 c6f80bacc261487a90d5a38634d54422
+#: ../../source/evidence/capabilities.rst:17 943bb8965d884835995f0f48807c362c
 msgid "an engineer adding a capability, or a reviewer asking what one still owes"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:18 5e24eeaa8a8d43d89feea9dfdf5711da
+#: ../../source/evidence/capabilities.rst:18 c4237c13f67d4267819bf3dac42601df
 msgid "**Question**"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:19 ee58c1e918a642f4a4b911b7719ae2ad
+#: ../../source/evidence/capabilities.rst:19 a2eee1c817c34729957192e58da6300b
 msgid "what must a capability carry before it may be written down?"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:20 9933d170ee6a41cc8e468c8b83e9e575
+#: ../../source/evidence/capabilities.rst:20 a071bd708a7f4669a20b49d0712937a0
 msgid "**Before you start**"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:21 899a4d5100304f50b3f92cd6d86c8bb3
+#: ../../source/evidence/capabilities.rst:21 6250fba2c0cb431bac20011ad9e7064b
 msgid ""
 "``include/xpert/core/decision.hpp``, ``include/xpert/core/error.hpp``, "
 "and the gate docstrings under ``.github/project/``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:23 9a18f3c4ed36400cb2d7dcfbf2c2a93a
+#: ../../source/evidence/capabilities.rst:23 53993b7e8660453bbaa32aa93faf31a1
 msgid "**After this page**"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:24 67eadaa5b24d4ecb9ef5ca04b603bbf6
+#: ../../source/evidence/capabilities.rst:24 e0a5e98339f1459c8f255f5618dab94a
 msgid ""
 "you can name the cell a new capability has not filled, and say whether it"
 " is a gap or a non-applicability"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:26 5f763747c30045b38ef8fbb263adf19f
+#: ../../source/evidence/capabilities.rst:26 a0b6a2d88f29481390156ef8f4c40943
 msgid "**Evidence**"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:27 4566a84eeb904bcbb121642a57b0b2c3
+#: ../../source/evidence/capabilities.rst:27 64917f4bdbd14c7891c834b58eb54dd5
 msgid ""
 "``rule-engine-zero-heap``, ``bounded-containers-refuse``, ``bayes-golden-"
 "kat``, ``interface-split-is-declared``, ``f2-rule-decidable-from-c``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:30 58f7780ad0f1494ca3595d35af1b7c12
+#: ../../source/evidence/capabilities.rst:30 44befc243d3e4833baaf662fe115307a
 msgid "**Out of range**"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:31 fb409ed6b48e42d5b90e462c8e014da9
+#: ../../source/evidence/capabilities.rst:31 1b8f1edd03164f089e1db37e6723e708
 msgid ""
 "whether the answers are right; that is :doc:`/compliance/evidence` and "
 ":doc:`/evidence/verification`"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:35 bc4fc1bcd60c4b6a97c4601de0da27aa
+#: ../../source/evidence/capabilities.rst:35 afbb164fd97d4ab6b34b32cde9b8017e
 msgid "Why a capability has to pay"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:37 9e2a4eb1eb3444189d40a0de697c8e87
+#: ../../source/evidence/capabilities.rst:37 dddfa300ff214467a972bab87f78eee2
 msgid ""
 "Two defects are invisible to prose. A capability that cannot say \"I did "
 "not converge\" returns the same value for zero and for unknown. A "
@@ -107,383 +107,383 @@ msgid ""
 "do."
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:43 bdf66e6a5d0b43dc805c9619be6e4f4b
+#: ../../source/evidence/capabilities.rst:43 a20107fd98124c72bf5a4b34372aec5c
 msgid ""
 "A capability is described by what it will not accept, which is why the "
 "table below has no column for outcomes."
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:47 f1c85a5a5d6d4a349485620e4d892999
+#: ../../source/evidence/capabilities.rst:47 c9c44d537f124d16be6aeb394681415b
 msgid "The ledger"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:49 64d1a5344bbb4e11bda8a7ffc965b14a
+#: ../../source/evidence/capabilities.rst:49 36874b0e46904b2691ebc750503d7f82
 msgid "One row per capability; a cell is a pointer, never a rating"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:53 a344a47f692644e88ffd1c9cc69ef585
+#: ../../source/evidence/capabilities.rst:53 234b310792ad4121872f14eba895248f
 msgid "Capability"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:54 da45c6cded3040feadbc0013ce5c6b18
+#: ../../source/evidence/capabilities.rst:54 b5d171af3edb410d9ff1be9cd916d8d2
 msgid "Diagnostic channel"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:55 11c3e31b81c74bd189a6e1e201536244
+#: ../../source/evidence/capabilities.rst:55 00e2664825c746cb93b3c48259bcbc5e
 msgid "Admission"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:56 868f7745b4684294a469e475d2e0b726
+#: ../../source/evidence/capabilities.rst:56 4a269ff992334d1f92409b4c8e372fee
 msgid "Boundary"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:57 d362bf0d6f2e41469f34ce215f585dff
+#: ../../source/evidence/capabilities.rst:57 89e20920ac954713a4c73c12926781b7
 msgid "Invariant"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:58 a8186741f3e94a78b1ea8c8bfb69e637
+#: ../../source/evidence/capabilities.rst:58 3c0cbd900a114355823acd9215fe7573
 msgid "Pinned by"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:59 2dec81d49b9a43a395f13a16f7c1b79e
+#: ../../source/evidence/capabilities.rst:59 e6221196f77248d9a25787947ede16af
 msgid "**Rule evaluation**"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:60 b22e5b0d0eb64d7ea646cb96d7f734d6
+#: ../../source/evidence/capabilities.rst:60 0f234a42833249058e698dd4bd946fec
 msgid ""
 "``Origin`` and ``Certainty`` on every ``FieldValue`` "
 "(``decision.hpp:75``); a transport failure is a code (``rule.hpp:68``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:62 49841a7b5142420497e4f333de3d93d1
+#: ../../source/evidence/capabilities.rst:62 992ad496cc354cb49e56bc0d00b71144
 msgid "a pack's own error is passed through unchanged (``rule.hpp:75``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:63 9cab1f74227847a9957cc7e8ee252c17
+#: ../../source/evidence/capabilities.rst:63 f2779b867e7f44fa9f5a6ac082f0ca39
 msgid ""
 "\"retry\" and \"split\" are domain fields, not error codes "
 "(``rule.hpp:50``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:64 fe296610d7424bba8872eee4b4ed62a0
+#: ../../source/evidence/capabilities.rst:64 38c232b4b8d9439f9fee855554cf9e43
 msgid "a reported count past the buffer is refused, not capped (``rule.hpp:87``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:65 ce709c01d6b54087ac00b1ed5190a9f7
+#: ../../source/evidence/capabilities.rst:65 2187b650c62f4f0c9513bf4a857325c7
 msgid "``Bounds.RuleEnginePassesThroughAPacksOwnRefusal``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:66 63dcd0ddc0044250a72db5f9d757daf1
+#: ../../source/evidence/capabilities.rst:66 584e90365d31470ead36321d2f4af5d0
 msgid "**Zero-allocation rule path**"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:67 7ee03ba5b6ae4a089276d1ef2e9f89d8
+#: ../../source/evidence/capabilities.rst:67 0b1160b364f84e55b6c42a6a8a13d8c9
 msgid ""
 "todo -- the object file either holds an allocator symbol or it does not, "
 "and no run-time channel reports one"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:69 5b676c5ea4bc4b78b95011dc36b570e9
+#: ../../source/evidence/capabilities.rst:69 d6b4afb00948458bb4c7b18013fce91c
 msgid "na -- nothing is admitted or refused at run time"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:70 d03669d338794dfeb37f2b8d9f4ea193
+#: ../../source/evidence/capabilities.rst:70 62747e545fab4aa59716dfe0942fdfe5
 msgid "the probe covers the engine object, not the archive (``heap_gate.py:11``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:71 d0ee699a400c43bc969f8f71ed07bbb2
+#: ../../source/evidence/capabilities.rst:71 c6fa45eb93b342ba8920b76414820dec
 msgid "no allocator symbol, and identical bytes twice (``heap_gate.py:17``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:72 25fd97be9a734ad78bd62659789c30d6
+#: ../../source/evidence/capabilities.rst:72 d9abb5c0be96489a88e76fc08aadb1c8
 msgid "``rule-engine-zero-heap``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:73 1c80a82764314681a0c25b2891bb6a24
+#: ../../source/evidence/capabilities.rst:73 bf0d864c44e7416ea25fcffe09365846
 msgid "**Bayesian inference**"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:74 026adcf61bae432cb58f3ab283c8a001
+#: ../../source/evidence/capabilities.rst:74 9773478701744b4589910513277d324f
 msgid ""
 "``Certainty::Fallback`` and ``Abstain``, plus a refusal on abstention "
 "(``infer.hpp:455``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:76 de4a4bcad27e4e4c988bba5c658d49cf
+#: ../../source/evidence/capabilities.rst:76 2e046b151b3e42d1abe4f5e2e2f03ea8
 msgid ""
 "a hard dimension that is absent or outside its vocabulary is refused "
 "(``infer.hpp:9``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:78 1e6ff16dc85f488b80cc409067530358
+#: ../../source/evidence/capabilities.rst:78 725a224349414947af0b36354a22ecfe
 msgid ""
 "the same warning: a ``m0_fallback`` dimension is not checked at all "
 "(``infer.hpp:9``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:80 306bd88183514585af49618a7bf8fcb2
+#: ../../source/evidence/capabilities.rst:80 81652936ff8e485b82bc8f6be766a826
 msgid "a frozen fallback does not learn while the cell does (``update.hpp:13``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:81 530c3d9afbd44756b103590dd5f4fe33
+#: ../../source/evidence/capabilities.rst:81 21862bd8163743dea2a5ee8211f1738e
 msgid "``bayes-golden-kat``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:82 e7827ac67533410eba36dbb1c4296b1e
+#: ../../source/evidence/capabilities.rst:82 2d5084cd28db4c6bae8b911e60c3cba3
 msgid "**Feedback update**"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:83 4e231f4b66c847f8b0a893ff024d909e
+#: ../../source/evidence/capabilities.rst:83 958a438eca06445e9a307dfd6621acb4
 msgid ""
 "``XPERT_ERR_FEEDBACK_INCONSISTENT`` for a contradictory selection "
 "(``update.hpp:139``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:85 a9f3507ca7544169aa6fd56e8cc2a95f
+#: ../../source/evidence/capabilities.rst:85 965d6521ab5b40d9857fb705cf39edee
 msgid "a selection outside the vocabulary is refused (``update.hpp:160``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:86 2505a9f4a9ae4f74b5b8f06b44f74036
+#: ../../source/evidence/capabilities.rst:86 353fa8d03c7b47f4a50e1f0460ed0d37
 msgid ""
 "a later error leaves earlier attributes already incremented "
 "(``update.hpp:11``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:88 59838323e5bb4e24be4cac5f27562097
+#: ../../source/evidence/capabilities.rst:88 b44469bcace04c21bfdf2db61207777e
 msgid "one call increments each attribute exactly once (``update.hpp:13``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:89 7d90eb39f29c4adf96408ac59ff3c139
+#: ../../source/evidence/capabilities.rst:89 2f605ee15ec34bcda7de3ac1ec066997
 msgid "``BayesUpdate.JunkSelectionIsRejectedRatherThanSilentlyDropped``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:90 778ba17ccbd34513b98085eb45dfbf7e
+#: ../../source/evidence/capabilities.rst:90 e7b2460f3c9b420e980b53ccdec1a3b9
 msgid "**Threshold roles**"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:91 0da61d333b6d48b09d170974c7bf214c
+#: ../../source/evidence/capabilities.rst:91 8dbcf54331a3460f9bbe7e64a98496c1
 msgid "``XPERT_ERR_ROLE`` (``thresholds.hpp:29``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:92 25319d7851554fe8b6ecac8426e36ccc
+#: ../../source/evidence/capabilities.rst:92 35bf85adf0d348bebe44bbdd73048360
 msgid ""
 "``Preference`` cannot instantiate the frozen template "
 "(``thresholds.hpp:39``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:93 485ece7d4e424e3a8a98ae6fe26eb617
+#: ../../source/evidence/capabilities.rst:93 ad5f7db2324f41739e8a01a00f3a5e0a
 msgid "todo -- the run-time guard has no caller (``thresholds.hpp:9``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:94 80e4f3f31a334aed90d5ac6478707aaf
+#: ../../source/evidence/capabilities.rst:94 3e07be2b9ba041d6b7196f48a707d45a
 msgid ""
 "``expected()`` equals ``fallback()`` until the first update "
 "(``thresholds.hpp:65``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:96 37a0c13f10ed463982001c68902589f2
+#: ../../source/evidence/capabilities.rst:96 618ca9a13dd646f48a605048ca08eae9
 msgid "``ThresholdRole.SafetyAndEngineeringRejectUpdate``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:97 ec0e49b6d76445f2b3f686f3da8f56a9
+#: ../../source/evidence/capabilities.rst:97 67ed26a20ec9441fa16e0ebe6052d21d
 msgid "**Fixed-capacity input**"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:98 290906cb72024f8795430d840552e6e8
+#: ../../source/evidence/capabilities.rst:98 6fd0c3c161194390a1192ac1d22b5e0a
 msgid "``XPERT_ERR_RANGE`` from the guard (``observation.hpp:54``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:99 db91bd018eb5478f82fe4720b980988e
+#: ../../source/evidence/capabilities.rst:99 600217ae2c4b469d936969e042ca57c9
 msgid ""
 "the guard runs before the append, so the overflow never reaches the "
 "container (``observation.hpp:54``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:101 173122684dfd43f69b549b25008bd3c3
+#: ../../source/evidence/capabilities.rst:101 dfab209c0c9f4b2e95d77c4d850ec6bd
 msgid ""
 "capacity is fixed at compile time; there is no grow path "
 "(``bounds_gate.py:29``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:103 eb5ce8911bac41fc85d40f94154027aa
+#: ../../source/evidence/capabilities.rst:103 9899653a985645409714784ea2ef7839
 msgid "the proving test names the capacity symbol (``bounds_gate.py:39``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:104 7f57982af8844e8dac21aed64681f05e
+#: ../../source/evidence/capabilities.rst:104 c32c10c7cd0049928971fc55b79ae921
 msgid "``Bounds.ObservationRefusesTheFieldPastItsCapacity``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:105 f041bd9cba6a41c99cd2cf3e3bf1a5f4
+#: ../../source/evidence/capabilities.rst:105 002c14d2c7d04d90a30d2e7acf0d0881
 msgid "**Pack conformance**"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:106 4246ff47d40e4e0a8e0406e62e5ab567
+#: ../../source/evidence/capabilities.rst:106 1a24379a82814d9c8c66bee1ce8d41f9
 msgid ""
 "todo -- findings go to ``skipped`` and ``ok()`` ignores it "
 "(``conformance.hpp:9``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:108 c64dcf8fe9b14f3db2a9bea79b3c14e5
+#: ../../source/evidence/capabilities.rst:108 d4367a69109244fea18b4dbd5241870a
 msgid ""
 "a member a pack does not implement is reported, not failed "
 "(``conformance.hpp:191``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:110 a01c2e557ebf455daadfabb763ebf97e
+#: ../../source/evidence/capabilities.rst:110 a77474dd469648639fbec277309751ba
 msgid ""
 "an F1 pack returns before the detailed checks record anything, so a "
 "checked report and an unchecked one differ only in ``failures`` "
 "(``conformance.hpp:11``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:113 706308689eda4cc18311c599a84cb05a
+#: ../../source/evidence/capabilities.rst:113 3934fb4e8d49491b84cf24339d28aeea
 msgid ""
 "a declared dimension product that disagrees with the case count fails "
 "(``conformance.hpp:186``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:115 ad88aae0aaaf445090bdf190f6473ec6
+#: ../../source/evidence/capabilities.rst:115 27d6ec9b7d734cf8be3f541c7d6687e1
 msgid "``Conformance.IncompletePacksAreNamedNotSilent``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:116 5670431f416146d7bc829990a008fffc
+#: ../../source/evidence/capabilities.rst:116 29313caf96c6428aadb6ac0547b150b5
 msgid "**C ABI**"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:117 8a011388e3684951b660c57d88c08731
+#: ../../source/evidence/capabilities.rst:117 805b13638a004171b3059f32d1c17738
 msgid ""
 "an ``xpert_err_t`` return, and ``xpert_err_str`` for its name "
 "(``xpert_api.h:31``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:119 a7215bbffb064bb48ecb6ccb575a4733
+#: ../../source/evidence/capabilities.rst:119 aa64151468f844a4adb3540a1671f7af
 msgid "a null argument is refused before any work (``bridge.cpp:389``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:120 3d267c2942604a7dbd11e337e92daa3e
+#: ../../source/evidence/capabilities.rst:120 5857b959869c4360a6243fbf7623e906
 msgid ""
 "an unregistered pack id falls through to ``XPERT_ERR_RANGE`` "
 "(``bridge.cpp:152``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:122 1871460c200146aa9d4bccf0a9dacae5
+#: ../../source/evidence/capabilities.rst:122 080c722d17664c8c9208e3f72ba955c8
 msgid "a wrong dimension count is refused, not clamped (``bridge.cpp:104``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:123 2176ab0ee28d4f10964cad46fe5c8fa6
+#: ../../source/evidence/capabilities.rst:123 e557e6012e5d497fbd194257290bc149
 msgid "``F2Abi.WrongDimensionCountAndUnknownPackAreRefused``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:124 8c9c4fa1149e4ee19cc1aee208c876ae
+#: ../../source/evidence/capabilities.rst:124 b0772c7353864a0aa829efb64bbbcaf1
 msgid "**Platform primitives**"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:125 3d5e8e5583f4422ab1d9d0cc3cca4f6f
+#: ../../source/evidence/capabilities.rst:125 08f126201af444fd8f8c1da953c3004a
 msgid ""
 "todo -- neither call returns a status, so a port that never supplied them"
 " reads like one that did (``clock.hpp:9``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:127 4821d40e1deb4c5c97c0c26ccaa46d99
+#: ../../source/evidence/capabilities.rst:127 eb5a3d6c325a49e0b597dd177a3e9c59
 msgid "na -- nothing is validated; both functions take their arguments and return"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:128 597b8883d8a44fd5a60ef8842897c852
+#: ../../source/evidence/capabilities.rst:128 a9a1b95c8b1f4d00b1c918df40f2b2b5
 msgid ""
 "the pacing call returns a duration, so nothing is delayed unless the "
 "caller waits (``pacing.hpp:9``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:130 4b38abcbc91a415a9313d80223684ec3
+#: ../../source/evidence/capabilities.rst:130 2d62a301a15048d08e60d5c772edaf62
 msgid ""
 "the object starts disabled, and a seed of zero becomes one so two like-"
 "seeded objects stay repeatable (``pacing.hpp:11``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:132 badd9ad7605b478bbae9bc7889c88497
+#: ../../source/evidence/capabilities.rst:132 29bc5121001b4cb097a08dba9f1d4118
 msgid "``ResponsePacing.SeedReproducesSequence``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:133 0b7cf4c596be43899c932e9d52b4fc5f
+#: ../../source/evidence/capabilities.rst:133 7c18f794eb1f47a0a240b8cb6b557471
 msgid "**State export and import**"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:134 1bf0445f9ab245289dfcb0d4b6c408f6
+#: ../../source/evidence/capabilities.rst:134 a8c42fc0dde849c0aa4b700f48b9e5e8
 msgid "``XPERT_ERR_STATE_CORRUPT`` for a malformed blob (``infer.hpp:127``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:135 ec7800168d7e48c2bb8b9be471c9e5d2
+#: ../../source/evidence/capabilities.rst:135 d096cdfb531b4af991e4d24fea3e4dc0
 msgid "todo -- the rule engine's import accepts any blob"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:136 d57be60a871e4df394169971a6cf9a69
+#: ../../source/evidence/capabilities.rst:136 aec6322af28e4505973c76daec54e520
 msgid ""
 "the rule engine exports an empty range and compares no version "
 "(``rule.hpp:97``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:138 2c13f873eb2e4565ad41fb73fe85e02e
+#: ../../source/evidence/capabilities.rst:138 82ba5509062e489f860838b1571c562c
 msgid ""
 "a state blob is a version and a byte view, and nothing else "
 "(``decision.hpp:96``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:140 646b4052eb804dfd96a4a1c3aded47d1
+#: ../../source/evidence/capabilities.rst:140 79af19194fb34efdbe9aad129fcfc9eb
 msgid "``AdaptiveRollback.BayesSerializeRoundTripPreservesAlpha``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:143 ce14737d2a354941bab649aff05e496b
+#: ../../source/evidence/capabilities.rst:143 522de4e143c14d488529efc301654d32
 msgid "How to read a cell"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:145 af897c1aa06041c8903bc9ce31d55e5c
+#: ../../source/evidence/capabilities.rst:145 3d2366595f3d4899a80c8697215af2f4
 msgid "Four forms appear, with four meanings:"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:147 da181fcddfc544f0b9a54de6f5f2b46a
+#: ../../source/evidence/capabilities.rst:147 0bad21a0bf4d48a3bb80f577b86d6be8
 msgid ""
-"**a test id** — an assertion exists under that name and a reviewer can "
+"**A test id.** An assertion exists under that name and a reviewer can "
 "open it. A claim id in the last column is the same idea with one extra "
 "hop: the claim names the gate that re-reads the code."
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:150 598b685cba4e440ab94e5acb5b525998
+#: ../../source/evidence/capabilities.rst:150 0e193cd0eaa9440abf5656146c5aa890
 msgid ""
-"**``none -- reason``** — nothing is known to be missing on that axis, and"
-" the reason has to stand alone. It needs a claim at level 3 or above "
+"``none -- reason``. **Nothing is known to be missing on that axis**, and "
+"the reason has to stand alone. It needs a claim at level 3 or above "
 "(``claim_gate.py:15``), and no row in the table earns it today."
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:153 7446c2045aaf411ebdb8d268d208d8ae
+#: ../../source/evidence/capabilities.rst:153 1596f295c93b4b6281b30b2885ef44b6
 msgid ""
-"**``na -- reason``** — the axis does not apply; a structural property has"
-" no run-time refusal to show."
+"``na -- reason``. **The axis does not apply**; a structural property has "
+"no run-time refusal to show."
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:155 dfdb747ce5ad488fbbbaeb83b48af29d
+#: ../../source/evidence/capabilities.rst:155 bb979a01c9874ba29fce2e6b0b9f640c
 msgid ""
-"**``todo -- reason``** — a known hole, written down. It is a defect with "
-"a name, and the cells below are the page's findings."
+"``todo -- reason``. **A known hole, written down.** It is a defect with a"
+" name, and the cells below are the page's findings."
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:159 b494f9bdc17541fabb8e54f7dc08cf27
+#: ../../source/evidence/capabilities.rst:159 b926c85550f142a68ae064cc8a13768d
 msgid "The cells that read todo"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:161 52da1678569f4efd8c2cd93260f26cd2
+#: ../../source/evidence/capabilities.rst:161 9a14dc558ae84ba093f056ced8f5eb96
 msgid ""
 "Each of these is a capability whose failure a caller cannot observe, and "
 "each one costs something specific:"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:164 cb97e787e84f4744bc652305ec82e69a
+#: ../../source/evidence/capabilities.rst:164 5c0d76959cac4f83a26df72845c10962
 msgid ""
 "**A rule-path allocation has no run-time channel** (``heap_gate.py:11``)."
 " The answer exists at build time and nowhere else; on a running part an "
 "allocation is silent."
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:167 69edb84b6f03432f9308f12721cb18db
+#: ../../source/evidence/capabilities.rst:167 683e69b33c844dbca625e908cd99091d
 msgid ""
 "**The conformance report can be green and empty** "
 "(``conformance.hpp:9``). ``ok()`` ignores ``skipped``, so a pack "
@@ -491,25 +491,25 @@ msgid ""
 "checks that never ran count for nothing."
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:170 4a36376652114e20bb698ff48208c49c
+#: ../../source/evidence/capabilities.rst:170 41bdca9cd2294f7d854048121d860aa6
 msgid ""
 "**The run-time threshold guard has no caller** (``thresholds.hpp:9``). A "
 "code path that expects ``XPERT_ERR_ROLE`` at run time will not get one."
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:172 923288772af14a82b510420b29067666
+#: ../../source/evidence/capabilities.rst:172 b40635c0b6cc44359917af77b0422612
 msgid ""
 "**A platform port can be missing and look present** (``clock.hpp:9``). A "
 "fallback that returns zero reads exactly like a clock that works."
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:174 d810e348b16b40519859ee4991955f48
+#: ../../source/evidence/capabilities.rst:174 ddc6fc80a4b945ddbb21fda170cf8044
 msgid ""
 "**A rule-engine import reads nothing** (``rule.hpp:100``). ``void`` "
 "leaves no channel for a refusal even if the check were added."
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:177 23c1b4dd4a7343f98d64f2752d69bcbf
+#: ../../source/evidence/capabilities.rst:177 f996cae6f74a4005bc1602e78a4295ba
 msgid ""
 "The E1–E4 view of these same capabilities is a separate artifact, ``docs"
 "/evidence-matrix.md``; this page asks what each one owes, not how hard "
@@ -517,29 +517,29 @@ msgid ""
 " here — they are on :doc:`/compliance/evidence`."
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:183 6289529d809b4d8395afa461ab94a4a3
+#: ../../source/evidence/capabilities.rst:183 ed515c1fb0e549d28a27fa015c61f95b
 msgid "Related"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:185 571df3a8730a45258ad6ad9e2f428b6e
+#: ../../source/evidence/capabilities.rst:185 92313ed106be4c3da89f72ac83de6bd3
 msgid ""
 "the entry points themselves: :doc:`/reference/core`, "
 ":doc:`/reference/rule`, :doc:`/reference/bayes`, :doc:`/reference/api`"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:187 4ae8350544a44f129ce50697ff033e16
+#: ../../source/evidence/capabilities.rst:187 1c3a14685d504719918cce0e5f590b3b
 msgid "the limits with their pins: :doc:`/evidence/boundaries`"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:188 e54c9421ad35443698dc4bb9eab370d0
+#: ../../source/evidence/capabilities.rst:188 8ca7f59d751a4bb09b5788ace2f3bceb
 msgid "where a claim's level comes from: :doc:`/evidence/usage`"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:191 13141b965f68436587e406a986044a6c
+#: ../../source/evidence/capabilities.rst:191 500dea086bbc4c54b921f1d2b713cdc6
 msgid "What this page does not claim"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:193 78e6790fc9204108ac05087ee09edb09
+#: ../../source/evidence/capabilities.rst:193 50e094852f2c4c75b5c91010f281738e
 msgid ""
 "This page does not claim that any capability is sufficient, complete or "
 "safe: it records what each one emits when it fails, what it refuses, what"
@@ -551,5 +551,39 @@ msgstr ""
 #~ "whether the answers are right; that "
 #~ "is :doc:`/compliance/evidence` and "
 #~ ":doc:`/framework/verification`"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "**a test id** — an assertion "
+#~ "exists under that name and a "
+#~ "reviewer can open it. A claim id"
+#~ " in the last column is the same"
+#~ " idea with one extra hop: the "
+#~ "claim names the gate that re-reads"
+#~ " the code."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "**``none -- reason``** — nothing is "
+#~ "known to be missing on that axis,"
+#~ " and the reason has to stand "
+#~ "alone. It needs a claim at level"
+#~ " 3 or above (``claim_gate.py:15``), and "
+#~ "no row in the table earns it "
+#~ "today."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "**``na -- reason``** — the axis "
+#~ "does not apply; a structural property"
+#~ " has no run-time refusal to "
+#~ "show."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "**``todo -- reason``** — a known "
+#~ "hole, written down. It is a defect"
+#~ " with a name, and the cells "
+#~ "below are the page's findings."
 #~ msgstr ""
 

@@ -93,11 +93,10 @@ msgid "**Out of range**"
 msgstr "**超出范围**"
 
 #: ../../source/guides/verify-a-pack.rst:32 514c287b65c14d6da725a4278ad31ac7
-#, fuzzy
 msgid ""
 "statistical adequacy of the corpus, and any statement about a real "
 "machine; see :doc:`../evidence/verification`"
-msgstr "语料的统计充分性，以及任何关于真实机器的陈述；见 :doc:`../framework/verification`"
+msgstr "语料的统计充分性，以及任何关于真实机器的陈述；见 :doc:`../evidence/verification`"
 
 #: ../../source/guides/verify-a-pack.rst:36 62e46e93cc684899bd03ed1b7a442a71
 msgid "The task"
@@ -282,7 +281,6 @@ msgstr ""
 "``check_cases()`` 返回 0，而空循环永远正确。"
 
 #: ../../source/guides/verify-a-pack.rst:123 b503ce1c208448ffb3917a0d0852305c
-#, fuzzy
 msgid ""
 "5,000 and not 61,172. The larger corpus was never committed, so a clean "
 "clone cannot replay it; what CI runs is the 5,000-row sample, stratified "
@@ -294,7 +292,7 @@ msgid ""
 msgstr ""
 "是 5,000 而不是 61,172。更大的语料从未提交，干净克隆无法重放；CI 跑的是 5,000 行样本，分层抽样使八个程序 "
 "id、四个状态码以及非推荐状态全部出现。oracle 本身按决定留在树外——它就是那份 Python 参照实现，而计划第 6 节要求交付库不含 "
-"Python 依赖。这条边界由 :doc:`../framework/verification` 说明，路径写在 ``docs/evidence-"
+"Python 依赖。这条边界由 :doc:`../evidence/verification` 说明，路径写在 ``docs/evidence-"
 "matrix.md`` 的那一行里。"
 
 #: ../../source/guides/verify-a-pack.rst:131 ba8153f2b97641c68094f805fdd6d87f

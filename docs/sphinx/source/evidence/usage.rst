@@ -45,7 +45,7 @@ Where every field comes from
 
 The columns map to the file's fields: ``id``, ``text`` copied verbatim,
 ``level``, ``gate`` shortened to file plus rule ids, and ``test`` or
-``artifact``. The page prints the level rather than paraphrasing it, but nothing
+``artifacts``. The page prints the level rather than paraphrasing it, but nothing
 compares this copy with the file, which is the weakest link here.
 
 A test pin is a name rather than a line: test files sit outside the set of files
@@ -58,10 +58,11 @@ explains that level and no higher, nothing checks it, and it is what a reviewer
 should read first.
 
 Two rules select the rows: every claim whose ``subject`` names no pack, and, from
-the per-domain claims, those stating a domain's role or scope rather than a value
-one of its inputs must produce. The per-domain ceilings and orderings are not
-listed one by one; the family table describes their mechanism and each domain
-page cites its own.
+the per-domain claims, those that state a mechanism, a fidelity label or a
+domain's role rather than the value one of its inputs must produce. The
+per-domain ceilings, orderings and conservative-fallback values are not listed
+one by one; the family table describes their mechanism and each domain page
+cites its own.
 
 The claims the whole site leans on
 ----------------------------------
@@ -107,7 +108,8 @@ The claims the whole site leans on
        split is declared
      - 2
      - ``interface_gate.py:12`` V1–V5
-     - ``InterfaceContract.TheSplitIsWhatTheCompilerSees``
+     - the gate, which reads the trait out of ``pack.hpp`` and refuses a test
+       that applies it to a registered pack
    * - ``domain-list-derived``
      - the delivered domain count is derived from the registered packs, not
        written by hand

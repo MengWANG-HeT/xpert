@@ -22,13 +22,14 @@ That leaves two places a unit can live, and both are weaker than a field:
 * inside the identifier, when the author put it there — ``dry_weight_g``
   (``types.hpp:245``), ``spin_rpm`` (``types.hpp:231``),
   ``wash_duration_min`` (``types.hpp:232``);
-* in a trailing comment, when the author did not — ``ambient_water`` is
-  documented as "true = no heating" (``types.hpp:230``) because the name cannot
-  say it.
+* in a trailing comment, when the author did not — ``ambient_water`` means
+  "cold or ambient water", scoped to denim (``types.hpp:230``), which is a
+  temperature class and a fabric hint rather than a unit: the boolean name can
+  say none of it.
 
 The named constants give the unit up entirely. ``kTemp20``, ``kSpin400`` and
 ``kMin52`` are temperature, drum speed and minutes respectively
-(``rule_pack.hpp:39``, ``rule_pack.hpp:43``, ``rule_pack.hpp:52``), and nothing
+(``rule_pack.hpp:39``, ``rule_pack.hpp:43``, ``rule_pack.hpp:71``), and nothing
 in the name survives to tell you which is which. The table below is what the
 suffixes would have been.
 
@@ -98,7 +99,7 @@ The symbol table
      - the same quantities with the unit dropped from the name
      - none in the name
      - the pack
-     - ``rule_pack.hpp:39``, ``rule_pack.hpp:52``
+     - ``rule_pack.hpp:39``, ``rule_pack.hpp:76``
    * - ``item_count``, ``kMaxLoadItems``
      - how many garments a request carries
      - count

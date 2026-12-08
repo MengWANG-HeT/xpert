@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 18:59+0800\n"
+"POT-Creation-Date: 2026-12-08 19:27+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/evidence/verification.rst:2 319f460bbdcb43a89103b0c90e73646b
+#: ../../source/evidence/verification.rst:2 2cf11ee1620441eba6d225957cbcb9fb
 msgid "What has run, and what has not"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:4 da4753e74059461da3c86ab51babae89
+#: ../../source/evidence/verification.rst:4 f8be483271124612a913c05d54978448
 msgid ""
 "This page answers one question: for each tier this repository can reach, "
 "what did a run actually show, and what does that leave unsaid? It does "
@@ -32,85 +32,85 @@ msgid ""
 "target."
 msgstr ""
 
-#: ../../source/evidence/verification.rst:10 a9da8e733c32421eb36a5af4e3dfd2ee
+#: ../../source/evidence/verification.rst:10 e3865c99ece347a297e17105afb570a6
 msgid "Three tiers, three different statements"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:16 e90f8bae367843418b41d6124ee6709a
+#: ../../source/evidence/verification.rst:16 a95cf108bd1d4f40bdd29fa487ab0ab5
 msgid "Tier"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:17 7fb08da6875b4161a79020518de74da7
+#: ../../source/evidence/verification.rst:17 412f3e1ee0ca4e22b7a05c043e86a1e8
 msgid "What a green run shows"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:18 0609883744d2438bac99e03642c7cf83
+#: ../../source/evidence/verification.rst:18 6c33f7808bec4e71abd340cd223cf4ca
 msgid "What it leaves unsaid"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:19 4ca61168c12a42d0823c31137009f4a9
+#: ../../source/evidence/verification.rst:19 668dea447edb428c950d96032fa800e4
 msgid "**Host**"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:20 02bf12b35ca041459717020487fa65f1
+#: ../../source/evidence/verification.rst:20 3c32dcdb6e0b4d0e8c0a9dbacb93d5d4
 msgid ""
 "the package builds and the loaded suite passes. Tests run on two OS legs "
 "(``full-test-automation.yml:39``); the three-OS build leg switches the "
 "suite off (``ci-build-test.yml:77``)"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:23 8a75f96055884728910a4a739704443e
+#: ../../source/evidence/verification.rst:23 ce854463627047fd8458e5eb7329a3a6
 msgid "nothing about a target compiler or a target runtime"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:24 62f4ed0959b941d58aa10b79a0ccb776
+#: ../../source/evidence/verification.rst:24 95c3e0dd40b041ec98ac1028f900e740
 msgid "**Cross-compiled**"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:25 199c5f927c2d4cbcb9c84601188d428b
+#: ../../source/evidence/verification.rst:25 05c8158aafe94732957a09996eb0e1a1
 msgid ""
 "two targets produce archives of the expected architecture (``cross-"
 "compile.yml:29``, ``cross-compile.yml:31``)"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:27 929ac86cf76240e1924fbb642414d7c9
+#: ../../source/evidence/verification.rst:27 32f342cea1d44f2282688c70c55c459b
 msgid ""
 "that either archive runs. The checker asks only whether the toolchain "
 "turns the real sources into archives (``cross_compile_check.py:2``)"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:29 8f80c2635a274c26b81f8ca83fa95adb
+#: ../../source/evidence/verification.rst:29 5b63c4d793cd40beba9941f28e133237
 msgid "**Simulated**"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:30 26c8c655911b4cbaa45182aa6ddb5df4
+#: ../../source/evidence/verification.rst:30 afc9fc81c07e42caa2f408c51ea8b530
 msgid ""
 "the frozen vector table is the table the host test also reads, and the "
 "emulator executes it"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:32 defe5d1d7af244439271f2f29c109536
+#: ../../source/evidence/verification.rst:32 3f684301310849e58ddf8dbf7bc41617
 msgid ""
 "a chip. Execution is the software-in-the-loop run's answer and needs an "
 "emulator (``kat_gate.py:34``); a simulator cannot stand for silicon "
 "(``claim_gate.py:17``)"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:35 7853c69beb9640e8b149668ceabb98bd
+#: ../../source/evidence/verification.rst:35 e5c9412c557d43fe9536dad0e5f403be
 msgid "**On silicon**"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:36 cf0c971529bb471eb91f6a9e22aa5d63
+#: ../../source/evidence/verification.rst:36 f633287e6e494c019b8e2bcb6f78c390
 msgid "nothing"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:37 29fc5ffb3fbb4c79b1520aa262d84285
+#: ../../source/evidence/verification.rst:37 f7f50a5427de4dbbb1630a530a3d00b3
 msgid ""
 "a pack has run on a board; no latency or memory figure exists anywhere in"
 " this repository (``release_evidence.py:192``)"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:40 67ce6b23e0fc45f18836efa325532cb6
+#: ../../source/evidence/verification.rst:40 1669e8c65b2d4c6081bb0f57ea42040b
 msgid ""
 "The third tier is the one that is easy to overstate. A simulated pass and"
 " a host pass are both green, and only one of them says the code executes "
@@ -120,7 +120,7 @@ msgid ""
 "are different sentences, and this page keeps them apart."
 msgstr ""
 
-#: ../../source/evidence/verification.rst:46 988561a1ef5f4b5fb5362ece6ab9df6a
+#: ../../source/evidence/verification.rst:46 997e22ad61cc416daf70317ef29a921a
 msgid ""
 "The cross-compile tier is deliberately narrower than the emulator tier. "
 "The online gate builds two targets, one A-core Linux image and one M-core"
@@ -129,51 +129,51 @@ msgid ""
 "the right architecture, not to enumerate every core this library might "
 "fit. The emulator sweep covers more cores, and it is local-only by "
 "decision: wiring it into an ordinary push job is the shape the CI policy "
-"gate refuses (``ci_policy_gate.py:32``)."
+"gate refuses (``ci_policy_gate.py:10``)."
 msgstr ""
 
-#: ../../source/evidence/verification.rst:55 579721838e244d1a8710d602cf9d241b
+#: ../../source/evidence/verification.rst:55 2db65aea0388472693d35a891045cfe4
 msgid "Reproducing each tier"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:58 da7879bca59248f09fa343d4667b00db
+#: ../../source/evidence/verification.rst:58 a627c93e4dbe4bfd86b351b82dd834b8
 msgid "Host"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:60 875291a1574b48428b5fbf4cc43defe4
+#: ../../source/evidence/verification.rst:60 614dd4b3749c41e9aaf2780c65a8b61e
 msgid ""
 "Needs Conan 2, a C++17 compiler, and the ETL headers Conan fetches. The "
 "suite is behind the same Conan switch the tests job passes (``full-test-"
 "automation.yml:94``)."
 msgstr ""
 
-#: ../../source/evidence/verification.rst:68 1771cc5e7eca4972957dda153e479097
+#: ../../source/evidence/verification.rst:68 05d68e1ea4f04e24ae4014d147e0fd71
 msgid "QEMU"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:70 2700c073388e4108aca72dc0a6d45582
+#: ../../source/evidence/verification.rst:70 453657dbc3c644418eda48a77bcb5069
 msgid ""
 "Needs ``qemu-system-arm``, the ``arm-none-eabi`` toolchain and the ETL "
 "headers. Neither script runs in CI: a heavy check may only run in the "
-"caller declared for it (``ci_policy_gate.py:32``)."
+"caller declared for it (``ci_policy_gate.py:10``)."
 msgstr ""
 
-#: ../../source/evidence/verification.rst:81 77f124904b8f41b9bc71572c62df88fe
+#: ../../source/evidence/verification.rst:81 a1b79a3c068549a59beaff8f164f4809
 msgid "Renode"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:83 21fafaf5dd9e4d078fcce68f3980cc0e
+#: ../../source/evidence/verification.rst:83 1fbe4ebae493431dbb8c4af840ace2b1
 msgid ""
 "Needs Renode, the same ``arm-none-eabi`` toolchain, and the xpack "
 "``riscv-none-elf`` toolchain for the RISC-V image. The sweep is local-"
-"only by the same rule (``ci_policy_gate.py:32``)."
+"only by the same rule (``ci_policy_gate.py:10``)."
 msgstr ""
 
-#: ../../source/evidence/verification.rst:92 d91f54a74a674d14901a193513c6b386
+#: ../../source/evidence/verification.rst:92 f14579b3785e4739be0f094d761cc93e
 msgid "Four gaps no gate closes"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:94 63271a3ae547493db06b594ea2bc8071
+#: ../../source/evidence/verification.rst:94 f99c33825ba5409ab2195f9eaf9a1984
 msgid ""
 "The canonical statement of the four gaps is "
 ":doc:`../compliance/evidence`. What this page records is narrower: none "
@@ -181,75 +181,75 @@ msgid ""
 "amount of green here moves them."
 msgstr ""
 
-#: ../../source/evidence/verification.rst:102 2ca7876e93e248b7944ee588d87bdf60
+#: ../../source/evidence/verification.rst:102 4ca711b058ca4434bf97c8b867b72347
 msgid "Not counted here"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:103 d2ed97b0815447c1a59be923f61578de
+#: ../../source/evidence/verification.rst:103 455ea2c13a314e50bd78072d0e38c13c
 msgid "Why a gate cannot close it"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:104 3ef638d281c341cca76445f9cadbc51c
+#: ../../source/evidence/verification.rst:104 a2f4c0d7c9694e09a2d7f3c6f14aa06e
 msgid "What would close it"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:105 70dccce0a86046d9b0598b7f2c52618e
+#: ../../source/evidence/verification.rst:105 f21b93c26d8f40ff8fae5dcbe631a7ea
 msgid "Independence"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:106 ad02cc1ba6024c9485ef21b0801e91c8
+#: ../../source/evidence/verification.rst:106 848266a9f8dc422b96374f27225a9100
 msgid ""
 "one person plus automation reproduces a result; it does not produce a "
 "second opinion"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:108 4e31bf7013f14792a92b27dc6901a007
+#: ../../source/evidence/verification.rst:108 820f0c2876e944e98e970f432fb902d6
 msgid "a party who is not the author"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:109 d41f0a99187b4ee387b1564b7dd02c86
+#: ../../source/evidence/verification.rst:109 ab6678a9f459412ea25cdce9199b0be2
 msgid "Tool qualification"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:110 cc6fa925dbd74661ada753ce0c517b4d
+#: ../../source/evidence/verification.rst:110 f496f870af5043b0bf509ff2af672961
 msgid "the compiler, the analyser and the coverage tool are used, not qualified"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:111 614334b7da754a5b9cff0877b8965680
+#: ../../source/evidence/verification.rst:111 1bb74ce15229436fa950940e963e70e9
 msgid "a qualified toolchain with its own evidence"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:112 80350c02708d4bd5b14cac14484f2b0f
+#: ../../source/evidence/verification.rst:112 b9d4efa9910f42498b83982bf135fd2d
 msgid "Field evidence"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:113 0e61361035794862831c945427f7fb9e
+#: ../../source/evidence/verification.rst:113 26875503eef648f180445953d98024fb
 msgid "no board and no user data are in this repository"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:114 bd913218438c4c629f31f816f21e5dd9
+#: ../../source/evidence/verification.rst:114 f785d84160624b07b643f7999c1ac793
 msgid "a board run and field records"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:115 2410e99c30a34cf5b6a041709bc9543b
+#: ../../source/evidence/verification.rst:115 e6141892a87b4bc2b49738e04ebdfdd7
 msgid "Knowledge acquisition"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:116 992fde9755d846deb74841e54cc525c4
+#: ../../source/evidence/verification.rst:116 c6fd6aa22fb54085a4163ce110a36299
 msgid ""
 "the rules come from one source and no independent expert consensus was "
 "measured"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:117 264424e7d75e46249b4012292c302b15
+#: ../../source/evidence/verification.rst:117 a503f6891a6340809f25718ca17753c2
 msgid "an independent panel"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:120 707b98b7f90a4e46af900833a4b4dade
+#: ../../source/evidence/verification.rst:120 a5f4b7960cfd431b83271d9e79925417
 msgid "Claims this page rests on"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:122 fcc6e89909b949b0897448ed9dc501ed
+#: ../../source/evidence/verification.rst:122 0b25141c06ad4418a502c31ea0742e87
 msgid ""
 "Two claim ids carry the sentences above: ``rule-parity-5000`` for the "
 "host parity chain, and ``bayes-golden-kat`` for the simulated one. The "
@@ -257,23 +257,22 @@ msgid ""
 "this page does not repeat it."
 msgstr ""
 
-#: ../../source/evidence/verification.rst:126 b7cb996c61404d6980c5c90b91172f8b
+#: ../../source/evidence/verification.rst:126 e5f7db9c3ad14112a9df73ecd8b756ec
 msgid ""
 "Every project gate is discovered from one directory and has to be named "
 "by an inventory entry, so a gate that exists but is not wired is red "
 "rather than forgotten (``p3_gate.py:6``, ``p3_gate.py:10``). The native "
 "quality gates are separate commands — ``format``, ``tidy`` and ``guard`` "
-"(``gates.py:497``, ``gates.py:499``) — and CI reaches the project gates "
-"through one script (``ci-orchestrator.yml:230``). A gate that answers "
-"\"not checked\" says so with a count; that distinction is what this page "
-"depends on."
+"(``gates.py:496``) — and CI reaches the project gates through one script "
+"(``ci-orchestrator.yml:230``). A gate that answers \"not checked\" says "
+"so with a count; that distinction is what this page depends on."
 msgstr ""
 
-#: ../../source/evidence/verification.rst:134 c4a202a6ba7c43e3be2eca2d629a0882
+#: ../../source/evidence/verification.rst:134 215b396bb8334ef7861c580c9b0f45af
 msgid "What this page does not claim"
 msgstr ""
 
-#: ../../source/evidence/verification.rst:136 ad7d20b7aebd405da40bf7d398655a80
+#: ../../source/evidence/verification.rst:136 1b332d4c67c14f55a1e18c559472b46e
 msgid ""
 "This page does not claim that a passing gate makes a result true on a "
 "target, that a simulator is a measurement, or that this repository has "
@@ -281,4 +280,58 @@ msgid ""
 " above are the only ways to run the library — a consumer can run anything"
 " it links — only that they are the ways this repository has evidence for."
 msgstr ""
+
+#~ msgid ""
+#~ "The cross-compile tier is deliberately"
+#~ " narrower than the emulator tier. The"
+#~ " online gate builds two targets, one"
+#~ " A-core Linux image and one M-core"
+#~ " bare-metal image (``cross-"
+#~ "compile.yml:29``, ``cross-compile.yml:31``), because"
+#~ " it exists to answer whether the "
+#~ "toolchain produces an archive of the "
+#~ "right architecture, not to enumerate "
+#~ "every core this library might fit. "
+#~ "The emulator sweep covers more cores,"
+#~ " and it is local-only by "
+#~ "decision: wiring it into an ordinary "
+#~ "push job is the shape the CI "
+#~ "policy gate refuses (``ci_policy_gate.py:32``)."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Needs ``qemu-system-arm``, the ``arm-"
+#~ "none-eabi`` toolchain and the ETL "
+#~ "headers. Neither script runs in CI: "
+#~ "a heavy check may only run in "
+#~ "the caller declared for it "
+#~ "(``ci_policy_gate.py:32``)."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Needs Renode, the same ``arm-none-"
+#~ "eabi`` toolchain, and the xpack "
+#~ "``riscv-none-elf`` toolchain for the "
+#~ "RISC-V image. The sweep is local-"
+#~ "only by the same rule "
+#~ "(``ci_policy_gate.py:32``)."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Every project gate is discovered from"
+#~ " one directory and has to be "
+#~ "named by an inventory entry, so a"
+#~ " gate that exists but is not "
+#~ "wired is red rather than forgotten "
+#~ "(``p3_gate.py:6``, ``p3_gate.py:10``). The native"
+#~ " quality gates are separate commands "
+#~ "— ``format``, ``tidy`` and ``guard`` "
+#~ "(``gates.py:497``, ``gates.py:499``) — and CI"
+#~ " reaches the project gates through "
+#~ "one script (``ci-orchestrator.yml:230``). A"
+#~ " gate that answers \"not checked\" "
+#~ "says so with a count; that "
+#~ "distinction is what this page depends"
+#~ " on."
+#~ msgstr ""
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 18:59+0800\n"
+"POT-Creation-Date: 2026-12-08 19:27+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/framework/symbols.rst:2 b88585189e5c4653b06d4fd75fc8b21c
+#: ../../source/framework/symbols.rst:2 100990de0e1b472a917177427a783ef4
 msgid "Symbols, units and frames"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:4 d0ff63a437784d39883caa7746ca3275
+#: ../../source/framework/symbols.rst:4 3e6af55659e64a2383b3fd02c11d89ce
 msgid ""
 "This page answers where a quantity's unit, frame and sign are written "
 "down, and what each name in the prose is allowed to mean. It does not "
@@ -32,11 +32,11 @@ msgid ""
 ":doc:`glossary`."
 msgstr ""
 
-#: ../../source/framework/symbols.rst:10 adc2472e84d94359bcac3fb8295cfe24
+#: ../../source/framework/symbols.rst:10 2ef63775ba0e44f5a684eb97f7df8542
 msgid "Where a unit is written down"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:12 6cafe0ed602f4aafbb349ca6273d331d
+#: ../../source/framework/symbols.rst:12 ca802fe51b1a4eb4899e56f7766766d2
 msgid ""
 "The vocabulary has a field for it. ``FieldSpec`` carries a ``unit`` "
 "beside the canonical name and the two engine aliases, and its comment "
@@ -48,368 +48,369 @@ msgid ""
 " different shape."
 msgstr ""
 
-#: ../../source/framework/symbols.rst:20 12e0ca28fea446879b0c05e38e76ee36
+#: ../../source/framework/symbols.rst:20 e6b67cfafb1d4215833fc3fbf66f2fc5
 msgid "That leaves two places a unit can live, and both are weaker than a field:"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:22 ac2e252220e44eb6b6f95dfa18718b56
+#: ../../source/framework/symbols.rst:22 856ed14287e545c3ba54d99885e159f0
 msgid ""
 "inside the identifier, when the author put it there — ``dry_weight_g`` "
 "(``types.hpp:245``), ``spin_rpm`` (``types.hpp:231``), "
 "``wash_duration_min`` (``types.hpp:232``);"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:25 7580932f3f95428c8b3abe2acd9bf1da
+#: ../../source/framework/symbols.rst:25 b45d43ebc173405ea50a0d25e909b996
 msgid ""
-"in a trailing comment, when the author did not — ``ambient_water`` is "
-"documented as \"true = no heating\" (``types.hpp:230``) because the name "
-"cannot say it."
+"in a trailing comment, when the author did not — ``ambient_water`` means "
+"\"cold or ambient water\", scoped to denim (``types.hpp:230``), which is "
+"a temperature class and a fabric hint rather than a unit: the boolean "
+"name can say none of it."
 msgstr ""
 
-#: ../../source/framework/symbols.rst:29 af917c7effc74b2fb0fae469f952acc2
+#: ../../source/framework/symbols.rst:30 086dc4a7eeae4331add5b21c849f1866
 msgid ""
 "The named constants give the unit up entirely. ``kTemp20``, ``kSpin400`` "
 "and ``kMin52`` are temperature, drum speed and minutes respectively "
-"(``rule_pack.hpp:39``, ``rule_pack.hpp:43``, ``rule_pack.hpp:52``), and "
+"(``rule_pack.hpp:39``, ``rule_pack.hpp:43``, ``rule_pack.hpp:71``), and "
 "nothing in the name survives to tell you which is which. The table below "
 "is what the suffixes would have been."
 msgstr ""
 
-#: ../../source/framework/symbols.rst:36 2e6c402f7aa34d0eac58cd8150b5dd04
+#: ../../source/framework/symbols.rst:37 7dd7720c1a9649319ad9bb49fce274c5
 msgid "The symbol table"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:42 e0e5acf7f2604b16afd9f9ddced05a10
+#: ../../source/framework/symbols.rst:43 31c4c4ad360f4722805b4050e81a49f1
 msgid "Symbol"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:43 24b31f65a4d343d1b0101d1fc111c15d
+#: ../../source/framework/symbols.rst:44 d1894cca14d1487ab1cfd05150128245
 msgid "What it names"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:44 d1bdd11d435f46abbae461ab12090afd
+#: ../../source/framework/symbols.rst:45 7787835dcd92487e8a822475e50b0d3e
 msgid "Unit"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:45 6d5dcd89505045c09021210b982e21f0
+#: ../../source/framework/symbols.rst:46 13942b44924042d3918ddb233c0c9cb2
 msgid "Frame"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:46 2190e0abd1954434a3426826f75d6877
+#: ../../source/framework/symbols.rst:47 510a66f8d0984bb68903628645bf8204
 msgid "Defined at"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:47 204f715262fb4e33b80577e714317a0a
+#: ../../source/framework/symbols.rst:48 5c00b90f3d194fc6b9991a7f94fd45b1
 msgid "``dry_weight_g``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:48 e0d0157febc14e3487a858ffd907d259
+#: ../../source/framework/symbols.rst:49 1267a658188743a4ba1c9a0759e4b196
 msgid "mass of one garment"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:49 ../../source/framework/symbols.rst:54
-#: ../../source/framework/symbols.rst:59 1d82a57c6b9b49d587ba49a14d98be45
-#: 6fea8db3950847a3977db50c95ba6207 9ec5956de007491c95cdc2733bd5a619
+#: ../../source/framework/symbols.rst:50 ../../source/framework/symbols.rst:55
+#: ../../source/framework/symbols.rst:60 044e17ad2cec4640915a5c2608b02909
+#: 5fb83f2c5ce14408b3d17e37d8050c91 b22024bbb2544bebaa1e972e19e371a0
 msgid "gram"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:50 62054998147b44f2a0f5007716878303
+#: ../../source/framework/symbols.rst:51 3d970b36d3d34759a12173b7066ce0c9
 msgid "one item; the pack sums the load"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:51 e21ed320e92849438b4274b7954ebbc0
+#: ../../source/framework/symbols.rst:52 e839abc7f4864381b956109eaa54fa06
 msgid "``types.hpp:245``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:52 d2855ff75f204563ace9aecd9f2477a6
+#: ../../source/framework/symbols.rst:53 b9f0925f8b044c8b892c13482a487b87
 msgid "``kDryWeightLimitG``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:53 61cd274acf9a4a26baafcbfc78e4f652
+#: ../../source/framework/symbols.rst:54 7f3a6078635c4d4cb8b25d7c84393caa
 msgid "ceiling on that sum"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:55 ../../source/framework/symbols.rst:60
-#: 0aac1ad1749c4481911ac070e6cd014d c737185e1c6c4425a15c04d9beae1117
+#: ../../source/framework/symbols.rst:56 ../../source/framework/symbols.rst:61
+#: 23060a337b0643f483b212beeff564f8 d8ad1e1951954e0ab31fc62a669c9e85
 msgid "the whole load"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:56 eb32009497d14cdbacc1f6521e7a33be
+#: ../../source/framework/symbols.rst:57 1b5d50e7f3f8418eb598943905f7017b
 msgid "``rule_pack.hpp:35``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:57 89d4b8617fa04411843921aebb48ce2e
+#: ../../source/framework/symbols.rst:58 bdfbfc7de6ee4e7bbb87b18348bfd69f
 msgid "``kLoadTierLowG``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:58 ca632df95b154cdbaff318a65e96d48b
+#: ../../source/framework/symbols.rst:59 1def400bff33481b834201c8c612e527
 msgid "first tier boundary on the same sum"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:61 16858dee863d427fb04f5387f41cfe2e
+#: ../../source/framework/symbols.rst:62 6b4fde39937942bfb1b158989624e683
 msgid "``rule_pack.hpp:36``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:62 f098e6b19c9843318d43268da3401037
+#: ../../source/framework/symbols.rst:63 bda050b4859849dd810d5ccd659fc298
 msgid "``temperature_c``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:63 dd34db0b662148b08517ccd5f0ca7052
+#: ../../source/framework/symbols.rst:64 78271da85af7489bad5575deaa78d42d
 msgid "the setpoint a program runs at"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:64 ../../source/framework/symbols.rst:69
-#: ../../source/framework/symbols.rst:94 24063a9c000d43b49d12824a4dda5567
-#: 7d3db2e30247451d9e9512b0d618f802 975b40e3c2ed44e7af742889b941b265
+#: ../../source/framework/symbols.rst:65 ../../source/framework/symbols.rst:70
+#: ../../source/framework/symbols.rst:95 12d88fc793894dad8d3c49f6e460d0bd
+#: a683581df6174f0cab3636478c066ed7 f65e32d33a1243148bbe550d35902756
 msgid "°C"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:65 ../../source/framework/symbols.rst:75
-#: ../../source/framework/symbols.rst:80 348d0304d1f14399b90d4035df62bce8
-#: 7362ceab4b884dad927b667877f00c82 9693299080534954ba2d5f4021c0b29f
+#: ../../source/framework/symbols.rst:66 ../../source/framework/symbols.rst:76
+#: ../../source/framework/symbols.rst:81 0c4b975fd4284eedb96246857833ff07
+#: 6845530be8fc4934bacc72217361d97c b8a5710b87084d1f926b30178a67c473
 msgid "the program"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:66 0bfb30eac6ce417b93cd8c172b5df594
+#: ../../source/framework/symbols.rst:67 2bfcc50d81cc4cadb95ba00592afa8ad
 msgid "``types.hpp:229``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:67 18f60eb7bd204bbc841a70c847bc7c2d
+#: ../../source/framework/symbols.rst:68 74d0da4a02224e6ea6ed7981b11d6d06
 msgid "``care_wash_max_c``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:68 6acd54191b2844ae82acb04d77f90754
+#: ../../source/framework/symbols.rst:69 4b6e8a4ee22b4eb590e5eaf898e6f2d4
 msgid "the maximum wash temperature the garment tolerates"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:70 0134acf44a8445a89755ec2944123da2
+#: ../../source/framework/symbols.rst:71 2fa957f5db444b0a9624d903a2c77c37
 msgid "the garment"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:71 1e0672421c3d44e585ecad754f306944
+#: ../../source/framework/symbols.rst:72 fb78dad735064c05b20afb3d24500ab3
 msgid "``types.hpp:269``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:72 63e11189bff841dcae172fefd6c53359
+#: ../../source/framework/symbols.rst:73 d2160b45aa32433a948ce0890d85d35e
 msgid "``ambient_water``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:73 9bb57b098a604e008bd724bc040d7150
+#: ../../source/framework/symbols.rst:74 ffa92a8a8f704bce91129c15368f22ac
 msgid "\"do not heat\", as a boolean"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:74 af2fb3c32afd4d85b28530fd6e9eaa8a
+#: ../../source/framework/symbols.rst:75 ced0867b68b04e1dbaa6876fada17f37
 msgid "none"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:76 80daa84d5c8c47008ea34f71732d96d7
+#: ../../source/framework/symbols.rst:77 65ed58da9b364870a3cb13e79c5567b6
 msgid "``types.hpp:230``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:77 4a9fbdf72c7c438a9bbfc32f8f809c7a
+#: ../../source/framework/symbols.rst:78 1b081dfc41b246a49a5036aebc70279a
 msgid "``spin_rpm``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:78 2c378abb2c664834ae67b111730a95d7
+#: ../../source/framework/symbols.rst:79 40220383f4834e3b9685e2775e44583c
 msgid "drum speed"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:79 0e90c1dd86fa48be9e180454b2965a32
+#: ../../source/framework/symbols.rst:80 11398372d05444caa833c4f779c3bc47
 msgid "rpm"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:81 bb220f6ff0114fbc879e014871ab6668
+#: ../../source/framework/symbols.rst:82 55a1c81126274dddb47178fbe3754df0
 msgid "``types.hpp:231``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:82 4c01a247c4524739b95b2d03dfe8c4f8
+#: ../../source/framework/symbols.rst:83 0a847944a31344f88cd94551df3c3bc9
 msgid "``wash_duration_min``, stage ``_min``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:83 e37d1bc1bb894209b23b8699f2872acd
+#: ../../source/framework/symbols.rst:84 62985038f3b043bfa83f5a6cb42b7970
 msgid "elapsed time, per stage and per program"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:84 0b3f8badbdb54e15894854c49bdd2c81
+#: ../../source/framework/symbols.rst:85 f2da905fd7684c4a80639c8b3be6eddf
 msgid "minute"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:85 66943423a1ce4e178296d949546280de
+#: ../../source/framework/symbols.rst:86 bec16ab235264f178c5842b6444c9531
 msgid "program and stage"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:86 b367faf2f9964a5397c6f8b4d6ceffa8
+#: ../../source/framework/symbols.rst:87 6853618af0d9489fad58a98316ef22c4
 msgid "``types.hpp:232``, ``types.hpp:214``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:87 28cee8b61e0340a299e57f6121cc5e6a
+#: ../../source/framework/symbols.rst:88 613bbe83cc2f4345a388406fe1db1f3d
 msgid "``rinse_count``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:88 923e248f604c4fbd91dc0f78174717f4
+#: ../../source/framework/symbols.rst:89 e61b47c340734652a6f723027eab344b
 msgid "how many rinses the answer asks for"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:89 ../../source/framework/symbols.rst:104
-#: ../../source/framework/symbols.rst:109
-#: ../../source/framework/symbols.rst:114 4c01a2b9db5e4f7f81d4adc9e7ee159e
-#: 8060d6a1193d4ea6abe3ed2dc66e0fae a0d987b7f6c245faa3dd84d1a5bd8769
-#: c36dbe11ad0548e2a7c68c21d33c3bdb
+#: ../../source/framework/symbols.rst:90 ../../source/framework/symbols.rst:105
+#: ../../source/framework/symbols.rst:110
+#: ../../source/framework/symbols.rst:115 9b719cac543e4bcfa1eba64ccc597c80
+#: 9f59ecc01817412b8af6a6fb408d8e95 a6b5dcd984bb45dd9655afd5141a140b
+#: cfe2c392726e4972b19b0af0bb62e574
 msgid "count"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:90 795d3c7cf58c4a1d8d03131a1b492fc7
+#: ../../source/framework/symbols.rst:91 77ee9ee6169b4bbcb4b9b320a70c3cf5
 msgid "the recommendation"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:91 cf404623f34b4f09b1cf4a5a330e0f3f
+#: ../../source/framework/symbols.rst:92 7a3cad492740428897943f6b6580b3b2
 msgid "``types.hpp:286``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:92 1879eb0a54814fea9ba171f64424df94
+#: ../../source/framework/symbols.rst:93 05d14b698aff421290b30736b0a49133
 msgid "``temperature_c`` (C ABI)"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:93 b6e4ae5440f94fddbf665bfb9f6c1ce1
+#: ../../source/framework/symbols.rst:94 bd859b7f45ec4046bdbce7ea8ee36280
 msgid "the same setpoint through the C surface, widened to 32 bits"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:95 d000fbf629f448bd8f69a89d34b09741
+#: ../../source/framework/symbols.rst:96 a0b9cdfdd8c548e4a8dc0215c6effaea
 msgid "the C result"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:96 ../../source/framework/symbols.rst:131
-#: 11c0ef7789334f7e9e7a4393ce4bbcba ea45bc75a80c4bd8a19696d948a02911
+#: ../../source/framework/symbols.rst:97 ../../source/framework/symbols.rst:132
+#: 45e40f12fc824e679dc509c5efe867b2 4d47865cb8054af589ed9d244fa41747
 msgid "``washing_api.h:54``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:97 37fa79c73c6144969f94ffcc8c4da734
+#: ../../source/framework/symbols.rst:98 64fa4155cf6a46d18a821e639a49b428
 msgid "``kTemp20`` … ``kMin97``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:98 352c8ec97c6249ddaea232ebf524944b
+#: ../../source/framework/symbols.rst:99 806d45565d454c2d8182b79a943765cd
 msgid "the same quantities with the unit dropped from the name"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:99 da09eaf43a894ab286e56d78c8895d18
+#: ../../source/framework/symbols.rst:100 61b984e5168d489bbcb21e1f96d5fa8c
 msgid "none in the name"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:100 748f97f11af64916a61156ef2ecd54cc
+#: ../../source/framework/symbols.rst:101 e6972e0520a04967b912113d733be03b
 msgid "the pack"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:101 c78b165a038344b48e4ace774554eb4f
-msgid "``rule_pack.hpp:39``, ``rule_pack.hpp:52``"
+#: ../../source/framework/symbols.rst:102 bc0ca55dcf214fcf9d495569b08ae3ef
+msgid "``rule_pack.hpp:39``, ``rule_pack.hpp:76``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:102 780c0ac6c26a4d0b96c03c8047abc78d
+#: ../../source/framework/symbols.rst:103 a9fcf916f8a748418e191e428b500d4d
 msgid "``item_count``, ``kMaxLoadItems``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:103 b15fc4590f8e4de1bbe859a6209acb5f
+#: ../../source/framework/symbols.rst:104 16ee02ab989642608dc52d234f839557
 msgid "how many garments a request carries"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:105 f3cc087071b446a2bc429226690129ef
+#: ../../source/framework/symbols.rst:106 26b8daaa00874273ae7eb9bb878ba1e3
 msgid "the load"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:106 aefe3ae58616472f9e6ada2e6a934a41
+#: ../../source/framework/symbols.rst:107 015394573ced44c483ef6d330070a696
 msgid "``types.hpp:257``, ``types.hpp:33``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:107 767a8fa141314ce8b05989e63c680a2d
+#: ../../source/framework/symbols.rst:108 a5373df000dc44fd939ef0fff14086cf
 msgid "``kMaxObservationFields``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:108 7bbe70569f474041bca5c31e439ca087
+#: ../../source/framework/symbols.rst:109 67e0ebcf974b41559f4e98b570ec8809
 msgid "how many fields one observation holds"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:110
-#: ../../source/framework/symbols.rst:115 6e92eac78b844a08a098798842acead4
-#: e3801cb61d744a19a2ec397344c8c715
+#: ../../source/framework/symbols.rst:111
+#: ../../source/framework/symbols.rst:116 4b7e18016cf2421988d1b49ea6e22bb0
+#: 7877f5eb670e4d6ba6e0d43b233376bc
 msgid "the container"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:111 e380392573c946d1874a6a90996dac6b
+#: ../../source/framework/symbols.rst:112 0d92253dc89b4d4182f58607b031355b
 msgid "``observation.hpp:30``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:112 f9d5bcc7dd4e445197d467d4ecbebadc
+#: ../../source/framework/symbols.rst:113 5c7584c6b21f4ba1b68df842a618303a
 msgid "``kMaxVocabularyFields``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:113 e6533fa862ef4be0b2a43ca62e2fec96
+#: ../../source/framework/symbols.rst:114 0a568169c1f543b8a384846491c31393
 msgid "the same bound, counted per list"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:116 b054ad0e9e814e0e9aef21bf7bbab781
+#: ../../source/framework/symbols.rst:117 2e9580fe5cad4693b7e154bf26e941e9
 msgid "``vocabulary.hpp:26``, ``vocabulary.hpp:11``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:117 4b9585d88cd4462eb703f4d353c47a8f
+#: ../../source/framework/symbols.rst:118 3cea48ce3f0f4a7aa96c18d247279a93
 msgid "``prior_strength``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:118 79eaa55dc34d4afdb90a797ff4e66094
+#: ../../source/framework/symbols.rst:119 73011d16702b4d6383a0712dd180a909
 msgid "extra prior weight for one expert answer"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:119 ce2c8e18060c4378a03dc321b5d43e8c
+#: ../../source/framework/symbols.rst:120 f1389c2801894dc6b56aff0e89ec0f0c
 msgid "a pseudo-count, no unit"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:120 60f10e0028634400a84e0e175fa5fef9
+#: ../../source/framework/symbols.rst:121 4352be06e65a4077b51648c1c646c92f
 msgid "the prior table"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:121 bf58e3faddbe4284ac6d07d647da74db
+#: ../../source/framework/symbols.rst:122 e5b965db23474af5bd7b2b71b17e33e0
 msgid "``prior.hpp:27``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:122 d458df8f5013407fad7ee2996d1d35fb
+#: ../../source/framework/symbols.rst:123 6638dd7056b34b22acf910ca7dc39d1d
 msgid "``alpha``, ``m0_alpha``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:123 d266cb34bd09408a99436dd9c9111ceb
+#: ../../source/framework/symbols.rst:124 38f819332e104741847e7914e88f2c6a
 msgid "the stored counts a distribution is formed from"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:124 2a433ed19c2349a0a21bfa265d676de7
+#: ../../source/framework/symbols.rst:125 d2945d0f36854b1ba98c0bbe3afcd452
 msgid "pseudo-counts, no unit"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:125 299de5ad04444074a4ffd0f6ee87a222
+#: ../../source/framework/symbols.rst:126 2f5af869deb4462ca65e2b0bd760c2b6
 msgid "posterior, and missing-observation fallback"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:126 6b799a45a21e4a3091e4b5ca2020fceb
+#: ../../source/framework/symbols.rst:127 6c62c34c64214e5fa8439e258650777b
 msgid "``update.hpp:132``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:127 ce7a58c017194c3dba55166548454f9e
+#: ../../source/framework/symbols.rst:128 cc765f07f7b5464198f9cf2483852bc6
 msgid "``-2`` / ``-1`` in the C result"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:128 3b82e032f62243739db5b7c360d9e4c0
+#: ../../source/framework/symbols.rst:129 84ce62feec34421181fafe4d2a02219e
 msgid "\"nothing recommended\" / \"ambient water\""
 msgstr ""
 
-#: ../../source/framework/symbols.rst:129 49d5199c1926462a88993e35f5ba5598
+#: ../../source/framework/symbols.rst:130 ea51516af3fe41459d90dae4becfb381
 msgid "none; packed into the value"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:130 36311faaa2f54e12906b86da3b9c2ad9
+#: ../../source/framework/symbols.rst:131 d3fc273f6a6843858d62dd4a6747c3c0
 msgid "the C ABI result"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:134 d1cc5816b71946a79cec6a87458046ff
+#: ../../source/framework/symbols.rst:135 15c4c403654d422b8663cba4e2a1a048
 msgid "Three frames that change the meaning"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:136 9eb9d1c196ec4d2a94b1590f0a0d186b
+#: ../../source/framework/symbols.rst:137 206363f83e694b3bbd17bbc08291fc7d
 msgid ""
 "**Per item and per load.** ``dry_weight_g`` is one garment. The pack sums"
 " the finite ones into a total (``rule_pack.hpp:683``) and compares that "
@@ -418,7 +419,7 @@ msgid ""
 "the number of garments."
 msgstr ""
 
-#: ../../source/framework/symbols.rst:141 b7967f833a17410fa4c670ed27827d9c
+#: ../../source/framework/symbols.rst:142 6eebd8cd7a3b43eb82540809ca4d4abd
 msgid ""
 "**Setpoint, label ceiling, and \"no heating\".** A program runs at a "
 "temperature (``types.hpp:229``), a garment carries a maximum it will "
@@ -427,7 +428,7 @@ msgid ""
 "physical quantity, three different frames."
 msgstr ""
 
-#: ../../source/framework/symbols.rst:147 1a2e7dbe5efc47eb8d4a243ab9c58bd6
+#: ../../source/framework/symbols.rst:148 51a92b8d9a6b4149bb0f8c03664de22c
 msgid ""
 "**Sentinel and flag.** The C++ result says \"there is no temperature\" "
 "with a separate field, ``has_temperature`` (``types.hpp:281``). The C ABI"
@@ -442,103 +443,103 @@ msgid ""
 " wide one."
 msgstr ""
 
-#: ../../source/framework/symbols.rst:159 eaf365bb2db74f499e2597e93441ac5a
+#: ../../source/framework/symbols.rst:160 e07343993a0443eda53a766892dfd633
 msgid "Roles and value families"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:161 aafdfaee541347d197695799781eecbb
+#: ../../source/framework/symbols.rst:162 a8917a0f32f54314927aaf343b2385df
 msgid ""
 "The remaining names carry no unit at all, and the point of listing them "
 "is that nobody should attach one."
 msgstr ""
 
-#: ../../source/framework/symbols.rst:168 3698c2405fb54afc91acea3917b42a8f
+#: ../../source/framework/symbols.rst:169 5ec2c644291a437f82ae3c0726efdf9f
 msgid "Name"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:169 6040580b4f3a4a2e8e47079fb2464902
+#: ../../source/framework/symbols.rst:170 a1882c571ba244b4b7fc0816e19e909f
 msgid "What it encodes"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:170 4360d5e5506e4157a0be03655fc45ecf
+#: ../../source/framework/symbols.rst:171 3ac853184efe49c1b4ecf316d39ec9e5
 msgid "Where"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:171 973c9a3f42614ee78b4796e25017416c
+#: ../../source/framework/symbols.rst:172 84bd501e1b124959b0b9fdfcb8b3240e
 msgid "``ThresholdRole``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:172 93fbae01b7904d2caf8f1a2486dca675
+#: ../../source/framework/symbols.rst:173 26abea4539654291aa9b88d3bd410991
 msgid "who may change a value: Safety, Engineering, Preference"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:173 3acc08f104f54a6da719b59eb0f83e4b
+#: ../../source/framework/symbols.rst:174 cd4a4146629444b5883baa8894727840
 msgid "``thresholds.hpp:25``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:174 1eb529805a2f492fa20bcd05b4976af8
+#: ../../source/framework/symbols.rst:175 459a89d1f8b141d7a84e3b39d2c3a7a5
 msgid "``role`` on a declaration"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:175 6395335f68aa4a4b9331ef8ecf49e25a
+#: ../../source/framework/symbols.rst:176 4660fdb165de43df96d953713879715e
 msgid "the same three words as free text, checked by nothing"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:176 3fabf9f0dd554f328c3a1123b6c4ec9a
+#: ../../source/framework/symbols.rst:177 ee9e8bdfa63547c888158ab45a2fc749
 msgid "``manifest.hpp:36``, ``manifest.hpp:9``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:177 58674cd1c70a4f5ba845f7a7e8038579
+#: ../../source/framework/symbols.rst:178 9a7ecc6ce0f14cba9485bfae95fffd68
 msgid "``Origin``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:178 38f6b73afdab46bca77cab64d9211df2
+#: ../../source/framework/symbols.rst:179 23f0e51e12aa4175b7cb149b1012a495
 msgid ""
 "where a value came from: computed here, a domain default, or outside this"
 " engine's vocabulary"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:180 294a7e36ba5e4c0da3d788d81a251e60
+#: ../../source/framework/symbols.rst:181 370af3140510461f9541cccdef64cd51
 msgid "``decision.hpp:27``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:181 fc1d1fcc71f44e98b88afba1010b6f45
+#: ../../source/framework/symbols.rst:182 1605ddee793b42feaaa15c9bc19e5953
 msgid "``Certainty``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:182 a6fafcf9a9bb402f945e2e4abb63d71c
+#: ../../source/framework/symbols.rst:183 2864d87230314bbe95d5af351e8b99b9
 msgid "how much the engine trusts it"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:183 a6886f82d02149d2813453e23df46cc0
+#: ../../source/framework/symbols.rst:184 99da0f24414b4d3695aa350e4fe06b7a
 msgid "``decision.hpp:34``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:184 8dc6eba1d12c48178c754e29c601c72d
+#: ../../source/framework/symbols.rst:185 b68601bbb7d4416ea0394f242f76081a
 msgid "``SafetyClass``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:185 b4dc5efc38214516950d9050f6e53f9b
+#: ../../source/framework/symbols.rst:186 f3680b9d0c42492fbc052e5a8a7b4cd4
 msgid "the context a pack is intended for"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:186 a0eaff40de59410ab1a1e4a753f5518c
+#: ../../source/framework/symbols.rst:187 fe488d447bc44cb48f83dd14fbf9cd97
 msgid "``manifest.hpp:25``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:187 6416ef8474364feb9e2cbd8f2ba60c9b
+#: ../../source/framework/symbols.rst:188 6bc6d91e40664092b3ff4b6527f2f9a2
 msgid "``XPERT_ABI_VERSION``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:188 162634e95b7c4f588c8e2741240f0018
+#: ../../source/framework/symbols.rst:189 5a2aeb33d9cf42ec80357fc93d43e842
 msgid "a protocol counter, not a version"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:189 8de2738763a044c68b644006090c5831
+#: ../../source/framework/symbols.rst:190 7239ff64a277475ea0178997e20530ed
 msgid "``xpert_types.h:26``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:191 3023963d4d9c4a5fb2b64d1264978c06
+#: ../../source/framework/symbols.rst:192 20d84e13278448528bafa57701d36f5c
 msgid ""
 "``Origin`` and ``Certainty`` are independent: a value the engine computed"
 " can still be the fallback one, because the two fields have separate "
@@ -546,11 +547,11 @@ msgid ""
 "``decision.hpp:79``)."
 msgstr ""
 
-#: ../../source/framework/symbols.rst:196 5afd01b99522400baa101ef2a96c087e
+#: ../../source/framework/symbols.rst:197 356f33858f17435e824a3c43cf110aee
 msgid "What this page does not claim"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:198 54cea2fea23f45a09d174e2c6ca2c7ab
+#: ../../source/framework/symbols.rst:199 e8e87c35307d4514a0041490b9f4df76
 msgid ""
 "There is no symbol registry behind this page and no gate over it. The "
 "table is maintained by hand from the declarations it points at, and a "
@@ -558,14 +559,37 @@ msgid ""
 " red."
 msgstr ""
 
-#: ../../source/framework/symbols.rst:202 43c7963ad6b9402dbdf315ec1ecfd8ee
+#: ../../source/framework/symbols.rst:203 9588125aa0dd46148833d65d5fa578ab
 msgid "No claim in the ledger covers units, frames or signs."
 msgstr ""
 
-#: ../../source/framework/symbols.rst:204 aea527710fd14189b73f661ede58e111
+#: ../../source/framework/symbols.rst:205 68dd2be751ec4c02be7a36839ac1d9fb
 msgid ""
 "This page does not claim that any unit is checked: the vocabulary "
 "declares a ``unit`` field that no pack fills, nothing in the tree "
 "converts between units, and no gate reads this table."
 msgstr ""
+
+#~ msgid ""
+#~ "in a trailing comment, when the "
+#~ "author did not — ``ambient_water`` is"
+#~ " documented as \"true = no heating\""
+#~ " (``types.hpp:230``) because the name "
+#~ "cannot say it."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The named constants give the unit "
+#~ "up entirely. ``kTemp20``, ``kSpin400`` and "
+#~ "``kMin52`` are temperature, drum speed "
+#~ "and minutes respectively (``rule_pack.hpp:39``, "
+#~ "``rule_pack.hpp:43``, ``rule_pack.hpp:52``), and "
+#~ "nothing in the name survives to "
+#~ "tell you which is which. The table"
+#~ " below is what the suffixes would "
+#~ "have been."
+#~ msgstr ""
+
+#~ msgid "``rule_pack.hpp:39``, ``rule_pack.hpp:52``"
+#~ msgstr ""
 

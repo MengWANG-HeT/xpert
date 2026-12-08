@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 18:59+0800\n"
+"POT-Creation-Date: 2026-12-08 19:27+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/development/reproducing.rst:2 f29321b2d8404bbd8e9e9706d70cc4de
+#: ../../source/development/reproducing.rst:2 6f2fb033a9f84e0690555465a2758d5a
 msgid "Reproducing the numbers on this site"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:4 797f556f218b4226ac9781005bce97f5
+#: ../../source/development/reproducing.rst:4 3b4bfb5a043940b784c7364662710a19
 msgid ""
 "This page answers one question: which command regenerates or re-checks "
 "each number this site prints, and what has to be installed first? It does"
@@ -31,11 +31,11 @@ msgid ""
 "or Conan cache passes on another."
 msgstr ""
 
-#: ../../source/development/reproducing.rst:9 42a709043010484085740b50b6e13a00
+#: ../../source/development/reproducing.rst:9 1d1a3ef70e6643b88b4c4af24e8f7040
 msgid "Before you run anything"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:11 47a39ac5889d4b39a63a6b28726d59b1
+#: ../../source/development/reproducing.rst:11 64adcc05aec442ffb2ecf1853297843a
 msgid ""
 "The gates are Python scripts with no dependency beyond the standard "
 "library and git. The package suite needs Conan 2, a C++17 compiler and "
@@ -46,15 +46,15 @@ msgid ""
 " at the version the pins record; nothing else does."
 msgstr ""
 
-#: ../../source/development/reproducing.rst:19 a04842f44d0f4315b2db4f8db1da5861
+#: ../../source/development/reproducing.rst:19 78ac45cd77eb4525854dde4218f09a50
 msgid "One command that runs every project gate"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:21 498c79fb7a3741e2a71643328b363530
+#: ../../source/development/reproducing.rst:21 a8154bff14a847beadc623e1e28107e9
 msgid "From the repository root:"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:27 3b1b207f46f044b5a899e1cb857f50da
+#: ../../source/development/reproducing.rst:27 14905e5a22f2478986f93ebcb7bc7bb0
 msgid ""
 "The script discovers every ``*_gate.py`` rather than carrying a list, and"
 " the inventory refuses a gate that exists but is named by no covered "
@@ -64,24 +64,24 @@ msgid ""
 "same file through the project-gates job (``ci-orchestrator.yml:230``)."
 msgstr ""
 
-#: ../../source/development/reproducing.rst:33 69a94d95632d4c0a86ae443ffb010396
+#: ../../source/development/reproducing.rst:33 107868e29e044a63b6d4b9a42f02ca7c
 msgid ""
 "The script does not run the emulator sweeps, and that is a rule, not an "
 "omission: a heavy check may only run in the caller declared for it "
-"(``ci_policy_gate.py:32``)."
+"(``ci_policy_gate.py:10``)."
 msgstr ""
 
-#: ../../source/development/reproducing.rst:37 1e96a6f433a34bdd84e67b3f78e5306f
+#: ../../source/development/reproducing.rst:37 8801694d4fb0499fb17a73f9c46ab37d
 msgid "The package and its suite"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:39 1fafb5653f254b2492b32343ee4e69e8
+#: ../../source/development/reproducing.rst:39 5643954a8c2c4847a941a4dc357ea6b9
 msgid ""
 "The Tests job builds and runs the suite with the build type the "
 "controller injects:"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:45 ede73fef7a54467a8fe755332a684303
+#: ../../source/development/reproducing.rst:45 797f9e5049d9457c856d45fd654749db
 msgid ""
 "Reproduce the shape rather than the number. Tests run on two OS legs "
 "(``full-test-automation.yml:39``). The build job covers three OS legs "
@@ -93,113 +93,113 @@ msgid ""
 "automation.yml:127``)."
 msgstr ""
 
-#: ../../source/development/reproducing.rst:54 d52f4f326a1546ee8ec525e28c16bf33
+#: ../../source/development/reproducing.rst:54 70d0199bedae482791f20216fb41c1e0
 msgid "The document gates"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:60 a7ab9fe596c84a4b830a7a07dacc8ccb
+#: ../../source/development/reproducing.rst:60 3ecdbfcfba9e4b8597d20c10265376e4
 msgid "Command"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:61 22872cf630854f3c8c9f589fa1fa00ff
+#: ../../source/development/reproducing.rst:61 1d9274182a9d47278480bf7ac036b7e0
 msgid "Number or property it re-checks"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:62 911315978c914227b124b188ce5b488d
+#: ../../source/development/reproducing.rst:62 a930e4357ab1411ab105862fdddec85a
 msgid "Owner"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:63 41ce137aaa7e44998899891cae7d3c93
+#: ../../source/development/reproducing.rst:63 8ae5b4fbb60a4c21a92e5b7c43ac48d7
 msgid "``python3 .github/project/claim_gate.py``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:64 5efb5d03ec3d459a8d5dc917e77dc7d9
+#: ../../source/development/reproducing.rst:64 0b7a893e3f0a4c649fde9a34d9c96bb9
 msgid "the claim count and the level spread; no claim above level three today"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:65 32a4358066164f8c990d287b14a552cc
+#: ../../source/development/reproducing.rst:65 401673480cee497e911b045be9aefe3f
 msgid "``claim_gate.py:829``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:66 8b1fcd7d480b4cc280df5b9007ff5c3f
+#: ../../source/development/reproducing.rst:66 4702daf8a1c04c42966e6c270c1615b8
 msgid "``python3 .github/project/domain_gate.py``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:67 a0e38c8c56144246a019aa79c3fda0b6
+#: ../../source/development/reproducing.rst:67 a26927d6765243b7b4955cb713d44d40
 msgid "registered packs, delivered domains, planned domains"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:68 9308a5cf7b064adb988a7c86797ab786
+#: ../../source/development/reproducing.rst:68 2239dea7c31a4449ae1fc586f3283be6
 msgid "``domain_gate.py:393``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:69 86b7168aa45b49708d10312749be707a
+#: ../../source/development/reproducing.rst:69 cf2d8242accb42d98ae75053f377ae44
 msgid "``python3 .github/project/kat_gate.py``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:70 0a08ad2150114af7b8f1e1b94e81c0cc
+#: ../../source/development/reproducing.rst:70 0eacf612b37049e7af14262b3f0b6804
 msgid "every vector appears in the corpus, and the model hash matches its pin"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:71 66da108c168649d7a3b044fc9343f012
+#: ../../source/development/reproducing.rst:71 26ad54addf5e4677bbee8a6dfdf6be25
 msgid "``kat_gate.py:18``, ``kat_gate.py:28``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:72 9d0de8bf9ed74cc39a42a46aef0d9aa0
+#: ../../source/development/reproducing.rst:72 c3d4f5885f194eaa97d6be62d0960778
 msgid "``python3 .github/project/docsexamples_gate.py``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:73 c63c514746ae44eb88766900134e7536
+#: ../../source/development/reproducing.rst:73 1670ee3fc6914e7a994e18c4591d9b74
 msgid ""
 "both figure hashes, and every shown program compiles and matches its "
 "transcript"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:74 0327549d7e404d60afc67aa38855a18e
+#: ../../source/development/reproducing.rst:74 e0960eeedb4c45c4894e7f8a4e90e610
 msgid "``docsexamples_gate.py:43``, ``docsexamples_gate.py:51``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:75 21338fe31786456f86189bd4ebfe775b
+#: ../../source/development/reproducing.rst:75 4c3e76c04f304f118b6a195be2c1b921
 msgid "``python3 .github/project/citation_gate.py``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:76 86e9c489866b4c49985f8960dba4b1af
+#: ../../source/development/reproducing.rst:76 680a14f2f37d42e98e203bc14d017d75
 msgid "every ``path:line`` in the site resolves to a statement"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:77 ed3ba5e937524d1597d77157b64aaf22
+#: ../../source/development/reproducing.rst:77 12e5d5696acf4ad7981f8a04c4f3cdbc
 msgid "``citation_gate.py:252``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:78 f082ceeea6fd4b38aa18f6725939d8b5
+#: ../../source/development/reproducing.rst:78 2e2d4380039d4cc98b1d727bf2f978e0
 msgid "``python3 .github/project/docsurface_gate.py``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:79 1f473f56ec984c7680cf494c7050340e
+#: ../../source/development/reproducing.rst:79 ddb31ac79344435fa6a0bc0f6bbf5c14
 msgid "the compliance mirror, and how much of each catalog is translated"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:80 715073b68a3447deb241f15a9227f412
+#: ../../source/development/reproducing.rst:80 9224c2d0c3354e86a4f9146bd3be9927
 msgid "``docsurface_gate.py:1911``, ``docsurface_gate.py:1920``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:81 4af39efba1474ba0a34024f5de56de25
+#: ../../source/development/reproducing.rst:81 89e79fb44b144a66b9e498d1247a3260
 msgid "``python3 .github/misc/gates.py format``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:82 727af9770d234ae693f8309dbe42f611
+#: ../../source/development/reproducing.rst:82 c13e0c93713e4618963f172756dc434a
 msgid "the formatted file count"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:83 8f479383776342b495bcbb17eb009a96
-msgid "``gates.py:497``"
+#: ../../source/development/reproducing.rst:83 762ec7cfd6294a17bafc2d44ee6438a3
+msgid "``gates.py:173``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:86 3523ff4025054efbafba253444fd2597
+#: ../../source/development/reproducing.rst:86 b7ab817d4755425ca11af81cd1aba117
 msgid "Figures and the KAT pins"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:88 134ba26f75bb4f88a83b4aadc99b7710
+#: ../../source/development/reproducing.rst:88 35b689094f2a439cbebb84356dd689cb
 msgid ""
 "Two different checks are easy to confuse. The figure pins live in "
 "``docs/sphinx/examples/figures.json`` and are recomputed by the examples "
@@ -211,7 +211,7 @@ msgid ""
 "pin. Treat the gate as the check."
 msgstr ""
 
-#: ../../source/development/reproducing.rst:96 c3e28ff6bf4240a6807cef2d753b22ae
+#: ../../source/development/reproducing.rst:96 4879a3f47a414efea4c1f2178db6010b
 msgid ""
 "To redraw, install matplotlib at the pinned version and run the tool "
 "without ``--check``; it rewrites the pins as it draws. Commit the CSV, "
@@ -220,7 +220,7 @@ msgid ""
 msgstr ""
 
 #: ../../source/development/reproducing.rst:100
-#: a6bb2c69acf9479b9e82470e27ff11d2
+#: a623d394d37e44b88688b4ecebebe764
 msgid ""
 "The KAT pins work the same way from the other side. The vectors are "
 "derived from the corpus, and the gate re-derives the containment from the"
@@ -230,12 +230,12 @@ msgid ""
 msgstr ""
 
 #: ../../source/development/reproducing.rst:106
-#: 77998b0713b648eb8e42a331c6b3e2e0
+#: ad6c2f0a26714d5eb196a73b69b65259
 msgid "The documentation build"
 msgstr ""
 
 #: ../../source/development/reproducing.rst:112
-#: c8559336d0384af395f791e429d069a5
+#: 2b518110bbf746448456ba4f350fc71f
 msgid ""
 "This runs ``make gettext`` and ``sphinx-intl update`` and then renders "
 "HTML (``docs/build.py:537``, ``docs/build.py:538``, "
@@ -246,17 +246,17 @@ msgid ""
 msgstr ""
 
 #: ../../source/development/reproducing.rst:119
-#: 49cea34a4e8340ca96da1371206acacd
+#: e81e38c2777a4a0a94c0fbd1c3c7168f
 msgid "Numbers with no re-check command"
 msgstr ""
 
 #: ../../source/development/reproducing.rst:121
-#: 9afb738cc73441bf8cd97bf22770e5d4
+#: c94154b9727b450ab115e965a4a0e656
 msgid "Three numbers on this site have an owner but no command of their own:"
 msgstr ""
 
 #: ../../source/development/reproducing.rst:123
-#: 3a2eb88bdd70479fb7c7475ac22c610c
+#: c61bef3a43d44ed283a21ab1bf750b79
 msgid ""
 "the host test count. It exists only in the transcript the Tests job "
 "uploads (``full-test-automation.yml:110``); counting assertions in the "
@@ -265,7 +265,7 @@ msgid ""
 msgstr ""
 
 #: ../../source/development/reproducing.rst:126
-#: 8641dc3a638a4003bac5244609a2a5fd
+#: 407a747fb1724aea9a754950568c625c
 msgid ""
 "the page count of the site. No registry enumerates pages. The only page "
 "counts with an owner are the guide count (``docsexamples_gate.py:488``) "
@@ -273,7 +273,7 @@ msgid ""
 msgstr ""
 
 #: ../../source/development/reproducing.rst:129
-#: 9ae08ed0b33e40bfadee2298454ba5a0
+#: 8f7cdc2496564064a182ae9e12449e5d
 msgid ""
 "the figure \"drift\" report the drawing tool advertises. It reports "
 "presence, not drift; the pin check is the gate "
@@ -281,23 +281,34 @@ msgid ""
 msgstr ""
 
 #: ../../source/development/reproducing.rst:132
-#: fc467f8d6e6b47e7affdf9088b0d816c
+#: 03e4cd352c7e4920895663b7aca74781
 msgid ""
 "Where a number has no command, this page names the file that owns it "
 "instead of inventing one."
 msgstr ""
 
 #: ../../source/development/reproducing.rst:136
-#: 5a5ba24dcd4a4ed283e0b55d5e36dfdf
+#: 5788be883e984d7baefbaac83ae78c2e
 msgid "What this page does not claim"
 msgstr ""
 
 #: ../../source/development/reproducing.rst:138
-#: 3949b8d5aa4d454aa8d0594066356ed8
+#: 51a28740629a4cbea1682563068845b0
 msgid ""
 "This page does not claim that these commands reproduce CI byte for byte, "
 "that a passing gate is evidence for a claim the gate does not name, or "
 "that a number without a command is wrong. It means that the number has an"
 " owner and no re-check, which is a smaller and different statement."
 msgstr ""
+
+#~ msgid ""
+#~ "The script does not run the "
+#~ "emulator sweeps, and that is a "
+#~ "rule, not an omission: a heavy "
+#~ "check may only run in the caller"
+#~ " declared for it (``ci_policy_gate.py:32``)."
+#~ msgstr ""
+
+#~ msgid "``gates.py:497``"
+#~ msgstr ""
 

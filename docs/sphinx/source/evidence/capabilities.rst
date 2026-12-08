@@ -144,15 +144,15 @@ How to read a cell
 
 Four forms appear, with four meanings:
 
-- **a test id** — an assertion exists under that name and a reviewer can open it.
+- **A test id.** An assertion exists under that name and a reviewer can open it.
   A claim id in the last column is the same idea with one extra hop: the claim
   names the gate that re-reads the code.
-- **``none -- reason``** — nothing is known to be missing on that axis, and the
+- ``none -- reason``. **Nothing is known to be missing on that axis**, and the
   reason has to stand alone. It needs a claim at level 3 or above
   (``claim_gate.py:15``), and no row in the table earns it today.
-- **``na -- reason``** — the axis does not apply; a structural property has no
+- ``na -- reason``. **The axis does not apply**; a structural property has no
   run-time refusal to show.
-- **``todo -- reason``** — a known hole, written down. It is a defect with a
+- ``todo -- reason``. **A known hole, written down.** It is a defect with a
   name, and the cells below are the page's findings.
 
 The cells that read todo
