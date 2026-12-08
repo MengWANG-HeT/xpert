@@ -34,6 +34,42 @@ Which page to open
      - :doc:`../framework/engines`
      - the comparison table and the declared split live there; this chapter
        only points at them
+   * - Load a model file and act on what it says
+     - :doc:`load-a-bayes-model`
+     - the loader trusts four header fields it never checks, so a file that
+       loads is not the same as a file that is right
+   * - Make the engine's answer change when somebody disagrees with it
+     - :doc:`apply-feedback`
+     - a call is not transactional and there is no rollback, so a refused
+       update can leave the posterior moved
+   * - Decide which threshold may learn and which may not
+     - :doc:`thresholds-and-safety`
+     - the compile-time refusal runs and the runtime one does not, and a
+       manifest can mark a safety limit learnable with every check green
+   * - Call the same kernel from C and from C++
+     - :doc:`c-and-cpp-callers`
+     - both paths reach the same table, but the C one returns a label and
+       nothing else, so a fallback and a decision are the same nine bytes
+   * - Drive a software-in-the-loop harness from Python
+     - :doc:`python-and-sil`
+     - the module is real and no program in this repository exercises it, so
+       the page shows the call it makes rather than a transcript nobody runs
+   * - Decide whether this library can run on a microcontroller
+     - :doc:`mcu-and-zero-heap`
+     - the engine allocates nothing and the C ABI allocates, and nothing here
+       has run on silicon
+   * - Prove that a pack is correct
+     - :doc:`verify-a-pack`
+     - four questions hide inside "the tests pass", and a green conformance
+       report can mean the table was never looked at
+   * - Add a domain of my own
+     - :doc:`add-a-domain`
+     - thirteen edits in five groups, and the ledger entry that reds is the
+       one nothing reminds you about
+   * - Follow one load from observation to label
+     - :doc:`walkthrough`
+     - seven steps, one number each, ending with the measured reason no
+       domain walks both engines today
 
 The seven parts of a task page
 ------------------------------
@@ -61,14 +97,24 @@ Running a page's program
 
 Each program compiles on its own, from the repository root. The ETL headers
 come from the Conan cache, which is where the library's own builds look for
-them.
+them, and the five source files under ``src/`` are compiled alongside — a page
+that calls ``xpert_rule_decide`` does not link against a prebuilt archive, and
+saying "link ``xpert::xpert``" would hide the four files that actually make it
+work.
 
 .. code-block:: sh
 
    ETL=$(find ~/.conan2 -type d -path '*/include/etl' | head -1 | sed 's|/etl$||')
    g++ -std=c++17 -Wall -Wextra -I include -isystem "$ETL" \
-     docs/sphinx/examples/choose_engine.cxx -o choose_engine
-   ./choose_engine
+     docs/sphinx/examples/c_and_cpp_callers.cxx \
+     src/api/bridge.cpp src/engine/bayes/json.cpp src/engine/bayes/model.cpp \
+     src/platform/clock.cpp src/version.c -o c_and_cpp_callers
+   ./c_and_cpp_callers
+
+A page whose program uses only headers compiles without the ``src/`` list.
+Which one you are looking at is decided by the program, not by the page: if the
+linker names an ``xpert_*`` symbol it cannot find, the page's program calls an
+entry point and needs the five files.
 
 The program prints the transcript its page quotes, and ``--csv`` writes the
 table its figure is drawn from. Both are checked whenever the repository's own

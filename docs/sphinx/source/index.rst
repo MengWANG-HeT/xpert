@@ -92,6 +92,15 @@ Contents
    guides/index
    guides/choose-engine
    guides/write-a-rule-pack
+   guides/load-a-bayes-model
+   guides/apply-feedback
+   guides/thresholds-and-safety
+   guides/c-and-cpp-callers
+   guides/python-and-sil
+   guides/mcu-and-zero-heap
+   guides/verify-a-pack
+   guides/add-a-domain
+   guides/walkthrough
 
 .. toctree::
    :caption: Reference
