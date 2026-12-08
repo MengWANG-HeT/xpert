@@ -401,7 +401,7 @@ msgstr "examples/water_heater.expected —— 本页的数字"
 
 #: ../../source/examples/water_heater.rst:205 6d146b77f8194f8e8b49642fb6cd829b
 msgid "Behaviour comparison"
-msgstr ""
+msgstr "行为对比"
 
 #: ../../source/examples/water_heater.rst:207 c694813ad4cc40eb847275c5fbb49906
 msgid ""
@@ -409,23 +409,23 @@ msgid ""
 "rule engine reads that cell of the decision table and returns ``safe49`` "
 "— case 0 of ``water_heater.csv``. The Bayesian engine is handed the same "
 "two values as observations:"
-msgstr ""
+msgstr "两个引擎被问了同一个问题：``shower`` 与 ``cold``。规则引擎读决策表的这一格，返回 ``safe49``——``water_heater.csv`` 的第 0 例。同样的两个取值作为观测交给贝叶斯引擎："
 
 #: ../../source/examples/water_heater.rst:216 d115feee79104f69a76cadb7891f3dd6
 msgid "Call"
-msgstr ""
+msgstr "调用"
 
 #: ../../source/examples/water_heater.rst:217 e7cc622a605d4bc393dd37d2ffa02d3c
 msgid "Answer"
-msgstr ""
+msgstr "答案"
 
 #: ../../source/examples/water_heater.rst:218 d5e3cfcc497c45cf8dcbefc88033f412
 msgid "What produced it"
-msgstr ""
+msgstr "由什么产生"
 
 #: ../../source/examples/water_heater.rst:219 eb18da65661144c595f6ee9b48ff67b6
 msgid "Rule engine, ``shower``/``cold``"
-msgstr ""
+msgstr "规则引擎，``shower``/``cold``"
 
 #: ../../source/examples/water_heater.rst:220
 #: ../../source/examples/water_heater.rst:223
@@ -438,31 +438,31 @@ msgstr ""
 
 #: ../../source/examples/water_heater.rst:221 4de434fa173548f5882b4c9ec8d8ac09
 msgid "the shower branch returns before the inlet is read at all"
-msgstr ""
+msgstr "淋浴分支在读进水温度之前就返回了"
 
 #: ../../source/examples/water_heater.rst:222 edfeead219e34ee7b37e6c6c116836bc
 msgid "Bayesian, prior"
-msgstr ""
+msgstr "贝叶斯，先验"
 
 #: ../../source/examples/water_heater.rst:224 93c5418233284a05b26564a6d470a96e
 msgid "uniform, so the argmax is index 0 and says nothing yet about this input"
-msgstr ""
+msgstr "均匀，所以 argmax 为下标 0，对这个输入还什么都没说"
 
 #: ../../source/examples/water_heater.rst:225 a1cc43ac7eb94264987b8aaf689644ff
 msgid "Bayesian, after one feedback"
-msgstr ""
+msgstr "贝叶斯，一次反馈后"
 
 #: ../../source/examples/water_heater.rst:227 08696358e29c466498baa9bbf662074b
 msgid "the feedback named ``safe49``, which is the rule engine's own answer"
-msgstr ""
+msgstr "反馈点名的是 ``safe49``，正是规则引擎自己的答案"
 
 #: ../../source/examples/water_heater.rst:228 7929be52f64842ab879a71eefee283ad
 msgid "Bayesian, no observation"
-msgstr ""
+msgstr "贝叶斯，无观测"
 
 #: ../../source/examples/water_heater.rst:230 39319ff20e5345cdb0fd331527ca9503
 msgid "the frozen fallback, unchanged by that feedback"
-msgstr ""
+msgstr "冻结的回退值，不受那条反馈影响"
 
 #: ../../source/examples/water_heater.rst:232 e4fee420b47a420e961929fa9ccf2fab
 msgid ""
@@ -473,7 +473,7 @@ msgid ""
 " not a different answer, and nothing on this page can make the two "
 "engines disagree — worth saying plainly rather than presenting as "
 "corroboration."
-msgstr ""
+msgstr "这里四行一致，是同一个常量的四次陈述。淋浴分支在读进水温度之前就返回，所以对这个输入，规则引擎除 ``safe49`` 之外答不出别的；``safe49`` 同时是先验的 argmax 和冻结的回退值。学习表现为更尖的分布，而不是另一个答案，本页没有任何东西能让两个引擎产生分歧——这一点值得直说，而不是把它当作相互印证。"
 
 #: ../../source/examples/water_heater.rst:240 5ca2ea920f41424ab98bc2c65f4619d6
 msgid "Provenance and assumptions"

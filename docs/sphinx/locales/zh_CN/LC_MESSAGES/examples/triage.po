@@ -388,7 +388,7 @@ msgstr "examples/triage.expected —— 本页的数字"
 
 #: ../../source/examples/triage.rst:208 242c5c99aef24bd4ba2383bcd5c8c0d7
 msgid "Behaviour comparison"
-msgstr ""
+msgstr "行为对比"
 
 #: ../../source/examples/triage.rst:210 47c8bf8674614ec5b8eb65bffbce3a91
 msgid ""
@@ -396,23 +396,23 @@ msgid ""
 "``blocked``. The rule engine reads that cell of the decision table and "
 "returns ``immediate`` — case 0 of ``triage.csv``. The Bayesian engine is "
 "handed the same two values as observations:"
-msgstr ""
+msgstr "两个引擎被问了同一个问题：``widespread`` 与 ``blocked``。规则引擎读决策表的这一格，返回 ``immediate``——``triage.csv`` 的第 0 例。同样的两个取值作为观测交给贝叶斯引擎："
 
 #: ../../source/examples/triage.rst:219 1441c9b91f7142a3a5862f85456233d4
 msgid "Call"
-msgstr ""
+msgstr "调用"
 
 #: ../../source/examples/triage.rst:220 abc67061e6724cf4a892c7d708f63d98
 msgid "Answer"
-msgstr ""
+msgstr "答案"
 
 #: ../../source/examples/triage.rst:221 fefbe45f6fbe422587e21421f73d6978
 msgid "What produced it"
-msgstr ""
+msgstr "由什么产生"
 
 #: ../../source/examples/triage.rst:222 aa3738d114364d99873e023fd813dfc9
 msgid "Rule engine, ``widespread``/``blocked``"
-msgstr ""
+msgstr "规则引擎，``widespread``/``blocked``"
 
 #: ../../source/examples/triage.rst:223 ../../source/examples/triage.rst:226
 #: ../../source/examples/triage.rst:229 ../../source/examples/triage.rst:232
@@ -423,31 +423,31 @@ msgstr ""
 
 #: ../../source/examples/triage.rst:224 8530523d96b94a6d800696854feb8048
 msgid "blocked work affecting everyone is the top rung"
-msgstr ""
+msgstr "影响所有人的阻塞工单在最上一级"
 
 #: ../../source/examples/triage.rst:225 19db1db682ea44189f794dce70886959
 msgid "Bayesian, prior"
-msgstr ""
+msgstr "贝叶斯，先验"
 
 #: ../../source/examples/triage.rst:227 5d7dee3d21da44ecb9edb40417cb3306
 msgid "uniform, so the argmax is index 0 and says nothing yet about this input"
-msgstr ""
+msgstr "均匀，所以 argmax 为下标 0，对这个输入还什么都没说"
 
 #: ../../source/examples/triage.rst:228 552e879a38074815843609668cfc746c
 msgid "Bayesian, after one feedback"
-msgstr ""
+msgstr "贝叶斯，一次反馈后"
 
 #: ../../source/examples/triage.rst:230 c48edfdd6f1c42fda2c28021d918eb8f
 msgid "the feedback named ``immediate``, which is the rule engine's own answer"
-msgstr ""
+msgstr "反馈点名的是 ``immediate``，正是规则引擎自己的答案"
 
 #: ../../source/examples/triage.rst:231 731d468c03894429a05a07cefdb2c25f
 msgid "Bayesian, no observation"
-msgstr ""
+msgstr "贝叶斯，无观测"
 
 #: ../../source/examples/triage.rst:233 141184ffe26d4f9790a8a89eabeed306
 msgid "the frozen fallback, unchanged by that feedback"
-msgstr ""
+msgstr "冻结的回退值，不受那条反馈影响"
 
 #: ../../source/examples/triage.rst:235 3f8c7d65c7ef4c13b522f935b4e454ae
 msgid ""
@@ -457,7 +457,7 @@ msgid ""
 "hardly report anything else. The feedback sharpens ``0.2500`` to "
 "``0.4000`` without moving the answer, which is a wiring check rather than"
 " validation."
-msgstr ""
+msgstr "``blocked`` 配 ``widespread`` 是梯子放在顶端的那一格，四行全都说 ``immediate``。这种一致在这里很廉价：``immediate`` 既是下标 0，又是回退值，均匀先验几乎报不出别的。反馈把 ``0.2500`` 磨尖到 ``0.4000``，而答案不动，这说明的只是接线通了，不是验证通过。"
 
 #: ../../source/examples/triage.rst:242 b88b9710e70d4a60a91c861d9d4a512b
 msgid "Provenance and assumptions"

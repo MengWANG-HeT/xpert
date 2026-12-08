@@ -373,7 +373,7 @@ msgstr "examples/refrigerator.expected —— 本页的数字"
 
 #: ../../source/examples/refrigerator.rst:197 fa0a95d48eb54308ba1df33b05e07cba
 msgid "Behaviour comparison"
-msgstr ""
+msgstr "行为对比"
 
 #: ../../source/examples/refrigerator.rst:199 06fb4cde25ea4dfca9bfec779ea6f5d8
 msgid ""
@@ -381,23 +381,23 @@ msgid ""
 "rule engine reads that cell of the decision table and returns ``coldest``"
 " — case 0 of ``refrigerator.csv``. The Bayesian engine is handed the same"
 " two values as observations:"
-msgstr ""
+msgstr "两个引擎被问了同一个问题：``raw_meat`` 与 ``hot``。规则引擎读决策表的这一格，返回 ``coldest``——``refrigerator.csv`` 的第 0 例。同样的两个取值作为观测交给贝叶斯引擎："
 
 #: ../../source/examples/refrigerator.rst:208 85a365db3f5b433bb92c89da7fa14533
 msgid "Call"
-msgstr ""
+msgstr "调用"
 
 #: ../../source/examples/refrigerator.rst:209 d0cc22ed1f1042539104585637176d86
 msgid "Answer"
-msgstr ""
+msgstr "答案"
 
 #: ../../source/examples/refrigerator.rst:210 e1a542832bb84a8390134ae5d1bd0305
 msgid "What produced it"
-msgstr ""
+msgstr "由什么产生"
 
 #: ../../source/examples/refrigerator.rst:211 f1ffae33652544c4ba1674e457af2b1b
 msgid "Rule engine, ``raw_meat``/``hot``"
-msgstr ""
+msgstr "规则引擎，``raw_meat``/``hot``"
 
 #: ../../source/examples/refrigerator.rst:212
 #: ../../source/examples/refrigerator.rst:215
@@ -410,31 +410,31 @@ msgstr ""
 
 #: ../../source/examples/refrigerator.rst:213 9fbd807f165e45c9bea7265213854fec
 msgid "the raw-meat branch takes the coldest step before the ambient is read"
-msgstr ""
+msgstr "生肉分支在读环境温度之前就取最冷档"
 
 #: ../../source/examples/refrigerator.rst:214 c024f450057846f08467fae2f1f9e938
 msgid "Bayesian, prior"
-msgstr ""
+msgstr "贝叶斯，先验"
 
 #: ../../source/examples/refrigerator.rst:216 f9fc26e933b44657bef93525134a7db7
 msgid "uniform, so the argmax is index 0 and says nothing yet about this input"
-msgstr ""
+msgstr "均匀，所以 argmax 为下标 0，对这个输入还什么都没说"
 
 #: ../../source/examples/refrigerator.rst:217 1872ab5780e9493887f05aa41cfc4d2b
 msgid "Bayesian, after one feedback"
-msgstr ""
+msgstr "贝叶斯，一次反馈后"
 
 #: ../../source/examples/refrigerator.rst:219 24089f74efd642aeb24a23eb63272dc6
 msgid "the feedback named ``coldest``, which is the rule engine's own answer"
-msgstr ""
+msgstr "反馈点名的是 ``coldest``，正是规则引擎自己的答案"
 
 #: ../../source/examples/refrigerator.rst:220 1aaa9043d7764e76b6688b5e9835072c
 msgid "Bayesian, no observation"
-msgstr ""
+msgstr "贝叶斯，无观测"
 
 #: ../../source/examples/refrigerator.rst:222 cb9ec7a22fb7421dae5900a2c53d8caf
 msgid "the frozen fallback, unchanged by that feedback"
-msgstr ""
+msgstr "冻结的回退值，不受那条反馈影响"
 
 #: ../../source/examples/refrigerator.rst:224 ebf8a6e5a9e44cc7995a5219ca99d41c
 msgid ""
@@ -444,7 +444,7 @@ msgid ""
 "property of the label order. What the numbers do show is the shape of "
 "learning — ``0.3333`` becomes ``0.5000`` without changing a decision. A "
 "moved probability and a changed answer are two different observations."
-msgstr ""
+msgstr "四行全部一致，而这是本页信息量最小的一件事：先验的 argmax 按构造就是下标 0，本域的保守答案又恰好是下标 0，所以这种一致来自标签顺序。这些数字真正显示的是学习的形状——``0.3333`` 变成 ``0.5000``，而决策没有改变。概率变了和答案变了，是两个不同的观察。"
 
 #: ../../source/examples/refrigerator.rst:232 f616df2285ea4c69b43e33c6639b0124
 msgid "Provenance and assumptions"
@@ -467,8 +467,8 @@ msgid ""
 "performance, or compliance with a safety standard. No certification, no "
 "food-safety claim, and no measured accuracy may be stated for it."
 msgstr ""
-"任一维取到最后一个值即返回默认的 ``CoolOut``：``coldest``、2 °C 设定、``Fallback`` "
-"（``refrigerator.hpp:83`` 与 ``:56`` 处的结构体）。第 15 至 19 例都是这个答案。"
+"本示例不确立食品安全、保质期、能效，也不确立对任何安全标准的符合性。对它不得声明认证、"
+"不得声明食品安全，也不得声明任何实测准确率。"
 
 #~ msgid ""
 #~ "Neither pack learns. The uniform prior"

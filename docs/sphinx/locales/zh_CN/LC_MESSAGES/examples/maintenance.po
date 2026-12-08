@@ -401,7 +401,7 @@ msgstr "examples/maintenance.expected —— 本页的数字"
 
 #: ../../source/examples/maintenance.rst:214 14de7dec961e4620adb63bb793320a91
 msgid "Behaviour comparison"
-msgstr ""
+msgstr "行为对比"
 
 #: ../../source/examples/maintenance.rst:216 ec622d578d0e4f2b960431e749d76706
 msgid ""
@@ -409,23 +409,23 @@ msgid ""
 "``supporting``. The rule engine reads that cell of the decision table and"
 " returns ``scheduled`` — case 5 of ``maintenance.csv``. The Bayesian "
 "engine is handed the same two values as observations:"
-msgstr ""
+msgstr "两个引擎被问了同一个问题：``degraded`` 与 ``supporting``。规则引擎读决策表的这一格，返回 ``scheduled``——``maintenance.csv`` 的第 5 例。同样的两个取值作为观测交给贝叶斯引擎："
 
 #: ../../source/examples/maintenance.rst:225 5218ea76ef014e96a68041479cdd8458
 msgid "Call"
-msgstr ""
+msgstr "调用"
 
 #: ../../source/examples/maintenance.rst:226 ecaf1992f6ef4fb4ac2be3b802ce699e
 msgid "Answer"
-msgstr ""
+msgstr "答案"
 
 #: ../../source/examples/maintenance.rst:227 07f4842ddc4349a3bbef22e40fab56c3
 msgid "What produced it"
-msgstr ""
+msgstr "由什么产生"
 
 #: ../../source/examples/maintenance.rst:228 d047ff75dad64856900f8d764615944d
 msgid "Rule engine, ``degraded``/``supporting``"
-msgstr ""
+msgstr "规则引擎，``degraded``/``supporting``"
 
 #: ../../source/examples/maintenance.rst:229
 #: ../../source/examples/maintenance.rst:235 2b3a455608174ebf8e97c783a952a05f
@@ -435,11 +435,11 @@ msgstr ""
 
 #: ../../source/examples/maintenance.rst:230 adaef8f54a1b4a0892f3dc9ee5bde7cb
 msgid "a degraded machine that only supports a line is scheduled, not attended"
-msgstr ""
+msgstr "只支撑一条产线的劣化机器排期处理，而不是立即派人"
 
 #: ../../source/examples/maintenance.rst:231 6aa0fb3d94ae4fa2989eb90c8493e4b9
 msgid "Bayesian, prior"
-msgstr ""
+msgstr "贝叶斯，先验"
 
 #: ../../source/examples/maintenance.rst:232
 #: ../../source/examples/maintenance.rst:238 42072d9e4e444d70aa1624e71168b508
@@ -449,23 +449,23 @@ msgstr ""
 
 #: ../../source/examples/maintenance.rst:233 79993cf7cbeb4a2a8f76b65011aae1b6
 msgid "uniform, so the argmax is index 0 and says nothing yet about this input"
-msgstr ""
+msgstr "均匀，所以 argmax 为下标 0，对这个输入还什么都没说"
 
 #: ../../source/examples/maintenance.rst:234 c768707f07004ee0ad89a3e138348afa
 msgid "Bayesian, after one feedback"
-msgstr ""
+msgstr "贝叶斯，一次反馈后"
 
 #: ../../source/examples/maintenance.rst:236 5a4ab8f4530244afbacb727041b3a26e
 msgid "the feedback named ``scheduled``, which is the rule engine's own answer"
-msgstr ""
+msgstr "反馈点名的是 ``scheduled``，正是规则引擎自己的答案"
 
 #: ../../source/examples/maintenance.rst:237 206df08ae41b4b63860046c73ecab647
 msgid "Bayesian, no observation"
-msgstr ""
+msgstr "贝叶斯，无观测"
 
 #: ../../source/examples/maintenance.rst:239 8b59c1b75cac43f6b6ebaee975824d2b
 msgid "the frozen fallback, unchanged by that feedback"
-msgstr ""
+msgstr "冻结的回退值，不受那条反馈影响"
 
 #: ../../source/examples/maintenance.rst:241 653132a20e4241d7832088de565bbb4d
 msgid ""
@@ -474,7 +474,7 @@ msgid ""
 "unknown-input answer. After one feedback the two agree at ``0.5000``. The"
 " last line is the policy statement: a machine nobody inspected still gets"
 " ``immediate``, however often this site has chosen to defer."
-msgstr ""
+msgstr "``degraded`` 配 ``supporting`` 是级联排期的三格之一，而均匀先验返回 ``immediate``——也正是未知输入时的答案。一次反馈之后两者在 ``0.5000`` 上一致。最后一行是策略声明：没人检查过的机器照样拿到 ``immediate``，无论这个站点多常选择延后。"
 
 #: ../../source/examples/maintenance.rst:248 9ce9c577e6a94682b986b2d791f8a9aa
 msgid "Provenance and assumptions"

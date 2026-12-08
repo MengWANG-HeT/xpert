@@ -398,7 +398,7 @@ msgstr "examples/ev_charging.expected —— 本页的数字"
 
 #: ../../source/examples/ev_charging.rst:205 d29465cdc4d04d5b809fb1958141e1b8
 msgid "Behaviour comparison"
-msgstr ""
+msgstr "行为对比"
 
 #: ../../source/examples/ev_charging.rst:207 2311fda2cdd64c23b4700a1692ba310d
 msgid ""
@@ -406,23 +406,23 @@ msgid ""
 "rule engine reads that cell of the decision table and returns ``fast`` — "
 "case 5 of ``ev_charging.csv``. The Bayesian engine is handed the same two"
 " values as observations:"
-msgstr ""
+msgstr "两个引擎被问了同一个问题：``medium`` 与 ``short``。规则引擎读决策表的这一格，返回 ``fast``——``ev_charging.csv`` 的第 5 例。同样的两个取值作为观测交给贝叶斯引擎："
 
 #: ../../source/examples/ev_charging.rst:216 face032132094985b8a639d2736a2ae6
 msgid "Call"
-msgstr ""
+msgstr "调用"
 
 #: ../../source/examples/ev_charging.rst:217 e140dedea3fd499da600dac9c2bb1968
 msgid "Answer"
-msgstr ""
+msgstr "答案"
 
 #: ../../source/examples/ev_charging.rst:218 620dbe32168244319b7f8dfae4b3bef0
 msgid "What produced it"
-msgstr ""
+msgstr "由什么产生"
 
 #: ../../source/examples/ev_charging.rst:219 f2c8a117626643f19c3f89ae7e496d5f
 msgid "Rule engine, ``medium``/``short``"
-msgstr ""
+msgstr "规则引擎，``medium``/``short``"
 
 #: ../../source/examples/ev_charging.rst:220
 #: ../../source/examples/ev_charging.rst:226 18a0666b95fe4f858a99cb1eeaa158b0
@@ -432,11 +432,11 @@ msgstr ""
 
 #: ../../source/examples/ev_charging.rst:221 8e4634e4e11d4192862816d9051db57b
 msgid "a short window on a medium pack is the only path to fast charging"
-msgstr ""
+msgstr "中电量配短暂窗口是通往快充的两条路径之一"
 
 #: ../../source/examples/ev_charging.rst:222 ad6f1a9d8ba140b491b95a1bf9830151
 msgid "Bayesian, prior"
-msgstr ""
+msgstr "贝叶斯，先验"
 
 #: ../../source/examples/ev_charging.rst:223
 #: ../../source/examples/ev_charging.rst:229 c583cc8f7dc449dc96d087238f252108
@@ -446,23 +446,23 @@ msgstr ""
 
 #: ../../source/examples/ev_charging.rst:224 e8beab4d05ed46b1b217e5248f570165
 msgid "uniform, so the argmax is index 0 and says nothing yet about this input"
-msgstr ""
+msgstr "均匀，所以 argmax 为下标 0，对这个输入还什么都没说"
 
 #: ../../source/examples/ev_charging.rst:225 c1ba567c94f7431097b203382dc5ac94
 msgid "Bayesian, after one feedback"
-msgstr ""
+msgstr "贝叶斯，一次反馈后"
 
 #: ../../source/examples/ev_charging.rst:227 aa04f31e555947e8bf77bddde5d2e0b1
 msgid "the feedback named ``fast``, which is the rule engine's own answer"
-msgstr ""
+msgstr "反馈点名的是 ``fast``，正是规则引擎自己的答案"
 
 #: ../../source/examples/ev_charging.rst:228 2a22454483e942f487b781deeaeae1aa
 msgid "Bayesian, no observation"
-msgstr ""
+msgstr "贝叶斯，无观测"
 
 #: ../../source/examples/ev_charging.rst:230 a488d2e6d6c34138aa1f7925fe6798d3
 msgid "the frozen fallback, unchanged by that feedback"
-msgstr ""
+msgstr "冻结的回退值，不受那条反馈影响"
 
 #: ../../source/examples/ev_charging.rst:232 bbdf874cd32f416fa43f5fe0195f70aa
 msgid ""
@@ -472,7 +472,7 @@ msgid ""
 "selection was the rule's answer. The fourth line is ``trickle``, not "
 "``defer``: the fallback is the only step that neither strands the driver "
 "nor stresses the pack, and learning does not move it."
-msgstr ""
+msgstr "``medium`` 配 ``short`` 是级联会快充的两格之一，均匀先验没有理由偏好它。反馈把 ``fast`` 抬到 ``0.4000``，两者就此一致——同样是因为选的就是规则引擎的答案。第四行是 ``trickle``，不是 ``defer``：回退是唯一既不会把车主丢在路上、也不会给电池包压力的一档，而学习不会移动它。"
 
 #: ../../source/examples/ev_charging.rst:240 bacd58204a4d4a13984b847ab917202a
 msgid "Provenance and assumptions"

@@ -20,7 +20,7 @@ msgstr ""
 
 #: ../../source/examples/irrigation.rst:2 a403d4fbe88c405c836c3a8be3ac2b55
 msgid "Irrigation"
-msgstr ""
+msgstr "灌溉"
 
 #: ../../source/examples/irrigation.rst:-1 9cc3a2bc500a407787909663f42e2510
 msgid "Fidelity"
@@ -376,7 +376,7 @@ msgstr "examples/irrigation.expected —— 本页的数字"
 
 #: ../../source/examples/irrigation.rst:198 589c29cba1614f9186f371ced3535ad0
 msgid "Behaviour comparison"
-msgstr ""
+msgstr "行为对比"
 
 #: ../../source/examples/irrigation.rst:200 a79965c06598403c82740de21e95fa86
 msgid ""
@@ -384,23 +384,23 @@ msgid ""
 "rule engine reads that cell of the decision table and returns ``long`` — "
 "case 0 of ``irrigation.csv``. The Bayesian engine is handed the same two "
 "values as observations:"
-msgstr ""
+msgstr "两个引擎被问了同一个问题：``dry`` 与 ``clear``。规则引擎读决策表的这一格，返回 ``long``——``irrigation.csv`` 的第 0 例。同样的两个取值作为观测交给贝叶斯引擎："
 
 #: ../../source/examples/irrigation.rst:209 9eda5b536cf84540abc41946b3f8fd56
 msgid "Call"
-msgstr ""
+msgstr "调用"
 
 #: ../../source/examples/irrigation.rst:210 b74d0904fa03427bae0996d653fe2f2b
 msgid "Answer"
-msgstr ""
+msgstr "答案"
 
 #: ../../source/examples/irrigation.rst:211 cd94971a23d54acf9815a0e8458b17ad
 msgid "What produced it"
-msgstr ""
+msgstr "由什么产生"
 
 #: ../../source/examples/irrigation.rst:212 0ddbdb565ef946e79641631aecfaa645
 msgid "Rule engine, ``dry``/``clear``"
-msgstr ""
+msgstr "规则引擎，``dry``/``clear``"
 
 #: ../../source/examples/irrigation.rst:213
 #: ../../source/examples/irrigation.rst:219 1ccf49b2e4d84b569872a672de444055
@@ -410,11 +410,11 @@ msgstr ""
 
 #: ../../source/examples/irrigation.rst:214 67dfdee3adc2465da67a9b980b803dc5
 msgid "dry soil under a clear sky is the one combination that earns 25 minutes"
-msgstr ""
+msgstr "晴空下的干土是唯一能挣到 25 分钟的组合"
 
 #: ../../source/examples/irrigation.rst:215 a50d816fec3745048c75add3f57c085a
 msgid "Bayesian, prior"
-msgstr ""
+msgstr "贝叶斯，先验"
 
 #: ../../source/examples/irrigation.rst:216
 #: ../../source/examples/irrigation.rst:222 cfdcb79f0f5d4a879251ee7702cb3f07
@@ -424,23 +424,23 @@ msgstr ""
 
 #: ../../source/examples/irrigation.rst:217 59429945bdaa482685dd455d0954b22d
 msgid "uniform, so the argmax is index 0 and says nothing yet about this input"
-msgstr ""
+msgstr "均匀，所以 argmax 为下标 0，对这个输入还什么都没说"
 
 #: ../../source/examples/irrigation.rst:218 f0c07342a63849c0a8b8dbacca40fc5c
 msgid "Bayesian, after one feedback"
-msgstr ""
+msgstr "贝叶斯，一次反馈后"
 
 #: ../../source/examples/irrigation.rst:220 bff24c04470d4730b3774e890c022285
 msgid "the feedback named ``long``, which is the rule engine's own answer"
-msgstr ""
+msgstr "反馈点名的是 ``long``，正是规则引擎自己的答案"
 
 #: ../../source/examples/irrigation.rst:221 731cddd523ff498bbe75a157d8709af3
 msgid "Bayesian, no observation"
-msgstr ""
+msgstr "贝叶斯，无观测"
 
 #: ../../source/examples/irrigation.rst:223 0110c02dd1424665929fd57ebe561440
 msgid "the frozen fallback, unchanged by that feedback"
-msgstr ""
+msgstr "冻结的回退值，不受那条反馈影响"
 
 #: ../../source/examples/irrigation.rst:225 3ebd5376e13243599781dcac2b2cb53b
 msgid ""
@@ -449,7 +449,7 @@ msgid ""
 "selected, not because two models converged. The fourth is the domain's "
 "point: ``skip`` survives the learning, so a probe that fails on a wet day"
 " keeps the conservative schedule."
-msgstr ""
+msgstr "级联在第 0 例浇水；均匀先验没有理由偏好 ``long``。第三行之所以一致，是因为反馈选的就是 ``long``，而不是两个模型收敛了。第四行才是本域的重点：``skip`` 在学习之后仍然存在，所以在下雨那天失灵的探头，拿到的还是保守的灌溉计划。"
 
 #: ../../source/examples/irrigation.rst:232 ba217ff0e9c248e3a59a046bddec6de4
 msgid "Provenance and assumptions"
