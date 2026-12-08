@@ -1,0 +1,366 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 15:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/reference/index.rst:2 b8e46342516d4ed7a8329a0630b16125
+msgid "Reference"
+msgstr "参考"
+
+#: ../../source/reference/index.rst:4 db755102a80747ae96d53b41adb83ba7
+msgid ""
+"This section is the **contract**: one page per group, grouped by the work"
+" you are doing rather than by the file that declares it. It tells you "
+"what you can call, what comes back, and what happens when a call refuses."
+msgstr "本节是 **契约**：一组一页，按你正在做的工作分组，而不是按声明它的文件分组。它告诉你调用什么、会返回什么，以及一次调用拒绝发生时会发生什么。"
+
+#: ../../source/reference/index.rst:9 57a2e439d23449e9bf99de678bdf3d02
+msgid "What is promised here, and what is not"
+msgstr "这里承诺什么，不承诺什么"
+
+#: ../../source/reference/index.rst:11 eaac5ac40a284c26b12e7039bc79a5c1
+msgid ""
+"Every public unit in this library belongs to exactly one group, and each "
+"group is documented at the level a caller needs: the entry points you "
+"call, the shape of the data they exchange, and the way a call says no."
+msgstr "本库中的每个公开单元都恰好属于一组，每一组都按调用方需要的层次来写：你调用的入口、它们交换的数据形态，以及一次调用如何说不。"
+
+#: ../../source/reference/index.rst:15 65b6e31ffc5944929278c5ab02a85150
+msgid ""
+"It deliberately does not expand the declarations one by one. A per-"
+"declaration listing tells you what exists without telling you what to do "
+"with it; the symbol pages carry that detail, and this section does not "
+"duplicate it."
+msgstr "它刻意不逐一展开声明。逐条清单告诉你存在什么，却不告诉你拿它做什么；符号页承载那些细节，本节不重复。"
+
+#: ../../source/reference/index.rst:20 507e057b3c6f4925bf0703b53226d8fe
+msgid "Two consequences, stated plainly"
+msgstr "两条直说的后果"
+
+#: ../../source/reference/index.rst:22 0f11febbbe074dfaa7607e4d7311a44f
+msgid ""
+"**A missing entry point means missing documentation.** If you need "
+"something this section does not mention, the honest reading is that the "
+"documentation owes you a page, not that the library lacks the seam."
+msgstr "**入口缺失就意味着文档缺失。** 如果你需要的东西本节没有提到，诚实的读法是文档欠你一页，而不是库少了这个接缝。"
+
+#: ../../source/reference/index.rst:25 34c4edf320d946e48059e32321719bfe
+msgid ""
+"**Names are stable, ordering is not.** The names on these pages are the "
+"contract; the order in which items are listed under a name is not, and no"
+" page promises otherwise."
+msgstr "**名称是稳定的，顺序不是。** 这些页面上的名称就是契约；某个名称下条目的排列顺序不是，也没有任何一页对此作出承诺。"
+
+#: ../../source/reference/index.rst:30 c0776e8fc7294b3db59fd61e7d439b68
+msgid "The seven groups"
+msgstr "七个组"
+
+#: ../../source/reference/index.rst:36 a99de35c93e143cbb8e69a99c38d7705
+msgid "Group"
+msgstr "组"
+
+#: ../../source/reference/index.rst:37 b120f60e27e149faa247dca5f7f96379
+msgid "What is in it"
+msgstr "里面有什么"
+
+#: ../../source/reference/index.rst:38 e07dcce17c3b470eb8443f18cf2b9286
+msgid "Read it when"
+msgstr "什么时候读"
+
+#: ../../source/reference/index.rst:39 67edb971e15c4f039d668e066da18aef
+msgid ":doc:`core`"
+msgstr ":doc:`core`"
+
+#: ../../source/reference/index.rst:40 4d4e71e3049240538007128616204fa0
+msgid "the values both engines exchange, and the check a pack has to pass"
+msgstr "两个引擎共同交换的值，以及一个域包必须通过的检查"
+
+#: ../../source/reference/index.rst:41 c6a66655400842229c95756047be6b7c
+msgid "you write a pack, or you read a decision"
+msgstr "你在写域包，或你在读一次决策"
+
+#: ../../source/reference/index.rst:42 c6f6b084147645c0a690fcc71e123f57
+msgid "``rule``"
+msgstr "``rule``"
+
+#: ../../source/reference/index.rst:43 f42df87ff5524c548ec21cf0a800ab7e
+msgid "the deterministic engine over a pack and its thresholds"
+msgstr "在一个域包及其阈值之上的确定性引擎"
+
+#: ../../source/reference/index.rst:44 f9cb5e68557e4535a819e59c5866cf1e
+msgid "a rule pack decides and you need the audit record"
+msgstr "规则包做出决策，而你需要那条审计记录"
+
+#: ../../source/reference/index.rst:45 00b595e75b75444c974cb4755678328d
+msgid "``bayes``"
+msgstr "``bayes``"
+
+#: ../../source/reference/index.rst:46 81b2bc4021b149978f05c4a1a929996c
+msgid "the adaptive engine over a model: inference, update, state export"
+msgstr "在一个模型之上的自适应引擎：推理、更新、状态导出"
+
+#: ../../source/reference/index.rst:47 eb752d9e839247969cb4876972678810
+msgid "an observation becomes a distribution, or feedback moves it"
+msgstr "一次观测变成一个分布，或反馈把它挪动"
+
+#: ../../source/reference/index.rst:48 3440b05cb7ce4be6a975b88f17f5c6e7
+msgid "``pack``"
+msgstr "``pack``"
+
+#: ../../source/reference/index.rst:49 0aadd51b0d8e49699b9b8f7308450896
+msgid "what a pack declares, and what a caller may ask about one"
+msgstr "一个域包声明什么，以及调用方可以就它问什么"
+
+#: ../../source/reference/index.rst:50 602781a7b2164dc29ee9f5889d43eefd
+msgid "you add a domain, or you look one up by id"
+msgstr "你在新增一个域，或按 id 查找一个"
+
+#: ../../source/reference/index.rst:51 27a9dca2d5b647a3b020507f33206344
+msgid "``platform``"
+msgstr "``platform``"
+
+#: ../../source/reference/index.rst:52 61c0df0bb4094218a9d4fa1c5bd1a27f
+msgid "the port's clock and sleep, and a library-side pacing shaper"
+msgstr "端口的时钟与睡眠，以及一个库侧的节流整形器"
+
+#: ../../source/reference/index.rst:53 fa4106cb615a4fe69cf0f978904b901b
+msgid "you port the library to a host or a board"
+msgstr "你把库移植到主机或板卡"
+
+#: ../../source/reference/index.rst:54 e12d8271d74f4145b89952609e2189aa
+msgid "``api``"
+msgstr "``api``"
+
+#: ../../source/reference/index.rst:55 0df8241bb8e843a4b9eaf2d39168e9cc
+msgid "the frozen C surface, and the module that binds it"
+msgstr "冻结的 C 接口，以及绑定它的模块"
+
+#: ../../source/reference/index.rst:56 2921c59a0b6f4a259f8bea38fde7f437
+msgid "you call the library from outside C++"
+msgstr "你从 C++ 之外调用本库"
+
+#: ../../source/reference/index.rst:57 1655d188fa1e4b988a01ef56399882df
+msgid "``examples``"
+msgstr "``examples``"
+
+#: ../../source/reference/index.rst:58 f0c92c724f4c4cdc8ae6353919809ea7
+msgid "the worked domains shipped with the library"
+msgstr "随库交付的、走过一遍的域"
+
+#: ../../source/reference/index.rst:59 f4d177a9cb6d42c981a49dfca337d3bd
+msgid "you want a model to imitate rather than a theory"
+msgstr "你要的是一个可以仿效的模型而不是一套理论"
+
+#: ../../source/reference/index.rst:62 2aa2be620b8f46b4b8dff861ea5cee58
+msgid "Three faces, one implementation"
+msgstr "三张面孔，一份实现"
+
+#: ../../source/reference/index.rst:68 34c62127921d4b978f142d4070e8a2e3
+msgid "Face"
+msgstr "面孔"
+
+#: ../../source/reference/index.rst:69 8562aa20f74e4f7c84ee302b0bb936d5
+msgid "Entry point"
+msgstr "入口"
+
+#: ../../source/reference/index.rst:70 a93a56db6e9b4f1da0f2b1e6693fb8c5
+msgid "What it is for"
+msgstr "它用来做什么"
+
+#: ../../source/reference/index.rst:71 1fa003857e364028b37def13c3acfc9c
+msgid "C++17"
+msgstr "C++17"
+
+#: ../../source/reference/index.rst:72 30ef95e5258c4419946004f4040f8ca9
+msgid ""
+"the expert-system interface, the rule-engine template, the Bayesian "
+"functions"
+msgstr "专家系统接口、规则引擎模板、贝叶斯函数"
+
+#: ../../source/reference/index.rst:73 c5dad5cc375649439ae6f648736c427d
+msgid "header-only use of the whole library"
+msgstr "以 header-only 方式使用整个库"
+
+#: ../../source/reference/index.rst:74 44e190ce91024ca7858e65a571b16ee9
+msgid "C11"
+msgstr "C11"
+
+#: ../../source/reference/index.rst:75 4b3f1ae6744c489f89a7ffd781578743
+msgid ""
+"the rule and Bayesian functions behind the ``xpert_`` prefix, the pack "
+"manifest query, the version and error strings"
+msgstr "``xpert_`` 前缀之后的规则与贝叶斯函数、域包 manifest 查询、版本与错误字符串"
+
+#: ../../source/reference/index.rst:76 291b5ee638724cf8bcc273df95f9bea0
+msgid "linking from C, or from another language through C"
+msgstr "从 C 链接，或从其它语言经由 C 链接"
+
+#: ../../source/reference/index.rst:77 47817bf98b02406aa2358d2ddaf6137b
+msgid "Python"
+msgstr "Python"
+
+#: ../../source/reference/index.rst:78 b32abe3efcc14e029782acd235de8760
+msgid "the ``xpert_python`` module"
+msgstr "``xpert_python`` 模块"
+
+#: ../../source/reference/index.rst:79 659f74bf825e4ae9891bc7996d39b18b
+msgid "scripted runs and batch experiments"
+msgstr "脚本化运行与批量实验"
+
+#: ../../source/reference/index.rst:81 0dff3df227ae47729270cf234195be58
+msgid "They are not three implementations. The Python module calls the C surface."
+msgstr "它们不是三份实现。Python 模块调用的就是 C 接口。"
+
+#: ../../source/reference/index.rst:84 05acd9a9f86a4c2481295b5f1964d2d8
+msgid "How to find something"
+msgstr "如何查找"
+
+#: ../../source/reference/index.rst:90 831be15d566f4f059c5ffcc16c5a7e55
+msgid "You know"
+msgstr "你知道"
+
+#: ../../source/reference/index.rst:91 51494f0fc391483fa03befad25003320
+msgid "Go to"
+msgstr "去看"
+
+#: ../../source/reference/index.rst:92 79b94675a2a049dea32ce81c27416e50
+msgid "Because"
+msgstr "因为"
+
+#: ../../source/reference/index.rst:93 05a8e35d9ebd4a619d891471cce430a6
+msgid "the task"
+msgstr "任务"
+
+#: ../../source/reference/index.rst:94 95c4ff0e316f4be4ba30992170155c59
+msgid ":doc:`../getting-started`"
+msgstr ":doc:`../getting-started`"
+
+#: ../../source/reference/index.rst:95 619a1811ab754f06b2b8b11b50b57468
+msgid "the step-by-step page for a first build and a first decision"
+msgstr "一步步走完首次构建与首次决策的那一页"
+
+#: ../../source/reference/index.rst:96 a7904352ba90418883b7b5e7601d714e
+msgid "a name"
+msgstr "一个名称"
+
+#: ../../source/reference/index.rst:97 c29f9875852f41c9bbaa78f09e15a29a
+msgid "the group page that owns it"
+msgstr "拥有它的那一组页面"
+
+#: ../../source/reference/index.rst:98 d87817b5bc134c4a9f22fe8426d648e1
+msgid ""
+"its entry-point table lists the call, its input, its return and its "
+"refusal"
+msgstr "它的入口表列出该调用、输入、返回以及它的拒绝"
+
+#: ../../source/reference/index.rst:99 d7e3f8907cb244adbd1cfe8013c56033
+msgid "a word"
+msgstr "一个词"
+
+#: ../../source/reference/index.rst:100 cb6c6a65ee0f44f7913c34e46c034f1e
+msgid ":doc:`../framework/glossary`"
+msgstr ":doc:`../framework/glossary`"
+
+#: ../../source/reference/index.rst:101 028af062816748f5bb227cb68ff37a0a
+msgid "defined once, in the language of this library"
+msgstr "只定义一次，用的是本库的语言"
+
+#: ../../source/reference/index.rst:102 296ad6b72f214ccba700946ecdb21999
+msgid "an area"
+msgstr "一块领域"
+
+#: ../../source/reference/index.rst:103 b3ff5efbdde04b8a8ab1580d2af7fd57
+msgid "the group table above"
+msgstr "上面的组表"
+
+#: ../../source/reference/index.rst:104 822cb6c859344d18bfa679809f69258a
+msgid "one page per area, entry points first"
+msgstr "每块领域一页，入口在前"
+
+#: ../../source/reference/index.rst:106 d63250e9f36349f2a896a6dc3c66d5e0
+msgid ""
+"Two routes have no page yet: there is no task index beyond the getting-"
+"started page, and there is no separate symbol index, so a name is looked "
+"up on the group page that owns it."
+msgstr "有两条路还没有页面：除入门页之外没有任务索引，也没有独立的符号索引，因此一个名称要在拥有它的那组页面里查。"
+
+#: ../../source/reference/index.rst:111 8331876a4b5c4197ae952f38766523f1
+msgid "Naming rules, and what this section will not do"
+msgstr "命名规则，以及本节不做什么"
+
+#: ../../source/reference/index.rst:117 16ec6833ab394421ad979af7eede4938
+msgid "Name"
+msgstr "名称"
+
+#: ../../source/reference/index.rst:118 a0f9829ce1ef472b99d2a2818190d5d8
+msgid "What it means"
+msgstr "它是什么意思"
+
+#: ../../source/reference/index.rst:119 0d86e9ed52364629b069e5aca024d90f
+msgid "``RuleEngine<RulePack>``"
+msgstr "``RuleEngine<RulePack>``"
+
+#: ../../source/reference/index.rst:120 1b9f564818d748d893774c796223ad17
+msgid ""
+"the engine template applied to one pack; the pack does not implement the "
+"interface itself"
+msgstr "施加在一个域包上的引擎模板；域包自己并不实现这个接口"
+
+#: ../../source/reference/index.rst:121 9f8780cf80d645588d468805d874c7ae
+msgid "``xpert_*``"
+msgstr "``xpert_*``"
+
+#: ../../source/reference/index.rst:122 65d6f7870a0c425085c63aea4b2a0969
+msgid "the C ABI; every function that can fail returns ``xpert_err_t``"
+msgstr "C ABI；每个可能失败的函数都返回 ``xpert_err_t``"
+
+#: ../../source/reference/index.rst:123 388a4f4b9b4d41d4bbe6bfb80cc056e5
+msgid "``XPERT_ERR_*``"
+msgstr "``XPERT_ERR_*``"
+
+#: ../../source/reference/index.rst:124 a6c5db67292f43c9a734c9a6ee5af59b
+msgid "the error code the caller branches on, one code per cause"
+msgstr "调用方据此分支的错误码，一种原因一个码"
+
+#: ../../source/reference/index.rst:125 51b55d2304224c6a8302b7321761a281
+msgid "``origin`` / ``certainty``"
+msgstr "``origin`` / ``certainty``"
+
+#: ../../source/reference/index.rst:126 4190ebe0f8c449a0ae4b11e3bd4a36e7
+msgid "orthogonal: where a value came from, and how much to trust it"
+msgstr "正交的两件事：一个值从哪来，以及该信它多少"
+
+#: ../../source/reference/index.rst:127 fb9bd6cd87f44043a91f33da074d8fa6
+msgid "``m0_alpha``"
+msgstr "``m0_alpha``"
+
+#: ../../source/reference/index.rst:128 318471979fd84cac974f0178727512d2
+msgid "the frozen prior that a missing observation falls back to"
+msgstr "缺失观测回退到的那个冻结先验"
+
+#: ../../source/reference/index.rst:130 5d387a8839ed462fbb7406b15b9049da
+msgid ""
+"This section will not replace the task pages, will not list internals "
+"such as detail headers or file layout, and will not promise execution "
+"cost or accuracy."
+msgstr "本节不会取代任务页，不会列出 detail 头文件或文件布局这类内部实现，也不会承诺执行开销或精度。"
+
+#~ msgid "Only the core page is published today; the other six follow its shape."
+#~ msgstr "今天只发布核心那一页；其余六页沿用它的形状。"
+

@@ -1,0 +1,459 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 15:16+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/reference/rule.rst:2 723c0d35ea7549779c7b2d2517377b0f
+msgid "Rule engine"
+msgstr "规则引擎"
+
+#: ../../source/reference/rule.rst:4 32b268c33912460882e29e3a9815943e
+msgid ""
+"The deterministic engine: a pack and its thresholds go in, a decision and"
+" its audit record come out. The same input decides the same way."
+msgstr "确定性引擎：一个域包和它的阈值进去，一次决策和它的审计记录出来。同样的输入，以同样的方式决策。"
+
+#: ../../source/reference/rule.rst:8 5448151ff0d3418b89d5e7029b459633
+msgid "This group serves"
+msgstr "本组服务于什么"
+
+#: ../../source/reference/rule.rst:10 428c54b7cd3748fa86d6f2749dc66654
+msgid ""
+"Read this page when a rule pack is already written and you are calling "
+"it, or when you are deciding which threshold role a value belongs to. If "
+"you are writing the pack itself, start from the domain examples instead."
+msgstr ""
+"当一个规则包已经写好、你正在调用它时，或者当你在判断某个值属于哪种阈值角色时，读这一页。如果你要写这个包本身，请从领域示例入手。"
+
+#: ../../source/reference/rule.rst:15 5134e527c48c4c85bd16b1a9f24abc6f
+msgid "Entry points"
+msgstr "入口"
+
+#: ../../source/reference/rule.rst:21 1e1e8f32f0e24d8cb91511485502bc15
+msgid "Entry"
+msgstr "入口"
+
+#: ../../source/reference/rule.rst:22 42ef17d195cc4befa36b6743bb6ade6a
+msgid "Input"
+msgstr "输入"
+
+#: ../../source/reference/rule.rst:23 b0ce33db1f234c838be4bf24f3a54f6d
+msgid "Returns"
+msgstr "返回"
+
+#: ../../source/reference/rule.rst:24 19ba757ea60e445fb31e48243cd93df1
+msgid "Failure"
+msgstr "失败情形"
+
+#: ../../source/reference/rule.rst:25 2f5f1fc4a8b44e81bef64bdb58e6f9fc
+msgid "``RuleEngine<RulePack>::decide``"
+msgstr "``RuleEngine<RulePack>::decide``"
+
+#: ../../source/reference/rule.rst:26 158a3bd4e4c8419d8048afd2d211203d
+msgid "an ``Observation``"
+msgstr "一个 ``Observation``"
+
+#: ../../source/reference/rule.rst:27 1d1365c9b35b477e8cdb5dac8d065a5d
+msgid "``Expected<Decision>``"
+msgstr "``Expected<Decision>``"
+
+#: ../../source/reference/rule.rst:28 ab1389704ada4b76aa1f88f0ce1e59da
+msgid ""
+"``XPERT_ERR_RANGE`` when the pack reports more fields than the engine "
+"buffer holds; the pack's own ``parse`` error is passed through unchanged"
+msgstr ""
+"当域包报告的字段数超过引擎缓冲区容量时返回 ``XPERT_ERR_RANGE``；域包自身的 ``parse`` 错误原样透传"
+
+#: ../../source/reference/rule.rst:29 09c01764f5db4454942ada1ffeb62781
+msgid "``RuleEngine<RulePack>::adapt``"
+msgstr "``RuleEngine<RulePack>::adapt``"
+
+#: ../../source/reference/rule.rst:30 32bc7c3725fb40d0940f38ceec580464
+msgid "a ``Feedback``"
+msgstr "一个 ``Feedback``"
+
+#: ../../source/reference/rule.rst:31 ../../source/reference/rule.rst:34
+#: ../../source/reference/rule.rst:39 ../../source/reference/rule.rst:42
+#: ../../source/reference/rule.rst:50 ../../source/reference/rule.rst:55
+#: 1875948de23e479494111b13de7aebc1 463de40a89a84ec18281790778020912
+#: 80dbf5dff2ea4b03bdcbd014698258e4 a971a780088c4436af1756bf4c2f43bb
+#: b0899ad9e64e4402b1504d68f31dc637 c76274ff0fc848c18fff36f53c620c9e
+msgid "nothing"
+msgstr "无"
+
+#: ../../source/reference/rule.rst:32 f4d3343aa9d94f5180f05bf8aeb3dad4
+msgid "cannot fail; the body is empty and ``noexcept``"
+msgstr "不会失败；函数体为空且是 ``noexcept``"
+
+#: ../../source/reference/rule.rst:33 df8bedc5f6424c9fb53d6173708d0464
+msgid "``RuleEngine<RulePack>::export_state``"
+msgstr "``RuleEngine<RulePack>::export_state``"
+
+#: ../../source/reference/rule.rst:35 ../../source/reference/rule.rst:38
+#: 3db96fad3e0f451cbb67b8b4a59fba7d ddc80b657f284525ae3f773141f24d9a
+msgid "a ``StateBlob``"
+msgstr "一个 ``StateBlob``"
+
+#: ../../source/reference/rule.rst:36 fec9dc72e9e548d8911c9a219c964904
+msgid "cannot fail; returns a constant header and no body"
+msgstr "不会失败；返回一个常量头，不带主体"
+
+#: ../../source/reference/rule.rst:37 3a1273c838914a66bcdae8540ce92c13
+msgid "``RuleEngine<RulePack>::import_state``"
+msgstr "``RuleEngine<RulePack>::import_state``"
+
+#: ../../source/reference/rule.rst:40 64d11d938c114badbc778f08e09d8b95
+msgid "cannot fail; the argument is ignored"
+msgstr "不会失败；参数被忽略"
+
+#: ../../source/reference/rule.rst:41 ed4e5b12100148fd84cdd13abc6f2ad9
+msgid "``RuleEngine<RulePack>::manifest``"
+msgstr "``RuleEngine<RulePack>::manifest``"
+
+#: ../../source/reference/rule.rst:43 8b3004b6a02447949d7bfb77d7ac9526
+msgid "a ``PackManifest``"
+msgstr "一个 ``PackManifest``"
+
+#: ../../source/reference/rule.rst:44 4aa089987cb148d09d55df06fb221d13
+msgid "cannot fail; forwards the pack's own manifest"
+msgstr "不会失败；转发域包自己的 manifest"
+
+#: ../../source/reference/rule.rst:45 5d0732dfa0a34d7e91deec2135d0aa98
+msgid "``guard_learnable``"
+msgstr "``guard_learnable``"
+
+#: ../../source/reference/rule.rst:46 97e2cb86120a4f09b40bfe17acb4a0d9
+msgid "a ``ThresholdRole``"
+msgstr "一个 ``ThresholdRole``"
+
+#: ../../source/reference/rule.rst:47 74fc41d245c346899786dcb639dc8c30
+msgid "``xpert_err_t``"
+msgstr "``xpert_err_t``"
+
+#: ../../source/reference/rule.rst:48 6bc815b31a3042e5a3a62fd29f38840b
+msgid "``XPERT_ERR_ROLE`` for anything other than ``Preference``"
+msgstr "只要不是 ``Preference`` 就返回 ``XPERT_ERR_ROLE``"
+
+#: ../../source/reference/rule.rst:49 75bf004408ec4f789e540a522badce07
+msgid "``FrozenThreshold::value``"
+msgstr "``FrozenThreshold::value``"
+
+#: ../../source/reference/rule.rst:51 aa5c3a2e1b6d44d99479007a1cd146af
+msgid "the stored ``T``"
+msgstr "存储的那个 ``T``"
+
+#: ../../source/reference/rule.rst:52 beef2cd17fa14b84a3e1ed340b5fb412
+msgid "cannot fail; a ``constexpr`` field read"
+msgstr "不会失败；一次 ``constexpr`` 字段读取"
+
+#: ../../source/reference/rule.rst:53 5b73a1f76e58465ba0c570ebfa14e74d
+msgid "``ExternalThreshold::update``"
+msgstr "``ExternalThreshold::update``"
+
+#: ../../source/reference/rule.rst:54 f87b9778fce247aabb82912b17593c84
+msgid "a ``T``"
+msgstr "一个 ``T``"
+
+#: ../../source/reference/rule.rst:56 1685cfa0ae4745169d9f3a2c79fdf708
+msgid "cannot fail; one assignment"
+msgstr "不会失败；一次赋值"
+
+#: ../../source/reference/rule.rst:58 309be5d5293d4b9289ee7aa2536a177f
+msgid ""
+"The table shows eight of the group's public calls. ``ExternalThreshold`` "
+"also offers ``fallback``, ``expected`` and ``reset``, and every one of "
+"them is a field read or a single assignment."
+msgstr ""
+"表中列出本组八个公开调用。``ExternalThreshold`` 另外提供 ``fallback``、``expected`` "
+"与 ``reset``，每一个都是一次字段读取或一次赋值。"
+
+#: ../../source/reference/rule.rst:62 9751d56cb21b49bf81a81dd4c2daf382
+msgid ""
+"``decide`` runs three pack hooks in order: ``parse``, ``evaluate`` and "
+"``write_decision``. A failure in ``parse`` or ``write_decision`` comes "
+"back as an error; a domain conclusion such as \"split this load\" arrives"
+" in the decision's fields, not as an error, because the two channels "
+"answer different questions (``rule.hpp:72``)."
+msgstr ""
+"``decide`` 依次运行三个域包钩子：``parse``、``evaluate`` 与 ``write_decision``。"
+"``parse`` 或 ``write_decision`` 中的失败会以错误返回；而「拆分这一炉」这类领域结论出现在决策的字段里，"
+"不以错误返回，因为两个通道回答的是不同的问题（``rule.hpp:72``）。"
+
+#: ../../source/reference/rule.rst:69 a92b4c7e8f894111b1bb05ee74e4daed
+msgid "Data shapes"
+msgstr "数据形态"
+
+#: ../../source/reference/rule.rst:75 64fcb92c48a54ab7af39d82c71360cb9
+msgid "Shape"
+msgstr "形态"
+
+#: ../../source/reference/rule.rst:76 99e58cb2f5e345268bc481233dee737b
+msgid "What it holds"
+msgstr "承载什么"
+
+#: ../../source/reference/rule.rst:77 359d7b4800224746adda37bd0e2c49f0
+msgid "Units and frame"
+msgstr "单位与基准"
+
+#: ../../source/reference/rule.rst:78 3461e8feb4fb4a879390ea0fab75ccd0
+msgid "Default meaning"
+msgstr "默认含义"
+
+#: ../../source/reference/rule.rst:79 6a9c401c88a64a9d8f63006810505e3a
+msgid "``Decision``"
+msgstr "``Decision``"
+
+#: ../../source/reference/rule.rst:80 11e183ce6263462d8619332c972be76b
+msgid "a non-owning span of ``FieldValue``"
+msgstr "一段不拥有所有权的 ``FieldValue`` 视图"
+
+#: ../../source/reference/rule.rst:81 282ff202d19048d796bf3d15ab8653da
+msgid "no unit of its own; each field's domain defines its quantity"
+msgstr "自身无单位；每个字段的量由它所属的域定义"
+
+#: ../../source/reference/rule.rst:82 edf869c8b49140f5980c6a72c0d46a7f
+msgid "an empty span — a decision with no fields"
+msgstr "空视图——没有任何字段的决策"
+
+#: ../../source/reference/rule.rst:83 0c282bafaa554dce954d98a63a04920e
+msgid "``DecisionRecord``"
+msgstr "``DecisionRecord``"
+
+#: ../../source/reference/rule.rst:84 b2cfe89c42fe46d79af0792a5d5559d3
+msgid "a cell id, two 64-bit digests, a constraint bitmask"
+msgstr "一个条件格 id、两个 64 位摘要、一个约束位掩码"
+
+#: ../../source/reference/rule.rst:85 4bd357f43d4444978103abdf9736da50
+msgid "the digests summarise a posterior and are not measurements"
+msgstr "摘要概括一个后验，不是测量值"
+
+#: ../../source/reference/rule.rst:86 3bc2c049dfc74f8c8d1010de2ea0cf20
+msgid "zero id and digests, no constraints — an empty audit record"
+msgstr "id 与摘要皆为零、无约束——一条空审计记录"
+
+#: ../../source/reference/rule.rst:87 1adb7829947745cd9718c5dbda43c357
+msgid "``FieldValue``"
+msgstr "``FieldValue``"
+
+#: ../../source/reference/rule.rst:88 3fa6d769a0aa45daa2a007268746ae91
+msgid "name, value, origin, certainty"
+msgstr "名称、值、来源、置信度"
+
+#: ../../source/reference/rule.rst:89 9db6f0f3c40d41ea9f5380041e7831c9
+msgid "no unit"
+msgstr "无单位"
+
+#: ../../source/reference/rule.rst:90 e6c5d6a46a96463cbf64fd7610fca60f
+msgid "``Unsupported`` origin and ``Abstain`` certainty"
+msgstr "``Unsupported`` 来源与 ``Abstain`` 置信度"
+
+#: ../../source/reference/rule.rst:91 3d3e1fc4507f4144aa0424dbf9e2f6d4
+msgid "``StateBlob``"
+msgstr "``StateBlob``"
+
+#: ../../source/reference/rule.rst:92 bb9155c5654d44a6b2c14ff467675801
+msgid "a schema version and a byte span"
+msgstr "一个 schema 版本和一段字节视图"
+
+#: ../../source/reference/rule.rst:93 b0369c1d1a444767bd56aed81dc75869
+msgid "version 1 for this engine (``rule.hpp:37``)"
+msgstr "本引擎为版本 1（``rule.hpp:37``）"
+
+#: ../../source/reference/rule.rst:94 f5cb41db4e3e4f069bc998fbf3f0a3cf
+msgid "version 0 and an empty span"
+msgstr "版本 0 与空视图"
+
+#: ../../source/reference/rule.rst:95 28ed29f0f341405385a3161a97ea7fe1
+msgid "``ThresholdRole``"
+msgstr "``ThresholdRole``"
+
+#: ../../source/reference/rule.rst:96 b256b842c585426fbe59fe55a8cd00ed
+msgid "one of ``Safety``, ``Engineering``, ``Preference``"
+msgstr "``Safety``、``Engineering``、``Preference`` 三者之一"
+
+#: ../../source/reference/rule.rst:97 c115e6a2b133430099599643e20e28f6
+msgid "a classification, not a quantity"
+msgstr "一个分类，不是一个量"
+
+#: ../../source/reference/rule.rst:98 4bd191c258c74f2b8ae3603955eff49c
+msgid "no default; the caller names one"
+msgstr "无默认值；由调用方指定"
+
+#: ../../source/reference/rule.rst:99 1598b70f96154fa5ac49fef8a2ae4f41
+msgid "``FrozenThreshold<Role, T>``"
+msgstr "``FrozenThreshold<Role, T>``"
+
+#: ../../source/reference/rule.rst:100 d92444bcb7fc41c290b40a86c66b273f
+msgid "one immutable ``T``"
+msgstr "一个不可变的 ``T``"
+
+#: ../../source/reference/rule.rst:101 994e426231394ff483b19833809d4ac5
+msgid "``T``'s unit, set by the domain"
+msgstr "``T`` 的单位，由域设定"
+
+#: ../../source/reference/rule.rst:102 b5300f5498d04c2295a1157cc75c97be
+msgid "none — the constructor requires a value"
+msgstr "无——构造函数要求给一个值"
+
+#: ../../source/reference/rule.rst:103 c3bf0ccfdfd24d9e9867dd7cfadb419c
+msgid "``ExternalThreshold<T>``"
+msgstr "``ExternalThreshold<T>``"
+
+#: ../../source/reference/rule.rst:104 6054e5fbc15f41bb8160ae07fd8e4590
+msgid "a fallback and a current value"
+msgstr "一个回退值和一个当前值"
+
+#: ../../source/reference/rule.rst:105 1effd060700b42c2b19eaa50c390dbb6
+msgid "``T``'s unit"
+msgstr "``T`` 的单位"
+
+#: ../../source/reference/rule.rst:106 06f3b0c7a37849e5ae7cdb6c90c81071
+msgid "the current value equals the fallback"
+msgstr "当前值等于回退值"
+
+#: ../../source/reference/rule.rst:108 40f90282f3914c2ba904fb39f30b5b64
+msgid ""
+"``RuleEngine<RulePack>`` writes into a fixed buffer of 64 ``FieldValue`` "
+"slots (``rule.hpp:34``). The decision views that buffer, so it lives as "
+"long as the engine and no longer."
+msgstr ""
+"``RuleEngine<RulePack>`` 写入一块 64 个 ``FieldValue`` "
+"槽的定长缓冲区（``rule.hpp:34``）。决策是这块缓冲区的视图，因此它的生命周期与引擎相同，不会更长。"
+
+#: ../../source/reference/rule.rst:113 1ab151eee1424e2db06011cff56ae92a
+msgid "When it says no"
+msgstr "拒绝的情形"
+
+#: ../../source/reference/rule.rst:119 cefd210f6ca84a53a18bce88259aa2d0
+msgid "Code"
+msgstr "错误码"
+
+#: ../../source/reference/rule.rst:120 743e12e6bd044a088d2ea690f129fced
+msgid "Condition"
+msgstr "条件"
+
+#: ../../source/reference/rule.rst:121 fac0bad3d4cc4ec7ad7e679908a2da15
+msgid "What to do"
+msgstr "怎么办"
+
+#: ../../source/reference/rule.rst:122 c9c26bd207f94239883e5bdb13d1bd5f
+msgid "``XPERT_ERR_RANGE``"
+msgstr "``XPERT_ERR_RANGE``"
+
+#: ../../source/reference/rule.rst:123 aa6b245ff77d47889d64170b204cf565
+msgid ""
+"the pack's ``write_decision`` reports more fields than the buffer holds "
+"(``rule.hpp:88``)"
+msgstr "域包的 ``write_decision`` 报告的字段数超过缓冲区容量（``rule.hpp:88``）"
+
+#: ../../source/reference/rule.rst:124 5695119ca1044dd2b47123a40e5c3447
+msgid ""
+"reduce the output vocabulary, or split the pack so one decision carries "
+"fewer fields"
+msgstr "缩减输出词表，或拆分域包，让一次决策携带更少的字段"
+
+#: ../../source/reference/rule.rst:125 b25391fe49874906ae886c253a17c87f
+msgid "``XPERT_ERR_ROLE``"
+msgstr "``XPERT_ERR_ROLE``"
+
+#: ../../source/reference/rule.rst:126 90c48b9686144b79b083ae051235dc74
+msgid ""
+"``guard_learnable`` is handed a role other than ``Preference`` "
+"(``thresholds.hpp:28``)"
+msgstr ""
+"传给 ``guard_learnable`` 的角色不是 ``Preference`` （``thresholds.hpp:"
+"28``）"
+
+#: ../../source/reference/rule.rst:127 290ef73900ba44fe81b48a4715a6a121
+msgid ""
+"keep the value in a frozen threshold; only preference rows enter the "
+"learning channel"
+msgstr "把该值留在冻结阈值里；只有偏好行进入学习通道"
+
+#: ../../source/reference/rule.rst:129 7196b30d0df4460aaf92b1bab6fda962
+msgid ""
+"A third failure reaches the caller without belonging to this group: "
+"whatever ``RulePack::parse`` returns is passed through unchanged, so a "
+"pack can answer with any code the API declares."
+msgstr ""
+"还有第三种失败会到达调用方，却不属于本组：``RulePack::parse`` 返回什么就原样透传什么，因此一个域包可以用 "
+"API 声明过的任意错误码作答。"
+
+#: ../../source/reference/rule.rst:134 7407e5923fab47109598cfcdfcb9b9ea
+msgid "What this group does not do"
+msgstr "本组不做什么"
+
+#: ../../source/reference/rule.rst:136 a61214e1db7345c6a51eb5c1331cc7a8
+msgid ""
+"It does not learn. ``adapt`` has an empty body and state export carries "
+"no body, so the engine is stateless by construction."
+msgstr "它不学习。``adapt`` 的函数体为空，状态导出也不携带主体，因此这个引擎在设计上就是无状态的。"
+
+#: ../../source/reference/rule.rst:138 8bb15a0748964775a601e44842c07612
+msgid ""
+"It does not list internals: the pack's own helpers and the buffer are "
+"outside the contract."
+msgstr "它不列出内部实现：域包自己的辅助函数与那块缓冲区都在契约之外。"
+
+#: ../../source/reference/rule.rst:140 c5fdd2b6b14f430d9742d9acfdc4133f
+msgid "It does not promise cycle counts or accuracy."
+msgstr "它不承诺周期数，也不承诺精度。"
+
+#: ../../source/reference/rule.rst:141 745d28ef6b614bfb9a7d1e64b5c03432
+msgid ""
+"It does not replace the task page, which gives the order of calls and the"
+" way a first attempt goes wrong."
+msgstr "它不取代任务页，后者给出调用顺序，以及第一次尝试会怎样出错。"
+
+#: ../../source/reference/rule.rst:145 7ec7b2c6553e419caff739fb0e2f1973
+msgid "Related"
+msgstr "相关页面"
+
+#: ../../source/reference/rule.rst:147 207540c7e3ee4267bdea1de46e8dd5a9
+msgid "the values this engine produces: :doc:`core`"
+msgstr "这个引擎产出的值：:doc:`core`"
+
+#: ../../source/reference/rule.rst:148 599d271521944dfc9c90101a4e0e5a1d
+msgid "how the two engines differ: :doc:`../framework/engines`"
+msgstr "两个引擎有何不同：:doc:`../framework/engines`"
+
+#: ../../source/reference/rule.rst:149 8599b48ab9854051b1844d02fd302043
+msgid "the loop these calls belong to: :doc:`../framework/core-abstractions`"
+msgstr "这些调用所属的闭环：:doc:`../framework/core-abstractions`"
+
+#: ../../source/reference/rule.rst:150 57ad247919644b04ad917504d0103357
+msgid "a pack already wired up: :doc:`../examples/washing_machine`"
+msgstr "一个已经接好的域包：:doc:`../examples/washing_machine`"
+
+#: ../../source/reference/rule.rst:152 0109589841e3403997935ac706df26b3
+msgid ""
+"Three claim ids cover part of this page. ``rule-engine-zero-heap`` covers"
+" the engine's allocation behaviour and its determinism. ``rule-"
+"parity-5000`` covers agreement with the committed reference cases. "
+"``interface-split-is-declared`` covers the trait's role: this engine "
+"implements the expert-system interface on a pack's behalf, and the "
+"Bayesian side does not share that implementation. No claim in the ledger "
+"covers ``ThresholdRole`` or the two threshold classes; those are read "
+"from ``thresholds.hpp``."
+msgstr ""
+"三个断言 id 覆盖本页的一部分。``rule-engine-zero-heap`` 覆盖引擎的分配行为与确定性。"
+"``rule-parity-5000`` 覆盖与已提交参考用例的一致程度。"
+"``interface-split-is-declared`` 覆盖该 trait 的角色：这个引擎替一个域包实现专家系统接口，"
+"而贝叶斯侧不共用这份实现。账本里没有断言覆盖 ``ThresholdRole`` 或两个阈值类；它们读自 "
+"``thresholds.hpp``。"

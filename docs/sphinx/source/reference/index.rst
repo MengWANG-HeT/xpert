@@ -58,8 +58,6 @@ The seven groups
      - the worked domains shipped with the library
      - you want a model to imitate rather than a theory
 
-Only the core page is published today; the other six follow its shape.
-
 Three faces, one implementation
 -------------------------------
 

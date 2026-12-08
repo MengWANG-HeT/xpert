@@ -31,7 +31,7 @@ Entry points
    * - ``sleep_for_ms``
      - a delay
      - nothing
-     - no error channel; the POSIX branch absorbs ``EINTR`` and calls again until the whole delay has passed (``clock.cpp:49``)
+     - no error channel; the ``nanosleep`` branch retries on ``EINTR`` until the whole delay has passed (``clock.cpp:60``), while the macOS branch is a single ``usleep`` that can return early (``clock.cpp:49``)
    * - ``ResponsePacing::enable``
      - nothing
      - nothing
@@ -99,8 +99,9 @@ What this group does not do
 
 - It does not decide, and it is not on the decision path. A decision is computed
   without reading the clock or sleeping.
-- It does not guarantee that a delay is exact; the POSIX branch re-issues the
-  sleep after an interruption so the port waits at least the requested span.
+- It does not guarantee that a delay is exact; the ``nanosleep`` branch
+  re-issues the sleep after an interruption, but the macOS ``usleep`` branch
+  does not, so an interrupted sleep there can return early.
 - It does not list internals: the generator and the clamp are outside the
   contract.
 - It does not promise cycle counts or accuracy.
