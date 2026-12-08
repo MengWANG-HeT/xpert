@@ -37,8 +37,11 @@ Rules:
   X6 `figures.json` pins `{csv_sha256, png_sha256}` per figure and both are recomputed here,
      so a figure drawn from data that has since changed is red without a compiler or matplotlib
   X7 each program compiles, and its stdout matches `.expected` and its `--csv` matches `.csv`
-     character for character. It ABSTAINS when the ETL headers are absent, printing `[skip]`
-     and both places it looked: `project-gates` is a bare checkout with no conan
+     character for character. Abstention is PER FILE, decided by whether the source includes a
+     project header: the nine shipped examples do, so on a runner without conan they are
+     reported as unchecked with the reason and the places it looked, while a fixture that
+     includes only `<cstdio>` still compiles — a gate whose selftest cannot run is a selftest
+     that passes by refusing to look
   X8 the `Input vocabulary` table's `Values` cell equals the CSV's `# values=` minus
      `unknown`, row by row in the pack's declared dimension order. Everything else in the
      chain is generated; X8 is what keeps the one hand-written table honest
@@ -392,19 +395,30 @@ def _findings(root: pathlib.Path, doc: dict) -> tuple[list[str], list[str]]:
     if programs:
         etl, why = _find_etl(dict(os.environ), pathlib.Path.home())
         compiler = shutil.which("g++") or shutil.which("c++")
-        if etl is None:
-            facts.append(f"[skip] X7 nothing compiled: ETL headers not found (looked at {why})")
-        elif compiler is None:
+        if compiler is None:
             facts.append("[skip] X7 no C++ compiler on PATH, so the programs cannot be run here")
         else:
             work = pathlib.Path(tempfile.mkdtemp())
             matched = 0
+            skipped: list[str] = []
             try:
                 for program in programs:
+                    # Abstention is per file, not per run: a program that includes no project header
+                    # compiles without ETL, so a gate that abstained globally would let its own
+                    # selftest pass by refusing to look. The nine shipped examples all include
+                    # `xpert/...`, which is why they still skip on a runner without conan.
+                    needs_project = bool(
+                        re.search(r'#\s*include\s*[<"]xpert/', program.read_text(encoding="utf-8"))
+                    )
+                    if needs_project and etl is None:
+                        skipped.append(program.name)
+                        continue
                     exe = work / program.stem
+                    command = [compiler, "-std=c++17", "-Wall", "-Wextra", "-Werror"]
+                    if needs_project:
+                        command += ["-I", str(root / "include"), "-isystem", etl]
                     build = subprocess.run(
-                        [compiler, "-std=c++17", "-Wall", "-Wextra", "-Werror", "-I", str(root / "include"),
-                         "-isystem", etl, str(program), "-o", str(exe)],
+                        [*command, str(program), "-o", str(exe)],
                         capture_output=True, text=True, check=False,
                     )
                     if build.returncode != 0:
@@ -430,7 +444,19 @@ def _findings(root: pathlib.Path, doc: dict) -> tuple[list[str], list[str]]:
                     matched += 1 if ok else 0
             finally:
                 shutil.rmtree(work, ignore_errors=True)
-            facts.append(f"X7 {matched}/{len(programs)} program(s) compiled and matched their files")
+            checked = len(programs) - len(skipped)
+            if skipped:
+                head = (
+                    f"X7 {matched}/{checked} program(s) compiled and matched their files"
+                    if checked
+                    else "X7 nothing compiled here"
+                )
+                facts.append(
+                    f"{head}; {len(skipped)} need the project headers and this runner has no ETL "
+                    f"(looked at {why}) — run `conan create .` once, or set ETL_INC, to check them"
+                )
+            else:
+                facts.append(f"X7 {matched}/{checked} program(s) compiled and matched their files")
 
     # --- X8 -------------------------------------------------------------------------
     for page in f2_pages:
