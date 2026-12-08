@@ -80,7 +80,6 @@ msgid ":doc:`framework/index` — understand the data model and engine trade-off
 msgstr ":doc:`framework/index` —— 了解数据模型和引擎的取舍。"
 
 #: ../../source/index.rst:20 86ceacd8dded43219329b424f8a70982
-#, fuzzy
 msgid ""
 ":doc:`examples/washing_machine`, :doc:`examples/dryer`, "
 ":doc:`examples/dishwasher`, :doc:`examples/refrigerator`, "
@@ -88,7 +87,12 @@ msgid ""
 ":doc:`examples/ev_charging`, :doc:`examples/maintenance` and "
 ":doc:`examples/triage` — inspect the implemented domain examples and "
 "their limitations."
-msgstr ":doc:`examples/washing_machine` 和 :doc:`examples/dryer` —— 查看已实现的领域案例及其局限。"
+msgstr ""
+":doc:`examples/washing_machine`、:doc:`examples/dryer`、"
+":doc:`examples/dishwasher`、:doc:`examples/refrigerator`、"
+":doc:`examples/hvac_mode`、:doc:`examples/water_heater`、"
+":doc:`examples/ev_charging`、:doc:`examples/maintenance` 与 "
+":doc:`examples/triage` —— 查看已实现的领域案例及其局限。"
 
 #: ../../source/index.rst:26 bb84d32174954cdc8a2bef9364219323
 msgid ""

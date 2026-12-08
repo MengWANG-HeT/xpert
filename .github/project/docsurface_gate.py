@@ -15,7 +15,11 @@ absence a defect rather than an environment difference:
   D5 the extension reads the tracked mirror and has no degradation path left — the whole
      point is that a missing artefact fails the build instead of printing a notice
   D6 a translated page is translated: no non-header fuzzy entry, and a .mo that serves
-     exactly what its .po declares — compared by content, because git keeps no mtime
+     exactly what its .po declares — compared by content, because git keeps no mtime.
+     The msgid is joined across its `""` continuations before the entry is judged, because
+     `sphinx-intl update` wraps a long msgid over several lines and a one-line regex reads
+     the empty first fragment: `index.po` carried a fuzzy entry for seven releases that said
+     the site had two domain examples when it had nine, and this rule could not see it
   D10 inline markup has to end at a word boundary. docutils closes `**strong**` only when
       the closing run is followed by a non-word character; `**仓内 5,000 条样例**上零差异`
       closes against a CJK letter, so the marker is never recognised and the page renders
@@ -213,6 +217,16 @@ _OPEN_CATS = frozenset({"Po", "Ps", "Pd", "Pi", "Pf"})
 # asterisks, so the literal pass has to mask it before the strong pass can claim it.
 _DELIMS = (("``", "literal"), ("**", "strong"), ("*", "emphasis"))
 
+# A literal inside a strong run is NOT legal markup, whatever the rule below once said.
+# Measured on docutils 0.20.1: `**``weight_missing`` is bold.**` parses to
+# `<strong>``weight_missing`` is bold.</strong>` -- the backticks are part of the strong text
+# and the page shows them. Six English strings and five Chinese ones rendered that way, and
+# the `nested` exemption further down was suppressing the one report that would have said so.
+# The exemption is still needed for the boundary passes (the literal's neighbours really are
+# the `*` of the enclosing run, which is not a boundary defect); what changes is that the
+# nesting itself is now reported, once, and masked so the boundary passes stay quiet.
+_NESTED_LITERAL = re.compile(r"\*\*((?:(?!\*\*).)+?)\*\*")
+
 # The role form is a second syntax for the same thing, and it is the one the catalogs use:
 # Sphinx writes a translated `**bold**` as `:strong:`bold`` because a role survives a
 # re-translation where the asterisks do not. `_DELIMS` above does not see it, so the three
@@ -226,9 +240,11 @@ _DELIMS = (("``", "literal"), ("**", "strong"), ("*", "emphasis"))
 # a warning is not correctness here; the rendered text is what has to be right.
 _ROLE = re.compile(r"(?<!\\):([a-zA-Z][\w:+.-]*):`([^`\n]+)`")
 
-# Nesting is legal markup: `**``origin``**` renders a literal inside a strong run, and the
-# literal's neighbour is the `*` of the run that encloses it. Seen from the inside those
-# characters look like unbounded markers, and reporting them reported three real pages.
+# Seen from inside a nested run, a marker's neighbours are the markers of the run that
+# encloses it. Those neighbours are not boundary defects -- the literal in `**``origin``**`
+# really is flanked by `*` -- so the boundary passes have to stay quiet about them. What the
+# old comment here got wrong is the first half: it called the nesting itself legal, and
+# `_NESTED_LITERAL` above exists because it is not.
 _NESTS_WITH = {"literal": "*", "strong": "`", "emphasis": "`"}
 
 
@@ -241,10 +257,36 @@ def _bounds(ch: str, ascii_set: set[str], cats: frozenset[str]) -> bool:
     return unicodedata.category(ch) in cats
 
 
+def _nesting_problems(text: str, rel: str) -> list[str]:
+    """D10, the half that also applies to a msgid.
+
+    The boundary rules below cannot be run on an untranslated msgid: in a `.rst` file `*` is
+    also a bullet, a table's `**` can span cells, and a paragraph is spread over lines, so the
+    same scan on the source reports fictions. Nesting is different -- `**...**` wrapping a
+    ``literal`` is wrong in both languages and in the same way -- so it is checked on the
+    msgid as well, which is the only way the English page can be covered. The page renders
+    from the `.rst`; the `.po` carries the same string; scanning it here reaches both.
+    """
+    problems: list[str] = []
+    for match in _NESTED_LITERAL.finditer(text):
+        if "``" not in match.group(1):
+            continue
+        problems.append(
+            f"D10 {rel}: `{match.group(0)[:40]}` puts a literal inside a strong run. docutils "
+            f"does not nest them: the strong text keeps the backticks, so the page shows them "
+            f"literally. Choose one -- bold the words around the identifier, or keep the "
+            f"identifier as a literal and drop the bold."
+        )
+    return problems
+
+
 def _inline_markup_problems(text: str, rel: str) -> list[str]:
     """D10: an inline marker that is not bounded by punctuation is not a marker."""
-    problems: list[str] = []
+    problems: list[str] = _nesting_problems(text, rel)
+    nesting = [m for m in _NESTED_LITERAL.finditer(text) if "``" in m.group(1)]
     masked = text
+    for match in reversed(nesting):
+        masked = masked[: match.start()] + " " * (match.end() - match.start()) + masked[match.end() :]
     for delim, kind in _DELIMS:
         pattern = re.compile(r"(?<!\\)" + re.escape(delim) + r"(.+?)" + re.escape(delim), re.S)
         for match in pattern.finditer(masked):
@@ -301,8 +343,12 @@ def _translated_markup(root: pathlib.Path, doc: dict) -> list[str]:
         entries = _po_entries(po.read_text(encoding="utf-8"))
         rel = po.relative_to(root).as_posix()
         for index, (msgid, msgstr) in enumerate(entries.items()):
-            rendered = msgstr if msgstr.strip() else msgid
-            failures.extend(_inline_markup_problems(rendered, f"{rel} entry {index + 1}"))
+            where = f"{rel} entry {index + 1}"
+            if msgstr.strip():
+                failures.extend(_nesting_problems(msgid, f"{where} source"))
+                failures.extend(_inline_markup_problems(msgstr, where))
+            else:
+                failures.extend(_inline_markup_problems(msgid, where))
     return failures
 
 
@@ -972,10 +1018,15 @@ def check(root: pathlib.Path) -> list[str]:
             for block in re.split(r"\n\s*\n", _live_po(po.read_text(encoding="utf-8"))):
                 if "#, fuzzy" not in block:
                     continue
-                match = re.search(r'^msgid\s+"([^"]*)"', block, re.M)
-                if match and match.group(1):
+                # The msgid is joined, not read off one line: `sphinx-intl update` wraps a
+                # long msgid over several `""` continuations, so a one-line regex sees the
+                # empty first fragment and skips the entry. That is why the Chinese front
+                # page kept saying "washing_machine and dryer" for seven more domains -- the
+                # entry was correctly marked fuzzy and this rule could not see it.
+                key = _po_strings("msgid", block)
+                if key:
                     failures.append(
-                        f"D6 {po.relative_to(root)}: fuzzy translation for {match.group(1)[:45]!r}"
+                        f"D6 {po.relative_to(root)}: fuzzy translation for {key[:45]!r}"
                     )
             # The .mo must serve exactly what the .po declares. mtime cannot be the test:
             # git does not preserve it, so a fresh checkout gives every file the same
@@ -1293,6 +1344,15 @@ def selftest() -> int:
             ),
         ),
         (
+            "D6 a fuzzy entry whose msgid is wrapped over several lines still fails",
+            "fuzzy translation",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\n#, fuzzy\nmsgid ""\n"The washing machine and the dryer are "\n"the two delivered domains."\nmsgstr "\u6d17\u8863\u673a\u548c\u5e72\u8863\u673a\u662f\u4e24\u4e2a\u5df2\u4ea4\u4ed8\u7684\u57df\u3002"\n',
+            ),
+        ),
+        (
             "D6 a .mo serving the sentence the .po dropped fails",
             "recompile it",
             lambda t: _fixture_locale(
@@ -1534,8 +1594,8 @@ def selftest() -> int:
             ),
         ),
         (
-            "D10 a literal nested inside a strong run is not orphaned",
-            "",
+            "D10 a literal inside a strong run is reported once, not as three boundary errors",
+            "puts a literal inside a strong run",
             lambda t: _fixture_locale(
                 t,
                 po_body=HEADER

@@ -58,9 +58,9 @@ The domain-pack contract
 ``pack/pack.hpp`` expresses two kinds of pack contract with the detection
 idiom:
 
-* **``RulePack`` five pieces** — ``Vocabulary`` / ``Derivation`` / ``Policy`` /
+* ``RulePack`` **five pieces** — ``Vocabulary`` / ``Derivation`` / ``Policy`` /
   ``ThresholdRoles`` / ``Messages``.
-* **``BayesPack`` schema** — ``attributes`` / ``condition_schema`` /
+* ``BayesPack`` **schema** — ``attributes`` / ``condition_schema`` /
   ``support`` / ``gate`` / ``constraints`` / ``topology_order`` / ``shared``.
 
 Both pack shapes can declare ``manifest()`` (a ``PackManifest``). A detected

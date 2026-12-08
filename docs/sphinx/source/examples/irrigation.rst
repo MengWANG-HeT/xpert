@@ -88,7 +88,7 @@ Dimension 0 varies fastest, so case ``i`` is column ``i % 4`` and row
    ``skip``, and they form a contiguous block rather than a border, which is
    the honest picture of a rule that needs two specific conditions before it
    waters at all. **It does not show soil moisture, a water saving or a
-   probability; one ``skip`` cell and another are the same instruction.**
+   probability** — one ``skip`` cell and another are the same instruction.
 
 .. literalinclude:: ../../examples/irrigation.csv
    :language: text

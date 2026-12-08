@@ -89,9 +89,9 @@ and row ``i / 4``.
    Every cell is one call to ``evaluate()``. Thirteen of the sixteen return
    ``low``, so the picture shows a skew rather than a boundary: cotton is the
    only fabric that leaves the bottom row, and only for three of its four
-   loads. **It does not show a duration, an energy figure or a confidence —
-   the colour is a temperature step, and two ``low`` cells may run for
-   different lengths of time.**
+   loads. **It does not show a duration, an energy figure or a confidence**
+   — the colour is a temperature step, and two ``low`` cells may run for
+   different lengths of time.
 
 .. literalinclude:: ../../examples/dryer.csv
    :language: text

@@ -58,10 +58,10 @@ Decision and its two orthogonal dimensions
 A ``Decision`` is a **partial assignment** over the output vocabulary — one
 ``FieldValue`` per field, with two orthogonal dimensions:
 
-* **``origin``** — where the value came from: ``Supported`` (computed by this
+* ``origin`` — where the value came from: ``Supported`` (computed by this
   engine) / ``Prior`` (domain default) / ``Unsupported`` (outside this
   engine's semantic space).
-* **``certainty``** — how trustworthy it is: ``Deterministic`` / ``Confident``
+* ``certainty`` — how trustworthy it is: ``Deterministic`` / ``Confident``
   / ``Fallback`` / ``Abstain``.
 
 The two dimensions are orthogonal: a ``Supported`` value may still be
@@ -120,5 +120,5 @@ Error channel and state snapshot
   ``etl::expected<T, xpert_err_t>``; infallible functions return a bare value
   and are ``noexcept``. The five error-code families are documented in
   :doc:`api-surfaces`.
-* **``StateBlob``** — the serialisation artefact of ``export``/``import``; it
+* ``StateBlob`` — the serialisation artefact of ``export``/``import``; it
   stores data plus ``schema_version``, bumped only on breaking change.

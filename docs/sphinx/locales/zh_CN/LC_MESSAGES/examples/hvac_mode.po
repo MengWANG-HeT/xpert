@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 14:35+0800\n"
+"POT-Creation-Date: 2026-12-08 16:30+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -18,22 +18,22 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/examples/hvac_mode.rst:2 a582a8e3060245b28eb5403081098f98
+#: ../../source/examples/hvac_mode.rst:2 cb5ac385f85245cc928b12a2a4c5bc65
 msgid "Air conditioner: an F2 example"
 msgstr "空调：一个 F2 示例"
 
-#: ../../source/examples/hvac_mode.rst:-1 90aa028501bb4beeb8df1ca5140923e7
+#: ../../source/examples/hvac_mode.rst:-1 339dfa43a1a34b41b79a284f97263a8e
 msgid "Fidelity"
 msgstr "保真度"
 
-#: ../../source/examples/hvac_mode.rst:7 ca2782b7ca964c998c336fcaa11a2595
+#: ../../source/examples/hvac_mode.rst:7 8b30606b90254a4ebfc7b1d7b689610f
 msgid ""
 "An occupant asks an air conditioner for a mode, not a temperature. The "
 "machine therefore has to decide whether the request is still worth "
 "honouring for the room it is actually standing in."
 msgstr "使用者向空调要的是模式，而不是温度。于是机器必须决定：对于它真正所处的房间，这个请求还值不值得照办。"
 
-#: ../../source/examples/hvac_mode.rst:11 d5acc69878eb4185a67bc74bf7f5cc2f
+#: ../../source/examples/hvac_mode.rst:11 7b564d500b1c4f0bacff1e9d2077c935
 msgid ""
 "The reader brings the requested mode and a comfort band rather than a "
 "thermometer reading. The decision is the mode that runs, plus a fan speed"
@@ -41,10 +41,10 @@ msgid ""
 "exists because zero is a legal temperature and \"no setpoint\" cannot be "
 "encoded as a number."
 msgstr ""
-"读者带来请求的模式与一个舒适带，而不是温度计读数。决策是实际运行的模式，外加风速，以及制冷与制热时的设定温度。``has_setpoint`` "
-"标志存在，是因为零本身是合法温度，没有设定温度无法编码成一个数字。"
+"读者带来请求的模式与一个舒适带，而不是温度计读数。决策是实际运行的模式，外加风速，以及制冷与制热时的设定温度。``has_setpoint`` 标志存在"
+"，是因为零本身是合法温度，没有设定温度无法编码成一个数字。"
 
-#: ../../source/examples/hvac_mode.rst:16 c334ce49700542b180030467bc1f6ac5
+#: ../../source/examples/hvac_mode.rst:16 a116cc61b7d447d98b0e90d7a1dddbac
 msgid ""
 "This page is the washing-machine loop with a different vocabulary and a "
 "different conservative answer: the fallback is fan with no setpoint at "
@@ -52,62 +52,62 @@ msgid ""
 "for."
 msgstr "本页就是洗衣机那条闭环，换了一套词表，也换了一个保守答案：送风，且完全不给设定温度——这是唯一不会把房间推向没人要求过的位置的答案。"
 
-#: ../../source/examples/hvac_mode.rst:21 965c761bf34947019e1ad7e6e1d1b12e
+#: ../../source/examples/hvac_mode.rst:21 94b46607664c4df5bff4d521400e8adc
 msgid "Dual-engine coexistence"
 msgstr "双引擎共存"
 
-#: ../../source/examples/hvac_mode.rst:25 13129800d9184d56ba5f2205f16deae9
+#: ../../source/examples/hvac_mode.rst:25 fbc6faa1455440b6acbf349434ce482f
 msgid ""
 "This example is **uncalibrated**. It shows how an air-conditioner mode "
 "domain is wired into both engines; it does not establish comfort, energy "
 "performance, or compliance with any appliance standard for a real unit."
 msgstr ""
-"本示例属于 :strong:`未标定` "
-"结构。它演示空调模式这一域如何同时接入两个引擎；它不为任何真实设备确立舒适性、能效，也不确立对任何电器标准的符合性。"
+"本示例属于 :strong:`未标定` 结构。它演示空调模式这一域如何同时接入两个引擎；它不为任何真实设备确立舒适性、能效，也不确立对任何电器标准的符合"
+"性。"
 
-#: ../../source/examples/hvac_mode.rst:30 6b4040ddc78649b58ef31f52d6a4049c
+#: ../../source/examples/hvac_mode.rst:30 9b1d00f0885343759cd6ad4407014df6
 msgid "Input vocabulary"
 msgstr "输入词表"
 
-#: ../../source/examples/hvac_mode.rst:36 64190999fc92489e999de4a6f980bbda
+#: ../../source/examples/hvac_mode.rst:36 445222cb441e4167926f9434cb92786b
 msgid "Dimension"
 msgstr "维度"
 
-#: ../../source/examples/hvac_mode.rst:37 850bdc73c46e482ba8b62a86114581e1
+#: ../../source/examples/hvac_mode.rst:37 ec99559b06d94a5bb5e10546e19090b6
 msgid "Values"
 msgstr "取值"
 
-#: ../../source/examples/hvac_mode.rst:38 78e5be7f9be84b0495ddc0c564626383
+#: ../../source/examples/hvac_mode.rst:38 ae2f7929d0ce427da808c7916989f9c9
 msgid "Unknown means"
 msgstr "Unknown 的含义"
 
 #: ../../source/examples/hvac_mode.rst:39
-#: ../../source/examples/hvac_mode.rst:172 36c68cf1ff87414a8dc9a934a42be9f4
-#: 625a2afc016a41bf830140d27882323d
+#: ../../source/examples/hvac_mode.rst:172 30f843abf75b472688b448473e8434ce
+#: 49c19d12ee994da1a3bc35e6f2713647
 msgid "Mode"
 msgstr "模式"
 
-#: ../../source/examples/hvac_mode.rst:40 b65971e907f14f05a8d3be70b64e668d
+#: ../../source/examples/hvac_mode.rst:40 4f0155b7f98e493db9a7eccba75192a5
 msgid "cool, heat, dry, fan"
 msgstr "制冷、制热、除湿、送风"
 
-#: ../../source/examples/hvac_mode.rst:41 b186e10e51e44bbfba3ab02c617752a6
+#: ../../source/examples/hvac_mode.rst:41 00d3eb94eeb1447a93e387f7b7659277
 msgid "the requested mode was not received or not recognised"
 msgstr "请求的模式没有收到或无法识别"
 
-#: ../../source/examples/hvac_mode.rst:42 2be87857400c49cd9a064725e7e2a78e
+#: ../../source/examples/hvac_mode.rst:42 2688a8ffec9845678367ccf6c300ecbd
 msgid "Room temperature"
 msgstr "室温"
 
-#: ../../source/examples/hvac_mode.rst:43 293b87aa324940dc9396983b8e304269
+#: ../../source/examples/hvac_mode.rst:43 e2b127c97b8c4b49aaa27e638d60b4c6
 msgid "hot, comfortable, cold"
 msgstr "偏热、舒适、偏冷"
 
-#: ../../source/examples/hvac_mode.rst:44 ebbd50dcc3a845c4a7a09dda243a75f3
+#: ../../source/examples/hvac_mode.rst:44 c9599fe2dc1443d5a06cfd4fbf0edeb4
 msgid "nothing measured the room"
 msgstr "没有任何东西测量过房间"
 
-#: ../../source/examples/hvac_mode.rst:46 dae5deb7f371469eb3da78af4549b220
+#: ../../source/examples/hvac_mode.rst:46 a2ceda0327224fecbf7b3a740e46ffc4
 msgid ""
 "Room temperature is relative comfort, not an absolute scale: the example "
 "reads a band, not a thermometer. The Bayesian pack declares one "
@@ -115,7 +115,7 @@ msgid ""
 "return."
 msgstr "室温是相对舒适度，不是绝对温标：示例读的是一个档位，而不是温度计读数。贝叶斯包声明一个有类别目标 ``mode``，覆盖规则引擎可能返回的四种模式。"
 
-#: ../../source/examples/hvac_mode.rst:50 d9e63969dfe54e699fa1d8676701ea3e
+#: ../../source/examples/hvac_mode.rst:50 58e3f790958448dfa112a25b435fbb59
 msgid ""
 "Two dimensions, five modes by four bands. The header a reader would open "
 "is ``include/xpert/examples/hvac_mode.hpp``. Two things in this domain "
@@ -126,27 +126,27 @@ msgid ""
 "attribute id, but a reader who assumes one list serves both will misread "
 "every number on this page."
 msgstr ""
-"两个维度：5 种模式 × 4 个温度带。读者会打开的头文件是 "
-"``include/xpert/examples/hvac_mode.hpp``。本域有两样东西都叫 "
-"``mode``：条件维度有五个取值——``cool``、``heat``、``dry``、``fan``、``unknown``——而目标属性有四个，顺序不同：``fan``、``cool``、``heat``、``dry``。它能工作，因为观测按字段名索引、分布按属性"
-" id 索引；但若以为一份列表同时服务两者，本页每个数字都会读错。"
+"两个维度：5 种模式 × 4 个温度带。读者会打开的头文件是 ``include/xpert/examples/hvac_mode.hpp``。本域有两"
+"样东西都叫 ``mode``：条件维度有五个取值——``cool``、``heat``、``dry``、``fan``、``unknown``——而目标"
+"属性有四个，顺序不同：``fan``、``cool``、``heat``、``dry``。它能工作，因为观测按字段名索引、分布按属性 id 索引；但若以"
+"为一份列表同时服务两者，本页每个数字都会读错。"
 
-#: ../../source/examples/hvac_mode.rst:60 750c7834dc6147299f6f29d7352d6581
+#: ../../source/examples/hvac_mode.rst:60 2a6073f0aadc40c88c117e929654fc98
 msgid "Derived facts and conditions"
 msgstr "派生事实与条件"
 
-#: ../../source/examples/hvac_mode.rst:62 362e70b88a014629ace93dfcffc22489
+#: ../../source/examples/hvac_mode.rst:62 d82382505935409fbb8f493e041a0ab1
 msgid ""
 "No derived facts. The setpoint is a function of mode and band, so the "
 "mode is the only thing the decision produces; the page shows the number "
 "as well because a reader needs it."
 msgstr "没有派生事实。设定温度是模式与档位的函数，所以决策真正产出的只有模式；页面同时给出数字，因为读者需要它。"
 
-#: ../../source/examples/hvac_mode.rst:66 9fb2d5e2d3c64819a6246c32d0554214
+#: ../../source/examples/hvac_mode.rst:66 c64b3e4cac7a43cbb6e4c234287df88d
 msgid "Decision cascade (rule engine)"
 msgstr "决策级联（规则引擎）"
 
-#: ../../source/examples/hvac_mode.rst:68 e933d9b384374618aa3d92f0f4a86df5
+#: ../../source/examples/hvac_mode.rst:68 1644926155114fb19d643f5d444e9f63
 msgid ""
 "Five mode values by four bands is 20 cases, and the conformance suite "
 "asserts the declared product equals the declared case count. ``cool`` on "
@@ -156,61 +156,62 @@ msgid ""
 " 24 °C for cooling a hot room, 26 °C for cooling a comfortable one, 20 °C"
 " for heating."
 msgstr ""
-"五种模式 × 四个档位是 20 个用例，一致性套件会断言声明的乘积等于声明的用例数。冷房间里 ``cool``、热房间里 "
-"``heat``、冷房间里 ``dry`` 全部退化为 "
-"``fan``，因为继续做会把房间推过用户要求的范围。其余情形在引用区间内取设定温度：热房间制冷 24 °C、舒适房间制冷 26 °C、制热 20"
-" °C。"
+"五种模式 × 四个档位是 20 个用例，一致性套件会断言声明的乘积等于声明的用例数。冷房间里 ``cool``、热房间里 ``heat``、冷房间里 "
+"``dry`` 全部退化为 ``fan``，因为继续做会把房间推过用户要求的范围。其余情形在引用区间内取设定温度：热房间制冷 24 °C、舒适房间制冷 "
+"26 °C、制热 20 °C。"
 
-#: ../../source/examples/hvac_mode.rst:74 a50efd239f70444c828d3b67288b0465
+#: ../../source/examples/hvac_mode.rst:74 1c9c16e230ca4c35bd1a0bc66cc88df0
 msgid ""
 "Either unknown value returns ``fan`` at low speed with **no setpoint at "
 "all**. That is the conservative choice for this domain: with no setpoint "
 "there is no control error and no way to drive the room to a temperature "
 "nobody requested."
 msgstr ""
-"任一维为 Unknown 都返回低风速 ``fan``，且 "
-":strong:`完全不给设定温度`。这就是本域的保守选择：没有设定值就没有控制误差，也没有办法把房间推到没人要求的温度。"
+"任一维为 Unknown 都返回低风速 ``fan``，且 :strong:`完全不给设定温度`。这就是本域的保守选择：没有设定值就没有控制误差，也没有"
+"办法把房间推到没人要求的温度。"
 
-#: ../../source/examples/hvac_mode.rst:78 d14bdd4d4ac04f9f9206fbed5bbc72ca
+#: ../../source/examples/hvac_mode.rst:78 6bca2547082b4d20ba35368228f6185d
 msgid ""
 "Twenty cases. The program walks ``input_case()`` from 0 to 19, counts the"
 " modes and names cases 0 and 19; the enumeration writes "
 "``hvac_mode.csv``. Dimension 0 varies fastest, so case ``i`` is column "
 "``i % 5`` and row ``i / 5``."
 msgstr ""
-"20 个用例小到可以全部打印。下面的程序从 0 到 19 走一遍 ``input_case()``，统计返回的模式并点名两个用例；同一遍枚举写出了"
-" ``hvac_mode.csv``，也正是图所绘制的内容。第 0 维变化最快，所以第 ``i`` 例在第 ``i % 5`` 列、第 ``i /"
-" 5`` 行——这也是 ``xpert_rule_decide`` 采用的约定，正是 CSV 可以只写 ``d0`` 与 ``d1`` "
-"而不写用例号的原因。"
+"20 个用例小到可以全部打印。下面的程序从 0 到 19 走一遍 ``input_case()``，统计返回的模式并点名两个用例；同一遍枚举写出了 "
+"``hvac_mode.csv``，也正是图所绘制的内容。第 0 维变化最快，所以第 ``i`` 例在第 ``i % 5`` 列、第 ``i / 5``"
+" 行——这也是 ``xpert_rule_decide`` 采用的约定，正是 CSV 可以只写 ``d0`` 与 ``d1`` 而不写用例号的原因。"
 
-#: ../../source/examples/hvac_mode.rst:83 6eb884bc5ffc4877bf90ef41a3920329
+#: ../../source/examples/hvac_mode.rst:83 ece73dd57c844465acbcd11c1b3204ec
 msgid "examples/hvac_mode.cxx — the decision table"
 msgstr "examples/hvac_mode.cxx —— 决策表"
 
-#: ../../source/examples/hvac_mode.rst:96 f6fcfd3c69e84a3198ea92e52096678f
+#: ../../source/examples/hvac_mode.rst:96 af1a6a21288345b09678884dae05d7c8
 msgid "the twenty HVAC cases, coloured by the mode the rule engine returns"
 msgstr "20 个空调用例，按规则引擎返回的模式着色"
 
-#: ../../source/examples/hvac_mode.rst:96 826ed4e9e05140148feb4f06d6a2dc4a
+#: ../../source/examples/hvac_mode.rst:96 ac9a4548561a4c3e9eb8dff762697055
 msgid ""
 "Every cell is one call to ``evaluate()``. Fourteen of the twenty return "
 "``fan``: the whole row where the room was not measured, the whole ``fan``"
 " request column, the whole ``unknown`` request column, and the three "
 "requests that would push the room past its band — ``cool`` in a cold "
 "room, ``heat`` in a hot one, ``dry`` in a cold one. **It does not show a "
-"setpoint, a fan speed or a confidence; the colour is the mode, and one "
-"``fan`` cell can differ from another in everything except the mode.**"
-msgstr "每一格都是一次 ``evaluate()`` 调用。20 例中有 14 例返回 ``fan``：整行室温未测、整列 ``fan`` 请求、整列 ``unknown`` 请求，以及会把这个房间推出当前所在带的三个请求——冷房间里的 ``cool``、热房间里的 ``heat``、冷房间里的 ``dry``。**它不显示设定温度、风速或置信度；颜色是模式，两个 ``fan`` 格除了模式以外可能处处不同。**"
+"setpoint, a fan speed or a confidence** — the colour is the mode, and one"
+" ``fan`` cell can differ from another in everything except the mode."
+msgstr ""
+"每一格都是一次 ``evaluate()`` 调用。20 例中有 14 例返回 ``fan``：整行室温未测、整列 ``fan`` 请求、整列 "
+"``unknown`` 请求，以及会把这个房间推出当前所在带的三个请求——冷房间里的 ``cool``、热房间里的 ``heat``、冷房间里的 "
+"``dry``。**它不显示设定温度、风速或置信度**；颜色是模式，两个 ``fan`` 格除了模式以外可能处处不同。"
 
-#: ../../source/examples/hvac_mode.rst:104 834c8356a04548cd93ce3087dece8435
+#: ../../source/examples/hvac_mode.rst:104 3ba22a6068654b95a719382d5ff36bee
 msgid "examples/hvac_mode.csv — the twenty rows behind the figure"
 msgstr "examples/hvac_mode.csv —— 图背后的 20 行"
 
-#: ../../source/examples/hvac_mode.rst:109 475b2d34eaab43d0828ce0fd3267a3b7
+#: ../../source/examples/hvac_mode.rst:109 f61e663ea2064a3f9e5aa739a33c12a2
 msgid "Inference topology (Bayesian engine)"
 msgstr "推理拓扑（贝叶斯引擎）"
 
-#: ../../source/examples/hvac_mode.rst:111 568adbfa710f4a2da57755edcce2a7fa
+#: ../../source/examples/hvac_mode.rst:111 3d2ca42037d44dd3b841b9a241980de5
 msgid ""
 "``Hvac_modeBayesPack`` declares two conditioning dimensions — mode and "
 "room-temperature band — and one categorical target, so the model holds "
@@ -221,33 +222,32 @@ msgid ""
 "the conservative value rather than whichever value happened to be written"
 " down first."
 msgstr ""
-"``HvacBayesPack`` 声明两个条件维度——请求模式与室温带——和一个分类目标，所以模型有 20 个 cell "
-"而不是一个。先验均匀，因为没有用过数据：每个 cell 都从 ``1.0`` 起算，``argmax`` 因此返回下标 0。schema 把 "
-"``fan`` 列在首位，并在同一顺序旁声明 ``support.conservative_index: "
-"0``，于是回退取的是保守值，而不是碰巧先写下的那个值。"
+"``HvacBayesPack`` 声明两个条件维度——请求模式与室温带——和一个分类目标，所以模型有 20 个 cell 而不是一个。先验均匀，因为没"
+"有用过数据：每个 cell 都从 ``1.0`` 起算，``argmax`` 因此返回下标 0。schema 把 ``fan`` 列在首位，并在同一顺序"
+"旁声明 ``support.conservative_index: 0``，于是回退取的是保守值，而不是碰巧先写下的那个值。"
 
-#: ../../source/examples/hvac_mode.rst:119 8f2ad2aa1d2a4427a4ba906794ce87da
+#: ../../source/examples/hvac_mode.rst:119 b8753335f31f4b3085c4b0d527dfd3de
 msgid "The bars below are that distribution, not an illustration of one:"
 msgstr "下面的柱状图就是那个分布，不是对某个分布的示意图："
 
-#: ../../source/examples/hvac_mode.rst:123 e959bf321d2f427a8690dd72efa8cc4e
+#: ../../source/examples/hvac_mode.rst:123 fc14f5ae5b624a49aedb22c2f25c586d
 msgid ""
 "The target order puts ``fan`` first, so a uniform prior's argmax agrees "
 "with the rule engine's fallback without anything having to reorder a "
 "list. ``make_uniform_model()`` returns that model in memory."
 msgstr ""
-"目标顺序把 ``fan`` 放在首位，所以均匀先验的 argmax "
-"与规则引擎的回退一致，不需要谁去重排一份列表。``make_uniform_model()`` 在内存里返回那个模型。"
+"目标顺序把 ``fan`` 放在首位，所以均匀先验的 argmax 与规则引擎的回退一致，不需要谁去重排一份列表。"
+"``make_uniform_model()`` 在内存里返回那个模型。"
 
-#: ../../source/examples/hvac_mode.rst:127 ff4a67cfaa4a48388699b8018f47df2f
+#: ../../source/examples/hvac_mode.rst:127 17f10570b7074902b9f8eb7c873c14b4
 msgid "examples/hvac_mode.cxx — the inference loop"
 msgstr "examples/hvac_mode.cxx —— 推理闭环"
 
-#: ../../source/examples/hvac_mode.rst:136 ba68809edc2b40c1b5be3ea0d619ce69
+#: ../../source/examples/hvac_mode.rst:136 ee6e994a60d94777bd897311a8ed2d0b
 msgid "Output vocabulary"
 msgstr "输出词表"
 
-#: ../../source/examples/hvac_mode.rst:138 6f4966656c994464a56eab55f85ea043
+#: ../../source/examples/hvac_mode.rst:138 e16def8d56ea4c318c6522b8cc1458fa
 msgid ""
 "The rule engine returns a mode, a fan speed, a setpoint with its "
 "``has_setpoint`` flag, and a certainty. The Bayesian engine returns the "
@@ -256,102 +256,102 @@ msgid ""
 " for the four-way distribution. Unknown input is reported as ``Fallback``"
 " certainty."
 msgstr ""
-"规则引擎返回模式、风速、带 ``has_setpoint`` 标志的设定温度，以及置信度。贝叶斯引擎把同一目标以 JSON "
-"分三部分返回：``values`` （每个属性的 argmax）、``options`` （还有哪些可选）与 ``dists`` "
-"（上面的图所画的完整分布）。不返回逐字段 ``origin``；未知输入由 ``Fallback`` 置信度表达，而图的颜色是标签，不是置信水平。"
+"规则引擎返回模式、风速、带 ``has_setpoint`` 标志的设定温度，以及置信度。贝叶斯引擎把同一目标以 JSON 分三部分返回："
+"``values`` （每个属性的 argmax）、``options`` （还有哪些可选）与 ``dists`` （上面的图所画的完整分布）。不返回逐"
+"字段 ``origin``；未知输入由 ``Fallback`` 置信度表达，而图的颜色是标签，不是置信水平。"
 
-#: ../../source/examples/hvac_mode.rst:145 7b2ce95ff52841b9b64b65ad294d95c0
+#: ../../source/examples/hvac_mode.rst:145 ea1389331d3941dba660d9d54750e541
 msgid "Thresholds and constraint roles"
 msgstr "阈值与约束角色"
 
-#: ../../source/examples/hvac_mode.rst:151 3fdee79bc46249f997e19dac73ce483c
+#: ../../source/examples/hvac_mode.rst:151 f3bf40cd79d740e59f5ead83cd72a363
 msgid "Threshold"
 msgstr "阈值"
 
-#: ../../source/examples/hvac_mode.rst:152 d0a675fc5e3f450f97f179ed21f26018
+#: ../../source/examples/hvac_mode.rst:152 10c6cb1ec0ed47f09ef7b3162fba8925
 msgid "Role"
 msgstr "角色"
 
-#: ../../source/examples/hvac_mode.rst:153 4fe0c975b33148619ca0983356bce913
+#: ../../source/examples/hvac_mode.rst:153 88412d0c68ec41188239a30abfaa75ec
 msgid "Note"
 msgstr "说明"
 
-#: ../../source/examples/hvac_mode.rst:154 c55fc52890af40b19960f29a9560c704
+#: ../../source/examples/hvac_mode.rst:154 5e9777beed7e4745b30702346e46a9c5
 msgid "24–26 °C cooling, 20 °C heating"
 msgstr "制冷 24–26 °C、制热 20 °C"
 
-#: ../../source/examples/hvac_mode.rst:155 6eaaa8efaccc4982b2ac5861f9c94c93
+#: ../../source/examples/hvac_mode.rst:155 a67d79ee23404cb38f98ac379280f28b
 msgid "Engineering"
 msgstr "工程"
 
-#: ../../source/examples/hvac_mode.rst:156 728e210847984d528ff90b4ba919301b
+#: ../../source/examples/hvac_mode.rst:156 10f312edbc504c2ab792e71fe9d90852
 msgid "the interval the sources recommend; example constants, not a calibration"
 msgstr "来源推荐区间；示例常量，不是标定结果"
 
-#: ../../source/examples/hvac_mode.rst:157 eccbb5f5f23a468bb00793225ded3732
+#: ../../source/examples/hvac_mode.rst:157 c162f2c148834d3fb6176bb78ec48b15
 msgid "unknown input returns fan with no setpoint"
 msgstr "未知输入回退送风且不给设定温度"
 
 #: ../../source/examples/hvac_mode.rst:158
-#: ../../source/examples/hvac_mode.rst:162 f493c7754ecc4551a30f88b5f80c9161
-#: fcc1d124de5d43869b691d510aa6c5ad
+#: ../../source/examples/hvac_mode.rst:162 816090fa52ed40f8b66b886a698f4a6e
+#: 886bafe93cd44d5b87066811d929a14e
 msgid "Safety"
 msgstr "安全"
 
-#: ../../source/examples/hvac_mode.rst:159 ab61aa006f194fd1a670038f92189d4c
+#: ../../source/examples/hvac_mode.rst:159 3e3c35e17771498f8bb8c01d687a1015
 msgid ""
 "never learnable: a preference cannot turn a missing measurement into a "
 "setpoint"
 msgstr "永不可学习：偏好不能把缺失的测量变成设定温度"
 
-#: ../../source/examples/hvac_mode.rst:161 b99ff567f7144107a15ba9b9a8f8f8bc
+#: ../../source/examples/hvac_mode.rst:161 7e525095743741f6a3de3db73a384443
 msgid "degrade to fan rather than over-condition"
 msgstr "退化到送风而不是过度调节"
 
-#: ../../source/examples/hvac_mode.rst:163 655f94d9296149daa7dba41f80c89bcc
+#: ../../source/examples/hvac_mode.rst:163 1666a928a7eb4945b5318024560d5834
 msgid "never learnable: a preference cannot be allowed to overrule it"
 msgstr "永不可学习：不允许偏好推翻它"
 
-#: ../../source/examples/hvac_mode.rst:166 cdcda3d1c4eb479c97e8aebca0ed468c
+#: ../../source/examples/hvac_mode.rst:166 798b457b0f02404380440b1c451172ed
 msgid "Failure modes"
 msgstr "失效模式"
 
-#: ../../source/examples/hvac_mode.rst:173 50817c1538784b58bdcf51e18266dbcf
+#: ../../source/examples/hvac_mode.rst:173 f971e2d18ca343018136df1bd6b24a85
 msgid "What happens here"
 msgstr "本域的结果"
 
-#: ../../source/examples/hvac_mode.rst:174 7ecd56dca577431db08aefa032ae4caa
+#: ../../source/examples/hvac_mode.rst:174 d2ac2a5c56014eb98edea4fedc611d79
 msgid "Unknown input"
 msgstr "未知输入"
 
-#: ../../source/examples/hvac_mode.rst:175 13e1907c62c94bff87f0b976fc0a4803
+#: ../../source/examples/hvac_mode.rst:175 5c0a17b9c4c54b669e2b3402466c396c
 msgid ""
 "either dimension at its last value returns the default ``HvacOut``: "
 "``fan``, low speed, ``has_setpoint`` false, ``Fallback`` "
 "(``hvac_mode.hpp:92`` and the struct at ``:62``). Cases 15 to 19 are that"
 " answer."
 msgstr ""
-"任一维取到最后一个值即返回默认的 ``HvacOut``：``fan``、低风速、``has_setpoint`` 为假、``Fallback``"
-" （``hvac_mode.hpp:92`` 与 ``:62`` 处的结构体）。第 15 至 19 例都是这个答案。"
+"任一维取到最后一个值即返回默认的 ``HvacOut``：``fan``、低风速、``has_setpoint`` 为假、``Fallback`` （"
+"``hvac_mode.hpp:92`` 与 ``:62`` 处的结构体）。第 15 至 19 例都是这个答案。"
 
-#: ../../source/examples/hvac_mode.rst:179 4ff0e62618074167b01aa450e4388261
+#: ../../source/examples/hvac_mode.rst:179 4bfe5e1c48ca4668a7512903280a2b60
 msgid "Conflicting input"
 msgstr "冲突输入"
 
-#: ../../source/examples/hvac_mode.rst:180 38cf169fb1084a9eac8143d419b9c6ba
+#: ../../source/examples/hvac_mode.rst:180 2254a5bfbe214bf88d33c5c42e318c30
 msgid ""
 "``cool`` on a room that is already cold. The cool branch sees "
 "``RoomTemp::Cold`` and degrades, so case ``0,2`` is ``fan``: the "
 "measurement wins over the request."
 msgstr ""
-"在已经偏冷的房间里要 ``cool``。制冷分支看到 ``RoomTemp::Cold`` 就降级，所以 ``0,2`` 例是 "
-"``fan``：测量压过了请求。"
+"在已经偏冷的房间里要 ``cool``。制冷分支看到 ``RoomTemp::Cold`` 就降级，所以 ``0,2`` 例是 ``fan``：测量压过"
+"了请求。"
 
-#: ../../source/examples/hvac_mode.rst:183 3770377f2c8b43aba195b3184554ad14
+#: ../../source/examples/hvac_mode.rst:183 b31e1a63e4354449aad56d417ce7747f
 msgid "Out-of-range input"
 msgstr "越界输入"
 
-#: ../../source/examples/hvac_mode.rst:184 230fd8ed2fd841a899a990a6bf1fa6a3
+#: ../../source/examples/hvac_mode.rst:184 e76d015749224247b18153d3c47fd51d
 msgid ""
 "``input_case(20)`` wraps to case 0 and answers ``cool``; "
 "``xpert_rule_decide`` returns ``XPERT_ERR_RANGE`` instead of wrapping."
@@ -359,11 +359,11 @@ msgstr ""
 "``input_case(20)`` 绕回第 0 例，答 ``cool``；``xpert_rule_decide`` 返回 "
 "``XPERT_ERR_RANGE``，而不是绕回。"
 
-#: ../../source/examples/hvac_mode.rst:188 d23df0982888476d94f6ed31169b060e
+#: ../../source/examples/hvac_mode.rst:188 d30b358e73ff4c588ea8956524ee648c
 msgid "Learning demonstration"
 msgstr "学习演示"
 
-#: ../../source/examples/hvac_mode.rst:190 64983d8e4f3a4e4a955a6c776a1d5a0c
+#: ../../source/examples/hvac_mode.rst:190 e5a569f032f641ec99f1ba6dc2eeb1b8
 msgid ""
 "The rule pack does not learn. The Bayesian pack is a two-dimensional "
 "conditional model (mode x room temperature) with a uniform prior, so "
@@ -372,10 +372,10 @@ msgid ""
 "is uniform and no training data was used, so what learning shows is that "
 "the loop is wired, not that a preference is worth following."
 msgstr ""
-"规则包不学习。贝叶斯包是二维条件模型（模式 × 室温档）配均匀先验，所以 ``adapt()`` 确实会移动上一次观测所选中那一格，而空 cell"
-" 回退保持冻结。这里没有任何标定：先验均匀、没有用训练数据，因此学习所展示的只是闭环已接通，而不是某个偏好值得被采纳。"
+"规则包不学习。贝叶斯包是二维条件模型（模式 × 室温档）配均匀先验，所以 ``adapt()`` 确实会移动上一次观测所选中那一格，而空 cell 回退"
+"保持冻结。这里没有任何标定：先验均匀、没有用训练数据，因此学习所展示的只是闭环已接通，而不是某个偏好值得被采纳。"
 
-#: ../../source/examples/hvac_mode.rst:197 0bf7dd9840c7412b8fa1e9c2489e1274
+#: ../../source/examples/hvac_mode.rst:197 bbcd1f12cbbf4faabf096edd7fce2e40
 msgid ""
 "``fan``, ``cool``, ``heat`` and ``dry`` start at ``0.2500`` apiece, in "
 "the pack's order and not the condition list's. A feedback selecting "
@@ -385,34 +385,33 @@ msgid ""
 "learned what this occupant asks for and still answers fan for a room it "
 "cannot read."
 msgstr ""
-"``fan``、``cool``、``heat``、``dry`` 各自从 ``0.2500`` "
-"起步，顺序是包的顺序，而不是条件列表的顺序。一条为热房间里的制冷请求选择 ``cool`` 的反馈把那一格抬到 ``0.4000``，其余三个留在"
-" ``0.2000``。没有观测时它们又回到 ``0.2500``，argmax 是 "
-"``fan``：模型学会了这位使用者要什么，对读不懂的房间仍然答送风。"
+"``fan``、``cool``、``heat``、``dry`` 各自从 ``0.2500`` 起步，顺序是包的顺序，而不是条件列表的顺序。一条为热房"
+"间里的制冷请求选择 ``cool`` 的反馈把那一格抬到 ``0.4000``，其余三个留在 ``0.2000``。没有观测时它们又回到 "
+"``0.2500``，argmax 是 ``fan``：模型学会了这位使用者要什么，对读不懂的房间仍然答送风。"
 
-#: ../../source/examples/hvac_mode.rst:204 3ec5b530d5ff433e8cbf52b13ede1c23
+#: ../../source/examples/hvac_mode.rst:204 dba02d2982134603a8a5481811dae0c8
 msgid "examples/hvac_mode.expected — this page's numbers"
 msgstr "examples/hvac_mode.expected —— 本页的数字"
 
-#: ../../source/examples/hvac_mode.rst:209 d8f953f2c2e34dc1889210239a96108e
+#: ../../source/examples/hvac_mode.rst:209 e4cc4a9cc4a64691be7f6209134b51de
 msgid "Provenance and assumptions"
 msgstr "溯源与假设"
 
-#: ../../source/examples/hvac_mode.rst:211 ce34249803bc4109a8aaa42efe22d350
+#: ../../source/examples/hvac_mode.rst:211 1fce4ce8cf734edbbf804cbee8cdd3f6
 msgid ""
 "The mode semantics and both temperature intervals come from two public "
 "installer and retailer guides, linked in the manifest with an access "
 "date. The fan-speed steps, the dry setpoint, and the degradation rules "
 "are assumptions and are marked as such."
 msgstr ""
-"模式语义与两个温度区间取自两篇公开的安装商与零售商指南，已在 manifest "
-"中带访问日期链接。风速分档、除湿设定温度与退化规则属于假设，并已如此标注。"
+"模式语义与两个温度区间取自两篇公开的安装商与零售商指南，已在 manifest 中带访问日期链接。风速分档、除湿设定温度与退化规则属于假设，并已如此标注"
+"。"
 
-#: ../../source/examples/hvac_mode.rst:217 412d7da650374f3885defa79250aaf70
+#: ../../source/examples/hvac_mode.rst:217 5103d9451c1f49d2862dd088f355914c
 msgid "Disclaimer and \"may not say\""
 msgstr "免责声明与“不可宣称”"
 
-#: ../../source/examples/hvac_mode.rst:219 86585799d50a490e9750dccb0246fa30
+#: ../../source/examples/hvac_mode.rst:219 89d8558b9a2546e8bfd57d4f2a0d4698
 msgid ""
 "This example does not establish comfort, energy savings, equipment "
 "lifetime, or compliance with IEC 60335-2-40. No certification, no "

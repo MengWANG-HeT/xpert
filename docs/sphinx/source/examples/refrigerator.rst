@@ -87,9 +87,9 @@ Dimension 0 varies fastest, so case ``i`` is column ``i % 5`` and row
    ``coldest``: the whole raw-meat column, the whole ``unknown`` food column,
    the row where the ambient was not read, and the two cells where
    ready-to-eat food or dairy meets a hot kitchen. **It does not show a
-   temperature in degrees, a shelf life or a confidence; the colours are
+   temperature in degrees, a shelf life or a confidence** — the colours are
    steps, and two ``coldest`` cells are the same step rather than the same
-   measurement.**
+   measurement.
 
 .. literalinclude:: ../../examples/refrigerator.csv
    :language: text

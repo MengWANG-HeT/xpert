@@ -151,7 +151,7 @@ same case:
   ``XPERT_ERR_FEEDBACK_RANGE`` — as `validate_request` does for both. A model
   that writes `safe_abstain` and one that writes nothing cannot be told apart
   by their behaviour.
-- **``"weight_missing"`` is not a literal this library compares.** It is the
+- **The value** ``"weight_missing"`` **is not a literal this library compares.** It is the
   name the fallback gives its own empty-string branch, so writing it as a
   *value* reaches neither named branch: `validate_request` treats it as strict,
   because it is not `m0_fallback`, while `conditional_dist` treats it as soft,

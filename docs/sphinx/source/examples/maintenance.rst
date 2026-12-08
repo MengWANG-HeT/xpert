@@ -99,9 +99,9 @@ Dimension 0 varies fastest, so case ``i`` is column ``i % 4`` and row
    Every cell is one call to ``evaluate()``. Nine of the sixteen return
    ``immediate``: the seven cells where one of the two fields is ``unknown``,
    plus the two where a critical machine is line-stopping or supporting. **It
-   does not show a cost, a downtime or a confidence; the colour is an action,
-   and two ``immediate`` cells are the same instruction for different
-   reasons.**
+   does not show a cost, a downtime or a confidence** — the colour is an
+   action, and two ``immediate`` cells are the same instruction for different
+   reasons.
 
 .. literalinclude:: ../../examples/maintenance.csv
    :language: text

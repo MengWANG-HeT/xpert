@@ -98,8 +98,8 @@ Dimension 0 varies fastest, so case ``i`` is column ``i % 5`` and row
    request column, the whole ``unknown`` request column, and the three
    requests that would push the room past its band — ``cool`` in a cold room,
    ``heat`` in a hot one, ``dry`` in a cold one. **It does not show a
-   setpoint, a fan speed or a confidence; the colour is the mode, and one
-   ``fan`` cell can differ from another in everything except the mode.**
+   setpoint, a fan speed or a confidence** — the colour is the mode, and one
+   ``fan`` cell can differ from another in everything except the mode.
 
 .. literalinclude:: ../../examples/hvac_mode.csv
    :language: text
