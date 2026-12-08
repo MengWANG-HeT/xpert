@@ -1,0 +1,506 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 17:08+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:2 3539a2544daa408c9510241b4f3c0812
+msgid "What must hold to run on an MCU"
+msgstr "要在 MCU 上运行，必须成立什么"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:4 6f8902f808154720b2288c9af6268e9a
+msgid ""
+"The rule engine is designed for a part with no heap and no exceptions, "
+"and the project has never run it on one. This page answers what has to be"
+" true before you cross-compile it into an image, and what the build can "
+"and cannot tell you about that. It does not answer which board to pick — "
+"that is :doc:`../framework/mcu-soc` — and it does not claim any number "
+"here was measured on silicon, because none was."
+msgstr "规则引擎是按「没有堆、没有异常」的芯片设计的，而这个项目从没在这样一颗芯片上跑过它。本页回答：在把它交叉编译进镜像之前，哪些事情必须成立，以及构建过程能、不能告诉你什么。它不回答该选哪块板——那是 :doc:`../framework/mcu-soc` ——也不主张这里的任何数字是在硅片上测出来的，因为没有一个是。"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:11
+#: 3c56c99ea68b42948634da6303e853e2
+msgid "Page card"
+msgstr "页面卡片"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:16
+#: d3914b796c474be4a5ecc4355d6b60ae
+msgid "**Audience**"
+msgstr "**读者**"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:17
+#: 92274b259bf34bc68514cbdb66801fb2
+msgid "an engineer planning a firmware image around the rule engine"
+msgstr "围绕规则引擎规划固件镜像的工程师"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:18
+#: ad7c1068e9654873a8093ffab2441b92
+msgid "**Question**"
+msgstr "**问题**"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:19
+#: 09a0e2e838b245f58b2602d169eb8788
+msgid "what must hold, and what does the static inventory already rule out?"
+msgstr "哪些必须成立，而静态清单已经排除了什么？"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:20
+#: 458ca093731a47d6b97096dc7ce23b80
+msgid "**Before you start**"
+msgstr "**开始之前**"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:21
+#: 695933530b99449eb2c2766beeea0e1d
+msgid "the ``include/`` tree, a ``arm-none-eabi`` toolchain, and the ETL headers"
+msgstr "``include/`` 目录树、一套 ``arm-none-eabi`` 工具链，以及 ETL 头文件"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:22
+#: 55ba94f562034c2394156c9b3270ec9a
+msgid "**After this page**"
+msgstr "**读完本页**"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:23
+#: 62c7fd992a12497d94294d03c84e108a
+msgid ""
+"three constraints you can check before flashing, and one you cannot check"
+" at all"
+msgstr "三条可以在烧板前检查的约束，以及一条根本检查不了的"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:25
+#: f0a974e62c404809a0fc80ace53fedc1
+msgid "**Evidence**"
+msgstr "**证据**"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:26
+#: 592c620acd9d424a9f5fd107cb192cf6
+msgid "``rule-engine-zero-heap``, ``interface-split-is-declared``"
+msgstr "``rule-engine-zero-heap``、``interface-split-is-declared``"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:27
+#: 96a4944bd505498ca392416c9721a39b
+msgid "**Out of range**"
+msgstr "**超出范围**"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:28
+#: 720dfe8b2c154e2cbb3daabe87b21d7a
+msgid ""
+"timing, RAM and ROM measurements on a board; see :doc:`../framework/mcu-"
+"soc`"
+msgstr "板上的时延、RAM 与 ROM 实测；见 :doc:`../framework/mcu-soc`"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:32
+#: c657f735b67d461fbd3b47af37d9473b
+msgid "The task"
+msgstr "任务"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:34
+#: b446d3f901c047319aca5521b272753b
+msgid ""
+"Three things have to hold, and they are not the same kind of thing. The "
+"engine must not allocate — that is a property of its code, and the "
+"project measures it. The translation unit must not need exceptions or "
+"RTTI — that is a property of the flags, and the project's own build does "
+"*not* set them. And the image must hold the engine's state in RAM — that "
+"is arithmetic, and the arithmetic has to be done against the part you "
+"picked, not against the host that compiled it."
+msgstr "有三件事必须成立，而它们不是同一类东西。引擎不能分配——那是它代码的性质，项目测了它。编译单元不能依赖异常或 RTTI——那是编译选项的性质，而项目自己的构建并不设置它们。镜像必须把引擎的状态装进 RAM——那是算术，而且得按你选的那颗芯片来算，不是按编译它的那台主机。"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:42
+#: 41f91cbc6d404ce8967f0d6fc5ad182b
+msgid ""
+"The three fail differently. A hidden allocation fails at runtime on an "
+"error path nobody exercised. A missing flag fails at link time with an "
+"``.ARM.exidx`` error that names no source file. A RAM miscount fails in "
+"the field. You are done with this page when you can say which of the "
+"three you have checked, and which you have only assumed."
+msgstr "这三者的失败方式各不相同。藏起来的分配会在没人跑过的错误路径上运行时失败。漏掉的编译选项会在链接期失败，报一个不指向任何源文件的 ``.ARM.exidx`` 错误。RAM 算错则会在现场失败。能说出这三条里哪些你查过、哪些你只是假定，本页就算读完。"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:48
+#: 0ec70e44b3cc46ce8c5ad642e6a178c5
+msgid "Three constraints, three kinds of evidence"
+msgstr "三条约束，三种证据"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:52
+#: 3107a8d75770424794c493017579f38a
+msgid "Constraint"
+msgstr "约束"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:53
+#: b4810f3845164c58a320d725502e6adb
+msgid "What establishes it"
+msgstr "什么能确立它"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:54
+#: ab91c903d6394e3194f01652ba7a1db7
+msgid "What it does not establish"
+msgstr "它不能确立什么"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:55
+#: 203cc2fa136c4e01aa0abdb820e7fa05
+msgid "no allocation on the decision path"
+msgstr "决策路径上不分配"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:56
+#: 07e4e8ef84494d7c98da11a5b9076fd7
+msgid "``nm -u`` over the probe object, and no entry point from a fixed list"
+msgstr "对探针目标文件跑 ``nm -u``，结果里没有那个固定清单上的任何入口"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:57
+#: b01b7fb8d76343f788b36adcb63efcf7
+msgid "anything about the Bayesian half, which allocates once in ``load_model``"
+msgstr "关于贝叶斯那一半的任何事——它在 ``load_model`` 里分配一次"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:58
+#: fb801354ce744f4ea1042ead2ba88a26
+msgid "no exceptions, no RTTI"
+msgstr "不用异常，不用 RTTI"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:59
+#: ad965bd426f549bc8b733e06b37ea5f8
+msgid "``-fno-exceptions -fno-rtti`` in the bare-metal Conan profile"
+msgstr "裸机 Conan profile 里的 ``-fno-exceptions -fno-rtti``"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:60
+#: 09c4e55e4d5f4577bd88aa4288dd39b8
+msgid "that the flags are set in *your* build. Nothing in the CMake adds them"
+msgstr "这些选项在你的构建里是否设置。CMake 里没有任何地方会加上它们"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:61
+#: 4949d91280754261a9441b154da46ccd
+msgid "the image fits"
+msgstr "镜像装得下"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:62
+#: 062493134e90474f90f456eccb0008bd
+msgid "``sizeof`` over the objects, plus a reserve for stack and vectors"
+msgstr "对各对象取 ``sizeof``，再加上一份栈与向量表的预留"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:63
+#: 5be9eed7f0db4456b3597229086bb3ad
+msgid ""
+"that the reserve is right. It is a number this page names, not a "
+"measurement"
+msgstr "这份预留是否合适。它是一个由本页写出来的数，不是测量结果"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:67
+#: e0abf87e35b74efdbf9bea654e19f193
+msgid "What you need"
+msgstr "你需要什么"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:73
+#: d6184615882e4b9fa0f8d0dea756c72c
+msgid "Header"
+msgstr "头文件"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:74
+#: f76805ce3cbd405d860709b5c6c49efc
+msgid "What it is responsible for"
+msgstr "它负责什么"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:75
+#: e19decff62e0434a94a70f54a2347251
+msgid "``xpert/engine/rule/rule.hpp``"
+msgstr "``xpert/engine/rule/rule.hpp``"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:76
+#: 9f99a4a996054d0a9380d817e0acd651
+msgid ""
+"``RuleEngine``, which holds one ``std::array<FieldValue, "
+"kMaxOutputFields>`` and nothing else. That member is the whole of the "
+"engine's RAM cost"
+msgstr "``RuleEngine``，它只持有一个 ``std::array<FieldValue, kMaxOutputFields>``，别无他物。这个成员就是引擎 RAM 开销的全部"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:78
+#: 61496d0bdf74489e91191b8d5ef84003
+msgid "``xpert/core/decision.hpp``"
+msgstr "``xpert/core/decision.hpp``"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:79
+#: c908b5d792ec4c85ab01a5a610de874f
+msgid ""
+"``FieldValue``, which is a tagged struct with three payloads held at once"
+" rather than a union, so its size is the sum and not the largest"
+msgstr "``FieldValue``，一个带标签的结构体，三种载荷同时存在而不是用联合体，所以它的大小是三者之和而非最大者"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:81
+#: f989a19be56b4c2294bd342f07357933
+msgid "``xpert/examples/washing_machine/washing_api.h``"
+msgstr "``xpert/examples/washing_machine/washing_api.h``"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:82
+#: e67eb92352804bbca8ea3bdb4624d1fb
+msgid ""
+"the C structs a firmware caller holds by value. The request carries the "
+"garment array inline, which makes it the largest object on this page"
+msgstr "固件调用方按值持有的那些 C 结构体。请求把衣物数组内联在里面，于是它成了本页最大的对象"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:84
+#: 1fc3a04474ba44ceabc74051b23f29ac
+msgid "``xpert/examples/triage.hpp``"
+msgstr "``xpert/examples/triage.hpp``"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:85
+#: 048407b8fd304bb29f21d5cdbc4732f5
+msgid ""
+"the pack the determinism half of the program evaluates. Header-only, so "
+"it costs nothing until it is instantiated"
+msgstr "程序里做确定性检查那一半所评估的包。仅头文件，所以在被实例化之前不占任何东西"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:89
+#: 121b52028dbb4c46a55cb9235534d0a0
+msgid "A minimal program"
+msgstr "一个最小程序"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:91
+#: bc54add7cb9b4fccb21c9ea3cb7e9607
+msgid ""
+"The program prints what the compiler knows — the build flags of this "
+"translation unit, and the size of every object a firmware caller would "
+"allocate — then evaluates the whole triage table twice and checks that "
+"the two runs agree."
+msgstr "程序先打印编译器知道的事——这个编译单元的构建选项，以及固件调用方会分配的每个对象的大小——然后把整张分诊表评估两遍，并检查两次结果是否一致。"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:96
+#: 386af3ebc9e0408fb4598aa75d71eb02
+msgid ""
+"docs/sphinx/examples/mcu_and_zero_heap.cxx — the static inventory, a "
+"determinism pass, and a budget table"
+msgstr "docs/sphinx/examples/mcu_and_zero_heap.cxx —— 静态清单、一次确定性检查，和一张预算表"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:102
+#: b61c6b9a1b524aa79b1253926c12da9d
+msgid "It prints:"
+msgstr "它打印："
+
+#: ../../source/guides/mcu-and-zero-heap.rst:104
+#: 144cfb6e689d41259a36367cd2bac757
+msgid ""
+"docs/sphinx/examples/mcu_and_zero_heap.expected — flags, sizes, and which"
+" budgets hold"
+msgstr "docs/sphinx/examples/mcu_and_zero_heap.expected —— 构建选项、尺寸，以及哪些预算装得下"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:108
+#: 771b90e3fd634279b148ee6b1cd87897
+msgid ""
+"The first line is the one that decides how to read the rest: "
+"``__EXCEPTIONS=1 __GXX_RTTI=1 __STDC_HOSTED__=1``. This program is not "
+"freestanding, and neither is anything a default build produces. The "
+"``__STDC_HOSTED__=1`` matters as much as the other two: a hosted "
+"translation unit may reach the heap through the standard library without "
+"any ``new`` in the source."
+msgstr "第一行决定了后面那些数该怎么读：``__EXCEPTIONS=1 __GXX_RTTI=1 __STDC_HOSTED__=1``。这个程序不是 freestanding 的，默认构建产出的任何东西也不是。``__STDC_HOSTED__=1`` 和另外两个一样要紧：一个宿主化的编译单元可以经由标准库碰到堆，而源码里一个 ``new`` 都没有。"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:116
+#: 809e09ef8b5d41f98c46e4616fad0b83
+msgid "Where the numbers come from"
+msgstr "这些数字从哪来"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:118
+#: e07c889cb4394c4882c4b4fd9af2e214
+msgid ""
+"``RuleEngine<WashingRulePack>`` is 4096 bytes, and the program proves why"
+" in the same breath: ``kMaxOutputFields`` is 64 and ``FieldValue`` is 64 "
+"bytes, so the engine is exactly one array and the ``engine == "
+"kMaxOutputFields x FieldValue`` line prints ``yes``. That check is not "
+"decoration — a second member added to the class would leave every budget "
+"below correct against a struct that no longer exists."
+msgstr "``RuleEngine<WashingRulePack>`` 是 4096 字节，而程序在同一口气里证明了为什么：``kMaxOutputFields`` 是 64，``FieldValue`` 是 64 字节，所以引擎正好就是一个数组，那行 ``engine == kMaxOutputFields x FieldValue`` 打出 ``yes``。这个检查不是装饰——只要给这个类再加一个成员，下面每一格预算就都还在对着一个已经不存在的结构体算账。"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:125
+#: be4f5be76a2141aab38ba5ed63b926e9
+msgid ""
+"``xpert_washing_request_t`` is 1292 bytes and ``WashRequest`` is 1032, "
+"because the C struct carries 32 garment slots where the typed one carries"
+" the same count under a tighter element. Neither is allocated by the "
+"engine; both are the caller's. That distinction is what the loadout axis "
+"of the table is for: ``engine`` alone, ``engine + request``, and ``engine"
+" + request + result``."
+msgstr "``xpert_washing_request_t`` 是 1292 字节，``WashRequest`` 是 1032，因为 C 结构体那 32 个衣物槽位用的是更松的元素类型。两者都不是引擎分配的，都是调用方的。表格那条负载轴就是为这个区别设的：只有 ``engine``、``engine + request``、以及 ``engine + request + result``。"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:131
+#: 929201e947ba45bba4342c48fbe76dce
+msgid ""
+"The budgets are 2, 4, 8, 16, 32 and 64 KiB, and 512 bytes are held back "
+"for stack, the vector table and the caller's own frames. That reserve is "
+"a named constant in the program, printed beside the table, and it is the "
+"number a reviewer should argue with first — at 4096 bytes of engine plus "
+"a 1292-byte request, the first budget that holds all three loadouts is 8 "
+"KiB, and a 4 KiB part fails on the request alone."
+msgstr "预算取 2、4、8、16、32、64 KiB，并预留 512 字节给栈、向量表和调用方自己的栈帧。这份预留是程序里一个有名字的常量，就印在表格旁边，也是评审时最该先争的那个数——引擎 4096 字节、请求 1292 字节，能装下全部三种负载的第一个预算是 8 KiB，而一块 4 KiB 的芯片光请求就装不下。"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:139
+#: 352de825ed13433d97fb294ea3ddb808
+msgid "How it goes wrong"
+msgstr "它会怎么出错"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:145
+#: ff8b793b840d478e8d179b5b61aff9bf
+msgid "Symptom"
+msgstr "症状"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:146
+#: dca34efcce7f435794f2176fe7e7838b
+msgid "Cause"
+msgstr "原因"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:147
+#: 4e08afaaf1b04032ba2d5dcb5092be49
+msgid "Check"
+msgstr "检查"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:148
+#: 9faac410bea94dcc93d66289d407bde2
+msgid ""
+"the image links on the host and fails on the target with an "
+"``.ARM.exidx`` error"
+msgstr "镜像在主页面上链接通过，到目标上却报 ``.ARM.exidx`` 错误"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:150
+#: f1fd1338d2864c38a1aeee014601ba8a
+msgid ""
+"nothing in ``CMakeLists.txt`` passes ``-fno-exceptions``; only the bare-"
+"metal Conan profile does"
+msgstr "``CMakeLists.txt`` 里没有任何地方传 ``-fno-exceptions``；只有裸机 Conan profile 才传"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:152
+#: 4015dbdd143d44b7bc611810279cc803
+msgid ""
+"print the flags, as the program's first line does. If ``__EXCEPTIONS`` is"
+" 1, the build is hosted whatever the target says"
+msgstr "像程序第一行那样把选项打出来。只要 ``__EXCEPTIONS`` 是 1，不管目标是说什么，这个构建就是宿主化的"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:154
+#: 65d5727ba7264da081cb576f93a7aec7
+msgid "sizes computed here are wrong on the target"
+msgstr "这里算出来的尺寸在目标上不对"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:155
+#: 5c5b7dd0d5864d77b7c698b5933186eb
+msgid ""
+"``Name`` is ``std::string_view``, 16 bytes at x86-64 and 8 under "
+"``arch=armv7``; every struct that embeds one shrinks with it"
+msgstr "``Name`` 是 ``std::string_view``，在 x86-64 上 16 字节，``arch=armv7`` 下 8 字节；每一个内嵌它的结构体都跟着缩水"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:157
+#: e8ffd37377cd487fa174b6d13d30c331
+msgid ""
+"re-run the inventory cross-compiled, or budget from the target's own "
+"``sizeof``. A host number is an upper bound at best"
+msgstr "把这份清单交叉编译后重跑一遍，或者直接按目标的 ``sizeof`` 做预算。主机的数字最好情况下也只是个上界"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:159
+#: 4f614aada02448899b1b48cf862e147b
+msgid "linking the C ABI pulls in an allocator"
+msgstr "链接 C ABI 就把分配器拖了进来"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:160
+#: 8aeb6f03a96a468e8496e97b4334c2a4
+msgid ""
+"``bridge.cpp`` calls ``new xpert::bayes::Model`` and builds "
+"``std::string`` values, so the archive is not freestanding even though "
+"the engine is"
+msgstr "``bridge.cpp`` 会调用 ``new xpert::bayes::Model``、会构造 ``std::string``，所以即便引擎本身是 freestanding 的，那个静态库也不是"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:163
+#: 029df182dbef4430b70ffd4f0521e343
+msgid ""
+"link the header-only engine, or accept the allocator. The zero-heap claim"
+" is about ``RuleEngine``, never about the library"
+msgstr "要么只链接那个仅头文件的引擎，要么接受分配器。零堆的主张说的是 ``RuleEngine``，从来不是整个库"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:165
+#: bea78a13eca747508aea5ee79d72c918
+msgid "the table says ``fits`` and the part still faults"
+msgstr "表格说 ``fits``，芯片上照样出错"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:166
+#: 80955743cb10496fbbfd1c33b578132b
+msgid ""
+"the reserve is 512 bytes and the request is 1292; the check counts the "
+"engine and the request, not the stack the caller actually uses"
+msgstr "预留是 512 字节，而请求是 1292；这个检查算的是引擎加请求，不是调用方实际用掉的那片栈"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:168
+#: 4be987782ba54e89a345da41ef569de7
+msgid ""
+"measure the stack on the target. This table is arithmetic, and the "
+"reserve is a guess written down, not a measurement"
+msgstr "到目标上量栈。这张表是算术，那份预留只是把一个猜测写了下来，不是测量"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:172
+#: 7537bd9f49794cb8801201edc30bc4f8
+msgid "Evidence"
+msgstr "证据"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:174
+#: 5c1f4484d0f5481cb376566895ea97ea
+msgid ""
+"``rule-engine-zero-heap`` covers the engine's allocation behaviour and "
+"its determinism: no allocator symbol in the probe object, identical "
+"output across repeated evaluation. ``interface-split-is-declared`` covers"
+" why the rule path can be linked without the Bayesian one at all."
+msgstr "``rule-engine-zero-heap`` 覆盖引擎的分配行为与确定性：探针目标文件里没有分配器符号，重复评估的输出完全一致。``interface-split-is-declared`` 覆盖的是规则路径为什么完全可以不带贝叶斯那一半单独链接。"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:179
+#: 13b7a1d5062a443cac016d52b050d320
+msgid ""
+"This page does not claim the library has ever run on an MCU. It has not. "
+"``docs/evidence-matrix.md`` says so in its own words — no board has run a"
+" pack, and every row that would need that evidence says \"not measured\" "
+"instead of borrowing a simulation. ``docs/sphinx/source/framework/mcu-"
+"soc.rst`` opens by saying the project has no MCU or SoC hardware "
+"measurements. The cross-compile job proves an archive of the right "
+"architecture comes out of the toolchain and nothing more; the Renode and "
+"QEMU scripts under ``test_package/`` exist and no workflow invokes "
+"either; the only path to a board is a transfer step gated on a branch "
+"name and a repository variable, and no result from it is committed here. "
+"The sizes above are host sizes, the budget is arithmetic, and the "
+"determinism check is two runs in one process."
+msgstr "本页不主张这个库曾在 MCU 上运行过。它没有。``docs/evidence-matrix.md`` 用自己的话说得很清楚：没有任何板子跑过一个包，而每一行本该需要这类证据的，写的是「未测量」，而不是拿一次模拟来顶替。``docs/sphinx/source/framework/mcu-soc.rst`` 一开头就说，项目没有 MCU 或 SoC 的硬件测量。交叉编译那条流水线只证明工具链能产出架构正确的静态库，证明不了别的；``test_package/`` 下的 Renode 与 QEMU 脚本确实存在，而没有任何工作流调用它们；通往板子的唯一路径是一步传输，它由一个分支名和一个仓库变量门控，而它产生的任何结果都没有提交在这里。上面那些尺寸是主机尺寸，预算是算术，确定性检查是一个进程内的两次运行。"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:192
+#: e5c11b8326144ab687ab8e11b47e8fe1
+msgid "Figure"
+msgstr "图"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:199
+#: c91e973fa9a042bea78a9aaf0c060a0a
+msgid ""
+"three loadouts against six RAM budgets, coloured by whether the reserve "
+"is enough"
+msgstr "三种负载对六档 RAM 预算，按预留是否够用着色"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:199
+#: f3e9bf1567234753adb5dd07431d52a9
+msgid ""
+"One cell per loadout and budget, coloured by whether the engine, the "
+"request and a 512-byte reserve fit inside it. The boundary is the same in"
+" all three rows because the request and the result together are smaller "
+"than the difference between two adjacent budgets. **It does not show a "
+"linker map, a stack depth or a target measurement.** The inputs are three"
+" ``sizeof`` results from a host compiler and one reserve constant this "
+"page chose, so a cell reading ``fits`` is a claim about arithmetic and "
+"nothing else."
+msgstr "每个负载与预算组合一格，颜色表示引擎、请求加 512 字节预留是否装得下。三行的分界线相同，因为请求加结果合起来比相邻两档预算之差还小。**它不显示链接映射、栈深度或目标实测。** 输入是三个来自主机编译器的 ``sizeof`` 结果，外加本页自己选的一个预留常量，所以一格写着 ``fits``，那只是关于算术的主张，别无其他。"
+
+#: ../../source/guides/mcu-and-zero-heap.rst:207
+#: a1e42d41e7f94c7da04b24fafba1fd4f
+msgid ""
+"docs/sphinx/examples/mcu_and_zero_heap.csv — the eighteen rows behind the"
+" figure"
+msgstr "docs/sphinx/examples/mcu_and_zero_heap.csv —— 图背后的十八行"
+

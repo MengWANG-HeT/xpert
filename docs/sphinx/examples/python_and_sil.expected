@@ -1,0 +1,48 @@
+abi_version()=100  version_string()=0.1.0  err_str(31)=feedback out of range
+bayes_uniform_model("triage_bayes") -> ok, 1230 bytes
+
+tick 1  empty
+  xpert_washing_evaluate -> 0 (ok)
+  status=3 (retry input)  program=0  program_name=未推荐
+  temperature_c=-2  spin_rpm=-1  wash_duration_min=-1  rinse_count=-1
+  retry_prompt=请至少添加一件衣物后再提交。
+  reload_prompt=null
+
+tick 2  cotton
+  xpert_washing_evaluate -> 0 (ok)
+  status=0 (recommendable)  program=1  program_name=日常洗
+  temperature_c=30  spin_rpm=1000  wash_duration_min=51  rinse_count=2
+  retry_prompt=null
+  reload_prompt=null
+
+tick 3  nan_weight
+  xpert_washing_evaluate -> 0 (ok)
+  status=3 (retry input)  program=0  program_name=未推荐
+  temperature_c=-2  spin_rpm=-1  wash_duration_min=-1  rinse_count=-1
+  retry_prompt=衣物重量读取失败，请重新放置衣物后再提交。
+  reload_prompt=null
+
+tick 4  overload
+  xpert_washing_evaluate -> 0 (ok)
+  status=2 (reload and reweigh)  program=0  program_name=未推荐
+  temperature_c=-2  spin_rpm=-1  wash_duration_min=-1  rinse_count=-1
+  retry_prompt=null
+  reload_prompt=总干重超过9kg上限，请取出部分衣物后重新放入；系统将重新读取每件衣物重量并重新判断总干重
+
+tick 5  split
+  xpert_washing_evaluate -> 0 (ok)
+  status=1 (suggest split)  program=0  program_name=未推荐
+  temperature_c=-2  spin_rpm=-1  wash_duration_min=-1  rinse_count=-1
+  retry_prompt=null
+  reload_prompt=null
+
+tick 6  denim
+  xpert_washing_evaluate -> 0 (ok)
+  status=0 (recommendable)  program=4  program_name=深色牛仔洗
+  temperature_c=-1  spin_rpm=800  wash_duration_min=50  rinse_count=2
+  retry_prompt=null
+  reload_prompt=null
+
+recommendable ticks: 2/6
+sentinel fields: 16/24
+program_name is never null: "未推荐" is the placeholder, not an empty string
