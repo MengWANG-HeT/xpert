@@ -1,0 +1,16 @@
+# xpert decision table v1
+# domain=load_a_bayes_model
+# dims=source:3,demand:3
+# values=source:mains|well|tanker
+# values=demand:low|normal|high
+# labels=hold|treat|purge
+case,d0,d1,label
+0,0,0,hold
+1,0,1,treat
+2,0,2,hold
+3,1,0,hold
+4,1,1,treat
+5,1,2,hold
+6,2,0,hold
+7,2,1,hold
+8,2,2,purge

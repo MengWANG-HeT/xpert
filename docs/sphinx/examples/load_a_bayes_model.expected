@@ -1,0 +1,35 @@
+load_a_bayes_model: blob 994 bytes = 4 + header 870 + body 120
+  body holds 30 float32 values at 4 bytes each
+schema_version=load-demo-v1 model_version=load-demo-v1
+attributes: "mode"
+  mode: model_kind=global_categorical dims=2 support=3 arrays=alpha[9x3],m0_alpha[3] m0_frozen=1
+shared vocabularies: source[3] demand[3]
+9 = 3 x 3 cells; 4 hold unequal counts, 5 are empty and answer from m0_alpha
+is_empty_cell: row [1 1 1] -> 1, row [2 2 2] -> 1
+case  source  demand  mode    p(mode)
+0     mains   low     hold    0.750
+1     mains   normal  treat   0.750
+2     mains   high    hold    0.333
+3     well    low     hold    0.333
+4     well    normal  treat   0.750
+5     well    high    hold    0.333
+6     tanker  low     hold    0.333
+7     tanker  normal  hold    0.333
+8     tanker  high    purge   0.750
+refused by load_model_bytes:
+  empty byte string                      -> 10 (refused)
+  length prefix past the end             -> 10 (refused)
+  header that is not JSON                -> 10 (refused)
+  header without schema_version          -> 10 (refused)
+  header without attributes              -> 12 (refused)
+  array offset past the body             -> 12 (refused)
+  dtype the loader does not read         -> 12 (refused)
+  a whole blob minus four bytes          -> 12 (refused)
+not refused:
+  header without target_attribute        -> 0 (loaded)
+                                            attribute name ""
+  header without arrays                  -> load 0, infer 0, value is null: 1
+  a different schema_version             -> 0 (loaded)
+  an unknown extra header key            -> 0 (loaded)
+load_model on a missing path -> 10; xpert_bayes_load_model -> null:1 err=10
+xpert_bayes_load_model(nullptr) -> null:1 err=1
