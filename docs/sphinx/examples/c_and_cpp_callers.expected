@@ -1,0 +1,31 @@
+xpert_rule_shape("triage_rule") -> ok, 2 dim(s), 4 x 4
+order-check: 8/8 index, enumerator and vocabulary agree
+
+case  impact      blocking   C label     C++ label   C++ certainty
+0     widespread  blocked    immediate   immediate   deterministic
+1     department  blocked    high        high        deterministic
+2     single      blocked    high        high        deterministic
+3     unknown     blocked    immediate   immediate   fallback
+4     widespread  degraded   high        high        deterministic
+5     department  degraded   normal      normal      deterministic
+6     single      degraded   normal      normal      deterministic
+7     unknown     degraded   immediate   immediate   fallback
+8     widespread  cosmetic   normal      normal      deterministic
+9     department  cosmetic   deferred    deferred    deterministic
+10    single      cosmetic   deferred    deferred    deterministic
+11    unknown     cosmetic   immediate   immediate   fallback
+12    widespread  unknown    immediate   immediate   fallback
+13    department  unknown    immediate   immediate   fallback
+14    single      unknown    immediate   immediate   fallback
+15    unknown     unknown    immediate   immediate   fallback
+
+labels agree: 16/16
+fallback cells: 7/16
+one C label covers 8 cells: 7 fallback + 1 decided
+
+cpp  TriageOut{Unknown, Blocked} -> immediate, fallback (the C label cannot say which)
+probe no_such_pack    -> out of range
+probe index 4 of 4    -> out of range
+probe label_cap 4     -> out of range
+probe washing machine -> out of range
+probe null pack id    -> null argument

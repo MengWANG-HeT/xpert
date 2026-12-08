@@ -7,6 +7,10 @@
   ],
   "matplotlib": "3.11.2",
   "figures": {
+    "c_and_cpp_callers": {
+      "csv_sha256": "4e6f7d0e869f50d784228c0034d5ca0a47d6624ede0837b784fb7b0b351e8fb1",
+      "png_sha256": "885b6c901bc55b693a04471117c16549bc94a5bb4ce219a077aee835b85b81ed"
+    },
     "choose_engine": {
       "csv_sha256": "10678d04d7d0a36a6fac515bf8951d8ec066600fef53005971269ff67d415e79",
       "png_sha256": "26a5027290d9887b548a311ab6195af38215f27e5a28b82d874f5b9f7a297cc6"
@@ -34,6 +38,14 @@
     "maintenance": {
       "csv_sha256": "20b4c9b0c8ab0213830fcd23f2feaccdb0a112c71c0cfed9027b6515813a4f1d",
       "png_sha256": "b3e150526bdfe3e3726194856434c9b8650acf84f839c044585ad95f933a94fa"
+    },
+    "mcu_and_zero_heap": {
+      "csv_sha256": "defdabc954b38e5297044affa0027afaadb9984a36cc45a55e4c39a4ec145d1c",
+      "png_sha256": "ab3a52d7c58035b81467bcc005c62bfeddea71df6af7f04c3eb7af306869e755"
+    },
+    "python_and_sil": {
+      "csv_sha256": "e5d9007714e3086a046c3765e52c917e79d724f19025f251f13aa1f011691cc9",
+      "png_sha256": "ed6f42402587ad8c85b1afa15235e8b9774977961e24afd00e7964f4d1a99bfc"
     },
     "refrigerator": {
       "csv_sha256": "59b115685e3f3cfce5b49b03da47ff56b3a68afb6c85c129c18d2f648c05cf34",

@@ -1,0 +1,447 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 17:08+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/guides/python-and-sil.rst:2 b8fee1caab1549ebb9602887fa841f5a
+msgid "What Python can do, and what it cannot"
+msgstr "Python 能做什么，不能做什么"
+
+#: ../../source/guides/python-and-sil.rst:4 bcfe2d7eea1140379f338f99ffea2b39
+msgid ""
+"There is a pybind11 module in this repository, it is built by default, "
+"and it binds the C ABI rather than the C++ headers. This page answers "
+"what is on that surface, what one tick of a software-in-the-loop loop "
+"returns through it, and where the loop stops. It does not answer how to "
+"install the module — that is :doc:`../getting-started` — and it does not "
+"claim the module is exercised by anything you can run from a clone."
+msgstr "本仓库里有一个 pybind11 模块，默认就会构建，绑定的是 C ABI 而不是 C++ 头文件。本页回答这层表面上有什么、软件在环的一拍经过它返回什么，以及这个环在哪里断掉。它不回答怎么安装这个模块——那是 :doc:`../getting-started` ——也不主张这个模块被任何「克隆下来就能跑」的东西覆盖到。"
+
+#: ../../source/guides/python-and-sil.rst:11 49ce2ccf9b5b4bb6895819f8c98d21c9
+msgid "Page card"
+msgstr "页面卡片"
+
+#: ../../source/guides/python-and-sil.rst:16 8679e5a86408402ab67e00992d7d6da1
+msgid "**Audience**"
+msgstr "**读者**"
+
+#: ../../source/guides/python-and-sil.rst:17 482329f4fd1d44a2b8ee630c2fe660f8
+msgid "an engineer driving a device model from a Python test harness"
+msgstr "用 Python 测试台驱动设备模型的工程师"
+
+#: ../../source/guides/python-and-sil.rst:18 8a0c4e7afdaa4e39be9c8479202eaf8b
+msgid "**Question**"
+msgstr "**问题**"
+
+#: ../../source/guides/python-and-sil.rst:19 b9416a5888d44f589d0d9f5bbb028967
+msgid ""
+"which calls are on the module, and which field means what when it is "
+"negative?"
+msgstr "模块上有哪些调用，某个字段是负数时又各是什么意思？"
+
+#: ../../source/guides/python-and-sil.rst:21 8c54f3fb4efc4de7a77da103de4572ce
+msgid "**Before you start**"
+msgstr "**开始之前**"
+
+#: ../../source/guides/python-and-sil.rst:22 a4f773c312384d4f93ea71b726a1f734
+msgid ""
+"a built package that ships ``xpert_python``, and the garment vocabulary "
+"from :doc:`../examples/washing_machine`"
+msgstr "一个带 ``xpert_python`` 的已构建包，以及 :doc:`../examples/washing_machine` 里的衣物词表"
+
+#: ../../source/guides/python-and-sil.rst:24 d188b19d798a4c718cd7f0f6332119d9
+msgid "**After this page**"
+msgstr "**读完本页**"
+
+#: ../../source/guides/python-and-sil.rst:25 d2a6987dde654fbea46a238c0ffaea7e
+msgid ""
+"you can read a ``washing_evaluate`` result without mistaking a sentinel "
+"for an answer"
+msgstr "你能读懂 ``washing_evaluate`` 的结果，不会把哨兵值当成答案"
+
+#: ../../source/guides/python-and-sil.rst:27 a278e38330ad46579950b27fa35ee3df
+msgid "**Evidence**"
+msgstr "**证据**"
+
+#: ../../source/guides/python-and-sil.rst:28 89664673027a48699d279cc9b3069865
+msgid "``rule-engine-zero-heap``, ``f2-bayes-observation-discriminates``"
+msgstr "``rule-engine-zero-heap``、``f2-bayes-observation-discriminates``"
+
+#: ../../source/guides/python-and-sil.rst:29 e79fe2b836d54f6c9a54a94e7a1086cd
+msgid "**Out of range**"
+msgstr "**超出范围**"
+
+#: ../../source/guides/python-and-sil.rst:30 efa1ce5a44a04e2599c731658e602330
+msgid "running the module in CI; see the Evidence section for what that costs"
+msgstr "在 CI 里跑这个模块；代价见「证据」一节"
+
+#: ../../source/guides/python-and-sil.rst:33 19392c044cb8419c81a1644b3aea5808
+msgid "The task"
+msgstr "任务"
+
+#: ../../source/guides/python-and-sil.rst:35 41328dc32982406d94e89112784a1e59
+msgid ""
+"A harness wants the device under test to answer like the device. The "
+"module gives it two things: ``washing_evaluate``, which is the "
+"deterministic rule pipeline taking a dict of garments and handing back a "
+"dict of fields, and ``BayesModel``, which is a handle over a "
+"``model.bin`` file with ``infer``, ``adapt`` and export/import for power-"
+"loss recovery. Around them sit ``abi_version``, ``version_string``, "
+"``err_str``, ``rule_shape``, ``rule_decide`` and ``bayes_uniform_model``."
+msgstr "测试台希望被测设备答得像那台设备。模块给它两样东西：``washing_evaluate``，也就是那条确定性规则流水线，吃一个衣物字典、交回一个字段字典；以及 ``BayesModel``，一个 ``model.bin`` 的句柄，带 ``infer``、``adapt`` 和用于掉电恢复的导出/导入。它们周围还有 ``abi_version``、``version_string``、``err_str``、``rule_shape``、``rule_decide`` 与 ``bayes_uniform_model``。"
+
+#: ../../source/guides/python-and-sil.rst:43 2c75481875d84abcaf337a5454a562aa
+msgid ""
+"The loop is a tick: build a request, call, read the status, act, feed the"
+" observation back. The failure mode that matters is not an exception — it"
+" is a negative number that looks like data. Four of the result's five "
+"numeric fields use a sentinel when nothing was recommended, and two of "
+"them use *different* sentinels. You are done with this page when you can "
+"tell, from the printed output, which ticks recommended something and "
+"which simply refused."
+msgstr "这个环是一拍一拍走的：造请求、调用、读状态、动作、把观测喂回去。真正要紧的失败形态不是异常，而是一个看起来像数据的负数。结果里五个数值字段中有四个在「没有推荐」时使用哨兵，而其中两个用的还是不同的哨兵。能从那串输出里说出哪几拍真的推荐了什么、哪几拍只是拒绝，本页就算读完。"
+
+#: ../../source/guides/python-and-sil.rst:50 c1a8269c966d43b4927d3f387ea1e3e8
+msgid "The module, entry by entry"
+msgstr "模块的逐条入口"
+
+#: ../../source/guides/python-and-sil.rst:54 50f418edb7e64fb4a8f6c7bdba43457b
+msgid "Name"
+msgstr "名字"
+
+#: ../../source/guides/python-and-sil.rst:55 d70569990f244e5a83a4fcbd0ad0225f
+msgid "Signature"
+msgstr "签名"
+
+#: ../../source/guides/python-and-sil.rst:56 317098b2d4664e7794c870f323b9df1b
+msgid "What it is over"
+msgstr "它盖在什么之上"
+
+#: ../../source/guides/python-and-sil.rst:57 693161478c384a64ae7714679a2e9417
+msgid "``washing_evaluate``"
+msgstr "``washing_evaluate``"
+
+#: ../../source/guides/python-and-sil.rst:58 2e3016d7865f43bd9eb0284d357f2884
+msgid "``dict → dict``"
+msgstr "``dict → dict``"
+
+#: ../../source/guides/python-and-sil.rst:59 cc73de688c8a457ba6dd49df42ac0ef5
+msgid ""
+"``xpert_washing_evaluate``, which wraps ``WashingRulePack::evaluate``. "
+"Keys are hand-copied in both directions"
+msgstr "``xpert_washing_evaluate``，它包住 ``WashingRulePack::evaluate``。键在两个方向上都是手抄的"
+
+#: ../../source/guides/python-and-sil.rst:61 7146af4722d5429ba12b64f75dfa1934
+msgid "``BayesModel``"
+msgstr "``BayesModel``"
+
+#: ../../source/guides/python-and-sil.rst:62 c0dccbc397fa4c6cbe2e0c7a52636be7
+msgid ""
+"``path`` then ``infer`` / ``distribution`` / ``adapt`` / ``export_state``"
+" / ``import_state``"
+msgstr "``path``，然后是 ``infer`` / ``distribution`` / ``adapt`` / ``export_state`` / ``import_state``"
+
+#: ../../source/guides/python-and-sil.rst:64 2cbb3aac2fe644ea8beb7d986b8b4bab
+msgid "``xpert_bayes_*``. The model is loaded once and mutated in place"
+msgstr "``xpert_bayes_*``。模型只加载一次，之后原地变更"
+
+#: ../../source/guides/python-and-sil.rst:65 cecc232fbcb04271813b42da3236584f
+msgid "``rule_shape`` / ``rule_decide``"
+msgstr "``rule_shape`` / ``rule_decide``"
+
+#: ../../source/guides/python-and-sil.rst:66 db062d5065ab499c8d409ad0f3e41a94
+msgid "``(pack, indices) → list / str``"
+msgstr "``(pack, indices) → list / str``"
+
+#: ../../source/guides/python-and-sil.rst:67 67ebb90b9c54493eb8e08350acc682e7
+msgid "the generic by-id door. ``washing_machine`` is not reachable through it"
+msgstr "按 id 调用的那扇通用门。``washing_machine`` 走不通它"
+
+#: ../../source/guides/python-and-sil.rst:68 4e06c9bfa77b49a89c7e3c3f06dd4b17
+msgid "``bayes_uniform_model``"
+msgstr "``bayes_uniform_model``"
+
+#: ../../source/guides/python-and-sil.rst:69 e8f239b880d246149f14a5208bb466e3
+msgid "``pack → bytes``"
+msgstr "``pack → bytes``"
+
+#: ../../source/guides/python-and-sil.rst:70 f70c43fb5b254e54b62ca4e9f06e1b49
+msgid ""
+"the uniform prior of an F2 domain, as ``model.bin`` bytes. Without it a "
+"Python caller could never feed ``BayesModel`` an F2 model"
+msgstr "某个 F2 域的均匀先验，以 ``model.bin`` 字节给出。没有它，Python 调用方永远喂不进一个 F2 模型给 ``BayesModel``"
+
+#: ../../source/guides/python-and-sil.rst:74 880d65ca3eb04901bdd21d8eb4984cc7
+msgid "What you need"
+msgstr "你需要什么"
+
+#: ../../source/guides/python-and-sil.rst:80 51d9d19dff9548478cc9945a8e70c0e4
+msgid "Header or file"
+msgstr "头文件或文件"
+
+#: ../../source/guides/python-and-sil.rst:81 264c24cab93440bb8e9582b21443f539
+msgid "What it is responsible for"
+msgstr "它负责什么"
+
+#: ../../source/guides/python-and-sil.rst:82 9bdd7c40115448eca36d20b3332c45d4
+msgid "``xpert/examples/washing_machine/washing_api.h``"
+msgstr "``xpert/examples/washing_machine/washing_api.h``"
+
+#: ../../source/guides/python-and-sil.rst:83 291b75739d674acba9fe4b582ad1678c
+msgid ""
+"the flat request and result structs, and the comment that names every "
+"sentinel. This is the vocabulary the dict is a translation of"
+msgstr "扁平的请求与结果结构体，以及逐一点名每个哨兵的注释。字典就是这套词汇的翻译"
+
+#: ../../source/guides/python-and-sil.rst:85 1da4d18e1c8c4813808282e6284a6e49
+msgid "``xpert/examples/washing_machine/types.hpp``"
+msgstr "``xpert/examples/washing_machine/types.hpp``"
+
+#: ../../source/guides/python-and-sil.rst:86 59bcb1f6d0b84d4cb85774a1015841aa
+msgid ""
+"the enumerations the dict's integer fields index: materials is a bitset, "
+"everything else is a position in one of these"
+msgstr "字典里那些整数字段所索引的枚举：材质是位集，其余都是某个枚举里的位置"
+
+#: ../../source/guides/python-and-sil.rst:88 15e2a369857f4de0b33fbec448a36718
+msgid "``xpert/api/xpert_api.h``"
+msgstr "``xpert/api/xpert_api.h``"
+
+#: ../../source/guides/python-and-sil.rst:89 625429bf217549a18a39c60330fd4c81
+msgid ""
+"the by-id entry points, and ``xpert_err_str``, which is the only error "
+"text a Python caller sees"
+msgstr "按 id 调用的入口，以及 ``xpert_err_str``——它是 Python 调用方唯一能看到的错误文本"
+
+#: ../../source/guides/python-and-sil.rst:91 952b975328af4ac19d5f5a4caa6ae80d
+msgid "``api/python_bindings.cpp``"
+msgstr "``api/python_bindings.cpp``"
+
+#: ../../source/guides/python-and-sil.rst:92 9849dceaa2474c3891703c666c76e4fb
+msgid ""
+"the binding itself. Not includable: it defines the module's init "
+"function, so it is a translation unit like any other"
+msgstr "绑定本身。不可 include：它定义了模块的初始化函数，所以它和别的文件一样是编译单元"
+
+#: ../../source/guides/python-and-sil.rst:96 05d36942a48a4db896dcfea8e66e17eb
+msgid "A minimal program"
+msgstr "一个最小程序"
+
+#: ../../source/guides/python-and-sil.rst:98 77686c578a11496b8541c609db090605
+msgid ""
+"The program is C++, not Python, and that is the honest part of this page."
+" No tracked program in this repository imports ``xpert_python``; the "
+"module is built when a package is created and its consumer test is "
+"registered only if the built package happens to ship it "
+"(``test_package/CMakeLists.txt``). So what follows is the C++ call the "
+"binding makes, with the same copying on the way out — every number a "
+"Python caller can read, in the order it reads them."
+msgstr "这个程序是 C++ 而不是 Python，而这正是本页最诚实的地方。仓库里没有任何受跟踪的程序 import ``xpert_python``；模块在创建包时才会构建，而它的消费方测试只有在构建出的包碰巧带了模块时才会被注册(``test_package/CMakeLists.txt``)。所以下面给的是绑定所做的那次 C++ 调用，连同它在出口侧同样的搬运——每一个 Python 调用方能读到的数字，按它读到的顺序排列。"
+
+#: ../../source/guides/python-and-sil.rst:106 495a8eaa02ea42fab63eb034c2cdde60
+msgid ""
+"docs/sphinx/examples/python_and_sil.cxx — six ticks through the call the "
+"binding wraps"
+msgstr "docs/sphinx/examples/python_and_sil.cxx —— 六拍，走绑定所包住的那次调用"
+
+#: ../../source/guides/python-and-sil.rst:112 315a12118ca849b3a9d714c0631fdc62
+msgid "Six ticks, and two of them recommend something:"
+msgstr "六拍，其中两拍真的推荐了东西："
+
+#: ../../source/guides/python-and-sil.rst:114 714543e7cb934f578f5ac232ab56fd97
+msgid ""
+"docs/sphinx/examples/python_and_sil.expected — four refusals, two "
+"recommendations, and 16 sentinel fields"
+msgstr "docs/sphinx/examples/python_and_sil.expected —— 四次拒绝、两次推荐，以及十六个哨兵字段"
+
+#: ../../source/guides/python-and-sil.rst:118 c63f7c366dff487386967e9328e27629
+msgid ""
+"The ``xpert_washing_evaluate -> 0 (ok)`` line is the trap written out: "
+"the return code is ``ok`` for all six ticks, because a refusal is not an "
+"error. ``status`` is where the answer is, and it is the only field that "
+"is unambiguous."
+msgstr "那行 ``xpert_washing_evaluate -> 0 (ok)`` 就是把陷阱写了出来：六拍的返回码全是 ``ok``，因为「拒绝推荐」不是错误。答案在 ``status`` 里，而它是唯一一个不含歧义的字段。"
+
+#: ../../source/guides/python-and-sil.rst:124 d82b4b757ddb44428fe40f6a2917225c
+msgid "Where the numbers come from"
+msgstr "这些数字从哪来"
+
+#: ../../source/guides/python-and-sil.rst:126 2c7e2f9214aa4b459bd4423901cda069
+msgid ""
+"The five numeric fields come from ``program_entry()`` in "
+"``include/xpert/examples/washing_machine/rule_pack.hpp`` — the frozen "
+"program catalogue — and from ``resolve_program()``, which overwrites the "
+"duration and the spin for the daily and heavy programmes by load tier. "
+"``temperature_c=30`` for the cotton tick is ``kTemp30`` in that "
+"catalogue, and the ``51`` minutes is ``resolve_program``'s ``kMin25 + 10 "
+"+ 5 + 11`` for a low-tier daily wash, not the catalogue's 58."
+msgstr "五个数值字段来自 ``include/xpert/examples/washing_machine/rule_pack.hpp`` 里的 ``program_entry()``——那张冻结的程序目录——以及 ``resolve_program()``，后者会按负载档覆盖日常洗与重污洗的时长和转速。棉花那一拍里的 ``temperature_c=30`` 是目录里的 ``kTemp30``，而 ``51`` 分钟是 ``resolve_program`` 给低档日常洗算出的 ``kMin25 + 10 + 5 + 11``，不是目录里的 58。"
+
+#: ../../source/guides/python-and-sil.rst:134 72143a6ae2ff4a6f836c1b63265f3af4
+msgid ""
+"The sentinels are chosen in ``src/api/bridge.cpp`` when the typed result "
+"is copied into the C struct: ``has_temperature`` false becomes ``-2``, "
+"while the other three use ``-1``; and an ambient-water programme reports "
+"``-1`` for temperature. Two absences and one real value share the sign "
+"bit, which is why the figure has three classes rather than two."
+msgstr "哨兵是在带类型的结果拷进 C 结构体时、由 ``src/api/bridge.cpp`` 选定的：``has_temperature`` 为假写 ``-2``，而另外三个用 ``-1``；常温水程序的水温也报 ``-1``。两种「没有」和一个真实取值共用同一个符号位，所以那张图是三档而不是两档。"
+
+#: ../../source/guides/python-and-sil.rst:140 ce720e9d543f4e2faed7f350ec80ea1b
+msgid ""
+"``program_name`` is never null. The bridge substitutes ``未推荐`` when the "
+"typed name is empty, so a caller cannot test for \"no programme\" by "
+"testing the string; ``program == 0`` is the only signal, and "
+"``ProgramId::None`` is 0 by declaration position."
+msgstr "``program_name`` 从来不是空指针。带类型的名字为空时，桥会填上 ``未推荐``，所以调用方无法靠测这个字符串来判断「没有程序」；唯一的信号是 ``program == 0``，而 ``ProgramId::None`` 按声明位置就是 0。"
+
+#: ../../source/guides/python-and-sil.rst:146 25700748c2984222b24ffd7de71ef138
+msgid "How it goes wrong"
+msgstr "它会怎么出错"
+
+#: ../../source/guides/python-and-sil.rst:152 d4524703b43e4a92b90fce4597d4ade1
+msgid "Symptom"
+msgstr "症状"
+
+#: ../../source/guides/python-and-sil.rst:153 2668703685cd433584bbfd68f77e9977
+msgid "Cause"
+msgstr "原因"
+
+#: ../../source/guides/python-and-sil.rst:154 0383483206464f149160890096b8908c
+msgid "Check"
+msgstr "检查"
+
+#: ../../source/guides/python-and-sil.rst:155 861e040fe8234928a49e2dde7b5e2705
+msgid "``-1`` is read as a low temperature"
+msgstr "把 ``-1`` 读成了一个很低的温度"
+
+#: ../../source/guides/python-and-sil.rst:156 510e373f0534493fa1293c6408e9433f
+msgid ""
+"``temperature_c`` is ``-1`` for ambient water and ``-2`` for \"no "
+"recommendation\", while spin, duration and rinse use ``-1`` for \"no "
+"recommendation\""
+msgstr "``temperature_c`` 用 ``-1`` 表示常温水、用 ``-2`` 表示「未推荐」，而转速、时长、漂洗次数却用 ``-1`` 表示「未推荐」"
+
+#: ../../source/guides/python-and-sil.rst:159 3877fce5445a408f99da41666c9921ae
+msgid ""
+"branch on ``status`` first and on ``temperature_c == -1`` only inside the"
+" recommendable case. The figure's ``ambient`` column is one cell, the "
+"denim tick"
+msgstr "先按 ``status`` 分支，只有在「可推荐」的情形里才看 ``temperature_c == -1``。图里 ``ambient`` 那一格只有一个，就是牛仔那一拍"
+
+#: ../../source/guides/python-and-sil.rst:162 c46d185f49024d809269ae13b76f63b4
+msgid "``if not out[\"program_name\"]`` never fires"
+msgstr "``if not out[\"program_name\"]`` 永远不成立"
+
+#: ../../source/guides/python-and-sil.rst:163 b98ed2c27193425ba17f5c39e06c311e
+msgid ""
+"an empty name is replaced with a placeholder, so the key is always a non-"
+"empty string"
+msgstr "空名字会被替换成一个占位串，所以这个键永远是长度非零的字符串"
+
+#: ../../source/guides/python-and-sil.rst:165 6d3a2dae8dff4606a226309429f5ccf3
+msgid "test ``out[\"program\"] == 0``. The placeholder is a message, not a signal"
+msgstr "改测 ``out[\"program\"] == 0``。占位串是给人看的话，不是信号"
+
+#: ../../source/guides/python-and-sil.rst:167 00550c7555a64198a9fb4601e1db1f12
+msgid "adding a field to the result does not reach Python"
+msgstr "给结果加一个字段，Python 侧看不到"
+
+#: ../../source/guides/python-and-sil.rst:168 31fe1d5241994e9d896e9c6e65d5437e
+msgid ""
+"the dict is built key by key in ``api/python_bindings.cpp``, so a new "
+"member of ``xpert_washing_result_t`` is invisible until someone edits the"
+" binding"
+msgstr "字典是在 ``api/python_bindings.cpp`` 里逐键拼出来的，所以 ``xpert_washing_result_t`` 新增一个成员，在有人改绑定之前都是不可见的"
+
+#: ../../source/guides/python-and-sil.rst:171 796d81f9680843c792c82256ec2d262d
+msgid ""
+"count the keys the binding sets against the struct's members. Nothing "
+"compares them"
+msgstr "把绑定设置的键和结构体的成员数一数对一遍。没有任何东西替你做这个比较"
+
+#: ../../source/guides/python-and-sil.rst:173 0f75908b9d154f1db229776e4583f1a4
+msgid "a missing request key raises ``KeyError`` instead of returning a refusal"
+msgstr "请求里少一个键时抛 ``KeyError``，而不是返回一次拒绝"
+
+#: ../../source/guides/python-and-sil.rst:174 c7fdca02c0c24e138353be616291dcf5
+msgid ""
+"the binding reads ``it[\"materials\"]`` and friends directly, so an "
+"omitted key is an exception on the Python side and never reaches the "
+"engine"
+msgstr "绑定直接读 ``it[\"materials\"]`` 之类，所以漏掉的键在 Python 侧就变成了异常，根本到不了引擎"
+
+#: ../../source/guides/python-and-sil.rst:177 234bed929f8a46588efaf45ec6851b5f
+msgid ""
+"send a complete dict. ``status`` covers malformed values; the binding "
+"covers missing keys, and only by throwing"
+msgstr "发一个完整的字典。``status`` 管的是取值畸形；缺失的键由绑定来管，而它只会抛"
+
+#: ../../source/guides/python-and-sil.rst:181 5606d4fb438046258595704d3ab6640c
+msgid "Evidence"
+msgstr "证据"
+
+#: ../../source/guides/python-and-sil.rst:183 b27866912aa24528b3a4e97aad8355fd
+msgid ""
+"``rule-engine-zero-heap`` covers the engine that ``washing_evaluate`` "
+"reaches: one fixed buffer, no allocation on any path. ``f2-bayes-"
+"observation-discriminates`` covers the Bayesian half's conditioning "
+"dimensions, which is what makes ``bayes_uniform_model`` worth shipping."
+msgstr "``rule-engine-zero-heap`` 覆盖 ``washing_evaluate`` 抵达的那个引擎：一个定长缓冲，任何路径都不分配。``f2-bayes-observation-discriminates`` 覆盖贝叶斯那一半的条件维度——正是它让 ``bayes_uniform_model`` 值得发布。"
+
+#: ../../source/guides/python-and-sil.rst:188 ac4942ccda094179a9a05e0956c756ae
+msgid ""
+"This page does not claim that ``xpert_python`` is tested by CI. It is "
+"built only when a package is created with ``enable_python_bindings`` and "
+"a host toolchain, the consumer test is added only if the built package "
+"ships the module, and no workflow asserts that it did — a skipped "
+"consumer prints a status line and the run stays green. It does not claim "
+"the dict keys are generated from the structs, and it does not claim any "
+"Python code in this repository was executed to produce the transcript "
+"above: the program is C++, and it is compiled and diffed by the same gate"
+" as every other example."
+msgstr "本页不主张 ``xpert_python`` 被 CI 测过。只有当创建包时开了 ``enable_python_bindings`` 且用宿主工具链，它才会被构建；消费方测试只有在构建出的包带了模块时才会被加上；而没有任何工作流断言它确实带了——被跳过的消费方只打一行状态，整轮照样是绿的。本页不主张字典的键是从结构体生成的，也不主张上面那段输出是由本仓库里任何 Python 代码跑出来的：那个程序是 C++，由与其他示例完全相同的那道门禁编译并逐字节比对。"
+
+#: ../../source/guides/python-and-sil.rst:198 c6775e25d86c487d8ac4d4c5c64a58c2
+msgid "Figure"
+msgstr "图"
+
+#: ../../source/guides/python-and-sil.rst:205 45631aa9503844b9ae581f9ab8f5e250
+msgid ""
+"four result fields across six ticks, coloured by whether the field "
+"carries a value, an ambient marker or a sentinel"
+msgstr "六拍上的四个结果字段，按该字段是取值、常温标记还是哨兵着色"
+
+#: ../../source/guides/python-and-sil.rst:205 adf298be143e40e98b7175475bb41780
+msgid ""
+"One column per tick, one row per result field, coloured by which kind of "
+"number the field holds. Two columns carry values and four are entirely "
+"sentinel; the denim column is the only one where temperature is "
+"``ambient`` rather than a degree count. **It does not show a probability "
+"or a confidence, and a cell carrying a value is not a good outcome.** The"
+" cotton tick's 51 minutes and the denim tick's ambient wash are both real"
+" answers, and the four columns beside them are refusals that a test "
+"against zero would read as data."
+msgstr "一列一拍，一行一个结果字段，颜色表示该字段装的是哪一类数字。两列装着取值，四列整列都是哨兵；只有牛仔那一列的水温是 ``ambient`` 而不是某个温度值。**它不显示概率，也不显示置信度；而一格装着取值并不代表结果好。** 棉花那一拍的 51 分钟和牛仔那一拍的常温水洗都是真实答案，而它们旁边的四列只是拒绝，一个与零比较的判断会把它们当成数据。"
+
+#: ../../source/guides/python-and-sil.rst:214 a26351a2c2a245fb91b961e3505d5e98
+msgid ""
+"docs/sphinx/examples/python_and_sil.csv — the twenty-four rows behind the"
+" figure"
+msgstr "docs/sphinx/examples/python_and_sil.csv —— 图背后的二十四行"
+

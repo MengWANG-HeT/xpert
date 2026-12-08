@@ -1,0 +1,24 @@
+build flags of this translation unit: __EXCEPTIONS=1 __GXX_RTTI=1 __STDC_HOSTED__=1
+sizes on this host, not on a target:
+  FieldValue                      64 B
+  RuleEngine<WashingRulePack>   4096 B
+  xpert_washing_item_t            40 B
+  xpert_washing_request_t       1292 B
+  xpert_washing_result_t          56 B
+  WashRequest                   1032 B
+  WashResult                      96 B
+  Name (std::string_view)         16 B
+  engine == kMaxOutputFields x FieldValue: yes
+determinism: 16 cases evaluated twice -> 0 difference(s)
+
+budget, with 512 B held back for stack and vectors:
+  KiB      engine                engine+request        engine+request+result
+  2        over                  over                  over
+  4        over                  over                  over
+  8        fits                  fits                  fits
+  16       fits                  fits                  fits
+  32       fits                  fits                  fits
+  64       fits                  fits                  fits
+
+first budget that holds all three loadouts: 8 KiB
+the engine alone needs 4096 B; a 2 KiB part cannot hold it

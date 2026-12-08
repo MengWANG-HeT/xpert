@@ -1,0 +1,25 @@
+# xpert decision table v1
+# domain=mcu_budget
+# dims=budget_kib:6,loadout:3
+# values=budget_kib:2|4|8|16|32|64
+# values=loadout:engine|engine+request|engine+request+result
+# labels=fits|over
+case,d0,d1,label
+0,0,0,over
+1,1,0,over
+2,2,0,fits
+3,3,0,fits
+4,4,0,fits
+5,5,0,fits
+6,0,1,over
+7,1,1,over
+8,2,1,fits
+9,3,1,fits
+10,4,1,fits
+11,5,1,fits
+12,0,2,over
+13,1,2,over
+14,2,2,fits
+15,3,2,fits
+16,4,2,fits
+17,5,2,fits
