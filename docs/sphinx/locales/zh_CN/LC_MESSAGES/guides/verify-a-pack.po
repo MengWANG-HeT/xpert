@@ -5,338 +5,481 @@
 #
 msgid ""
 msgstr ""
-msgstr ""
-"Project-Id-Version: xpert 1.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 17:16+0800\n"
-"PO-Revision-Date: 2026-12-08 17:30+0800\n"
-"Last-Translator: xpert docs <docs@example.invalid>\n"
-"Language: zh_CN\n"
-"Language-Team: zh_CN <LL@li.org>\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-08 17:43+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/guides/verify-a-pack.rst:2 1906d676abfe42e2b176abd87178d826
+#: ../../source/guides/verify-a-pack.rst:2 3068afb010054865a94ee209ffed885d
 msgid "Proving a pack is correct"
 msgstr "证明一个域包是正确的"
 
-#: ../../source/guides/verify-a-pack.rst:4 df4c96d7f3684ba99ece9545aaae25f4
-msgid "\"Correct\" is four questions, not one, and this library answers them with four different machines: the pack's own declaration, a reference corpus that predates the C++, a frozen vector table that a board also compiles, and a set of gates that red when any of the first three drift. This page asks each question of the ten registered rule packs and of the nine registered Bayesian packs, prints what the answer is, and says which claim id owns it. It does not answer how to write a pack (that is :doc:`write-a-rule-pack`), and it does not answer whether a pack is right about a real appliance."
+#: ../../source/guides/verify-a-pack.rst:4 3c018d9e6902458f9343e3e122c996b4
+msgid ""
+"\"Correct\" is four questions, not one, and this library answers them "
+"with four different machines: the pack's own declaration, a reference "
+"corpus that predates the C++, a frozen vector table that a board also "
+"compiles, and a set of gates that red when any of the first three drift. "
+"This page asks each question of the ten registered rule packs and of the "
+"nine registered Bayesian packs, prints what the answer is, and says which"
+" claim id owns it. It does not answer how to write a pack (that is "
+":doc:`write-a-rule-pack`), and it does not answer whether a pack is right"
+" about a real appliance."
 msgstr ""
 "「正确」是四个问题而不是一个，本库用四台不同的机器分别回答：域包自己的声明、一份早于 C++ "
 "实现的参照语料、一张目标板也会编译的冻结向量表，以及一组在前三者任一漂移时变红的门禁。本页对十个已注册规则包与九个已注册贝叶斯包逐个提问，打印答案，并说清每一条由哪个"
 " claim id 承担。它不回答如何写一个包（那是 :doc:`write-a-rule-pack`），也不回答一个包对真实家电是否判断正确。"
 
-#: ../../source/guides/verify-a-pack.rst:13 04e8fc5cc47d4456b0c36f3aefbdd72e
+#: ../../source/guides/verify-a-pack.rst:13 f9f94909d8be4db79c22d88e38f4dd16
 msgid "Page card"
 msgstr "页面卡片"
 
-#: ../../source/guides/verify-a-pack.rst:18 6c6864d8315f4db1a417973a3e159b48
+#: ../../source/guides/verify-a-pack.rst:18 cbfe525962a74dfbbe3c59ce38b45d8a
 msgid "**Audience**"
 msgstr "**读者**"
 
-#: ../../source/guides/verify-a-pack.rst:19 4eb8402e23994a608e8cc7e64ec209a5
+#: ../../source/guides/verify-a-pack.rst:19 a4f76ccfaa2b4c8fa4e12a447a4d5024
 msgid "an engineer who has to sign off on a pack, or debug a red check"
 msgstr "要给一个包签字放行、或排查一条红色检查的工程师"
 
-#: ../../source/guides/verify-a-pack.rst:20 3eb826c98366416fa0d96a5a9303d7bc
+#: ../../source/guides/verify-a-pack.rst:20 952387473b824748ac53f1caa8a8e4c9
 msgid "**Question**"
 msgstr "**问题**"
 
-#: ../../source/guides/verify-a-pack.rst:21 8db49c255e004b388a3a195fb6417237
+#: ../../source/guides/verify-a-pack.rst:21 e25be9bc84844eb48af450e79924fc35
 msgid "which artefact proves which sentence, and what does each one leave out?"
 msgstr "哪一件产物证明哪一句话，每一件又各自漏掉了什么？"
 
-#: ../../source/guides/verify-a-pack.rst:22 7f5e6ab2f3ce4e76ba1c47c153b4c0cb
+#: ../../source/guides/verify-a-pack.rst:22 9ab34811a4d44778953009631d3c8569
 msgid "**Before you start**"
 msgstr "**开始之前**"
 
-#: ../../source/guides/verify-a-pack.rst:23 8cb4f16e57404095a27a93553d811599
-msgid "the ``include/`` tree, ``test_package/resources/``, a C++17 compiler and the ETL headers"
+#: ../../source/guides/verify-a-pack.rst:23 561858a0dbed4d4e8ec6d3b628a912c1
+msgid ""
+"the ``include/`` tree, ``test_package/resources/``, a C++17 compiler and "
+"the ETL headers"
 msgstr "``include/`` 目录树、``test_package/resources/``、C++17 编译器与 ETL 头文件"
 
-#: ../../source/guides/verify-a-pack.rst:25 93201aefee9f40b0b47c5314a44eeffd
+#: ../../source/guides/verify-a-pack.rst:25 4c3e89ff9ebb401abf499699d6b615cf
 msgid "**After this page**"
 msgstr "**读完本页**"
 
-#: ../../source/guides/verify-a-pack.rst:26 db3d3d146b75412d9f77732266701f57
-msgid "you can name the check behind each sentence about a pack, and the sentence no check carries"
+#: ../../source/guides/verify-a-pack.rst:26 d421e3dd85fd42e7b787bc66a261845f
+msgid ""
+"you can name the check behind each sentence about a pack, and the "
+"sentence no check carries"
 msgstr "你能说出关于一个包的每句话由哪项检查支撑，以及哪一句话没有任何检查支撑"
 
-#: ../../source/guides/verify-a-pack.rst:28 268f6134df1c4813a1f8a208ce5d0059
+#: ../../source/guides/verify-a-pack.rst:28 f8f07408740b4abd857b175f9a253c60
 msgid "**Evidence**"
 msgstr "**证据**"
 
-#: ../../source/guides/verify-a-pack.rst:29 89ee0abb83de49978f662d66ad7aaef6
-msgid "``rule-parity-5000``, ``bayes-golden-kat``, ``f2-rule-decidable-from-c``, ``domain-list-derived``"
+#: ../../source/guides/verify-a-pack.rst:29 dd93ede081b341d4bdf4d9dbc0388e5c
+msgid ""
+"``rule-parity-5000``, ``bayes-golden-kat``, ``f2-rule-decidable-from-c``,"
+" ``domain-list-derived``"
 msgstr ""
 "``rule-parity-5000``、``bayes-golden-kat``、``f2-rule-decidable-from-c"
 "``、``domain-list-derived``"
 
-#: ../../source/guides/verify-a-pack.rst:31 7e2ad193c1f54c41b123aad8d086e546
+#: ../../source/guides/verify-a-pack.rst:31 4091061539394047a60186bb3bea154f
 msgid "**Out of range**"
 msgstr "**超出范围**"
 
-#: ../../source/guides/verify-a-pack.rst:32 7b2eab32583b4b9f954409a9e6db2b0b
-msgid "statistical adequacy of the corpus, and any statement about a real machine; see :doc:`../framework/verification`"
+#: ../../source/guides/verify-a-pack.rst:32 30152362e2334df5999734dc9186c8d6
+msgid ""
+"statistical adequacy of the corpus, and any statement about a real "
+"machine; see :doc:`../framework/verification`"
 msgstr "语料的统计充分性，以及任何关于真实机器的陈述；见 :doc:`../framework/verification`"
 
-#: ../../source/guides/verify-a-pack.rst:36 9bc3dbbab79141239350f4202bd4c4a1
+#: ../../source/guides/verify-a-pack.rst:36 46600f68ec984a3bbdaac0cc46cce7c4
 msgid "The task"
 msgstr "任务"
 
-#: ../../source/guides/verify-a-pack.rst:38 2e744872586f456d973482b2a742fa50
-msgid "Four questions get conflated into \"the tests pass\", and they have different answers. *Does the pack conform?* — it enumerates its own declared input space and its own declared labels, which are its own claims. *Does it agree with the reference?* — 5,000 rows of a Python oracle's output, committed and replayed. *Will the same answer appear on the target?* — a 256-vector table that the QEMU and Renode drivers and the host unit test all compile from one header. *Is the artefact I am reading the one that was checked?* — sha256 pins over headers and figures, and a gate that recomputes them."
+#: ../../source/guides/verify-a-pack.rst:38 a206ac54d80945f285ec4aacb960b537
+msgid ""
+"Four questions get conflated into \"the tests pass\", and they have "
+"different answers. *Does the pack conform?* — it enumerates its own "
+"declared input space and its own declared labels, which are its own "
+"claims. *Does it agree with the reference?* — 5,000 rows of a Python "
+"oracle's output, committed and replayed. *Will the same answer appear on "
+"the target?* — a 256-vector table that the QEMU and Renode drivers and "
+"the host unit test all compile from one header. *Is the artefact I am "
+"reading the one that was checked?* — sha256 pins over headers and "
+"figures, and a gate that recomputes them."
 msgstr ""
 "四个问题常被压成一句「测试都过了」，而它们的答案各不相同。*这个包自洽吗？*——它枚举自己声明的输入空间与标签，而那只是它自己的说法。*它与参照实现一致吗？*——5,000"
 " 行 Python oracle 的输出，已提交、可重放。*目标板上会得到同一个答案吗？*——一张 256 条向量的表，QEMU 与 Renode"
 " 的 driver 和宿主单测都从同一个头文件编译它。*我读到的产物就是被检查过的那一件吗？*——头文件与图上的 sha256 "
 "钉，加上一个重算它们的门禁。"
 
-#: ../../source/guides/verify-a-pack.rst:47 3be786f7aae64083b13b1c8ab61db1f4
-msgid "None of the four is a measurement of the world, and they are not interchangeable: a pack can pass all four and be wrong about every appliance."
+#: ../../source/guides/verify-a-pack.rst:47 45f44f5958854d9fbc565c9e9d5a15ea
+msgid ""
+"None of the four is a measurement of the world, and they are not "
+"interchangeable: a pack can pass all four and be wrong about every "
+"appliance."
 msgstr "四者没有一个是关于世界的测量，也不能互相替代：一个包可以四项全过，却对每一台家电都判断错误。"
 
-#: ../../source/guides/verify-a-pack.rst:50 3b7729c373714a568dad63ed90dacb69
-msgid "You are done with this page when you can point at the check behind a sentence, and say which sentence in this repository has no check behind it at all."
+#: ../../source/guides/verify-a-pack.rst:50 7de9292061d64afeab909cc698a7228f
+msgid ""
+"You are done with this page when you can point at the check behind a "
+"sentence, and say which sentence in this repository has no check behind "
+"it at all."
 msgstr "当你能指出一句话背后的检查，并说出本仓库里哪一句话背后根本没有检查时，本页就读完了。"
 
-#: ../../source/guides/verify-a-pack.rst:54 9aa814db6de94cf3b1927466824a99b7
+#: ../../source/guides/verify-a-pack.rst:54 c449ef2ced054c1888d49b06638dfcad
 msgid "What you need"
 msgstr "你需要什么"
 
-#: ../../source/guides/verify-a-pack.rst:60 20ff1d20c21f4846bb8767f96385e34f
+#: ../../source/guides/verify-a-pack.rst:60 efdf8bc3255b4506a4a3bab9cd2dcdd8
 msgid "Header or artefact"
 msgstr "头文件或产物"
 
-#: ../../source/guides/verify-a-pack.rst:61 01f06979334843b99cf7ec065e39fe82
+#: ../../source/guides/verify-a-pack.rst:61 70cb31bbe9f643bdb8900a1e92bdf6aa
 msgid "What it is responsible for"
 msgstr "它负责什么"
 
-#: ../../source/guides/verify-a-pack.rst:62 0ec89ccd97e64da1a1c9c20bb2c1d415
+#: ../../source/guides/verify-a-pack.rst:62 1d2af433752b4486a0304c09a1c02615
 msgid "``xpert/pack/conformance.hpp``"
 msgstr "``xpert/pack/conformance.hpp``"
 
-#: ../../source/guides/verify-a-pack.rst:63 3412411a2d1e40c39273f175779a02b5
-msgid "the two report entry points. ``check_rule_pack`` reads the manifest, then — only for a ``Skeleton`` pack (``conformance.hpp:153``) — enumerates the decision table"
-msgstr "两个报告入口。``check_rule_pack`` 先读 manifest，然后——仅当包是 ``Skeleton`` 时（``conformance.hpp:153``）——枚举决策表"
+#: ../../source/guides/verify-a-pack.rst:63 cfc96897a3a847ce93f88574307fe5b5
+msgid ""
+"the two report entry points. ``check_rule_pack`` reads the manifest, then"
+" — only for a ``Skeleton`` pack (``conformance.hpp:153``) — enumerates "
+"the decision table"
+msgstr ""
+"两个报告入口。``check_rule_pack`` 先读 manifest，然后——仅当包是 ``Skeleton`` "
+"时（``conformance.hpp:153``）——枚举决策表"
 
-#: ../../source/guides/verify-a-pack.rst:66 ea855bbabb4d4257a1c1790df98af7a7
+#: ../../source/guides/verify-a-pack.rst:66 af11e6defdbe4fa68e115cae39542a10
 msgid "``xpert/pack/pack.hpp``"
 msgstr "``xpert/pack/pack.hpp``"
 
-#: ../../source/guides/verify-a-pack.rst:67 4be79ef8caa84c8eabed04bad314c730
-msgid "the two traits. ``is_rule_pack_v`` is a ``void_t`` over five member type names, so it says what a pack *declares*, never what it can be called with"
+#: ../../source/guides/verify-a-pack.rst:67 e0d0464cd0274d5eabdbb434496d69fb
+msgid ""
+"the two traits. ``is_rule_pack_v`` is a ``void_t`` over five member type "
+"names, so it says what a pack *declares*, never what it can be called "
+"with"
 msgstr "两个特征。``is_rule_pack_v`` 是对五个成员类型名的 ``void_t``，所以它说的是一个包声明了什么，从不是它能否被这样调用"
 
-#: ../../source/guides/verify-a-pack.rst:69 4d91aea1205e46d688b6142ae0087e0d
+#: ../../source/guides/verify-a-pack.rst:69 1dec0f1b118149399cf359293f280430
 msgid "``xpert/api/xpert_api.h``"
 msgstr "``xpert/api/xpert_api.h``"
 
-#: ../../source/guides/verify-a-pack.rst:70 bc67a15ebf174c81897f8f6e545299d3
-msgid "``xpert_rule_shape`` and ``xpert_rule_decide``, the by-id dispatch. A ``XPERT_OK`` from these is a stronger statement than a true trait: the shipped call path reached the pack"
+#: ../../source/guides/verify-a-pack.rst:70 08df9d2cc78f4b49a3f9f4faa6acd469
+msgid ""
+"``xpert_rule_shape`` and ``xpert_rule_decide``, the by-id dispatch. A "
+"``XPERT_OK`` from these is a stronger statement than a true trait: the "
+"shipped call path reached the pack"
 msgstr ""
 "``xpert_rule_shape`` 与 ``xpert_rule_decide``，按 id 分派。它们返回 ``XPERT_OK`` "
 "比一个为真的特征更强：已发布的调用路径真的到达了这个包"
 
-#: ../../source/guides/verify-a-pack.rst:73 86fa83aed510436780f5eaa9bab74bf4
+#: ../../source/guides/verify-a-pack.rst:73 5832144fcedd4a8a865468dbec28e380
 msgid "``test_package/resources/parity_cases.sample.csv``"
 msgstr "``test_package/resources/parity_cases.sample.csv``"
 
-#: ../../source/guides/verify-a-pack.rst:74 2d3073f9e4e0489ea0e2d2b90fed3f3e
+#: ../../source/guides/verify-a-pack.rst:74 7e1f6f71b77444cd9c033d659379fc5c
 msgid "5,000 rows of the reference oracle, 32 columns: 22 inputs, 10 outputs"
 msgstr "参照 oracle 的 5,000 行，32 列：22 个输入、10 个输出"
 
-#: ../../source/guides/verify-a-pack.rst:75 38a5d5a7dd534795a4e2b996ed0c4b65
+#: ../../source/guides/verify-a-pack.rst:75 f774bd6e5f37447a8c3fa01d62196d99
 msgid "``test_package/resources/kat/rule_kat/rule_kat_check.hpp``"
 msgstr "``test_package/resources/kat/rule_kat/rule_kat_check.hpp``"
 
-#: ../../source/guides/verify-a-pack.rst:76 5dcdb565727b4c488f4ce7f34093adb7
-msgid "the comparison loop the board drivers compile. Including it is what makes \"board equals host\" a corollary instead of a second implementation"
+#: ../../source/guides/verify-a-pack.rst:76 28b7ad98fe4c47d9b763ecc5f7c4c044
+msgid ""
+"the comparison loop the board drivers compile. Including it is what makes"
+" \"board equals host\" a corollary instead of a second implementation"
 msgstr "目标板 driver 编译的那个比对循环。包含它，才使「板级等于宿主」成为推论而不是第二份实现"
 
-#: ../../source/guides/verify-a-pack.rst:78 0868f63872dc41e7b858d8a6e0a57239
+#: ../../source/guides/verify-a-pack.rst:78 e6280438e5684c8db1fa1b9488763575
 msgid "``.github/project/kat_gate.py``"
 msgstr "``.github/project/kat_gate.py``"
 
-#: ../../source/guides/verify-a-pack.rst:79 43f26de02cb14ae1a651e52be140d15f
-msgid "K1–K5: every frozen vector's input appears in the corpus, its expected outputs equal that row's outputs, and the host test really reads the table"
+#: ../../source/guides/verify-a-pack.rst:79 005d79f5e57a48c88c5d0d9177bcf6f8
+msgid ""
+"K1–K5: every frozen vector's input appears in the corpus, its expected "
+"outputs equal that row's outputs, and the host test really reads the "
+"table"
 msgstr "K1–K5：每条冻结向量的输入都出现在语料里，其期望输出等于那一行的输出，且宿主测试真的在读这张表"
 
-#: ../../source/guides/verify-a-pack.rst:83 6df9033307154b06a3755d15d93ce251
+#: ../../source/guides/verify-a-pack.rst:83 aa0dc4478bbc46ad960bcfab943e6907
 msgid "A minimal program"
 msgstr "一个最小程序"
 
-#: ../../source/guides/verify-a-pack.rst:85 9e1bc93876364a23a9452aaba1ae38ee
-msgid "Ten rule packs and nine Bayesian packs, three questions each, asked through the library rather than re-derived here:"
+#: ../../source/guides/verify-a-pack.rst:85 9df051d994204ac8aea3d78235ec275b
+msgid ""
+"Ten rule packs and nine Bayesian packs, three questions each, asked "
+"through the library rather than re-derived here:"
 msgstr "十个规则包、九个贝叶斯包，每个问三个问题，全部通过库来问，而不是在本页重新推一遍："
 
-#: ../../source/guides/verify-a-pack.rst:88 5227f135ddab4ba6a6c702e8ec32a5d4
-msgid "docs/sphinx/examples/verify_pack.cxx — the three questions, asked of every registered pack"
+#: ../../source/guides/verify-a-pack.rst:88 8b869f94e83744a2bf4a73c388a14ee7
+msgid ""
+"docs/sphinx/examples/verify_pack.cxx — the three questions, asked of "
+"every registered pack"
 msgstr "docs/sphinx/examples/verify_pack.cxx — 三个问题，逐个问已注册的包"
 
-#: ../../source/guides/verify-a-pack.rst:96 4bcab50310234e9dacdb63c6969458da
+#: ../../source/guides/verify-a-pack.rst:96 312509f93bd64222ba459c080311f8f1
 msgid "It prints:"
 msgstr "它打印："
 
-#: ../../source/guides/verify-a-pack.rst:98 8c6b2d7f677d4aa08f187eb2d73527f6
-msgid "docs/sphinx/examples/verify_pack.expected — ten rule packs, nine Bayesian packs, 256 vectors"
+#: ../../source/guides/verify-a-pack.rst:98 a8622cd337334e348f179a427ab3414c
+msgid ""
+"docs/sphinx/examples/verify_pack.expected — ten rule packs, nine Bayesian"
+" packs, 256 vectors"
 msgstr "docs/sphinx/examples/verify_pack.expected — 十个规则包、九个贝叶斯包、256 条向量"
 
-#: ../../source/guides/verify-a-pack.rst:102 def9e6299b224c7e9d4aed6419354a97
-msgid "The washing-machine row is the one to read twice. It is the only ``Frozen`` pack, it reports zero failures and zero skipped, and its ``table=0`` column says the decision-table section of that report never ran. The other nine rows report ``table=1 c-abi=1``: their tables were enumerated and their ids resolve through the C dispatch. The summary line states the difference as two counts, because \"10 of 10 conform\" and \"9 of 10 had their table enumerated\" are both true and only the pair is honest."
+#: ../../source/guides/verify-a-pack.rst:102 d8028f41a2c14c3aadd5f7a95ca8951f
+msgid ""
+"The washing-machine row is the one to read twice. It is the only "
+"``Frozen`` pack, it reports zero failures and zero skipped, and its "
+"``table=0`` column says the decision-table section of that report never "
+"ran. The other nine rows report ``table=1 c-abi=1``: their tables were "
+"enumerated and their ids resolve through the C dispatch. The summary line"
+" states the difference as two counts, because \"10 of 10 conform\" and "
+"\"9 of 10 had their table enumerated\" are both true and only the pair is"
+" honest."
 msgstr ""
 "洗衣机那一行要读两遍。它是唯一的 ``Frozen`` 包，报告零失败、零跳过，而它的 ``table=0`` "
 "列说明那份报告的决策表一节根本没有跑。其余九行是 ``table=1 c-abi=1``：表被枚举过，id 也能由 C "
 "分派解析。末行把差别写成两个计数，因为「十个全过」与「九个的枚举过」都成立，只有并排才诚实。"
 
-#: ../../source/guides/verify-a-pack.rst:111 47a1bf8b84b54a7d91a2b52975f5a496
+#: ../../source/guides/verify-a-pack.rst:111 f368cdf1212a41508441dc72c0dbb8a9
 msgid "Where the numbers come from"
 msgstr "这些数字从哪来"
 
-#: ../../source/guides/verify-a-pack.rst:113 dd225ff070d24f69af89bd7e530fad60
-msgid "Ten and nine are ``RulePackList::size`` and ``BayesPackList::size``, read through ``xpert::TypeList`` rather than counted by hand: a pack added to ``include/xpert/pack/domain_list.hpp`` changes the transcript, and nothing in this page has to be edited. The figure's x-axis is that same list."
+#: ../../source/guides/verify-a-pack.rst:113 85cfc5f1bcd04ccb9d2e16c1896d9b9e
+msgid ""
+"Ten and nine are ``RulePackList::size`` and ``BayesPackList::size``, read"
+" through ``xpert::TypeList`` rather than counted by hand: a pack added to"
+" ``include/xpert/pack/domain_list.hpp`` changes the transcript, and "
+"nothing in this page has to be edited. The figure's x-axis is that same "
+"list."
 msgstr ""
 "十和九是 ``RulePackList::size`` 与 ``BayesPackList::size``，经 "
 "``xpert::TypeList`` 读出而不是手数：在 ``include/xpert/pack/domain_list.hpp`` "
 "里加一个包，转录就会变，本页一个字都不用改。图的横轴就是那张清单。"
 
-#: ../../source/guides/verify-a-pack.rst:118 0e2ba36a053d455fbfe3055e4b342450
-msgid "256 is ``kRuleKatCount``, which is ``sizeof(kRuleKatCases) / sizeof(kRuleKatCases[0])`` in the vector header — a count of the table, not a literal beside it. The host test asserts the number before it asserts the matches, because ``check_cases()`` over an emptied table returns 0 and an empty loop is always correct."
+#: ../../source/guides/verify-a-pack.rst:118 88e0d0eb7308440ba6d9e16b91ec6e25
+msgid ""
+"256 is ``kRuleKatCount``, which is ``sizeof(kRuleKatCases) / "
+"sizeof(kRuleKatCases[0])`` in the vector header — a count of the table, "
+"not a literal beside it. The host test asserts the number before it "
+"asserts the matches, because ``check_cases()`` over an emptied table "
+"returns 0 and an empty loop is always correct."
 msgstr ""
 "256 是向量头文件里的 ``kRuleKatCount``，即 ``sizeof(kRuleKatCases) / "
 "sizeof(kRuleKatCases[0])``——它是表的计数，不是写在旁边的字面量。宿主测试先断言这个数，再断言逐条相符，因为空表上的 "
 "``check_cases()`` 返回 0，而空循环永远正确。"
 
-#: ../../source/guides/verify-a-pack.rst:123 b621eabce67e4a21b303d659ce40790d
-msgid "5,000 and not 61,172. The larger corpus was never committed, so a clean clone cannot replay it; what CI runs is the 5,000-row sample, stratified so that all eight programme ids, all four status codes and the non-recommendation status appear. The oracle itself is out of tree by decision — it is the Python reference, and plan section 6 keeps Python out of the delivered library. :doc:`../framework/verification` states that boundary; the row in ``docs/evidence-matrix.md`` names the paths."
+#: ../../source/guides/verify-a-pack.rst:123 17f0e6f826754006a0ba574e2c0c8bd0
+msgid ""
+"5,000 and not 61,172. The larger corpus was never committed, so a clean "
+"clone cannot replay it; what CI runs is the 5,000-row sample, stratified "
+"so that all eight programme ids, all four status codes and the non-"
+"recommendation status appear. The oracle itself is out of tree by "
+"decision — it is the Python reference, and plan section 6 keeps Python "
+"out of the delivered library. :doc:`../framework/verification` states "
+"that boundary; the row in ``docs/evidence-matrix.md`` names the paths."
 msgstr ""
 "是 5,000 而不是 61,172。更大的语料从未提交，干净克隆无法重放；CI 跑的是 5,000 行样本，分层抽样使八个程序 "
 "id、四个状态码以及非推荐状态全部出现。oracle 本身按决定留在树外——它就是那份 Python 参照实现，而计划第 6 节要求交付库不含 "
 "Python 依赖。这条边界由 :doc:`../framework/verification` 说明，路径写在 ``docs/evidence-"
 "matrix.md`` 的那一行里。"
 
-#: ../../source/guides/verify-a-pack.rst:131 3192bf503fcf4bb8b76189cbcfe901f5
-msgid "Three is the number of questions because ``HasRuleDecisionTable`` and ``HasRuleConservative`` are two independent capability probes. A pack that declares one and not the other skips the whole section, and the report does not say so."
+#: ../../source/guides/verify-a-pack.rst:131 8c27edd99ddc4723bd07c5fa5fed4d53
+msgid ""
+"Three is the number of questions because ``HasRuleDecisionTable`` and "
+"``HasRuleConservative`` are two independent capability probes. A pack "
+"that declares one and not the other skips the whole section, and the "
+"report does not say so."
 msgstr ""
 "问题数是三，因为 ``HasRuleDecisionTable`` 与 ``HasRuleConservative`` "
 "是两个独立的能力探测。只声明其中一个的包会跳过整节，而报告不会说出来。"
 
-#: ../../source/guides/verify-a-pack.rst:137 726ac413970744fab19356475935103c
+#: ../../source/guides/verify-a-pack.rst:137 cecaf85c65054cb890a0be0c88d8f5bc
 msgid "How it goes wrong"
 msgstr "它会怎么出错"
 
-#: ../../source/guides/verify-a-pack.rst:143 0e1868d917bb4245b3bddeba346f7306
+#: ../../source/guides/verify-a-pack.rst:143 7ef36f903fa3429dbaa1826e161bcf63
 msgid "Symptom"
 msgstr "症状"
 
-#: ../../source/guides/verify-a-pack.rst:144 6e7e0fcd0c7446728caccce8762cd67f
+#: ../../source/guides/verify-a-pack.rst:144 07061c36d2814024af62277c09a634e0
 msgid "Cause"
 msgstr "原因"
 
-#: ../../source/guides/verify-a-pack.rst:145 fde5b367605b4e98b2bf92acb317c04c
+#: ../../source/guides/verify-a-pack.rst:145 52519b9e9fbd47adb1f10ee48b1b5e21
 msgid "Check"
 msgstr "检查"
 
-#: ../../source/guides/verify-a-pack.rst:146 4ac63e9392494f5781cea4a09984628b
+#: ../../source/guides/verify-a-pack.rst:146 965523d01fc64f06a230f5f6417f0898
 msgid "the report is green and the decision table was never looked at"
 msgstr "报告是绿的，而决策表从未被看过"
 
-#: ../../source/guides/verify-a-pack.rst:147 1a7a04444d8543888a5efbf0959edfda
-msgid "``check_rule_pack`` returns at the fidelity gate before it records anything, so an ``Frozen`` pack's report has an empty ``failures`` *and* an empty ``skipped`` — indistinguishable from a fully checked one"
+#: ../../source/guides/verify-a-pack.rst:147 bb75ae9c364f46f3b2dda48ae581addb
+msgid ""
+"``check_rule_pack`` returns at the fidelity gate before it records "
+"anything, so an ``Frozen`` pack's report has an empty ``failures`` *and* "
+"an empty ``skipped`` — indistinguishable from a fully checked one"
 msgstr ""
 "``check_rule_pack`` 在保真度闸门处就返回，还没有记录任何东西，所以 ``Frozen`` 包的报告 ``failures`` "
 "为空、``skipped`` 也为空——与一份完整检查过的报告无从区分"
 
-#: ../../source/guides/verify-a-pack.rst:150 c1b34874dcda40fc99a2541dc73c1e90
-msgid "print the fidelity beside the counts, as this program does. ``ok()`` is ``failures.empty()`` and cannot answer this question"
+#: ../../source/guides/verify-a-pack.rst:150 5375ba5bde024c49832d98ed5c542538
+msgid ""
+"print the fidelity beside the counts, as this program does. ``ok()`` is "
+"``failures.empty()`` and cannot answer this question"
 msgstr "像本程序那样把保真度与计数并排打印。``ok()`` 就是 ``failures.empty()``，回答不了这个问题"
 
-#: ../../source/guides/verify-a-pack.rst:152 ca683743d94a4f8284a9991d536f1c38
-msgid "``static_assert(is_rule_pack_v<Pack>)`` passes and the C entry point refuses the pack"
+#: ../../source/guides/verify-a-pack.rst:152 7cd0dcaf57d64667b6300d6e3a91b809
+msgid ""
+"``static_assert(is_rule_pack_v<Pack>)`` passes and the C entry point "
+"refuses the pack"
 msgstr "``static_assert(is_rule_pack_v<Pack>)`` 通过，而 C 入口拒绝这个包"
 
-#: ../../source/guides/verify-a-pack.rst:154 a9e032f4eb784b27abfb8e1b775e906a
-msgid "the trait asks about five member *type names* (``pack.hpp:27``). ``DishwasherRulePack`` declares all five and has no ``parse``, which is why an engine cannot drive it"
-msgstr "该特征只问五个成员类型名（``pack.hpp:27``）。``DishwasherRulePack`` 五个都声明了，却没有 ``parse``，所以引擎驱动不了它"
+#: ../../source/guides/verify-a-pack.rst:154 1adf887ee18846de8beff221c7fd0f09
+msgid ""
+"the trait asks about five member *type names* (``pack.hpp:27``). "
+"``DishwasherRulePack`` declares all five and has no ``parse``, which is "
+"why an engine cannot drive it"
+msgstr ""
+"该特征只问五个成员类型名（``pack.hpp:27``）。``DishwasherRulePack`` 五个都声明了，却没有 "
+"``parse``，所以引擎驱动不了它"
 
-#: ../../source/guides/verify-a-pack.rst:157 f5b485c977a145b6be21cbe3694465e7
-msgid "call ``xpert_rule_shape`` and read the code. Its probe is four members (``bridge.cpp:80``), and ``XPERT_ERR_RANGE`` for a pack the trait accepts is the ordinary state of nine of the ten packs"
-msgstr "调用 ``xpert_rule_shape`` 并读返回码。它探测的是四个成员（``bridge.cpp:80``），而特征接受的包却得到 ``XPERT_ERR_RANGE``，是十个包里九个的常态"
+#: ../../source/guides/verify-a-pack.rst:157 fe8997b5500543239e8d3b3c1c7e50c3
+msgid ""
+"call ``xpert_rule_shape`` and read the code. Its probe is four members "
+"(``bridge.cpp:80``), and ``XPERT_ERR_RANGE`` for a pack the trait accepts"
+" is the ordinary state of nine of the ten packs"
+msgstr ""
+"调用 ``xpert_rule_shape`` 并读返回码。它探测的是四个成员（``bridge.cpp:80``），而特征接受的包却得到 "
+"``XPERT_ERR_RANGE``，是十个包里九个的常态"
 
-#: ../../source/guides/verify-a-pack.rst:160 fed606799a2d4851a42ebd47d357d5c9
+#: ../../source/guides/verify-a-pack.rst:160 8fe2fe17a44541f7bbfd757d02effdbd
 msgid "the vector test passes and the board is testing nothing"
 msgstr "向量测试通过，而目标板什么也没测"
 
-#: ../../source/guides/verify-a-pack.rst:161 2798ec90f13e4d31acdc12f4f096f365
-msgid "``check_cases()`` is a loop over ``kRuleKatCount``; an empty table returns 0 immediately and the loop body never runs"
+#: ../../source/guides/verify-a-pack.rst:161 1b71c520625f4b6f86d034b4535c56ac
+msgid ""
+"``check_cases()`` is a loop over ``kRuleKatCount``; an empty table "
+"returns 0 immediately and the loop body never runs"
 msgstr "``check_cases()`` 是对 ``kRuleKatCount`` 的循环；空表会立刻返回 0，循环体一次都不执行"
 
-#: ../../source/guides/verify-a-pack.rst:163 96c375cc5671444eba94b501773758ca
-msgid "assert the count first. ``kat_gate.py`` K4 also refuses two vectors with the same input, because a duplicate inflates the count and hides a branch"
+#: ../../source/guides/verify-a-pack.rst:163 3d11ff4bb6024a429c2e076ceb3b4727
+msgid ""
+"assert the count first. ``kat_gate.py`` K4 also refuses two vectors with "
+"the same input, because a duplicate inflates the count and hides a branch"
 msgstr "先断言计数。``kat_gate.py`` 的 K4 还会拒绝两条输入相同的向量，因为重复会抬高计数、掩盖一条分支"
 
-#: ../../source/guides/verify-a-pack.rst:165 892641b5e27241c48197d8aaa07dcb37
+#: ../../source/guides/verify-a-pack.rst:165 ab27fb7c9afe4a6498f6c2b3381faed1
 msgid "the vectors pass, the corpus passes, and the two disagree"
 msgstr "向量过了、语料过了，而两者互相矛盾"
 
-#: ../../source/guides/verify-a-pack.rst:166 24356da9830f4963b1ba6d0ab53466d3
-msgid "a vector table generated from its own oracle instead of from the corpus row. Both sides can be individually correct while ``board == PC`` is false — that is the defect K1 and K2 exist for"
+#: ../../source/guides/verify-a-pack.rst:166 59c82555d45a4fc5a248e3d4d25ebfc4
+msgid ""
+"a vector table generated from its own oracle instead of from the corpus "
+"row. Both sides can be individually correct while ``board == PC`` is "
+"false — that is the defect K1 and K2 exist for"
 msgstr "向量表由它自己的 oracle 生成，而不是取自语料那一行。两边可以各自正确，而「板级 == 宿主」为假——K1 与 K2 就是为这个缺陷存在的"
 
-#: ../../source/guides/verify-a-pack.rst:169 ae9055a8361645bca552c10614932752
-msgid "re-derive containment: every vector's input must appear in the CSV and its expected outputs must equal that row's. The gate does this without a compiler, which is why it runs where the oracle cannot"
+#: ../../source/guides/verify-a-pack.rst:169 d52408d7ddcd408d866297de8999d484
+msgid ""
+"re-derive containment: every vector's input must appear in the CSV and "
+"its expected outputs must equal that row's. The gate does this without a "
+"compiler, which is why it runs where the oracle cannot"
 msgstr ""
 "重新推导包含关系：每条向量的输入都必须出现在 CSV 里，期望输出必须等于那一行。门禁不需要编译器就能做这件事，所以它在 oracle "
 "无法运行的场合照样能跑"
 
-#: ../../source/guides/verify-a-pack.rst:174 e37afece39714016bd6fc7089d79fd89
+#: ../../source/guides/verify-a-pack.rst:174 c68e6082152043b39ee814b0d2690d43
 msgid "Evidence"
 msgstr "证据"
 
-#: ../../source/guides/verify-a-pack.rst:176 81ab0a55836340fea64f3a18a549b37f
-msgid "Four claim ids cover part of this page. ``rule-parity-5000`` covers the parity sentence and the 5,000-row artefact, and ``docsurface_gate.py`` D3 covers the mirror that repeats it. ``bayes-golden-kat`` covers the Bayesian vectors at the level QEMU gives them — a simulator, not a chip. ``f2-rule-decidable-from-c`` covers the by-id dispatch this program calls. ``domain-list-derived`` covers the two counts, because both are read from the registry rather than typed."
+#: ../../source/guides/verify-a-pack.rst:176 83d2447de49342dd804c0b2c665967f9
+msgid ""
+"Four claim ids cover part of this page. ``rule-parity-5000`` covers the "
+"parity sentence and the 5,000-row artefact, and ``docsurface_gate.py`` D3"
+" covers the mirror that repeats it. ``bayes-golden-kat`` covers the "
+"Bayesian vectors at the level QEMU gives them — a simulator, not a chip. "
+"``f2-rule-decidable-from-c`` covers the by-id dispatch this program "
+"calls. ``domain-list-derived`` covers the two counts, because both are "
+"read from the registry rather than typed."
 msgstr ""
 "四个 claim id 覆盖本页的一部分。``rule-parity-5000`` 覆盖对等性那句话与 5,000 "
 "行产物，``docsurface_gate.py`` 的 D3 覆盖复述它的镜像。``bayes-golden-kat`` 在 QEMU "
 "给得出的层级上覆盖贝叶斯向量——是模拟器，不是芯片。``f2-rule-decidable-from-c`` 覆盖本程序调用的按 id 分派"
 "。``domain-list-derived`` 覆盖那两个计数，因为两者都读自注册表而非手写。"
 
-#: ../../source/guides/verify-a-pack.rst:183 927ac4cc01b74731beb3bace4cca39fd
-msgid "Three things this page shows and no claim id covers: ``check_rule_pack`` itself, the number 256, and the sha256 of ``model.bin``. The first is a header the conformance tests exercise; the second is asserted in the host test and nowhere in the ledger; the third is the one genuine hole. ``PROVENANCE.md`` names a ``kat_gate.py`` rule ``K6`` that pins the model's hash, and ``kat_gate.py`` has no K6 — its rule list ends at K5. What does hold is weaker: the host test asserts the file is 68,566 bytes, and the provenance document says the other candidate model is the same size. A swapped file would not be caught."
+#: ../../source/guides/verify-a-pack.rst:183 904c731eaf0d47d89c8f19b14023f0d8
+msgid ""
+"Three things this page shows and no claim id covers: ``check_rule_pack`` "
+"itself, the number 256, and the sha256 of ``model.bin``. The first is a "
+"header the conformance tests exercise; the second is asserted in the host"
+" test and nowhere in the ledger; the third was a genuine hole until "
+"recently. ``PROVENANCE.md`` named a ``kat_gate.py`` rule ``K6`` that "
+"pinned the model's hash, and there was no K6 — the rule list ended at K5,"
+" and the only thing holding the file was a byte count that the other "
+"candidate model also satisfies. Writing this page is what found that; "
+"``K6`` now exists, reads the pin from ``kat.json``, and checks the hash, "
+"the length and the provenance document against each other."
 msgstr ""
-"本页展示了三件事而没有任何 claim id 覆盖它们：``check_rule_pack`` 本身、数字 256、以及 "
-"``model.bin`` 的 "
-"sha256。第一件是符合性测试会跑的头文件；第二件只在宿主测试里断言，账本里没有；第三件是真正的洞。``PROVENANCE.md`` 说 "
-"``kat_gate.py`` 有一条 ``K6`` 钉住模型哈希，而 ``kat_gate.py`` 没有 K6——它的规则列表止于 "
-"K5。真正成立的更弱：宿主测试断言该文件是 68,566 字节，而出处文档说另一个候选模型同样大小。替换过的文件不会被发现。"
+"本页展示、而没有任何 claim id 覆盖的有三样：``check_rule_pack`` 本身、256 这个数，以及 ``model.bin`` 的"
+" sha256。第一样是 conformance 测试会跑到的头文件；第二样只在宿主测试里被断言，账本里没有；第三样曾经是一个真实的洞。"
+"``PROVENANCE.md`` 声称有一条 ``kat_gate.py`` 的 ``K6`` 规则在钉这个文件的哈希，而当时并没有 K6——规则只到"
+" K5，唯一守着这个文件的只是一个字节数，而另一个候选模型恰好也是这个长度。写这一页正是发现这件事的过程；现在 ``K6`` 存在了，它从 "
+"``kat.json`` 读这条 pin，并把哈希、长度与出处文档三者互相对照。"
 
-#: ../../source/guides/verify-a-pack.rst:192 b964bbaa392c48669e0296ad3cc745b8
-msgid "So this page does not claim that a green report means a pack decides correctly, and it does not claim that the 256 vectors sample the input space — ``kat.json`` says in its own ``not_proven_here`` that they are stratified over status and programme, which bounds branch coverage and nothing else. It also does not claim that a target executed the vectors: that is the software-in-the-loop run's answer, and it needs a cross toolchain and an emulator."
+#: ../../source/guides/verify-a-pack.rst:193 f709eb72e9f5405d812b169238c11cdf
+msgid ""
+"So this page does not claim that a green report means a pack decides "
+"correctly, and it does not claim that the 256 vectors sample the input "
+"space — ``kat.json`` says in its own ``not_proven_here`` that they are "
+"stratified over status and programme, which bounds branch coverage and "
+"nothing else. It also does not claim that a target executed the vectors: "
+"that is the software-in-the-loop run's answer, and it needs a cross "
+"toolchain and an emulator."
 msgstr ""
 "所以本页不声称一份绿报告意味着包判断正确，也不声称 256 条向量抽样了输入空间——``kat.json`` 在自己的 "
 "``not_proven_here`` "
 "里说它们按状态与程序分层，约束的是分支覆盖，别的一概不论。它同样不声称目标板执行过这些向量：那是软仿运行给出的答案，需要交叉工具链与模拟器。"
 
-#: ../../source/guides/verify-a-pack.rst:200 11e7036aaec54ddabfe7ebb69a062b54
+#: ../../source/guides/verify-a-pack.rst:201 46d5e5f481734340ac0be114e731d700
 msgid "Figure"
 msgstr "图"
 
-#: ../../source/guides/verify-a-pack.rst:207 eba2f0b4712947bf8c12dfcc01eaab0a
-msgid "ten rule packs against three questions, coloured by whether the answer is yes"
+#: ../../source/guides/verify-a-pack.rst:208 592990a512974d9e98d40236b77ab7b7
+msgid ""
+"ten rule packs against three questions, coloured by whether the answer is"
+" yes"
 msgstr "十个规则包对三个问题，按答案是否为是着色"
 
-#: ../../source/guides/verify-a-pack.rst:207 dca0da52b3c7432d8510659b32f9dd6d
-msgid "One row per question, one column per registered rule pack, read from the same dispatch the program calls. The ``conform`` row is uniform because every pack passes; the two yellow cells in the ``washing_machine`` column are the whole point of the page. It does not show a probability, a confidence or a measurement. A ``no`` in the ``table`` row means the check did not run, which is not the same as a check that failed, and the figure cannot tell those two apart."
+#: ../../source/guides/verify-a-pack.rst:208 0860143b6f25436ca5bc77532d655156
+msgid ""
+"One row per question, one column per registered rule pack, read from the "
+"same dispatch the program calls. The ``conform`` row is uniform because "
+"every pack passes; the two yellow cells in the ``washing_machine`` column"
+" are the whole point of the page. It does not show a probability, a "
+"confidence or a measurement. A ``no`` in the ``table`` row means the "
+"check did not run, which is not the same as a check that failed, and the "
+"figure cannot tell those two apart."
 msgstr ""
 "一行一个问题，一列一个已注册规则包，读自程序调用的同一套分派。``conform`` "
 "行是均匀的，因为每个包都通过；``washing_machine`` "
 "列上两个黄色格就是本页的全部论点。它不展示概率、置信度或测量值。``table`` "
 "行里的「否」表示检查没有运行，这与检查失败不是一回事，而图上分不出这两者。"
 
-#: ../../source/guides/verify-a-pack.rst:215 6f7be79f1cec429db13411de04c57761
-msgid "docs/sphinx/examples/verify_pack.csv — thirty cells, one per question and pack"
+#: ../../source/guides/verify-a-pack.rst:216 01bd9f42871c498aa9620810aa25361d
+msgid ""
+"docs/sphinx/examples/verify_pack.csv — thirty cells, one per question and"
+" pack"
 msgstr "docs/sphinx/examples/verify_pack.csv — 三十个格，每个问题与包的组合一格"
+

@@ -25,6 +25,11 @@ that property from the two committed files, so it cannot drift back:
       that a branch was meant to be added.
   K5  the host test really runs this table: it includes the shared comparison header and
       asserts the vector count. A shared table nobody on the host side reads is a file.
+  K6  the Bayes KAT's `model.bin` is the file its `PROVENANCE.md` names, by sha256 and by
+      length. That rule was *claimed* by the provenance file for months and did not exist: the
+      only assertion was the byte count, and the provenance table records a second candidate of
+      exactly the same length, so the model could have been swapped for its sibling silently.
+      The pin now lives in `kat.json` with the reason next to it.
 
 What this does not prove: that the target *executed* those vectors. That is what the SiL
 runs answer, and they need a cross toolchain and an emulator. The two are complementary —
@@ -35,6 +40,7 @@ K5 makes the table shared, the SiL run makes it executed — and neither alone i
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import pathlib
 import re
@@ -229,6 +235,55 @@ def check(root: pathlib.Path) -> list[str]:
                 "assertion in it vacuous"
             )
 
+    # K6: the Bayes KAT asset is the model its provenance names.
+    #
+    # `test_package/resources/kat/bayes_kat/PROVENANCE.md` has stated since it was written that
+    # "kat_gate.py 的 K6 校验本文件的 sha256，所以它不能被悄悄替换". There was no K6. The only
+    # assertion anywhere was `EXPECT_EQ(bytes.size(), 68566u)`, and the provenance table itself
+    # records a second candidate model of exactly that length, so the one file whose identity the
+    # whole Bayes KAT rests on could have been replaced by its sibling with nothing going red.
+    assets = doc.get("bayes_assets") or {}
+    if not assets:
+        failures.append(
+            "K6 kat.json declares no `bayes_assets`; the Bayes KAT model's identity is unpinned, "
+            "and PROVENANCE.md says it is pinned"
+        )
+    elif not str(assets.get("_why") or "").strip():
+        failures.append(
+            "K6 kat.json's `bayes_assets` carries no `_why`; a pin with no recorded reason is the "
+            "sentence this repository keeps having to re-derive"
+        )
+    else:
+        model = root / str(assets.get("model") or "")
+        if not model.is_file():
+            failures.append(f"K6 {assets.get('model')} is declared and does not exist")
+        else:
+            digest = hashlib.sha256(model.read_bytes()).hexdigest()
+            want = str(assets.get("sha256") or "").strip().lower()
+            if digest != want:
+                failures.append(
+                    f"K6 {assets.get('model')} hashes {digest[:16]}, the pin says {want[:16]}; the "
+                    f"model behind the Bayes KAT was replaced, and every vector in {kat_path.name} "
+                    f"would then be compared against a different model"
+                )
+            size = assets.get("bytes")
+            if isinstance(size, int) and model.stat().st_size != size:
+                failures.append(
+                    f"K6 {assets.get('model')} is {model.stat().st_size} bytes, the pin says {size}; "
+                    f"the shipped byte length and the declared one disagree"
+                )
+            provenance = root / str(assets.get("provenance") or "")
+            if not provenance.is_file():
+                failures.append(f"K6 {assets.get('provenance')} is declared and does not exist")
+            else:
+                text = provenance.read_text(encoding="utf-8")
+                if want not in text.lower():
+                    failures.append(
+                        f"K6 {assets.get('provenance')} does not state the pinned sha256; the file "
+                        f"that explains where this model came from and the pin that holds it "
+                        f"disagree, and a reader cannot tell which is current"
+                    )
+
     return failures
 
 
@@ -240,11 +295,43 @@ def _fixture(root: pathlib.Path, *, kat=None, corpus=None, host=None):
         "test_package/resources/kat/rule_kat/rule_kat_cases.h": kat if kat is not None else KAT,
         "test_package/resources/parity_cases.sample.csv": corpus if corpus is not None else CORPUS,
         "test_package/test/unit/kat_shared_test.cpp": host if host is not None else HOST,
+        "test_package/resources/kat/bayes_kat/PROVENANCE.md": (
+            f"# provenance\n\nsha256 `{_FIXTURE_MODEL_SHA}`\n"
+        ),
     }
     for rel, text in files.items():
         path = root / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
+    model = root / "test_package/resources/kat/bayes_kat/model.bin"
+    model.write_bytes(_FIXTURE_MODEL)
+    return root
+
+
+def _redeclare(root: pathlib.Path, *, drop_assets: bool = False, drop_why: bool = False):
+    """Rewrite kat.json in the fixture tree, so K6's own declaration can be made wrong."""
+    _fixture(root)
+    path = root / PROJECT / CONFIG
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    if drop_assets:
+        doc.pop("bayes_assets", None)
+    elif drop_why:
+        doc["bayes_assets"].pop("_why", None)
+    path.write_text(json.dumps(doc), encoding="utf-8")
+    return root
+
+
+def _shorten_model(root: pathlib.Path):
+    """A model whose bytes still hash to the pin but whose length does not match it.
+
+    Impossible for one file, so this fixture declares the wrong length instead: the point is
+    that the length check is a second, independent statement and not a restatement of the hash.
+    """
+    _fixture(root)
+    path = root / PROJECT / CONFIG
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    doc["bayes_assets"]["bytes"] = len(_FIXTURE_MODEL) + 1
+    path.write_text(json.dumps(doc), encoding="utf-8")
     return root
 
 
@@ -326,12 +413,25 @@ HOST = (
 KAT = _kat()
 CORPUS = _corpus()
 
+# The fixture's model asset. Its content only has to be the bytes the pin names, so it is a
+# short string rather than a real model: K6 hashes a file, it does not parse one.
+_FIXTURE_MODEL = b"fixture-model-bytes"
+_FIXTURE_MODEL_SHA = "20e8858e47e4ed8a9bfd92a06b8b9ad176ff6e764b519e5e1ab09df6581a64ba"
+
 DATA = {
     "schema": 1,
     "kat": "test_package/resources/kat/rule_kat/rule_kat_cases.h",
     "corpus": "test_package/resources/parity_cases.sample.csv",
     "host_test": "test_package/test/unit/kat_shared_test.cpp",
-    "rules": ["K1", "K2", "K3", "K4", "K5"],
+    "rules": ["K1", "K2", "K3", "K4", "K5", "K6"],
+    "bayes_assets": {
+        "_why": "the fixture's asset has to be the one its provenance names, or the vectors are "
+                "compared against a model nobody recorded",
+        "model": "test_package/resources/kat/bayes_kat/model.bin",
+        "sha256": _FIXTURE_MODEL_SHA,
+        "bytes": len(_FIXTURE_MODEL),
+        "provenance": "test_package/resources/kat/bayes_kat/PROVENANCE.md",
+    },
 }
 
 
@@ -393,6 +493,37 @@ def selftest() -> int:
             "is missing",
             lambda t: _fixture(t) and (t / PROJECT / CONFIG).unlink(),
         ),
+        (
+            # The defect K6 exists for: PROVENANCE records two candidate models of identical
+            # length, so a byte-count assertion cannot tell them apart.
+            "K6 a model swapped for a same-length sibling fails",
+            "was replaced",
+            lambda t: _fixture(t) and (
+                t / "test_package/resources/kat/bayes_kat/model.bin"
+            ).write_bytes(b"fixture-model-byteS"),
+        ),
+        (
+            "K6 a model of the right hash and the wrong declared length fails",
+            "the pin says",
+            lambda t: _fixture(t) and _shorten_model(t),
+        ),
+        (
+            "K6 a provenance file that names another hash fails",
+            "does not state the pinned sha256",
+            lambda t: _fixture(t) and (
+                t / "test_package/resources/kat/bayes_kat/PROVENANCE.md"
+            ).write_text("# provenance\n\nsha256 `0000`\n", encoding="utf-8"),
+        ),
+        (
+            "K6 a pin with no recorded reason fails",
+            "no `_why`",
+            lambda t: _redeclare(t, drop_why=True),
+        ),
+        (
+            "K6 a declaration with no assets fails",
+            "identity is unpinned",
+            lambda t: _redeclare(t, drop_assets=True),
+        ),
     ]
     passed = sum(1 for name, marker, build in cases if _expect(name, marker, build))
     print(f"  {passed}/{len(cases)} fixtures behaved")
@@ -417,6 +548,11 @@ def main() -> int:
         f"matching outputs; programs {sorted({v['program'] for v in vectors})}, "
         f"statuses {sorted({v['status'] for v in vectors})}"
     )
+    assets = doc.get("bayes_assets") or {}
+    if assets:
+        print(
+            f"[kat] K6 {assets.get('model')} matches the sha256 its provenance names"
+        )
     print(
         "[kat] this proves the table is shared; that the target executed it is the SiL run's "
         "answer, which needs a cross toolchain and an emulator"

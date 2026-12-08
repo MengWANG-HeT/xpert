@@ -4,9 +4,23 @@
   "kat": "test_package/resources/kat/rule_kat/rule_kat_cases.h",
   "corpus": "test_package/resources/parity_cases.sample.csv",
   "host_test": "test_package/test/unit/kat_shared_test.cpp",
-  "rules": ["K1", "K2", "K3", "K4", "K5"],
+  "rules": [
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5",
+    "K6"
+  ],
   "not_proven_here": [
     "that the target executed these vectors -- the SiL run answers that, and it needs a cross toolchain and an emulator",
     "that the vectors are a good sample of the input space -- they are stratified over (status, program), which bounds the branch coverage, not the input-space coverage"
-  ]
+  ],
+  "bayes_assets": {
+    "_why": "K6. `test_package/resources/kat/bayes_kat/PROVENANCE.md` has always said a rule K6 checks this file's sha256; it did not exist, and the only assertion was the byte length -- which the other candidate model also satisfies, so swapping the two would have gone unnoticed and the KAT would have compared against a model the provenance table does not name.",
+    "model": "test_package/resources/kat/bayes_kat/model.bin",
+    "sha256": "e201d1a340490e7f681bea02a524d8c98e7ac79d4ad36d27e8877bfaace62f31",
+    "bytes": 68566,
+    "provenance": "test_package/resources/kat/bayes_kat/PROVENANCE.md"
+  }
 }

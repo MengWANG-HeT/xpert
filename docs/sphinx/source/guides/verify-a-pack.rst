@@ -183,11 +183,12 @@ two counts, because both are read from the registry rather than typed.
 Three things this page shows and no claim id covers: ``check_rule_pack`` itself,
 the number 256, and the sha256 of ``model.bin``. The first is a header the
 conformance tests exercise; the second is asserted in the host test and nowhere
-in the ledger; the third is the one genuine hole. ``PROVENANCE.md`` names a
-``kat_gate.py`` rule ``K6`` that pins the model's hash, and ``kat_gate.py`` has
-no K6 — its rule list ends at K5. What does hold is weaker: the host test asserts
-the file is 68,566 bytes, and the provenance document says the other candidate
-model is the same size. A swapped file would not be caught.
+in the ledger; the third was a genuine hole until recently. ``PROVENANCE.md``
+named a ``kat_gate.py`` rule ``K6`` that pinned the model's hash, and there was
+no K6 — the rule list ended at K5, and the only thing holding the file was a byte
+count that the other candidate model also satisfies. Writing this page is what
+found that; ``K6`` now exists, reads the pin from ``kat.json``, and checks the
+hash, the length and the provenance document against each other.
 
 So this page does not claim that a green report means a pack decides correctly,
 and it does not claim that the 256 vectors sample the input space — ``kat.json``
