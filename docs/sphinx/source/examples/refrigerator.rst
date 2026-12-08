@@ -1,5 +1,5 @@
-Refrigerator: an F2 example
-===========================
+Refrigerator
+============
 
 .. domain-banner:: refrigerator_rule
    :title: Fidelity
@@ -192,6 +192,41 @@ different observations. With no observation the three are ``0.3333`` again.
 .. literalinclude:: ../../examples/refrigerator.expected
    :language: text
    :caption: examples/refrigerator.expected — this page's numbers
+
+Behaviour comparison
+--------------------
+
+Both engines were asked the same question: ``raw_meat`` and ``hot``. The rule
+engine reads that cell of the decision table and returns ``coldest`` — case 0
+of ``refrigerator.csv``. The Bayesian engine is handed the same two values as
+observations:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 50
+
+   * - Call
+     - Answer
+     - What produced it
+   * - Rule engine, ``raw_meat``/``hot``
+     - ``coldest``
+     - the raw-meat branch takes the coldest step before the ambient is read
+   * - Bayesian, prior
+     - ``coldest``
+     - uniform, so the argmax is index 0 and says nothing yet about this input
+   * - Bayesian, after one feedback
+     - ``coldest``
+     - the feedback named ``coldest``, which is the rule engine's own answer
+   * - Bayesian, no observation
+     - ``coldest``
+     - the frozen fallback, unchanged by that feedback
+
+All four lines agree, and that is the least informative thing on the page:
+the prior's argmax is index 0 by construction, and this domain's conservative
+answer happens to be index 0 too, so the agreement is a property of the label
+order. What the numbers do show is the shape of learning — ``0.3333`` becomes
+``0.5000`` without changing a decision. A moved probability and a changed
+answer are two different observations.
 
 Provenance and assumptions
 --------------------------

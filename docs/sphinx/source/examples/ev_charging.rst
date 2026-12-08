@@ -1,5 +1,5 @@
-EV charging: an F2 example
-==========================
+EV charging
+===========
 
 .. domain-banner:: ev_charging_rule
    :title: Fidelity
@@ -200,6 +200,41 @@ being a hazard: a driver whose charge level could not be read still gets
 .. literalinclude:: ../../examples/ev_charging.expected
    :language: text
    :caption: examples/ev_charging.expected — this page's numbers
+
+Behaviour comparison
+--------------------
+
+Both engines were asked the same question: ``medium`` and ``short``. The rule
+engine reads that cell of the decision table and returns ``fast`` — case 5 of
+``ev_charging.csv``. The Bayesian engine is handed the same two values as
+observations:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 50
+
+   * - Call
+     - Answer
+     - What produced it
+   * - Rule engine, ``medium``/``short``
+     - ``fast``
+     - a short window on a medium pack is the only path to fast charging
+   * - Bayesian, prior
+     - ``trickle``
+     - uniform, so the argmax is index 0 and says nothing yet about this input
+   * - Bayesian, after one feedback
+     - ``fast``
+     - the feedback named ``fast``, which is the rule engine's own answer
+   * - Bayesian, no observation
+     - ``trickle``
+     - the frozen fallback, unchanged by that feedback
+
+``medium`` in a ``short`` window is the only cell the cascade fast-charges,
+and a uniform prior has no reason to prefer it. The feedback lifts ``fast`` to
+``0.4000`` and the two agree — again because the selection was the rule's
+answer. The fourth line is ``trickle``, not ``defer``: the fallback is the only
+step that neither strands the driver nor stresses the pack, and learning does
+not move it.
 
 Provenance and assumptions
 --------------------------

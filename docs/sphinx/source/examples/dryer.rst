@@ -1,5 +1,5 @@
-Dryer: an F2 example
-=====================
+Dryer
+=====
 
 .. domain-banner:: dryer_rule
    :title: Fidelity
@@ -198,6 +198,41 @@ what this household likes still answers ``low`` for a load it cannot classify.
 .. literalinclude:: ../../examples/dryer.expected
    :language: text
    :caption: examples/dryer.expected — this page's numbers
+
+Behaviour comparison
+--------------------
+
+Both engines were asked the same question: ``cotton`` and ``large``. The rule
+engine reads that cell of the decision table and returns ``medium`` — case 8
+of ``dryer.csv``. The Bayesian engine is handed the same two values as
+observations:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 50
+
+   * - Call
+     - Answer
+     - What produced it
+   * - Rule engine, ``cotton``/``large``
+     - ``medium``
+     - the cotton branch reads the load and steps down from ``high``
+   * - Bayesian, prior
+     - ``low``
+     - uniform, so the argmax is index 0 and says nothing yet about this input
+   * - Bayesian, after one feedback
+     - ``medium``
+     - the feedback named ``medium``, which is the rule engine's own answer
+   * - Bayesian, no observation
+     - ``low``
+     - the frozen fallback, unchanged by that feedback
+
+The first line is a real disagreement: a uniform prior has no opinion about
+cotton, and the argmax it reports is index 0. The third line agrees with the
+rule engine only because the feedback was chosen to be the rule's own answer —
+a test of the wiring, not evidence that two models agree. The fourth line is
+the safety property: after that learning, a load it cannot read still gets
+``low``.
 
 Provenance and assumptions
 --------------------------

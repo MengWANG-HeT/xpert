@@ -1,5 +1,5 @@
-Irrigation: an F2 example
-=========================
+Irrigation
+==========
 
 .. domain-banner:: irrigation_rule
    :title: Fidelity
@@ -193,6 +193,40 @@ learned enthusiasm for watering.
 .. literalinclude:: ../../examples/irrigation.expected
    :language: text
    :caption: examples/irrigation.expected — this page's numbers
+
+Behaviour comparison
+--------------------
+
+Both engines were asked the same question: ``dry`` and ``clear``. The rule
+engine reads that cell of the decision table and returns ``long`` — case 0 of
+``irrigation.csv``. The Bayesian engine is handed the same two values as
+observations:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 50
+
+   * - Call
+     - Answer
+     - What produced it
+   * - Rule engine, ``dry``/``clear``
+     - ``long``
+     - dry soil under a clear sky is the one combination that earns 25 minutes
+   * - Bayesian, prior
+     - ``skip``
+     - uniform, so the argmax is index 0 and says nothing yet about this input
+   * - Bayesian, after one feedback
+     - ``long``
+     - the feedback named ``long``, which is the rule engine's own answer
+   * - Bayesian, no observation
+     - ``skip``
+     - the frozen fallback, unchanged by that feedback
+
+The cascade waters at case 0; a uniform prior has no reason to prefer
+``long``. The third line matches because ``long`` is what the feedback selected,
+not because two models converged. The fourth is the domain's point: ``skip``
+survives the learning, so a probe that fails on a wet day keeps the
+conservative schedule.
 
 Provenance and assumptions
 --------------------------

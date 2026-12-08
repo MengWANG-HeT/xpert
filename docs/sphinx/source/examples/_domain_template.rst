@@ -1,7 +1,7 @@
 :orphan:
 
-<Title>: an F2 example
-======================
+<Title>
+=======
 
 .. domain-banner:: <domain>
    :title: Fidelity
@@ -20,9 +20,9 @@ one wins when they conflict.>
 different vocabulary and a different conservative answer, and here that answer is
 <the fallback label>.>
 
-This F2 example is a runnable, explainable, extensible skeleton. It is
-**uncalibrated** and is not suitable for controlling a real device without
-independent domain research and validation.
+This example is runnable, explainable and extensible. It is **uncalibrated** and
+is not suitable for controlling a real device without independent domain
+research and validation.
 
 Dual-engine coexistence
 -----------------------
@@ -162,6 +162,40 @@ for an input it cannot read.>
 .. literalinclude:: ../../examples/<domain>.expected
    :language: text
    :caption: examples/<domain>.expected — this page's numbers
+
+Behaviour comparison
+--------------------
+
+<!-- TODO: run both engines on one input and show the two answers side by
+side. -->
+
+Both engines were asked the same question: <value 0> and <value 1>. The rule
+engine returns ``<label>`` — case <n> of ``<domain>.csv`` — and the Bayesian
+engine is handed the same two values as observations:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 50
+
+   * - Call
+     - Answer
+     - What produced it
+   * - Rule engine, <value 0>/<value 1>
+     - ``<label>``
+     - <the branch that decides this cell>
+   * - Bayesian, prior
+     - ``<first label>``
+     - uniform, so the argmax is index 0 and says nothing yet about this input
+   * - Bayesian, after one feedback
+     - ``<label>``
+     - the feedback named ``<label>``, which is the rule engine's own answer
+   * - Bayesian, no observation
+     - ``<first label>``
+     - the frozen fallback, unchanged by that feedback
+
+<One paragraph on which of the four lines actually agree, and on why agreement
+after the feedback is a wiring check rather than evidence that two models
+agree.>
 
 Provenance and assumptions
 --------------------------

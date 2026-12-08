@@ -1,5 +1,5 @@
-Air conditioner: an F2 example
-==============================
+Air conditioner
+===============
 
 .. domain-banner:: hvac_mode_rule
    :title: Fidelity
@@ -204,6 +204,40 @@ still answers fan for a room it cannot read.
 .. literalinclude:: ../../examples/hvac_mode.expected
    :language: text
    :caption: examples/hvac_mode.expected — this page's numbers
+
+Behaviour comparison
+--------------------
+
+Both engines were asked the same question: ``cool`` and ``hot``. The rule
+engine reads that cell of the decision table and returns ``cool`` — case 0 of
+``hvac_mode.csv``. The Bayesian engine is handed the same two values as
+observations:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 50
+
+   * - Call
+     - Answer
+     - What produced it
+   * - Rule engine, ``cool``/``hot``
+     - ``cool``
+     - the cool branch holds a 24 °C setpoint for a hot room
+   * - Bayesian, prior
+     - ``fan``
+     - uniform, so the argmax is index 0 and says nothing yet about this input
+   * - Bayesian, after one feedback
+     - ``cool``
+     - the feedback named ``cool``, which is the rule engine's own answer
+   * - Bayesian, no observation
+     - ``fan``
+     - the frozen fallback, unchanged by that feedback
+
+The prior picks ``fan`` — also the answer for a room nobody measured — while
+the cascade reads the request and the band and commits to cooling. The third
+line matches only because that was the selection fed in. The target order
+differs from the condition list here (``fan`` first, ``cool`` second), which is
+why a uniform prior looks cautious even when the request is not.
 
 Provenance and assumptions
 --------------------------

@@ -1,0 +1,31 @@
+washing_machine: one named load per path the cascade can take
+daily_cotton         rc=0 status=Recommendable  program=daily      temp=30C     spin=1000 min=51 rinse=2 split=0x0
+heavy_cotton         rc=0 status=Recommendable  program=heavy      temp=40C     spin=1000 min=90 rinse=2 split=0x0
+wool_knit            rc=0 status=Recommendable  program=wool       temp=30C     spin=600 min=52 rinse=2 split=0x0
+dark_denim           rc=0 status=Recommendable  program=denim      temp=ambient spin=800 min=50 rinse=2 split=0x0
+lace_top             rc=0 status=Recommendable  program=gentle     temp=30C     spin=800 min=75 rinse=2 split=0x0
+down_jacket          rc=0 status=Recommendable  program=protect20  temp=20C     spin=400 min=53 rinse=2 split=0x0
+split_soil           rc=0 status=SuggestSplit   program=none       temp=--     spin=--- min=-- rinse=- split=0x1
+split_lint           rc=0 status=SuggestSplit   program=none       temp=--     spin=--- min=-- rinse=- split=0x2
+split_contamination  rc=0 status=SuggestSplit   program=none       temp=--     spin=--- min=-- rinse=- split=0x4
+split_temperature    rc=0 status=SuggestSplit   program=none       temp=--     spin=--- min=-- rinse=- split=0x8
+split_two_reasons    rc=0 status=SuggestSplit   program=none       temp=--     spin=--- min=-- rinse=- split=0x9
+overload             rc=0 status=ReloadReweigh  program=none       temp=--     spin=--- min=-- rinse=- split=0x0 reload=总干重超过9kg上限，请取出部分衣物后重新放入；系统将重新读取每件衣物重量并重新判断总干重
+missing_weight       rc=0 status=RetryInput     program=none       temp=--     spin=--- min=-- rinse=- split=0x0 retry=衣物重量读取失败，请重新放置衣物后再提交。
+empty_load           rc=0 status=RetryInput     program=none       temp=--     spin=--- min=-- rinse=- split=0x0 retry=请至少添加一件衣物后再提交。
+invalid_fields       rc=0 status=RetryInput     program=none       temp=--     spin=--- min=-- rinse=- split=0x0 retry=请重新选择对应衣物信息后再提交。
+washing_machine_rule: 72 single-garment cases over 18 x 4
+  daily        10
+  heavy         2
+  wool          4
+  denim         0
+  gentle        0
+  protect20    36
+  protect30    17
+  protect40     3
+case 0 -> daily
+case 71 -> protect20
+same_input_1         rc=0 status=Recommendable  program=daily      temp=30C     spin=1000 min=51 rinse=2 split=0x0
+same_input_2         rc=0 status=Recommendable  program=daily      temp=30C     spin=1000 min=51 rinse=2 split=0x0
+repeat: identical=yes
+registry: rule=present bayes=absent

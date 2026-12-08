@@ -1,5 +1,5 @@
-Maintenance decision: an F2 example
-===================================
+Maintenance decision
+====================
 
 .. domain-banner:: maintenance_rule
    :title: Fidelity
@@ -13,9 +13,8 @@ stopping. The decision is one of three actions: immediate, scheduled, or
 monitor.
 
 This page is the washing-machine loop with a different vocabulary and a
-different conservative answer. Where the other eight domains fall back to the
-gentlest action, this one falls back to the most expensive one, because an
-unread machine is an unknown risk rather than a small one.
+different conservative answer: not the gentlest action but the most expensive
+one, because an unread machine is an unknown risk rather than a small one.
 
 Dual-engine coexistence
 -----------------------
@@ -210,6 +209,40 @@ inspected.
 .. literalinclude:: ../../examples/maintenance.expected
    :language: text
    :caption: examples/maintenance.expected — this page's numbers
+
+Behaviour comparison
+--------------------
+
+Both engines were asked the same question: ``degraded`` and ``supporting``.
+The rule engine reads that cell of the decision table and returns
+``scheduled`` — case 5 of ``maintenance.csv``. The Bayesian engine is handed
+the same two values as observations:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 50
+
+   * - Call
+     - Answer
+     - What produced it
+   * - Rule engine, ``degraded``/``supporting``
+     - ``scheduled``
+     - a degraded machine that only supports a line is scheduled, not attended
+   * - Bayesian, prior
+     - ``immediate``
+     - uniform, so the argmax is index 0 and says nothing yet about this input
+   * - Bayesian, after one feedback
+     - ``scheduled``
+     - the feedback named ``scheduled``, which is the rule engine's own answer
+   * - Bayesian, no observation
+     - ``immediate``
+     - the frozen fallback, unchanged by that feedback
+
+``degraded`` and ``supporting`` is one of the three cells the cascade
+schedules, while a uniform prior returns ``immediate`` — also the unknown-input
+answer. After one feedback the two agree at ``0.5000``. The last line is the
+policy statement: a machine nobody inspected still gets ``immediate``, however
+often this site has chosen to defer.
 
 Provenance and assumptions
 --------------------------

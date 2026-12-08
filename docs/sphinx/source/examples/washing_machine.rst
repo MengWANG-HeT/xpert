@@ -1,170 +1,177 @@
-Washing machine (flagship domain)
-=================================
-
-The washing machine is xpert's **flagship domain** and its most complete
-demonstration: the rule engine is **F1 reference-aligned**, the
-Bayesian engine is **F2 walk-through** (verified correct, not verified
-accurate). These labels are defined in :doc:`/framework/fidelity`. Reference
-agreement does not prove a real washing outcome.
+Washing machine
+===============
 
 .. domain-banner:: washing_machine
    :title: Fidelity
 
-The banner above is rendered from this pack's manifest, and it describes the
-**rule half only** — that is the pack the manifest registers. The Bayesian half
-is a separate model, and its own posture is the one stated at the top of this
-page: correctness verified against the contract, accuracy unverified.
+The washing machine is the domain this library was built around: one rule pack,
+a frozen eight-program catalogue, and a Python reference the port is compared
+against case by case. The banner above describes the **rule half**, the half
+the manifest registers. Reference agreement is not a washing outcome: the
+engine reproduces a specification, and nothing here knows whether a garment
+survives the cycle it prescribes.
 
 Dual-engine coexistence
 -----------------------
 
-This domain does **not** use the shared ``domain-coexistence`` table, and the
-reason matters. That table says the Bayesian side holds a uniform prior with no
-training data, which is true of the nine F2 skeletons and false here: the
-flagship's Bayesian engine is trained on synthetic data and does move when it
-receives feedback. Printing the shared table on this page would have made ten
-pages look isomorphic by saying something untrue about one of them.
+This page does not print the shared dual-engine table: that table states a
+uniform prior over one enumerable product, true of the nine domains that
+register a ``BayesPack`` and false here, because this domain registers none.
+``xpert_washing_evaluate`` is its only C entry point, and the program below
+prints ``registry: rule=present bayes=absent``.
 
-So the two engines relate like this instead:
+The adaptive half ships as a frozen known-answer asset —
+``test_package/resources/kat/bayes_kat/model.bin``, schema ``washing-model-v1``
+— not as a pack:
 
 .. list-table::
    :header-rows: 1
-   :widths: 16 30 54
+   :widths: 16 34 50
 
    * - Aspect
      - Rule engine
-     - Bayesian engine
+     - Adaptive half
    * - Decision
      - a deterministic cascade over garment care facts
-     - a per-attribute posterior; the highest is chosen
+     - twelve execution-plan attributes from the reference's deployment model
    * - Certainty
-     - ``Deterministic``, or ``Fallback`` on an unknown input
-     - ``Deterministic`` / ``Confident`` / ``Fallback`` / ``Abstain``
+     - a status, not a certainty
+     - out of reach: no pack runs it
    * - Learning
-     - none: ``adapt`` is a no-op and the output never drifts
-     - explicit feedback updates the concentrations, bounded by the mask
+     - none: ``adapt`` is an empty body
+     - the engine has a feedback path; no registered pack receives one
    * - Evidence
-     - zero divergence from the Python reference over the committed cases
-     - differential equivalence plus golden samples; no accuracy against the real world is measured
-
-The rule engine is the frozen spec and the Bayesian engine is the adaptive one;
-neither is derived from the other, and this page shows both rather than
-collapsing them into one answer.
+     - zero divergence over the committed cases
+     - 78 KAT vectors; no accuracy against a real load
 
 Input vocabulary
 ----------------
 
-The rule C API accepts an array of garments and load-level colour settings.
-The Bayesian API accepts JSON observations described by its model contract.
-The following is a conceptual comparison, not a list of interchangeable API
-field names: see the C header and the model schema for the exact names.
+The rule C API takes garments and colour settings; the model takes four
+observed fields. The vocabularies differ in size:
 
-.. list-table:: Input fields (canonical)
+.. list-table::
    :header-rows: 1
+   :widths: 24 22 18 36
 
    * - Field
      - Rule engine
-     - Bayesian engine
+     - Model
      - Note
-   * - ``material``
-     - required
-     - required
-     - 18 materials, as a bitset
-   * - ``garment_type``
-     - required
-     - required
-     - 19 garment categories
-   * - ``weight``
-     - required (grams)
-     - required (kg)
-     - unit-normalised; each engine converts
-   * - ``stain`` / ``soil_level``
-     - required
-     - required
-     - stain category / soil level
+   * - ``materials`` / ``material``
+     - 18-bit mask
+     - one of 9
+     - coarser than the header's bitset
+   * - ``category`` / ``garment_type``
+     - 19 categories
+     - one of 9
+     - same name, different depth
+   * - ``dry_weight_g`` / ``weight_kg``
+     - grams, NaN = missing
+     - kilograms
+     - a non-finite weight is a retry
+   * - ``soil_level`` / ``stain``
+     - 4 soil levels
+     - one of 7 stains
+     - two axes, not one under two names
    * - ``lint_giver`` / ``lint_taker``
-     - required
-     - ignored
-     - rule-only (lint-give/take conflict)
-   * - ``constructions`` / ``bulk_or_fill`` / ``special_finish`` / ``stain_type`` / ``color_strategy`` / ``color_group``
-     - required
-     - ignored
+     - yes / no / unknown
+     - not observed
+     - rule-only; a conflict is a split
+   * - constructions, fill, finish, stain type, colour
+     - masks and enums
+     - not observed
      - rule-only
+
+The 9 and the 7 are the model's own vocabulary sizes, not a summary of the
+header's enums; every field is validated first, so an out-of-range mask is a
+retry rather than a clamp.
 
 Derived facts and conditions
 ----------------------------
 
-The rule engine derives a care fact per garment before deciding:
+The rule engine derives a care fact per garment before deciding; the
+derivation, not the catalogue, makes two similar loads differ:
 
-* **Wash risk** — ``risk_detected`` / ``indeterminate`` (e.g. the care
-  temperature ceiling of wool, leather, or cashmere).
-* **Mechanical action** — ``gentle_action`` (lace / velvet / decoration /
-  compression → gentle).
-* **Visible contamination** — ``visible_contamination`` (vomit / excrement →
-  must be a separate load).
-* **Restrictive fill** — ``is_restrictive_fill`` (bulky / down / feather /
-  polyester fill → protective wash).
+* **Wash risk** — a 20 °C ceiling for leather, fur or viscose;
+  ``indeterminate`` for cashmere, silk, an unmasked "other", or unknown.
+* **Mechanical action** — ``gentle_action`` is cleared only by an ordinary
+  candidate, so lace, velvet, decoration and compression keep it.
+* **Visible contamination** — a bio-stained garment cannot share a load.
+* **Restrictive fill** — bulky, down, feather or polyester fill asks for the
+  protective wash.
+
+A risky or indeterminate garment routes the whole load to ``protect20``, which
+is why the material slice below is dominated by that program.
 
 Decision cascade (rule engine)
 ------------------------------
 
-``WashingRulePack::evaluate`` routes in a fixed priority:
+``WashingRulePack::evaluate`` runs in a fixed order:
 
-1. Empty load → ``RetryInput`` (no recommendation).
-2. Total dry weight > ``kDryWeightLimitG = 9000 g`` → ``ReloadReweigh``.
-3. Visible contamination → ``SuggestSplit`` (reason ``visible_contamination``).
-4. Mixed light/heavy soil → ``SuggestSplit`` (reason ``soil_conflict``).
-5. Lint-give/take conflict → ``SuggestSplit`` (reason ``lint_conflict``).
-6. Incompatible temperatures → ``SuggestSplit`` (reason ``temperature_conflict``).
-7. Otherwise route by material/category/stain/load to one of 8 programs →
-   ``Recommendable``.
+1. More than 32 garments → ``RetryInput``; the bound is checked, not truncated.
+2. No garments → ``RetryInput`` with the empty-load prompt.
+3. Any invalid field → ``RetryInput``.
+4. Dry weight above ``kDryWeightLimitG = 9000 g`` → ``ReloadReweigh``.
+5. Any split reason → ``SuggestSplit``. The four reasons are a bitset computed
+   in one pass, not a cascade; the transcript prints ``0x9`` for a load that is
+   soil- and temperature-conflicted.
+6. Otherwise one of eight programs: ``protect20`` for any risky, indeterminate
+   or restrictive garment, then wool, denim, gentle, general, ``protect30``,
+   ``protect40``.
+
+Every transcript line carries ``rc=0``; the recommendation is ``out->status``,
+not the return value, because the two share the 0–3 range.
+
+.. literalinclude:: ../../examples/washing_machine.cxx
+   :language: cpp
+   :linenos:
+   :dedent: 4
+   :caption: examples/washing_machine.cxx — the decision table
+   :start-after: // [rule]
+   :end-before: // [/rule]
+
+.. literalinclude:: ../../examples/washing_machine.expected
+   :language: text
+   :caption: examples/washing_machine.expected — this page's numbers
+
+.. literalinclude:: ../../examples/washing_machine.csv
+   :language: text
+   :caption: examples/washing_machine.csv — the 72 rows counted above
+
+The slice is one plain top, material by soil, every other field flat at 1000 g —
+a slice, not the input space: ten fields per garment and 32 garments leave no
+enumerable product. ``washing_machine.csv`` holds the 72 rows; ``gentle`` and
+``denim`` count zero because no plain top reaches them.
 
 Inference topology (Bayesian engine)
 ------------------------------------
 
-The Bayesian engine infers attribute by attribute in ``topology_order``; the
-12 attributes follow their upstream dependencies (a drying temperature is
-gated by the drying switch). Each attribute runs locate-cell → normalise →
-argmax → gate → mask.
+The shipped model declares twelve attributes and a ``topology_order`` of
+twelve, so inference walks a dependency chain. Drying is gated by the drying
+switch: where ``execution_plan.dry_enabled`` is 0 the KAT records
+``dry_temperature_c`` and ``dry_minutes`` as ``not_applicable``. Each attribute
+runs locate-cell → normalise → argmax → gate → mask.
+
+There is no prior figure on this page: ``domain-prior`` reads a mirrored pack,
+and there is no washing Bayesian pack to mirror. The model's first anchor, a
+clean cotton top at 3.5 kg, resolves to 20 °C, 800 rpm and 50 minutes.
 
 Output vocabulary
 -----------------
 
-The rule C API returns a status, program, settings, split reasons and prompts
-in ``xpert_washing_result_t``. It does not expose per-field ``origin`` or
-``certainty``. The generic C++ rule adapter currently writes one
-``recommendation_status`` field with that metadata. The washing Bayesian
-reference model produces 12 attributes; its C API returns JSON values.
+The C ABI returns one flat struct: a four-state ``status``, a ``program`` and
+its borrowed ``program_name``, temperature, spin, duration and rinse count, the
+``split_reasons`` bitset, and optional borrowed prompts. ``temperature_c`` is
+``-2`` when nothing was recommended and ``-1`` for ambient water, so neither
+sentinel is a temperature and only ``program`` separates "no recommendation"
+from "cold wash".
 
-.. list-table:: Rule C API output
-   :header-rows: 1
-
-   * - Field
-     - Type
-   * - ``status``
-     - 4 states
-   * - ``program`` / ``program_name``
-     - 8 programs
-   * - ``temperature_c`` / ``spin_rpm`` / ``wash_duration_min`` / ``rinse_count``
-     - numeric
-   * - ``split_reasons``
-     - bitset
-   * - ``retry_prompt`` / ``reload_prompt``
-     - optional messages
-
-.. list-table:: Bayesian-engine output (12 attributes)
-   :header-rows: 1
-
-   * - Attribute
-     - Note
-   * - ``execution_plan.prewash`` / ``soak_minutes`` / ``water_temperature_c`` / ``spin_rpm``
-     - prewash / soak / water temperature / spin speed
-   * - ``execution_plan.dry_enabled`` / ``dry_temperature_c`` / ``dry_minutes``
-     - drying switch / drying temperature / drying duration (gated: not drying → ``not_applicable``)
-   * - ``execution_plan.spin_minutes`` / ``wash_minutes`` / ``detergent_ml`` / ``softener_ml``
-     - spin / wash duration / detergent / softener dose
-   * - ``cleaning.cleaning_event``
-     - self-clean event
+The struct carries no ``origin`` and no ``certainty``; the C++ adapter writes
+one ``recommendation_status`` field, marked ``Deterministic``. The model's
+twelve attributes cover the execution plan (prewash, soak, water temperature,
+spin speed), the drying switch and its two gated values, spin and wash minutes,
+detergent and softener dose, and one cleaning event.
 
 Thresholds and constraint roles
 -------------------------------
@@ -179,43 +186,77 @@ Thresholds and constraint roles
    * - ``kDryWeightLimitG``
      - 9000 g
      - Safety
-     - total dry-weight gate (load safety, never learns)
+     - total dry weight; never learns
    * - ``kLoadTierLowG`` / ``kLoadTierHighG``
      - 3000 / 6000 g
      - Engineering
-     - load-tier boundaries (program selection)
+     - load tiers for program selection
+   * - ``soil_index_boundary``
+     - 30 / 70
+     - Preference
+     - the manifest marks it learnable; the rule pack cannot act on that
    * - per-program temperature/spin/duration
-     - see program catalogue
+     - catalogue
      - Engineering
-     - frozen parameters (F1)
+     - frozen parameters
 
 Learning demonstration
 ----------------------
 
-* **Rule engine** — no learning (``adapt`` is a no-op); deterministic output
-  never drifts.
-* **Bayesian engine** — explicit feedback can update model concentrations.
-  The caller must enforce which selections are permitted; the current
-  Bayesian feedback interface does not expose threshold-role enforcement.
+The rule pack cannot learn: ``RuleEngine::adapt`` is an empty body and the
+engine holds no state, so a repeated call returns the same program, minutes and
+spin whatever feedback it is handed. The transcript's last two decision lines
+are that statement as an experiment — ``same_input_1`` and ``same_input_2``
+differ in nothing.
 
-Deterministic vs adaptive (behaviour comparison)
-------------------------------------------------
+The adaptive half has a feedback path in the engine, but nothing here feeds this
+domain's model through it: the model is a KAT asset, and the KAT exercises
+inference, not learning. No program here can produce a prior/posterior pair.
 
-For unchanged input the rule engine returns the same result. In the illustrated
-simulation the Bayesian distribution changes with feedback. This example does
-not prove that independently defined rule and Bayesian models are equivalent.
+Behaviour comparison
+--------------------
 
-.. figure:: ../../images/OUT_xpert_sim_drift_coexistence.png
-   :alt: Both engines coexist: the rule engine anchors the baseline while the Bayesian engine adapts
+Every other page here puts two answers on one input side by side, because both
+engines are registered. Only one is here, so the comparison is a call against
+a second call, plus the registry line that explains the missing column:
 
-   The rule engine does not drift; the Bayesian engine drifts from the prior
-   toward the user's preference.
+.. literalinclude:: ../../examples/washing_machine.cxx
+   :language: cpp
+   :linenos:
+   :dedent: 4
+   :caption: examples/washing_machine.cxx — one input, two calls, and the registry
+   :start-after: // [compare]
+   :end-before: // [/compare]
 
-Stage-duration breakdown (F1 extra)
------------------------------------
+The two lines are identical because the cascade has no state: nothing lets this
+engine disagree with itself, and ``bayes=absent`` is printed, not assumed.
 
-The following are catalogue defaults. For daily and heavy loads, the actual
-spin speed and duration can be adjusted based on the input load.
+Provenance and assumptions
+--------------------------
+
+* **Rule engine** — a line-for-line port of ``washing_machine_expert``, the
+  frozen reference specification.
+* **Adaptive model** — the reference implementation's deployment artefact,
+  schema ``washing-model-v1``, twelve attributes, reproduced as a test vector
+  whose sha256 the KAT gate pins.
+
+Disclaimer and "may not say"
+----------------------------
+
+This library promises no real washing, sterilising, shrinkage, deformation or
+no-damage outcome; its limits are suggestions that a control layer must
+enforce.
+
+**May say** — the rule engine has zero divergence from its reference over the
+committed cases; the recommender is a Class A software item.
+**May not say** — "supports Class B", "meets IEC 60730", "AI-driven",
+"automatically learns user habits".
+
+Stage timing
+------------
+
+Main wash and spin are recomputed for daily and heavy loads: a 1 kg heavy
+cotton load prints 90 minutes where the catalogue lists 97.
 
 .. list-table:: 8-program catalogue defaults (temperature/spin/total + five stage minutes)
    :header-rows: 1
@@ -302,38 +343,18 @@ spin speed and duration can be adjusted based on the input load.
      - 5
      - 7
 
-Parity and evidence summary (F1 extra)
---------------------------------------
+Parity evidence
+---------------
 
 The rule engine matches the Python reference ``washing_machine_expert`` with
 zero divergence over the **5,000 committed sample cases**
-(``test_package/resources/parity_cases.sample.csv``). Those cases are a
-stratified selection rather than a prefix, so they reach **every program the
-engine can produce** — all eight, plus the non-recommendation statuses and all
-four status codes — including the denim branch, which a prefix never reached.
-The larger exhaustive sweep (61,172 / 91,745) was run locally against the
-reference implementation; its logs live under ``workspace/`` and are not
-shipped with this repository, so it is not claimed here. The Bayesian engine verifies "implementation = contract" via
-differential equivalence plus golden samples (12 attributes match value for
-value), but "contract = real world" is unproven (synthetic-data training).
+(``test_package/resources/parity_cases.sample.csv``). All eight programs and all
+four status codes appear, and the denim branch alone supplies 640 rows, so the
+sample is not a short prefix. The split reasons it exercises are soil, lint and
+soil-plus-temperature; a case whose only reason is visible contamination does
+not occur, and this page does not claim otherwise.
 
-Provenance and assumptions
---------------------------
-
-* **Rule engine** — a deterministic 1:1 port of ``washing_machine_expert``
-  (F1 frozen; core logic unchanged).
-* **Bayesian engine** — trained on synthetic data generated by
-  ``washing_machine_expert_bayesian`` ("washing_rec v1"), aligned field by
-  field with its model contract.
-
-Disclaimer and "may not say"
-----------------------------
-
-This library promises no real washing, sterilising, shrinkage, deformation, or
-no-damage outcome; temperature/weight limits are suggestions and must be
-enforced in a control layer.
-
-**May say** — the rule engine has zero divergence from its reference; the
-recommender is a Class A software item.
-**May not say** — "supports Class B", "meets IEC 60730", "AI-driven",
-"automatically learns user habits".
+A larger sweep run outside this repository is not evidence here: its logs are
+not shipped. On the adaptive half the evidence is the 78 KAT vectors, which pin
+implementation against contract attribute by attribute and say nothing about
+"contract = real world".
