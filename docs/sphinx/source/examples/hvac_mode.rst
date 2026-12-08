@@ -4,6 +4,19 @@ Air conditioner: an F2 example
 .. domain-banner:: hvac_mode_rule
    :title: Fidelity
 
+An occupant asks an air conditioner for a mode, not a temperature. The machine
+therefore has to decide whether the request is still worth honouring for the
+room it is actually standing in.
+
+The reader brings the requested mode and a comfort band rather than a
+thermometer reading. The decision is the mode that runs, plus a fan speed and,
+for cooling and heating, a setpoint. The ``has_setpoint`` flag exists because
+zero is a legal temperature and "no setpoint" cannot be encoded as a number.
+
+This page is the washing-machine loop with a different vocabulary and a
+different conservative answer: the fallback is fan with no setpoint at all,
+the one answer that cannot drive the room somewhere nobody asked for.
+
 Dual-engine coexistence
 -----------------------
 
@@ -34,6 +47,15 @@ Room temperature is relative comfort, not an absolute scale: the example reads a
 not a thermometer. The Bayesian pack declares one categorical target, ``mode``, over the
 four modes the rule engine can return.
 
+Two dimensions, five modes by four bands. The header a reader would open is
+``include/xpert/examples/hvac_mode.hpp``. Two things in this domain are called
+``mode``: the condition dimension has five values — ``cool``, ``heat``,
+``dry``, ``fan``, ``unknown`` — and the target attribute has four in a
+different order — ``fan``, ``cool``, ``heat``, ``dry``. It works, because
+observations are keyed by field name and distributions by attribute id, but a
+reader who assumes one list serves both will misread every number on this
+page.
+
 Derived facts and conditions
 ----------------------------
 
@@ -53,47 +75,71 @@ Either unknown value returns ``fan`` at low speed with **no setpoint at all**. T
 conservative choice for this domain: with no setpoint there is no control error and no
 way to drive the room to a temperature nobody requested.
 
+Twenty cases. The program walks ``input_case()`` from 0 to 19, counts the
+modes and names cases 0 and 19; the enumeration writes ``hvac_mode.csv``.
+Dimension 0 varies fastest, so case ``i`` is column ``i % 5`` and row
+``i / 5``.
+
+.. literalinclude:: ../../examples/hvac_mode.cxx
+   :language: cpp
+   :linenos:
+   :dedent: 4
+   :caption: examples/hvac_mode.cxx — the decision table
+   :start-after: // [rule]
+   :end-before: // [/rule]
+
+.. figure:: ../../images/OUT_hvac_mode_decision.png
+   :alt: the twenty HVAC cases, coloured by the mode the rule engine returns
+   :width: 900
+   :align: center
+
+   Every cell is one call to ``evaluate()``. Fourteen of the twenty return
+   ``fan``: the whole row where the room was not measured, the whole ``fan``
+   request column, the whole ``unknown`` request column, and the three
+   requests that would push the room past its band — ``cool`` in a cold room,
+   ``heat`` in a hot one, ``dry`` in a cold one. **It does not show a
+   setpoint, a fan speed or a confidence; the colour is the mode, and one
+   ``fan`` cell can differ from another in everything except the mode.**
+
+.. literalinclude:: ../../examples/hvac_mode.csv
+   :language: text
+   :caption: examples/hvac_mode.csv — the twenty rows behind the figure
+
 Inference topology (Bayesian engine)
 ------------------------------------
 
-``HvacBayesPack`` declares one attribute with no conditioning dimensions and a uniform
-prior, so every cell is empty and inference falls back to a uniform ``m0_alpha``;
-``argmax`` returns the first index. ``fan`` is listed first and
-``support.conservative_index: 0`` records that the ordering is deliberate.
+``Hvac_modeBayesPack`` declares two conditioning dimensions — mode and
+room-temperature band — and one categorical target, so the model holds twenty
+cells rather than one. The prior is uniform because no data was used: every
+cell starts at ``1.0`` and ``argmax`` therefore returns index 0. The schema
+lists ``fan`` first and declares ``support.conservative_index: 0`` beside that
+order, so the fallback is the conservative value rather than whichever value
+happened to be written down first.
 
 The bars below are that distribution, not an illustration of one:
 
 .. domain-prior:: hvac_mode_bayes
 
+The target order puts ``fan`` first, so a uniform prior's argmax agrees with
+the rule engine's fallback without anything having to reorder a list.
+``make_uniform_model()`` returns that model in memory.
+
+.. literalinclude:: ../../examples/hvac_mode.cxx
+   :language: cpp
+   :linenos:
+   :dedent: 4
+   :caption: examples/hvac_mode.cxx — the inference loop
+   :start-after: // [bayes]
+   :end-before: // [/bayes]
 
 Output vocabulary
 -----------------
 
-The rule engine returns a mode, a fan speed, a setpoint in degrees Celsius with an
-explicit ``has_setpoint`` flag, and a certainty. The flag exists because zero is a valid
-temperature, so "no setpoint" cannot be encoded as a number. The Bayesian engine returns
-the mode as JSON. No per-field ``origin`` is returned; unknown input is reported as
-``Fallback`` certainty.
-
-
-How to run it, in this build's own numbers:
-
-.. code-block:: python
-
-   import xpert_python as x
-
-   x.rule_shape("hvac_mode_rule")                      = [5, 4]
-   x.rule_decide("hvac_mode_rule", [0, 0])             = "cool"
-   x.rule_decide("hvac_mode_rule", [4, 3])             = "fan"
-
-   blob = x.bayes_uniform_model("hvac_mode_bayes")
-   open("/tmp/hvac_mode_rule.bin", "wb").write(blob)
-   model = x.BayesModel("/tmp/hvac_mode_rule.bin")
-   model.infer("{}")                           # no observation: frozen prior
-
-Indices are per dimension with dimension 0 varying fastest, the same convention the pack's
-own ``input_case()`` uses. An out-of-range index raises instead of being clamped, because a
-clamped index answers a different question than the one that was asked.
+The rule engine returns a mode, a fan speed, a setpoint with its
+``has_setpoint`` flag, and a certainty. The Bayesian engine returns the mode
+as JSON, keyed by the attribute id ``mode`` — not by the condition dimension
+of the same name — with ``values`` for the argmax and ``dists`` for the
+four-way distribution. Unknown input is reported as ``Fallback`` certainty.
 
 Thresholds and constraint roles
 -------------------------------
@@ -110,31 +156,66 @@ Thresholds and constraint roles
      - the interval the sources recommend; example constants, not a calibration
    * - unknown input returns fan with no setpoint
      - Safety
-     - never learnable: a preference cannot turn a missing measurement into a setpoint
+     - never learnable: a preference cannot turn a missing measurement into a
+       setpoint
    * - degrade to fan rather than over-condition
      - Safety
      - never learnable: a preference cannot be allowed to overrule it
 
+Failure modes
+~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 78
+
+   * - Mode
+     - What happens here
+   * - Unknown input
+     - either dimension at its last value returns the default ``HvacOut``:
+       ``fan``, low speed, ``has_setpoint`` false, ``Fallback``
+       (``hvac_mode.hpp:92`` and the struct at ``:62``). Cases 15 to 19 are
+       that answer.
+   * - Conflicting input
+     - ``cool`` on a room that is already cold. The cool branch sees
+       ``RoomTemp::Cold`` and degrades, so case ``0,2`` is ``fan``: the
+       measurement wins over the request.
+   * - Out-of-range input
+     - ``input_case(20)`` wraps to case 0 and answers ``cool``;
+       ``xpert_rule_decide`` returns ``XPERT_ERR_RANGE`` instead of wrapping.
+
 Learning demonstration
 ----------------------
 
-The rule pack does not learn. The Bayesian pack is a two-dimensional conditional model
-(mode x room temperature) with a uniform prior, so ``adapt()`` does move the cell the last
-observation picked while the empty-cell fallback stays frozen. Nothing here is calibrated:
-the prior is uniform and no training data was used, so what learning shows is that the loop
+The rule pack does not learn. The Bayesian pack is a two-dimensional
+conditional model (mode x room temperature) with a uniform prior, so
+``adapt()`` does move the cell the last observation picked while the
+empty-cell fallback stays frozen. Nothing here is calibrated: the prior is
+uniform and no training data was used, so what learning shows is that the loop
 is wired, not that a preference is worth following.
 
+``fan``, ``cool``, ``heat`` and ``dry`` start at ``0.2500`` apiece, in the
+pack's order and not the condition list's. A feedback selecting ``cool`` for a
+cooling request in a hot room lifts that cell to ``0.4000`` and leaves the
+other three at ``0.2000``. With no observation they are ``0.2500`` again, and
+the argmax is ``fan``: the model has learned what this occupant asks for and
+still answers fan for a room it cannot read.
+
+.. literalinclude:: ../../examples/hvac_mode.expected
+   :language: text
+   :caption: examples/hvac_mode.expected — this page's numbers
 
 Provenance and assumptions
 --------------------------
 
-The mode semantics and both temperature intervals come from two public installer and
-retailer guides, linked in the manifest with an access date. The fan-speed steps, the dry
-setpoint, and the degradation rules are assumptions and are marked as such.
+The mode semantics and both temperature intervals come from two public
+installer and retailer guides, linked in the manifest with an access date. The
+fan-speed steps, the dry setpoint, and the degradation rules are assumptions
+and are marked as such.
 
 Disclaimer and "may not say"
 ----------------------------
 
-This example does not establish comfort, energy savings, equipment lifetime, or compliance
-with IEC 60335-2-40. No certification, no efficiency claim, and no measured accuracy may be
-stated for it.
+This example does not establish comfort, energy savings, equipment lifetime,
+or compliance with IEC 60335-2-40. No certification, no efficiency claim, and
+no measured accuracy may be stated for it.

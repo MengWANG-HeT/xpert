@@ -1,0 +1,23 @@
+# xpert decision table v1
+# domain=maintenance
+# dims=condition:4,criticality:4
+# values=condition:critical|degraded|nominal|unknown
+# values=criticality:line_stopping|supporting|non_essential|unknown
+# labels=immediate|scheduled|monitor
+case,d0,d1,label
+0,0,0,immediate
+1,1,0,scheduled
+2,2,0,monitor
+3,3,0,immediate
+4,0,1,immediate
+5,1,1,scheduled
+6,2,1,monitor
+7,3,1,immediate
+8,0,2,scheduled
+9,1,2,monitor
+10,2,2,monitor
+11,3,2,immediate
+12,0,3,immediate
+13,1,3,immediate
+14,2,3,immediate
+15,3,3,immediate

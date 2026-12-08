@@ -1,0 +1,12 @@
+dryer_rule: 16 cases over 4 x 4
+  low          13
+  medium        1
+  high          2
+case 0 -> high
+case 15 -> low
+unknown-last: fabric=Fallback load_size=Fallback
+temperature    low         medium      high
+prior          0.3333      0.3333      0.3333      -> low
+apply_feedback -> 0
+post           0.2500      0.5000      0.2500      -> medium
+no observation 0.3333      0.3333      0.3333      -> low

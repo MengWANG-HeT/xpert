@@ -4,6 +4,19 @@ Maintenance decision: an F2 example
 .. domain-banner:: maintenance_rule
    :title: Fidelity
 
+Condition-based maintenance exists because two identical readings can demand
+different responses: the reading says how sick the machine is, and the
+machine's role says what being sick costs.
+
+The reader brings a monitoring result and the consequence of that machine
+stopping. The decision is one of three actions: immediate, scheduled, or
+monitor.
+
+This page is the washing-machine loop with a different vocabulary and a
+different conservative answer. Where the other eight domains fall back to the
+gentlest action, this one falls back to the most expensive one, because an
+unread machine is an unknown risk rather than a small one.
+
 Dual-engine coexistence
 -----------------------
 
@@ -27,13 +40,19 @@ Input vocabulary
      - critical, degraded, nominal
      - no condition monitoring result was available
    * - Criticality
-     - line stopping, supporting, non-essential
+     - line_stopping, supporting, non_essential
      - the consequence of this machine failing was not classified
 
 Criticality is a property of the machine, not of the reading: the same reading on two
 identical fans can call for different action, which is the point of the domain. The
 Bayesian pack declares one categorical target, ``action``, over the three actions the rule
 engine can return.
+
+Two dimensions, four conditions by four criticalities. The header a reader
+would open is ``include/xpert/examples/maintenance.hpp``; the ``Values``
+column below is the ``Condition`` and ``Criticality`` enumerators verbatim —
+``line_stopping`` and ``non_essential`` are identifiers, not prose, because
+the same strings become the figure's axis labels.
 
 Derived facts and conditions
 ----------------------------
@@ -59,45 +78,69 @@ Either unknown value returns ``immediate``. The conservative choice is to send s
 an unnecessary visit can be absorbed, while a machine that should have stopped and did not
 cannot.
 
+Sixteen cases. The program walks ``input_case()`` from 0 to 15, counts the
+actions and names cases 0 and 15; the enumeration writes ``maintenance.csv``.
+Dimension 0 varies fastest, so case ``i`` is column ``i % 4`` and row
+``i / 4``.
+
+.. literalinclude:: ../../examples/maintenance.cxx
+   :language: cpp
+   :linenos:
+   :dedent: 4
+   :caption: examples/maintenance.cxx — the decision table
+   :start-after: // [rule]
+   :end-before: // [/rule]
+
+.. figure:: ../../images/OUT_maintenance_decision.png
+   :alt: the sixteen maintenance cases, coloured by the action the rule engine returns
+   :width: 900
+   :align: center
+
+   Every cell is one call to ``evaluate()``. Nine of the sixteen return
+   ``immediate``: the seven cells where one of the two fields is ``unknown``,
+   plus the two where a critical machine is line-stopping or supporting. **It
+   does not show a cost, a downtime or a confidence; the colour is an action,
+   and two ``immediate`` cells are the same instruction for different
+   reasons.**
+
+.. literalinclude:: ../../examples/maintenance.csv
+   :language: text
+   :caption: examples/maintenance.csv — the sixteen rows behind the figure
+
 Inference topology (Bayesian engine)
 ------------------------------------
 
-``MaintenanceBayesPack`` declares one attribute with no conditioning dimensions and a
-uniform prior, so every cell is empty and inference falls back to a uniform ``m0_alpha``;
-``argmax`` returns the first index. ``immediate`` is listed first and
-``support.conservative_index: 0`` records that the ordering is deliberate.
+``MaintenanceBayesPack`` declares two conditioning dimensions — condition and
+criticality — and one categorical target, so the model holds sixteen cells
+rather than one. The prior is uniform because no data was used: every cell
+starts at ``1.0`` and ``argmax`` therefore returns index 0. The schema lists
+``immediate`` first and declares ``support.conservative_index: 0`` beside that
+order, so the fallback is the conservative value rather than whichever value
+happened to be written down first.
 
 The bars below are that distribution, not an illustration of one:
 
 .. domain-prior:: maintenance_bayes
 
+``make_uniform_model()`` returns that model in memory, so the transcript below
+runs against the pack itself rather than against a file.
+
+.. literalinclude:: ../../examples/maintenance.cxx
+   :language: cpp
+   :linenos:
+   :dedent: 4
+   :caption: examples/maintenance.cxx — the inference loop
+   :start-after: // [bayes]
+   :end-before: // [/bayes]
 
 Output vocabulary
 -----------------
 
-The rule engine returns an action and a certainty. The Bayesian engine returns the action
-as JSON. No per-field ``origin`` is returned; unknown input is reported as ``Fallback``
-certainty.
-
-
-How to run it, in this build's own numbers:
-
-.. code-block:: python
-
-   import xpert_python as x
-
-   x.rule_shape("maintenance_rule")                      = [4, 4]
-   x.rule_decide("maintenance_rule", [0, 0])             = "immediate"
-   x.rule_decide("maintenance_rule", [3, 3])             = "immediate"
-
-   blob = x.bayes_uniform_model("maintenance_bayes")
-   open("/tmp/maintenance_rule.bin", "wb").write(blob)
-   model = x.BayesModel("/tmp/maintenance_rule.bin")
-   model.infer("{}")                           # no observation: frozen prior
-
-Indices are per dimension with dimension 0 varying fastest, the same convention the pack's
-own ``input_case()`` uses. An out-of-range index raises instead of being clamped, because a
-clamped index answers a different question than the one that was asked.
+The rule engine returns an action and a certainty. The Bayesian engine returns
+the action as JSON, with ``values`` for the argmax and ``dists`` for the
+three-way distribution. No per-field ``origin`` is returned; unknown input is
+reported as ``Fallback`` certainty, and in this domain that label accompanies
+the expensive answer rather than a cautious one.
 
 Thresholds and constraint roles
 -------------------------------
@@ -111,38 +154,77 @@ Thresholds and constraint roles
      - Note
    * - a critical reading on a line-stopping machine
      - Safety
-     - never learnable: no preference may keep a failing essential machine running
+     - never learnable: no preference may keep a failing essential machine
+       running
    * - three condition bands
      - Engineering
-     - example bands, not a vibration or thermography threshold from any standard
+     - example bands, not a vibration or thermography threshold from any
+       standard
    * - unknown input returns immediate
      - Safety
-     - never learnable: a preference cannot turn a missing reading into "carry on"
+     - never learnable: a preference cannot turn a missing reading into "carry
+       on"
+
+Failure modes
+~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 78
+
+   * - Mode
+     - What happens here
+   * - Unknown input
+     - either dimension at its last value returns the default
+       ``MaintenanceOut``: ``immediate``, ``Fallback``
+       (``maintenance.hpp:84``). Cases 3, 7 and 11 to 15 are that answer.
+   * - Conflicting input
+     - a nominal machine whose failure would stop a line. The
+       ``Condition::Nominal`` return happens before criticality is read at all,
+       so case ``2,0`` is ``monitor``: the reading wins over the consequence,
+       and that ordering is the one thing on this page most likely to surprise
+       a reader.
+   * - Out-of-range input
+     - ``input_case(16)`` wraps to case 0 and answers ``immediate``;
+       ``xpert_rule_decide`` refuses the index with ``XPERT_ERR_RANGE``.
 
 Learning demonstration
 ----------------------
 
-The rule pack does not learn. The Bayesian pack is a two-dimensional conditional model
-(condition band x criticality) with a uniform prior, so ``adapt()`` does move the cell the
-last observation picked while the empty-cell fallback stays frozen. That split matters more
-here than elsewhere: a deployment whose *fallback* learned "we usually keep running" from
-past deferrals would learn exactly the wrong thing, so the fallback is the one part that is
-not allowed to move.
+The rule pack does not learn. The Bayesian pack is a two-dimensional
+conditional model (condition band x criticality) with a uniform prior, so
+``adapt()`` does move the cell the last observation picked while the
+empty-cell fallback stays frozen. That split matters more here than elsewhere:
+a deployment whose *fallback* learned "we usually keep running" from past
+deferrals would learn exactly the wrong thing, so the fallback is the one part
+that is not allowed to move.
 
+``immediate``, ``scheduled`` and ``monitor`` start at ``0.3333``. A feedback
+selecting ``scheduled`` for a degraded machine that only supports a line lifts
+that cell to ``0.5000`` and leaves the other two at ``0.2500``. With no
+observation the three are ``0.3333`` again, and the argmax is ``immediate``.
+The learned preference cannot reach the unread case, which is exactly what a
+maintenance policy needs: nobody's habit may downgrade a machine nobody has
+inspected.
+
+.. literalinclude:: ../../examples/maintenance.expected
+   :language: text
+   :caption: examples/maintenance.expected — this page's numbers
 
 Provenance and assumptions
 --------------------------
 
-The four-way maintenance taxonomy (reactive, preventive, predictive, reliability-centred)
-comes from the US DOE FEMP operations-and-maintenance guide, and the consequence-based
-choice of strategy — an identical fan supporting a restroom versus a smoke-purge system —
-comes from the NASA reliability-centred maintenance guide, both linked in the manifest with
-an access date. The three condition bands, the three criticality classes and the mapping
-between them are assumptions and are marked as such.
+The four-way maintenance taxonomy (reactive, preventive, predictive,
+reliability-centred) comes from the US DOE FEMP operations-and-maintenance
+guide, and the consequence-based choice of strategy — an identical fan
+supporting a restroom versus a smoke-purge system — comes from the NASA
+reliability-centred maintenance guide, both linked in the manifest with an
+access date. The three condition bands, the three criticality classes and the
+mapping between them are assumptions and are marked as such.
 
 Disclaimer and "may not say"
 ----------------------------
 
-This example does not establish equipment reliability, availability, failure probability,
-or compliance with ISO 13374-1 or IEC 60079-17. No certification, no failure-rate claim,
-and no measured accuracy may be stated for it.
+This example does not establish equipment reliability, availability, failure
+probability, or compliance with ISO 13374-1 or IEC 60079-17. No certification,
+no failure-rate claim, and no measured accuracy may be stated for it.

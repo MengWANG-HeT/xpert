@@ -1,0 +1,13 @@
+ev_charging_rule: 16 cases over 4 x 4
+  trickle       7
+  standard      2
+  fast          2
+  defer         5
+case 0 -> standard
+case 15 -> trickle
+unknown-last: soc=Fallback window=Fallback
+plan           trickle     standard    fast        defer
+prior          0.2500      0.2500      0.2500      0.2500      -> trickle
+apply_feedback -> 0
+post           0.2000      0.2000      0.4000      0.2000      -> fast
+no observation 0.2500      0.2500      0.2500      0.2500      -> trickle

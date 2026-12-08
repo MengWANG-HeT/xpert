@@ -1,0 +1,13 @@
+triage_rule: 16 cases over 4 x 4
+  immediate     8
+  high          3
+  normal        3
+  deferred      2
+case 0 -> immediate
+case 15 -> immediate
+unknown-last: impact=Fallback blocking=Fallback
+priority       immediate   high        normal      deferred
+prior          0.2500      0.2500      0.2500      0.2500      -> immediate
+apply_feedback -> 0
+post           0.4000      0.2000      0.2000      0.2000      -> immediate
+no observation 0.2500      0.2500      0.2500      0.2500      -> immediate

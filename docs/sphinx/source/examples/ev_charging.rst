@@ -4,6 +4,18 @@ EV charging: an F2 example
 .. domain-banner:: ev_charging_rule
    :title: Fidelity
 
+A charger is asked to answer two questions with one current: how much charge
+the pack already holds, and how long until the next trip. The wrong answer to
+either strands the driver or wears the pack.
+
+The reader brings the state of charge and the length of the parking window.
+The decision is a plan; the current and the target charge follow from the plan
+rather than from the request.
+
+This page is the washing-machine loop with a different vocabulary and a
+different conservative answer: trickling is not "do nothing much", it is the
+only step that can neither strand the driver nor stress the cells.
+
 Dual-engine coexistence
 -----------------------
 
@@ -34,6 +46,10 @@ Input vocabulary
 all, and it is answered differently from ``unknown`` on purpose. The Bayesian pack
 declares one categorical target, ``plan``, over the four plans the rule engine can return.
 
+Two dimensions, four charge bands by four windows. The header a reader would
+open is ``include/xpert/examples/ev_charging.hpp``; the ``Values`` column
+below is the ``Soc`` and ``Window`` enumerators verbatim.
+
 Derived facts and conditions
 ----------------------------
 
@@ -54,45 +70,71 @@ deferring could strand the driver, and fast charging could wear the pack. Trickl
 only step that can neither strand nor stress, which is why it is the fallback rather than
 the mildest label in a ranking.
 
+Sixteen cases. The program walks ``input_case()`` from 0 to 15, counts the
+plans and names cases 0 and 15; the enumeration is what writes
+``ev_charging.csv``. Dimension 0 varies fastest, so case ``i`` is column
+``i % 4``, row ``i / 4``. Note that ``unavailable`` is a fourth window value
+and not another spelling of ``unknown``: one says there is no opportunity, the
+other says nobody looked.
+
+.. literalinclude:: ../../examples/ev_charging.cxx
+   :language: cpp
+   :linenos:
+   :dedent: 4
+   :caption: examples/ev_charging.cxx — the decision table
+   :start-after: // [rule]
+   :end-before: // [/rule]
+
+.. figure:: ../../images/OUT_ev_charging_decision.png
+   :alt: the sixteen charging cases, coloured by the plan the rule engine returns
+   :width: 900
+   :align: center
+
+   Every cell is one call to ``evaluate()``. Seven of the sixteen return
+   ``trickle``, and they form the last window row plus the last charge column
+   — which is what a fallback looks like when the fallback is also a real plan
+   somebody might want. **It does not show a current, a target charge or a
+   probability; the grid is the decision table, not a risk map.**
+
+.. literalinclude:: ../../examples/ev_charging.csv
+   :language: text
+   :caption: examples/ev_charging.csv — the sixteen rows behind the figure
+
 Inference topology (Bayesian engine)
 ------------------------------------
 
-``EvChargingBayesPack`` declares one attribute with no conditioning dimensions and a
-uniform prior, so every cell is empty and inference falls back to a uniform ``m0_alpha``;
-``argmax`` returns the first index. ``trickle`` is listed first and
-``support.conservative_index: 0`` records that the ordering is deliberate.
+``Ev_chargingBayesPack`` declares two conditioning dimensions — state of
+charge and window — and one categorical target, so the model holds sixteen
+cells rather than one. The prior is uniform because no data was used: every
+cell starts at ``1.0`` and ``argmax`` therefore returns index 0. The schema
+lists ``trickle`` first and declares ``support.conservative_index: 0`` beside
+that order, so the fallback is the conservative value rather than whichever
+value happened to be written down first.
 
 The bars below are that distribution, not an illustration of one:
 
 .. domain-prior:: ev_charging_bayes
 
+``make_uniform_model()`` builds the model in memory; the ``/tmp`` export the
+old listing wrote is gone, and with it the case where the file name and the
+pack name disagreed.
+
+.. literalinclude:: ../../examples/ev_charging.cxx
+   :language: cpp
+   :linenos:
+   :dedent: 4
+   :caption: examples/ev_charging.cxx — the inference loop
+   :start-after: // [bayes]
+   :end-before: // [/bayes]
 
 Output vocabulary
 -----------------
 
-The rule engine returns a plan, a target state of charge, and a certainty. The Bayesian
-engine returns the plan as JSON. No per-field ``origin`` is returned; unknown input is
-reported as ``Fallback`` certainty.
-
-
-How to run it, in this build's own numbers:
-
-.. code-block:: python
-
-   import xpert_python as x
-
-   x.rule_shape("ev_charging_rule")                      = [4, 4]
-   x.rule_decide("ev_charging_rule", [0, 0])             = "standard"
-   x.rule_decide("ev_charging_rule", [3, 3])             = "trickle"
-
-   blob = x.bayes_uniform_model("ev_charging_bayes")
-   open("/tmp/ev_charging_rule.bin", "wb").write(blob)
-   model = x.BayesModel("/tmp/ev_charging_rule.bin")
-   model.infer("{}")                           # no observation: frozen prior
-
-Indices are per dimension with dimension 0 varying fastest, the same convention the pack's
-own ``input_case()`` uses. An out-of-range index raises instead of being clamped, because a
-clamped index answers a different question than the one that was asked.
+The rule engine returns a plan, a target state of charge and a certainty. The
+Bayesian engine returns the plan as JSON, with ``values`` for the argmax and
+``dists`` for the four-way distribution. No per-field ``origin`` is returned;
+unknown input is reported as ``Fallback`` certainty, and the figure's colour
+carries no probability.
 
 Thresholds and constraint roles
 -------------------------------
@@ -106,36 +148,71 @@ Thresholds and constraint roles
      - Note
    * - 80 % daily ceiling
      - Engineering
-     - the upper edge of the band the sources recommend keeping to on ordinary days
+     - the upper edge of the band the sources recommend keeping to on ordinary
+       days
    * - fast charging only under a short window
      - Engineering
-     - follows the cited finding that charging slows near full to protect the pack
+     - follows the cited finding that charging slows near full to protect the
+       pack
    * - unknown input returns trickle
      - Safety
-     - never learnable: a preference cannot turn a missing reading into a fast charge
+     - never learnable: a preference cannot turn a missing reading into a fast
+       charge
+
+Failure modes
+~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 78
+
+   * - Mode
+     - What happens here
+   * - Unknown input
+     - either dimension at its last value returns the default ``ChargeOut``:
+       ``trickle``, an 80 % target, ``Fallback`` (``ev_charging.hpp:88``).
+       Cases 12 to 15 are that answer.
+   * - Conflicting input
+     - a high state of charge says there is nothing to do, a short window says
+       charge hard. The ``Soc::High`` test precedes the ``Window::Short`` test,
+       so case ``2,1`` is ``defer``: the pack's state wins over the hurry.
+   * - Out-of-range input
+     - ``input_case(16)`` wraps to case 0 and answers ``standard``;
+       ``xpert_rule_decide`` refuses the index with ``XPERT_ERR_RANGE``.
 
 Learning demonstration
 ----------------------
 
-The rule pack does not learn. The Bayesian pack is a two-dimensional conditional model
-(state of charge x departure window) with a uniform prior, so ``adapt()`` does move the cell the
-last observation picked while the empty-cell fallback stays frozen. Nothing here is
-calibrated: the prior is uniform and no training data was used, so what learning shows is
-that the loop is wired, not that a charging preference is worth following.
+The rule pack does not learn. The Bayesian pack is a two-dimensional
+conditional model (state of charge x departure window) with a uniform prior,
+so ``adapt()`` does move the cell the last observation picked while the
+empty-cell fallback stays frozen. Nothing here is calibrated: the prior is
+uniform and no training data was used, so what learning shows is that the loop
+is wired, not that a charging preference is worth following.
 
+``trickle``, ``standard``, ``fast`` and ``defer`` start at ``0.2500``. A
+feedback selecting ``fast`` for a medium pack in a short window lifts that
+cell to ``0.4000`` and leaves the rest at ``0.2000``. With no observation the
+four are ``0.2500`` again. The frozen line is what stops the learning from
+being a hazard: a driver whose charge level could not be read still gets
+``trickle`` however often this household has chosen ``fast``.
+
+.. literalinclude:: ../../examples/ev_charging.expected
+   :language: text
+   :caption: examples/ev_charging.expected — this page's numbers
 
 Provenance and assumptions
 --------------------------
 
-The three charging levels, the "charging slows near full" finding and the 20–80 % daily
-band come from a US Department of Transportation page and a consumer charging guide, both
-linked in the manifest with an access date. The three charge bands, the three windows, the
-80 % ceiling and the choice of trickle as the fallback are assumptions and are marked as
-such.
+The three charging levels, the "charging slows near full" finding and the
+20–80 % daily band come from a US Department of Transportation page and a
+consumer charging guide, both linked in the manifest with an access date. The
+three charge bands, the three windows, the 80 % ceiling and the choice of
+trickle as the fallback are assumptions and are marked as such.
 
 Disclaimer and "may not say"
 ----------------------------
 
-This example does not establish battery life, range, charging time, or compliance with
-IEC 61851-1 or ISO 15118-1. No certification, no battery-degradation claim, and no measured
-accuracy may be stated for it.
+This example does not establish battery life, range, charging time, or
+compliance with IEC 61851-1 or ISO 15118-1. No certification, no
+battery-degradation claim, and no measured accuracy may be stated for it.

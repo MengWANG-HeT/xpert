@@ -3,12 +3,11 @@
 # This file is distributed under the same license as the xpert package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 16:27+0800\n"
+"POT-Creation-Date: 2026-12-08 14:32+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,19 +18,39 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/examples/irrigation.rst:2 7a2410e187994c59868ddc2ac4d70e96
+#: ../../source/examples/irrigation.rst:2 e925d090fef7490595bfc2f6c56ce97a
 msgid "Irrigation: an F2 example"
 msgstr "灌溉：一个 F2 示例"
 
-#: ../../source/examples/irrigation.rst:-1 b72119ed5bc0440b933cee1632811595
+#: ../../source/examples/irrigation.rst:-1 1779e2e547c04102994e9738f4685d0c
 msgid "Fidelity"
 msgstr "保真度"
 
-#: ../../source/examples/irrigation.rst:8 d7222bbb098e458195a407a4ccbb0c7e
+#: ../../source/examples/irrigation.rst:7 77830440477e4456bb1427e6de923fde
+msgid ""
+"An irrigation controller decides one thing — whether to open a valve, and"
+" for how long — from two readings that disagree more often than they "
+"agree: how dry the soil is, and whether it is about to rain."
+msgstr "灌溉控制器只决定一件事——要不要开阀、开多久——而依据是两个常常互相矛盾的读数：土壤有多干，以及是否快要下雨。"
+
+#: ../../source/examples/irrigation.rst:11 2a1ba4f51b314cbba9c3ef56162854b6
+msgid ""
+"The reader brings a probe reading and a forecast. The decision is a plan:"
+" skip, ten minutes, or twenty-five."
+msgstr "读者带来探头读数与预报。决策是一个方案：不浇、10 分钟或 25 分钟。"
+
+#: ../../source/examples/irrigation.rst:14 11d940f5d2d342d4b9c5779ba8c09492
+msgid ""
+"This page is the washing-machine loop with a different vocabulary and a "
+"different conservative answer: skip. Water that has been applied cannot "
+"be taken back, so the fallback is the one that spends nothing."
+msgstr "本页就是洗衣机那条闭环，换了一套词表，也换了一个保守答案：不浇。已经浇下去的水收不回来，所以回退选的是什么都不花的那一个。"
+
+#: ../../source/examples/irrigation.rst:19 9920afc9ea074df3a9cb167cb51788cd
 msgid "Dual-engine coexistence"
 msgstr "双引擎共存"
 
-#: ../../source/examples/irrigation.rst:12 bc7924b4401647e0809f77ac31fe23be
+#: ../../source/examples/irrigation.rst:23 2f1ca4c173c7472789680de7e8864063
 msgid ""
 "This example is **uncalibrated**. It shows how a soil-moisture irrigation"
 " domain is wired into both engines; it does not establish crop health, "
@@ -41,68 +60,79 @@ msgstr ""
 "本示例属于 :strong:`未标定` "
 "结构。它演示土壤湿度灌溉这一域如何同时接入两个引擎；它不为任何真实控制器确立作物健康、节水效果，也不确立对任何当地限水规定的符合性。"
 
-#: ../../source/examples/irrigation.rst:17 529260bc1fd94d8fb8a01830ab831939
+#: ../../source/examples/irrigation.rst:28 d18d196599444c5ab0b8b32fde4bc0d9
 msgid "Input vocabulary"
 msgstr "输入词表"
 
-#: ../../source/examples/irrigation.rst:23 3ea4b3c1aa6f4171833a5c312d235d4d
+#: ../../source/examples/irrigation.rst:34 f46cb6506d4b44bfb4d3988719f5b187
 msgid "Dimension"
 msgstr "维度"
 
-#: ../../source/examples/irrigation.rst:24 603a1aec34734a5d9f7ce8773adb3af2
+#: ../../source/examples/irrigation.rst:35 23272a6318744b9e9fba3774fa2dfb58
 msgid "Values"
 msgstr "取值"
 
-#: ../../source/examples/irrigation.rst:25 f6c1fa7e5368427e955e92ddb2f6000f
+#: ../../source/examples/irrigation.rst:36 c8dc0f25599a4d4ba6303a922e10dc43
 msgid "Unknown means"
 msgstr "Unknown 的含义"
 
-#: ../../source/examples/irrigation.rst:26 e84b2fc872e94e8e96aa2ba25162a454
+#: ../../source/examples/irrigation.rst:37 d5ea20af89db4541a20e56490735d726
 msgid "Soil moisture"
 msgstr "土壤湿度"
 
-#: ../../source/examples/irrigation.rst:27 6ef1b8593d544044938d2d16f49e7b65
+#: ../../source/examples/irrigation.rst:38 3bf8bdd5a059411e990a8041b1629194
 msgid "dry, adequate, wet"
 msgstr "干、适中、湿"
 
-#: ../../source/examples/irrigation.rst:28 23f343b20e654a6484c7eb4926dea6c4
+#: ../../source/examples/irrigation.rst:39 0dbb1047bc774e2081415c578b9521f3
 msgid "no probe reading was available"
 msgstr "没有任何探头读数"
 
-#: ../../source/examples/irrigation.rst:29 4e90d89fa13a4327883d107e360a82a3
+#: ../../source/examples/irrigation.rst:40 fb9352d5e6ce42c886d60988d7476433
 msgid "Weather"
 msgstr "天气"
 
-#: ../../source/examples/irrigation.rst:30 f55af1fbb840496e9cec2f54470db21d
+#: ../../source/examples/irrigation.rst:41 24995be4402e4c8dbf163423b8479b4d
 msgid "clear, cloudy, rain"
 msgstr "晴、阴、雨"
 
-#: ../../source/examples/irrigation.rst:31 39fd77fb81f449738d2b73a38f5c61ec
+#: ../../source/examples/irrigation.rst:42 b4b6b5ba16da4c10a2808e071d105e8f
 msgid "no forecast or rain sensor was available"
 msgstr "没有预报，也没有雨量传感器"
 
-#: ../../source/examples/irrigation.rst:33 1cc49d85b034480c879dccd1e88463c4
+#: ../../source/examples/irrigation.rst:44 cebac2060f8d42029a11277b6bd55a9e
 msgid ""
 "The Bayesian pack declares one categorical target, ``plan``, over the "
 "three plans the rule engine can return."
 msgstr "贝叶斯包声明一个有类别目标 ``plan``，覆盖规则引擎可能返回的三种方案。"
 
-#: ../../source/examples/irrigation.rst:37 acb24bb84b7c4c41b24b454b89cc7b75
+#: ../../source/examples/irrigation.rst:47 93f78f49b3b14b5aa5c1ca5839e77fb6
+msgid ""
+"Two dimensions, four soil states by four weather states. The header a "
+"reader would open is ``include/xpert/examples/irrigation.hpp``; the "
+"``Values`` column below is the ``Soil`` and ``Weather`` enumerators "
+"verbatim, and the same list becomes the figure's axis labels."
+msgstr ""
+"两个维度：4 种土壤状态 × 4 种天气状态。读者会打开的头文件是 "
+"``include/xpert/examples/irrigation.hpp``，下表的 ``Values`` 列逐字取自 ``Soil`` 与"
+" ``Weather`` 的枚举值，同一份列表也正是图的坐标轴刻度。"
+
+#: ../../source/examples/irrigation.rst:53 9b72780062d84f12a5e8ae1cb5016514
 msgid "Derived facts and conditions"
 msgstr "派生事实与条件"
 
-#: ../../source/examples/irrigation.rst:39 e61c0b3c17d844f8a6cac9c4fc0be849
+#: ../../source/examples/irrigation.rst:55 f61944b875f94dea9f9134cdd4c42ec3
 msgid ""
 "No derived facts. The duration is a function of the plan, so the plan is "
 "the only thing the decision produces; the page shows the minutes as well "
 "because a reader needs them."
 msgstr "没有派生事实。时长是方案的函数，所以决策真正产出的只有方案；页面同时给出分钟数，因为读者需要它。"
 
-#: ../../source/examples/irrigation.rst:43 3b5cfe8c3f964c3993538dae819fb38c
+#: ../../source/examples/irrigation.rst:59 e37ae1c9030e4ba39d6b0c21079c4dc0
 msgid "Decision cascade (rule engine)"
 msgstr "决策级联（规则引擎）"
 
-#: ../../source/examples/irrigation.rst:45 99b60a12b44a49719ebfb7b69121bc7b
+#: ../../source/examples/irrigation.rst:61 d8dda2676f1648cfb1a031ddf413ae52
 msgid ""
 "Four soil values by four weather values is 16 cases, and the conformance "
 "suite asserts the declared product equals the declared case count. "
@@ -113,119 +143,209 @@ msgstr ""
 "四种土壤湿度 × 四种天气是 16 个用例，一致性套件会断言声明的乘积等于声明的用例数。``adequate``、``wet`` 与 "
 "``rain`` 都返回 ``skip``：土壤不需要水，或者天马上要供水。干燥土壤在晴天给 25 分钟，仅是阴天时给 10 分钟。"
 
-#: ../../source/examples/irrigation.rst:50 ab75f8d5017449bd9066fedc17c36d4c
+#: ../../source/examples/irrigation.rst:66 85cab1644a374f76b90e63a2bd1c4570
 msgid ""
 "Either unknown value returns ``skip``. Water applied is water that cannot"
 " be taken back, while a missed cycle can be run tomorrow, so the "
 "conservative choice is not to irrigate."
 msgstr "任一维为 Unknown 都返回 ``skip``。浇下去的水收不回来，而漏掉的一次明天可以补，所以保守选择是不灌溉。"
 
-#: ../../source/examples/irrigation.rst:54 b710d9eb4c1e4afcbcf0d56785cacfb2
+#: ../../source/examples/irrigation.rst:69 1c06b8fd58da4d55958f964313b2e9ac
+msgid ""
+"Sixteen cases. The program walks ``input_case()`` from 0 to 15, counts "
+"the plans and names cases 0 and 15; that enumeration writes "
+"``irrigation.csv``. Dimension 0 varies fastest, so case ``i`` is column "
+"``i % 4`` and row ``i / 4``."
+msgstr ""
+"16 个用例小到可以全部打印。下面的程序从 0 到 15 走一遍 ``input_case()``，统计返回的方案并点名两个用例；同一遍枚举写出了"
+" ``irrigation.csv``，也正是图所绘制的内容。第 0 维变化最快，所以第 ``i`` 例在第 ``i % 4`` 列、第 ``i "
+"/ 4`` 行——这也是 ``xpert_rule_decide`` 采用的约定，正是 CSV 可以只写 ``d0`` 与 ``d1`` "
+"而不写用例号的原因。"
+
+#: ../../source/examples/irrigation.rst:74 742090b30eef40428f5fa0c1ed912c91
+msgid "examples/irrigation.cxx — the decision table"
+msgstr "examples/irrigation.cxx —— 决策表"
+
+#: ../../source/examples/irrigation.rst:87 c906d702595d4bfb909a19a9f7b281e2
+msgid "the sixteen irrigation cases, coloured by the plan the rule engine returns"
+msgstr "16 个灌溉用例，按规则引擎返回的方案着色"
+
+#: ../../source/examples/irrigation.rst:87 802b766d159f4f7485564dc255e0f441
+msgid ""
+"Every cell is one call to ``evaluate()``. Fourteen of the sixteen return "
+"``skip``, and they form a contiguous block rather than a border, which is"
+" the honest picture of a rule that needs two specific conditions before "
+"it waters at all. **It does not show soil moisture, a water saving or a "
+"probability; one ``skip`` cell and another are the same instruction.**"
+msgstr ""
+"每一格都是一次 ``evaluate()`` 调用。16 例中有 14 例返回 "
+"``skip``，而且它们连成一片而不是一道边，这正是要同时满足两个具体条件才浇水的规则应有的样子。**它不显示土壤含水率、节水比例或概率；两个 "
+"``skip`` 格是同一条指令。**"
+
+#: ../../source/examples/irrigation.rst:93 a515af870add4137aa862752661d1577
+msgid "examples/irrigation.csv — the sixteen rows behind the figure"
+msgstr "examples/irrigation.csv —— 图背后的 16 行"
+
+#: ../../source/examples/irrigation.rst:98 b54faa9517d549a39947982a69a303c5
 msgid "Inference topology (Bayesian engine)"
 msgstr "推理拓扑（贝叶斯引擎）"
 
-#: ../../source/examples/irrigation.rst:56 dec4e4475b4c474aabf667a42ddb0697
+#: ../../source/examples/irrigation.rst:100 40af7a041a9f48f3a55368875dd13a45
 msgid ""
-"``IrrigationBayesPack`` declares one attribute with no conditioning "
-"dimensions and a uniform prior, so every cell is empty and inference "
-"falls back to a uniform ``m0_alpha``; ``argmax`` returns the first index."
-" ``skip`` is listed first and ``support.conservative_index: 0`` records "
-"that the ordering is deliberate."
+"``IrrigationBayesPack`` declares two conditioning dimensions — soil and "
+"weather — and one categorical target, so the model holds sixteen cells "
+"rather than one. The prior is uniform because no data was used: every "
+"cell starts at ``1.0`` and ``argmax`` therefore returns index 0. The "
+"schema lists ``skip`` first and declares ``support.conservative_index: "
+"0`` beside that order, so the fallback is the conservative value rather "
+"than whichever value happened to be written down first."
 msgstr ""
-"``IrrigationBayesPack`` 声明一个没有条件维度的属性并配均匀先验，因此每个 cell 都是空的，推理回退到均匀的 "
-"``m0_alpha``；``argmax`` 返回第一个索引。``skip`` "
-"排在首位，``support.conservative_index: 0`` 记录了这个顺序是刻意的。"
+"``IrrigationBayesPack`` 声明两个条件维度——土壤与天气——和一个分类目标，所以模型有 16 个 cell "
+"而不是一个。先验均匀，因为没有用过数据：每个 cell 都从 ``1.0`` 起算，``argmax`` 因此返回下标 0。schema 把 "
+"``skip`` 列在首位，并在同一顺序旁声明 ``support.conservative_index: "
+"0``，于是回退取的是保守值，而不是碰巧先写下的那个值。"
 
-#: ../../source/examples/irrigation.rst:61 54c244dc60e44c7d9a5150d024467f0e
+#: ../../source/examples/irrigation.rst:108 fd3c7b9e2f204566943dd43f02d46288
 msgid "The bars below are that distribution, not an illustration of one:"
 msgstr "下面的柱状图就是那个分布，不是对某个分布的示意图："
 
-#: ../../source/examples/irrigation.rst:67 ff9d8f4c4ab64571ace49d17ae1650d4
+#: ../../source/examples/irrigation.rst:112 3d300e15cf2f46a9a4d285887453d333
+msgid ""
+"``make_uniform_model()`` returns that model by value, so the transcript "
+"below runs against the pack and not against a copy of it on disk."
+msgstr "``make_uniform_model()`` 按值返回那个模型，所以下面的记录跑的是包本身，而不是磁盘上的一份副本。"
+
+#: ../../source/examples/irrigation.rst:115 f82662a83b8e441e814a7764d28d1dc0
+msgid "examples/irrigation.cxx — the inference loop"
+msgstr "examples/irrigation.cxx —— 推理闭环"
+
+#: ../../source/examples/irrigation.rst:124 0344aa9a32704aff9475d4113341a696
 msgid "Output vocabulary"
 msgstr "输出词表"
 
-#: ../../source/examples/irrigation.rst:69 0f20bf18dbc84569af0d472d94bc28dd
+#: ../../source/examples/irrigation.rst:126 8a23d75dfc6f4eac999aed9869c9d016
 msgid ""
-"The rule engine returns a plan, a duration in minutes, and a certainty. "
-"The Bayesian engine returns the plan as JSON. No per-field ``origin`` is "
-"returned; unknown input is reported as ``Fallback`` certainty."
+"The rule engine returns a plan, a duration in minutes and a certainty. "
+"The Bayesian engine returns the plan as JSON, with ``values`` for the "
+"argmax and ``dists`` for the three-way distribution. No per-field "
+"``origin`` is returned; unknown input is reported as ``Fallback`` "
+"certainty, which in this domain happens to be the same label as the "
+"answer."
 msgstr ""
-"规则引擎返回方案、以分钟计的时长和一个确定性。贝叶斯引擎以 JSON 返回方案。这里不返回逐字段的 ``origin``；未知输入以 "
-"``Fallback`` 确定性上报。"
+"规则引擎返回方案、以分钟计的时长，以及置信度。贝叶斯引擎把同一目标以 JSON 分三部分返回：``values`` （每个属性的 "
+"argmax）、``options`` （还有哪些可选）与 ``dists`` （上面的图所画的完整分布）。不返回逐字段 "
+"``origin``；未知输入由 ``Fallback`` 置信度表达，而图的颜色是标签，不是置信水平。"
 
-#: ../../source/examples/irrigation.rst:74 149682088d4a4b86aab3771e04983938
-msgid "How to run it, in this build's own numbers:"
-msgstr "在本次构建自己的数字下如何跑："
-
-
-#: ../../source/examples/irrigation.rst:89 ad2d808380134e2eaf7c386b71677fa1
-msgid ""
-"Indices are per dimension with dimension 0 varying fastest, the same "
-"convention the pack's own ``input_case()`` uses. An out-of-range index "
-"raises instead of being clamped, because a clamped index answers a "
-"different question than the one that was asked."
-msgstr "下标按维度给出，维度 0 变化最快，与包自己的 ``input_case()`` 使用同一约定。越界的下标会抛错而不是被截断，因为被截断的下标回答的是另一个问题。"
-
-
-#: ../../source/examples/irrigation.rst:94 1fc2ef0c8ace43eaaf2aad57e1a7a535
+#: ../../source/examples/irrigation.rst:133 92ddd8529bca4851a2fdcd31b6ecf3dd
 msgid "Thresholds and constraint roles"
 msgstr "阈值与约束角色"
 
-#: ../../source/examples/irrigation.rst:100 da1e961b63864ac59f6519fdb35cf3d1
+#: ../../source/examples/irrigation.rst:139 6c5a5c363b7e44a2aa37980826be85bf
 msgid "Threshold"
 msgstr "阈值"
 
-#: ../../source/examples/irrigation.rst:101 3019a883711b4c05a4f7670f12eeed1f
+#: ../../source/examples/irrigation.rst:140 01adcaf309c64d70ad5ab60185c70b53
 msgid "Role"
 msgstr "角色"
 
-#: ../../source/examples/irrigation.rst:102 4bcb35579a2b47e6a368bc9bebfaf926
+#: ../../source/examples/irrigation.rst:141 fb4145193d29448db76ff1e3ca60b03c
 msgid "Note"
 msgstr "说明"
 
-#: ../../source/examples/irrigation.rst:103 be892787419848eda94d1f939189bfec
+#: ../../source/examples/irrigation.rst:142 ddde159a4bb24ee39f240ce8426fef8a
 msgid "skip when the soil is adequate or wet, or when it rains"
 msgstr "土壤适中或湿、或下雨时不灌溉"
 
-#: ../../source/examples/irrigation.rst:104
-#: ../../source/examples/irrigation.rst:110 bcece39ec3564bed9de553513136f2cb
-#: ec7fa1f2346e4c7f9fbcf7245a02a32d
+#: ../../source/examples/irrigation.rst:143
+#: ../../source/examples/irrigation.rst:150 5c013bde3a8e4044b448252ad79e3a3b
+#: 869c7fdd089646bfa02695f95a00de52
 msgid "Safety"
 msgstr "安全"
 
-#: ../../source/examples/irrigation.rst:105 0e0cd853793c433099f8248a03418e2d
+#: ../../source/examples/irrigation.rst:144 6ff97ec864ce442eb9e7b042dcafa574
 msgid ""
 "never learnable: a preference cannot be allowed to water soil that is "
 "already wet"
 msgstr "永不可学习：不允许偏好去浇已经湿了的土"
 
-#: ../../source/examples/irrigation.rst:106 269b64be017042caac2f326de9fe692f
+#: ../../source/examples/irrigation.rst:146 31d0836b2b65428c97ffebb9574f5659
 msgid "10 / 25 minutes"
 msgstr "10 / 25 分钟"
 
-#: ../../source/examples/irrigation.rst:107 0a640e40c21f46da8da2720aab77a86a
+#: ../../source/examples/irrigation.rst:147 c5c7d85f3fad40098f4a2adf6306ffe1
 msgid "Engineering"
 msgstr "工程"
 
-#: ../../source/examples/irrigation.rst:108 b8d2438f678a4b908b619c38e4aa2fc2
+#: ../../source/examples/irrigation.rst:148 1170e232d89a4781835f807d1b9047b8
 msgid "example durations, not the output of a crop or evapotranspiration model"
 msgstr "示例时长，不是作物模型或蒸散模型的输出"
 
-#: ../../source/examples/irrigation.rst:109 d768e2c7a05e4e46946bddf0160e5bfb
+#: ../../source/examples/irrigation.rst:149 9a2382f4dcd44906ab64403714d0c270
 msgid "skip as the unknown fallback"
 msgstr "未知输入回退不灌溉"
 
-#: ../../source/examples/irrigation.rst:111 8b41586e093a4f84a65509cec3c6a7c8
+#: ../../source/examples/irrigation.rst:151 3467a2f1fec24d14bc340e2237aad9bd
 msgid ""
 "never learnable: a preference cannot turn a missing probe reading into "
 "watering"
 msgstr "永不可学习：偏好不能把缺失的探头读数变成浇水"
 
-#: ../../source/examples/irrigation.rst:114 0e93289aceca4bce8953d3f7b174ae68
+#: ../../source/examples/irrigation.rst:155 ce56b97558e64ae1936badd0b213360b
+msgid "Failure modes"
+msgstr "失效模式"
+
+#: ../../source/examples/irrigation.rst:161 8cb72d9dec114e819fc7bb6faddc3e1b
+msgid "Mode"
+msgstr "情形"
+
+#: ../../source/examples/irrigation.rst:162 19b8e2cfaef44d5eb94eac427511a0f1
+msgid "What happens here"
+msgstr "本域的结果"
+
+#: ../../source/examples/irrigation.rst:163 d5e0d3218da247f7a9188b10c4f2b773
+msgid "Unknown input"
+msgstr "未知输入"
+
+#: ../../source/examples/irrigation.rst:164 81865842db1f4e599344eeb61616acee
+msgid ""
+"either dimension at its last value returns the default ``IrrigationOut``:"
+" ``skip``, ``Fallback`` (``irrigation.hpp:87``). Cases 12 to 15 are that "
+"answer."
+msgstr ""
+"任一维取到最后一个值即返回默认的 ``IrrigationOut``：``skip``、``Fallback`` "
+"（``irrigation.hpp:87``）。第 12 至 15 例都是这个答案。"
+
+#: ../../source/examples/irrigation.rst:167 2a01f2bbb70a48f685d6417138f06e8c
+msgid "Conflicting input"
+msgstr "冲突输入"
+
+#: ../../source/examples/irrigation.rst:168 2e989d94993a4c84b46f976c0702be7b
+msgid ""
+"dry soil wants water while rain says it is coming. The ``Rain || Wet || "
+"Adequate`` test runs before the dry branch, so case ``0,2`` is ``skip``: "
+"the sky wins over the probe."
+msgstr ""
+"干土想浇水，而雨说它要来。``Rain || Wet || Adequate`` 的判断先于干旱分支，所以 ``0,2`` 例是 "
+"``skip``：天胜过了探头。"
+
+#: ../../source/examples/irrigation.rst:171 abc24c5fc5aa45138e14b09ef720098f
+msgid "Out-of-range input"
+msgstr "越界输入"
+
+#: ../../source/examples/irrigation.rst:172 8861df89d49b47b09e18364fac4bd2f7
+msgid ""
+"``input_case(16)`` wraps to case 0 and answers ``long`` — the one place "
+"in this domain where wrapping is not conservative, and the reason "
+"``xpert_rule_decide`` refuses the index with ``XPERT_ERR_RANGE`` instead."
+msgstr ""
+"``input_case(16)`` 绕回第 0 例，答 ``long``——这是本域唯一一处绕回并不保守的地方，也正是 "
+"``xpert_rule_decide`` 以 ``XPERT_ERR_RANGE`` 拒绝该下标的原因。"
+
+#: ../../source/examples/irrigation.rst:178 fc1a9b6d14134db7bc2d05968fce22c9
 msgid "Learning demonstration"
 msgstr "学习演示"
 
-#: ../../source/examples/irrigation.rst:116 ccccc9635136419f90098bb471ce75e5
+#: ../../source/examples/irrigation.rst:180 9470a4459098499fb27f15662f1b11ba
 msgid ""
 "The rule pack does not learn. The Bayesian pack is a two-dimensional "
 "conditional model (soil band x weather) with a uniform prior, so "
@@ -234,15 +354,31 @@ msgid ""
 "getting the conservative schedule rather than the one the season has been"
 " nudging towards."
 msgstr ""
-"规则包不学习。贝叶斯包是二维条件模型（土壤档 × 天气）配均匀先验，所以 ``adapt()`` 确实会移动上一次观测"
-"所选中那一格，而空 cell 回退保持冻结——读不出来的土壤探头会继续拿到保守灌溉计划，而不是这一季一直在把"
-"它往前推的那一档。"
+"规则包不学习。贝叶斯包是二维条件模型（土壤档 × 天气）配均匀先验，所以 ``adapt()`` 确实会移动上一次观测所选中那一格，而空 cell"
+" 回退保持冻结——读不出来的土壤探头会继续拿到保守灌溉计划，而不是这一季一直在把它往前推的那一档。"
 
-#: ../../source/examples/irrigation.rst:124 e4759bf2ca1c4e5a8e12aa1d49af58c4
+#: ../../source/examples/irrigation.rst:186 8931ae9fe04f46e68a84aa478e23f5a8
+msgid ""
+"``skip``, ``medium`` and ``long`` start at ``0.3333``. A feedback "
+"selecting ``long`` for dry soil under a clear sky lifts that cell to "
+"``0.5000`` and leaves the other two at ``0.2500``. With no observation "
+"the three are ``0.3333`` again. Here the frozen line is a safety property"
+" rather than a nicety: a probe that fails on the day it rains must not "
+"carry yesterday's learned enthusiasm for watering."
+msgstr ""
+"``skip``、``medium``、``long`` 各自从 ``0.3333`` 起步。一条为晴天下干土选择 ``long`` "
+"的反馈把那一格抬到 ``0.5000``，另外两个留在 ``0.2500``。没有观测时三者又回到 "
+"``0.3333``。这里的冻结行是安全属性而不是讲究：在下雨那天失灵的探头，不能带着昨天学来的浇水热情。"
+
+#: ../../source/examples/irrigation.rst:193 011b1d2a4410456f8b91497ac089f69f
+msgid "examples/irrigation.expected — this page's numbers"
+msgstr "examples/irrigation.expected —— 本页的数字"
+
+#: ../../source/examples/irrigation.rst:198 75d91f69c88a463983147e18ad258a9b
 msgid "Provenance and assumptions"
 msgstr "溯源与假设"
 
-#: ../../source/examples/irrigation.rst:126 8ebe7e46d6ac443fa88fc82ca10c4c27
+#: ../../source/examples/irrigation.rst:200 231fd1313c254f13bc04266a4498c7fb
 msgid ""
 "The \"cancel a scheduled cycle when the moisture threshold is met\" "
 "behaviour and the \"skip or postpone when the soil is wet enough\" "
@@ -253,11 +389,11 @@ msgstr ""
 "“达到湿度阈值时取消已排定的灌溉周期”这一行为与“土壤足够湿时跳过或推迟”这一能力取自两份政府公开来源，已在 manifest "
 "中带访问日期链接。两个时长与湿度档位属于假设，并已如此标注。"
 
-#: ../../source/examples/irrigation.rst:132 0b02d43ab1c945a8a947bc3b344c4ed0
+#: ../../source/examples/irrigation.rst:206 dea6de963a3548cc8dd7dccc074993cb
 msgid "Disclaimer and \"may not say\""
 msgstr "免责声明与“不可宣称”"
 
-#: ../../source/examples/irrigation.rst:134 3fa6fb7d0828404ea9850970adfb39c1
+#: ../../source/examples/irrigation.rst:208 a08d457a29d54affbc3e52b556b73532
 msgid ""
 "This example does not establish crop yield, plant health, water savings, "
 "or compliance with any watering restriction. No certification, no water-"
@@ -271,4 +407,43 @@ msgstr "本示例不确立作物产量、植物健康、节水效果，也不确
 #~ " the page says so rather than "
 #~ "implying adaptation."
 #~ msgstr "两个包都不学习。均匀先验意味着在本示例中没有任何反馈能改变灌溉的答案，页面如实说明这一点，而不是暗示存在自适应。"
+
+#~ msgid ""
+#~ "``IrrigationBayesPack`` declares one attribute "
+#~ "with no conditioning dimensions and a"
+#~ " uniform prior, so every cell is "
+#~ "empty and inference falls back to "
+#~ "a uniform ``m0_alpha``; ``argmax`` returns "
+#~ "the first index. ``skip`` is listed "
+#~ "first and ``support.conservative_index: 0`` "
+#~ "records that the ordering is deliberate."
+#~ msgstr ""
+#~ "``IrrigationBayesPack`` 声明一个没有条件维度的属性并配均匀先验，因此每个 cell "
+#~ "都是空的，推理回退到均匀的 ``m0_alpha``；``argmax`` 返回第一个索引。``skip`` "
+#~ "排在首位，``support.conservative_index: 0`` 记录了这个顺序是刻意的。"
+
+#~ msgid "How to run it, in this build's own numbers:"
+#~ msgstr "在本次构建自己的数字下如何跑："
+
+#~ msgid ""
+#~ "Indices are per dimension with dimension"
+#~ " 0 varying fastest, the same "
+#~ "convention the pack's own ``input_case()`` "
+#~ "uses. An out-of-range index raises"
+#~ " instead of being clamped, because a"
+#~ " clamped index answers a different "
+#~ "question than the one that was "
+#~ "asked."
+#~ msgstr ""
+#~ "下标按维度给出，维度 0 变化最快，与包自己的 ``input_case()`` "
+#~ "使用同一约定。越界的下标会抛错而不是被截断，因为被截断的下标回答的是另一个问题。"
+
+#~ msgid "towards."
+#~ msgstr ""
+
+#~ msgid "bands are assumptions and are marked as such."
+#~ msgstr ""
+
+#~ msgid "accuracy may be stated for it."
+#~ msgstr ""
 

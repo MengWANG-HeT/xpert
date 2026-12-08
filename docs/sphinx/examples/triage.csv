@@ -1,0 +1,23 @@
+# xpert decision table v1
+# domain=triage
+# dims=impact:4,blocking:4
+# values=impact:widespread|department|single|unknown
+# values=blocking:blocked|degraded|cosmetic|unknown
+# labels=immediate|high|normal|deferred
+case,d0,d1,label
+0,0,0,immediate
+1,1,0,high
+2,2,0,high
+3,3,0,immediate
+4,0,1,high
+5,1,1,normal
+6,2,1,normal
+7,3,1,immediate
+8,0,2,normal
+9,1,2,deferred
+10,2,2,deferred
+11,3,2,immediate
+12,0,3,immediate
+13,1,3,immediate
+14,2,3,immediate
+15,3,3,immediate

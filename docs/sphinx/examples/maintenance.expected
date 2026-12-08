@@ -1,0 +1,12 @@
+maintenance_rule: 16 cases over 4 x 4
+  immediate     9
+  scheduled     3
+  monitor       4
+case 0 -> immediate
+case 15 -> immediate
+unknown-last: condition=Fallback criticality=Fallback
+action         immediate   scheduled   monitor
+prior          0.3333      0.3333      0.3333      -> immediate
+apply_feedback -> 0
+post           0.2500      0.5000      0.2500      -> scheduled
+no observation 0.3333      0.3333      0.3333      -> immediate

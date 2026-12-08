@@ -1,0 +1,47 @@
+{
+  "_comment": [
+    "Pins for docs/images/OUT_<domain>_decision.png. X6 in docsexamples_gate.py",
+    "recomputes both hashes and reds when either moved, so a figure that no",
+    "longer matches its data cannot be committed quietly. Written by",
+    "make_figures.py, which is a manual step -- see that file's docstring."
+  ],
+  "matplotlib": "3.11.2",
+  "figures": {
+    "dishwasher": {
+      "csv_sha256": "d4f401fa42ac7fcf63bb4c0125bf822d38247672fb92427a496a58cf16a92102",
+      "png_sha256": "02cdab83e83eb46ea5ca2b98f427e5a649b57db33c3ff0389f9c2737a29bd9fe"
+    },
+    "dryer": {
+      "csv_sha256": "d03386934f6a9195c373ff82b9c6e06f9789975387f5093e674448676023da9d",
+      "png_sha256": "5e08e9e038454dbae9ba727eae99c47d8068a38b8f1a6b33d0b2eb4793c25181"
+    },
+    "ev_charging": {
+      "csv_sha256": "50c4f05752403bf4c5f3dc437fbf77c54ba27e65fbcc2c38812ee244699dec51",
+      "png_sha256": "b483bbb250e9d8075a70d2196aaa2aebe8bd5a64248871b666a4872c668b3429"
+    },
+    "hvac_mode": {
+      "csv_sha256": "483e6d3b7b68a4aa5f8b82f8dea39203e8b8a91b92499acaca42a5c86a852562",
+      "png_sha256": "506a309e163f414ca321509aab7219f5f0395a29d9af1633a9667d4b33abc74f"
+    },
+    "irrigation": {
+      "csv_sha256": "10b411b928f398c97311eb195013dccf0a157d1ca52fc7bfb480c7c55c18bc67",
+      "png_sha256": "4dba8812bc6a0ac04c377ef7216c9cb6f005a6e457dd27aff721332fb0199863"
+    },
+    "maintenance": {
+      "csv_sha256": "20b4c9b0c8ab0213830fcd23f2feaccdb0a112c71c0cfed9027b6515813a4f1d",
+      "png_sha256": "b3e150526bdfe3e3726194856434c9b8650acf84f839c044585ad95f933a94fa"
+    },
+    "refrigerator": {
+      "csv_sha256": "59b115685e3f3cfce5b49b03da47ff56b3a68afb6c85c129c18d2f648c05cf34",
+      "png_sha256": "64b0788c9c822d240b9514622e3cd91a30973825dc71d168676d9ab7aea8f85e"
+    },
+    "triage": {
+      "csv_sha256": "276230e3079d1997314e5df4e4974bed633975894ea76a4285d0675a9005c837",
+      "png_sha256": "ee54d361a36aac8d3c9742d0924d0a423224d315cd7bcfffd275fe8d3b4433a0"
+    },
+    "water_heater": {
+      "csv_sha256": "97b3cfa22c751c17b2a6312e328fcf7d9bb8c27ba63718552aa39a500e5b5ddf",
+      "png_sha256": "da30e278735acd93328d3e5be4e74ccbe2754aba9fd72c0c989f95af50d10311"
+    }
+  }
+}

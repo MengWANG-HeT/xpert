@@ -8,6 +8,18 @@ Work-item triage: an F2 example
 and field-service work items. The inputs are how many people are affected and whether their
 work is stopped; no clinical information enters the vocabulary at all.
 
+A service desk receives work items faster than it can serve them, so every
+item is given a rung on a ladder before anyone knows whether the rung was
+deserved.
+
+The reader brings how many people are affected and whether their work has
+stopped. The decision is one of four priorities, and the reach of a fault
+counts for more than the loudness of its reporter.
+
+This page is the washing-machine loop with a different vocabulary and a
+different conservative answer: ``immediate``, the one domain here where the
+safe answer and the urgent answer are the same thing.
+
 Dual-engine coexistence
 -----------------------
 
@@ -39,6 +51,11 @@ symptom field and no patient field: the non-medical statement at the top of this
 true of the vocabulary, not just of a disclaimer. The Bayesian pack declares one categorical
 target, ``priority``, over the four priorities the rule engine can return.
 
+Two dimensions, four impacts by four blocking degrees. The header a reader
+would open is ``include/xpert/examples/triage.hpp``; the ``Values`` column
+below is the ``Impact`` and ``Blocking`` enumerators verbatim, and the same
+list becomes the figure's axis labels.
+
 Derived facts and conditions
 ----------------------------
 
@@ -61,46 +78,69 @@ in a queue behind a cosmetic one is the outage. A page that assumed "conservativ
 gentle" would get this domain exactly backwards, which is why the fallback is stated rather
 than inherited.
 
+Sixteen cases. The program walks ``input_case()`` from 0 to 15, counts the
+priorities and names cases 0 and 15; the enumeration writes ``triage.csv``.
+Dimension 0 varies fastest, so case ``i`` is column ``i % 4`` and row
+``i / 4``.
+
+.. literalinclude:: ../../examples/triage.cxx
+   :language: cpp
+   :linenos:
+   :dedent: 4
+   :caption: examples/triage.cxx — the decision table
+   :start-after: // [rule]
+   :end-before: // [/rule]
+
+.. figure:: ../../images/OUT_triage_decision.png
+   :alt: the sixteen triage cases, coloured by the priority the rule engine returns
+   :width: 900
+   :align: center
+
+   Every cell is one call to ``evaluate()``. Eight of the sixteen return
+   ``immediate``: the whole ``unknown`` impact column, the whole ``unknown``
+   blocking row, and the single cell where a blocked item affects everyone.
+   **It does not show a response time, a service-level objective or a
+   confidence; the ladder is an example, and how much a rung costs is not in
+   this figure.**
+
+.. literalinclude:: ../../examples/triage.csv
+   :language: text
+   :caption: examples/triage.csv — the sixteen rows behind the figure
+
 Inference topology (Bayesian engine)
 ------------------------------------
 
-``TriageBayesPack`` declares one attribute with no conditioning dimensions and a uniform
-prior, so every cell is empty and inference falls back to a uniform ``m0_alpha``;
-``argmax`` returns the first index. ``immediate`` is listed first and
-``support.conservative_index: 0`` records that the ordering is deliberate — here the first
-index is also the top of the priority ladder.
+``TriageBayesPack`` declares two conditioning dimensions — impact and blocking
+degree — and one categorical target, so the model holds sixteen cells rather
+than one. The prior is uniform because no data was used: every cell starts at
+``1.0`` and ``argmax`` therefore returns index 0. The schema lists
+``immediate`` first and declares ``support.conservative_index: 0`` beside that
+order, so the fallback is the conservative value rather than whichever value
+happened to be written down first.
 
 The bars below are that distribution, not an illustration of one:
 
 .. domain-prior:: triage_bayes
 
+``make_uniform_model()`` returns that model in memory, and the transcript
+below runs against the pack itself.
+
+.. literalinclude:: ../../examples/triage.cxx
+   :language: cpp
+   :linenos:
+   :dedent: 4
+   :caption: examples/triage.cxx — the inference loop
+   :start-after: // [bayes]
+   :end-before: // [/bayes]
 
 Output vocabulary
 -----------------
 
-The rule engine returns a priority and a certainty. The Bayesian engine returns the priority
-as JSON. No per-field ``origin`` is returned; unknown input is reported as ``Fallback``
-certainty.
-
-
-How to run it, in this build's own numbers:
-
-.. code-block:: python
-
-   import xpert_python as x
-
-   x.rule_shape("triage_rule")                      = [4, 4]
-   x.rule_decide("triage_rule", [0, 0])             = "immediate"
-   x.rule_decide("triage_rule", [3, 3])             = "immediate"
-
-   blob = x.bayes_uniform_model("triage_bayes")
-   open("/tmp/triage_rule.bin", "wb").write(blob)
-   model = x.BayesModel("/tmp/triage_rule.bin")
-   model.infer("{}")                           # no observation: frozen prior
-
-Indices are per dimension with dimension 0 varying fastest, the same convention the pack's
-own ``input_case()`` uses. An out-of-range index raises instead of being clamped, because a
-clamped index answers a different question than the one that was asked.
+The rule engine returns a priority and a certainty. The Bayesian engine
+returns the priority as JSON, with ``values`` for the argmax and ``dists`` for
+the four-way distribution. No per-field ``origin`` is returned; unknown input
+is reported as ``Fallback`` certainty, and this is the one domain where that
+label accompanies the most urgent priority rather than the mildest.
 
 Thresholds and constraint roles
 -------------------------------
@@ -111,37 +151,74 @@ Thresholds and constraint roles
 
    * - blocked work on a widespread impact
      - Safety
-     - never learnable: no preference may let a global outage be queued as routine
+     - never learnable: no preference may let a global outage be queued as
+       routine
    * - unknown input returns immediate
      - Safety
-     - never learnable: a preference cannot turn a missing field into "it can wait"
+     - never learnable: a preference cannot turn a missing field into "it can
+       wait"
    * - high / normal / deferred boundaries
      - Engineering
-     - the ladder is an example; it is not calibrated to any service-level objective
+     - the ladder is an example; it is not calibrated to any service-level
+       objective
+
+Failure modes
+~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 78
+
+   * - Mode
+     - What happens here
+   * - Unknown input
+     - either dimension at its last value returns the default ``TriageOut``:
+       ``immediate``, ``Fallback`` (``triage.hpp:84``). Cases 3, 7 and 11 to 15
+       are that answer.
+   * - Conflicting input
+     - a cosmetic fault that affects everyone. The last rung tests impact
+       rather than blocking, so case ``0,2`` is ``normal``: many people
+       noticing the same cosmetic fault outranks one person noticing a stopped
+       one, and the ordering is deliberate.
+   * - Out-of-range input
+     - ``input_case(16)`` wraps to case 0 and answers ``immediate``;
+       ``xpert_rule_decide`` refuses the index with ``XPERT_ERR_RANGE``.
 
 Learning demonstration
 ----------------------
 
-The rule pack does not learn. The Bayesian pack is a two-dimensional conditional model
-(impact x blocking degree) with a uniform prior, so ``adapt()`` does move the cell the last
-observation picked while the empty-cell fallback stays frozen. The frozen fallback is the
-part that matters: a queue that learned from its own deferrals would digitise its backlog
-rather than clear it, so an unreadable work item keeps the urgent answer.
+The rule pack does not learn. The Bayesian pack is a two-dimensional
+conditional model (impact x blocking degree) with a uniform prior, so
+``adapt()`` does move the cell the last observation picked while the
+empty-cell fallback stays frozen. The frozen fallback is the part that
+matters: a queue that learned from its own deferrals would digitise its
+backlog rather than clear it, so an unreadable work item keeps the urgent
+answer.
 
+``immediate``, ``high``, ``normal`` and ``deferred`` start at ``0.2500``. A
+feedback selecting ``immediate`` for blocked work that affects everyone lifts
+that cell to ``0.4000`` and leaves the other three at ``0.2000``. With no
+observation the four are ``0.2500`` again, and the argmax is ``immediate``.
+
+.. literalinclude:: ../../examples/triage.expected
+   :language: text
+   :caption: examples/triage.expected — this page's numbers
 
 Provenance and assumptions
 --------------------------
 
-The priority-matrix idea, that an internal priority is looked up from impact and urgency
-rather than reported by the requester, comes from a vendor's service-management
-documentation and a service-desk guide, both linked in the manifest with an access date.
-Replacing urgency with blocking degree, the three impact bands and the four-rung ladder are
-assumptions and are marked as such.
+The priority-matrix idea, that an internal priority is looked up from impact
+and urgency rather than reported by the requester, comes from a vendor's
+service-management documentation and a service-desk guide, both linked in the
+manifest with an access date. Replacing urgency with blocking degree, the
+three impact bands and the four-rung ladder are assumptions and are marked as
+such.
 
 Disclaimer and "may not say"
 ----------------------------
 
-**This is not a medical device.** It does not triage patients, does not assess the severity
-of any condition, and must not be deployed in any clinical pathway. Beyond that, this example
-does not establish service levels, response times, or compliance with ISO/IEC 20000-1. No
-certification, no clinical-use claim, and no measured accuracy may be stated for it.
+**This is not a medical device.** It does not triage patients, does not assess
+the severity of any condition, and must not be deployed in any clinical
+pathway. Beyond that, this example does not establish service levels, response
+times, or compliance with ISO/IEC 20000-1. No certification, no clinical-use
+claim, and no measured accuracy may be stated for it.

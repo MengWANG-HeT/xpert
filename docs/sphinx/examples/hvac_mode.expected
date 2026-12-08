@@ -1,0 +1,13 @@
+hvac_mode_rule: 20 cases over 5 x 4
+  cool          2
+  heat          2
+  dry           2
+  fan          14
+case 0 -> cool
+case 19 -> fan
+unknown-last: mode=Fallback room_temp=Fallback
+mode           fan         cool        heat        dry
+prior          0.2500      0.2500      0.2500      0.2500      -> fan
+apply_feedback -> 0
+post           0.2000      0.4000      0.2000      0.2000      -> cool
+no observation 0.2500      0.2500      0.2500      0.2500      -> fan

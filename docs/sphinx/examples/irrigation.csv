@@ -1,0 +1,23 @@
+# xpert decision table v1
+# domain=irrigation
+# dims=soil:4,weather:4
+# values=soil:dry|adequate|wet|unknown
+# values=weather:clear|cloudy|rain|unknown
+# labels=skip|medium|long
+case,d0,d1,label
+0,0,0,long
+1,1,0,skip
+2,2,0,skip
+3,3,0,skip
+4,0,1,medium
+5,1,1,skip
+6,2,1,skip
+7,3,1,skip
+8,0,2,skip
+9,1,2,skip
+10,2,2,skip
+11,3,2,skip
+12,0,3,skip
+13,1,3,skip
+14,2,3,skip
+15,3,3,skip
