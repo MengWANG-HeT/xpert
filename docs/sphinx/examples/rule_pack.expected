@@ -1,0 +1,13 @@
+rule_pack: 9 cases over 3 x 3
+  quick30     6
+  normal40    1
+  wool30      2
+decide(cotton, heavy) -> program=normal40 certainty=deterministic
+conformance: 0 failure(s), 0 skipped
+probe: five-type shell is_rule_pack_v=1
+probe: unset field get()==nullptr 1
+probe: set-unknown get()==nullptr 0 is_observed=0
+probe: 1 failure(s)
+  - input_case_count() = 5 but the declared dimensions give 9 combinations -- the table is not exhaustive (DoD 3)
+probe: 1 failure(s)
+  - output label 'delicate30' is declared but no input combination produces it (DoD 2: defined behaviour)

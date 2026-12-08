@@ -1,0 +1,68 @@
+{
+  "_comment": [
+    "The seven-part task page is the contract in workspace/DOC-PAGES-DESIGN.md section 4.3.",
+    "It had no executor: the domain chapter had the same hole and three pages had already",
+    "drifted on four section names before domain_page_gate R1 was written (I47). A rule that",
+    "restated the expected headings in Python would have passed its own fixture by agreeing",
+    "with itself, so the sequence lives here and the gate reads it.",
+    "",
+    "Order is a subsequence, not equality. The domain chapter can demand equality because its",
+    "ten pages are one template with the name swapped; guide pages genuinely differ (an",
+    "install page replaces part 5 with its own failure list, design section 4.3). Equality",
+    "here would report every legitimate page as drift, and a rule that is wrong on correct",
+    "pages is a rule somebody switches off.",
+    "",
+    "`failure_table_columns` is how 'at least three failure modes' stops being a sentence:",
+    "section 4.3 asks each mode for symptom, cause and check, so the section is a three",
+    "column table and the count is its body rows. A bullet list cannot say whether a symptom",
+    "has a check.",
+    "",
+    "`does_not_claim` is section 4.3's acceptance text, scanned only inside the Evidence",
+    "section, so a page cannot satisfy it by mentioning it in a preamble.",
+    "",
+    "`door` is excluded from the seven parts on purpose: guides/index is a door, not a task",
+    "page (design 3.3, section 4.1's 'a door, not a table of contents'). What it owes instead",
+    "is a task table whose every row carries a Because, and no code.",
+    "",
+    "`figure_prefix` is the path a guide page resolves against docs/sphinx/source/guides/.",
+    "build.py copies docs/images/OUT* into docs/sphinx/images/, so an OUT_ name is the only",
+    "one the build renders -- which is why the comparison figure is also called a 'decision'",
+    "figure. The page's caption says so rather than leaving it to look like a typo."
+  ],
+  "schema": 1,
+  "pages": "docs/sphinx/source/guides",
+  "door": "index.rst",
+  "canonical": [
+    "The task",
+    "What you need",
+    "A minimal program",
+    "Where the numbers come from",
+    "How it goes wrong",
+    "Evidence",
+    "Figure"
+  ],
+  "figure_prefix": "../../images/",
+  "figure_name_hint": "OUT_<page-stem>_decision.png",
+  "page_card": [
+    "Before you start",
+    "After this page",
+    "Out of range"
+  ],
+  "failure_table_columns": [
+    "Symptom",
+    "Cause",
+    "Check"
+  ],
+  "min_failure_rows": 3,
+  "does_not_claim": "does not claim",
+  "door_task_table": {
+    "min_rows": 3,
+    "because_column": "Because",
+    "max_code_blocks": 1
+  },
+  "include_options": {
+    ".cxx": ["language", "linenos", "caption", "dedent"],
+    ".expected": ["language", "caption"],
+    ".csv": ["language", "caption"]
+  }
+}

@@ -1,0 +1,27 @@
+# xpert decision table v1
+# domain=choose_engine
+# dims=ware:5,soil:4
+# values=ware:ceramic|glass|plastic|steel|unknown
+# values=soil:light|medium|heavy|unknown
+# labels=same|differs
+case,d0,d1,label
+0,0,0,differs
+1,1,0,same
+2,2,0,same
+3,3,0,differs
+4,4,0,same
+5,0,1,differs
+6,1,1,same
+7,2,1,same
+8,3,1,differs
+9,4,1,same
+10,0,2,differs
+11,1,2,differs
+12,2,2,differs
+13,3,2,differs
+14,4,2,same
+15,0,3,same
+16,1,3,same
+17,2,3,same
+18,3,3,same
+19,4,3,same

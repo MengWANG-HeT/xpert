@@ -1,0 +1,192 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 15:25+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/guides/index.rst:2 ce4dcbe031c9421c9f0142221c531ab5
+msgid "Guides by task"
+msgstr "任务指南"
+
+#: ../../source/guides/index.rst:4 a627655cce024566a7ab81973b0c81a2
+msgid ""
+"This chapter answers one question: I already know what I am trying to do,"
+" so which page do I open? It does not explain what the library is — that "
+"is :doc:`../framework/index` — and it does not list what a single call "
+"returns; that is :doc:`../reference/index`. You have finished a page here"
+" when you have run the program it shows and seen the output it quotes."
+msgstr "本章只回答一个问题：我已经知道要做什么，那该打开哪一页？它不解释这个库是什么——那是 :doc:`../framework/index`；它也不列单次调用返回什么，那是 :doc:`../reference/index`。当你跑过某一页展示的程序、并看到它引用的输出，那一页就算读完了。"
+
+#: ../../source/guides/index.rst:11 ffd4c5fd21aa44829b8e3141384d0622
+msgid "Which page to open"
+msgstr "该打开哪一页"
+
+#: ../../source/guides/index.rst:17 a5dcd14b5c2b4c2d8f56b4c37f64c778
+msgid "Task"
+msgstr "任务"
+
+#: ../../source/guides/index.rst:18 dd73b3f450494da4987ee53ea50bfd5a
+msgid "Page"
+msgstr "页面"
+
+#: ../../source/guides/index.rst:19 5f19ab2ee04e473aa1d2189f3bb1c5c9
+msgid "Because"
+msgstr "理由"
+
+#: ../../source/guides/index.rst:20 e889133ab98849afb6c3c8363672a6ee
+msgid "Decide whether my decision belongs in a rule table or in a model"
+msgstr "判断我的决策该写成规则表还是模型"
+
+#: ../../source/guides/index.rst:21 72c89c39bd2d4c8b86fdf5293bed53f1
+msgid ":doc:`choose-engine`"
+msgstr ":doc:`choose-engine`"
+
+#: ../../source/guides/index.rst:22 2f3dfe4e8f63488cbcd32028b3d03bb9
+msgid ""
+"the two engines answer different questions, and a model with no evidence "
+"names its first declared value in every cell rather than saying it does "
+"not know"
+msgstr "两个引擎回答的问题不同，而没有证据的模型在每一格都给出它第一个声明的值，而不是说它不知道"
+
+#: ../../source/guides/index.rst:25 04cf498c524f4318ab0a4b6232ed10cc
+msgid "Turn a policy somebody can write down into something the engine runs"
+msgstr "把别人能写下来的策略变成引擎能跑的东西"
+
+#: ../../source/guides/index.rst:26 8cd9cafb7acb42c2937ca1d63ce4831f
+msgid ":doc:`write-a-rule-pack`"
+msgstr ":doc:`write-a-rule-pack`"
+
+#: ../../source/guides/index.rst:27 73df262eed8f420fbdacfe42f64ee9aa
+msgid ""
+"three separate surfaces decide whether a pack is usable, and the compile-"
+"time one accepts a pack with no behaviour at all"
+msgstr "三个彼此独立的接口面决定一个包是否可用，而其中编译期那个对毫无行为的包也说通过"
+
+#: ../../source/guides/index.rst:29 7aaa8d4d36464981bfd48b87b8819eb2
+msgid "Look up a signature, a field or a failure code"
+msgstr "查一个签名、一个字段或一个失败码"
+
+#: ../../source/guides/index.rst:30 b9d3698668a14b9699e8897882179ca4
+msgid ":doc:`../reference/index`"
+msgstr ":doc:`../reference/index`"
+
+#: ../../source/guides/index.rst:31 d3d1e7058595465e8097d324e9f8480b
+msgid ""
+"a reference page is a contract — what a call returns and when it refuses "
+"— not an order in which to do things"
+msgstr "参考页是契约——一次调用返回什么、什么时候拒绝——而不是做事顺序"
+
+#: ../../source/guides/index.rst:33 fbed9718e6034af9875b7b5dd5d26de3
+msgid "Understand why the two engines are not one engine"
+msgstr "弄清为什么两个引擎不是同一个引擎"
+
+#: ../../source/guides/index.rst:34 94e8033f92b54663a8e85b8f2d1ea63e
+msgid ":doc:`../framework/engines`"
+msgstr ":doc:`../framework/engines`"
+
+#: ../../source/guides/index.rst:35 99c778bccb9a4bbb9b4912dca557b83b
+msgid ""
+"the comparison table and the declared split live there; this chapter only"
+" points at them"
+msgstr "对照表与已声明的拆分都在那里；本章只负责指过去"
+
+#: ../../source/guides/index.rst:39 2fcf676d85fa45958391a55bd84ecb94
+msgid "The seven parts of a task page"
+msgstr "任务页的七个部分"
+
+#: ../../source/guides/index.rst:41 dc246ac4e8cd434cbda3108ef909601c
+msgid ""
+"Every task page in this chapter carries the same seven parts, in this "
+"order. A page missing one is unfinished, not shorter."
+msgstr "本章的每一页任务页都按这个顺序带同样的七个部分。缺一个部分意味着页面未完成，而不是页面更短。"
+
+#: ../../source/guides/index.rst:44 28a1cf7e30cc48a2bec7822425ec5b63
+msgid ""
+"**The task** — the question in your own words, and what finishing the "
+"page means."
+msgstr "**任务**——用你自己的话提出的问题，以及读完本页意味着什么。"
+
+#: ../../source/guides/index.rst:46 1c014aac6cb54458a111416d43bf9c90
+msgid ""
+"**What you need** — each header or module, and what it is responsible "
+"for, not only where it lives."
+msgstr "**你需要什么**——每个头文件或模块，以及它负责什么，而不只是它放在哪。"
+
+#: ../../source/guides/index.rst:48 f0d88d8e92774e3d8189a9d882ece450
+msgid ""
+"**A minimal program** — an include of a tracked source file, never code "
+"typed into the page."
+msgstr "**一个最小程序**——对仓库中受版本管理的源文件的 include，而不是敲进页面的代码。"
+
+#: ../../source/guides/index.rst:50 64bbe20fdafe4fc8bd298a08e833cd12
+msgid ""
+"**Where the numbers come from** — for every constant, the nameplate, "
+"helper or registry it was read from."
+msgstr "**这些数字从哪来**——每个常量取自哪里：铭牌、辅助函数还是注册表。"
+
+#: ../../source/guides/index.rst:52 3f463177efae4ff1a754b49ccb5a4fb8
+msgid ""
+"**How it goes wrong** — at least three failures that compile cleanly, "
+"each with its symptom, its cause and the check that catches it."
+msgstr "**它会怎么出错**——至少三种能编译通过的失败，每一个都给出症状、原因和能抓住它的检查。"
+
+#: ../../source/guides/index.rst:54 666ed35ee583429abe86025800623312
+msgid ""
+"**Evidence** — the claim ids that cover the page, and what the page does "
+"not claim."
+msgstr "**证据**——覆盖本页的 claim id，以及本页不主张什么。"
+
+#: ../../source/guides/index.rst:56 8e83f77b2fc246cfa7f3f0afdf64c1f3
+msgid ""
+"**Figure** — drawn by the same program, with a caption that says what it "
+"does not show."
+msgstr "**图**——由同一个程序产出，图注说明它不显示什么。"
+
+#: ../../source/guides/index.rst:60 33d4e848fdf34e7eb3dd11c096ddf19b
+msgid "Running a page's program"
+msgstr "运行页面里的程序"
+
+#: ../../source/guides/index.rst:62 372cc049cb264ce2ba597b718369dbb6
+msgid ""
+"Each program compiles on its own, from the repository root. The ETL "
+"headers come from the Conan cache, which is where the library's own "
+"builds look for them."
+msgstr "每个程序都能单独编译，命令在仓库根目录下执行。ETL 头文件取自 Conan 缓存，本库自己的构建也是在那里找它们。"
+
+#: ../../source/guides/index.rst:73 886e3855bd01474480c2e0f169b211fe
+msgid ""
+"The program prints the transcript its page quotes, and ``--csv`` writes "
+"the table its figure is drawn from. Both are checked whenever the "
+"repository's own gates run, so a page cannot quote output its program no "
+"longer produces."
+msgstr "程序打印页面引用的那段输出，``--csv`` 写出画图所用的表。每次运行本仓库自己的门禁都会核对这两样，所以页面不可能引用程序已不再产出的输出。"
+
+#: ../../source/guides/index.rst:78 c2da8873eb7840cca0820c25e86579f4
+msgid "Claim ids, not evidence levels"
+msgstr "只引用 claim id，不重复证据等级"
+
+#: ../../source/guides/index.rst:80 b95929661835454d963979c60df54880
+msgid ""
+"A page cites a claim by its id — ``interface-split-is-declared``, ``rule-"
+"parity-5000`` — and never restates the level behind that id, nor the "
+"number inside it. The level is recorded once, in ``claim-basis.json``, "
+"and it differs per claim; a copy is wrong the day the level moves, even "
+"when the copy was right when it was written. If you need the level "
+"itself, read the ledger."
+msgstr "页面按 id 引用 claim——``interface-split-is-declared``、``rule-parity-5000``——绝不重述那个 id 背后的等级，也不重述它包含的数字。等级只在 ``claim-basis.json`` 里记录一次，且每条不同；抄一份，在等级移动的那天就错了，即使抄的时候是对的。需要等级本身，就去读台账。"
+

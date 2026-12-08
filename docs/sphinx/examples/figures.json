@@ -7,6 +7,10 @@
   ],
   "matplotlib": "3.11.2",
   "figures": {
+    "choose_engine": {
+      "csv_sha256": "10678d04d7d0a36a6fac515bf8951d8ec066600fef53005971269ff67d415e79",
+      "png_sha256": "26a5027290d9887b548a311ab6195af38215f27e5a28b82d874f5b9f7a297cc6"
+    },
     "dishwasher": {
       "csv_sha256": "d4f401fa42ac7fcf63bb4c0125bf822d38247672fb92427a496a58cf16a92102",
       "png_sha256": "02cdab83e83eb46ea5ca2b98f427e5a649b57db33c3ff0389f9c2737a29bd9fe"
@@ -34,6 +38,10 @@
     "refrigerator": {
       "csv_sha256": "59b115685e3f3cfce5b49b03da47ff56b3a68afb6c85c129c18d2f648c05cf34",
       "png_sha256": "64b0788c9c822d240b9514622e3cd91a30973825dc71d168676d9ab7aea8f85e"
+    },
+    "rule_pack": {
+      "csv_sha256": "5701dda77fe4f3a88d112dafe8a34d75f376c73fea506c1a1e58d947c6007708",
+      "png_sha256": "3c681dfc2a791595da5436f390920098f1b0a974d4b236d9333510c6fb7b447c"
     },
     "triage": {
       "csv_sha256": "276230e3079d1997314e5df4e4974bed633975894ea76a4285d0675a9005c837",
