@@ -21,7 +21,7 @@ msgstr ""
 
 #: ../../source/evidence/verification.rst:2 319f460bbdcb43a89103b0c90e73646b
 msgid "What has run, and what has not"
-msgstr ""
+msgstr "已经跑过什么，还没有跑过什么"
 
 #: ../../source/evidence/verification.rst:4 da4753e74059461da3c86ab51babae89
 msgid ""
@@ -31,26 +31,30 @@ msgid ""
 "those — and it does not turn a green gate into a statement about a "
 "target."
 msgstr ""
+"本页回答一个问题：对本仓库能到达的每一个层级，一次运行究竟展示了什么，"
+"又因此留下了什么没说？它不重述四个缺口的全貌——那由 "
+":doc:`../compliance/evidence` 负责——"
+"也不把一道绿色的门禁变成关于目标板的论断。"
 
 #: ../../source/evidence/verification.rst:10 a9da8e733c32421eb36a5af4e3dfd2ee
 msgid "Three tiers, three different statements"
-msgstr ""
+msgstr "三个层级，三种不同的论断"
 
 #: ../../source/evidence/verification.rst:16 e90f8bae367843418b41d6124ee6709a
 msgid "Tier"
-msgstr ""
+msgstr "层级"
 
 #: ../../source/evidence/verification.rst:17 7fb08da6875b4161a79020518de74da7
 msgid "What a green run shows"
-msgstr ""
+msgstr "一次绿色运行展示了什么"
 
 #: ../../source/evidence/verification.rst:18 0609883744d2438bac99e03642c7cf83
 msgid "What it leaves unsaid"
-msgstr ""
+msgstr "它没能说明什么"
 
 #: ../../source/evidence/verification.rst:19 4ca61168c12a42d0823c31137009f4a9
 msgid "**Host**"
-msgstr ""
+msgstr "**宿主机**"
 
 #: ../../source/evidence/verification.rst:20 02bf12b35ca041459717020487fa65f1
 msgid ""
@@ -58,36 +62,43 @@ msgid ""
 "(``full-test-automation.yml:39``); the three-OS build leg switches the "
 "suite off (``ci-build-test.yml:77``)"
 msgstr ""
+"包能构建，加载进来的测试套件能通过。测试跑在两个 OS "
+"分支上（``full-test-automation.yml:39``）；三 OS "
+"的构建分支则把套件关掉（``ci-build-test.yml:77``）。"
 
 #: ../../source/evidence/verification.rst:23 8a75f96055884728910a4a739704443e
 msgid "nothing about a target compiler or a target runtime"
-msgstr ""
+msgstr "没有说明任何关于目标编译器或目标运行时的事"
 
 #: ../../source/evidence/verification.rst:24 62f4ed0959b941d58aa10b79a0ccb776
 msgid "**Cross-compiled**"
-msgstr ""
+msgstr "**交叉编译**"
 
 #: ../../source/evidence/verification.rst:25 199c5f927c2d4cbcb9c84601188d428b
 msgid ""
 "two targets produce archives of the expected architecture (``cross-"
 "compile.yml:29``, ``cross-compile.yml:31``)"
 msgstr ""
+"两个目标各产出一个架构符合预期的归档（``cross-compile.yml:29``、"
+"``cross-compile.yml:31``）"
 
 #: ../../source/evidence/verification.rst:27 929ac86cf76240e1924fbb642414d7c9
 msgid ""
 "that either archive runs. The checker asks only whether the toolchain "
 "turns the real sources into archives (``cross_compile_check.py:2``)"
 msgstr ""
+"其中任何一个归档能运行这一点。检查器只问工具链是否把真实源码变成了归档"
+"（``cross_compile_check.py:2``）"
 
 #: ../../source/evidence/verification.rst:29 8f80c2635a274c26b81f8ca83fa95adb
 msgid "**Simulated**"
-msgstr ""
+msgstr "**仿真**"
 
 #: ../../source/evidence/verification.rst:30 26c8c655911b4cbaa45182aa6ddb5df4
 msgid ""
 "the frozen vector table is the table the host test also reads, and the "
 "emulator executes it"
-msgstr ""
+msgstr "冻结向量表就是宿主测试也在读的那张表，并且仿真器执行了它"
 
 #: ../../source/evidence/verification.rst:32 defe5d1d7af244439271f2f29c109536
 msgid ""
@@ -95,20 +106,25 @@ msgid ""
 "emulator (``kat_gate.py:34``); a simulator cannot stand for silicon "
 "(``claim_gate.py:17``)"
 msgstr ""
+"一块芯片。是否真的执行，是软件在环运行的答案，"
+"且需要仿真器（``kat_gate.py:34``）；"
+"仿真器不能等同于硅片（``claim_gate.py:17``）"
 
 #: ../../source/evidence/verification.rst:35 7853c69beb9640e8b149668ceabb98bd
 msgid "**On silicon**"
-msgstr ""
+msgstr "**在硅片上**"
 
 #: ../../source/evidence/verification.rst:36 cf0c971529bb471eb91f6a9e22aa5d63
 msgid "nothing"
-msgstr ""
+msgstr "没有"
 
 #: ../../source/evidence/verification.rst:37 29fc5ffb3fbb4c79b1520aa262d84285
 msgid ""
 "a pack has run on a board; no latency or memory figure exists anywhere in"
 " this repository (``release_evidence.py:192``)"
 msgstr ""
+"某个包真的在板子上跑过；而时延或内存数字在本仓库任何地方都不存在"
+"（``release_evidence.py:192``）"
 
 #: ../../source/evidence/verification.rst:40 67ce6b23e0fc45f18836efa325532cb6
 msgid ""
@@ -119,6 +135,10 @@ msgid ""
 " board compiles (``kat_gate.py:18``) — but \"shared\" and \"executed\" "
 "are different sentences, and this page keeps them apart."
 msgstr ""
+"第三个层级最容易被说得过头。一次仿真通过和一次宿主通过都是绿的，"
+"但只有其中一个说明代码在另一套指令集上执行。向量表在构造上就是共享的——"
+"宿主测试断言它编译的那张表正是板子编译的那张（``kat_gate.py:18``）——"
+"但「共享」与「已执行」是两句不同的话，本页把它们分开。"
 
 #: ../../source/evidence/verification.rst:46 988561a1ef5f4b5fb5362ece6ab9df6a
 msgid ""
@@ -131,14 +151,21 @@ msgid ""
 "decision: wiring it into an ordinary push job is the shape the CI policy "
 "gate refuses (``ci_policy_gate.py:32``)."
 msgstr ""
+"交叉编译层级刻意比仿真器层级窄。线上门禁只构建两个目标：一个 A 核 Linux "
+"镜像与一个 M 核裸机镜像（``cross-compile.yml:29``、"
+"``cross-compile.yml:31``），"
+"因为它存在是为了回答工具链能否产出架构正确的归档，"
+"而不是罗列本库可能适配的每一个核。仿真器扫描覆盖更多核，"
+"并且按决定只在本地运行：把它接进一个普通的 push 任务，正是 CI "
+"策略门禁拒绝的形态（``ci_policy_gate.py:32``）。"
 
 #: ../../source/evidence/verification.rst:55 579721838e244d1a8710d602cf9d241b
 msgid "Reproducing each tier"
-msgstr ""
+msgstr "复现每个层级"
 
 #: ../../source/evidence/verification.rst:58 da7879bca59248f09fa343d4667b00db
 msgid "Host"
-msgstr ""
+msgstr "宿主机"
 
 #: ../../source/evidence/verification.rst:60 875291a1574b48428b5fbf4cc43defe4
 msgid ""
@@ -146,10 +173,12 @@ msgid ""
 "suite is behind the same Conan switch the tests job passes (``full-test-"
 "automation.yml:94``)."
 msgstr ""
+"需要 Conan 2、C++17 编译器，以及 Conan 拉取的 ETL 头文件。测试套件位于 "
+"Tests 任务所传的同一个 Conan 开关之后（``full-test-automation.yml:94``）。"
 
 #: ../../source/evidence/verification.rst:68 1771cc5e7eca4972957dda153e479097
 msgid "QEMU"
-msgstr ""
+msgstr "QEMU 模拟器"
 
 #: ../../source/evidence/verification.rst:70 2700c073388e4108aca72dc0a6d45582
 msgid ""
@@ -157,10 +186,13 @@ msgid ""
 "headers. Neither script runs in CI: a heavy check may only run in the "
 "caller declared for it (``ci_policy_gate.py:32``)."
 msgstr ""
+"需要 ``qemu-system-arm``、``arm-none-eabi`` 工具链以及 ETL 头文件。"
+"两个脚本都不在 CI 里跑：重检查只能跑在为它声明的调用方里"
+"（``ci_policy_gate.py:32``）。"
 
 #: ../../source/evidence/verification.rst:81 77f124904b8f41b9bc71572c62df88fe
 msgid "Renode"
-msgstr ""
+msgstr "Renode 模拟器"
 
 #: ../../source/evidence/verification.rst:83 21fafaf5dd9e4d078fcce68f3980cc0e
 msgid ""
@@ -168,10 +200,13 @@ msgid ""
 "``riscv-none-elf`` toolchain for the RISC-V image. The sweep is local-"
 "only by the same rule (``ci_policy_gate.py:32``)."
 msgstr ""
+"需要 Renode、同一套 ``arm-none-eabi`` 工具链，以及用于 RISC-V 镜像的 xpack "
+"``riscv-none-elf`` 工具链。按同一条规则，"
+"这次扫描只在本地跑（``ci_policy_gate.py:32``）。"
 
 #: ../../source/evidence/verification.rst:92 d91f54a74a674d14901a193513c6b386
 msgid "Four gaps no gate closes"
-msgstr ""
+msgstr "没有任何门禁能关上的四个缺口"
 
 #: ../../source/evidence/verification.rst:94 63271a3ae547493db06b594ea2bc8071
 msgid ""
@@ -180,74 +215,77 @@ msgid ""
 "of them is a check that could be added to ``.github/project``, so no "
 "amount of green here moves them."
 msgstr ""
+"四个缺口的规范表述见 :doc:`../compliance/evidence`。本页记录的更窄："
+"它们没有一项是能加进 ``.github/project`` 的检查，"
+"所以这里的绿色再多也改变不了它们。"
 
 #: ../../source/evidence/verification.rst:102 2ca7876e93e248b7944ee588d87bdf60
 msgid "Not counted here"
-msgstr ""
+msgstr "此处不计入"
 
 #: ../../source/evidence/verification.rst:103 d2ed97b0815447c1a59be923f61578de
 msgid "Why a gate cannot close it"
-msgstr ""
+msgstr "为什么门禁关不上它"
 
 #: ../../source/evidence/verification.rst:104 3ef638d281c341cca76445f9cadbc51c
 msgid "What would close it"
-msgstr ""
+msgstr "什么才能关上它"
 
 #: ../../source/evidence/verification.rst:105 70dccce0a86046d9b0598b7f2c52618e
 msgid "Independence"
-msgstr ""
+msgstr "独立性"
 
 #: ../../source/evidence/verification.rst:106 ad02cc1ba6024c9485ef21b0801e91c8
 msgid ""
 "one person plus automation reproduces a result; it does not produce a "
 "second opinion"
-msgstr ""
+msgstr "一个人加自动化只能复现一个结果，不能产出第二种意见"
 
 #: ../../source/evidence/verification.rst:108 4e31bf7013f14792a92b27dc6901a007
 msgid "a party who is not the author"
-msgstr ""
+msgstr "一个不是作者的第三方"
 
 #: ../../source/evidence/verification.rst:109 d41f0a99187b4ee387b1564b7dd02c86
 msgid "Tool qualification"
-msgstr ""
+msgstr "工具资质认定"
 
 #: ../../source/evidence/verification.rst:110 cc6fa925dbd74661ada753ce0c517b4d
 msgid "the compiler, the analyser and the coverage tool are used, not qualified"
-msgstr ""
+msgstr "编译器、分析器与覆盖率工具只是被使用，并未做资质认定"
 
 #: ../../source/evidence/verification.rst:111 614334b7da754a5b9cff0877b8965680
 msgid "a qualified toolchain with its own evidence"
-msgstr ""
+msgstr "一套自带自身证据、已做资质认定的工具链"
 
 #: ../../source/evidence/verification.rst:112 80350c02708d4bd5b14cac14484f2b0f
 msgid "Field evidence"
-msgstr ""
+msgstr "现场证据"
 
 #: ../../source/evidence/verification.rst:113 0e61361035794862831c945427f7fb9e
 msgid "no board and no user data are in this repository"
-msgstr ""
+msgstr "本仓库里既没有板卡也没有用户数据"
 
 #: ../../source/evidence/verification.rst:114 bd913218438c4c629f31f816f21e5dd9
 msgid "a board run and field records"
-msgstr ""
+msgstr "一次板上运行与现场记录"
 
 #: ../../source/evidence/verification.rst:115 2410e99c30a34cf5b6a041709bc9543b
 msgid "Knowledge acquisition"
-msgstr ""
+msgstr "知识获取"
 
 #: ../../source/evidence/verification.rst:116 992fde9755d846deb74841e54cc525c4
 msgid ""
 "the rules come from one source and no independent expert consensus was "
 "measured"
-msgstr ""
+msgstr "规则来自单一来源，也没有测量过独立的专家共识"
 
 #: ../../source/evidence/verification.rst:117 264424e7d75e46249b4012292c302b15
 msgid "an independent panel"
-msgstr ""
+msgstr "一个独立专家组"
 
 #: ../../source/evidence/verification.rst:120 707b98b7f90a4e46af900833a4b4dade
 msgid "Claims this page rests on"
-msgstr ""
+msgstr "本页所依据的声明"
 
 #: ../../source/evidence/verification.rst:122 fcc6e89909b949b0897448ed9dc501ed
 msgid ""
@@ -256,6 +294,9 @@ msgid ""
 "level behind each id is stated once, in :doc:`../compliance/evidence`; "
 "this page does not repeat it."
 msgstr ""
+"上面这些句子由两个 claim id 承担：``rule-parity-5000`` "
+"对应宿主侧的对等性链，``bayes-golden-kat`` 对应仿真侧那一条。每个 id "
+"背后的级别只在 :doc:`../compliance/evidence` 中声明一次，本页不重复。"
 
 #: ../../source/evidence/verification.rst:126 b7cb996c61404d6980c5c90b91172f8b
 msgid ""
@@ -268,10 +309,16 @@ msgid ""
 "\"not checked\" says so with a count; that distinction is what this page "
 "depends on."
 msgstr ""
+"每道项目门禁都从同一个目录被发现，并且必须由某条清单条目点名，"
+"所以一道存在却没接线的门禁会变红，而不是被遗忘（``p3_gate.py:6``、"
+"``p3_gate.py:10``）。原生质量门禁是三条独立命令——``format``、``tidy`` 与 "
+"``guard`` （``gates.py:497``、``gates.py:499``）——CI "
+"通过一个脚本到达项目门禁（``ci-orchestrator.yml:230``）。一道回答「未检查」"
+"的门禁会用计数说出来；本页依赖的正是这个区别。"
 
 #: ../../source/evidence/verification.rst:134 c4a202a6ba7c43e3be2eca2d629a0882
 msgid "What this page does not claim"
-msgstr ""
+msgstr "本页不声明什么"
 
 #: ../../source/evidence/verification.rst:136 ad7d20b7aebd405da40bf7d398655a80
 msgid ""
@@ -281,4 +328,7 @@ msgid ""
 " above are the only ways to run the library — a consumer can run anything"
 " it links — only that they are the ways this repository has evidence for."
 msgstr ""
+"本页不声明：通过的门禁能让结果在目标板上成立；仿真器是一种测量；"
+"本仓库做过独立验证。它也不声明上面那些层级是运行本库的唯一方式——"
+"使用方可以运行它链接的任何东西——只声明它们是本仓库有证据的那些方式。"
 
