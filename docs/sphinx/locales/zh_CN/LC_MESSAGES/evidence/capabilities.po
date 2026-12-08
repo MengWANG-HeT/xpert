@@ -352,7 +352,7 @@ msgstr ""
 
 #: ../../source/evidence/capabilities.rst:116 3a16b012eb794cb5899b48012491f859
 msgid "**C ABI**"
-msgstr ""
+msgstr "**C ABI 接口**"
 
 #: ../../source/evidence/capabilities.rst:117 4197860d9519411f97ff8a2701934d4f
 msgid ""

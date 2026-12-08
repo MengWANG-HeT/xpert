@@ -59,7 +59,7 @@ msgstr "含义与文档口径"
 
 #: ../../source/compliance/packs.rst:22 f12ab7ff32334800bf7e68d4a0c36c99
 msgid "**Reference-aligned**"
-msgstr ""
+msgstr "**参考对齐**"
 
 #: ../../source/compliance/packs.rst:23 4ec6a6dc9e834282bf402bfde4ecf5e1
 msgid "washing machine (rule engine)"
@@ -73,7 +73,7 @@ msgstr "已有完整前期研究，规则 *即* 规格；经 Python parity 验�
 
 #: ../../source/compliance/packs.rst:26 fd49cb5b95a240ed8b1503bd644f267d
 msgid "**Uncalibrated example**"
-msgstr ""
+msgstr "**未标定示例**"
 
 #: ../../source/compliance/packs.rst:27 6caa7c5352624654b69c25a75c8f4458
 msgid ""

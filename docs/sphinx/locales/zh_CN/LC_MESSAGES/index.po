@@ -30,7 +30,7 @@ msgstr "概念"
 
 #: ../../source/index.rst:87
 msgid "Bayesian adaptation"
-msgstr ""
+msgstr "贝叶斯适配"
 
 #: ../../source/index.rst:97
 msgid "Domain examples"
@@ -50,7 +50,7 @@ msgstr "证据与限制"
 
 #: ../../source/index.rst:156
 msgid "Development and provenance"
-msgstr ""
+msgstr "开发与溯源"
 
 #: ../../source/index.rst:2 474eed43eff94fb3856fbfdeb544b96d
 msgid "xpert: decisions from rules and feedback"
@@ -87,11 +87,11 @@ msgstr ":doc:`getting-started` —— 构建 C 客户端，完成第一次决策
 msgid ""
 ":doc:`install` — choose how the package reaches your build, and name the "
 "failure when it does not."
-msgstr ""
+msgstr ":doc:`install` —— 选择包如何进入你的构建，并在它进不去时说清失败在哪。"
 
 #: ../../source/index.rst:21 4ad0868d7f6d45d59d8e4f8ba18b54a5
 msgid ":doc:`architecture` — see which call carries each stage of the loop."
-msgstr ""
+msgstr ":doc:`architecture` —— 查看循环的每个阶段由哪个调用承载。"
 
 #: ../../source/index.rst:22 9648cf1cb9d24ec8a930d1902935962b
 msgid ":doc:`framework/index` — understand the data model and engine trade-offs."
@@ -113,7 +113,7 @@ msgstr ""
 msgid ""
 ":doc:`evidence/capabilities` and :doc:`evidence/boundaries` — what each "
 "capability refuses, and which limitations nothing pins."
-msgstr ""
+msgstr ":doc:`evidence/capabilities` 与 :doc:`evidence/boundaries` —— 每项能力拒绝什么，以及哪些限制没有任何东西钉住。"
 
 #: ../../source/index.rst:31 d28dae3dff7042419b25139fffb290e3
 msgid ""
@@ -142,7 +142,7 @@ msgstr ""
 msgid ""
 "The examples differ in how much has been verified, and each page says "
 "which it is in one sentence rather than asking you to decode a label:"
-msgstr ""
+msgstr "各示例被验证的程度不同，每一页都用一句话说明自己是哪一种，而不是让你去解读一个标签："
 
 #: ../../source/index.rst:47 974c6ab8c14e4170b2f051e9c3381e41
 msgid ""
@@ -156,13 +156,13 @@ msgid ""
 "**Built to show the wiring.** The others are uncalibrated: they run, they"
 " refuse bad input, and their assumptions have not been validated for "
 "real-world effectiveness."
-msgstr ""
+msgstr "**为展示接线而构建。** 其余示例未标定：它们能运行、会拒绝坏输入，而它们的假设尚未就真实世界效果做过验证。"
 
 #: ../../source/index.rst:54 73b22f516bfc4a5dbccbb4d21a06ad23
 msgid ""
 "Neither is a safety rating. :doc:`framework/fidelity` explains what the "
 "two levels can and cannot support."
-msgstr ""
+msgstr "两者都不是安全评级。:doc:`framework/fidelity` 说明这两级各自能支撑什么、不能支撑什么。"
 
 #: ../../source/index.rst:57 8672758611a74fbba81facda6d896b5b
 msgid ""

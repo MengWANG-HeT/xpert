@@ -321,7 +321,7 @@ msgstr ""
 msgid ""
 "the gate, which reads the trait out of ``pack.hpp`` and refuses a test "
 "that applies it to a registered pack"
-msgstr ""
+msgstr "该门禁，它从 ``pack.hpp`` 里读出这个 trait，并拒绝把该 trait 套到已注册域包上的测试"
 
 #: ../../source/evidence/usage.rst:113 d1d6302a36604277abbf3fa79538b5a8
 msgid "``domain-list-derived``"

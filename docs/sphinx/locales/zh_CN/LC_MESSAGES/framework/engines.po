@@ -171,50 +171,25 @@ msgstr ""
 msgid "The Bayesian engine: runtime data-driven"
 msgstr "贝叶斯引擎：运行期数据驱动"
 
-#: ../../source/framework/engines.rst:67 a8d9a316b80b410cbfd924e6bc9fa39a
-msgid ""
-"Inference runs four stages, and the order matters (``infer.hpp``): locate"
-" the cell → build and mask the distribution → gate → take the mode."
-msgstr "推理分四个阶段，顺序很重要（``infer.hpp``）：定位 cell → 构建并掩码分布 → 门控 → 取众数。"
+#: ../../source/framework/engines.rst:67
+msgid "Each target is answered in three stages, and the order is not the obvious one: the **gate runs first**, before any distribution exists. An attribute that does not apply is settled without being modelled, which is why a closed gate costs one comparison rather than a table walk."
+msgstr "每个目标分三个阶段回答，而顺序并不是最显然的那个：**门控先运行**，在任何分布存在之前。不适用的属性无需建模就已确定，这正是关着的门只花一次比较、而不是遍历整张表的原因。"
 
-#: ../../source/framework/engines.rst:70 9fc6e2130e1c484aa39c40cb426431ac
-msgid ""
-"**Locate the cell** — index the ``alpha`` table by the observed "
-"dimensions. What happens to a dimension that cannot be placed is decided "
-"by the model, not by the caller: a dimension declared ``m0_fallback`` "
-"continues with its stored prior, while one declared ``safe_abstain`` — or"
-" with no rule at all — makes the whole call abstain with "
-"``XPERT_ERR_FEEDBACK_RANGE`` (``infer.hpp:645``). The fallback is not a "
-"universal safety net."
-msgstr ""
+#: ../../source/framework/engines.rst:72
+msgid "**Gate** — a deterministic check that decides whether the field applies at all; a drying temperature is ``not_applicable`` when drying is off. A missing gate observation marks the field invalid, and a closed gate returns its sentinel with probability one — both inside ``infer_attribute``, before ``conditional_dist`` is called (``infer.hpp:799``, ``infer.hpp:805``). A *probabilistic* gate instead reads the upstream attribute's distribution and mixes over it, and an upstream that abstained makes this one abstain too (``infer.hpp:759``)."
+msgstr "**门控** —— 一道确定性检查，判定该字段是否适用；烘干关闭时，烘干温度就是 ``not_applicable``。门观测缺失会把字段标为无效，而关着的门以概率一返回它的哨兵值——两者都发生在 ``infer_attribute`` 内部、``conditional_dist`` 被调用之前（``infer.hpp:799``，``infer.hpp:805``）。门若为 *概率性*，则改为读取上游属性的分布并在其上混合，上游弃权也让这一个弃权（``infer.hpp:759``）。"
 
-#: ../../source/framework/engines.rst:76 8cefa20d51b549a8a0e4f0cad92d423b
-msgid ""
-"**Build and mask** — the distribution is normalised over the cell and the"
-" ``mask`` zeroes the physically impossible values (``infer.hpp:98``)."
-msgstr ""
+#: ../../source/framework/engines.rst:80
+msgid "**Build the conditional distribution** — only reached for a field that applies. Observed dimensions are located (``infer.hpp:618``); what happens to one that cannot be placed is decided by the model, not by the caller: a dimension declared ``m0_fallback`` continues on its stored prior, while one declared ``safe_abstain`` — or with no rule at all — aborts with ``XPERT_ERR_FEEDBACK_RANGE`` (``infer.hpp:645``). Then the single row is read or the answer is mixed over upstream distributions (``infer.hpp:676``, ``infer.hpp:678``), normalised, and masked so the physically impossible values carry zero (``infer.hpp:130``, ``infer.hpp:134``)."
+msgstr "**构建条件分布** —— 只有适用的字段才会走到这里。被观测的维度会被定位（``infer.hpp:618``）；定位不到的维度怎么处理由模型决定，而不是由调用方决定：声明为 ``m0_fallback`` 的维度沿用它存储的先验，而声明为 ``safe_abstain``——或者根本没有规则——的维度则以 ``XPERT_ERR_FEEDBACK_RANGE`` 中止（``infer.hpp:645``）。随后或读取那一行，或在上游分布上混合出答案（``infer.hpp:676``，``infer.hpp:678``），再归一化并掩码，使物理上不可能的取值归零（``infer.hpp:130``，``infer.hpp:134``）。"
 
-#: ../../source/framework/engines.rst:78 d63579d6984746e5a4eb8610da4aee8a
-msgid ""
-"**Gate** — a separate deterministic check that decides whether a field "
-"applies at all: a drying temperature is ``not_applicable`` when drying is"
-" off. A gate whose observation is missing sets the field invalid and the "
-"target is skipped before any distribution is built for it "
-"(``infer.hpp:800``)."
-msgstr ""
+#: ../../source/framework/engines.rst:89
+msgid "**Take the mode** — ``argmax`` over the result, tie-broken by the lowest index (``infer.hpp:1052``). An attribute that abstained is returned as null rather than as an error, so one unusable attribute does not fail the call (``infer.hpp:1046``)."
+msgstr "**取众数** —— 对结果取 ``argmax``，平局取最小下标（``infer.hpp:1052``）。弃权的属性返回为 null 而不是错误，因此一个不可用的属性不会让整次调用失败（``infer.hpp:1046``）。"
 
-#: ../../source/framework/engines.rst:82 fa5c9945460942fc89c5f4c8260dc526
-msgid ""
-"**Take the mode** — ``argmax`` over the gated distribution, tie-broken by"
-" the lowest index (``infer.hpp:1052``)."
-msgstr ""
-
-#: ../../source/framework/engines.rst:84 96cdf5efe5df472d93b88510440eee07
-msgid ""
-"**Posterior update** (``update.hpp``) — ``alpha[cell, bin] += 1`` for the"
-" observed cell, plus ``m0_alpha`` for the fallback row when it is "
-"learnable (``update.hpp:170``)."
-msgstr ""
+#: ../../source/framework/engines.rst:93
+msgid "**Posterior update** (``update.hpp``) — ``alpha[cell, bin] += 1`` for the observed cell, plus ``m0_alpha`` for the fallback row when it is learnable (``update.hpp:216``, ``update.hpp:170``)."
+msgstr "**后验更新** （``update.hpp``）—— 对被观测的 cell 执行 ``alpha[cell, bin] += 1``，回退行可学时再加上 ``m0_alpha`` （``update.hpp:216``，``update.hpp:170``）。"
 
 #: ../../source/framework/engines.rst:89 140687a43d3947fb854e3517b2d8b98b
 msgid "The ``prior_strength`` continuum"
@@ -260,43 +235,43 @@ msgstr ""
 
 #: ../../source/framework/engines.rst:118 46c9ac155ee14eb29ffc47de0a7a921a
 msgid "Where to read next"
-msgstr ""
+msgstr "接下来读什么"
 
 #: ../../source/framework/engines.rst:120 62ccc4d028c241098dbf9c511bdcd726
 msgid ""
 "This page compares the two engines. It does not explain the Bayesian one "
 "in depth, because that deserves more than a section:"
-msgstr ""
+msgstr "本页比较两个引擎。它不深入讲解贝叶斯引擎，因为那值得用超过一节的篇幅来讲："
 
 #: ../../source/framework/engines.rst:123 970b215ebe25444cbe0c8cb190cc04db
 msgid ""
 ":doc:`../bayesian/index` — why a second engine exists, and when to choose"
 " it;"
-msgstr ""
+msgstr ":doc:`../bayesian/index` —— 为什么存在第二个引擎，以及何时选它；"
 
 #: ../../source/framework/engines.rst:124 60e687c6715e49ed8bd0e7eea59aacd0
 msgid ""
 ":doc:`../bayesian/the-model` — what a model file contains, and how "
 "loading refuses a bad one;"
-msgstr ""
+msgstr ":doc:`../bayesian/the-model` —— 模型文件里有什么，以及加载如何拒绝一个坏模型；"
 
 #: ../../source/framework/engines.rst:126 62a658cbc9cf47c5aaf657cf70555387
 msgid ""
 ":doc:`../bayesian/learning-from-feedback` — what feedback moves, and what"
 " it does not prove;"
-msgstr ""
+msgstr ":doc:`../bayesian/learning-from-feedback` —— 反馈改变了什么，以及它不证明什么；"
 
 #: ../../source/framework/engines.rst:128 b9c4ffcbff2d428ebca68fb8b05b3415
 msgid ""
 ":doc:`../bayesian/simulated-behaviour` — the published simulation plots, "
 "and what they are not;"
-msgstr ""
+msgstr ":doc:`../bayesian/simulated-behaviour` —— 已发布的仿真图，以及它们不是什么；"
 
 #: ../../source/framework/engines.rst:130 fe6a1f56389d4b27b09a69f46db8f4e1
 msgid ""
 ":doc:`../guides/choose-engine` — the task-shaped version of the same "
 "decision."
-msgstr ""
+msgstr ":doc:`../guides/choose-engine` —— 同一个选择按任务形态给出的版本。"
 
 #~ msgid ""
 #~ "Every domain ships two engines behind"

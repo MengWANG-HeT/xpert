@@ -207,12 +207,13 @@ msgid ""
 " (``infer.hpp:1031``)."
 msgstr "目标按 ``topology_order`` 运行，所以一个目标可以以更早的目标为条件（``infer.hpp:1031``）。"
 
-#: ../../source/bayesian/index.rst:85 6a4d040b85534c0d867698537b07fbf6
-msgid ""
-"Each observed dimension is located (``infer.hpp:618``); one that cannot "
-"be located ends the attribute or sends it to the fallback, per its "
-"declared rule (``infer.hpp:644``)."
-msgstr "每个被观测的维度都会被定位（``infer.hpp:618``）；定位不到的维度按它声明的规则，要么结束该属性，要么把它送去回退（``infer.hpp:644``）。"
+#: ../../source/bayesian/index.rst:85
+msgid "The gate is evaluated **before** any distribution is built (``infer.hpp:799``). A closed deterministic gate returns only its sentinel value, with probability one, and a gate whose observation is missing marks the field invalid — both without modelling the attribute at all (``infer.hpp:805``). A probabilistic gate reads the upstream attribute's distribution instead, and an upstream that abstained makes this one abstain (``infer.hpp:759``)."
+msgstr "门先被求值，**在任何分布被构建之前** （``infer.hpp:799``）。关着的确定性门只返回它的哨兵值，概率为一；门观测缺失则把该字段标为无效——两者都完全不建模该属性（``infer.hpp:805``）。概率门则改为读取上游属性的分布，上游弃权也让这一个弃权（``infer.hpp:759``）。"
+
+#: ../../source/bayesian/index.rst:92
+msgid "Only a field that applies is modelled. Each observed dimension is located (``infer.hpp:618``); one that cannot be located either continues on its stored fallback prior or aborts, per its declared rule (``infer.hpp:644``)."
+msgstr "只有适用的字段才会被建模。每个被观测的维度都会被定位（``infer.hpp:618``）；定位不到的维度按它声明的规则，要么沿用它存储的回退先验，要么中止（``infer.hpp:644``）。"
 
 #: ../../source/bayesian/index.rst:88 63dc1ec5dfca4bec98df9b46c3e76874
 msgid ""
@@ -221,15 +222,9 @@ msgid ""
 "(``infer.hpp:678``)."
 msgstr "没有上游维度时，直接读取那一行（``infer.hpp:676``）；有上游维度时，答案是在它们的分布上混合出来的（``infer.hpp:678``）。"
 
-#: ../../source/bayesian/index.rst:91 06264ad4a83d4607a53f42fba840c099
-msgid ""
-"A deterministic gate that is closed returns only its sentinel value, with"
-" probability one (``infer.hpp:805``)."
-msgstr "一个关着的确定性门只返回它的哨兵值，概率为一（``infer.hpp:805``）。"
-
-#: ../../source/bayesian/index.rst:93 99fa459dfe0e413c9a17055c562243f7
-msgid "The mask removes the values the physics forbids (``infer.hpp:134``)."
-msgstr "掩码移除物理上禁止的取值（``infer.hpp:134``）。"
+#: ../../source/bayesian/index.rst:98
+msgid "The distribution is normalised and the mask removes the values the physics forbids (``infer.hpp:130``, ``infer.hpp:134``)."
+msgstr "分布先归一化，再由掩码移除物理上禁止的取值（``infer.hpp:130``，``infer.hpp:134``）。"
 
 #: ../../source/bayesian/index.rst:94 2c9c8bfaf6704bc0886ecdb01866fa8d
 msgid ""
