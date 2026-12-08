@@ -72,16 +72,12 @@ msgid ""
 msgstr "**曾经相信。** 合规页渲染了包清单，所以读者能看到每个包声明了什么。"
 
 #: ../../source/development/ledger.rst:30 a8c9b815c29e48ba971158a96c8cf9eb
-#, fuzzy
 msgid ""
 "**True.** The mirror they read lived in a git-ignored directory. A clean "
 "clone had no data, the extension degraded to a notice, and the build "
 "stayed green while the page said nothing. The route was also starved: the"
 " docs job started only on a push carrying the documentation emoji."
-msgstr ""
-"**事实。** 它们读的镜像放在 ``workspace/`` 下，而那是 git "
-"忽略的。干净克隆没有任何数据，扩展降级成一条提示，构建保持绿色而页面什么都没说。这条路线同时也处于饥饿状态：docs 任务只在带文档 emoji "
-"的 push 上启动。"
+msgstr "**事实。** 它们读的镜像放在一个被 git 忽略的目录里。干净克隆没有任何数据，扩展降级成一条提示，构建保持绿色而页面什么都没说。这条路线同时也处于饥饿状态：docs 任务只在带文档 emoji 的 push 上启动。"
 
 #: ../../source/development/ledger.rst:35 ba907e99351f478389228f102435b928
 msgid ""
@@ -168,12 +164,11 @@ msgid "2026-12-03 — a domain count nobody could derive"
 msgstr "2026-12-03 —— 一个没人能推导出来的域计数"
 
 #: ../../source/development/ledger.rst:73 dcef3cec88a04226b8547313aaca4edf
-#, fuzzy
 msgid ""
 "**Believed.** A compliance page said the example row covered \"the other "
 "9 domains\" while three packs were registered and two domains were "
 "delivered; the README read as though nine domains shipped."
-msgstr "**曾经相信。** 一个合规页说骨架那一行覆盖了「其余 9 个域」，而当时只注册了三个包、交付了两个域；README 读起来像已经交付了九个域。"
+msgstr "**曾经相信。** 一个合规页说示例那一行覆盖了「其余 9 个域」，而当时只注册了三个包、交付了两个域；README 读起来像已经交付了九个域。"
 
 #: ../../source/development/ledger.rst:77 fd0924245e2a4409b22e360b5dfa117d
 msgid ""
@@ -227,11 +222,10 @@ msgid "2026-12-03 — a target quoted as a measurement"
 msgstr "2026-12-03 —— 被当成测量引用的目标值"
 
 #: ../../source/development/ledger.rst:101 b9f1d50524bb4edf9c04e19aba9f2147
-#, fuzzy
 msgid ""
 "**Believed.** Two declared acceptance limits could sit in a table beside "
 "numbers."
-msgstr "**曾经相信。** 计划里的两个验收上限可以跟数字一起摆在表里。"
+msgstr "**曾经相信。** 两个声明出来的验收上限可以跟数字一起摆在表里。"
 
 #: ../../source/development/ledger.rst:103 f39feba1b8a64217b3352592ceb01c1a
 msgid ""

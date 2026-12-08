@@ -24,11 +24,10 @@ msgid "Understanding F1 and F2"
 msgstr "理解 F1 与 F2"
 
 #: ../../source/framework/fidelity.rst:4 14e3fe7bcfb74dc6a5da54a23d110e67
-#, fuzzy
 msgid ""
 "The two labels in the table below describe the maturity of a **domain "
 "example**, not the quality of an entire engine or a safety certification."
-msgstr "F1 和 F2 描述的是 **领域案例** 的成熟度，不代表整个引擎的质量或安全认证。"
+msgstr "下表中的两个标签描述的是一个 **领域示例** 的成熟度，而不是整个引擎的质量或安全认证。"
 
 #: ../../source/framework/fidelity.rst:10 48dcfc8e230a4e9784962092e92ec934
 msgid "Label"
@@ -43,9 +42,8 @@ msgid "What it does not establish"
 msgstr "不能证明什么"
 
 #: ../../source/framework/fidelity.rst:13 853463f348664fef8b9547027b84883f
-#, fuzzy
 msgid "``F1``: reference-aligned"
-msgstr "F1：参考对齐"
+msgstr "``F1``：参考对齐"
 
 #: ../../source/framework/fidelity.rst:14 446c8e64e35b491088d9357071c425ca
 msgid ""
@@ -81,15 +79,12 @@ msgid ""
 msgstr ""
 
 #: ../../source/framework/fidelity.rst:27 4f71dee9f623478abf7154da8382abbf
-#, fuzzy
 msgid ""
 "The dryer is ``F2``: its rule example executes, while its Bayesian pack "
 "currently declares placeholder types rather than providing a working "
 "dryer model. Being at that level does not imply both paths are available;"
 " consult each example before relying on it."
-msgstr ""
-"洗衣机规则案例为 F1；其贝叶斯模型为 F2，使用合成数据训练。烘干机为 "
-"F2：规则案例可执行，贝叶斯包目前只声明占位类型，并未提供可运行的烘干机模型。F2 标签本身不表示两条路径都可用，使用前请查阅各案例。"
+msgstr "烘干机是 ``F2``：它的规则示例可以执行，而它的贝叶斯包目前只声明占位类型，并没有提供一个可用的烘干机模型。处在那一档并不表示两条路径都可用；依赖它之前请查阅每个示例。"
 
 #: ../../source/framework/fidelity.rst:32 5048994631334980bb67b87e3960165d
 msgid ""

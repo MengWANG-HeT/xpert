@@ -20,9 +20,8 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/examples/washing_machine.rst:2 763ff7722a414fcab558ab4c86eac5d6
-#, fuzzy
 msgid "Washing machine"
-msgstr "洗衣机（旗舰域）"
+msgstr "洗衣机"
 
 #: ../../source/examples/washing_machine.rst:-1
 #: f34038cd16cb4ecd91a85687843a8deb
@@ -130,9 +129,8 @@ msgstr "证据"
 
 #: ../../source/examples/washing_machine.rst:44
 #: 88336f7715564ea085e0aaa0b3199bc0
-#, fuzzy
 msgid "zero divergence over the committed cases"
-msgstr "在仓内提交的用例上，与 Python 参考实现零差异"
+msgstr "在已提交的用例上零差异"
 
 #: ../../source/examples/washing_machine.rst:45
 #: 661ba38d0c1c44a4ac0d59c760f52a8c
@@ -169,9 +167,8 @@ msgstr "说明"
 
 #: ../../source/examples/washing_machine.rst:61
 #: 3789c4d749c94a1280267bf77cb281c8
-#, fuzzy
 msgid "``materials`` / ``material``"
-msgstr "``kLoadTierLowG`` / ``kLoadTierHighG``"
+msgstr "``materials`` / ``material``"
 
 #: ../../source/examples/washing_machine.rst:62
 #: f8572dd13f3048288bea75c1f2346903
@@ -191,15 +188,13 @@ msgstr ""
 
 #: ../../source/examples/washing_machine.rst:65
 #: 62f1f84dc65c4344b175e8044a6654cb
-#, fuzzy
 msgid "``category`` / ``garment_type``"
-msgstr "``garment_type``"
+msgstr "``category`` / ``garment_type``"
 
 #: ../../source/examples/washing_machine.rst:66
 #: 498e5ef1a0c641a7afe5c1747e7bda26
-#, fuzzy
 msgid "19 categories"
-msgstr "19 个衣物品类"
+msgstr "19 个品类"
 
 #: ../../source/examples/washing_machine.rst:68
 #: 94c7d229d6f3400a942acb3aca180974
@@ -208,9 +203,8 @@ msgstr ""
 
 #: ../../source/examples/washing_machine.rst:69
 #: bd15afa104cf49c082b460f5866e6c36
-#, fuzzy
 msgid "``dry_weight_g`` / ``weight_kg``"
-msgstr "``lint_giver`` / ``lint_taker``"
+msgstr "``dry_weight_g`` / ``weight_kg``"
 
 #: ../../source/examples/washing_machine.rst:70
 #: 9d53f377d3db483d9eff248a5e650434
@@ -219,9 +213,8 @@ msgstr ""
 
 #: ../../source/examples/washing_machine.rst:71
 #: 82f80c6f850e4a01b337f5f5b3a891c9
-#, fuzzy
 msgid "kilograms"
-msgstr "8 程序"
+msgstr "千克"
 
 #: ../../source/examples/washing_machine.rst:72
 #: 061d7e9143f64754a8bb58d0c9bc2b6b
@@ -299,11 +292,10 @@ msgstr "派生事实与条件"
 
 #: ../../source/examples/washing_machine.rst:93
 #: 5c33956ce5b247a88a76c83ee0bffe75
-#, fuzzy
 msgid ""
 "The rule engine derives a care fact per garment before deciding; the "
 "derivation, not the catalogue, makes two similar loads differ:"
-msgstr "规则引擎在决策前为每件衣物派生护理事实："
+msgstr "规则引擎在决策前为每件衣物派生一条护理事实；让两个相似负载不同的是推导过程，而不是程序目录："
 
 #: ../../source/examples/washing_machine.rst:96
 #: bf8375e915d3429ab414fa8cf7f91b5b
@@ -314,25 +306,22 @@ msgstr ""
 
 #: ../../source/examples/washing_machine.rst:98
 #: 1e48177ace644ee1be310f00ea46ac0c
-#, fuzzy
 msgid ""
 "**Mechanical action** — ``gentle_action`` is cleared only by an ordinary "
 "candidate, so lace, velvet, decoration and compression keep it."
-msgstr "**机械作用** —— ``gentle_action`` （蕾丝 / 天鹅绒 / 装饰 / 压缩 → 轻柔）。"
+msgstr "**机械作用** —— 只有普通候选程序才会清掉 ``gentle_action``，所以蕾丝、天鹅绒、装饰和压缩填充都会保留它。"
 
 #: ../../source/examples/washing_machine.rst:100
 #: 4f961cf8e4554d9eb6a3fcc1a3b91887
-#, fuzzy
 msgid "**Visible contamination** — a bio-stained garment cannot share a load."
-msgstr "**可见污染** —— ``visible_contamination`` （呕吐物 / 排泄物 → 必须单独装载）。"
+msgstr "**可见污染** —— 带有生物污渍的衣物不能与其他衣物同洗。"
 
 #: ../../source/examples/washing_machine.rst:101
 #: a8c07ea1cd604e0eb6254008f4ac3964
-#, fuzzy
 msgid ""
 "**Restrictive fill** — bulky, down, feather or polyester fill asks for "
 "the protective wash."
-msgstr "**限制性填充** —— ``is_restrictive_fill`` （厚重 / 羽绒 / 羽毛 / 聚酯填充 → 保护洗）。"
+msgstr "**限制性填充** —— 厚重、羽绒、羽毛或聚酯填充需要走保护洗。"
 
 #: ../../source/examples/washing_machine.rst:104
 #: 52dde161ae91442fad32b25e6d72c3bf
@@ -348,9 +337,8 @@ msgstr "决策级联"
 
 #: ../../source/examples/washing_machine.rst:110
 #: f0bf05fcbabb4212ad9e3037804e1f07
-#, fuzzy
 msgid "``WashingRulePack::evaluate`` runs in a fixed order:"
-msgstr "``WashingRulePack::evaluate`` 按固定优先级路由："
+msgstr "``WashingRulePack::evaluate`` 按固定顺序运行："
 
 #: ../../source/examples/washing_machine.rst:112
 #: 15102604e27c47ecbc398c0be48377bf
@@ -371,9 +359,8 @@ msgstr ""
 
 #: ../../source/examples/washing_machine.rst:115
 #: 424104c1522b40cf97317de1f2382c37
-#, fuzzy
 msgid "Dry weight above ``kDryWeightLimitG = 9000 g`` → ``ReloadReweigh``."
-msgstr "总干重 > ``kDryWeightLimitG = 9000 g`` → ``ReloadReweigh``。"
+msgstr "干重高于 ``kDryWeightLimitG = 9000 g`` → ``ReloadReweigh``。"
 
 #: ../../source/examples/washing_machine.rst:116
 #: 26fada940fb340089e4a78c214fd2e58
@@ -530,9 +517,8 @@ msgstr "安全"
 
 #: ../../source/examples/washing_machine.rst:195
 #: 6f55ad6a752847e5ba4a697440e4045d
-#, fuzzy
 msgid "total dry weight; never learns"
-msgstr "总干重门禁（负载安全，永不学习）"
+msgstr "总干重；永不学习"
 
 #: ../../source/examples/washing_machine.rst:196
 #: 778c9d7be11447a49954c1121f0aed96
@@ -552,9 +538,8 @@ msgstr "工程"
 
 #: ../../source/examples/washing_machine.rst:199
 #: 2d0d8bb8ffe84a028227626c9f508b98
-#, fuzzy
 msgid "load tiers for program selection"
-msgstr "负载档边界（程序选择）"
+msgstr "用于程序选择的负载档位"
 
 #: ../../source/examples/washing_machine.rst:200
 #: dc3e04f8cbf04318969ace5c6f27a997
@@ -563,9 +548,8 @@ msgstr ""
 
 #: ../../source/examples/washing_machine.rst:201
 #: 80ed0299aa9646cc93c266208144b2e7
-#, fuzzy
 msgid "30 / 70"
-msgstr "3000 / 6000 g"
+msgstr "30 / 70"
 
 #: ../../source/examples/washing_machine.rst:202
 #: 366455da14794d448e59597e4aab62ac
@@ -584,15 +568,13 @@ msgstr "各程序温度/转速/时长"
 
 #: ../../source/examples/washing_machine.rst:205
 #: 4f0aaef0c07e4a648d2982ccd7f92fa6
-#, fuzzy
 msgid "catalogue"
-msgstr "见程序目录"
+msgstr "程序目录"
 
 #: ../../source/examples/washing_machine.rst:207
 #: 6ed7352d5a9d4b12870791d0bbe09802
-#, fuzzy
 msgid "frozen parameters"
-msgstr "冻结参数（F1）"
+msgstr "冻结参数"
 
 #: ../../source/examples/washing_machine.rst:210
 #: baeb92526e6a433a897ca8a29358ba50
@@ -652,11 +634,10 @@ msgstr "溯源与假设"
 
 #: ../../source/examples/washing_machine.rst:243
 #: 6c7682e177464f1da6e9138eefe578d3
-#, fuzzy
 msgid ""
 "**Rule engine** — a line-for-line port of ``washing_machine_expert``, the"
 " frozen reference specification."
-msgstr "**规则引擎** —— 从 ``washing_machine_expert`` 确定性 1:1 移植（F1 定稿；核心逻辑不变）。"
+msgstr "**规则引擎** —— ``washing_machine_expert`` 的逐行移植，那就是冻结的参考规格。"
 
 #: ../../source/examples/washing_machine.rst:245
 #: 2451854bfec948f6bd6833617b6d50be
@@ -673,24 +654,20 @@ msgstr "免责声明与“不可宣称”"
 
 #: ../../source/examples/washing_machine.rst:252
 #: f3c2c719a85a4857af646b5fff0bf426
-#, fuzzy
 msgid ""
 "This library promises no real washing, sterilising, shrinkage, "
 "deformation or no-damage outcome; its limits are suggestions that a "
 "control layer must enforce."
-msgstr "本库不承诺任何真实洗涤、杀菌、缩水、变形或无损效果；温度/重量限额仅为建议值，必须在控制层强制执行。"
+msgstr "本库不承诺任何真实洗涤、杀菌、缩水、变形或无损结果；它的限额只是建议，必须由控制层强制执行。"
 
 #: ../../source/examples/washing_machine.rst:256
 #: b49e47f5a6d14b4a83ee15df237c5cf9
-#, fuzzy
 msgid ""
 "**May say** — the rule engine has zero divergence from its reference over"
 " the committed cases; the recommender is a Class A software item. **May "
 "not say** — \"supports Class B\", \"meets IEC 60730\", \"AI-driven\", "
 "\"automatically learns user habits\"."
-msgstr ""
-":strong:`可以说` —— 规则引擎相对其参考实现零差异；推荐器是一个 Class A 软件项。:strong:`不可说` —— “支持 "
-"Class B”“符合 IEC 60730”“AI 驱动”“自动学习用户习惯”。"
+msgstr ":strong:`可以说` —— 规则引擎在已提交的用例上相对其参考实现零差异；推荐器是一个 Class A 软件项。:strong:`不可说` —— “支持 Class B”“符合 IEC 60730”“AI 驱动”“自动学习用户习惯”。"
 
 #: ../../source/examples/washing_machine.rst:262
 #: f0bc001223494975bcacd9a080207840
@@ -992,9 +969,8 @@ msgstr "34"
 
 #: ../../source/examples/washing_machine.rst:353
 #: 84607f95b62e4e13b97c5c2d53be4e53
-#, fuzzy
 msgid "Parity evidence"
-msgstr "证据"
+msgstr "对等性证据"
 
 #: ../../source/examples/washing_machine.rst:355
 #: 0f82093f3eb048499ea1befcdf06f1de

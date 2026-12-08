@@ -96,11 +96,10 @@ msgid ":doc:`packs`"
 msgstr ":doc:`packs`"
 
 #: ../../source/compliance/index.rst:43 994c4eaa1cd44854becaf8de8ddb63fe
-#, fuzzy
 msgid ""
 "how far each delivered domain has been verified, and the manifest claims "
 "that must hold"
-msgstr "逐域保真度（F1/F2）与必须成立的清单声明"
+msgstr "每个已交付域的验证进展到哪一步，以及必须成立的清单声明"
 
 #: ../../source/compliance/index.rst:44 41ca1730e74a4703ba4d8af4dac1f955
 msgid "A customer's licence reviewer"

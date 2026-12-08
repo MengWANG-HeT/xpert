@@ -82,11 +82,10 @@ msgid ""
 msgstr "洗碗机、烘干机、EV 充电、空调、灌溉、维护、冰箱、工作项分诊、热水器（规则 + 贝叶斯 schema）"
 
 #: ../../source/compliance/packs.rst:28 19c7dbf442d84b9292622ebe12033d68
-#, fuzzy
 msgid ""
 "runnable, explainable, extensible starting point; **no accuracy "
 "claimed**, marked \"unverified\""
-msgstr "可运行、可解释、可扩展的骨架；**不声称精度**，标记为「未标定」"
+msgstr "可运行、可解释、可扩展的起点；**不声称精度**，标记为「未验证」"
 
 #: ../../source/compliance/packs.rst:31 13b11115e8764fdea7a7f0672527da0f
 msgid ""

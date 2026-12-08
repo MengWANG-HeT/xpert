@@ -19,9 +19,8 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/examples/water_heater.rst:2 32c89d6d95e741dab16e75029967842a
-#, fuzzy
 msgid "Water heater"
-msgstr "热水器：一个 F2 示例"
+msgstr "热水器"
 
 #: ../../source/examples/water_heater.rst:-1 6f05b4bd87ce47e58ffcc40588cd781a
 msgid "Fidelity"

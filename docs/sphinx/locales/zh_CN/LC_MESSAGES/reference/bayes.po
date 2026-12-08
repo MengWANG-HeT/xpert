@@ -35,13 +35,12 @@ msgid "This group serves"
 msgstr "本组服务于什么"
 
 #: ../../source/reference/bayes.rst:10 b0d4ecbc505a4de3a3c7521307776cc7
-#, fuzzy
 msgid ""
 "Read this page when you load a model file, ask it for a recommendation, "
 "or apply feedback to it. The nine Bayesian packs shipped with the library"
 " are declared in this shape; the model they produce is a uniform prior, "
 "not a trained one."
-msgstr "当你加载模型文件、向它请求建议，或者对它施加反馈时，读这一页。库随附的九个骨架都按这个形状声明；它们产出的模型是均匀先验，不是训练出来的。"
+msgstr "当你加载模型文件、向它请求建议，或者对它施加反馈时，读这一页。库随附的九个贝叶斯包都按这个形状声明；它们产出的模型是均匀先验，不是训练出来的。"
 
 #: ../../source/reference/bayes.rst:15 f6e29198cf534a76962c0013428c025a
 msgid "Entry points"
@@ -203,14 +202,11 @@ msgid "``XPERT_ERR_MODEL_SCHEMA`` on any syntax the parser rejects"
 msgstr "解析器不接受的任何语法都返回 ``XPERT_ERR_MODEL_SCHEMA``"
 
 #: ../../source/reference/bayes.rst:58 cfaf77ca00f74c7a86abe01e21f52bcb
-#, fuzzy
 msgid ""
 "``infer`` validates the request first and then walks ``topology_order``; "
 "a failure at either stage is returned as-is, so the code you see is the "
 "one the failing attribute produced (``infer.hpp:1034``)."
-msgstr ""
-"``infer`` 先校验请求，再沿 ``topology_order`` "
-"遍历；任一阶段的失败都原样返回，因此你看到的错误码就是出错的那个属性产生的（``infer.hpp:1025``）。"
+msgstr "``infer`` 先校验请求，再沿 ``topology_order`` 遍历；任一阶段的失败都原样返回，因此你看到的错误码就是出错的那个属性产生的（``infer.hpp:1034``）。"
 
 #: ../../source/reference/bayes.rst:63 9746328b70af4ddcae0fdb101ec2586e
 msgid "Data shapes"
@@ -530,11 +526,10 @@ msgid "``XPERT_ERR_MODEL_SHAPE``"
 msgstr "``XPERT_ERR_MODEL_SHAPE``"
 
 #: ../../source/reference/bayes.rst:184 965c819f54ea4cd0bd5fd622fdd6acb2
-#, fuzzy
 msgid ""
 "the header parsed but a required member is missing or the wrong type, "
 "such as the attribute list (``model.cpp:98``)"
-msgstr "头解析成功，但缺少必需成员，例如属性列表（``model.cpp:89``）"
+msgstr "头解析成功，但缺少必需成员或成员类型不对，例如属性列表（``model.cpp:98``）"
 
 #: ../../source/reference/bayes.rst:185 103779fdee8e4c5989aaa0e38f2a0389
 msgid ""
@@ -603,12 +598,11 @@ msgid ""
 msgstr "它不训练。反馈只是在已经交付的模型里搬动计数；这里没有任何一处从语料拟合模型。"
 
 #: ../../source/reference/bayes.rst:206 7abb7bfc57944ae485d1d46f2c64e9b0
-#, fuzzy
 msgid ""
 "It does not promise that an example pack is calibrated. The nine shipped "
 "packs are uniform priors, and their outputs are not validated for "
 "effectiveness."
-msgstr "它不承诺骨架是标定过的。随附的九个包都是均匀先验，它们的输出没有为有效性做过验证。"
+msgstr "它不承诺一个示例包是标定过的。随附的九个包都是均匀先验，它们的输出没有为有效性做过验证。"
 
 #: ../../source/reference/bayes.rst:208 aed8c35961724404b9ce14a9cc0f9056
 msgid ""
@@ -633,9 +627,8 @@ msgid "why the two engines are separate: :doc:`../framework/engines`"
 msgstr "两个引擎为何分开：:doc:`../framework/engines`"
 
 #: ../../source/reference/bayes.rst:217 32f534f38ead483fa2dc507db98c43a2
-#, fuzzy
 msgid "the model format at a glance: :doc:`../reference/api`"
-msgstr "模型格式一览：:doc:`../framework/api-surfaces`"
+msgstr "模型格式一览：:doc:`../reference/api`"
 
 #: ../../source/reference/bayes.rst:219 901e012b35e14ded97c90c6179c3d3ca
 msgid ""

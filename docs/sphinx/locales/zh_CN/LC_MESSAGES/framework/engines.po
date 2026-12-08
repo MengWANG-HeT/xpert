@@ -172,11 +172,10 @@ msgid "The Bayesian engine: runtime data-driven"
 msgstr "贝叶斯引擎：运行期数据驱动"
 
 #: ../../source/framework/engines.rst:67 a8d9a316b80b410cbfd924e6bc9fa39a
-#, fuzzy
 msgid ""
 "Inference runs four stages, and the order matters (``infer.hpp``): locate"
 " the cell → build and mask the distribution → gate → take the mode."
-msgstr "推理五步（``infer.hpp``）：定位 cell → 归一化 → argmax → 门控 → 掩码。"
+msgstr "推理分四个阶段，顺序很重要（``infer.hpp``）：定位 cell → 构建并掩码分布 → 门控 → 取众数。"
 
 #: ../../source/framework/engines.rst:70 9fc6e2130e1c484aa39c40cb426431ac
 msgid ""

@@ -407,15 +407,12 @@ msgid "``rule::RuleEngine<DishwasherRulePack>`` does not compile"
 msgstr "``rule::RuleEngine<DishwasherRulePack>`` 编译不过"
 
 #: ../../source/guides/walkthrough.rst:195 8dbe4f0b442e4af4bfdb2b2cd4b7479f
-#, fuzzy
 msgid ""
 "``decide`` calls ``RulePack::parse`` first. The nine example rule packs "
 "declare the decision-table surface and ``evaluate``, but neither "
 "``parse`` nor ``write_decision``, so the compiler stops at the first "
 "missing name"
-msgstr ""
-"``decide`` 先调 ``RulePack::parse``。F2 "
-"包声明的是决策表表面，三个引擎钩子一个都没有，于是编译器在第一个缺失的名字处停下"
+msgstr "``decide`` 先调 ``RulePack::parse``。九个示例规则包声明了决策表接口和 ``evaluate``，但既没有 ``parse`` 也没有 ``write_decision``，所以编译器在第一个缺失的名字处停下"
 
 #: ../../source/guides/walkthrough.rst:198 d45c69206a1a49a5a81dd23ab7602b40
 msgid ""
@@ -491,7 +488,6 @@ msgid "Evidence"
 msgstr "证据"
 
 #: ../../source/guides/walkthrough.rst:226 ce1ec4ea396b487eb61784ea6dc5c2e9
-#, fuzzy
 msgid ""
 "Four claim ids cover part of this page. ``f2-rule-decidable-from-c`` "
 "covers step 3: the by-id dispatch reaches every example rule pack from C,"
@@ -503,12 +499,7 @@ msgid ""
 "probe per engine, not a shared implementation. ``rule-engine-zero-heap`` "
 "covers the determinism step 3 relies on, at the level a host measurement "
 "supports."
-msgstr ""
-"四个 claim id 覆盖本页的一部分。``f2-rule-decidable-from-c`` 覆盖第 3 步：按 id 分派能从 C "
-"到达每个 F2 规则包，越界下标被拒绝而不是夹紧。``f2-bayes-observation-discriminates`` 覆盖第 6 "
-"步：导出的模型带条件维度，所以一次观测能区分两个 cell，一条反馈能改一格而不动其余。``interface-split-is-"
-"declared`` 覆盖第 4 步与第 7 步——拆分是声明出来的模式，每个引擎一个探针，而不是共享实现。``rule-engine-zero-"
-"heap`` 在宿主测量所能支撑的层级上，覆盖第 3 步依赖的确定性。"
+msgstr "四个 claim id 覆盖本页的一部分。``f2-rule-decidable-from-c`` 覆盖第 3 步：按 id 分派能从 C 到达每个示例规则包，越界下标被拒绝而不是夹紧。``f2-bayes-observation-discriminates`` 覆盖第 6 步：导出的模型带条件维度，所以一次观测能区分两个 cell，一条反馈能改一格而不动其余。``interface-split-is-declared`` 覆盖第 4 步与第 7 步——拆分是声明出来的模式，每个引擎一个探针，而不是共享实现。``rule-engine-zero-heap`` 在宿主测量所能支撑的层级上，覆盖第 3 步依赖的确定性。"
 
 #: ../../source/guides/walkthrough.rst:236 51344db484224a6ba660bf5d712691ce
 msgid ""

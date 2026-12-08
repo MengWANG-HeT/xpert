@@ -19,9 +19,8 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/examples/ev_charging.rst:2 b7c7012fadf847cb8ba601676e773dea
-#, fuzzy
 msgid "EV charging"
-msgstr "可用充电窗口"
+msgstr "电动汽车充电"
 
 #: ../../source/examples/ev_charging.rst:-1 b071aab3d79c4191a0336ae81361829d
 msgid "Fidelity"

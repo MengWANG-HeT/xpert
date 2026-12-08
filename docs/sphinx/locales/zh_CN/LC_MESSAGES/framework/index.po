@@ -20,7 +20,6 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/framework/index.rst:2 6d7a28b508994aaa92c07e82722cbfd2
-#, fuzzy
 msgid "Concepts"
 msgstr "核心概念"
 

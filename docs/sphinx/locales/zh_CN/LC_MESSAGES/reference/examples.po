@@ -35,13 +35,12 @@ msgid "This group serves"
 msgstr "本组服务于什么"
 
 #: ../../source/reference/examples.rst:10 a073c3517491416f9a23e230830fc80c
-#, fuzzy
 msgid ""
 "Read this page when you want a model to imitate rather than a theory, or "
 "when you are wiring one of the delivered domains into a caller. The "
 "washing machine is the frozen specification; the other nine are worked "
 "examples."
-msgstr "当你要的是一个可以仿效的模型而不是一套理论，或者当你把某个交付的域接到调用方里时，读这一页。洗衣机是冻结的规格；另外九个是走查用的骨架。"
+msgstr "当你要的是一个可以仿效的模型而不是一套理论，或者当你把某个交付的域接到调用方里时，读这一页。洗衣机是冻结的规格；另外九个是完整走查过的示例。"
 
 #: ../../source/reference/examples.rst:15 3e0fd12736ce43c980561507f3836570
 msgid "Entry points"
@@ -151,16 +150,13 @@ msgstr ""
 "（``washing_api.h:64``）"
 
 #: ../../source/reference/examples.rst:50 e7c958657b5c4b77942885a33f1f9092
-#, fuzzy
 msgid ""
 "The table shows one representative call per shape rather than all of "
 "them. Each of the nine examples pairs a rule pack with a Bayesian pack, "
 "so each answers ``manifest`` through both packs and "
 "``make_uniform_model`` through the Bayesian one; the washing pack exposes"
 " a manifest and a richer rule pipeline instead of a Bayesian schema."
-msgstr ""
-"表中每种形态只列一个代表性调用，而不是全部。九个骨架各自暴露同样的两个钩子，因此存在九个 manifest "
-"构建器和九个均匀模型构建器；洗衣机的包暴露一个 manifest 和一条更丰富的规则流水线，而不是贝叶斯 schema。"
+msgstr "表中每种形态只列一个代表性调用，而不是全部。九个示例各自把一个规则包与一个贝叶斯包配成一对，所以每个都通过两个包回答 ``manifest``，并通过贝叶斯包回答 ``make_uniform_model``；洗衣机的包暴露一个 manifest 和一条更丰富的规则流水线，而不是贝叶斯 schema。"
 
 #: ../../source/reference/examples.rst:57 ea1a2ed5c2394137b997c435ca9ffc88
 msgid "Data shapes"
@@ -288,16 +284,13 @@ msgstr ""
 "侧从同一个宏推导出自己的上界，而不是另声明一个（``types.hpp:33``）。"
 
 #: ../../source/reference/examples.rst:96 8a8926567eaa45929c333f4b86e32fdd
-#, fuzzy
 msgid ""
 "Every Bayesian pack here is a uniform prior over its support, not a "
 "trained model (claim ``dryer-bayes-skeleton``). Nine domains carry one "
 "and the washing machine does not: its Bayesian side is a runtime model "
 "file, which is why the rule list and the Bayesian list differ in length "
 "(``domain_list.hpp:36``, ``domain_list.hpp:43``)."
-msgstr ""
-"这里的每个贝叶斯包都是均匀先验骨架，不是训练过的模型（断言 ``dryer-bayes-"
-"skeleton``）。九个域各带一个，洗衣机不带：它的贝叶斯侧是运行期模型文件，这就是规则清单与贝叶斯清单长度不同的原因（``domain_list.hpp:36``、``domain_list.hpp:43``）。"
+msgstr "这里的每个贝叶斯包都是其支撑集上的均匀先验，不是训练过的模型（断言 ``dryer-bayes-skeleton``）。九个域各带一个，洗衣机不带：它的贝叶斯侧是运行期模型文件，这就是规则清单与贝叶斯清单长度不同的原因（``domain_list.hpp:36``、``domain_list.hpp:43``）。"
 
 #: ../../source/reference/examples.rst:103 657acf3f82ff40a1ab8cf862cffe29fc
 msgid "When it says no"
@@ -344,31 +337,28 @@ msgid "split the load, or raise the bound and rebuild both the C and C++ sides"
 msgstr "拆分这一炉，或提高上界并同时重建 C 与 C++ 两侧"
 
 #: ../../source/reference/examples.rst:119 aaa0726749734058b1dcec18f97c0e53
-#, fuzzy
 msgid ""
 "The ``manifest`` builders and the nine uniform-model builders do not "
 "return codes: a pack either compiles or it does not."
-msgstr "这两个 ``manifest`` 构建器和九个均匀模型构建器都不返回错误码：一个骨架要么按它声明的维度通过编译，要么不通过。"
+msgstr "这些 ``manifest`` 构建器与九个均匀模型构建器都不返回错误码：一个包要么通过编译，要么不通过。"
 
 #: ../../source/reference/examples.rst:123 9c9b883c0a91472d8118ec286bd5dc2e
 msgid "What this group does not do"
 msgstr "本组不做什么"
 
 #: ../../source/reference/examples.rst:125 f5557027c2894e26abf51ea9515ae9b5
-#, fuzzy
 msgid ""
 "It does not claim that an example pack is effective. Nine domains are "
 "worked through, and their outputs are not validated for real-world "
 "behaviour."
-msgstr "它不声称骨架是有效的。九个域只是被走查一遍，它们的输出没有为真实场景中的行为做过验证。"
+msgstr "它不声称一个示例包是有效的。九个域被完整走查过，它们的输出没有为真实场景中的行为做过验证。"
 
 #: ../../source/reference/examples.rst:127 90edf1261154406bb525f6efdc000212
-#, fuzzy
 msgid ""
 "It does not make the ten domains symmetric. One domain is the frozen "
 "specification, the other nine are uncalibrated examples, and only nine "
 "have a Bayesian pack."
-msgstr "它不让十个域彼此对称。一个域是冻结的规格，九个是骨架，且只有九个带贝叶斯包。"
+msgstr "它不让十个域彼此对称。一个域是冻结的规格，另外九个是未标定的示例，且只有九个带贝叶斯包。"
 
 #: ../../source/reference/examples.rst:130 5adaf3f10599492a95e49a72be963c04
 msgid ""
@@ -401,19 +391,16 @@ msgid "the engine behind the Bayesian packs: :doc:`bayes`"
 msgstr "贝叶斯包背后的引擎：:doc:`bayes`"
 
 #: ../../source/reference/examples.rst:141 4f93bc500a754022a42b8ca5dfd73db3
-#, fuzzy
 msgid ""
 "the most complete example written up end to end: "
 ":doc:`../examples/washing_machine`"
-msgstr "从头到尾写透的旗舰域：:doc:`../examples/washing_machine`"
+msgstr "从头到尾写透的最完整示例：:doc:`../examples/washing_machine`"
 
 #: ../../source/reference/examples.rst:143 40383d6bc2a74304bde37572a24e9987
-#, fuzzy
 msgid "a smaller example written up end to end: :doc:`../examples/dryer`"
-msgstr "从头到尾写透的一个骨架：:doc:`../examples/dryer`"
+msgstr "从头到尾写透的一个更小的示例：:doc:`../examples/dryer`"
 
 #: ../../source/reference/examples.rst:145 ee6aa491c0074138bca800614aec9bce
-#, fuzzy
 msgid ""
 "Three claim ids cover part of this page. ``washing-frozen`` covers the "
 "washing machine's status as the frozen specification. ``dryer-skeleton`` "
@@ -423,9 +410,5 @@ msgid ""
 " a single uniform distribution. No claim in the ledger covers the "
 "individual domain enumerations; those are read from each "
 "``examples/*.hpp`` header."
-msgstr ""
-"三个断言 id 覆盖本页的一部分。``washing-frozen`` 覆盖旗舰域作为冻结规格的地位。``dryer-skeleton`` "
-"覆盖骨架的性格：可运行、有解释，且不声称精度。``f2-bayes-observation-discriminates`` "
-"覆盖九个贝叶斯包的条件结构，正是它使它们不只是一个均匀分布。账本里没有断言覆盖各个域的枚举量；它们读自每个 ``examples/*.hpp`` "
-"头文件。"
+msgstr "三个断言 id 覆盖本页的一部分。``washing-frozen`` 覆盖洗衣机作为冻结规格的地位。``dryer-skeleton`` 覆盖示例的性格：可运行、有解释，且不声称精度。``f2-bayes-observation-discriminates`` 覆盖九个贝叶斯包的条件结构，正是它使它们不只是一个均匀分布。账本里没有断言覆盖各个域的枚举量；它们读自每个 ``examples/*.hpp`` 头文件。"
 

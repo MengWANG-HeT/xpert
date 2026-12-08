@@ -44,13 +44,12 @@ msgid ""
 msgstr "读者带来两件机器自己量不出来的事实：这一炉是什么材质、有多脏。决策只有一个程序，而程序同时决定了温度与是否启用热烘干。两项输入都不是偏好，所以猜错不是口味问题。"
 
 #: ../../source/examples/dishwasher.rst:16 c751e3182f574f86b1478051c0c7c9f1
-#, fuzzy
 msgid ""
 "This page is the washing-machine loop with a different vocabulary and a "
 "different conservative answer: where the washing machine falls back to "
 "the gentlest cycle it can still call a wash, this domain falls back to "
 "the one programme that exists to protect what is being washed."
-msgstr "本页就是洗衣机那条闭环，换了一套词表，也换了一个保守答案：旗舰页回退到仍算得上一次洗涤的最温和循环，而本域回退到唯一为保护被洗物而存在的程序。"
+msgstr "本页就是洗衣机那条闭环，换了一套词表，也换了一个保守答案：洗衣机回退到仍算得上一次洗涤的最温和循环，而本域回退到唯一为保护被洗物而存在的程序。"
 
 #: ../../source/examples/dishwasher.rst:22 ee9ace5801d24605bbac485d68c9d510
 msgid "Dual-engine coexistence"

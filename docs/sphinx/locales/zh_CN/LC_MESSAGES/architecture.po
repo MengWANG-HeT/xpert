@@ -24,15 +24,12 @@ msgid "Architecture: observation, decision, feedback"
 msgstr "架构：观测、决策、反馈"
 
 #: ../../source/architecture.rst:4 4e3847a416564dd486ce55ffc6bb780b
-#, fuzzy
 msgid ""
 "This page answers where each stage of the loop lands in code, and which "
 "surface can reach it. It does not answer what a pack must declare — that "
 "is :doc:`reference/pack` — and it does not restate the headers or the "
 "error families, which belong to :doc:`../reference/api`."
-msgstr ""
-"本页回答循环的每个阶段落在代码的哪里，以及哪个接口面能够到它。它不回答一个包必须声明什么——那是 :doc:`reference/pack` "
-"——也不重述头文件或错误类别，那些属于 :doc:`../framework/api-surfaces`。"
+msgstr "本页回答循环的每个阶段落在代码的哪里，以及哪个接口面能够到它。它不回答一个包必须声明什么——那是 :doc:`reference/pack` ——也不重述头文件或错误类别，那些属于 :doc:`../reference/api`。"
 
 #: ../../source/architecture.rst:10 f0850a4b687f4f6f8ea68ea5ab855ebf
 msgid "The loop in one table"
@@ -240,12 +237,11 @@ msgid "Python"
 msgstr ""
 
 #: ../../source/architecture.rst:85 fb52062b4298431380eb79220c3d39ae
-#, fuzzy
 msgid ""
 "what the C ABI reaches; the indexed entry exists so that callers other "
 "than C++ can decide packs other than the washing machine "
 "(``xpert_api.h:66``)"
-msgstr "C ABI 够得到的一切；那条按索引的入口存在，是为了让 C++ 之外的调用方也能决策旗舰之外的包（``xpert_api.h:66``）"
+msgstr "C ABI 够得到的一切；那条按索引的入口存在，是为了让 C++ 之外的调用方也能决策洗衣机之外的包（``xpert_api.h:66``）"
 
 #: ../../source/architecture.rst:88 77910a999cc240b39bed6818958afcc9
 msgid "anything the C ABI cannot reach"

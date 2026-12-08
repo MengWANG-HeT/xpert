@@ -24,7 +24,6 @@ msgid "What must hold to run on an MCU"
 msgstr "要在 MCU 上运行，必须成立什么"
 
 #: ../../source/guides/mcu-and-zero-heap.rst:4 29368f93789c43eb9b4bf17e9efa887e
-#, fuzzy
 msgid ""
 "The rule engine is designed for a part with no heap and no exceptions, "
 "and the project has never run it on one. This page answers what has to be"
@@ -32,9 +31,7 @@ msgid ""
 "and cannot tell you about that. It does not answer which board to pick — "
 "that is :doc:`../evidence/mcu-soc` — and it does not claim any number "
 "here was measured on silicon, because none was."
-msgstr ""
-"规则引擎是按「没有堆、没有异常」的芯片设计的，而这个项目从没在这样一颗芯片上跑过它。本页回答：在把它交叉编译进镜像之前，哪些事情必须成立，以及构建过程能、不能告诉你什么。它不回答该选哪块板——那是"
-" :doc:`../framework/mcu-soc` ——也不主张这里的任何数字是在硅片上测出来的，因为没有一个是。"
+msgstr "规则引擎是按「没有堆、没有异常」的芯片设计的，而这个项目从没在这样一颗芯片上跑过它。本页回答：在把它交叉编译进镜像之前，哪些事情必须成立，以及构建过程能、不能告诉你什么。它不回答该选哪块板——那是 :doc:`../evidence/mcu-soc` ——也不主张这里的任何数字是在硅片上测出来的，因为没有一个是。"
 
 #: ../../source/guides/mcu-and-zero-heap.rst:11
 #: 3823aa2c6e9e4c90995efc94fd3dcdcc
@@ -100,11 +97,10 @@ msgstr "**超出范围**"
 
 #: ../../source/guides/mcu-and-zero-heap.rst:28
 #: 371e9ddc99e241d993a6fca195419a31
-#, fuzzy
 msgid ""
 "timing, RAM and ROM measurements on a board; see :doc:`../evidence/mcu-"
 "soc`"
-msgstr "板上的时延、RAM 与 ROM 实测；见 :doc:`../framework/mcu-soc`"
+msgstr "板上的时延、RAM 与 ROM 实测；见 :doc:`../evidence/mcu-soc`"
 
 #: ../../source/guides/mcu-and-zero-heap.rst:32
 #: d3dcef5a02f54ff2912def127a071fe7
@@ -487,7 +483,6 @@ msgstr ""
 
 #: ../../source/guides/mcu-and-zero-heap.rst:179
 #: 00ce3ab2318a43919420d7196753f770
-#, fuzzy
 msgid ""
 "This page does not claim the library has ever run on an MCU. It has not. "
 "``docs/evidence-matrix.md`` says so in its own words — no board has run a"
@@ -501,13 +496,7 @@ msgid ""
 "name and a repository variable, and no result from it is committed here. "
 "The sizes above are host sizes, the budget is arithmetic, and the "
 "determinism check is two runs in one process."
-msgstr ""
-"本页不主张这个库曾在 MCU 上运行过。它没有。``docs/evidence-matrix.md`` "
-"用自己的话说得很清楚：没有任何板子跑过一个包，而每一行本该需要这类证据的，写的是「未测量」，而不是拿一次模拟来顶替。``docs/sphinx/source/framework"
-"/mcu-soc.rst`` 一开头就说，项目没有 MCU 或 SoC "
-"的硬件测量。交叉编译那条流水线只证明工具链能产出架构正确的静态库，证明不了别的；``test_package/`` 下的 Renode 与 "
-"QEMU "
-"脚本确实存在，而没有任何工作流调用它们；通往板子的唯一路径是一步传输，它由一个分支名和一个仓库变量门控，而它产生的任何结果都没有提交在这里。上面那些尺寸是主机尺寸，预算是算术，确定性检查是一个进程内的两次运行。"
+msgstr "本页不主张这个库曾在 MCU 上运行过。它没有。``docs/evidence-matrix.md`` 用自己的话说得很清楚：没有任何板子跑过一个包，而每一行本该需要这类证据的，写的是「未测量」，而不是拿一次模拟来顶替。``docs/sphinx/source/evidence/mcu-soc.rst`` 一开头就说，项目没有 MCU 或 SoC 的硬件测量。交叉编译那条流水线只证明工具链能产出架构正确的静态库，证明不了别的；``test_package/`` 下的 Renode 与 QEMU 脚本确实存在，而没有任何工作流调用它们；通往板子的唯一路径是一步传输，它由一个分支名和一个仓库变量门控，而它产生的任何结果都没有提交在这里。上面那些尺寸是主机尺寸，预算是算术，确定性检查是一个进程内的两次运行。"
 
 #: ../../source/guides/mcu-and-zero-heap.rst:192
 #: f37dd3797c6f412c8c5ad8e14601f135

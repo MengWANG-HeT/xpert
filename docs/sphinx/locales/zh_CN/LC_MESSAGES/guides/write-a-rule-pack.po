@@ -202,7 +202,6 @@ msgstr "一份穷尽枚举，其声明的乘积与计数一致"
 
 #: ../../source/guides/write-a-rule-pack.rst:63
 #: 2628da2166d94f79b58f1d14541dca09
-#, fuzzy
 msgid ""
 "Only one pack in this repository implements the middle row — "
 "``include/xpert/examples/washing_machine/rule_pack.hpp``. The nine "
@@ -210,10 +209,7 @@ msgid ""
 "by ``RuleEngine``. That is a real gap and not a page's mistake: it is why"
 " the split between the two engines is declared in data rather than left "
 "to prose. If you want both, you have to write both rows."
-msgstr ""
-"本仓库只有一个包实现了中间那行——``include/xpert/examples/washing_machine/rule_pack.hpp``。九个"
-" F2 包实现的是第三行，``RuleEngine`` "
-"驱动不了它们。这是真实缺口，不是本页的失误：正因如此，两个引擎之间的拆分写在数据里，而不是留给散文。两行都要，就得两行都写。"
+msgstr "本仓库只有一个包实现了中间那行——``include/xpert/examples/washing_machine/rule_pack.hpp``。九个示例规则包实现的是第三行，``RuleEngine`` 驱动不了它们。这是真实缺口，不是本页的失误：正因如此，两个引擎之间的拆分写在数据里，而不是留给散文。两行都要，就得两行都写。"
 
 #: ../../source/guides/write-a-rule-pack.rst:70
 #: dea746ca2f92494088cd74f0e81fbda3

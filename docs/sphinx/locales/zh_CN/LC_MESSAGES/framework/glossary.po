@@ -169,17 +169,13 @@ msgid "贝叶斯引擎"
 msgstr ""
 
 #: ../../source/framework/glossary.rst:43 5e536b9f5a7a4df1a6d30de74e96cfd3
-#, fuzzy
 msgid ""
 "the conditioned-conjugate-count engine; runtime data-driven, and it "
 "builds its distributions per call (``infer.hpp:13``). No type carries "
 "this name: the engine is the free functions in ``engine/bayes/infer.hpp``"
 " over a ``bayes::Model``, and ``interfaces.json`` records the split "
 "interface (``mode: split``) instead of a second class"
-msgstr ""
-"条件化共轭计数引擎；运行期数据驱动、有界堆。没有同名类型：引擎是 ``engine/bayes/infer.hpp`` 里作用于 "
-"``bayes::Model`` 的自由函数，``interfaces.json`` 按拆分接口（``mode: "
-"split``）记录，而不是第二个类"
+msgstr "条件化共轭计数引擎；运行期数据驱动，且每次调用都构建自己的分布（``infer.hpp:13``）。没有同名类型：引擎是 ``engine/bayes/infer.hpp`` 里作用于 ``bayes::Model`` 的自由函数，``interfaces.json`` 按拆分接口（``mode: split``）记录，而不是第二个类"
 
 #: ../../source/framework/glossary.rst:44 141738aa74824f5db15094d8dbd54ff6
 msgid "``Domain Pack``"
@@ -416,12 +412,11 @@ msgid "保真度一级/二级"
 msgstr ""
 
 #: ../../source/framework/glossary.rst:115 3e9220e7e7704de29b876e0ee762c7d9
-#, fuzzy
 msgid ""
 "The first level aligns with a frozen reference; the second is an "
 "uncalibrated experimental example. Neither proves real-world "
 "effectiveness; see :doc:`fidelity`."
-msgstr "F1 与冻结的参考对齐；F2 是未标定的实验案例。两个标签均不证明真实世界效果；参见 :doc:`fidelity`。"
+msgstr "第一级与冻结的参考对齐；第二级是一个未标定的实验示例。两者都不证明真实世界效果；参见 :doc:`fidelity`。"
 
 #: ../../source/framework/glossary.rst:116 6342287aebaf43b89fa4c928055df8bd
 msgid "``E1–E4``"
@@ -614,12 +609,11 @@ msgid ""
 msgstr "使用板卡描述（``.repl``）的平台模拟器，与 QEMU 互补；不能替代硬件测试"
 
 #: ../../source/framework/glossary.rst:175 ada9a4a074d04b21a6882293c14d73f1
-#, fuzzy
 msgid ""
 "``SiL`` is fixed as QEMU; Renode is a later, complementary board-level "
 "deliverable. Both execute selected cases in simulated environments; "
 "neither establishes behaviour on physical hardware."
-msgstr "计划将 ``SiL`` 的载体定为 QEMU；Renode 是后来补充的板级模拟工具。两者都在模拟环境中运行选定用例，均不能证明物理硬件上的行为。"
+msgstr "``SiL`` 的载体固定为 QEMU；Renode 是后来补充的板级交付物。两者都在模拟环境中执行选定用例，都不能确立物理硬件上的行为。"
 
 #~ msgid ""
 #~ "F1 is frozen (may claim accuracy); "

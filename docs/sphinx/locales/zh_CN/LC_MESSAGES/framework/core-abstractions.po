@@ -327,15 +327,12 @@ msgstr "错误通道与状态快照"
 
 #: ../../source/framework/core-abstractions.rst:119
 #: fe6d4493dcdb4fd3993ddbe049f3301a
-#, fuzzy
 msgid ""
 "**No C++ exceptions.** Fallible core functions return ``etl::expected<T, "
 "xpert_err_t>``; infallible functions return a bare value and are "
 "``noexcept``. The five error-code families are documented in "
 ":doc:`../reference/api`."
-msgstr ""
-"**禁用 C++ 异常。** 可失败的 core 函数返回 ``etl::expected<T, "
-"xpert_err_t>``；不可失败函数返回裸值并标记 ``noexcept``。五类错误码见 :doc:`api-surfaces`。"
+msgstr "**禁用 C++ 异常。** 可失败的 core 函数返回 ``etl::expected<T, xpert_err_t>``；不可失败函数返回裸值并标记 ``noexcept``。五个错误码族见 :doc:`../reference/api`。"
 
 #: ../../source/framework/core-abstractions.rst:123
 #: 816b0ef9a6c24a68b0bcaabeb5ccf53e
