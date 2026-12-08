@@ -1,11 +1,15 @@
 #pragma once
 
 /**
- * @brief xpert 洗衣机域规则包：五件套 + 确定性决策管道（1:1 等价移植）。
+ * @ingroup group_examples
+ * @file rule_pack.hpp
  *
- * 总流程顺序固定：校验 → 9kg 门禁 → 派生 → 拆分 → 选程序 → 解析参数。
- * 派生级联、拆分顺序、路由优先级不可重排（§5.6）。
- *
+ * @brief [en] Washing rule pack: a line-for-line port of the frozen reference, in six stages.
+ * @brief [zh] 洗衣机规则包：定稿参考实现的逐行等价移植，六个阶段顺序固定。
+ * @warning [en] `WashingRulePack` declares none of the `HasRuleSurface` members, so `xpert_rule_shape` and `xpert_rule_decide` answer `XPERT_ERR_RANGE` for every request; `xpert_washing_evaluate` is its only entry point.
+ * @warning [zh] `WashingRulePack` 没有声明任何一个 `HasRuleSurface` 成员，于是 `xpert_rule_shape` 与 `xpert_rule_decide` 对任何请求都返回 `XPERT_ERR_RANGE`；它唯一的入口是 `xpert_washing_evaluate`。
+ * @note [en] The only `RulePackList` entry with no `BayesPackList` counterpart, and the only manifest id without the _rule suffix.
+ * @note [zh] `RulePackList` 里唯一没有 `BayesPackList` 对应项的条目，也是唯一不带 _rule 后缀的 manifest id。
  * @since 0.1
  */
 

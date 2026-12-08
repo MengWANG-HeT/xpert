@@ -1,14 +1,15 @@
 #pragma once
 
 /**
- * @brief xpert 灌溉 F2 域包（规则 F2 + 贝叶斯 schema + 均匀先验）。
+ * @ingroup group_examples
+ * @file irrigation.hpp
  *
- * 决策表穷尽：土壤 4 × 天气 4 = 16 例。保守回退：任一维 Unknown → 不灌溉。
- *
- * 「不灌溉」在这里是保守答案而不是省事答案：DOE 与 EPA 都把「跳过灌溉」当作高级控制器的
- * 核心能力（土壤够湿或有雨即取消），过量浇水是这类设备成本最高的错误且不可撤回；而漏一次
- * 浇水可以补，淹一次不行。
- *
+ * @brief [en] Irrigation: moisture and weather pick skip, ten minutes or twenty-five minutes.
+ * @brief [zh] 灌溉域：湿度与天气决定不浇、10 分钟或 25 分钟。
+ * @warning [en] `Adequate` and `Wet` are the same answer: both return `Plan::Skip` under every weather, so two of the three determinate soil values cannot be told apart from the output and no caller can recover which one an input carried.
+ * @warning [zh] `Adequate` 与 `Wet` 是同一个答案：任何天气下二者都返回 `Plan::Skip`，于是三个确定土壤值里有两个无法从输出上区分，调用方也复原不出输入带的是哪一个。
+ * @note [en] Once the soil reads dry, the weather alone sets the duration: clear gets `kLongMin` and cloudy gets `kMediumMin`, while rain has already been absorbed by the skip branch.
+ * @note [zh] 土壤一旦判为干，时长就只由天气决定：晴走 `kLongMin`，阴走 `kMediumMin`，而雨天已经被不灌溉分支接走了。
  * @since 0.1
  */
 

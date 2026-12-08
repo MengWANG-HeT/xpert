@@ -1,13 +1,15 @@
 #pragma once
 
 /**
- * @brief xpert 烘干机 F2 域包（贯通骨架：规则 F2 + 贝叶斯 schema + 均匀先验）。
+ * @ingroup group_examples
+ * @file dryer.hpp
  *
- * F2 保真度：可运行、可解释、可扩展；不声称精度（validity=Unverified）。
- * 保守回退：Unknown → 低温 + 短时；贝叶斯空 cell → 回退 m0_alpha（均匀 → Fallback）。
- *
- * 决策表穷尽：面料 4 × 负载 4 = 16 例，每例都有已命名输出（DoD 3）。
- *
+ * @brief [en] Dryer: fabric and load size choose a 50/60/70 °C step and a run time.
+ * @brief [zh] 烘干机域：面料与装载量选 50/60/70 °C 档与时长。
+ * @warning [en] `DryResult::dry_enabled` is set by its initialiser alone: no branch assigns it, so it is true in every one of the 16 cases, fallback included, and a consumer reading it as "this cycle dries" is reading a constant.
+ * @warning [zh] `DryResult::dry_enabled` 只由初始化器决定：没有任何分支给它赋值，于是 16 个例全为 true（含未知回退），把它当作「这一轮会烘干」来读，读到的其实是个常量。
+ * @note [en] The only enum in this group whose enumerators carry a physical value: `Low` 50, `Medium` 60 and `High` 70 are the temperature, so the output label and the setpoint are the same number.
+ * @note [zh] 本组唯一把物理量写进枚举的包：`Low` 50、`Medium` 60、`High` 70 就是温度，输出标签与设定值因此是同一个数。
  * @since 0.1
  */
 

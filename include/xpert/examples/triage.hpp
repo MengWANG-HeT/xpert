@@ -1,15 +1,15 @@
 #pragma once
 
 /**
- * @brief xpert 工作项分诊 F2 域包（规则 F2 + 贝叶斯 schema + 均匀先验）。
+ * @ingroup group_examples
+ * @file triage.hpp
  *
- * **这不是医疗器械，也不对病人分诊。** 它分诊的是服务台/现场工单：输入是「影响了多少人」
- * 与「工作是否被卡住」，输出是处理优先级。plan §7.5 要求 triage 示例显式非医疗——这里不是
- * 靠免责声明把一句危险的话圆回来，而是这个域从一开始就不处理任何临床信息。
- *
- * 决策表穷尽：影响面 4 × 阻塞度 4 = 16 例。保守回退：任一维 Unknown → 立即升级给人。
- * 注意这是本库里唯一「保守 = 最高优先级」的域：漏判一个全局中断的代价，远高于多叫醒一个人。
- *
+ * @brief [en] Triage: impact and blocking raise a priority from immediate down to deferred.
+ * @brief [zh] 分诊域：影响面与阻塞程度抬升优先级，从立即到延后。
+ * @warning [en] `Impact::Department` and `Impact::Single` produce the same priority in all three determinate blocking rows, so the three-value impact axis behaves as two: only `Widespread` ever changes an answer, and one of the three values carries no information beyond another.
+ * @warning [zh] `Impact::Department` 与 `Impact::Single` 在三个确定的阻塞行里给出同一个优先级，于是这个三值的影响面轴实际只有两档：只有 `Widespread` 会改变答案，三个取值里有一个相对另一个不携带任何信息。
+ * @note [en] `TriageOut` defaults to `Priority::Immediate`, which is what `is_conservative` asks for, so a default-constructed result is already the conservative answer and `certainty` is the only field that reports the fallback.
+ * @note [zh] `TriageOut` 默认就是 `Priority::Immediate`，正是 `is_conservative` 要的值，因此默认构造的结果已经是保守答案，报告回退的只有 `certainty` 一个字段。
  * @since 0.1
  */
 

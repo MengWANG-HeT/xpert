@@ -1,11 +1,15 @@
 #pragma once
 
 /**
- * @brief xpert EV 充电 F2 域包（规则 F2 + 贝叶斯 schema + 均匀先验）。
+ * @ingroup group_examples
+ * @file ev_charging.hpp
  *
- * 决策表穷尽：剩余电量 4 × 可用窗口 4 = 16 例。保守回退：任一维 Unknown → 慢充，
- * 「既不会把人丢在路上、也不会用大电流伤电池」——这是本域里唯一同时满足两条约束的档。
- *
+ * @brief [en] EV charging: charge level and window choose trickle, standard, fast or defer.
+ * @brief [zh] 电动车充电域：电量与时间窗决定慢充、标准、快充或延后。
+ * @warning [en] `kDailyCeiling` is declared and never read, and `ChargeOut::target_soc` is set by its initialiser alone, so nothing enforces a daily ceiling and every result reports 80 — including the fallback whose comment advertises that 80.
+ * @warning [zh] `kDailyCeiling` 只是声明，从未被读取；`ChargeOut::target_soc` 也只由初始化器决定。于是没有任何东西在执行日常上限，每个结果都报 80，包括注释里写着「慢充 / 80%」的那条回退。
+ * @note [en] `Soc::High` defers before the short-window branch is reached, so a battery already inside the daily band is never fast-charged even when the window is short; only the two lower charge levels reach `Plan::Fast`.
+ * @note [zh] `Soc::High` 在时间窗分支之前就延后，于是已经落在日常区间内的电池即使窗口很短也不会快充；只有较低的两档电量才会走到 `Plan::Fast`。
  * @since 0.1
  */
 

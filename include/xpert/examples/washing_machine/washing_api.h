@@ -1,10 +1,17 @@
 #pragma once
 
 /**
- * @brief xpert 洗衣机域规则引擎的 C11 ABI（域专用扁平结构）。
+ * @ingroup group_examples
+ * @file washing_api.h
  *
- * 面向非 C++ 主控 / 脚本 / 第三方固件；返回的中文字符串为静态字面量（零拷贝）。
- *
+ * @brief [en] The washing domain's C11 ABI: three flat structs and one entry point.
+ * @brief [zh] 洗衣机域的 C11 ABI：三个扁平结构体与一个入口。
+ * @warning [en] `xpert_washing_evaluate` returns `XPERT_OK`, `XPERT_ERR_NULL` or `XPERT_ERR_RANGE` in the same `int32_t` whose 0-3 range `out->status` spends on `Status`, so 1 is both `Status::SuggestSplit` and `XPERT_ERR_NULL`, and 2 is both `Status::ReloadReweigh` and `XPERT_ERR_RANGE`: read `out->status` for the recommendation, never the return value.
+ * @warning [zh] `xpert_washing_evaluate` 返回的 `XPERT_OK` / `XPERT_ERR_NULL` / `XPERT_ERR_RANGE` 与 `out->status` 里的 `Status` 共用一个 0-3 区间：1 既是 `Status::SuggestSplit` 也是 `XPERT_ERR_NULL`，2 既是 `Status::ReloadReweigh` 也是 `XPERT_ERR_RANGE`；推荐结论只读 `out->status`，不要读返回值。
+ * @warning [en] `temperature_c` is `-2` when nothing was recommended and `-1` when the answer is ambient water, so a single test for `< 0` cannot tell "no recommendation" from "cold wash"; only `program` and `program_name` separate the two.
+ * @warning [zh] `temperature_c` 在未推荐时是 `-2`，推荐常温/冷水时是 `-1`，因此一个 `< 0` 的判断分不开「没推荐」与「冷水洗」；只有 `program` 与 `program_name` 能区分这两种情况。
+ * @note [en] Every `const char *` member is borrowed: `program_name` is `std::string_view::data()` of a static literal, so it must not be freed, and no struct here carries a size field for a later revision.
+ * @note [zh] 每个 `const char *` 成员都是借用：`program_name` 是静态字面量的 `std::string_view::data()`，不可释放；头文件里也没有任何结构体带 size 字段供后续版本扩展。
  * @since 0.1
  */
 

@@ -1,12 +1,15 @@
 #pragma once
 
 /**
- * @brief xpert 维护决策 F2 域包（规则 F2 + 贝叶斯 schema + 均匀先验）。
+ * @ingroup group_examples
+ * @file maintenance.hpp
  *
- * 决策表穷尽：设备状态 4 × 设备关键度 4 = 16 例。这条规则就是 RCM 的核心主张：
- * **同样的状态、不同后果 → 不同维护动作**。保守回退：任一维 Unknown → 立即介入，
- * 因为「白跑一趟」的代价远小于「该停没停」。
- *
+ * @brief [en] Maintenance: condition decides, criticality shifts only degraded and critical rows.
+ * @brief [zh] 维护域：状态决定动作，关键度只影响降级与关键两行。
+ * @warning [en] `Condition::Nominal` returns `Action::Monitor` before `criticality` is read, so a nominal line-stopping asset is monitored exactly like a nominal non-essential one, and the axis that says what a failure costs never applies to the whole top row.
+ * @warning [zh] `Condition::Nominal` 在读取 `criticality` 之前就返回 `Action::Monitor`，于是一个状态正常但停线代价极高的设备与一个无关紧要的设备得到同样的监视结论，衡量失效后果的那条轴对整行都不起作用。
+ * @note [en] Of the sixteen cells, seven carry an unknown on one axis or both, so nine determinate cells are what the three actions are actually chosen from.
+ * @note [zh] 十六个格子里有七格在某一轴或两轴上是未知，真正用来在三个动作之间做选择的只有九格。
  * @since 0.1
  */
 

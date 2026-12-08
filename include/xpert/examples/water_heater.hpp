@@ -1,16 +1,15 @@
 #pragma once
 
 /**
- * @brief xpert 热水器 F2 域包（规则 F2 + 贝叶斯 schema + 均匀先验）。
+ * @ingroup group_examples
+ * @file water_heater.hpp
  *
- * 决策表穷尽：用途 3 × 进水温度 3 = 9 例。保守回退：任一维 Unknown → 49 °C。
- *
- * 为什么 49 °C 是保守值，而不是「更低」或「更高」：
- *  - 49 °C（120 °F）是 CPSC 给出的防烫上限，也是 CDC 的循环热水下限；
- *  - 军团菌的最佳生长区间是 25–45 °C，49 °C 在该区间之上；
- *  - CDC 对储存水温的建议是 ≥60 °C，但它**必须**配合末端恒温混合阀，混合阀不在本库范围内，
- *    所以本域不把 60 °C 作为回退答案，只在明确用途为洗碗且进水偏冷时给出，并在页面写明前提。
- *
+ * @brief [en] Water heater: use and inlet choose 49, 55 or 60 °C under a scald ceiling.
+ * @brief [zh] 热水器域：用途与进水温度选 49/55/60 °C，并以防烫为上限。
+ * @warning [en] The shower branch returns before `inlet` is read, so all three inlet values give the same answer for `Use::Shower`: one of the three uses collapses three input cases into one and the inlet reading is dropped without a trace in the output.
+ * @warning [zh] 淋浴分支在读取 `inlet` 之前就返回，于是三个进水温度取值在 `Use::Shower` 下给出同一个答案：三种用途里有一种把三个输入格并成一格，进水读数被丢掉且输出里没有任何痕迹。
+ * @note [en] Nine cells is the smallest table in this group, and these are the only labels that name a temperature: `safe49`, `warm55` and `store60` are the setpoint in degrees.
+ * @note [zh] 九格是本组最小的决策表，这里的标签也是唯一直接写着温度的：`safe49`、`warm55`、`store60` 就是设定温度的度数。
  * @since 0.1
  */
 

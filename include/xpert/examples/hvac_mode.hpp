@@ -1,11 +1,17 @@
 #pragma once
 
 /**
- * @brief xpert 空调 F2 域包（规则 F2 + 贝叶斯 schema + 均匀先验）。
+ * @ingroup group_examples
+ * @file hvac_mode.hpp
  *
- * 决策表穷尽：模式 5 × 室温 4 = 20 例。保守回退：任一维 Unknown → 送风 + 低风速 + 不给
- * 设定温度（没有设定值就没有控制误差，也不会把房间推到用户没要求的温度）。
- *
+ * @brief [en] HVAC: three comfort modes with a fan fallback, each carrying speed and setpoint.
+ * @brief [zh] 空调域：三种模式加送风兜底，各带风速与设定温度。
+ * @warning [en] `output_labels()` orders the modes `cool`, `heat`, `dry`, `fan` while the Bayesian categorical lists them `fan`, `cool`, `heat`, `dry`, so one argmax index names a different mode in each half and comparing the two by index pairs `cool` with `fan`.
+ * @warning [zh] `output_labels()` 的顺序是 `cool`、`heat`、`dry`、`fan`，贝叶斯 categorical 的顺序是 `fan`、`cool`、`heat`、`dry`，同一个 argmax 下标在两半指向不同模式，按下标对照就会把 `cool` 与 `fan` 当成同一个。
+ * @warning [en] The `mode` condition declares five values including `unknown`, but the categorical declares four, so no inference here can return `unknown` and observing it can only move the other four.
+ * @warning [zh] `mode` 条件声明了包含 `unknown` 的五个取值，而 categorical 只有四个，于是这里的推断永远返回不了 `unknown`，观测到它时只能去推动另外四个。
+ * @note [en] `HvacOut` defaults to `fan` at `Low` speed with no setpoint, which is exactly what `is_conservative` asks for, so a default-constructed result is already the conservative answer.
+ * @note [zh] `HvacOut` 默认就是 `fan` + `Low` + 无设定温度，正好是 `is_conservative` 要的组合，因此默认构造的结果已经是保守答案。
  * @since 0.1
  */
 

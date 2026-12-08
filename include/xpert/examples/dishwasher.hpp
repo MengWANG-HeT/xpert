@@ -1,11 +1,15 @@
 #pragma once
 
 /**
- * @brief xpert 洗碗机 F2 域包（规则 F2 + 贝叶斯 schema + 均匀先验）。
+ * @ingroup group_examples
+ * @file dishwasher.hpp
  *
- * 决策表穷尽：器皿 5 × 污渍 4 = 20 例。保守回退：任一维 Unknown → 玻璃 40 °C 且不加热烘干
- * （最低温、最温和，不裂不变形）。温度档取自公开程序说明（40/50/60/70 °C）。
- *
+ * @brief [en] Dishwasher: ware and soil pick the program, and heat-dry follows the soil level.
+ * @brief [zh] 洗碗机域：器皿与污渍选程序，热烘开关跟随污渍等级。
+ * @warning [en] `is_conservative` asks for `program == Glass40 && !heat_dry`, but `Glass40` survives only as the initialiser value on the two early returns, while `heat_dry` is assigned only on the switch path, where the program is never `Glass40`; the second conjunct cannot decide anything, so reading it as a guard assumes protection the code does not have.
+ * @warning [zh] `is_conservative` 判的是 `program == Glass40 && !heat_dry`，但 `Glass40` 只在两条提前返回上停留在初始化值，而 `heat_dry` 只在那条程序绝不会是 `Glass40` 的 switch 路径上被赋值；第二个合取项永远起不到作用，把它当护栏就是读出了代码没有的保护。
+ * @note [en] Both halves list the four programs in the same order, starting at `glass40`, so a uniform prior's argmax and `output_labels()` name the same program; `hvac_mode` is the one pack here where those orders differ.
+ * @note [zh] 两半的四道程序同序排列，都以 `glass40` 打头，于是均匀先验的 argmax 与 `output_labels()` 指向同一个程序；`hvac_mode` 是本组里唯一顺序不一致的包。
  * @since 0.1
  */
 

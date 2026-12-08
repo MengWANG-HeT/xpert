@@ -1,11 +1,15 @@
 #pragma once
 
 /**
- * @brief xpert 冰箱 F2 域包（规则 F2 + 贝叶斯 schema + 均匀先验）。
+ * @ingroup group_examples
+ * @file refrigerator.hpp
  *
- * 决策表穷尽：食材 5 × 环境 4 = 20 例。保守回退：任一维 Unknown → 最冷档 2 °C。
- * 三个档位都落在 FDA/USDA 的「冷藏 ≤ 4 °C」上限之内（Normal 恰为 4 °C）。
- *
+ * @brief [en] Refrigerator: the food class sets the level; a hot room costs produce one step.
+ * @brief [zh] 冰箱域：食材类别定档，环境偏热时蔬果再降一档。
+ * @warning [en] `is_conservative` is `level == Coldest`, which holds both for the unknown fallback and for two determinate rows — raw meat at any ambient, and ready-to-eat or dairy in a hot room — so it cannot be used to tell whether the input was unknown; only `certainty` can.
+ * @warning [zh] `is_conservative` 判的是 `level == Coldest`，而这条在未知回退上成立，在两个确定行上也成立——生肉不分环境，即食与乳制品在偏热环境——所以它分不出输入是不是未知，能分的只有 `certainty`。
+ * @note [en] Ambient never reaches the raw-meat row: that row is `Coldest` whatever the ambient, and only produce and the ready-to-eat or dairy rows move with it.
+ * @note [zh] 环境温度到不了生肉那一行：无论环境取值如何它都是 `Coldest`，跟着环境走的只有蔬果与即食/乳制品两类。
  * @since 0.1
  */
 

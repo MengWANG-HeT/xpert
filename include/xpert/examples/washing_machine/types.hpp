@@ -1,11 +1,15 @@
 #pragma once
 
 /**
- * @brief xpert 洗衣机域规则包（F1 定稿，确定性 1:1 等价移植）。
+ * @ingroup group_examples
+ * @file types.hpp
  *
- * 移植自 `washing_machine_expert/wash_recommender/{models,engine}.py`（定稿，不调整核心逻辑）。
- * 派生级联顺序、拆分条件、路由优先级、阈值数值逐条等价。
- *
+ * @brief [en] Washing vocabulary: four bitmask axes, thirteen enums and six structs.
+ * @brief [zh] 洗衣机域词表：四条位集轴、十三个枚举与六个结构体。
+ * @warning [en] `Garment::dry_weight_g` documents NaN as "missing", but `weight_valid` is `is_finite(g) && g > 0.0f`, so NaN, `0.0f` and every negative all read as missing: a default-constructed `Garment` can never supply a weight, and any request built from one falls to a retry.
+ * @warning [zh] `Garment::dry_weight_g` 把 NaN 记作「缺失」，而 `weight_valid` 是 `is_finite(g) && g > 0.0f`，于是 NaN、`0.0f` 与所有负值都算缺失：默认构造的 `Garment` 永远给不出重量，任何由它拼出的请求都会落到重填。
+ * @note [en] Only two axes have a whole-set mask, `kMaterialAll` and `kConstructionAll`; both are `uint32_t` although `ConstructionBit` is `uint16_t` and the finish and stain enums are `uint8_t`.
+ * @note [zh] 只有两条轴有全集掩码：`kMaterialAll` 与 `kConstructionAll`；二者都是 `uint32_t`，而 `ConstructionBit` 是 `uint16_t`，后处理与污渍枚举是 `uint8_t`。
  * @since 0.1
  */
 
