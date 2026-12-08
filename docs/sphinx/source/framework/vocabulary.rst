@@ -46,9 +46,11 @@ Runtime registry and compile-time list
   vocabulary, attributes, engines, feedback, and injections; ``FieldRegistry``
   looks up by ``canonical`` or any alias. Adding an attribute appends data and
   never touches core.
-* **Compile-time list** (``pack/registry.hpp``) — a ``TypeList`` records *which
-  domains exist*; adding a domain means adding an include and one ``TypeList``
-  entry, without changing core.
+* **Compile-time list** (``pack/domain_list.hpp``) — ``RulePackList`` and
+  ``BayesPackList`` record *which* domains exist; adding a domain means adding
+  an include and one list entry, without changing core. ``pack/registry.hpp``
+  is only the mechanism those lists are built from: a ``TypeList`` template and
+  the ``for_each_type`` walk over it.
 
 The domain-pack contract
 ------------------------
