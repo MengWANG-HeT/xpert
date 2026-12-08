@@ -1,0 +1,141 @@
+Reproducing the numbers on this site
+====================================
+
+This page answers one question: which command regenerates or re-checks each number this
+site prints, and what has to be installed first? It does not claim that a command which
+passes on one operating system, compiler or Conan cache passes on another.
+
+Before you run anything
+-----------------------
+
+The gates are Python scripts with no dependency beyond the standard library and git. The
+package suite needs Conan 2, a C++17 compiler and the ETL headers Conan fetches. The
+emulator sweeps need ``qemu-system-arm``, Renode and the cross toolchains. The
+documentation build needs Doxygen, Graphviz and the pinned Sphinx stack the Docs job
+installs (``docs-build.yml:30``). Redrawing a figure additionally needs matplotlib at the
+version the pins record; nothing else does.
+
+One command that runs every project gate
+----------------------------------------
+
+From the repository root:
+
+.. code-block:: bash
+
+   bash .github/project/ci.sh
+
+The script discovers every ``*_gate.py`` rather than carrying a list, and the inventory
+refuses a gate that exists but is named by no covered entry (``p3_gate.py:10``). It runs
+every check first and every ``--selftest`` afterwards, because a gate that has never been
+shown to fail is a gate nobody should trust (``p3_gate.py:19``). CI reaches the same file
+through the project-gates job (``ci-orchestrator.yml:230``).
+
+The script does not run the emulator sweeps, and that is a rule, not an omission: a heavy
+check may only run in the caller declared for it (``ci_policy_gate.py:32``).
+
+The package and its suite
+-------------------------
+
+The Tests job builds and runs the suite with the build type the controller injects:
+
+.. code-block:: bash
+
+   conan create . -s build_type=Debug --build=missing
+
+Reproduce the shape rather than the number. Tests run on two OS legs
+(``full-test-automation.yml:39``). The build job covers three OS legs
+(``ci-build-test.yml:29``) but switches the suite off there (``ci-build-test.yml:77``),
+so a green Windows build is a compile result, not a test result. The suite's transcript
+is uploaded as an artifact (``full-test-automation.yml:110``), and the coverage summary
+the job asserts is written under ``test_package/test/export/coverage/``
+(``full-test-automation.yml:127``).
+
+The document gates
+------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 40 26
+
+   * - Command
+     - Number or property it re-checks
+     - Owner
+   * - ``python3 .github/project/claim_gate.py``
+     - the claim count and the level spread; no claim above level three today
+     - ``claim_gate.py:829``
+   * - ``python3 .github/project/domain_gate.py``
+     - registered packs, delivered domains, planned domains
+     - ``domain_gate.py:393``
+   * - ``python3 .github/project/kat_gate.py``
+     - every vector appears in the corpus, and the model hash matches its pin
+     - ``kat_gate.py:18``, ``kat_gate.py:28``
+   * - ``python3 .github/project/docsexamples_gate.py``
+     - both figure hashes, and every shown program compiles and matches its transcript
+     - ``docsexamples_gate.py:43``, ``docsexamples_gate.py:51``
+   * - ``python3 .github/project/citation_gate.py``
+     - every ``path:line`` in the site resolves to a statement
+     - ``citation_gate.py:252``
+   * - ``python3 .github/project/docsurface_gate.py``
+     - the compliance mirror, and how much of each catalog is translated
+     - ``docsurface_gate.py:1911``, ``docsurface_gate.py:1920``
+   * - ``python3 .github/misc/gates.py format``
+     - the formatted file count
+     - ``gates.py:497``
+
+Figures and the KAT pins
+------------------------
+
+Two different checks are easy to confuse. The figure pins live in
+``docs/sphinx/examples/figures.json`` and are recomputed by the examples gate, which
+compares both the CSV and the PNG hash and reports neither without a compiler or a
+plotting library (``docsexamples_gate.py:43``). The tool that draws figures also accepts
+``--check``, and that flag is not the pin check: it tests that each PNG exists and then
+reports success, so it can pass on a figure whose bytes no longer match their pin.
+Treat the gate as the check.
+
+To redraw, install matplotlib at the pinned version and run the tool without ``--check``;
+it rewrites the pins as it draws. Commit the CSV, the PNG and the pins together, or the
+gate is red for a reason you already know.
+
+The KAT pins work the same way from the other side. The vectors are derived from the
+corpus, and the gate re-derives the containment from the two committed files, so the
+generator is not trusted (``kat_gate.py:18``). The Bayesian model's identity is a hash and
+a length, not a byte count alone (``kat_gate.py:28``).
+
+The documentation build
+-----------------------
+
+.. code-block:: bash
+
+   python3 docs/build.py
+
+This runs ``make gettext`` and ``sphinx-intl update`` and then renders HTML
+(``docs/build.py:537``, ``docs/build.py:538``, ``docs/build.py:548``). It does not compile
+``.mo``; the tracked helper that does is ``.github/project/docs/po2mo.py``
+(``po2mo.py:2``). A translated page with a stale catalog therefore still renders the old
+sentence until somebody compiles it.
+
+Numbers with no re-check command
+--------------------------------
+
+Three numbers on this site have an owner but no command of their own:
+
+- the host test count. It exists only in the transcript the Tests job uploads
+  (``full-test-automation.yml:110``); counting assertions in the source is not the same
+  number and drifts the moment a parameterised case is added.
+- the page count of the site. No registry enumerates pages. The only page counts with an
+  owner are the guide count (``docsexamples_gate.py:488``) and the domain count
+  (``domain_gate.py:393``).
+- the figure "drift" report the drawing tool advertises. It reports presence, not drift;
+  the pin check is the gate (``docsexamples_gate.py:43``).
+
+Where a number has no command, this page names the file that owns it instead of inventing
+one.
+
+What this page does not claim
+-----------------------------
+
+This page does not claim that these commands reproduce CI byte for byte, that a passing
+gate is evidence for a claim the gate does not name, or that a number without a command is
+wrong. It means that the number has an owner and no re-check, which is a smaller and
+different statement.
