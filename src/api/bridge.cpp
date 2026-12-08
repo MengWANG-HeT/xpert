@@ -1,4 +1,15 @@
-/* xpert C11 ABI → C++ 核心的单向桥（规则侧 + 贝叶斯侧）。 */
+/**
+ * @ingroup group_api
+ * @file bridge.cpp
+ *
+ * @brief [en] The one-way C to C++ bridge: dispatch a pack id over the type lists.
+ * @brief [zh] C 到 C++ 的单向桥：在类型清单上按 pack id 分派。
+ * @warning [en] A pack missing from the list is not a compile error and not its own status: all three dispatchers start at `XPERT_ERR_RANGE` and return it when no `manifest().id` matches, so an unregistered pack, an out-of-range index and a label that will not fit arrive as the same code.
+ * @warning [zh] 清单里没有的包既不是编译错误，也没有独立的状态：三个分派器都以 `XPERT_ERR_RANGE` 起始，没有任何 `manifest().id` 命中时原样返回它，于是未注册的包、越界的下标、放不下的标签到达调用方时都是同一个码。
+ * @warning [en] `xpert_washing_evaluate` sits outside that mechanism: it names `WashingRulePack` directly and consults no list, so it stays callable even if that pack were dropped from `RulePackList`.
+ * @warning [zh] `xpert_washing_evaluate` 在这套机制之外：它直接写死 `WashingRulePack`，不查任何清单，所以即使该包从 `RulePackList` 里被删掉，它依然可调用。
+ * @since 0.1
+ */
 
 #include "xpert/api/xpert_api.h"
 #include "xpert/engine/bayes/infer.hpp"

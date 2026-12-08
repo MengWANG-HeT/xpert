@@ -1,4 +1,13 @@
-/* xpert version + error-string: C11 冻结 ABI 的静态实现（T-28，规避空源列表陷阱 S-3）。 */
+/**
+ * @ingroup group_api
+ * @file version.c
+ *
+ * @brief [en] The three query calls behind `xpert_api.h`: ABI number, version, error message.
+ * @brief [zh] `xpert_api.h` 背后那三个查询调用：ABI 编号、版本字符串，以及错误码对应的描述。
+ * @see [en] `test_package/test/python/test_python_bindings.py` (CTest python_bindings) is the only test pinning this to `0.1.0`.
+ * @see [zh] 唯一把该字符串钉在 `0.1.0` 上的测试是 `test_package/test/python/test_python_bindings.py`（CTest python_bindings）。
+ * @since 0.1
+ */
 
 #include "xpert/api/xpert_api.h"
 

@@ -1,4 +1,13 @@
-/* xpert 贝叶斯引擎：load_model（model.bin 解析，一次性有界分配）。 */
+/**
+ * @ingroup group_bayes
+ * @file model.cpp
+ *
+ * @brief [en] `model.bin` in memory: a length-prefixed header, then each array taken by offset.
+ * @brief [zh] 内存中的 `model.bin`：头部长度的前缀限定读出多少 JSON，正文再按偏移取各数组。
+ * @warning [en] `load_model` sizes its buffer from the length the file reports about itself before validating a single byte: `tellg` decides the allocation, so a hostile `model.bin` is allocated in full first, and `header_len` bounds only the JSON parse that follows.
+ * @warning [zh] `load_model` 按文件自己报告的长度分配缓冲区，在此之前没有校验任何一个字节：分配大小由 `tellg` 决定，于是恶意的 `model.bin` 会先被整份分配下来，`header_len` 只约束随后那段 JSON 解析。
+ * @since 0.1
+ */
 
 #include "xpert/engine/bayes/model.hpp"
 

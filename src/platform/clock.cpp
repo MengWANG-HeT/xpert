@@ -1,4 +1,15 @@
-/* xpert 平台时钟与睡眠原语（T-54，不忙等）。 */
+/**
+ * @ingroup group_platform
+ * @file clock.cpp
+ *
+ * @brief [en] The two primitives `clock.hpp` declares: steady milliseconds and a non-busy sleep.
+ * @brief [zh] `clock.hpp` 声明的两个原语：单调毫秒时钟与非忙等睡眠。
+ * @warning [en] The last branch is reached by omission, and it cannot fail: a build where no port macro matched links against a `now_ms()` returning 0 and a `sleep_for_ms()` that does nothing, so an interval measured across them is 0 rather than an error.
+ * @warning [zh] 最后一个分支靠"没匹配上"进入，且它无法报错：没有任何移植宏命中的构建会链接到返回 0 的 `now_ms()` 与什么都不做的 `sleep_for_ms()`，跨它测出的间隔是 0 而不是一个错误。
+ * @warning [en] Windows is built but never tested: `ci-build-test.yml` builds `windows-latest` with the suite switched off, the full suite runs on Ubuntu and macOS only, and the sole caller of these two functions is `test_package/test/unit/clock_test.cpp` -- so the `_WIN32` branch is compiled and never executed.
+ * @warning [zh] Windows 只构建、不受测：`ci-build-test.yml` 构建 `windows-latest` 时关掉了测试套件，完整套件只在 Ubuntu 与 macOS 上跑，而这两个函数的唯一调用方是 `test_package/test/unit/clock_test.cpp`——于是 `_WIN32` 分支被编译却从未被执行。
+ * @since 0.1
+ */
 
 // 在所有系统头之前声明 POSIX 特性级，解锁 macOS/Linux 的 usleep/nanosleep。
 // 只能用宏：POSIX 规定它必须是被预处理器看见的宏，constexpr 在这里没有等价物。
