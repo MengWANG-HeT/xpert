@@ -41,7 +41,13 @@ Rules:
      `OUT_<page-stem>_*.png`. The existing `.. domain-prior::` shows a uniform histogram on
      all nine pages — evidence for DoD 4, not a picture of the domain
   X6 `figures.json` pins `{csv_sha256, png_sha256}` per figure and both are recomputed here,
-     so a figure drawn from data that has since changed is red without a compiler or matplotlib
+     so a figure drawn from data that has since changed is red without a compiler or matplotlib.
+     Every drawn figure is covered, not only the decision grids: the four `xpert_sim_*` plots
+     were published on two pages for months with neither a pin nor a generator in the tree, and
+     the rule walked past them because it globbed `OUT_*_decision.png`. A figure whose generator
+     is not in this repository now has to be declared in `figures-unpinned.json` with a reason,
+     and the declaration is checked for staleness in both directions -- an entry whose figure is
+     gone, or whose figure is now pinned, is red
   X7 each program compiles, and its stdout matches `.expected` and its `--csv` matches `.csv`
      character for character. Abstention is PER FILE, decided by whether the source includes a
      project header: the nine shipped examples do, so on a runner without conan they are
@@ -112,6 +118,7 @@ EXAMPLES = "docs/sphinx/examples"
 # is written in rejects, so the check would pass on code that does not compile anywhere.
 PROGRAM_SUFFIXES = (".cxx", ".c")
 PINS = f"{EXAMPLES}/figures.json"
+UNPINNED = ".github/project/figures-unpinned.json"
 IMAGES = "docs/images"
 SPHINX_IMAGES = "docs/sphinx/images"
 
@@ -251,6 +258,25 @@ def _find_etl(env: dict, home: pathlib.Path) -> tuple[str | None, str]:
     if len(usable) > 1:
         return None, f"{len(usable)} ETL include trees match, so picking one would be arbitrary: " + "; ".join(looked)
     return None, "; ".join(looked)
+
+
+def _unpinned(root: pathlib.Path) -> dict:
+    """The figures a page publishes that no gate can pin, with their reasons.
+
+    Kept in its own file rather than inside `figures.json`, because that file is rewritten
+    whole by `make_figures.py` and by every parallel branch that draws a figure: an exception
+    stored there survives neither. The declaration is also checked for staleness -- an entry
+    naming a figure that does not exist, or a figure that is now pinned, is red -- so the list
+    cannot quietly outlive what it was excusing.
+    """
+    path = root / UNPINNED
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except json.JSONDecodeError:
+        return {}
+    return {str(k): str(v) for k, v in (doc.get("unpinned") or {}).items()}
 
 
 def _library_tus(root: pathlib.Path) -> list[pathlib.Path]:
@@ -695,12 +721,45 @@ def _findings(root: pathlib.Path, doc: dict, guide: dict | None = None) -> tuple
                     f"X6 {SPHINX_IMAGES}/OUT_{domain}_decision.png differs from {IMAGES}/OUT_{domain}_decision.png; "
                     f"the pinned figure and the rendered one are not the same bytes"
                 )
-        for drawn in sorted((root / IMAGES).glob("OUT_*_decision.png")):
-            domain = drawn.stem.removeprefix("OUT_").removesuffix("_decision")
-            if domain not in pins:
-                findings.append(f"X6 {IMAGES}/{drawn.name} has no pin; a figure nothing pins is a figure nobody can check")
+        declared = _unpinned(root)
+        for entry, why in sorted(declared.items()):
+            # Declared unpinned means it *must not* be pinned: if someone found a way to pin it,
+            # the exception is now an outdated excuse and the file has to lose the entry.
+            if entry in pins:
+                findings.append(
+                    f"X6 {entry} is declared unpinned in {UNPINNED} and is also pinned; the exception "
+                    f"outlived its reason, so delete the entry"
+                )
+            if not str(why).strip():
+                findings.append(
+                    f"X6 {entry} is declared unpinned with no reason; an exception without a why is how "
+                    f"the exception becomes the rule"
+                )
+            if not (root / IMAGES / f"OUT_{entry}.png").is_file():
+                findings.append(
+                    f"X6 {entry} is declared unpinned in {UNPINNED} but {IMAGES}/OUT_{entry}.png does not "
+                    f"exist; a declaration about a figure that is gone is a comment"
+                )
+        # Every drawn figure, not only the decision grids. A figure nobody pins is a figure
+        # nobody can check, and the four `xpert_sim_*` plots had been published on two pages
+        # since before this rule existed: their generator lives in a git-ignored directory and
+        # needs a model file, so they cannot be redrawn from a clean clone. That is a fact worth
+        # declaring, not one worth hiding -- but it has to be declared, or the next figure skips
+        # the pin the same way and nobody notices for another month.
+        for drawn in sorted((root / IMAGES).glob("OUT_*.png")):
+            entry = drawn.stem.removeprefix("OUT_")
+            if entry.endswith("_decision"):
+                entry = entry.removesuffix("_decision")
+            if entry not in pins and entry not in declared:
+                findings.append(
+                    f"X6 {IMAGES}/{drawn.name} is neither pinned nor declared unpinned; a figure nothing "
+                    f"pins is a figure nobody can check, and {UNPINNED} is where an exception is meant to "
+                    f"live, with its reason"
+                )
         if pins:
             facts.append(f"X6 {len(pins)} figure(s) pinned")
+        if declared:
+            facts.append(f"X6 {len(declared)} figure(s) declared unpinned, with reason")
 
     # --- X7 -------------------------------------------------------------------------
     if programs:
@@ -1152,6 +1211,12 @@ def _fixture(doc: dict | None = None) -> tuple[dict, pathlib.Path]:
         json.dumps({"figures": {"doc": {"csv_sha256": _sha(examples / "doc.csv"), "png_sha256": _sha(images / "OUT_doc_decision.png")}}}),
         encoding="utf-8",
     )
+    # An empty declaration file, because X6 reads it unconditionally: a fixture tree has to
+    # look like a tree where somebody could have written an exception, and the tests that
+    # exercise one overwrite this.
+    unpinned = tmp / UNPINNED
+    unpinned.parent.mkdir(parents=True, exist_ok=True)
+    unpinned.write_text(json.dumps({"schema": 1, "unpinned": {}}), encoding="utf-8")
     subprocess.run(["git", "init", "-q"], cwd=tmp, capture_output=True, check=False)
     subprocess.run(["git", "add", "-A"], cwd=tmp, capture_output=True, check=False)
     return doc, tmp
@@ -1304,7 +1369,7 @@ def selftest() -> int:
 
     def x6_unpinned(root: pathlib.Path, doc: dict):
         (root / IMAGES / "OUT_other_decision.png").write_bytes(b"\x89PNG\r\n\x1a\nx")
-        return _verdict(root, doc, "has no pin")
+        return _verdict(root, doc, "neither pinned nor declared unpinned")
 
     def x6_no_pins(root: pathlib.Path, doc: dict):
         (root / EXAMPLES / "figures.json").unlink()
@@ -1314,6 +1379,39 @@ def selftest() -> int:
     cases.append(("X6 a redrawn figure that was not re-pinned fails", x6_redrawn))
     cases.append(("X6 a figure with no pin fails", x6_unpinned))
     cases.append(("X6 a missing figures.json fails", x6_no_pins))
+
+    def x6_declared_with_reason(root: pathlib.Path, doc: dict):
+        # The four `xpert_sim_*` plots have no generator in this repository. Declaring one is
+        # the honest answer; declaring it with an empty reason is not.
+        other = root / IMAGES / "OUT_other.png"
+        other.write_bytes(b"\x89PNG\r\n\x1a\nsim")
+        (root / UNPINNED).write_text(
+            json.dumps({"unpinned": {"other": "no generator in the tree; the data lives in a "
+                                                "gitignored directory"}}),
+            encoding="utf-8",
+        )
+        return _verdict(root, doc)
+
+    def x6_declared_without_reason(root: pathlib.Path, doc: dict):
+        other = root / IMAGES / "OUT_other.png"
+        other.write_bytes(b"\x89PNG\r\n\x1a\nsim")
+        (root / UNPINNED).write_text(json.dumps({"unpinned": {"other": "  "}}), encoding="utf-8")
+        return _verdict(root, doc, "with no reason")
+
+    def x6_declared_but_pinned(root: pathlib.Path, doc: dict):
+        other = root / IMAGES / "OUT_other.png"
+        other.write_bytes(b"\x89PNG\r\n\x1a\nsim")
+        (root / UNPINNED).write_text(json.dumps({"unpinned": {"doc": "stale"}}), encoding="utf-8")
+        return _verdict(root, doc, "outlived its reason")
+
+    def x6_declared_but_absent(root: pathlib.Path, doc: dict):
+        (root / UNPINNED).write_text(json.dumps({"unpinned": {"gone": "it left"}}), encoding="utf-8")
+        return _verdict(root, doc, "is a comment")
+
+    cases.append(("X6 a figure declared unpinned with a reason passes", x6_declared_with_reason))
+    cases.append(("X6 a figure declared unpinned with no reason fails", x6_declared_without_reason))
+    cases.append(("X6 a declaration that outlived its reason fails", x6_declared_but_pinned))
+    cases.append(("X6 a declaration for a figure that is gone fails", x6_declared_but_absent))
 
     # --- X7 --------------------------------------------------------------------------
     def x7_character(root: pathlib.Path, doc: dict):

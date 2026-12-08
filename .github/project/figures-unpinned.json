@@ -1,0 +1,22 @@
+{
+  "_comment": [
+    "Figures that are published on a page and cannot be pinned, with the reason.",
+    "X6 pins {csv_sha256, png_sha256} for every `OUT_<stem>_decision.png` and recomputes both,",
+    "so a figure drawn from data that has since changed goes red without a compiler. It cannot",
+    "do that for a figure whose generator is not in this repository, and pretending otherwise",
+    "would mean either deleting four real plots from two pages or letting them sit outside the",
+    "rule with nobody noticing. This file is the third option: the exception is declared, it",
+    "carries a reason, and X6 prints how many entries it deferred to.",
+    "",
+    "Keyed by the figure's stem without the `OUT_` prefix and the `.png` suffix.",
+    "Adding an entry here is a promise, not a loophole: the reason has to say what would make",
+    "the figure checkable again."
+  ],
+  "schema": 1,
+  "unpinned": {
+    "xpert_sim_convergence": "Drawn by workspace/sim/figures.py, which .gitignore excludes and which needs workspace/sim/out/convergence_results.json -- a 264 KB simulation artefact that is also gitignored -- plus a conan-built xpert_python module. A clean clone has none of the three, so nothing in this repository can regenerate the PNG or the data behind it. Becomes pinnable when the simulation inputs are committed (they are the product of the Bayesian sweep, so this is a size decision rather than an oversight) or when the figure is replaced with one drawn from a tracked CSV.",
+    "xpert_sim_drift_coexistence": "Same generator, same missing inputs: workspace/sim/figures.py reads workspace/sim/out/comparison_results.json, which is gitignored. Published on framework/methodology.rst and examples/washing_machine.rst.",
+    "xpert_sim_distribution_prior": "Same generator. This one additionally calls BayesAdapter().distribution(), so it needs the built Python module, not only the JSON.",
+    "xpert_sim_confirmation_bias": "Same generator, reading comparison_results.json. Its numbers appear in the caption (the two final regret values), so a stale re-run would put numbers on a page that the committed data does not support -- which is exactly why the absence of a pin matters here more than on the other three."
+  }
+}
