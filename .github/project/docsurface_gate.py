@@ -24,6 +24,21 @@ absence a defect rather than an environment difference:
       passed, because the defect lives in the translation, not in its source, and only a
       build was looking. Same rule for `*emphasis*` and ``literal``  (I33)
 
+      The role form `:strong:`x`` is a second syntax for the same markup, and it is the one
+      the catalogs actually contain -- Sphinx writes a translated `**bold**` as a role,
+      because a role survives `sphinx-intl update` where the asterisks get re-derived and
+      drift. The rule did not read that form, so on 2026-12-08 the build warned three times
+      (`examples/washing_machine` entry 2 and entry 160, `framework/mcu-soc` entry 42) while
+      this gate was green. Four strings were wrong; both sides are reported now.
+
+      The opening side is the dangerous one. Measured on docutils 0.20.1,
+      `它们:strong:`不是目标板数字`。` produces **no warning at all**: docutils fails to see the
+      role, reads the backticks as an unroled `title_reference`, and renders the literal text
+      `:strong:` in front of a `<cite>` element. `framework/mcu-soc` shipped exactly that on
+      its zh page, silently, until it was found by grepping the built HTML for the marker. A
+      static rule is the only thing that can catch a class the build does not complain about
+      (I33)
+
   D11 a catalog with nothing in it is not a translation. `compliance/index.po` shipped with a
       header and zero entries while its page carried 26 sentences, so the zh site rendered
       all of them in English -- and every rule here stayed green. D6 compares the .mo with
@@ -198,6 +213,19 @@ _OPEN_CATS = frozenset({"Po", "Ps", "Pd", "Pi", "Pf"})
 # asterisks, so the literal pass has to mask it before the strong pass can claim it.
 _DELIMS = (("``", "literal"), ("**", "strong"), ("*", "emphasis"))
 
+# The role form is a second syntax for the same thing, and it is the one the catalogs use:
+# Sphinx writes a translated `**bold**` as `:strong:`bold`` because a role survives a
+# re-translation where the asterisks do not. `_DELIMS` above does not see it, so the three
+# warnings the build reported on 2026-12-08 (`examples/washing_machine` twice,
+# `framework/mcu-soc` once) were all of this shape and this rule stayed green through them.
+#
+# Both sides are checked, and the opening side matters more than the warnings suggest:
+# measured on docutils 0.20.1, `它们:strong:`不是目标板数字`。` produces **no warning at all**.
+# docutils fails to see the role, then reads the backticks as an unroled `title_reference`,
+# so the page renders the literal text `:strong:` followed by a `<cite>` element. Absence of
+# a warning is not correctness here; the rendered text is what has to be right.
+_ROLE = re.compile(r"(?<!\\):([a-zA-Z][\w:+.-]*):`([^`\n]+)`")
+
 # Nesting is legal markup: `**``origin``**` renders a literal inside a strong run, and the
 # literal's neighbour is the `*` of the run that encloses it. Seen from the inside those
 # characters look like unbounded markers, and reporting them reported three real pages.
@@ -243,6 +271,23 @@ def _inline_markup_problems(text: str, rel: str) -> list[str]:
                 )
         # Mask what this pass saw so `**` is not re-read as two `*` markers.
         masked = pattern.sub(lambda m: " " * len(m.group(0)), masked)
+    for match in _ROLE.finditer(masked):
+        after = masked[match.end()] if match.end() < len(masked) else ""
+        before = masked[match.start() - 1] if match.start() else ""
+        if after and not _bounds(after, _ASCII_CLOSE, _CLOSE_CATS):
+            problems.append(
+                f"D10 {rel}: inline role `{match.group(0)[:40]}` is followed by {after!r}. "
+                f"docutils needs whitespace or closing punctuation after the closing "
+                f"backtick, so the role is not recognised, the markers render literally and "
+                f"the build warns 'start-string without end-string'."
+            )
+        if before and not _bounds(before, _ASCII_OPEN, _OPEN_CATS):
+            problems.append(
+                f"D10 {rel}: inline role `{match.group(0)[:40]}` is preceded by {before!r}. "
+                f"docutils then does not see a role: it reads the backticks as a bare "
+                f"title reference and renders the literal text {match.group(1)!r} in front of "
+                f"the emphasis, without a single warning from the build."
+            )
     return problems
 
 
@@ -1504,6 +1549,51 @@ def selftest() -> int:
                 t,
                 po_body=HEADER
                 + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u636e**\u5148\u4e8e** x"\n',
+            ),
+        ),
+        (
+            "D10 the role form is the same rule, and catalogs use it",
+            "inline role",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u89c4\u5219\u5f15\u64ce\u662f :strong:`F1 \u5bf9\u9f50`\uff08\u5df2\u9a8c\u8bc1\uff09"\n',
+            ),
+        ),
+        (
+            "D10 a role glued to a following CJK letter fails",
+            "inline role",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u8fd9\u6761\u57fa\u7ebf:strong:`\u4e0d\u652f\u6301`\u4efb\u4f55\u58f0\u660e"\n',
+            ),
+        ),
+        (
+            "D10 a role needs a boundary on the opening side too",
+            "is preceded by",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u800c\u4e14\u5b83\u4eec:strong:`\u4e0d\u662f\u76ee\u6807\u677f\u6570\u5b57`\u3002"\n',
+            ),
+        ),
+        (
+            "D10 a full-width colon opens a role",
+            "",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u5982\u4e0b\uff1a:strong:`\u4e0d\u652f\u6301` x"\n',
+            ),
+        ),
+        (
+            "D10 a full-width comma still closes a role",
+            "",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u4e0e :strong:`F1`\uff0c\u5e76\u4e14 x"\n',
             ),
         ),
         (

@@ -86,7 +86,7 @@ msgid ""
 "that a change in the harness or in the engines shows up as a number "
 "rather than as nothing. Nothing below answers G9."
 msgstr ""
-"这是本仓库唯一的实测数字，而且它们:strong:`不是目标板数字`。它们取自一台 x86-64 "
+"这是本仓库唯一的实测数字，而且它们 :strong:`不是目标板数字`。它们取自一台 x86-64 "
 "台式机，为的是让基准框架有一个可比的记录值，也为了让框架或引擎的变化表现为一个数字而不是一片空白。下列内容不回答 G9。"
 
 #: ../../source/framework/mcu-soc.rst:39 cef7b4c6f7e345799897c7777c93a7b9
@@ -250,7 +250,7 @@ msgid ""
 " a stand-in for a 64 MHz Cortex-M4, and the ratio between the two is not "
 "a constant."
 msgstr ""
-"这条基线:strong:`不支持`任何关于 MCU 或 SoC 的说法。一个带乱序流水线和深缓存的桌面核心，不能代表 64 MHz 的 "
+"这条基线 :strong:`不支持` 任何关于 MCU 或 SoC 的说法。一个带乱序流水线和深缓存的桌面核心，不能代表 64 MHz 的 "
 "Cortex-M4，两者之间的比例也不是常数。"
 
 #: ../../source/framework/mcu-soc.rst:99 c3aeb4a0a96645acb82c59fb0850c45b
