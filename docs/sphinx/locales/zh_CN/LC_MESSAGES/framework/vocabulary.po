@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 13:40+0800\n"
+"POT-Creation-Date: 2026-12-08 09:25+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/framework/vocabulary.rst:2 076024489f0948aab0dab0ba089e7556
+#: ../../source/framework/vocabulary.rst:2 6f58200224d54b95afaf421e1e4862de
 msgid "Domain vocabulary and name bridging"
 msgstr "领域词表"
 
-#: ../../source/framework/vocabulary.rst:4 e31ec1aeab0543f6b70a8e344f33b60f
+#: ../../source/framework/vocabulary.rst:4 45eafa4af0254406bea9bb4ba3a3efb3
 msgid ""
 "The domain input/output vocabularies are the contract boundary of a "
 "domain pack. The intended input and output vocabularies describe the "
@@ -34,11 +34,11 @@ msgstr ""
 "领域输入与输出词表是领域包的契约边界。预期的输入和输出词表描述引擎所用字段的并集。具体 API 未必暴露相同字段或逐字段元数据；集成前请查阅各 "
 "API。"
 
-#: ../../source/framework/vocabulary.rst:10 88a076d402e145ea896717040d4c8791
+#: ../../source/framework/vocabulary.rst:10 1c6775ed866a432aafd94c7ebcb78174
 msgid "Canonical names and aliases"
 msgstr "规范名与别名"
 
-#: ../../source/framework/vocabulary.rst:12 749ac5cac2fd4338bc6cecd06862977f
+#: ../../source/framework/vocabulary.rst:12 2a7975db3c5242178cbe22a26fdf4a9d
 msgid ""
 "The authoritative field identifier of a domain vocabulary is its "
 "``canonical_name``. Each engine may use a different alias internally (for"
@@ -49,11 +49,11 @@ msgstr ""
 "``wash_temperature_c`` vs 贝叶斯引擎的 ``water_temperature_c``），由 ``FieldSpec``"
 " 桥接："
 
-#: ../../source/framework/vocabulary.rst:17 c8834fa5accf469585c92124def646d8
+#: ../../source/framework/vocabulary.rst:17 f1475a3b9c0d4a8aa5bca4dc123e8259
 msgid "The following is a sketch, not a C++ declaration:"
 msgstr "下例为示意，并非 C++ 声明："
 
-#: ../../source/framework/vocabulary.rst:29 8f80c5edc6ec449fbb38c5cafae56f84
+#: ../../source/framework/vocabulary.rst:29 e4933d73055049b99055fc5f4e284a31
 msgid ""
 "``Vocabulary`` (``pack/vocabulary.hpp``) holds the input and output "
 "``FieldSpec`` tables (fixed capacity ``kMaxVocabularyFields = 64``, zero "
@@ -62,11 +62,11 @@ msgstr ""
 "``Vocabulary`` （``pack/vocabulary.hpp``）持有输入与输出两份 ``FieldSpec`` 表（固定容量 "
 "``kMaxVocabularyFields = 64``，零堆），并把任意别名解析为规范名。"
 
-#: ../../source/framework/vocabulary.rst:34 08705014a41c4690bb4879373eadf964
+#: ../../source/framework/vocabulary.rst:34 33b6125b829e47af8185ce4e46f4d31b
 msgid "Unit normalisation"
 msgstr "单位归一化"
 
-#: ../../source/framework/vocabulary.rst:36 c5583639da314d54a861054bea1dced4
+#: ../../source/framework/vocabulary.rst:36 91259767087a411d9130e1234f8fbfe6
 msgid ""
 "The same physical quantity may use different units across engines "
 "(weight: grams in the rule engine, kilograms in the Bayesian engine). "
@@ -77,11 +77,11 @@ msgstr ""
 "同一物理量在各引擎可能使用不同单位（重量：规则引擎用克，贝叶斯引擎用千克）。``FieldSpec.unit`` "
 "声明权威单位；各引擎在自身一侧换算。词表层不做隐式换算——换算是引擎的职责。"
 
-#: ../../source/framework/vocabulary.rst:43 203ba29986134a62968b3f7622e7d803
+#: ../../source/framework/vocabulary.rst:43 00933ecbfec14797b214f8b219b8cf46
 msgid "Runtime registry and compile-time list"
 msgstr "运行期注册表与编译期清单"
 
-#: ../../source/framework/vocabulary.rst:45 855c49b8464a476a9f76af4867ce9904
+#: ../../source/framework/vocabulary.rst:45 967ab17415cc4f3a89e93bea17d212d7
 msgid ""
 "**Runtime registry** (``core/registry.hpp``) — the in-domain declarations"
 " of vocabulary, attributes, engines, feedback, and injections; "
@@ -91,26 +91,29 @@ msgstr ""
 "**运行期注册表** （``core/registry.hpp``）——域内词表、属性、引擎、反馈、注入的声明；``FieldRegistry``"
 " 按 ``canonical`` 或任意别名查询。新增属性即追加数据，从不改动 core。"
 
-#: ../../source/framework/vocabulary.rst:49 4b252035265d4135b3faa094045a5389
+#: ../../source/framework/vocabulary.rst:49 46280444632b4974b564dbb9181f3b17
 msgid ""
-"**Compile-time list** (``pack/registry.hpp``) — a ``TypeList`` records "
-"*which domains exist*; adding a domain means adding an include and one "
-"``TypeList`` entry, without changing core."
+"**Compile-time list** (``pack/domain_list.hpp``) — ``RulePackList`` and "
+"``BayesPackList`` record *which* domains exist; adding a domain means "
+"adding an include and one list entry, without changing core. "
+"``pack/registry.hpp`` is only the mechanism those lists are built from: a"
+" ``TypeList`` template and the ``for_each_type`` walk over it."
 msgstr ""
-"**编译期清单** （``pack/registry.hpp``）—— ``TypeList`` 记录 *存在哪些域*；新增域即加一个 "
-"include 与一条 ``TypeList`` 条目，不改 core。"
+"**编译期清单** （``pack/domain_list.hpp``）—— ``RulePackList`` 与 ``BayesPackList`` 记录 "
+"*存在哪些域*；新增域即加一个 include 与一条清单条目，不改 core。``pack/registry.hpp`` "
+"只是构造这两个清单的机制：``TypeList`` 模板与遍历它的 ``for_each_type``。"
 
-#: ../../source/framework/vocabulary.rst:54 a18c483033d343d5803d8311d3d1d52c
+#: ../../source/framework/vocabulary.rst:56 7c38a5bd7d084605ae3625a763b03f22
 msgid "The domain-pack contract"
 msgstr "域包契约"
 
-#: ../../source/framework/vocabulary.rst:56 b372e918df8745c88eef75ba43902343
+#: ../../source/framework/vocabulary.rst:58 1a9f3415b20d4825adbab556642a54c7
 msgid ""
 "``pack/pack.hpp`` expresses two kinds of pack contract with the detection"
 " idiom:"
 msgstr "``pack/pack.hpp`` 用检测惯用法表达两类域包契约："
 
-#: ../../source/framework/vocabulary.rst:59 10addef5698b45b2b0cb27375500f2af
+#: ../../source/framework/vocabulary.rst:61 a1c6d9be79c64e589144b3f2b0560f5c
 msgid ""
 "**``RulePack`` five pieces** — ``Vocabulary`` / ``Derivation`` / "
 "``Policy`` / ``ThresholdRoles`` / ``Messages``."
@@ -118,7 +121,7 @@ msgstr ""
 "**``RulePack`` 五件套** —— ``Vocabulary`` / ``Derivation`` / ``Policy`` / "
 "``ThresholdRoles`` / ``Messages``。"
 
-#: ../../source/framework/vocabulary.rst:61 de3749bc120a46a2a1b59689ef1d5739
+#: ../../source/framework/vocabulary.rst:63 db462744f346406a8dbb360b89eefc20
 msgid ""
 "**``BayesPack`` schema** — ``attributes`` / ``condition_schema`` / "
 "``support`` / ``gate`` / ``constraints`` / ``topology_order`` / "
@@ -128,7 +131,7 @@ msgstr ""
 "``support`` / ``gate`` / ``constraints`` / ``topology_order`` / "
 "``shared``。"
 
-#: ../../source/framework/vocabulary.rst:64 66b3b6ba7aab415e8e69f4d5ae4a687e
+#: ../../source/framework/vocabulary.rst:66 e7973e5ad1754872a0b3f96f40bec3d1
 msgid ""
 "Both pack shapes can declare ``manifest()`` (a ``PackManifest``). A "
 "detected pack shape alone does not establish that it has a runnable "
