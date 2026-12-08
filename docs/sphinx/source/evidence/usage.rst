@@ -117,7 +117,7 @@ The claims the whole site leans on
      - ``domain_gate.py:13`` U1–U3
      - the gate, which reconciles every surface with one source
    * - ``washing-frozen``
-     - the washing-machine pack is the frozen F1 specification; its rules are
+     - the washing-machine pack is the frozen reference specification; its rules are
        the spec
      - 2
      - ``domain_gate.py:13`` U2, U3

@@ -192,9 +192,9 @@ How it goes wrong
      - Cause
      - Check
    * - ``rule::RuleEngine<DishwasherRulePack>`` does not compile
-     - ``decide`` calls ``RulePack::parse`` first. The F2 packs declare the
-       decision-table surface and none of the three engine hooks, so the
-       compiler stops at the first missing name
+     - ``decide`` calls ``RulePack::parse`` first. The nine example rule packs
+       declare the decision-table surface and ``evaluate``, but neither ``parse``
+       nor ``write_decision``, so the compiler stops at the first missing name
      - this is why the program calls ``xpert_rule_decide``. Read step 7: one
        pack in ten declares ``parse``, and it is the one with no Bayesian half
    * - the Bayesian answer is the same programme in every cell
@@ -224,8 +224,8 @@ Evidence
 --------
 
 Four claim ids cover part of this page. ``f2-rule-decidable-from-c`` covers step
-3: the by-id dispatch reaches every F2 rule pack from C, and out-of-range indices
-are refused rather than clamped. ``f2-bayes-observation-discriminates`` covers
+3: the by-id dispatch reaches every example rule pack from C, and out-of-range
+indices are refused rather than clamped. ``f2-bayes-observation-discriminates`` covers
 step 6: the exported model has conditioning dimensions, so an observation can
 separate two cells and a feedback can change one without changing the others.
 ``interface-split-is-declared`` covers steps 4 and 7 — the split is a declared

@@ -9,7 +9,7 @@ This group serves
 
 Read this page when you want a model to imitate rather than a theory, or when you
 are wiring one of the delivered domains into a caller. The washing machine is
-the frozen specification; the other nine are walk-through skeletons.
+the frozen specification; the other nine are worked examples.
 
 Entry points
 ------------
@@ -48,9 +48,10 @@ Entry points
      - ``XPERT_ERR_NULL`` for a missing argument, ``XPERT_ERR_RANGE`` for more items than the array holds (``washing_api.h:64``)
 
 The table shows one representative call per shape rather than all of them. Each
-of the nine skeletons exposes the same two hooks, so nine manifest builders and
-nine uniform-model builders exist; the washing pack exposes a manifest and a
-richer rule pipeline instead of a Bayesian schema.
+of the nine examples pairs a rule pack with a Bayesian pack, so each answers
+``manifest`` through both packs and ``make_uniform_model`` through the Bayesian
+one; the washing pack exposes a manifest and a richer rule pipeline instead of a
+Bayesian schema.
 
 Data shapes
 -----------
@@ -92,10 +93,10 @@ The C array holds a fixed number of items (``washing_api.h:39``), and the C++
 side derives its own bound from that same macro rather than declaring a second
 one (``types.hpp:33``).
 
-Every Bayesian pack here is a uniform-prior skeleton, not a trained model
-(claim ``dryer-bayes-skeleton``). Nine domains carry one and the washing machine
-does not: its Bayesian side is a runtime model file, which is why the rule list
-and the Bayesian list differ in length (``domain_list.hpp:36``,
+Every Bayesian pack here is a uniform prior over its support, not a trained
+model (claim ``dryer-bayes-skeleton``). Nine domains carry one and the washing
+machine does not: its Bayesian side is a runtime model file, which is why the rule
+list and the Bayesian list differ in length (``domain_list.hpp:36``,
 ``domain_list.hpp:43``).
 
 When it says no
@@ -115,16 +116,17 @@ When it says no
      - the request carries more items than the fixed array holds (``bridge.cpp:205``)
      - split the load, or raise the bound and rebuild both the C and C++ sides
 
-The two ``manifest`` builders and the nine uniform-model builders do not return
-codes: a skeleton either compiles with its declared dimensions or it does not.
+The ``manifest`` builders and the nine uniform-model builders do not return
+codes: a pack either compiles or it does not.
 
 What this group does not do
 ---------------------------
 
-- It does not claim that a skeleton is effective. Nine domains are walked
+- It does not claim that an example pack is effective. Nine domains are worked
   through, and their outputs are not validated for real-world behaviour.
 - It does not make the ten domains symmetric. One domain is the frozen
-  specification, nine are skeletons, and only nine have a Bayesian pack.
+  specification, the other nine are uncalibrated examples, and only nine have a
+  Bayesian pack.
 - It does not list internals: the per-domain rule tables are outside the
   contract and are read from the headers when needed.
 - It does not promise cycle counts or accuracy.
@@ -136,12 +138,13 @@ Related
 - the values a decision is made of: :doc:`core`
 - the engine that drives a rule pack: :doc:`rule`
 - the engine behind the Bayesian packs: :doc:`bayes`
-- the flagship written up end to end: :doc:`../examples/washing_machine`
-- a skeleton written up end to end: :doc:`../examples/dryer`
+- the most complete example written up end to end:
+  :doc:`../examples/washing_machine`
+- a smaller example written up end to end: :doc:`../examples/dryer`
 
 Three claim ids cover part of this page. ``washing-frozen`` covers the
-flagship's status as the frozen specification. ``dryer-skeleton`` covers the
-skeletons' character: runnable and explained, with no accuracy claimed.
+washing machine's status as the frozen specification. ``dryer-skeleton`` covers
+the examples' character: runnable and explained, with no accuracy claimed.
 ``f2-bayes-observation-discriminates`` covers the conditional structure of the
 nine Bayesian packs, which is what keeps them from being a single uniform
 distribution. No claim in the ledger covers the individual domain enumerations;

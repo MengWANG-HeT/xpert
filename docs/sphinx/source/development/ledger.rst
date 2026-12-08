@@ -27,7 +27,7 @@ Timeline
 **Believed.** The compliance pages rendered the pack manifests, so a reader could see what
 each pack declared.
 
-**True.** The mirror they read lived under ``workspace/``, which git ignores. A clean
+**True.** The mirror they read lived in a git-ignored directory. A clean
 clone had no data, the extension degraded to a notice, and the build stayed green while the
 page said nothing. The route was also starved: the docs job started only on a push
 carrying the documentation emoji.
@@ -70,7 +70,7 @@ and a probe may no longer assert the trait of a registered pack.
 2026-12-03 — a domain count nobody could derive
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Believed.** A compliance page said the skeleton row covered "the other 9 domains" while
+**Believed.** A compliance page said the example row covered "the other 9 domains" while
 three packs were registered and two domains were delivered; the README read as though nine
 domains shipped.
 
@@ -98,7 +98,7 @@ checked by compiling and running the core with one case forced to fail.
 2026-12-03 — a target quoted as a measurement
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Believed.** Two acceptance limits from the plan could sit in a table beside numbers.
+**Believed.** Two declared acceptance limits could sit in a table beside numbers.
 
 **True.** Nobody had measured either one, and a single column turns "must fit" into "runs
 in" in two hops: someone reads the limit, writes it in a summary, and the next reader has

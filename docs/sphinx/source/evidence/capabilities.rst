@@ -107,8 +107,8 @@ The ledger
        (``conformance.hpp:9``)
      - a member a pack does not implement is reported, not failed
        (``conformance.hpp:191``)
-     - an F1 pack returns before the detailed checks record anything, so a
-       checked report and an unchecked one differ only in ``failures``
+     - a reference-aligned pack returns before the detailed checks record
+       anything, so a checked report and an unchecked one differ only in ``failures``
        (``conformance.hpp:11``)
      - a declared dimension product that disagrees with the case count fails
        (``conformance.hpp:186``)

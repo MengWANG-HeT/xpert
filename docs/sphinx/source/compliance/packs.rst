@@ -19,13 +19,13 @@ Fidelity levels
    * - Level
      - Applies to
      - Meaning and documentation posture
-   * - **F1 frozen**
+   * - **Reference-aligned**
      - washing machine (rule engine)
      - a complete prior study exists and the rules *are* the spec; verified by
        Python parity; may give a parameter table and its basis
-   * - **F2 skeleton**
+   * - **Uncalibrated example**
      - dishwasher, dryer, ev charging, hvac mode, irrigation, maintenance, refrigerator, triage, water heater (rule + Bayesian schema)
-     - runnable, explainable, extensible skeleton; **no accuracy claimed**,
+     - runnable, explainable, extensible starting point; **no accuracy claimed**,
        marked "unverified"
 
 The washing-machine Bayesian pack is marked ``validity=Unverified``: it has

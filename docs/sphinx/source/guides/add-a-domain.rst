@@ -19,7 +19,7 @@ gate decides correctly.
      - **Question**
      - which files must I touch, and which of them does a gate notice?
    * - **Before you start**
-     - one delivered F2 header to copy, a C++17 compiler, the ETL headers and
+     - one delivered example header to copy, a C++17 compiler, the ETL headers and
        the repository's gates runnable locally
      - **After this page**
      - a declared domain that conforms, and a list of the six surfaces the
@@ -163,8 +163,8 @@ without the suffix becomes a domain of its own in the count, and the README's
 number of delivered domains moves by one with no pack added.
 
 Three values are not numbers and are read from the manifest rather than
-restated: the safety class, the fidelity and the validity. All nine F2 domains
-declare ``ClassA`` / ``Skeleton`` / ``Unverified``, and ``claim_gate.py`` C8
+restated: the safety class, the fidelity and the validity. All nine uncalibrated
+domains declare ``ClassA`` / ``Skeleton`` / ``Unverified``, and ``claim_gate.py`` C8
 renders the class as ``Declared`` because no board has measured one — so a new
 pack's ledger entry is level 1, not a copy of a neighbour's level 2.
 

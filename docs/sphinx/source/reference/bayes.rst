@@ -8,8 +8,8 @@ This group serves
 -----------------
 
 Read this page when you load a model file, ask it for a recommendation, or apply
-feedback to it. The nine skeletons shipped with the library are declared in this
-shape; the model they produce is a uniform prior, not a trained one.
+feedback to it. The nine Bayesian packs shipped with the library are declared in
+this shape; the model they produce is a uniform prior, not a trained one.
 
 Entry points
 ------------
@@ -203,8 +203,8 @@ What this group does not do
 
 - It does not train. Feedback moves counts in a model that was already
   delivered; nothing here fits a model from a corpus.
-- It does not promise that a skeleton is calibrated. The nine shipped packs are
-  uniform priors, and their outputs are not validated for effectiveness.
+- It does not promise that an example pack is calibrated. The nine shipped packs
+  are uniform priors, and their outputs are not validated for effectiveness.
 - It does not list internals: the parsing and normalisation helpers are outside
   the contract.
 - It does not promise cycle counts or accuracy.
