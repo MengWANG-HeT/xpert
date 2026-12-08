@@ -21,7 +21,7 @@ msgstr ""
 
 #: ../../source/architecture.rst:2 6eca2abd3e8b4a71995716e1fe15cec6
 msgid "Architecture: observation, decision, feedback"
-msgstr ""
+msgstr "架构：观测、决策、反馈"
 
 #: ../../source/architecture.rst:4 7aed62c4e09e40a5a6fc703d04ed5829
 msgid ""
@@ -30,36 +30,39 @@ msgid ""
 "is :doc:`reference/pack` — and it does not restate the headers or the "
 "error families, which belong to :doc:`../framework/api-surfaces`."
 msgstr ""
+"本页回答循环的每个阶段落在代码的哪里，以及哪个接口面能够到它。它不回答一个包"
+"必须声明什么——那是 :doc:`reference/pack` ——也不重"
+"述头文件或错误类别，那些属于 :doc:`../framework/api-surfaces`。"
 
 #: ../../source/architecture.rst:10 8a4c49a94f6d4e549ca70c12dbe1e905
 msgid "The loop in one table"
-msgstr ""
+msgstr "一张表看完整个循环"
 
 #: ../../source/architecture.rst:16 85255f5fbc73469cbfd0d17c0f092b81
 msgid "Stage"
-msgstr ""
+msgstr "阶段"
 
 #: ../../source/architecture.rst:17 aba7bba1693e400b910ab99eae109b1a
 msgid "What moves"
-msgstr ""
+msgstr "流转的是什么"
 
 #: ../../source/architecture.rst:18 7b9c078d65e94f6eae930fa19e296563
 msgid "The call that carries it"
-msgstr ""
+msgstr "承载它的调用"
 
 #: ../../source/architecture.rst:19 5c7c7a2e10cd4729a12c9a936fb51afe
 msgid "Defined at"
-msgstr ""
+msgstr "定义于"
 
 #: ../../source/architecture.rst:20 a4265cc36dd047dbaf68fce132f50485
 msgid "Observe"
-msgstr ""
+msgstr "观测"
 
 #: ../../source/architecture.rst:21 8dc955347fa243d5bef9fc468b49d2dc
 msgid ""
 "the host supplies named fields with a modally attached value; the "
 "container refuses a new name past its capacity"
-msgstr ""
+msgstr "宿主提供具名字段，字段附带一个模态取值；容器在超过容量时拒绝新的名字"
 
 #: ../../source/architecture.rst:23 417d81cce0ae4fa695c1c8846b15b094
 msgid "``Observation::set``"
@@ -71,13 +74,13 @@ msgstr ""
 
 #: ../../source/architecture.rst:25 05d119b50700416b97cf778d35aa0698
 msgid "Parse"
-msgstr ""
+msgstr "解析"
 
 #: ../../source/architecture.rst:26 742aefa2181149489defcf515dbaf1be
 msgid ""
 "the rule path turns an observation into the domain's own request; a "
 "refusal is returned, never repaired"
-msgstr ""
+msgstr "规则路径把一次观测变成该领域自己的请求；拒绝会被返回，从不被修复"
 
 #: ../../source/architecture.rst:28 6452f10b2bc94497a89e97c5353a7309
 msgid "``RulePack::parse``"
@@ -90,13 +93,13 @@ msgstr ""
 #: ../../source/architecture.rst:30 ../../source/architecture.rst:35
 #: 4b64765ffd504d7dbf66b119b0372e3e bb0d16dea2584abdb26d052083795c71
 msgid "Decide"
-msgstr ""
+msgstr "决策"
 
 #: ../../source/architecture.rst:31 7e939cc5b87a457fbdf6af5400e99257
 msgid ""
 "the rule path writes a partial assignment over the output vocabulary, "
 "into the engine's own buffer"
-msgstr ""
+msgstr "规则路径对输出词表写下一份部分赋值，写进引擎自己的缓冲区"
 
 #: ../../source/architecture.rst:33 459e01382b7740a891942e61d3adfc12
 msgid "``RulePack::write_decision``"
@@ -110,7 +113,7 @@ msgstr ""
 msgid ""
 "the Bayesian path produces one distribution per target, in the model's "
 "declared order, and takes each mode"
-msgstr ""
+msgstr "贝叶斯路径按模型声明的顺序，为每个目标产出一个分布，并各取众数"
 
 #: ../../source/architecture.rst:38 906981641770422a8cb6c7ee1ca24653
 msgid "``bayes::infer``"
@@ -122,13 +125,15 @@ msgstr ""
 
 #: ../../source/architecture.rst:40 513d8b65fb8f49c78a852430d776d03a
 msgid "Act"
-msgstr ""
+msgstr "执行"
 
 #: ../../source/architecture.rst:41 8f5d664f78344217aea93f80f886fe4a
 msgid ""
 "the caller reads the fields, or one label string through the C ABI, and "
 "decides what to do; nothing here acts"
 msgstr ""
+"调用方读取这些字段，或经由 C ABI 读一个标签字符串，再决定怎么做；这里"
+"没有任何东西真的执行"
 
 #: ../../source/architecture.rst:43 c6008a2e5b5d41409b4134f9da239ec3
 msgid "``Decision``; ``xpert_rule_decide``"
@@ -140,13 +145,13 @@ msgstr ""
 
 #: ../../source/architecture.rst:45 c7f823797a334f8baf217df4f87e8ecb
 msgid "Feedback"
-msgstr ""
+msgstr "反馈"
 
 #: ../../source/architecture.rst:46 0ce78471333341f4be41ea2c2fe83493
 msgid ""
 "what happened goes back as evidence and edits the model in place; the "
 "next decide sees it"
-msgstr ""
+msgstr "实际发生的事作为证据回流，并原地改写模型；下一次决策会看到它"
 
 #: ../../source/architecture.rst:48 96761c4ece9f4289b32bcf7232be24ee
 msgid "``bayes::apply_feedback``"
@@ -165,6 +170,10 @@ msgid ""
 "satisfies the interface (``rule.hpp:94``, and the header says so at "
 "``rule.hpp:9``)."
 msgstr ""
+"最后一行是回到第四行的那条边：反馈改变下一次推理所读的模型，而闭环的全部就"
+"是这一点。在规则路径上这条边不存在——``adapt`` 是空函数体，所以交给那个"
+"引擎的反馈会被丢弃，而这个类仍然满足接口（``rule.hpp:94``，头"
+"文件在 ``rule.hpp:9`` 自己也这么说）。"
 
 #: ../../source/architecture.rst:57 3bba29691dd74e99975c0b54e8ce2509
 msgid ""
@@ -172,38 +181,43 @@ msgid ""
 "citation gate re-checks on every run, and a drawing of the same six boxes"
 " would be a second copy of the table that nothing re-checks."
 msgstr ""
+"本页没有图：上面每一个单元格都是一个指针，引用门禁每次运行都会重查；把同样六"
+"个盒子画成图，只是那张表的第二份拷贝，而没有任何东西重查它。"
 
 #: ../../source/architecture.rst:62 33f1524f04ae404b91ee9284bc79ccd2
 msgid "Three surfaces into the same loop"
-msgstr ""
+msgstr "三个接口面通往同一个循环"
 
 #: ../../source/architecture.rst:68 9d1c7ad172874e8b954dfa8a89bf50b0
 msgid "Surface"
-msgstr ""
+msgstr "接口面"
 
 #: ../../source/architecture.rst:69 b561831a3d9243018991de5974eff6bf
 msgid "Reaches"
-msgstr ""
+msgstr "能够到"
 
 #: ../../source/architecture.rst:70 3802c29a80fd4538aa3bb73210a112dd
 msgid "Does not reach"
-msgstr ""
+msgstr "够不到"
 
 #: ../../source/architecture.rst:71 38053b02337941d29a6b03802b81c430
 msgid "C++ templates"
-msgstr ""
+msgstr "C++ 模板"
 
 #: ../../source/architecture.rst:72 2b662aebfa104285b05069305950bd32
 msgid ""
 "every stage on one rule pack: decide, the no-op adapt, state out and in, "
 "manifest (``rule.hpp:72``, ``rule.hpp:97``, ``rule.hpp:103``)"
 msgstr ""
+"同一个规则包上的每个阶段：决策、空操作的 adapt、状态的导出与导入"
+"、manifest（``rule.hpp:72``、``rule.hpp:97``、"
+"``rule.hpp:103``）"
 
 #: ../../source/architecture.rst:74 9a2915c4dfbe43e1816744d81c9e5159
 msgid ""
 "the Bayesian model through this class; inference is a free function "
 "(``infer.hpp:1025``)"
-msgstr ""
+msgstr "经由这个类去够贝叶斯模型；推理是自由函数（``infer.hpp:1025``）"
 
 #: ../../source/architecture.rst:76 7618fa657d1e42d2b1e6f8243d7f77ba
 msgid "C ABI"
@@ -217,12 +231,16 @@ msgid ""
 "``bridge.cpp:315``, ``bridge.cpp:330``, ``bridge.cpp:343``); the manifest"
 " (``bridge.cpp:358``)"
 msgstr ""
+"对任何声明了形状的包按索引决策（``bridge.cpp:387``）；洗衣"
+"机有一个领域入口（``bridge.cpp:201``）；在已加载的句柄上做"
+"推理、adapt 与状态（``bridge.cpp:272``、``bridge.cpp:315``、"
+"``bridge.cpp:330``、``bridge.cpp:343``）；manifest（``bridge.cpp:358``）"
 
 #: ../../source/architecture.rst:82 5832aaad20cb4335876918447be2fcbc
 msgid ""
 "the typed ``Feedback`` channel: the C edge takes text and parses it "
 "(``bridge.cpp:315``)"
-msgstr ""
+msgstr "带类型的 ``Feedback`` 通道：C 这条边收文本并解析它（``bridge.cpp:315``）"
 
 #: ../../source/architecture.rst:84 17ee6c01816e4239a904e52e0e722d24
 msgid "Python"
@@ -233,10 +251,12 @@ msgid ""
 "what the C ABI reaches; the indexed entry exists so that callers other "
 "than C++ can decide packs other than the flagship (``xpert_api.h:66``)"
 msgstr ""
+"C ABI 够得到的一切；那条按索引的入口存在，是为了让 C++ 之外的调用"
+"方也能决策旗舰之外的包（``xpert_api.h:66``）"
 
 #: ../../source/architecture.rst:87 ee8bca292ebb45afb857189179fa12a6
 msgid "anything the C ABI cannot reach"
-msgstr ""
+msgstr "C ABI 够不到的任何东西"
 
 #: ../../source/architecture.rst:89 824d9a6de54b4e059ada2891e2b8fd79
 msgid ""
@@ -246,10 +266,13 @@ msgid ""
 " the shapes are the same on all three and the only differences are the "
 "ones in the table."
 msgstr ""
+"三个接口面不是三份实现。C ABI 的入口派发进 C++ 调用方所用的同一批"
+"模板和自由函数（``bridge.cpp:387``、``bridge.cpp:272``），这"
+"就是为什么三者的错误码与形状都相同，唯一的差别只有表里列出的那些。"
 
 #: ../../source/architecture.rst:95 c9679d5b779842168613399ff197da65
 msgid "The rule path"
-msgstr ""
+msgstr "规则路径"
 
 #: ../../source/architecture.rst:97 c9f70afecbd143fe943803679a22c105
 msgid ""
@@ -257,6 +280,8 @@ msgid ""
 "calls (``rule.hpp:72``). Three things about the result are worth knowing "
 "before you build on it."
 msgstr ""
+"规则引擎是一个套在包上的模板，它的决策由三次调用组成（``rule.hpp:72``）。"
+"在你基于结果动手之前，有三件事值得知道。"
 
 #: ../../source/architecture.rst:101 4ef8aac2d45d4aceb4ded460d147f27e
 msgid ""
@@ -264,6 +289,8 @@ msgid ""
 "the same engine overwrites the fields the earlier decision still refers "
 "to (``rule.hpp:11``). Copy what you need to keep."
 msgstr ""
+"决策借用引擎自己的缓冲区，所以对同一个引擎的第二次 ``decide`` 会"
+"覆盖前一次决策仍在指涉的字段（``rule.hpp:11``）。需要保留的就自己拷贝。"
 
 #: ../../source/architecture.rst:105 6f9caf29a6f741868484ad7738108355
 msgid ""
@@ -271,6 +298,8 @@ msgid ""
 "fields than the buffer holds gets ``XPERT_ERR_RANGE`` instead of a short "
 "answer that looks complete (``rule.hpp:88``)."
 msgstr ""
+"溢出被拒绝，而不是被裁剪：一个报告的字段多于缓冲区容量的包，拿到的是 ``XPERT_ERR_RANGE``，而"
+"不是一个看起来完整的短答案（``rule.hpp:88``）。"
 
 #: ../../source/architecture.rst:109 5ad32df9bd554085b58148c26763b3fa
 msgid ""
@@ -278,10 +307,13 @@ msgid ""
 "with an empty byte range, and ``import_state`` ignores what it is given "
 "(``rule.hpp:97``, ``rule.hpp:100``)."
 msgstr ""
+"在这条路径上，状态只是名义上的。``export_state`` 报"
+"告 schema 版本 1，字节范围为空，而 ``import_state`` "
+"忽略递给它的东西（``rule.hpp:97``、``rule.hpp:100``）。"
 
 #: ../../source/architecture.rst:114 a9a97460b3f34e0d8f7590579d1289b3
 msgid "The Bayesian path"
-msgstr ""
+msgstr "贝叶斯路径"
 
 #: ../../source/architecture.rst:116 565e5122bee042548bfef1c05305e0c1
 msgid ""
@@ -293,6 +325,11 @@ msgid ""
 "failing the whole call (``infer.hpp:1047``), which is the shape of an "
 "abstention on this path."
 msgstr ""
+"推理先把请求校验一次，然后按模型声明的目标顺序走一遍，为每个目标要一个条件分"
+"布（``infer.hpp:1026``、``infer.hpp:1032``）。"
+"空 cell 回退到存下来的缺失观测先验（``infer.hpp:115``）；一"
+"个形不成分布的目标会在输出里变成空值，而不是让整次调用失败（``infer.hpp:1047``），这"
+"就是本路径上弃权的形态。"
 
 #: ../../source/architecture.rst:123 fead72aa938546cd9261822d82e47ed9
 msgid ""
@@ -302,16 +339,20 @@ msgid ""
 "attributes (``update.hpp:11``). A model is loaded once and rewritten in "
 "place; nothing copies it before editing (``model.hpp:13``)."
 msgstr ""
+"在这六个阶段里，反馈这条边是唯一写模型的。``apply_feedback`` "
+"一边迭代一边改写，没有回滚，所以一次返回错误的调用仍然可能已经改掉了前面那些"
+"属性（``update.hpp:11``）。模型只加载一次、原地重写；改写前"
+"没有任何东西拷贝它（``model.hpp:13``）。"
 
 #: ../../source/architecture.rst:130 16517c7e932d4bfaa2a43b0c0be29c21
 msgid "What the loop does not do"
-msgstr ""
+msgstr "循环不做什么"
 
 #: ../../source/architecture.rst:132 85c332c531394ca89f85957e31de4dfe
 msgid ""
 "It does not act. The library returns a recommendation, and the control "
 "layer outside it decides whether the appliance moves."
-msgstr ""
+msgstr "它不执行。库返回一条推荐，由它之外的控制层决定家电是否动作。"
 
 #: ../../source/architecture.rst:134 dbb8107e8d9241389df497eba3764f83
 msgid ""
@@ -319,12 +360,14 @@ msgid ""
 "string, and the manifest's copy is not read by any check "
 "(``thresholds.hpp:25``, ``manifest.hpp:9``)."
 msgstr ""
+"它不强制执行安全限值。角色是一个类型加一个 manifest 字符串，而 manifest "
+"里的那份拷贝没有任何检查去读（``thresholds.hpp:25``、``manifest.hpp:9``）。"
 
 #: ../../source/architecture.rst:137 ce2eada5fcfa47a4a97a4924e9279819
 msgid ""
 "It does not make the rule path learn. The edge is a no-op there "
 "(``rule.hpp:94``)."
-msgstr ""
+msgstr "它不让规则路径学习。那条边在那里是空操作（``rule.hpp:94``）。"
 
 #: ../../source/architecture.rst:139 a424330d8c7540d2a79b143b6525d500
 msgid ""
@@ -332,6 +375,8 @@ msgid ""
 "a lifetime longer than the next call (``update.hpp:11``, "
 "``rule.hpp:11``)."
 msgstr ""
+"它不让反馈变成事务性的，也不给一条决策比下一次调用更长的寿命（``update.hpp:11``、"
+"``rule.hpp:11``）。"
 
 #: ../../source/architecture.rst:141 af131cc3c4ec48aca40adbb4ebe1d3c4
 msgid ""
@@ -340,10 +385,12 @@ msgid ""
 "(``pacing.hpp:9``), and when to observe, decide and feed back is the "
 "host's policy."
 msgstr ""
+"它不自己运行。唯一看起来像计时的组件只返回一个时长；除非调用方等，什么都不会"
+"被推迟（``pacing.hpp:9``），而何时观测、决策、反馈是宿主的策略。"
 
 #: ../../source/architecture.rst:146 aef6a596d6304e3e95ef9d490e231912
 msgid "What this page does not claim"
-msgstr ""
+msgstr "本页不声明什么"
 
 #: ../../source/architecture.rst:148 a3cde2a8d8c4493f815772082d2751f6
 msgid ""
@@ -355,6 +402,11 @@ msgid ""
 "covers the composition of the loop, the borrow in ``rule.hpp``, the null "
 "abstention, or the absence of rollback — those are read from the headers."
 msgstr ""
+"两个 claim id 覆盖本页的一部分。``interface-split-is-declared`` "
+"覆盖那个拆分：规则引擎代它的包实现这个接口，而贝叶斯那边根本不实现它。``f2-rule-decidable-from-c`` "
+"覆盖按索引的 C 入口：一个已交付的规则包可以从 C 直接决策，不需要为每个"
+"领域写包装。账本里没有任何 claim 覆盖循环的组装、``rule.hpp`` "
+"里的借用、空值弃权，或回滚的缺席——那些是从头文件读出来的。"
 
 #: ../../source/architecture.rst:156 603f19ba93744deca6e059ed084ad694
 msgid ""
@@ -363,4 +415,6 @@ msgid ""
 "It claims only which call carries each stage, and where that call is "
 "defined."
 msgstr ""
+"本页不声明循环会自己运行、不声明规则引擎会从反馈学习、也不声明任何阶段强制执"
+"行安全限值。它只声明每个阶段由哪次调用承载，以及那次调用定义在哪里。"
 
