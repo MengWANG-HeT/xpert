@@ -4,6 +4,36 @@ C and Python API
 The frozen C surface callers outside C++ link against, and the Python module that
 binds it. Two headers, one stable ABI, and a Python module built on top of it.
 
+Three surfaces, one set of engines
+---------------------------------
+
+xpert exposes the same two engines through three surfaces. None of them is a
+reimplementation: each one hands its work to the layer below it.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 18 34 48
+
+   * - Surface
+     - Header or entry
+     - Who calls it
+   * - C11 ABI
+     - ``api/xpert_types.h`` + ``api/xpert_api.h``
+     - non-C++ controllers, scripts, third-party firmware; a C caller still
+       links the C++ runtime, because the declarations are C and the bodies
+       are C++ (``xpert_api.h:13``)
+   * - C++ headers
+     - ``include/xpert/**``
+     - C++ consumers that can instantiate the rule engine over their own pack
+   * - Python
+     - ``import xpert_python``
+     - simulation and case authoring; the module binds the C ABI and adds no
+       logic of its own
+
+The exported names carry the split: ``xpert_*`` is the rule side and
+``xpert_bayes_*`` is the Bayesian side, so a linker error names which half is
+missing.
+
 This group serves
 -----------------
 
@@ -106,6 +136,47 @@ A caller supplies every output buffer and its capacity. The library never
 allocates an output buffer on the caller's behalf, and a too-small buffer is a
 refusal rather than a partial write.
 
+The five error-code families
+----------------------------
+
+``xpert_err_t`` is one enumeration with a decade per family, so a code's number
+says which layer produced it.
+
+.. list-table:: ``xpert_err_t`` (``api/xpert_types.h``)
+   :header-rows: 1
+   :widths: 14 34 22 30
+
+   * - Family
+     - Codes
+     - Numbers
+     - What it means
+   * - General
+     - ``XPERT_OK`` / ``_NULL`` / ``_RANGE`` / ``_STATE``
+     - 0–3
+     - success, a missing pointer, an out-of-range value, a state error
+   * - Model
+     - ``XPERT_ERR_MODEL_SCHEMA`` / ``_VERSION`` / ``_SHAPE``
+     - 10–12
+     - the model file contradicts the contract, its version, or its shape
+   * - State
+     - ``XPERT_ERR_STATE_VERSION`` / ``_STATE_CORRUPT``
+     - 20–21
+     - an imported state blob from another version, or unreadable
+   * - Feedback
+     - ``XPERT_ERR_FEEDBACK_INCONSISTENT`` / ``_RANGE``
+     - 30–31
+     - self-contradictory feedback, or a value outside the vocabulary
+   * - Role
+     - ``XPERT_ERR_ROLE``
+     - 40
+     - a frozen threshold entered the updatable channel
+
+Two of these families are almost entirely unused, and the header says so
+itself: ``XPERT_ERR_STATE``, ``XPERT_ERR_MODEL_VERSION`` and
+``XPERT_ERR_STATE_VERSION`` are declared, stringified by ``xpert_err_str`` and
+produced by nothing in the library (``error.hpp:13``). A branch on one cannot
+fire. :doc:`../evidence/boundaries` carries that as a limitation.
+
 When it says no
 ---------------
 
@@ -154,7 +225,7 @@ Related
 - the values these calls exchange: :doc:`core`
 - the engine behind the handle: :doc:`bayes`
 - what a manifest contains: :doc:`pack`
-- the call surface in prose: :doc:`../framework/api-surfaces`
+- the surfaces and the error families in prose: this page
 
 Two claim ids cover part of this page. ``f2-rule-decidable-from-c`` covers the
 indexed rule entry: a delivered rule pack is decidable from C without a

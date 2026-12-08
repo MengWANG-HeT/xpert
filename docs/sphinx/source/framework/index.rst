@@ -1,21 +1,21 @@
-Concepts and architecture
-=========================
+Concepts
+========
 
-The following pages explain the contracts used by xpert. Start with the
-fidelity labels if you are evaluating an example, or with the core data model
-if you are integrating a domain.
+The contracts this library is built from: the shape of a decision, the two
+engines that produce one, the vocabulary a domain declares, and the units and
+conventions that make two implementations comparable.
+
+Read this chapter before an integration if you want to know what you are
+adapting to, and dip into it while reading an example if a term is unfamiliar.
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
 
-   Fidelity levels <fidelity>
-   Core concepts <core-abstractions>
-   Rule and Bayesian engines <engines>
+   Core abstractions <core-abstractions>
+   Two engines <engines>
    Domain vocabulary <vocabulary>
    Symbols and units <symbols>
-   Conventions and error codes <conventions>
-   Cost model <cost-model>
-   API and errors <api-surfaces>
-   Methodology <methodology>
-   MCU and SoC status <mcu-soc>
+   Names and error codes <conventions>
+   What the zero-heap design costs <cost-model>
+   How much an example proves <fidelity>
    Glossary <glossary>

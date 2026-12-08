@@ -41,17 +41,18 @@ file. The dryer contains an experimental rule example and a Bayesian schema
 placeholder, not a ready-to-use Bayesian model. More domains are planned; they
 are not part of this documentation yet.
 
-The examples use two project-specific fidelity labels:
+The examples differ in how much has been verified, and each page says which it
+is in one sentence rather than asking you to decode a label:
 
-* **F1 (reference-aligned)** means a domain's specification is frozen and its
-  implementation is compared with a reference. It does not by itself prove a
-  real appliance will achieve a particular outcome.
-* **F2 (experimental skeleton)** means an uncalibrated example intended to
-  demonstrate integration. Its assumptions and outputs are not validated for
-  real-world effectiveness.
+* **Compared against a reference.** One example's specification is frozen and
+  its implementation is checked against that reference. This does not by itself
+  prove a real appliance will achieve a particular outcome.
+* **Built to show the wiring.** The others are uncalibrated: they run, they
+  refuse bad input, and their assumptions have not been validated for real-world
+  effectiveness.
 
-These are documentation maturity labels, not safety ratings. For details,
-see :doc:`framework/fidelity`.
+Neither is a safety rating. :doc:`framework/fidelity` explains what the two
+levels can and cannot support.
 
 The library does not enforce hardware safety limits. Integrators must provide
 their own independent controls and validation.
@@ -70,14 +71,32 @@ Contents
 
 .. toctree::
    :caption: Concepts
-   :maxdepth: 2
+   :maxdepth: 1
    :numbered: 2
 
    framework/index
+   framework/core-abstractions
+   framework/engines
+   framework/vocabulary
+   framework/symbols
+   framework/conventions
+   framework/cost-model
+   framework/fidelity
+   framework/glossary
+
+.. toctree::
+   :caption: Bayesian adaptation
+   :maxdepth: 1
+   :numbered: 2
+
+   bayesian/index
+   bayesian/the-model
+   bayesian/learning-from-feedback
+   bayesian/simulated-behaviour
 
 .. toctree::
    :caption: Domain examples
-   :maxdepth: 2
+   :maxdepth: 1
    :numbered: 2
 
    examples/washing_machine
@@ -93,7 +112,7 @@ Contents
 
 .. toctree::
    :caption: Guides by task
-   :maxdepth: 2
+   :maxdepth: 1
    :numbered: 2
 
    guides/index
@@ -123,19 +142,20 @@ Contents
    reference/examples
 
 .. toctree::
-   :caption: Evidence and dependencies
-   :maxdepth: 2
+   :caption: Evidence and limits
+   :maxdepth: 1
    :numbered: 2
 
    evidence/capabilities
    evidence/boundaries
    evidence/usage
    evidence/verification
+   evidence/mcu-soc
    compliance/index
 
 .. toctree::
    :caption: Development and provenance
-   :maxdepth: 2
+   :maxdepth: 1
    :numbered: 2
 
    development/reproducing

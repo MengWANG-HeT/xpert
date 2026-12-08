@@ -84,6 +84,6 @@ Where to go next
 ----------------
 
 See :doc:`examples/washing_machine` for the domain and its limits, and
-:doc:`framework/api-surfaces` for the C++ and Python entry points. Bayesian
+:doc:`reference/api` for the C++ and Python entry points. Bayesian
 inference requires a compatible ``model.bin``; the washing reference model is
 not shipped as part of this consumer example.

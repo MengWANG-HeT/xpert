@@ -5,7 +5,7 @@ The rule engine is designed for a part with no heap and no exceptions, and the
 project has never run it on one. This page answers what has to be true before
 you cross-compile it into an image, and what the build can and cannot tell you
 about that. It does not answer which board to pick — that is
-:doc:`../framework/mcu-soc` — and it does not claim any number here was
+:doc:`../evidence/mcu-soc` — and it does not claim any number here was
 measured on silicon, because none was.
 
 .. list-table:: Page card
@@ -26,7 +26,7 @@ measured on silicon, because none was.
      - ``rule-engine-zero-heap``, ``interface-split-is-declared``
      - **Out of range**
      - timing, RAM and ROM measurements on a board; see
-       :doc:`../framework/mcu-soc`
+       :doc:`../evidence/mcu-soc`
 
 The task
 --------
@@ -179,7 +179,7 @@ can be linked without the Bayesian one at all.
 This page does not claim the library has ever run on an MCU. It has not.
 ``docs/evidence-matrix.md`` says so in its own words — no board has run a pack,
 and every row that would need that evidence says "not measured" instead of
-borrowing a simulation. ``docs/sphinx/source/framework/mcu-soc.rst`` opens by
+borrowing a simulation. ``docs/sphinx/source/evidence/mcu-soc.rst`` opens by
 saying the project has no MCU or SoC hardware measurements. The cross-compile
 job proves an archive of the right architecture comes out of the toolchain and
 nothing more; the Renode and QEMU scripts under ``test_package/`` exist and no

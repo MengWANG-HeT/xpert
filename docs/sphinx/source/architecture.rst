@@ -4,7 +4,7 @@ Architecture: observation, decision, feedback
 This page answers where each stage of the loop lands in code, and which surface
 can reach it. It does not answer what a pack must declare — that is
 :doc:`reference/pack` — and it does not restate the headers or the error
-families, which belong to :doc:`../framework/api-surfaces`.
+families, which belong to :doc:`../reference/api`.
 
 The loop in one table
 ---------------------

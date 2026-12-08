@@ -97,7 +97,7 @@ a page that states such a number as though it had been read
        on a part
      - ``none``
 
-``framework/mcu-soc.rst`` owns those limits as a plan; this page repeats them
+``evidence/mcu-soc.rst`` owns those limits as a plan; this page repeats them
 only beside the column that file cannot hold, which is whether a reading exists.
 
 Where a call spends memory
@@ -165,7 +165,7 @@ Related
 
 - the task page that turns these limits into a decision:
   :doc:`/guides/mcu-and-zero-heap`
-- the page that owns them as a plan: :doc:`/framework/mcu-soc`
+- the page that owns them as a plan: :doc:`/evidence/mcu-soc`
 - which containers refuse, and at what capacity: :doc:`/evidence/boundaries`
 
 What this page does not claim

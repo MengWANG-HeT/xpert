@@ -119,6 +119,6 @@ Error channel and state snapshot
 * **No C++ exceptions.** Fallible core functions return
   ``etl::expected<T, xpert_err_t>``; infallible functions return a bare value
   and are ``noexcept``. The five error-code families are documented in
-  :doc:`api-surfaces`.
+  :doc:`api`.
 * ``StateBlob`` — the serialisation artefact of ``export``/``import``; it
   stores data plus ``schema_version``, bumped only on breaking change.

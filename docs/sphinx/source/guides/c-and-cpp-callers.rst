@@ -6,7 +6,7 @@ reaches it by enumerator, and both end in the same
 ``TriageRulePack::evaluate``.
 This page answers how to make each call and how to tell whether they agreed. It
 does not answer which door your project should use — that is
-:doc:`../framework/api-surfaces` — and it does not claim that agreement on a
+:doc:`../reference/api` — and it does not claim that agreement on a
 label means the two callers learned the same thing.
 
 .. list-table:: Page card

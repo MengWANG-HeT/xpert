@@ -214,7 +214,7 @@ Related
 
 - the values a recommendation is built from: :doc:`core`
 - why the two engines are separate: :doc:`../framework/engines`
-- the model format at a glance: :doc:`../framework/api-surfaces`
+- the model format at a glance: :doc:`../reference/api`
 
 Three claim ids cover part of this page. ``bayes-golden-kat`` covers agreement
 with the recorded reference values. ``f2-bayes-frozen-fallback`` covers the

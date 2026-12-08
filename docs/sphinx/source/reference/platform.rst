@@ -110,7 +110,7 @@ Related
 -------
 
 - the values a decision is made of: :doc:`core`
-- where a port sits relative to the engines: :doc:`../framework/mcu-soc`
+- where a port sits relative to the engines: :doc:`../evidence/mcu-soc`
 - the call surface a port underpins: the C and Python API group in this section
 
 No claim in the ledger covers this page. The clock, the sleep and the pacing

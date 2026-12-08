@@ -104,3 +104,18 @@ Zero coupling, by construction
 interfaces and memory behaviour differ; choose the path appropriate for the
 target rather than assuming that a rule-engine example runs unchanged with a
 Bayesian model.
+
+Where to read next
+------------------
+
+This page compares the two engines. It does not explain the Bayesian one in
+depth, because that deserves more than a section:
+
+- :doc:`../bayesian/index` — why a second engine exists, and when to choose it;
+- :doc:`../bayesian/the-model` — what a model file contains, and how loading
+  refuses a bad one;
+- :doc:`../bayesian/learning-from-feedback` — what feedback moves, and what it
+  does not prove;
+- :doc:`../bayesian/simulated-behaviour` — the published simulation plots, and
+  what they are not;
+- :doc:`../guides/choose-engine` — the task-shaped version of the same decision.

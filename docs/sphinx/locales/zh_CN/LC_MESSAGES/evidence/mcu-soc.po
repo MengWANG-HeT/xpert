@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/framework/mcu-soc.rst:2 75ec15a84a274edfa324fcb5defd6d64
+#: ../../source/evidence/mcu-soc.rst:2 75ec15a84a274edfa324fcb5defd6d64
 msgid "MCU and SoC benchmark status"
 msgstr "MCU 与 SoC 基准状态"
 
-#: ../../source/framework/mcu-soc.rst:4 b2f231e245d24d3db8e5ec0ddad141f3
+#: ../../source/evidence/mcu-soc.rst:4 b2f231e245d24d3db8e5ec0ddad141f3
 msgid ""
 "The target split is not yet a performance claim. The project has no MCU "
 "or SoC hardware measurements for these cases. A simulator can check "
@@ -33,11 +33,11 @@ msgstr ""
 "当前的目标平台分工尚不是性能声明。这些用例还没有 MCU 或 SoC "
 "真机测量数据。模拟器可以检查行为，但无法提供判定目标是否满足预算所需的真实时延或内存证据。"
 
-#: ../../source/framework/mcu-soc.rst:10 ec155af3b2884f41874cc0bdff82f941
+#: ../../source/evidence/mcu-soc.rst:10 ec155af3b2884f41874cc0bdff82f941
 msgid "Current cases"
 msgstr "现有用例"
 
-#: ../../source/framework/mcu-soc.rst:12 a6e9df5da11143638389e223292d2d65
+#: ../../source/evidence/mcu-soc.rst:12 a6e9df5da11143638389e223292d2d65
 msgid ""
 "The benchmark entry contains washing-rule cases for one and eight "
 "garments, plus isolated derivation and routing cases. Their inputs are "
@@ -48,7 +48,7 @@ msgstr ""
 "基准入口包含单件及八件衣物的洗衣规则用例，以及独立的派生和路由用例。输入在计时前准备。全流程用例直接调用 "
 "``WashingRulePack::evaluate``，不包含应用层输入采集或硬件控制。"
 
-#: ../../source/framework/mcu-soc.rst:17 87a01da829a441358843b9bbcaa9eb6e
+#: ../../source/evidence/mcu-soc.rst:17 87a01da829a441358843b9bbcaa9eb6e
 msgid ""
 "Linux builds also include synthetic-model Bayesian cases: in-memory model"
 " loading, normalisation, marginalisation, feedback and state "
@@ -61,7 +61,7 @@ msgstr ""
 "构建还包含合成模型的贝叶斯用例：内存模型加载、归一化、边缘化、反馈和状态序列化。反馈用例包括每次更新后重置测试值。``bayes_load_model_bytes``"
 " 测量的是内存字节流解析，不包含文件系统 I/O。测试模型仅用于示例，并非洗衣机参考模型。"
 
-#: ../../source/framework/mcu-soc.rst:23 06fc15db221647adb1bc8bc4aa224ba2
+#: ../../source/evidence/mcu-soc.rst:23 06fc15db221647adb1bc8bc4aa224ba2
 msgid ""
 "Bare-metal builds omit the Bayesian cases by default. The experimental "
 "``XPERT_BENCH_BAYES`` define includes them only on a target with a "
@@ -74,11 +74,11 @@ msgstr ""
 "运行时、动态分配和静态对象初始化时启用这些用例；启用本身不证明这些条件已经满足。模型分配、状态大小和各段大小须另行采集；计时输出本身不能测量 "
 "RAM 或 ROM。"
 
-#: ../../source/framework/mcu-soc.rst:31 ee7a97dd055d4dd399f62635b9a6c1d1
+#: ../../source/evidence/mcu-soc.rst:31 ee7a97dd055d4dd399f62635b9a6c1d1
 msgid "Host baseline"
 msgstr "宿主基线"
 
-#: ../../source/framework/mcu-soc.rst:33 cb3b1f02449a4853a5213681e1580058
+#: ../../source/evidence/mcu-soc.rst:33 cb3b1f02449a4853a5213681e1580058
 msgid ""
 "These are the only measured numbers in this repository, and they are "
 "**not target numbers**. They were taken on an x86-64 desktop so that the "
@@ -89,131 +89,131 @@ msgstr ""
 "这是本仓库唯一的实测数字，而且它们 :strong:`不是目标板数字`。它们取自一台 x86-64 "
 "台式机，为的是让基准框架有一个可比的记录值，也为了让框架或引擎的变化表现为一个数字而不是一片空白。下列内容不回答 G9。"
 
-#: ../../source/framework/mcu-soc.rst:39 cef7b4c6f7e345799897c7777c93a7b9
+#: ../../source/evidence/mcu-soc.rst:39 cef7b4c6f7e345799897c7777c93a7b9
 msgid "Measured on this host, not a target"
 msgstr "在本机实测，不是目标"
 
-#: ../../source/framework/mcu-soc.rst:43 5863b6026d0e4d6e8c7179117e2ac767
+#: ../../source/evidence/mcu-soc.rst:43 5863b6026d0e4d6e8c7179117e2ac767
 msgid "Case"
 msgstr "用例"
 
-#: ../../source/framework/mcu-soc.rst:44 1ae2fdc81b0649fdb22b70b174ca91f4
+#: ../../source/evidence/mcu-soc.rst:44 1ae2fdc81b0649fdb22b70b174ca91f4
 msgid "ns per call (measured, not a target)"
 msgstr "每次调用 ns（实测，不是目标）"
 
-#: ../../source/framework/mcu-soc.rst:45 f431691504cb412cb31d4d1dff5af0cc
+#: ../../source/evidence/mcu-soc.rst:45 f431691504cb412cb31d4d1dff5af0cc
 msgid "what it runs"
 msgstr "它实际跑的是什么"
 
-#: ../../source/framework/mcu-soc.rst:46 6c5cc4cbb2274bb591002ec10aa57072
+#: ../../source/evidence/mcu-soc.rst:46 6c5cc4cbb2274bb591002ec10aa57072
 msgid "``rule_pipeline_1``"
 msgstr ""
 
-#: ../../source/framework/mcu-soc.rst:47 993a16b7bad64d02a16e30c6976e8ec8
+#: ../../source/evidence/mcu-soc.rst:47 993a16b7bad64d02a16e30c6976e8ec8
 msgid "46"
 msgstr ""
 
-#: ../../source/framework/mcu-soc.rst:48 b778a600eb314e649b4773c985e7a65c
+#: ../../source/evidence/mcu-soc.rst:48 b778a600eb314e649b4773c985e7a65c
 msgid "one-garment ``WashingRulePack::evaluate``, full cascade"
 msgstr "单件 ``WashingRulePack::evaluate``，完整级联"
 
-#: ../../source/framework/mcu-soc.rst:49 7a27795ea2ad4a15a4e2a862bf8053a2
+#: ../../source/evidence/mcu-soc.rst:49 7a27795ea2ad4a15a4e2a862bf8053a2
 msgid "``rule_pipeline_8``"
 msgstr ""
 
-#: ../../source/framework/mcu-soc.rst:50 035993aa340e4841933a0047886fc8a3
+#: ../../source/evidence/mcu-soc.rst:50 035993aa340e4841933a0047886fc8a3
 msgid "143"
 msgstr ""
 
-#: ../../source/framework/mcu-soc.rst:51 66ada20aa75346d49194c372f73fa566
+#: ../../source/evidence/mcu-soc.rst:51 66ada20aa75346d49194c372f73fa566
 msgid "eight-garment cascade (inputs prepared before timing)"
 msgstr "八件级联（输入在计时前准备好）"
 
-#: ../../source/framework/mcu-soc.rst:52 08815f4cd078438a95233cbf50c4646f
+#: ../../source/evidence/mcu-soc.rst:52 08815f4cd078438a95233cbf50c4646f
 msgid "``rule_derive_only``"
 msgstr ""
 
-#: ../../source/framework/mcu-soc.rst:53 82a1d69254c34d96a6578593f0cec7c8
+#: ../../source/evidence/mcu-soc.rst:53 82a1d69254c34d96a6578593f0cec7c8
 msgid "3"
 msgstr ""
 
-#: ../../source/framework/mcu-soc.rst:54 818c9bca42b84e67b674c8c171fa9d65
+#: ../../source/evidence/mcu-soc.rst:54 818c9bca42b84e67b674c8c171fa9d65
 msgid "load derivation only"
 msgstr "仅装载推导"
 
-#: ../../source/framework/mcu-soc.rst:55 d024b620a87e4c6b8acf326c7f117d3b
+#: ../../source/evidence/mcu-soc.rst:55 d024b620a87e4c6b8acf326c7f117d3b
 msgid "``rule_route_only``"
 msgstr ""
 
-#: ../../source/framework/mcu-soc.rst:56 03603e50f378439cae53a10720e127f9
+#: ../../source/evidence/mcu-soc.rst:56 03603e50f378439cae53a10720e127f9
 msgid "35"
 msgstr ""
 
-#: ../../source/framework/mcu-soc.rst:57 08e79574285a42a6b6e2be4bdd7f505c
+#: ../../source/evidence/mcu-soc.rst:57 08e79574285a42a6b6e2be4bdd7f505c
 msgid "program routing only"
 msgstr "仅程序路由"
 
-#: ../../source/framework/mcu-soc.rst:58 630ca0079edd4ab6a49f73b9871e1060
+#: ../../source/evidence/mcu-soc.rst:58 630ca0079edd4ab6a49f73b9871e1060
 msgid "``bayes_normalize``"
 msgstr ""
 
-#: ../../source/framework/mcu-soc.rst:59 a9b3bbdac24e43ac92909cccc14d25ce
+#: ../../source/evidence/mcu-soc.rst:59 a9b3bbdac24e43ac92909cccc14d25ce
 msgid "81"
 msgstr ""
 
-#: ../../source/framework/mcu-soc.rst:60 61922c22b9cf4fa3adaa3807f29a3853
+#: ../../source/evidence/mcu-soc.rst:60 61922c22b9cf4fa3adaa3807f29a3853
 msgid "posterior normalisation over one attribute"
 msgstr "单属性后验归一化"
 
-#: ../../source/framework/mcu-soc.rst:61 2d4bb809eff240708e29a4ac20c774f9
+#: ../../source/evidence/mcu-soc.rst:61 2d4bb809eff240708e29a4ac20c774f9
 msgid "``bayes_marginalize``"
 msgstr ""
 
-#: ../../source/framework/mcu-soc.rst:62 328e843ec7f84911a3010bea533fd52c
+#: ../../source/evidence/mcu-soc.rst:62 328e843ec7f84911a3010bea533fd52c
 msgid "1003"
 msgstr ""
 
-#: ../../source/framework/mcu-soc.rst:63 3fcb7a943bbe4b4fa848ad157b61584f
+#: ../../source/evidence/mcu-soc.rst:63 3fcb7a943bbe4b4fa848ad157b61584f
 msgid "marginalisation across an upstream dimension"
 msgstr "跨上游维度的边缘化"
 
-#: ../../source/framework/mcu-soc.rst:64 c4a329ae8f8f42c5947fac6cfa07c957
+#: ../../source/evidence/mcu-soc.rst:64 c4a329ae8f8f42c5947fac6cfa07c957
 msgid "``bayes_update_alpha``"
 msgstr ""
 
-#: ../../source/framework/mcu-soc.rst:65 66c92d8f78e6417898c2f2148bb04c4d
+#: ../../source/evidence/mcu-soc.rst:65 66c92d8f78e6417898c2f2148bb04c4d
 msgid "187"
 msgstr ""
 
-#: ../../source/framework/mcu-soc.rst:66 dbe206888b31472593e56f610a160c2a
+#: ../../source/evidence/mcu-soc.rst:66 dbe206888b31472593e56f610a160c2a
 msgid "one ``apply_feedback``"
 msgstr "一次 ``apply_feedback``"
 
-#: ../../source/framework/mcu-soc.rst:67 37eafda4519b45e6acd0d630bd47ef64
+#: ../../source/evidence/mcu-soc.rst:67 37eafda4519b45e6acd0d630bd47ef64
 msgid "``bayes_load_model_bytes``"
 msgstr ""
 
-#: ../../source/framework/mcu-soc.rst:68 2575d2d28d8741b2b71340eebeb68cda
+#: ../../source/evidence/mcu-soc.rst:68 2575d2d28d8741b2b71340eebeb68cda
 msgid "15471"
 msgstr ""
 
-#: ../../source/framework/mcu-soc.rst:69 f6aa99d64d0c4130b6f23815f922fb21
+#: ../../source/evidence/mcu-soc.rst:69 f6aa99d64d0c4130b6f23815f922fb21
 msgid "parsing an in-memory model blob (not filesystem I/O)"
 msgstr "解析内存中的模型字节（不是文件系统 I/O）"
 
-#: ../../source/framework/mcu-soc.rst:70 aa1c9c0627ee4225b89f17e97a4d994c
+#: ../../source/evidence/mcu-soc.rst:70 aa1c9c0627ee4225b89f17e97a4d994c
 msgid "``state_export``"
 msgstr ""
 
-#: ../../source/framework/mcu-soc.rst:71 cba1144d31484243b70726e6a9be3ab5
+#: ../../source/evidence/mcu-soc.rst:71 cba1144d31484243b70726e6a9be3ab5
 msgid "4059"
 msgstr ""
 
-#: ../../source/framework/mcu-soc.rst:72 9e692a13039747578e17e7e4de36ea3d
+#: ../../source/evidence/mcu-soc.rst:72 9e692a13039747578e17e7e4de36ea3d
 msgid "serialising the posterior"
 msgstr "序列化后验"
 
-#: ../../source/framework/mcu-soc.rst:74 3898b36e27c44964a32c1673b8881ffa
+#: ../../source/evidence/mcu-soc.rst:74 3898b36e27c44964a32c1673b8881ffa
 msgid ""
 "Measurement conditions, because a number without them is not a "
 "measurement: Intel Core i7-14650HX, Linux 7.0.0-28-generic, gcc 13.3.0, "
@@ -227,7 +227,7 @@ msgstr ""
 "13.3.0，``Release``，``-O2`` 由 conan profile 提供，每个重复块跑一次，连续三次运行彼此相差 2% "
 "以内（表中取中间那次）。贝叶斯用例是示例夹具，不是洗衣机参考模型；二进制原地执行，未做部署。"
 
-#: ../../source/framework/mcu-soc.rst:86 450c789722f9406b813d393130d4b060
+#: ../../source/evidence/mcu-soc.rst:86 450c789722f9406b813d393130d4b060
 msgid ""
 "That command needs no workaround, and the fact that it once needed two is"
 " the point of it. The first attempt failed twice over -- no ``etl`` "
@@ -243,7 +243,7 @@ msgstr ""
 "``conanfile.py`` fork 中修好（见「已知限制」最后一条），所以这次运行现在同时是打包回归证明：它只链接 "
 "``xpert::xpert_cpp``，不自己添加任何 include 路径。"
 
-#: ../../source/framework/mcu-soc.rst:94 f7058c05166a4d6a8ad2891860071268
+#: ../../source/evidence/mcu-soc.rst:94 f7058c05166a4d6a8ad2891860071268
 msgid ""
 "What this baseline does **not** support: any statement about an MCU or "
 "SoC. A desktop core with an out-of-order pipeline and a deep cache is not"
@@ -253,11 +253,11 @@ msgstr ""
 "这条基线 :strong:`不支持` 任何关于 MCU 或 SoC 的说法。一个带乱序流水线和深缓存的桌面核心，不能代表 64 MHz 的 "
 "Cortex-M4，两者之间的比例也不是常数。"
 
-#: ../../source/framework/mcu-soc.rst:99 c3aeb4a0a96645acb82c59fb0850c45b
+#: ../../source/evidence/mcu-soc.rst:99 c3aeb4a0a96645acb82c59fb0850c45b
 msgid "Known limitations"
 msgstr "已知限制"
 
-#: ../../source/framework/mcu-soc.rst:101 2712732b3093408d9ff8de33472a2349
+#: ../../source/evidence/mcu-soc.rst:101 2712732b3093408d9ff8de33472a2349
 msgid ""
 "The rule-engine headers are freestanding-clean: they no longer include "
 "``<cmath>``. The remaining ``-ffreestanding`` conflict in the benchmark "
@@ -272,7 +272,7 @@ msgstr ""
 "就绪性已由 QEMU KAT 构建（``--specs=nosys.specs``，不使用 "
 "``-ffreestanding``）证明；基准模板的编译选项集是独立的、属于模板所有的兼容性问题。"
 
-#: ../../source/framework/mcu-soc.rst:108 5f56ae2bdd984c2c93f7b5a8252a58e1
+#: ../../source/evidence/mcu-soc.rst:108 5f56ae2bdd984c2c93f7b5a8252a58e1
 msgid ""
 "The benchmark framework emits ``CASE_ERROR`` for a failed case and "
 "withholds that case's ``RESULT`` line; its exit status is non-zero if any"
@@ -284,13 +284,13 @@ msgstr ""
 "基准框架对失败用例输出 ``CASE_ERROR`` 且 **不输出** 该用例的 ``RESULT`` "
 "行；只要有任一用例失败，退出状态即为非零。本段此前说的正好相反——返回值只反映最后一个用例——那句话在被修复前为真，修复之后就成了本页仍在报告一个已经不存在的限制。"
 
-#: ../../source/framework/mcu-soc.rst:113 4517cd7b83824c2589ee94386463194b
+#: ../../source/evidence/mcu-soc.rst:113 4517cd7b83824c2589ee94386463194b
 msgid ""
 "File-based ``load_model``, heap-allocation measurements and full "
 "benchmark image linking remain to be verified on each target."
 msgstr "基于文件的 ``load_model``、堆分配测量和完整基准镜像链接仍需在各目标上验证。"
 
-#: ../../source/framework/mcu-soc.rst:115 f78711dd98494ec298d5edcb6995cc10
+#: ../../source/evidence/mcu-soc.rst:115 f78711dd98494ec298d5edcb6995cc10
 msgid ""
 "A **C++ consumer could not link the package at all**, and the two reasons"
 " are worth keeping because neither was visible from inside this "
@@ -324,11 +324,11 @@ msgstr ""
 "会在任一修复被移除时变红。行为级证明留在这里而不在 CI，因为它需要构建好的包和编译器：上面的宿主基线只链接 "
 "``xpert::xpert_cpp``、不自己加 include 路径，所以传播不工作它就编译不出来。"
 
-#: ../../source/framework/mcu-soc.rst:132 eb7e9a542ab64ec7ae9547061badd601
+#: ../../source/evidence/mcu-soc.rst:132 eb7e9a542ab64ec7ae9547061badd601
 msgid "Acceptance remains pending"
 msgstr "验收尚未完成"
 
-#: ../../source/framework/mcu-soc.rst:134 ab7c891547c8435bb6d66e18b199153c
+#: ../../source/evidence/mcu-soc.rst:134 ab7c891547c8435bb6d66e18b199153c
 msgid ""
 "For the rule path the plan's acceptance limits are at most 100 µs per "
 "decision, 16 KiB static RAM, no heap and no ``exp``/``log`` on the "
