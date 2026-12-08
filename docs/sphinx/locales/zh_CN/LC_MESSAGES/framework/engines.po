@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 20:23+0800\n"
+"POT-Creation-Date: 2026-12-08 20:46+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/framework/engines.rst:2 1704cae6befb4f49a186b368b145aaf3
+#: ../../source/framework/engines.rst:2 2b7158d202e44a38966fb9aa669d4009
 msgid "Two engines: rule vs Bayesian"
 msgstr "双引擎：规则 vs 贝叶斯"
 
-#: ../../source/framework/engines.rst:4 0b590fa08c454e6eb4d1dec06f9ba433
+#: ../../source/framework/engines.rst:4 218c831e95f743d9aef40d497292e73b
 msgid ""
 "The rule and Bayesian implementations are separate. The intended domain "
 "architecture supports both methods, but availability varies by domain: "
@@ -34,106 +34,106 @@ msgstr ""
 "规则实现与贝叶斯实现相互独立。预期的领域架构支持两种方法，但可用程度因领域而异：例如烘干机贝叶斯包目前只是 schema "
 "占位。规则引擎提供模板接口；贝叶斯推理则通过函数和模型句柄暴露，而非同一个 C++ 类。"
 
-#: ../../source/framework/engines.rst:10 32c47f3dd4f44142886d53327683d8e4
+#: ../../source/framework/engines.rst:10 341bd6cd5b4d4c2fa8dc23128acd84c6
 msgid "Engine comparison"
 msgstr "引擎对比"
 
-#: ../../source/framework/engines.rst:13 88555c8b7fa7466e8082fc77f973231d
+#: ../../source/framework/engines.rst:13 dbf92b82cda14bc8acde7ae555d3cb17
 msgid "Dimension"
 msgstr "维度"
 
-#: ../../source/framework/engines.rst:14 c4b460ee306e4fcb985c2e9050b9afc7
+#: ../../source/framework/engines.rst:14 aa251e8c2caa4041be71d4f3b8b700aa
 msgid "Rule engine"
 msgstr "规则引擎"
 
-#: ../../source/framework/engines.rst:15 c0e0d25f7c59414a9a1c7266569d6ab5
+#: ../../source/framework/engines.rst:15 a2bb5b23a2a840df90c237babfde62e5
 msgid "Bayesian engine"
 msgstr "贝叶斯引擎"
 
-#: ../../source/framework/engines.rst:16 f888d63f4d67410cbbc1d9bc7f033beb
+#: ../../source/framework/engines.rst:16 1bf75a1876a349f3860ba7de11b36c2b
 msgid "Header"
 msgstr "头文件"
 
-#: ../../source/framework/engines.rst:17 da9109d1e52246aebc18d3167665893b
+#: ../../source/framework/engines.rst:17 3c533becaa6042379b64cacbd93d3334
 msgid "``engine/rule/rule.hpp``"
 msgstr ""
 
-#: ../../source/framework/engines.rst:18 65d58860247e40dbab74068076c446f8
+#: ../../source/framework/engines.rst:18 1ee458911ebf400f96a86b4de75475bd
 #, python-brace-format
 msgid "``engine/bayes/{infer,model,prior,update}.hpp``"
 msgstr ""
 
-#: ../../source/framework/engines.rst:19 dcb693ac81c04ee69a92957ba33e066b
+#: ../../source/framework/engines.rst:19 dcc94fcb0b764fba92b2c695e1339841
 msgid "Method"
 msgstr "方法"
 
-#: ../../source/framework/engines.rst:20 03f2b3ad9c2944e9858b5dfd30e218d0
+#: ../../source/framework/engines.rst:20 de104bb251b54cff819b2af280a95f15
 msgid "deterministic if-else"
 msgstr "确定性 if-else"
 
-#: ../../source/framework/engines.rst:21 6618a701e88a4757889ff102e25481a1
+#: ../../source/framework/engines.rst:21 4120f7fd677744b2af7df80d0988fe89
 msgid "conditioned conjugate counts + posterior update"
 msgstr "条件化共轭计数 + 后验更新"
 
-#: ../../source/framework/engines.rst:22 fb0b28efecc54a76947b2f148b151c71
+#: ../../source/framework/engines.rst:22 fdf9ae0a92974732936811c6b9dac4b9
 msgid "Allocation"
 msgstr "分配"
 
-#: ../../source/framework/engines.rst:23 689a9da6fd0a4fdabdc663f81434310c
+#: ../../source/framework/engines.rst:23 58eb614bc24f4886b0bb4842c88ce226
 msgid "compile-time templates, **zero heap** (MCU)"
 msgstr "编译期模板、**零堆** （MCU）"
 
-#: ../../source/framework/engines.rst:24 8fba9c3df80847fb8b5c62c60a491e93
+#: ../../source/framework/engines.rst:24 9064ac747fa1481f993c35afe196da14
 msgid "runtime data-driven; model loading and inference use dynamic containers"
 msgstr "运行期数据驱动；模型加载和推理使用动态容器"
 
-#: ../../source/framework/engines.rst:25 cd5db2bf5fd347d7a12d6d311348501d
+#: ../../source/framework/engines.rst:25 5b772ab7607447b6ae035e612094b863
 msgid "Learning"
 msgstr "学习"
 
-#: ../../source/framework/engines.rst:26 7709ecf0a93646e494899c4592ad81ee
+#: ../../source/framework/engines.rst:26 c865de70cef040848a35a5ccf09d4849
 msgid "none (``adapt`` is a no-op)"
 msgstr "无（``adapt`` 为 no-op）"
 
-#: ../../source/framework/engines.rst:27 2201b25788e94b4789984fe8b9f6482a
+#: ../../source/framework/engines.rst:27 695d44366fd549d98d5ab09c9809b30b
 msgid "explicit feedback can update model ``alpha`` concentrations"
 msgstr "显式反馈可以更新模型的 ``alpha`` 浓度"
 
-#: ../../source/framework/engines.rst:28 c31dda46d33940f3aac04140890f2817
+#: ../../source/framework/engines.rst:28 352524ccc1d540ec86221ecd0b5fedb3
 msgid "Knowledge injection"
 msgstr "知识注入"
 
-#: ../../source/framework/engines.rst:29 fe775087d5e744c4afdacb2457bc557f
+#: ../../source/framework/engines.rst:29 d183fede5b074fa28914cd3dedcb8b95
 msgid "encoded directly as if-else"
 msgstr "直接编码为 if-else"
 
-#: ../../source/framework/engines.rst:30 3da30241e96b465e80615e76648974bb
+#: ../../source/framework/engines.rst:30 0514e476dc554b74b6835f1b25a5dadf
 msgid "DirectPrior (informative prior)"
 msgstr "DirectPrior（informative prior）"
 
-#: ../../source/framework/engines.rst:31 891e078d8feb4492bf0c54d1f2d0b838
+#: ../../source/framework/engines.rst:31 a31e00ec6d6d4ebe8fffd159e73a7aab
 msgid "Output certainty"
 msgstr "输出置信度"
 
-#: ../../source/framework/engines.rst:32 ae15fb57c7b64c0abb9a672664320222
+#: ../../source/framework/engines.rst:32 cd869b71d89042c6b914bb3846065a49
 msgid "``Deterministic``"
 msgstr ""
 
-#: ../../source/framework/engines.rst:33 0a558b29bb414c6d80369875e557c0f9
+#: ../../source/framework/engines.rst:33 daf756bf796842f29d251110b4c953a5
 msgid "depends on the API and model; inspect the returned distribution"
 msgstr "取决于 API 和模型；应检查返回的分布"
 
-#: ../../source/framework/engines.rst:36 0ea8304f797946dbae3440cb2f41bdb2
+#: ../../source/framework/engines.rst:36 936550c794974941a2fe69899b15c24d
 msgid "The rule engine: compile-time domain pack"
 msgstr "规则引擎：编译期领域包"
 
-#: ../../source/framework/engines.rst:38 165d942a321c4d3abfa5e02f73885056
+#: ../../source/framework/engines.rst:38 16c71ad3b8954447bc695d8f0a5c6597
 msgid ""
 "``RuleEngine<RulePack>`` orchestrates a domain pack's five pieces as "
 "``parse → evaluate → write_decision``:"
 msgstr "``RuleEngine<RulePack>`` 把域包的五件套编排为 ``parse → evaluate → write_decision``："
 
-#: ../../source/framework/engines.rst:47 1df19f7f0afb4b71b1b5c645935709de
+#: ../../source/framework/engines.rst:47 c864126982714b6881373ded7e235fca
 msgid ""
 "Thresholds are partitioned by role (``ThresholdRole``): ``Safety``, "
 "``Engineering``, and ``Preference`` (the only learnable role). **Safety "
@@ -155,7 +155,7 @@ msgstr ""
 "Preference``。所以没有任何类型知道自己持有一个可学的 Safety 值——但同样没有任何东西阻止调用方把一个安全上限放进 "
 "``ExternalThreshold``，因为这个类型从不询问。"
 
-#: ../../source/framework/engines.rst:58 450adb9ddd8b4277930e355d1f5ac1ab
+#: ../../source/framework/engines.rst:58 add48a7aa7ba4096b13190f057e6d1ca
 msgid ""
 "The runtime half is written but not wired. ``guard_learnable`` returns "
 "``XPERT_ERR_ROLE`` for Safety and Engineering, and no code in the library"
@@ -167,60 +167,64 @@ msgstr ""
 "``XPERT_ERR_ROLE``，而库内没有任何代码调用它；跳过它的调用方不会得到任何拒绝。``thresholds.hpp`` "
 "已经在文件头的警告里说明了这一点。请把角色划分当作类型帮你维护的设计约束，而不是一道运行期门禁。"
 
-#: ../../source/framework/engines.rst:65 135cdecb7edd498988cc3d9347dc120b
+#: ../../source/framework/engines.rst:65 1990ec95cf50450db31fca4f939c0c08
 msgid "The Bayesian engine: runtime data-driven"
 msgstr "贝叶斯引擎：运行期数据驱动"
 
-#: ../../source/framework/engines.rst:67 a8d9a316b80b410cbfd924e6bc9fa39a
+#: ../../source/framework/engines.rst:67 fd1fcef80ea643fdab249ba2b4c0afc4
 msgid ""
-"Inference runs four stages, and the order matters (``infer.hpp``): locate"
-" the cell → build and mask the distribution → gate → take the mode."
-msgstr "推理分四个阶段，顺序很重要（``infer.hpp``）：定位 cell → 构建并掩码分布 → 门控 → 取众数。"
-
-#: ../../source/framework/engines.rst:70 9fc6e2130e1c484aa39c40cb426431ac
-msgid ""
-"**Locate the cell** — index the ``alpha`` table by the observed "
-"dimensions. What happens to a dimension that cannot be placed is decided "
-"by the model, not by the caller: a dimension declared ``m0_fallback`` "
-"continues with its stored prior, while one declared ``safe_abstain`` — or"
-" with no rule at all — makes the whole call abstain with "
-"``XPERT_ERR_FEEDBACK_RANGE`` (``infer.hpp:645``). The fallback is not a "
-"universal safety net."
+"Each target is answered in three stages, and the order is not the obvious"
+" one: the **gate runs first**, before any distribution exists. An "
+"attribute that does not apply is settled without being modelled, which is"
+" why a closed gate costs one comparison rather than a table walk."
 msgstr ""
 
-#: ../../source/framework/engines.rst:76 8cefa20d51b549a8a0e4f0cad92d423b
+#: ../../source/framework/engines.rst:72 038a1fc43e47434bb72402f4cf14a07a
 msgid ""
-"**Build and mask** — the distribution is normalised over the cell and the"
-" ``mask`` zeroes the physically impossible values (``infer.hpp:98``)."
+"**Gate** — a deterministic check that decides whether the field applies "
+"at all; a drying temperature is ``not_applicable`` when drying is off. A "
+"missing gate observation marks the field invalid, and a closed gate "
+"returns its sentinel with probability one — both inside "
+"``infer_attribute``, before ``conditional_dist`` is called "
+"(``infer.hpp:799``, ``infer.hpp:805``). A *probabilistic* gate instead "
+"reads the upstream attribute's distribution and mixes over it, and an "
+"upstream that abstained makes this one abstain too (``infer.hpp:759``)."
 msgstr ""
 
-#: ../../source/framework/engines.rst:78 d63579d6984746e5a4eb8610da4aee8a
+#: ../../source/framework/engines.rst:80 0b9367a59f8a43f68b305c215b1b4d51
 msgid ""
-"**Gate** — a separate deterministic check that decides whether a field "
-"applies at all: a drying temperature is ``not_applicable`` when drying is"
-" off. A gate whose observation is missing sets the field invalid and the "
-"target is skipped before any distribution is built for it "
-"(``infer.hpp:800``)."
+"**Build the conditional distribution** — only reached for a field that "
+"applies. Observed dimensions are located (``infer.hpp:618``); what "
+"happens to one that cannot be placed is decided by the model, not by the "
+"caller: a dimension declared ``m0_fallback`` continues on its stored "
+"prior, while one declared ``safe_abstain`` — or with no rule at all — "
+"aborts with ``XPERT_ERR_FEEDBACK_RANGE`` (``infer.hpp:645``). Then the "
+"single row is read or the answer is mixed over upstream distributions "
+"(``infer.hpp:676``, ``infer.hpp:678``), normalised, and masked so the "
+"physically impossible values carry zero (``infer.hpp:130``, "
+"``infer.hpp:134``)."
 msgstr ""
 
-#: ../../source/framework/engines.rst:82 fa5c9945460942fc89c5f4c8260dc526
+#: ../../source/framework/engines.rst:89 49e6c72327284e93992820d2a727b1bf
 msgid ""
-"**Take the mode** — ``argmax`` over the gated distribution, tie-broken by"
-" the lowest index (``infer.hpp:1052``)."
+"**Take the mode** — ``argmax`` over the result, tie-broken by the lowest "
+"index (``infer.hpp:1052``). An attribute that abstained is returned as "
+"null rather than as an error, so one unusable attribute does not fail the"
+" call (``infer.hpp:1046``)."
 msgstr ""
 
-#: ../../source/framework/engines.rst:84 96cdf5efe5df472d93b88510440eee07
+#: ../../source/framework/engines.rst:93 c7bab615f5644154ab97f6e53c9a55d3
 msgid ""
 "**Posterior update** (``update.hpp``) — ``alpha[cell, bin] += 1`` for the"
 " observed cell, plus ``m0_alpha`` for the fallback row when it is "
-"learnable (``update.hpp:170``)."
+"learnable (``update.hpp:216``, ``update.hpp:170``)."
 msgstr ""
 
-#: ../../source/framework/engines.rst:89 140687a43d3947fb854e3517b2d8b98b
+#: ../../source/framework/engines.rst:98 89869dcf47ef48deb5e3740f746884bf
 msgid "The ``prior_strength`` continuum"
 msgstr "``prior_strength`` 连续谱"
 
-#: ../../source/framework/engines.rst:91 ecc19652e4194463966348b88e0962f9
+#: ../../source/framework/engines.rst:100 653eba399b054fcfb75971c368b1eeb2
 msgid ""
 "``prior_strength`` controls the additional prior weight assigned to an "
 "expert recommendation. The following is an intuition for a compatible "
@@ -230,25 +234,25 @@ msgstr ""
 "``prior_strength`` "
 "控制分配给专家推荐的额外先验权重。下文仅为兼容模型提供直观解释，并不声称独立实现的规则包与任意贝叶斯模型输出相同："
 
-#: ../../source/framework/engines.rst:103 3cee785b778549a5bd720bd675eb45d1
+#: ../../source/framework/engines.rst:112 0ab699a2a128465f8e795d6bf798b207
 msgid "Two injection paths for expert knowledge"
 msgstr "专家知识的两条注入路径"
 
-#: ../../source/framework/engines.rst:105 bc7d4b76e09841a895324e70ffe4c9d4
+#: ../../source/framework/engines.rst:114 d2e6d37b7a584eea8dc3508891bafba5
 msgid "**Rules** — encoded directly as deterministic if-else (zero heap, MCU)."
 msgstr "**规则** —— 直接编码为确定性 if-else（零堆，MCU）。"
 
-#: ../../source/framework/engines.rst:106 8640dd24ebff4540938775ba59b2830f
+#: ../../source/framework/engines.rst:115 6193b0e60c724d93877babb2c67e1399
 msgid ""
 "**Priors** — encoded as an informative prior, controlled by "
 "``prior_strength``."
 msgstr "**先验** —— 编码为 informative prior，由 ``prior_strength`` 控制。"
 
-#: ../../source/framework/engines.rst:110 9402e70a75084a4eac16da8a048f68c5
+#: ../../source/framework/engines.rst:119 e2e00181c0b042018eaf843f35c6813f
 msgid "Zero coupling, by construction"
 msgstr "零耦合，由构造保证"
 
-#: ../../source/framework/engines.rst:112 ad16de3c212a4e66a7df7c51e61531b4
+#: ../../source/framework/engines.rst:121 28b0f5b027eb441a8a4a82fec1ce313c
 msgid ""
 "``engine/rule/`` and ``engine/bayes/`` do not include each other. Their "
 "interfaces and memory behaviour differ; choose the path appropriate for "
@@ -258,41 +262,41 @@ msgstr ""
 "``engine/rule/`` 和 ``engine/bayes/`` "
 "互不包含。它们的接口与内存行为不同；应根据目标选择路径，不应假设规则案例可以不作修改地用于贝叶斯模型。"
 
-#: ../../source/framework/engines.rst:118 46c9ac155ee14eb29ffc47de0a7a921a
+#: ../../source/framework/engines.rst:127 86e02572f51444cb85c28f5b1697d5c1
 msgid "Where to read next"
 msgstr ""
 
-#: ../../source/framework/engines.rst:120 62ccc4d028c241098dbf9c511bdcd726
+#: ../../source/framework/engines.rst:129 0b43edbe2cfb4a0e97bd1d0ff518e292
 msgid ""
 "This page compares the two engines. It does not explain the Bayesian one "
 "in depth, because that deserves more than a section:"
 msgstr ""
 
-#: ../../source/framework/engines.rst:123 970b215ebe25444cbe0c8cb190cc04db
+#: ../../source/framework/engines.rst:132 e54c590a8e004021aaf11bb4dcb0c055
 msgid ""
 ":doc:`../bayesian/index` — why a second engine exists, and when to choose"
 " it;"
 msgstr ""
 
-#: ../../source/framework/engines.rst:124 60e687c6715e49ed8bd0e7eea59aacd0
+#: ../../source/framework/engines.rst:133 e555227be74e4b3a9b45ed0c0d7f8cc4
 msgid ""
 ":doc:`../bayesian/the-model` — what a model file contains, and how "
 "loading refuses a bad one;"
 msgstr ""
 
-#: ../../source/framework/engines.rst:126 62a658cbc9cf47c5aaf657cf70555387
+#: ../../source/framework/engines.rst:135 9446f9ce94ca407aa82291ed1cc5909a
 msgid ""
 ":doc:`../bayesian/learning-from-feedback` — what feedback moves, and what"
 " it does not prove;"
 msgstr ""
 
-#: ../../source/framework/engines.rst:128 b9c4ffcbff2d428ebca68fb8b05b3415
+#: ../../source/framework/engines.rst:137 26fc7dc778524878837f7364b358b605
 msgid ""
 ":doc:`../bayesian/simulated-behaviour` — the published simulation plots, "
 "and what they are not;"
 msgstr ""
 
-#: ../../source/framework/engines.rst:130 fe6a1f56389d4b27b09a69f46db8f4e1
+#: ../../source/framework/engines.rst:139 2db58ee07f97410486706c165b3923e7
 msgid ""
 ":doc:`../guides/choose-engine` — the task-shaped version of the same "
 "decision."
@@ -370,4 +374,61 @@ msgstr ""
 #~ "**Posterior update** (``update.hpp``) — "
 #~ "``alpha[cell, bin] += 1`` (level-1)."
 #~ msgstr "**后验更新** （``update.hpp``）—— ``alpha[cell, bin] += 1`` （level-1）。"
+
+#~ msgid ""
+#~ "Inference runs four stages, and the "
+#~ "order matters (``infer.hpp``): locate the "
+#~ "cell → build and mask the "
+#~ "distribution → gate → take the "
+#~ "mode."
+#~ msgstr "推理分四个阶段，顺序很重要（``infer.hpp``）：定位 cell → 构建并掩码分布 → 门控 → 取众数。"
+
+#~ msgid ""
+#~ "**Locate the cell** — index the "
+#~ "``alpha`` table by the observed "
+#~ "dimensions. What happens to a dimension"
+#~ " that cannot be placed is decided "
+#~ "by the model, not by the caller:"
+#~ " a dimension declared ``m0_fallback`` "
+#~ "continues with its stored prior, while"
+#~ " one declared ``safe_abstain`` — or "
+#~ "with no rule at all — makes "
+#~ "the whole call abstain with "
+#~ "``XPERT_ERR_FEEDBACK_RANGE`` (``infer.hpp:645``). The "
+#~ "fallback is not a universal safety "
+#~ "net."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "**Build and mask** — the distribution"
+#~ " is normalised over the cell and "
+#~ "the ``mask`` zeroes the physically "
+#~ "impossible values (``infer.hpp:98``)."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "**Gate** — a separate deterministic "
+#~ "check that decides whether a field "
+#~ "applies at all: a drying temperature "
+#~ "is ``not_applicable`` when drying is "
+#~ "off. A gate whose observation is "
+#~ "missing sets the field invalid and "
+#~ "the target is skipped before any "
+#~ "distribution is built for it "
+#~ "(``infer.hpp:800``)."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "**Take the mode** — ``argmax`` over "
+#~ "the gated distribution, tie-broken by"
+#~ " the lowest index (``infer.hpp:1052``)."
+#~ msgstr ""
+
+#~ msgid ""
+#~ "**Posterior update** (``update.hpp``) — "
+#~ "``alpha[cell, bin] += 1`` for the "
+#~ "observed cell, plus ``m0_alpha`` for the"
+#~ " fallback row when it is learnable"
+#~ " (``update.hpp:170``)."
+#~ msgstr ""
 
