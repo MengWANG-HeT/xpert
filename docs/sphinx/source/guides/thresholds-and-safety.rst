@@ -4,7 +4,7 @@ Thresholds and safety roles
 A threshold is a number with a consequence, and its role says who may change
 it. This page answers what the roles mean, which of four gatekeepers actually
 answers, and where a safety limit can still be overwritten. It does not claim
-any pack is certified, nor that the roles are enforced at run time.
+any pack holds a safety approval, nor that the roles are enforced at run time.
 
 .. list-table:: Page card
    :header-rows: 0
@@ -206,10 +206,10 @@ says anything about the threshold types: no claim in the ledger covers role
 enforcement, the compile-time constraint, or the fact that the manifest is
 unchecked.
 
-This page does not claim that any pack is certified, that a Safety threshold is
-immutable at run time, or that the conformance report validates a role. What it
-claims is narrower and checkable: the frozen types have no update member, the
-guard returns the code, and the manifest is not read.
+This page does not claim that any pack holds a safety approval, that a Safety
+threshold is immutable at run time, or that the conformance report validates a
+role. What it claims is narrower and checkable: the frozen types have no update
+member, the guard returns the code, and the manifest is not read.
 
 Figure
 ------

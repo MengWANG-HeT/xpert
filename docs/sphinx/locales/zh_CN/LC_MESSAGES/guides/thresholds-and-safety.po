@@ -30,8 +30,8 @@ msgid ""
 "A threshold is a number with a consequence, and its role says who may "
 "change it. This page answers what the roles mean, which of four "
 "gatekeepers actually answers, and where a safety limit can still be "
-"overwritten. It does not claim any pack is certified, nor that the roles "
-"are enforced at run time."
+"overwritten. It does not claim any pack holds a safety approval, nor "
+"that the roles are enforced at run time."
 msgstr "阈值是一个带后果的数字，它的角色说明谁可以改它。本页回答三个角色各是什么意思、四个把关者里哪一个真的会作答，以及安全限值在哪里仍然可以被覆盖。它不主张任何包经过认证，也不主张角色在运行期被强制执行。"
 
 #: ../../source/guides/thresholds-and-safety.rst:9
@@ -564,11 +564,11 @@ msgstr "两个 claim id 覆盖本页的一部分。``safety-class-a`` 记录洗�
 #: ../../source/guides/thresholds-and-safety.rst:209
 #: 09be8ba2ed7647329f4cdd4c9c4d0527
 msgid ""
-"This page does not claim that any pack is certified, that a Safety "
-"threshold is immutable at run time, or that the conformance report "
-"validates a role. What it claims is narrower and checkable: the frozen "
-"types have no update member, the guard returns the code, and the manifest"
-" is not read."
+"This page does not claim that any pack holds a safety approval, that a "
+"Safety threshold is immutable at run time, or that the conformance "
+"report validates a role. What it claims is narrower and checkable: the "
+"frozen types have no update member, the guard returns the code, and the "
+"manifest is not read."
 msgstr "本页不主张任何包经过认证、不主张 Safety 阈值在运行期不可变、也不主张符合性报告会校验角色。它主张的东西更窄、也可核对：冻结类型没有 update 成员，门禁返回那个错误码，而 manifest 不被读取。"
 
 #: ../../source/guides/thresholds-and-safety.rst:215
