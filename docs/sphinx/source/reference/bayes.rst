@@ -57,7 +57,7 @@ Entry points
 
 ``infer`` validates the request first and then walks ``topology_order``; a
 failure at either stage is returned as-is, so the code you see is the one the
-failing attribute produced (``infer.hpp:1025``).
+failing attribute produced (``infer.hpp:1034``).
 
 Data shapes
 -----------
@@ -85,7 +85,7 @@ Data shapes
    * - ``Recommendation``
      - recommended values, per-target option lists, full distributions
      - no unit; the domain's output vocabulary defines each value
-     - three empty objects
+     - three nulls until ``infer`` fills them
    * - ``BayesFeedback``
      - the observed conditions, the chosen values, the values that were recommended
      - no unit
@@ -178,10 +178,10 @@ When it says no
      - Condition
      - What to do
    * - ``XPERT_ERR_MODEL_SCHEMA``
-     - the model file cannot be opened or is too short (``model.cpp:45``), or the header JSON does not parse
+     - the file cannot be opened, or its header does not parse (``model.cpp:54``), or the body is shorter than the declared header (``model.cpp:61``)
      - check the path and that the file is a whole model.bin, not a truncated copy
    * - ``XPERT_ERR_MODEL_SHAPE``
-     - the header parsed but lacks a required member such as the attribute list (``model.cpp:89``)
+     - the header parsed but a required member is missing or the wrong type, such as the attribute list (``model.cpp:98``)
      - regenerate the model with the tool that wrote it; do not hand-edit the header
    * - ``XPERT_ERR_FEEDBACK_RANGE``
      - a required observation is absent or outside its vocabulary (``infer.hpp:977``), or a feedback value is not in the target's support

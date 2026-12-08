@@ -64,17 +64,26 @@ not as a runtime gate.
 The Bayesian engine: runtime data-driven
 ----------------------------------------
 
-Inference is five steps (``infer.hpp``): locate the cell → normalise → argmax
-→ gate → mask.
+Inference runs four stages, and the order matters (``infer.hpp``): locate the
+cell → build and mask the distribution → gate → take the mode.
 
-* **Locate the cell** — index the ``alpha`` dense table by the observed
-  dimensions; an unlocatable or empty cell falls back to ``m0_alpha``.
-* **Normalise + argmax** — normalise ``alpha ⊙ mask`` and take the mode; the
-  tie-break contract is the lowest index under a uniform prior.
-* **Gate + mask** — the ``mask`` materialises physical constraints as a 0/1
-  legality table; the gate decides whether a field applies at all (a drying
-  temperature is ``not_applicable`` when drying is off).
-* **Posterior update** (``update.hpp``) — ``alpha[cell, bin] += 1`` (level-1).
+* **Locate the cell** — index the ``alpha`` table by the observed dimensions.
+  What happens to a dimension that cannot be placed is decided by the model, not
+  by the caller: a dimension declared ``m0_fallback`` continues with its stored
+  prior, while one declared ``safe_abstain`` — or with no rule at all — makes the
+  whole call abstain with ``XPERT_ERR_FEEDBACK_RANGE`` (``infer.hpp:645``). The
+  fallback is not a universal safety net.
+* **Build and mask** — the distribution is normalised over the cell and the
+  ``mask`` zeroes the physically impossible values (``infer.hpp:98``).
+* **Gate** — a separate deterministic check that decides whether a field applies
+  at all: a drying temperature is ``not_applicable`` when drying is off. A gate
+  whose observation is missing sets the field invalid and the target is skipped
+  before any distribution is built for it (``infer.hpp:800``).
+* **Take the mode** — ``argmax`` over the gated distribution, tie-broken by the
+  lowest index (``infer.hpp:1052``).
+* **Posterior update** (``update.hpp``) — ``alpha[cell, bin] += 1`` for the
+  observed cell, plus ``m0_alpha`` for the fallback row when it is learnable
+  (``update.hpp:170``).
 
 The ``prior_strength`` continuum
 --------------------------------

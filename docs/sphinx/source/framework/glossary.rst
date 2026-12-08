@@ -40,7 +40,7 @@ consistently throughout the documentation. Each entry gives the English term
      - the deterministic if-else engine; compile-time templates, zero heap
    * - ``BayesEngine``
      - 贝叶斯引擎
-     - the conditioned-conjugate-count engine; runtime data-driven, bounded heap. No type carries this name: the engine is the free functions in ``engine/bayes/infer.hpp`` over a ``bayes::Model``, and ``interfaces.json`` records the split interface (``mode: split``) instead of a second class
+     - the conditioned-conjugate-count engine; runtime data-driven, and it builds its distributions per call (``infer.hpp:13``). No type carries this name: the engine is the free functions in ``engine/bayes/infer.hpp`` over a ``bayes::Model``, and ``interfaces.json`` records the split interface (``mode: split``) instead of a second class
    * - ``Domain Pack``
      - 域包
      - one domain's definition: a ``RulePack`` (five pieces) or a ``BayesPack`` (model.bin schema)
