@@ -85,6 +85,19 @@ Contents
    examples/triage
 
 .. toctree::
+   :caption: Reference
+   :maxdepth: 1
+
+   reference/index
+   reference/core
+   reference/rule
+   reference/bayes
+   reference/pack
+   reference/platform
+   reference/api
+   reference/examples
+
+.. toctree::
    :caption: Evidence and dependencies
    :maxdepth: 2
    :numbered: 2
