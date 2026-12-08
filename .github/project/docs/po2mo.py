@@ -13,8 +13,20 @@ import sys
 
 
 def parse_po(text: str):
+    """msgid/msgstr pairs a compiler may publish, fuzzy entries excluded.
+
+    `#` lines do two jobs here and they are not the same job. A `#:` or `#.` line merely
+    annotates the entry that follows, so it ends whatever came before. `#, fuzzy` is a
+    verdict on that entry -- the translator says the text is stale -- and msgfmt refuses to
+    compile such an entry. This parser used to drop every `#` line into one bucket and
+    compile the fuzzy ones like any other, so a stale translation published as soon as
+    anybody ran this tool: `compliance/packs.po` carried a three-domain sentence against a
+    nine-domain source and `index.po` a two-example one against nine, both invisible because
+    Sphinx's own msgfmt had skipped them and D6 compares `.po` against `.mo` with the same
+    rule this function never had.
+    """
     entries = []
-    cur = {"msgid": None, "msgstr": None}
+    cur = {"msgid": None, "msgstr": None, "fuzzy": False}
     mode = None
 
     def unquote(raw: str) -> str:
@@ -24,18 +36,22 @@ def parse_po(text: str):
         return raw
 
     def flush():
-        if cur["msgid"] is not None and cur["msgstr"] is not None:
+        if cur["msgid"] is not None and cur["msgstr"] is not None and not cur["fuzzy"]:
             entries.append((cur["msgid"], cur["msgstr"]))
         cur["msgid"] = None
         cur["msgstr"] = None
+        cur["fuzzy"] = False
 
     for line in text.splitlines():
         stripped = line.strip()
         if not stripped:
             continue
         if stripped.startswith("#"):
-            flush()
-            mode = None
+            if stripped.startswith("#,") and "fuzzy" in stripped:
+                cur["fuzzy"] = True
+            else:
+                flush()
+                mode = None
             continue
         if stripped.startswith("msgid "):
             if cur["msgid"] is not None:

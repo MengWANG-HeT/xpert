@@ -76,11 +76,11 @@ msgid "**F2 skeleton**"
 msgstr "**F2 贯通**"
 
 #: ../../source/compliance/packs.rst:27 7c6d8d674cb34f969b1e5af49c3b90ed
-#, fuzzy
 msgid ""
 "dishwasher, dryer, ev charging, hvac mode, irrigation, maintenance, "
 "refrigerator, triage, water heater (rule + Bayesian schema)"
-msgstr "洗碗机、烘干机、冰箱（规则 + 贝叶斯 schema）"
+msgstr ""
+"洗碗机、烘干机、EV 充电、空调、灌溉、维护、冰箱、工作项分诊、热水器（规则 + 贝叶斯 schema）"
 
 #: ../../source/compliance/packs.rst:28 5c4bf891d92044d1b2a298b7963e1a21
 msgid ""
