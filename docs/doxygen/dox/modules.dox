@@ -1,0 +1,171 @@
+/*!
+ * @page doc_modules Modules
+ *
+ * @par [en] What this page promises, and what it does not
+ *
+ * This page is a contract surface. It groups the public units by the work you
+ * are doing, not by the file they live in, so a reader who knows the task can
+ * reach the entry point without first learning the tree. Every public unit
+ * belongs to exactly one group, and each group states the entry points, the
+ * data it accepts and returns, and the ways it can fail. The page does not
+ * expand the declarations one by one; the symbol pages carry that detail.
+ *
+ * @par [zh] 本节承诺什么，不承诺什么
+ *
+ * 这一节是契约面：它按你要做的事分组，而不是按文件所在地分组，好让只知道任务的读者
+ * 不必先认识目录树就能找到入口。每个公开单元只属于一组，每组写清入口点、它接受与返回
+ * 的数据，以及它可能失败的方式。本节不逐条展开声明，声明级的细节由符号页承载。
+ *
+ * @par [en] Two consequences, stated plainly
+ *
+ * A missing entry point in a group means one page is owed: the contract is not
+ * finished until a reader can find the way in. Names are stable and ordering
+ * is not -- a C symbol keeps its name across versions, while the order of the
+ * items listed under it may change.
+ *
+ * @par [zh] 两条后果，直说
+ *
+ * 缺一个入口点，就欠一页：在读者找得到入口之前，这一组不算写完。名字稳定，顺序不稳定
+ * ——C 符号跨版本保名，而其下所列条目的顺序可以变化。
+ *
+ * @par [en] The seven groups
+ *
+ * | Group | What is in it | Read it when |
+ * |-------|---------------|--------------|
+ * | \ref group_core "Core types" | the values both engines exchange, and the test a pack has to pass | you write a pack, or you read a decision |
+ * | \ref group_rule "Rule engine" | the deterministic engine over a pack and its thresholds | a rule pack decides and you need the audit record |
+ * | \ref group_bayes "Bayesian engine" | the adaptive engine over a model: inference, update, and the state it exports | an observation becomes a distribution, or feedback moves it |
+ * | \ref group_pack "Domain packs" | what a pack declares, and what a caller may ask about one | you add a domain, or you look one up by id |
+ * | \ref group_platform "Platform primitives" | the clock and the pacing hook a port supplies | you port the library to a host or a board |
+ * | \ref group_api "C and Python API" | the frozen C surface, and the module that binds it | you call the library from outside C++ |
+ * | \ref group_examples "Domain examples" | the worked domains shipped with the library | you want a model to imitate rather than a theory |
+ *
+ * @par [zh] 七个分组
+ *
+ * | 分组 | 里面是什么 | 什么时候读 |
+ * |------|-----------|-----------|
+ * | \ref group_core "核心类型" | 两个引擎交换的值，以及一个包必须通过的检查 | 写包时，或读一次决策时 |
+ * | \ref group_rule "规则引擎" | 套在包与其阈值上的确定性引擎 | 规则包做出决策、而你要审计记录时 |
+ * | \ref group_bayes "贝叶斯引擎" | 套在模型上的自适应引擎：推理、更新、以及它导出的状态 | 观测变成分布、或反馈改变它时 |
+ * | \ref group_pack "域包" | 一个包声明什么，调用方能问它什么 | 新增一个域，或按 id 查找时 |
+ * | \ref group_platform "平台原语" | 移植方提供的时钟与节奏钩子 | 把库移植到主机或板卡时 |
+ * | \ref group_api "C 与 Python 接口" | 冻结的 C 表面，以及绑定它的模块 | 从 C++ 之外调用本库时 |
+ * | \ref group_examples "域示例" | 随库交付的成品域 | 想要一个可模仿的样板而不是理论时 |
+ *
+ * @par [en] Three faces, one implementation
+ *
+ * | Face | Entry point | Purpose |
+ * |------|-------------|---------|
+ * | C++17 | the expert-system interface, the rule-engine template, and the Bayesian free functions | header-only use of the whole library |
+ * | C11 | the rule and Bayesian functions behind the xpert_ prefix, the pack manifest query, and the version and error strings | linking from C, or from another language through C |
+ * | Python | the xpert_python module | scripted runs and batch experiments |
+ *
+ * These are three ways into one implementation. The Python module calls the C
+ * surface; it is not a second copy of either engine.
+ *
+ * @par [zh] 三张脸，一份实现
+ *
+ * | 面孔 | 入口 | 用途 |
+ * |------|------|------|
+ * | C++17 | 专家系统接口、规则引擎模板、以及贝叶斯自由函数 | 头文件方式使用整个库 |
+ * | C11 | xpert_ 前缀下的规则与贝叶斯函数、包清单查询、版本与错误字符串 | 从 C，或从其它语言经 C 调用 |
+ * | Python | xpert_python 模块 | 脚本化运行与批量实验 |
+ *
+ * 三者是同一条实现的三个入口：Python 模块调用 C 表面，而不是另一份引擎。
+ *
+ * @par [en] How to find something
+ *
+ * Four routes, chosen by what you already know. Know the task: start from the
+ * site guides. Know the name: use the symbol index. Know the word but not the
+ * code: use the glossary. Know only the area: use the group table above.
+ *
+ * @par [zh] 怎么找东西
+ *
+ * 四条路径，按你已经知道的东西来选。知道任务：从站点指南开始。知道名字：查符号索引。
+ * 知道词却不知道代码：查术语表。只知道领域：用上面的分组表。
+ *
+ * @par [en] Naming rules, and what this page will not do
+ *
+ * Five names do not move. The expert-system interface is the one the rule
+ * engine satisfies on its pack's behalf; a rule engine is that template applied
+ * to a pack; C symbols carry the xpert_ prefix; error codes carry the XPERT_ERR_
+ * prefix; the prior concentration is written m0_alpha. This page does not
+ * replace the group pages, does not list internals, and it does not promise cycle counts, accuracy, certification, or a real-world outcome.
+ *
+ * @par [zh] 命名规则，以及本节不做什么
+ *
+ * 五个名字不动：专家系统接口由规则引擎代其规则包满足；规则引擎就是把模板套在包上；
+ * C 符号带 xpert_ 前缀；错误码带 XPERT_ERR_ 前缀；先验浓度写作 m0_alpha。本节不替代各组页，不列内部，也不承诺周期数、准确率、认证或真实世界的结果。
+ *
+ * @since 1.0
+ */
+
+/*!
+ * @defgroup group_core Core types
+ *
+ * @par [en] This group is the contract for the values the two engines exchange: what a decision states, what an observation carries, what feedback is, and what an expert system must accept. It does not list internals.
+ *
+ * @par [zh] 本组是两个引擎交换的值的契约：决策陈述什么、观测承载什么、反馈是什么，以及一个专家系统必须接受什么。它不列内部。
+ *
+ * @since 1.0
+ */
+
+/*!
+ * @defgroup group_rule Rule engine
+ *
+ * @par [en] This group is the contract for the deterministic engine: a pack and its thresholds go in, a decision and its audit record come out, and identical input decides identically. It does not list internals.
+ *
+ * @par [zh] 本组是确定性引擎的契约：包与其阈值进去，决策与审计记录出来，相同输入做出相同决策。它不列内部。
+ *
+ * @since 1.0
+ */
+
+/*!
+ * @defgroup group_bayes Bayesian engine
+ *
+ * @par [en] This group is the contract for the adaptive engine: a model and an observation go in, a distribution comes out, and explicit feedback updates the posterior or is refused with an error. It does not list internals.
+ *
+ * @par [zh] 本组是自适应引擎的契约：模型与观测进去，分布出来，显式反馈更新后验，或以错误被拒绝。它不列内部。
+ *
+ * @since 1.0
+ */
+
+/*!
+ * @defgroup group_pack Domain packs
+ *
+ * @par [en] This group is the contract for a domain: what a pack must supply so the engine for that pack can drive it, and what a caller may ask about a registered pack. It does not list internals.
+ *
+ * @par [zh] 本组是一个域的契约：一个包必须提供什么，才能让属于它的引擎驱动它，以及调用方能就一个已注册的包问什么。它不列内部。
+ *
+ * @since 1.0
+ */
+
+/*!
+ * @defgroup group_platform Platform primitives
+ *
+ * @par [en] This group is the contract for the two things a port must supply, a monotonic clock and a non-busy wait, so the library never reaches the platform directly. It does not list internals.
+ *
+ * @par [zh] 本组是移植方必须提供的两件东西的契约：单调时钟与非忙等待，因此库从不直接触达平台。它不列内部。
+ *
+ * @since 1.0
+ */
+
+/*!
+ * @defgroup group_api C and Python API
+ *
+ * @par [en] This group is the contract for callers outside C++: the frozen C ABI and the Python module that binds it, both reaching the same engines through one stable surface. It does not list internals.
+ *
+ * @par [zh] 本组是 C++ 之外调用方的契约：冻结的 C ABI，以及绑定它的 Python 模块，两者经由同一条稳定表面到达同一批引擎。它不列内部。
+ *
+ * @since 1.0
+ */
+
+/*!
+ * @defgroup group_examples Domain examples
+ *
+ * @par [en] This group is the contract for the domains shipped as worked examples: a rule pack per domain, a uniform-prior Bayesian pack for nine of them, and the washing-machine C entry point. It does not list internals.
+ *
+ * @par [zh] 本组是作为成品示例交付的域的契约：每个域一个规则包，其中九个另有一个均匀先验的贝叶斯包，以及洗衣机那条 C 入口。它不列内部。
+ *
+ * @since 1.0
+ */
