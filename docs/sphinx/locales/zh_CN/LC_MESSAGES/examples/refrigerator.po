@@ -19,9 +19,8 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/examples/refrigerator.rst:2 7f605ae4e2f34249a3b3290efc19dabf
-#, fuzzy
 msgid "Refrigerator"
-msgstr "冰箱：一个 F2 示例"
+msgstr "冰箱"
 
 #: ../../source/examples/refrigerator.rst:-1 bf6af4c626f04e838bbcc0d1e44c91bf
 msgid "Fidelity"

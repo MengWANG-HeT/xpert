@@ -45,9 +45,8 @@ msgid "Reference"
 msgstr "参考"
 
 #: ../../source/index.rst:144
-#, fuzzy
 msgid "Evidence and limits"
-msgstr "验证证据与依赖"
+msgstr "证据与限制"
 
 #: ../../source/index.rst:156
 msgid "Development and provenance"
@@ -146,12 +145,11 @@ msgid ""
 msgstr ""
 
 #: ../../source/index.rst:47 974c6ab8c14e4170b2f051e9c3381e41
-#, fuzzy
 msgid ""
 "**Compared against a reference.** One example's specification is frozen "
 "and its implementation is checked against that reference. This does not "
 "by itself prove a real appliance will achieve a particular outcome."
-msgstr "**F1（参考对齐）** 表示领域规格已经冻结，实现会与参考进行比较。这本身不能证明真实设备能取得特定效果。"
+msgstr "**与参考比对。** 一个示例的规格已经冻结，它的实现要接受那份参考的检查。这本身不能证明真实设备会取得某个特定结果。"
 
 #: ../../source/index.rst:50 e6f338f70fba422eb160f1ccfc802820
 msgid ""

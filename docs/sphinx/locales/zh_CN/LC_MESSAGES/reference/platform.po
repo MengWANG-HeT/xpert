@@ -306,9 +306,8 @@ msgid "the values a decision is made of: :doc:`core`"
 msgstr "决策由哪些值构成：:doc:`core`"
 
 #: ../../source/reference/platform.rst:113 1f918c7a065a4be0a66469e8f7f7cabd
-#, fuzzy
 msgid "where a port sits relative to the engines: :doc:`../evidence/mcu-soc`"
-msgstr "端口相对引擎处在什么位置：:doc:`../framework/mcu-soc`"
+msgstr "端口相对引擎处在什么位置：:doc:`../evidence/mcu-soc`"
 
 #: ../../source/reference/platform.rst:114 723b70ecba5745c485475c4393de7335
 msgid ""

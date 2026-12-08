@@ -19,9 +19,8 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/examples/maintenance.rst:2 5e93810dac19446fb05fa7f525bea44c
-#, fuzzy
 msgid "Maintenance decision"
-msgstr "维护决策：一个 F2 示例"
+msgstr "维护决策"
 
 #: ../../source/examples/maintenance.rst:-1 8f8184cce3b04da49d38fa95e3bc79d2
 msgid "Fidelity"
@@ -42,13 +41,12 @@ msgid ""
 msgstr "读者带来监测结果，以及这台机器停机的后果。决策是三种动作之一：立即、排期或监视。"
 
 #: ../../source/examples/maintenance.rst:15 02476d6f11c24ae2a5903a0afb1279e7
-#, fuzzy
 msgid ""
 "This page is the washing-machine loop with a different vocabulary and a "
 "different conservative answer: not the gentlest action but the most "
 "expensive one, because an unread machine is an unknown risk rather than a"
 " small one."
-msgstr "本页就是洗衣机那条闭环，换了一套词表，也换了一个保守答案。另外八个域都回退到最温和的动作，本域回退到最贵的那个，因为一台读不懂的机器是未知风险，而不是小风险。"
+msgstr "本页就是洗衣机那条闭环，换了一套词表，也换了一个保守答案：不是最温和的动作，而是最贵的那个，因为一台读不懂的机器是未知风险，而不是小风险。"
 
 #: ../../source/examples/maintenance.rst:20 9faebf33ea9846ac8e623c2f0e6a5ab6
 msgid "Dual-engine coexistence"

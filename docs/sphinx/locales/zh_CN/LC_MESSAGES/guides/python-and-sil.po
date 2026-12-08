@@ -192,13 +192,10 @@ msgid "``pack → bytes``"
 msgstr "``pack → bytes``"
 
 #: ../../source/guides/python-and-sil.rst:70 a4e0f813e1f646bca29a7399bdf6fbef
-#, fuzzy
 msgid ""
 "the uniform prior of an example domain, as ``model.bin`` bytes. Without "
 "it a Python caller could not build a model for those domains"
-msgstr ""
-"某个 F2 域的均匀先验，以 ``model.bin`` 字节给出。没有它，Python 调用方永远喂不进一个 F2 模型给 "
-"``BayesModel``"
+msgstr "某个示例域的均匀先验，以 ``model.bin`` 字节给出。没有它，Python 调用方无法为那些域构建模型"
 
 #: ../../source/guides/python-and-sil.rst:74 d63b774429d3410fa698e9c2ea91f74a
 msgid "What you need"

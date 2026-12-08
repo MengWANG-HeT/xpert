@@ -147,7 +147,6 @@ msgid "The budget ledger"
 msgstr "预算账本"
 
 #: ../../source/framework/cost-model.rst:59 9e02ceb732b54589a6abaffdc98c7d88
-#, fuzzy
 msgid ""
 "One row per entry in ``budget.json``. Every row is a declared limit and "
 "none is a reading: the file records no measured value and no enforcing "
@@ -155,12 +154,7 @@ msgid ""
 "(``budget_gate.py:25``). The gate prints how many entries nothing "
 "enforces (``budget_gate.py:34``) and refuses a page that states such a "
 "number as though it had been read (``budget_gate.py:31``)."
-msgstr ""
-"``budget.json`` "
-"里每条一行。每一行都是计划里的一条限制，没有一行是读数：文件不记录任何测量值，也不记录任何强制断言，并为每处空白的测量要求一条书面理由 "
-"（``budget_gate.py:25``）。门禁会打印有多少条没有任何东西强制 "
-"（``budget_gate.py:34``），并拒绝这样的页面：它把这种数字说成好像真的读出来过 "
-"（``budget_gate.py:31``）。"
+msgstr "``budget.json`` 里每条一行。每一行都是一条声明出来的限制，没有一行是读数：文件不记录任何测量值，也不记录任何强制断言，并为每处空白的测量要求一条书面理由 （``budget_gate.py:25``）。门禁会打印有多少条没有任何东西强制 （``budget_gate.py:34``），并拒绝这样的页面：它把这种数字说成好像真的读出来过 （``budget_gate.py:31``）。"
 
 #: ../../source/framework/cost-model.rst:66 91159552cfee4da9b29885c5781c1cd7
 msgid "The budget ledger — every row is a limit, no row is a reading"
@@ -255,12 +249,11 @@ msgid ""
 msgstr "无——零是在宿主的符号层面断言的，不是在芯片上观测到的"
 
 #: ../../source/framework/cost-model.rst:99 0ad4e502767d4beeadc90c985d586d3d
-#, fuzzy
 msgid ""
 "``evidence/mcu-soc.rst`` states those limits; this page repeats them only"
 " beside the column that file cannot hold, which is whether a reading "
 "exists."
-msgstr "``framework/mcu-soc.rst`` 以计划的形式持有那些限制；本页只在那一文件装不下的那一列旁复述它们，那一列就是「是否存在读数」。"
+msgstr "``evidence/mcu-soc.rst`` 陈述那些限制；本页只在那一文件装不下的那一列旁复述它们，那一列就是「是否存在读数」。"
 
 #: ../../source/framework/cost-model.rst:103 e43873534cdc412b85ac88b294038d0e
 msgid "Where a call spends memory"
@@ -443,9 +436,8 @@ msgid ""
 msgstr "把这些限制变成决策的任务页：:doc:`/guides/mcu-and-zero-heap`"
 
 #: ../../source/framework/cost-model.rst:167 adc570cc91a24024bc755089331f2547
-#, fuzzy
 msgid "the page that states them: :doc:`/evidence/mcu-soc`"
-msgstr "以计划形式持有它们的页面：:doc:`/framework/mcu-soc`"
+msgstr "陈述它们的页面：:doc:`/evidence/mcu-soc`"
 
 #: ../../source/framework/cost-model.rst:168 e5b554a6ed844c78bf6cb2bbbf3cb5c7
 msgid "which containers refuse, and at what capacity: :doc:`/evidence/boundaries`"

@@ -24,7 +24,6 @@ msgid "Calling the same kernel from C and from C++"
 msgstr "从 C 与从 C++ 调用同一个内核"
 
 #: ../../source/guides/c-and-cpp-callers.rst:4 e1e5d37f175a4e998d96586d51b114a8
-#, fuzzy
 msgid ""
 "One rule pack, two doors. The C ABI reaches it by id and index, the C++ "
 "header reaches it by enumerator, and both end in the same "
@@ -33,11 +32,7 @@ msgid ""
 "project should use — that is :doc:`../reference/api` — and it does not "
 "claim that agreement on a label means the two callers learned the same "
 "thing."
-msgstr ""
-"一个规则包，两扇门。C ABI 按 id 与下标抵达它，C++ 头文件按枚举抵达它，两条路最终都落在同一个 "
-"``TriageRulePack::evaluate`` "
-"上。本页回答两边的调用怎么写，以及怎么判断它们是否一致。它不回答你的项目该走哪扇门——那是 :doc:`../framework/api-"
-"surfaces` ——也不主张「标签一致」就意味着两个调用方知道了同一件事。"
+msgstr "一个规则包，两扇门。C ABI 按 id 与下标抵达它，C++ 头文件按枚举抵达它，两条路最终都落在同一个 ``TriageRulePack::evaluate`` 上。本页回答两边的调用怎么写，以及怎么判断它们是否一致。它不回答你的项目该走哪扇门——那是 :doc:`../reference/api` ——也不主张「标签一致」就意味着两个调用方知道了同一件事。"
 
 #: ../../source/guides/c-and-cpp-callers.rst:12
 #: 90ebe2033b4a459296f20ba9bca46834
@@ -439,12 +434,11 @@ msgstr ""
 
 #: ../../source/guides/c-and-cpp-callers.rst:171
 #: 95eb8da72c4b40008e4f9b5a4609a97a
-#, fuzzy
 msgid ""
 "call ``xpert_rule_shape`` first. ``f2_abi_test.cpp`` pins this "
 "deliberately: the washing machine has its own richer entry point and is "
 "not reachable by index"
-msgstr "先调用 ``xpert_rule_shape``。``f2_abi_test.cpp`` 是刻意把这件事钉住的：旗舰包有自己更丰富的入口，不走下标"
+msgstr "先调用 ``xpert_rule_shape``。``f2_abi_test.cpp`` 是刻意把这件事钉住的：洗衣机有自己更丰富的入口，不走下标"
 
 #: ../../source/guides/c-and-cpp-callers.rst:174
 #: cc73dcbff1c2491c86f6605b4a72b614
@@ -516,7 +510,6 @@ msgstr "证据"
 
 #: ../../source/guides/c-and-cpp-callers.rst:196
 #: e78cc1ca41f447119b84a715943f22b9
-#, fuzzy
 msgid ""
 "``f2-rule-decidable-from-c`` covers the claim that each example rule pack"
 " is decidable from C by index without a per-domain wrapper; its test is "
@@ -524,10 +517,7 @@ msgid ""
 "two functions that test calls. ``interface-split-is-declared`` covers why"
 " the two doors are two entry points rather than one shared "
 "implementation."
-msgstr ""
-"``f2-rule-decidable-from-c`` 覆盖的是「每个 F2 规则包都能从 C 按下标决策，无需逐域包装」这一主张；它的测试是 "
-"``test_package/test/unit/f2_abi_test.cpp``，而本页调用的正是那个测试调用的两个函数"
-"。``interface-split-is-declared`` 覆盖的是这两扇门为什么是两个入口、而不是一份共享实现。"
+msgstr "``f2-rule-decidable-from-c`` 覆盖的是「每个示例规则包都能从 C 按下标决策，无需逐域包装」这一主张；它的测试是 ``test_package/test/unit/f2_abi_test.cpp``，而本页调用的正是那个测试调用的两个函数。``interface-split-is-declared`` 覆盖的是这两扇门为什么是两个入口、而不是一份共享实现。"
 
 #: ../../source/guides/c-and-cpp-callers.rst:202
 #: ef83843872e946e4827c74d00bb2cb2b

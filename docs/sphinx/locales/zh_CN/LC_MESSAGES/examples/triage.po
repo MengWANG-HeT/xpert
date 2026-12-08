@@ -19,9 +19,8 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/examples/triage.rst:2 8a358b33f22d44c2979af7e4bc5365d7
-#, fuzzy
 msgid "Work-item triage"
-msgstr "工作项分诊：一个 F2 示例"
+msgstr "工作项分诊"
 
 #: ../../source/examples/triage.rst:-1 bddf6e8c7ed447f7a85ebd8135799baf
 msgid "Fidelity"

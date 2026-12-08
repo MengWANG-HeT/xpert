@@ -346,11 +346,10 @@ msgid "``washing-frozen``"
 msgstr ""
 
 #: ../../source/evidence/usage.rst:120 97a939c24a1742a5a370e30ee5b82966
-#, fuzzy
 msgid ""
 "the washing-machine pack is the frozen reference specification; its rules"
 " are the spec"
-msgstr "洗衣机包就是冻结的 F1 规格；它的规则就是规格"
+msgstr "洗衣机包就是冻结的参考规格；它的规则就是规格"
 
 #: ../../source/evidence/usage.rst:123 2ae3c6e0f3e84313bde2d67ebcecae6a
 msgid "``domain_gate.py:13`` U2, U3"

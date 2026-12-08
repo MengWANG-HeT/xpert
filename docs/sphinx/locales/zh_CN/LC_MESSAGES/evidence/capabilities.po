@@ -334,14 +334,11 @@ msgid ""
 msgstr "包没有实现的成员会被报告，而不是判失败（``conformance.hpp:191``）"
 
 #: ../../source/evidence/capabilities.rst:110 e2ad80cb330442889a4e306d275d4fe4
-#, fuzzy
 msgid ""
 "a reference-aligned pack returns before the detailed checks record "
 "anything, so a checked report and an unchecked one differ only in "
 "``failures`` (``conformance.hpp:11``)"
-msgstr ""
-"F1 包在详细检查记录任何东西之前就返回，所以一份检查过的报告和一份没检查过的报告只在 ``failures`` "
-"上不同（``conformance.hpp:11``）"
+msgstr "参考对齐的包在详细检查记录任何东西之前就返回，所以一份检查过的报告和一份没检查过的报告只在 ``failures`` 上不同（``conformance.hpp:11``）"
 
 #: ../../source/evidence/capabilities.rst:113 085c067641aa439480aa30989252bf53
 msgid ""

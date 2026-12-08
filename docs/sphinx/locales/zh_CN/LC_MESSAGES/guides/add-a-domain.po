@@ -60,11 +60,10 @@ msgid "**Before you start**"
 msgstr "**开始之前**"
 
 #: ../../source/guides/add-a-domain.rst:22 dfde7db8c3bc4ad681398300df0b2608
-#, fuzzy
 msgid ""
 "one delivered example header to copy, a C++17 compiler, the ETL headers "
 "and the repository's gates runnable locally"
-msgstr "一个可照抄的已交付 F2 头文件、C++17 编译器、ETL 头文件，以及本地可运行的本仓库门禁"
+msgstr "一个可照抄的已交付示例头文件、C++17 编译器、ETL 头文件，以及本地可运行的本仓库门禁"
 
 #: ../../source/guides/add-a-domain.rst:24 111f0ccb587c4a57b810bf174e7112c2
 msgid "**After this page**"
@@ -424,7 +423,6 @@ msgstr ""
 " 写一份镜像——所以不带后缀的 id 在计数里会变成另一个域，README 的已交付域数量会凭空加一。"
 
 #: ../../source/guides/add-a-domain.rst:165 c444890b3ed4458fbf8b8d61442a8bf3
-#, fuzzy
 msgid ""
 "Three values are not numbers and are read from the manifest rather than "
 "restated: the safety class, the fidelity and the validity. All nine "
@@ -432,10 +430,7 @@ msgid ""
 "and ``claim_gate.py`` C8 renders the class as ``Declared`` because no "
 "board has measured one — so a new pack's ledger entry is level 1, not a "
 "copy of a neighbour's level 2."
-msgstr ""
-"有三个值不是数字，且读自 manifest 而非复述：安全等级、保真度、有效性。九个 F2 域都声明 ``ClassA`` / "
-"``Skeleton`` / ``Unverified``，而 ``claim_gate.py`` C8 把等级渲染为 "
-"``Declared``，因为没有板子测过——所以新包的账本条目是 level 1，不是抄邻居的 level 2。"
+msgstr "有三个值不是数字，且读自 manifest 而非复述：安全等级、保真度、有效性。九个未标定域都声明 ``ClassA`` / ``Skeleton`` / ``Unverified``，而 ``claim_gate.py`` C8 把等级渲染为 ``Declared``，因为没有板子测过——所以新包的账本条目是 level 1，不是抄邻居的 level 2。"
 
 #: ../../source/guides/add-a-domain.rst:172 14482df9710e4268b937587967cb021e
 msgid "How it goes wrong"

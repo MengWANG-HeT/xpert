@@ -19,9 +19,8 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/examples/hvac_mode.rst:2 44ee3cb9d8c94774ab160205e7a02d9d
-#, fuzzy
 msgid "Air conditioner"
-msgstr "空调：一个 F2 示例"
+msgstr "空调"
 
 #: ../../source/examples/hvac_mode.rst:-1 98aa0ed90310477c96dc959080e38c19
 msgid "Fidelity"

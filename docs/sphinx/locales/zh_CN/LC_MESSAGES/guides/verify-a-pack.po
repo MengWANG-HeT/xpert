@@ -281,7 +281,6 @@ msgstr ""
 "``check_cases()`` 返回 0，而空循环永远正确。"
 
 #: ../../source/guides/verify-a-pack.rst:123 bb4c826bfc7341c6a84ec525bdfffca8
-#, fuzzy
 msgid ""
 "5,000 and not 61,172. The larger corpus was never committed, so a clean "
 "clone cannot replay it; what CI runs is the 5,000-row sample, stratified "
@@ -290,11 +289,7 @@ msgid ""
 "decision — it is the Python reference, and the delivered library does not"
 " include Python. :doc:`../evidence/verification` states that boundary; "
 "the row in ``docs/evidence-matrix.md`` names the paths."
-msgstr ""
-"是 5,000 而不是 61,172。更大的语料从未提交，干净克隆无法重放；CI 跑的是 5,000 行样本，分层抽样使八个程序 "
-"id、四个状态码以及非推荐状态全部出现。oracle 本身按决定留在树外——它就是那份 Python 参照实现，而计划第 6 节要求交付库不含 "
-"Python 依赖。这条边界由 :doc:`../evidence/verification` 说明，路径写在 ``docs/evidence-"
-"matrix.md`` 的那一行里。"
+msgstr "是 5,000 而不是 61,172。更大的语料从未提交，干净克隆无法重放；CI 跑的是 5,000 行样本，分层抽样使八个程序 id、四个状态码以及非推荐状态全部出现。oracle 本身按决定留在树外——它就是那份 Python 参照实现，而交付的库不含 Python。这条边界由 :doc:`../evidence/verification` 说明，路径写在 ``docs/evidence-matrix.md`` 的那一行里。"
 
 #: ../../source/guides/verify-a-pack.rst:131 7323b8ec01f34b75978015daf2e09ff6
 msgid ""

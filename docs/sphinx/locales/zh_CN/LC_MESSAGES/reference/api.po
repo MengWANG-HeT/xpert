@@ -436,12 +436,10 @@ msgid "``xpert_err_t`` (``api/xpert_types.h``)"
 msgstr ""
 
 #: ../../source/reference/api.rst:149 4480ae71ff1f4065b77d11d709d0e2af
-#, fuzzy
 msgid "Family"
-msgstr "失败情形"
+msgstr "类别"
 
 #: ../../source/reference/api.rst:150 6553b12de1254cecb101ba5269e9a614
-#, fuzzy
 msgid "Codes"
 msgstr "错误码"
 
@@ -450,9 +448,8 @@ msgid "Numbers"
 msgstr ""
 
 #: ../../source/reference/api.rst:152 9ed354eac4054b38985433d508ea4104
-#, fuzzy
 msgid "What it means"
-msgstr "承载什么"
+msgstr "含义"
 
 #: ../../source/reference/api.rst:153 40cd449bfa4043d295c2262e2d350d52
 msgid "General"
@@ -471,14 +468,12 @@ msgid "success, a missing pointer, an out-of-range value, a state error"
 msgstr ""
 
 #: ../../source/reference/api.rst:157 e42f4773e6924bb692a380dd5d18d3d2
-#, fuzzy
 msgid "Model"
-msgstr "错误码"
+msgstr "模型"
 
 #: ../../source/reference/api.rst:158 1077ac0530c34102ae86b14f164ddeb6
-#, fuzzy
 msgid "``XPERT_ERR_MODEL_SCHEMA`` / ``_VERSION`` / ``_SHAPE``"
-msgstr "``XPERT_ERR_MODEL_SCHEMA``"
+msgstr "``XPERT_ERR_MODEL_SCHEMA`` / ``_VERSION`` / ``_SHAPE``"
 
 #: ../../source/reference/api.rst:159 5aeb63b0385d41c4b6346ca45e88fc4b
 msgid "10–12"
@@ -489,14 +484,12 @@ msgid "the model file contradicts the contract, its version, or its shape"
 msgstr ""
 
 #: ../../source/reference/api.rst:161 0325a8b0ac24425dbca35778853eb5df
-#, fuzzy
 msgid "State"
-msgstr "形态"
+msgstr "状态"
 
 #: ../../source/reference/api.rst:162 ec89568567dc4055859762c426fdd3f2
-#, fuzzy
 msgid "``XPERT_ERR_STATE_VERSION`` / ``_STATE_CORRUPT``"
-msgstr "``XPERT_ERR_STATE_CORRUPT``"
+msgstr "``XPERT_ERR_STATE_VERSION`` / ``_STATE_CORRUPT``"
 
 #: ../../source/reference/api.rst:163 4e0be3f585494ec6a06bba0ad1a110ea
 msgid "20–21"
@@ -511,9 +504,8 @@ msgid "Feedback"
 msgstr ""
 
 #: ../../source/reference/api.rst:166 63ba00f9bb9242bcafe24d213afe5015
-#, fuzzy
 msgid "``XPERT_ERR_FEEDBACK_INCONSISTENT`` / ``_RANGE``"
-msgstr "``XPERT_ERR_FEEDBACK_RANGE``"
+msgstr "``XPERT_ERR_FEEDBACK_INCONSISTENT`` / ``_RANGE``"
 
 #: ../../source/reference/api.rst:167 0a9986f935a240aeb676609661463e17
 msgid "30–31"
@@ -528,9 +520,8 @@ msgid "Role"
 msgstr ""
 
 #: ../../source/reference/api.rst:170 70d95448c1a941a3a9e8b177db3ab759
-#, fuzzy
 msgid "``XPERT_ERR_ROLE``"
-msgstr "``XPERT_ERR_RANGE``"
+msgstr "``XPERT_ERR_ROLE``"
 
 #: ../../source/reference/api.rst:171 a1aab14bdece4f6fa6f753998288d2a7
 msgid "40"

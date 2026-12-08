@@ -22,7 +22,7 @@ msgstr ""
 #: ../../source/bayesian/simulated-behaviour.rst:2
 #: fca0af25a1b84f89b34741114789ccea
 msgid "What the simulations show, and what they do not"
-msgstr ""
+msgstr "模拟显示了什么，又没有显示什么"
 
 #: ../../source/bayesian/simulated-behaviour.rst:4
 #: e6bd05c7ead041b9a796b95f36a03f44
@@ -31,7 +31,7 @@ msgid ""
 " are scenarios, not measurements: each one was drawn from a recorded "
 "simulation run of the C++ deliverable through the Python module, and none"
 " of them was produced by a program in this repository."
-msgstr ""
+msgstr "四张图展示这个引擎在反馈到来时的行为。它们是场景，不是测量：每一张都来自一次记录下来的模拟运行，运行的是通过 Python 模块调用的 C++ 交付物，而没有一张是由本仓库中的程序生成的。"
 
 #: ../../source/bayesian/simulated-behaviour.rst:9
 #: dc39d2b47a6f491a97ffbf0384e5ffeb
@@ -41,14 +41,14 @@ msgid ""
 " these images. The site declares them as unpinned rather than presenting "
 "them as evidence, and the declaration says what would make each one "
 "checkable again."
-msgstr ""
+msgstr "最后那句才是重点。生成器连同它读取的运行数据都住在树外，所以干净克隆无法重画这些图。站点把它们声明为未钉住，而不是把它们当作证据呈现，而声明里说清楚了怎样才让每一张重新可核验。"
 
 #: ../../source/bayesian/simulated-behaviour.rst:17
 #: 8b9e761481ef4a719a756cc81f1cd342
 msgid ""
 "Regret and agreement between the recommended value and the best value "
 "over a feedback sequence"
-msgstr ""
+msgstr "在一段反馈序列上，推荐值与最优值之间的遗憾和一致度"
 
 #: ../../source/bayesian/simulated-behaviour.rst:17
 #: 79dc86e4264644d39d69891331f7961b
@@ -56,14 +56,14 @@ msgid ""
 "**Convergence.** Regret and ``argmax`` agreement over a sequence of "
 "feedback events. The curve is one run with one seed; it shows the shape "
 "of the update, not a rate."
-msgstr ""
+msgstr "**收敛。** 在一段反馈事件序列上的遗憾与 ``argmax`` 一致度。曲线是一次运行、一个随机种子；它显示更新的形状，不是一个速率。"
 
 #: ../../source/bayesian/simulated-behaviour.rst:24
 #: e74b9267e0664a60b49ca4db10d1a96d
 msgid ""
 "The rule engine holds its baseline while the Bayesian engine drifts "
 "toward a preference"
-msgstr ""
+msgstr "规则引擎守住基线，而贝叶斯引擎向偏好漂移"
 
 #: ../../source/bayesian/simulated-behaviour.rst:24
 #: 9461062c6d1647e0be875e3f3a88638d
@@ -73,14 +73,14 @@ msgid ""
 "the Bayesian engine moves away from its prior as counts accumulate. Both "
 "are working as designed, which is why choosing between them is a decision"
 " about the domain rather than about accuracy."
-msgstr ""
+msgstr "**漂移，以及不漂移的那个引擎。** 无论来多少反馈，规则引擎对同一输入返回同一答案；贝叶斯引擎随计数累积而离开它的先验。两者都按设计工作，这正是为什么在它们之间选择是关于域的决策，而不是关于准确率的决策。"
 
 #: ../../source/bayesian/simulated-behaviour.rst:33
 #: 1427fe5fc45e47bcb07284dcda2672c6
 msgid ""
 "A prior distribution over water temperature and spin speed with the "
 "recommended point marked"
-msgstr ""
+msgstr "水温与转速上的先验分布，标出推荐点"
 
 #: ../../source/bayesian/simulated-behaviour.rst:33
 #: a78ca6b3478744b58994f4efb2eb9840
@@ -89,12 +89,12 @@ msgid ""
 "attributes for one load, with the recommended value marked. The prior "
 "here is uniform, so the recommendation is the same for every load the "
 "model cannot distinguish."
-msgstr ""
+msgstr "**先验，以及它推荐的那个点。** 一次装载在两个属性上的分布，标出推荐值。这里的先验是均匀的，所以对模型无法区分的每一次装载，推荐都相同。"
 
 #: ../../source/bayesian/simulated-behaviour.rst:41
 #: b633721f5192413ca1fd5be1fbd76aec
 msgid "Two ways of counting accepted defaults, with different results"
-msgstr ""
+msgstr "两种统计被接受默认值的方式，得到不同结果"
 
 #: ../../source/bayesian/simulated-behaviour.rst:41
 #: d63f5440a8064065b3cb8e18af1dff01
@@ -104,12 +104,12 @@ msgid ""
 "corrections. The two produce visibly different posteriors from the same "
 "number of interactions, which is why feedback semantics belong in the "
 "contract and not in the caller's discretion."
-msgstr ""
+msgstr "**确认偏误。** 对待用户不加评论就接受的默认值有两种方式：把它算作同意，或者只统计明确的纠正。在同样次数的交互后，两者产生肉眼可见不同的后验，这正是为什么反馈语义属于契约，而不属于调用方的自由裁量。"
 
 #: ../../source/bayesian/simulated-behaviour.rst:48
 #: fcd0917482384615ac0376d9577fd51c
 msgid "Reading the four together"
-msgstr ""
+msgstr "把四张图放在一起读"
 
 #: ../../source/bayesian/simulated-behaviour.rst:50
 #: 573bb89330364e5b9ff9cd587562e624
@@ -119,7 +119,7 @@ msgid ""
 "has learned anything, and what changes that belief\". None of the four "
 "answers \"is the recommendation right\" — that question needs an outcome "
 "measured on a real machine, and no plot here has one."
-msgstr ""
+msgstr "前两张回答“更新会动吗，规则引擎会守在原地吗”。后两张回答“模型在什么都没学到之前相信什么，又是什么改变了那个信念”。四张都没有回答“推荐对不对”——那个问题需要一个在真实机器上测出来的结果，而这里的图一张都没有。"
 
 #: ../../source/bayesian/simulated-behaviour.rst:56
 #: 74bb970684774f5b9eccd9924ec9dc56
@@ -129,5 +129,5 @@ msgid ""
 "recommendation. It claims only that these are the behaviours the "
 "implementation is designed to produce, and that the images come from runs"
 " whose inputs are not in this repository."
-msgstr ""
+msgstr "本页不主张任何模型会收敛、任何反馈序列有代表性，也不主张形状好看的曲线意味着有用的推荐。它只主张这些是实现被设计出来要产生的行为，以及这些图来自输入不在本仓库中的运行。"
 

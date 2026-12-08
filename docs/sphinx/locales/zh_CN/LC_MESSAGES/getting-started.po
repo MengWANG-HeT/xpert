@@ -123,15 +123,12 @@ msgid "Where to go next"
 msgstr "接下来"
 
 #: ../../source/getting-started.rst:86 fcc81773e2094fd2b683703f3bb53557
-#, fuzzy
 msgid ""
 "See :doc:`examples/washing_machine` for the domain and its limits, and "
 ":doc:`reference/api` for the C++ and Python entry points. Bayesian "
 "inference requires a compatible ``model.bin``; the washing reference "
 "model is not shipped as part of this consumer example."
-msgstr ""
-"领域细节和限制见 :doc:`examples/washing_machine`；C++ 与 Python 入口见 :doc:`framework"
-"/api-surfaces`。贝叶斯推理需要兼容的 ``model.bin``；洗衣机参考模型不随此调用示例提供。"
+msgstr "领域细节和限制见 :doc:`examples/washing_machine`；C++ 与 Python 入口见 :doc:`reference/api`。贝叶斯推理需要兼容的 ``model.bin``；洗衣机参考模型不随此调用示例提供。"
 
 #~ msgid "Create a separate ``consumer`` directory with the following ``main.c``:"
 #~ msgstr "单独创建 ``consumer`` 目录，并写入以下 ``main.c``："
