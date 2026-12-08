@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 20:23+0800\n"
+"POT-Creation-Date: 2026-12-08 20:32+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,86 +19,130 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/framework/fidelity.rst:2 e1156471aed54dcdb79a128f1161dc6c
-msgid "Understanding F1 and F2"
-msgstr "理解 F1 与 F2"
+#: ../../source/framework/fidelity.rst:2 b1f4eb4b9df34feea3270a92a9baa5d7
+msgid "How much an example proves"
+msgstr ""
 
-#: ../../source/framework/fidelity.rst:4 14e3fe7bcfb74dc6a5da54a23d110e67
-#, fuzzy
+#: ../../source/framework/fidelity.rst:4 56bba34f239f49aba7bee79db7e29bb3
 msgid ""
-"The two labels in the table below describe the maturity of a **domain "
-"example**, not the quality of an entire engine or a safety certification."
-msgstr "F1 和 F2 描述的是 **领域案例** 的成熟度，不代表整个引擎的质量或安全认证。"
+"Two domain examples can both run and still have proved very different "
+"things. This page names the two levels, says what separates them, and "
+"says what neither one establishes."
+msgstr ""
 
-#: ../../source/framework/fidelity.rst:10 48dcfc8e230a4e9784962092e92ec934
-msgid "Label"
+#: ../../source/framework/fidelity.rst:8 4d347dfbd6f440f28ca13c4fb66dbac8
+msgid ""
+"The levels are about a **domain example**, not about an engine and not "
+"about safety."
+msgstr ""
+
+#: ../../source/framework/fidelity.rst:14 77223d828cdc4aa7906f9b5e4b172bf1
+#, fuzzy
+msgid "Level"
 msgstr "标签"
 
-#: ../../source/framework/fidelity.rst:11 92418d802c614c2e967805b2e0f82c6f
+#: ../../source/framework/fidelity.rst:15 9594eba979a24ccdbaaadcaf5dfadcfc
 msgid "What it means"
 msgstr "含义"
 
-#: ../../source/framework/fidelity.rst:12 2bb96ef2b1e14ba9a22ec4ee6f7c0604
+#: ../../source/framework/fidelity.rst:16 8836732ec12c45bfa17e1e7d3c80a902
 msgid "What it does not establish"
 msgstr "不能证明什么"
 
-#: ../../source/framework/fidelity.rst:13 853463f348664fef8b9547027b84883f
+#: ../../source/framework/fidelity.rst:17 f242efdb757240afb7fb956031585660
 #, fuzzy
-msgid "``F1``: reference-aligned"
+msgid "reference-aligned (``F1``)"
 msgstr "F1：参考对齐"
 
-#: ../../source/framework/fidelity.rst:14 446c8e64e35b491088d9357071c425ca
+#: ../../source/framework/fidelity.rst:18 00ea967a63b442478b8cd1582afd59aa
+#, fuzzy
 msgid ""
-"The domain's rule specification is frozen and its implementation is "
+"The domain's rule specification is frozen and the implementation is "
 "compared against that reference."
 msgstr "领域规则规格已经冻结，实现会与该参考进行比较。"
 
-#: ../../source/framework/fidelity.rst:16 2ad054104cb64b96991f9390c0e63e23
+#: ../../source/framework/fidelity.rst:20 288106d07efd49b5b2e69ac70ec2853e
+#, fuzzy
 msgid ""
-"Whether the reference is correct for every machine or produces the "
-"desired result in the real world."
+"whether the reference is correct for every machine, or produces the "
+"desired result in the real world"
 msgstr "参考是否适用于每台设备，或能否在真实世界产生预期效果。"
 
-#: ../../source/framework/fidelity.rst:18 2ac9b8e4da404047b337f642021edb41
-msgid "``F2``: uncalibrated example"
+#: ../../source/framework/fidelity.rst:22 795e17aa89eb4b3284af52b828d06265
+msgid "uncalibrated example (``F2``)"
 msgstr ""
 
-#: ../../source/framework/fidelity.rst:19 bfdb15b7c00f4bb790c7f5d669632fc2
+#: ../../source/framework/fidelity.rst:23 70105d5ee0274ce9b3dabf4aa7bbddd1
+#, fuzzy
 msgid ""
-"An uncalibrated example illustrating integration and extension, with its "
+"A runnable example that shows integration and extension, with its "
 "assumptions stated."
 msgstr "展示集成与扩展方式的未标定案例，并明确其假设。"
 
-#: ../../source/framework/fidelity.rst:21 c45d632417ea4cacb6b976c18a56d11b
-msgid "Accuracy, effectiveness or suitability for production use."
+#: ../../source/framework/fidelity.rst:25 015adb7449ba4a5e8851e99c2e67965c
+#, fuzzy
+msgid "accuracy, effectiveness, or suitability for production use"
 msgstr "准确性、有效性或生产适用性。"
 
-#: ../../source/framework/fidelity.rst:23 1df05911875849fe9a42b1d4fc3117a5
+#: ../../source/framework/fidelity.rst:27 15ed70517c2f41d3a6e5ccf05f615b22
 msgid ""
-"The washing-machine rule example is ``F1``: its rules are the frozen "
-"specification and its implementation is compared against them. Its "
-"Bayesian model is trained on synthetic data and is uncalibrated."
+"The washing-machine rule example is reference-aligned: its rules are the "
+"frozen specification and its implementation is compared against them. Its"
+" Bayesian model is trained on synthetic data and is uncalibrated, so the "
+"two halves of that one domain sit at different levels — which is why the "
+"label belongs to an example and not to a library."
 msgstr ""
 
-#: ../../source/framework/fidelity.rst:27 4f71dee9f623478abf7154da8382abbf
+#: ../../source/framework/fidelity.rst:33 5753ef3dc4704a73bc1e62600af6ea9a
 #, fuzzy
 msgid ""
-"The dryer is ``F2``: its rule example executes, while its Bayesian pack "
-"currently declares placeholder types rather than providing a working "
-"dryer model. Being at that level does not imply both paths are available;"
-" consult each example before relying on it."
+"The dryer is uncalibrated: its rule example executes, while its Bayesian "
+"pack declares placeholder types rather than providing a working model. A "
+"level does not imply that both paths are available, so read the example "
+"before relying on it."
 msgstr ""
 "洗衣机规则案例为 F1；其贝叶斯模型为 F2，使用合成数据训练。烘干机为 "
 "F2：规则案例可执行，贝叶斯包目前只声明占位类型，并未提供可运行的烘干机模型。F2 标签本身不表示两条路径都可用，使用前请查阅各案例。"
 
-#: ../../source/framework/fidelity.rst:32 5048994631334980bb67b87e3960165d
+#: ../../source/framework/fidelity.rst:38 ff9f1ec43bd54f5e94a09769558b6051
+#, fuzzy
 msgid ""
-"Reference agreement answers “does this implementation match its "
-"reference?”. Real-world validation answers a different question: “does "
-"the reference work for this application?”. The former does not prove the "
-"latter."
+"Reference agreement answers \"does this implementation match its "
+"reference?\". Real-world validation answers a different question: \"does "
+"the reference work for this application?\". The first does not prove the "
+"second."
 msgstr "参考一致性回答的是“实现是否与参考一致”；真实世界验证回答的是另一个问题：“参考是否适用于该应用”。前者不能证明后者。"
+
+#: ../../source/framework/fidelity.rst:42 a0b2245ee12444fc9269a61ee0226cf1
+msgid ""
+"The labels themselves are this project's internal shorthand. A page "
+"elsewhere on this site describes the level in a sentence instead of "
+"naming it, because the label means nothing until a reader has been to "
+"this page."
+msgstr ""
 
 #~ msgid "F2: experimental skeleton"
 #~ msgstr "F2：实验性骨架"
+
+#~ msgid "Understanding F1 and F2"
+#~ msgstr "理解 F1 与 F2"
+
+#~ msgid ""
+#~ "The two labels in the table below"
+#~ " describe the maturity of a **domain"
+#~ " example**, not the quality of an "
+#~ "entire engine or a safety certification."
+#~ msgstr "F1 和 F2 描述的是 **领域案例** 的成熟度，不代表整个引擎的质量或安全认证。"
+
+#~ msgid "``F2``: uncalibrated example"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The washing-machine rule example is "
+#~ "``F1``: its rules are the frozen "
+#~ "specification and its implementation is "
+#~ "compared against them. Its Bayesian "
+#~ "model is trained on synthetic data "
+#~ "and is uncalibrated."
+#~ msgstr ""
 

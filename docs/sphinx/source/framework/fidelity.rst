@@ -1,34 +1,44 @@
-Understanding F1 and F2
-=======================
+How much an example proves
+==========================
 
-The two labels in the table below describe the maturity of a **domain example**,
-not the quality of an entire engine or a safety certification.
+Two domain examples can both run and still have proved very different things.
+This page names the two levels, says what separates them, and says what neither
+one establishes.
+
+The levels are about a **domain example**, not about an engine and not about
+safety.
 
 .. list-table::
    :header-rows: 1
 
-   * - Label
+   * - Level
      - What it means
      - What it does not establish
-   * - ``F1``: reference-aligned
-     - The domain's rule specification is frozen and its implementation is
+   * - reference-aligned (``F1``)
+     - The domain's rule specification is frozen and the implementation is
        compared against that reference.
-     - Whether the reference is correct for every machine or produces the
-       desired result in the real world.
-   * - ``F2``: uncalibrated example
-     - An uncalibrated example illustrating integration and extension, with
-       its assumptions stated.
-     - Accuracy, effectiveness or suitability for production use.
+     - whether the reference is correct for every machine, or produces the
+       desired result in the real world
+   * - uncalibrated example (``F2``)
+     - A runnable example that shows integration and extension, with its
+       assumptions stated.
+     - accuracy, effectiveness, or suitability for production use
 
-The washing-machine rule example is ``F1``: its rules are the frozen
+The washing-machine rule example is reference-aligned: its rules are the frozen
 specification and its implementation is compared against them. Its Bayesian
-model is trained on synthetic data and is uncalibrated.
+model is trained on synthetic data and is uncalibrated, so the two halves of
+that one domain sit at different levels — which is why the label belongs to an
+example and not to a library.
 
-The dryer is ``F2``: its rule example executes, while its Bayesian pack currently
-declares placeholder types rather than providing a working dryer model. Being at
-that level does not imply both paths are available; consult each example before
-relying on it.
+The dryer is uncalibrated: its rule example executes, while its Bayesian pack
+declares placeholder types rather than providing a working model. A level does
+not imply that both paths are available, so read the example before relying on
+it.
 
-Reference agreement answers “does this implementation match its reference?”.
-Real-world validation answers a different question: “does the reference work
-for this application?”. The former does not prove the latter.
+Reference agreement answers "does this implementation match its reference?".
+Real-world validation answers a different question: "does the reference work for
+this application?". The first does not prove the second.
+
+The labels themselves are this project's internal shorthand. A page elsewhere on
+this site describes the level in a sentence instead of naming it, because the
+label means nothing until a reader has been to this page.
