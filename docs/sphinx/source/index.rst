@@ -16,6 +16,9 @@ Start here
 ----------
 
 * :doc:`getting-started` — build a C consumer and make a first decision.
+* :doc:`install` — choose how the package reaches your build, and name the
+  failure when it does not.
+* :doc:`architecture` — see which call carries each stage of the loop.
 * :doc:`framework/index` — understand the data model and engine trade-offs.
 * :doc:`examples/washing_machine`, :doc:`examples/dryer`,
   :doc:`examples/dishwasher`, :doc:`examples/refrigerator`,
@@ -23,7 +26,9 @@ Start here
   :doc:`examples/ev_charging`, :doc:`examples/maintenance` and
   :doc:`examples/triage` — inspect the
   implemented domain examples and their limitations.
-* :doc:`framework/verification` — distinguish reference comparisons,
+* :doc:`evidence/capabilities` and :doc:`evidence/boundaries` — what each
+  capability refuses, and which limitations nothing pins.
+* :doc:`evidence/verification` — distinguish reference comparisons,
   simulated runs and evidence that is not available.
 
 What is available today
@@ -60,6 +65,8 @@ Contents
    :numbered: 2
 
    getting-started
+   install
+   architecture
 
 .. toctree::
    :caption: Concepts
@@ -120,5 +127,17 @@ Contents
    :maxdepth: 2
    :numbered: 2
 
-   framework/verification
+   evidence/capabilities
+   evidence/boundaries
+   evidence/usage
+   evidence/verification
    compliance/index
+
+.. toctree::
+   :caption: Development and provenance
+   :maxdepth: 2
+   :numbered: 2
+
+   development/reproducing
+   development/ledger
+   development/sop

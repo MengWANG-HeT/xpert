@@ -30,7 +30,7 @@ is right about a real appliance.
        ``domain-list-derived``
      - **Out of range**
      - statistical adequacy of the corpus, and any statement about a real
-       machine; see :doc:`../framework/verification`
+       machine; see :doc:`../evidence/verification`
 
 The task
 --------
@@ -125,7 +125,7 @@ cannot replay it; what CI runs is the 5,000-row sample, stratified so that all
 eight programme ids, all four status codes and the non-recommendation status
 appear. The oracle itself is out of tree by decision — it is the Python
 reference, and plan section 6 keeps Python out of the delivered library.
-:doc:`../framework/verification` states that boundary; the row in
+:doc:`../evidence/verification` states that boundary; the row in
 ``docs/evidence-matrix.md`` names the paths.
 
 Three is the number of questions because ``HasRuleDecisionTable`` and

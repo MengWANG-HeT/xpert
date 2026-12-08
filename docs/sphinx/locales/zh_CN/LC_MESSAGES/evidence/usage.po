@@ -1,0 +1,560 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:59+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/evidence/usage.rst:2 b461c1fd1b1641ba9e6d5db6b4eed0b2
+msgid "The claim ledger"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:4 35971cb02deb40ef94ed0a207c7e1a20
+msgid ""
+"This page answers where a claim about xpert lives, what level it was "
+"recorded at, and which gate would notice it changing. It does not argue "
+"that any claim is true: every cell below is a field of ``.github/project"
+"/claim-basis.json``, the only place a level is written."
+msgstr ""
+
+#: ../../source/evidence/usage.rst:10 37e39e1979514c0480f5e587ae06a2b7
+msgid "The five levels"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:12 8ad53c0c79ae44a09776b57f3b5af71c
+msgid ""
+"The scale is ordered by what has actually executed. A level describes the"
+" run behind a claim, not whether the answer is right."
+msgstr ""
+
+#: ../../source/evidence/usage.rst:15 63d717af88da45338a332a1710a6742c
+msgid "The scale, as the file defines it"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:19 ../../source/evidence/usage.rst:75
+#: ../../source/evidence/usage.rst:166 30b2ab04118f458da3cef70b1c0d376a
+#: 929722c63f5e46e48e204975979544de e72f1c19bfa547a087ba5be6f8342f73
+msgid "Level"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:20 2691046652134b679b55e3c57f57f5a1
+msgid "What it means"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:21 a31b01f08f404550aa54451ae1bae25c
+msgid "What has to exist"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:22 ../../source/evidence/usage.rst:126
+#: ../../source/evidence/usage.rst:149 ../../source/evidence/usage.rst:174
+#: 2d2e21df5dde4f3bb03513345402987c 71021f183b394342bd5bbc57653ed56b
+#: f825485c34134e2382ce65141cd712d3 fef910cb22e2437fa0d46b6d6484da95
+msgid "1"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:23 07dbdf1e2fd14c37b7be43ce8f368bfb
+msgid "designed: stated intent, nothing has executed"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:24 57fe025462e34901ab8b4360ee9f2a9c
+msgid ""
+"a sentence and a gate that would red if the intent changed "
+"(``claim_gate.py:20``)"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:26 ../../source/evidence/usage.rst:80
+#: ../../source/evidence/usage.rst:91 ../../source/evidence/usage.rst:97
+#: ../../source/evidence/usage.rst:102 ../../source/evidence/usage.rst:108
+#: ../../source/evidence/usage.rst:114 ../../source/evidence/usage.rst:120
+#: ../../source/evidence/usage.rst:132 ../../source/evidence/usage.rst:138
+#: ../../source/evidence/usage.rst:144 ../../source/evidence/usage.rst:170
+#: ../../source/evidence/usage.rst:179 ../../source/evidence/usage.rst:185
+#: 00ae9b6b8c5f4b2d9fd210da86b4c00a 16a26026dbf2448d9ae9eb0cbdf572c3
+#: 31f4d74f85754cae9feb0829adff3018 32818a73d0994b849a3662a58d1590c4
+#: 337c4da9cf5944859bed12d745b4ca43 39f0a2697eb8440aa9580bd5249602f2
+#: 41da4378626e4100ae8adca0673bded8 57123792ba884c8da9a44788d1ec405a
+#: 6686ee1d363e44e6b834fe812bf0d94b 6da97caf26534219bbc9ba4aab55de75
+#: 8800db9f29c847c7a15331f1506c7a6c 93360a2b96c342a39a9bcf9f99c1bbca
+#: a108412215a14d4e9d32a56ea00bfd17 d4187a334c28491f9ed537b5c4772efb
+msgid "2"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:27 06005d565a324f328ad59b79f58bbfd6
+msgid "host reproducible: runs on a development host under an automated step"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:28 8afb3f7ac4c34c93bab4d96690a11fa9
+msgid ""
+"an automated host step that fails when the claim drifts "
+"(``claim_gate.py:27``)"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:30 ../../source/evidence/usage.rst:86
+#: 0d86062a937c4887b608d2fbc83298f3 4ff3d82a3f4d45dca59097b80273f6ea
+msgid "3"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:31 be0b86be47b34a7c876f2e201de79de1
+msgid ""
+"simulator or target build: QEMU or Renode, or cross-compiled for the "
+"target"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:33 f23a2a2e40ee47f5a12ec949095b11f0
+msgid ""
+"a named board and a heavy check already registered in ``toolchains.json``"
+" (``claim_gate.py:15``)"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:35 034f81e9127b4a7c897782a4c452f13f
+msgid "4"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:36 f83d88c048524ef48fc60430ca1afd62
+msgid "runs on silicon: flashed and executed on a board"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:37 956ac44b7b374100b12dff5e8b0a3e14
+msgid "the same, with an instrument of kind ``hardware`` (``claim_gate.py:15``)"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:38 46da221595ae48e1851de8ad9c8913e3
+msgid "5"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:39 ea7c489129c24d27b7d1a3f78fe6e7bf
+msgid "measured on silicon: instrumented quantities recorded on a board"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:40 de316d5d85b44427aa374b5e100d29e0
+msgid ""
+"the same, and the claim's own text may carry performance vocabulary "
+"(``claim_gate.py:18``)"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:44 284ea38a87a540f39a1bcd93549dbd99
+msgid "Where every field comes from"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:46 2713fd7c70f94514b407a79147c92b56
+msgid ""
+"The columns map to the file's fields: ``id``, ``text`` copied verbatim, "
+"``level``, ``gate`` shortened to file plus rule ids, and ``test`` or "
+"``artifact``. The page prints the level rather than paraphrasing it, but "
+"nothing compares this copy with the file, which is the weakest link here."
+msgstr ""
+
+#: ../../source/evidence/usage.rst:51 84c0a22c23a04d108455ac84d70ca947
+msgid ""
+"A test pin is a name rather than a line: test files sit outside the set "
+"of files a citation may point into, so the name is the pointer and C6 "
+"proves that a named test still exists and still contains its anchor "
+"(``claim_gate.py:27``)."
+msgstr ""
+
+#: ../../source/evidence/usage.rst:55 bdfd57c4a4d242e9bb6dd4ec6192d412
+msgid ""
+"Two fields are not rows. ``commit`` is the revision a claim was "
+"established at, which the gate requires to be an ancestor of HEAD "
+"(``claim_gate.py:22``); ``why`` explains that level and no higher, "
+"nothing checks it, and it is what a reviewer should read first."
+msgstr ""
+
+#: ../../source/evidence/usage.rst:60 7c0c8fedb1904abfb431a0c8b9304c19
+msgid ""
+"Two rules select the rows: every claim whose ``subject`` names no pack, "
+"and, from the per-domain claims, those stating a domain's role or scope "
+"rather than a value one of its inputs must produce. The per-domain "
+"ceilings and orderings are not listed one by one; the family table "
+"describes their mechanism and each domain page cites its own."
+msgstr ""
+
+#: ../../source/evidence/usage.rst:67 7d7296cff6e840a29ecaf75110eff0ae
+msgid "The claims the whole site leans on"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:69 01a5063981884dd3b280ac252aac7e62
+msgid "Statements about the library, and the per-domain role and scope statements"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:73 9ce363cd3bfe46e2b4ccc9a842ae4c96
+msgid "Claim id"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:74 79aaed1919724a638c67246ef95a934e
+msgid "What it says"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:76 d6b818bcfba0456bb60daf20d2ed7e1a
+msgid "Gate"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:77 697f9cb8f89c447b98760db2ac813bab
+msgid "Evidence"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:78 c8ef47a2a5ed478daa12d24bc0f222a4
+msgid "``rule-parity-5000``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:79 80b783314b69473885f8a1ec58556f7a
+msgid "rule pack parity holds over 5000 committed cases with 0 mismatches"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:81 8a5775e75cff4210a72dd96d115fc836
+msgid "``docsurface_gate.py:11`` D3"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:82 4b7bfd807030429e94a3ff33082406ca
+msgid ""
+"``WashingRuleParity.SampleCsvMatchesPythonOracle`` over the committed "
+"corpus"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:84 a059aeb20e8346e59b092cc94b82d2c2
+msgid "``bayes-golden-kat``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:85 78e48dafe29d449f95c2f743b4b5d4fd
+msgid "the Bayesian engine reproduces the golden KAT values"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:87 16545d8d5f9943ac829c892c0e3a84e0
+msgid "``ci_policy_gate.py:7`` Y1, Y2"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:88 0503f380e96841f1bed4188e7d844bb4
+msgid "the artifact directory ``test_package/resources/kat/bayes_kat/``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:89 e197149978e64de99b20aa80a885604c
+msgid "``bounded-containers-refuse``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:90 b8a22f3239cf41ee96e3c24d3bfdb637
+msgid "every fixed-capacity container refuses an overflow instead of overwriting"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:92 5e525b561d174c9e9d6c4e0b43c423b1
+msgid "``bounds_gate.py:29`` B1–B7"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:93 a89a8bc5269948f3a4e95333b903c2bb
+msgid "``Bounds.ObservationRefusesTheFieldPastItsCapacity``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:94 bdd6506491ec4d86b3130e68a1c0e535
+msgid "``rule-engine-zero-heap``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:95 8b9cff9c210447fb8c064a809acda9f0
+msgid ""
+"the rule engine allocates nothing and decides identically for identical "
+"input"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:98 5ca5239aab5e4922b2564e8f4c173b0c
+msgid "``heap_gate.py:9`` H1–H5"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:99 26b7341f08354a1d8b48cc368b852c31
+msgid "the artifact ``.github/project/probes/rule_zero_heap.cpp``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:100 591a2c71c1be4b209c85440ee22c83ba
+msgid "``bench-failure-is-red``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:101 47af011fc0f445ed9a5ac308e74c7aef
+msgid "a failed benchmark case fails the run and publishes no measurement"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:103 23410c0fafb349f19d8604c5b25ddf05
+msgid "``bench_gate.py:10`` B1–B4"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:104 d48b9185e4504afa9c311326a1dab109
+msgid "the gate, which compiles and runs the core"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:105 fae6d9ac03b24ac3ab651630fe666d14
+msgid "``interface-split-is-declared``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:106 f6d034ea878e4055ba4ed8ef6ce13c36
+msgid ""
+"the two engines do not share one ExpertSystem implementation, and the "
+"split is declared"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:109 fdca107fb9b0448dbdf9859a08b29319
+msgid "``interface_gate.py:12`` V1–V5"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:110 b036744025ca4939acd1a3544614c5c1
+msgid "``InterfaceContract.TheSplitIsWhatTheCompilerSees``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:111 84d8666ce7ed4ce28af4affad7af610a
+msgid "``domain-list-derived``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:112 9144cc3f95124e2c84af2cdcd46be1d8
+msgid ""
+"the delivered domain count is derived from the registered packs, not "
+"written by hand"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:115 6294fc403bdf4ffa99a9af4769449f8e
+msgid "``domain_gate.py:13`` U1–U3"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:116 fb837f46b8f04737a05da009288c1f17
+msgid "the gate, which reconciles every surface with one source"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:117 812c5ea2dd2d4b20bf2aad487c40173e
+msgid "``washing-frozen``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:118 9021690bd98044ce9d21b041129285c6
+msgid ""
+"the washing-machine pack is the frozen F1 specification; its rules are "
+"the spec"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:121 506a84f345c1408190c485ffc460b52e
+msgid "``domain_gate.py:13`` U2, U3"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:122 ../../source/evidence/usage.rst:151
+#: 9fb82bf6663d4249b0e3106ed008d4e8 c533f68aeeeb46c09f6a0fa90ad2398e
+msgid "the gate, which reads the declaration"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:123 9f5cedfe978c40cd9100163bf6a5bcfa
+msgid "``safety-class-a``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:124 0f8910ce176c4cc98bfb94e64fe38c5a
+msgid ""
+"the washing-machine pack is intended for a Class A appliance safety "
+"context"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:127 54720857b2dd4efdb072971f35886842
+msgid "``claim_gate.py:31`` C7, C8"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:128 d92641a9e0684ba39d26a16c28d09978
+msgid "C8 renders it ``Declared`` until a level 4 claim exists"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:129 6574c87486f2483a86358a3aaed5ef87
+msgid "``f2-bayes-frozen-fallback``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:130 12dd082db5c14f0babe27f28d10b9a81
+msgid ""
+"in a nine-domain Bayesian pack the observed cell learns while the "
+"missing-observation fallback does not"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:133 ../../source/evidence/usage.rst:139
+#: ../../source/evidence/usage.rst:145 6d4e056fa511404999b9c6a1e7cbbda5
+#: 904add4e497945c4a2f6bb8febeb8e87 aaa02a50424c4245862f74ceb0e5a8b8
+msgid "``claim_gate.py:27`` C6, C7"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:134 d045a5f55b2d462cabd2e20942e50b82
+msgid "``BayesUpdate.FrozenM0AbsorbsNothingWhileTheCellLearns``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:135 398ecb01ea104e6aba367147626f1ecc
+msgid "``f2-bayes-observation-discriminates``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:136 3a7b0c5161ef4a1980ded48700cdef5d
+msgid ""
+"a nine-domain Bayesian pack is a real conditional model, not a "
+"dimensionless uniform prior"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:140 8e61510f976c4d63ac52f3108a738fa7
+msgid "``F2Abi.EveryBayesPackExportsALoadableUniformModel``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:141 1fd6af74a9dd4af28e72cd7d2afd4ad6
+msgid "``f2-rule-decidable-from-c``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:142 5aba8ddd071f44ed95b4bdf557a477de
+msgid ""
+"each nine-domain rule pack is decidable from C by index, without a hand-"
+"written wrapper per domain"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:146 7735b4be88144e62b37cd1ca81af8c63
+msgid "``F2Abi.TriageRuleDecidesTheDocumentedFallback``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:147 5504c6eff22e43eeb091b21868ac71ad
+msgid "``triage-not-a-medical-device``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:148 562cdb0e0c90455b815cc5e182dcac8f
+msgid "the triage domain is not a medical device and does not triage patients"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:150 62546407c6e34bc28c98dbbca4514be8
+msgid "``claim_gate.py:29`` C7, C8"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:154 ff4eeca286c24fc48f840afc84202092
+msgid "The per-domain families"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:156 294ce0176f5246358a95233ab8e5d52a
+msgid ""
+"Most of the file is one family per domain: the same sentence with the "
+"name changed, and sometimes the separator too. The suffixes below cover "
+"most of it; the rest are the rows above plus the ceilings each domain "
+"page cites."
+msgstr ""
+
+#: ../../source/evidence/usage.rst:160 499ba42a4b904ddbb5e9c4f8b86ff1c0
+msgid "One row per family suffix"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:164 c8b17057f78741948a3696b91c43357c
+msgid "Suffix"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:165 86e9602e7a7546c09ef830348b3668cc
+msgid "What the family says"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:167 a082be0c9ec04b2f9e5999c795c4dfb3
+msgid "Pinned by"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:168 b9d99f2fd6af450fa093d2daa89f3b31
+msgid "``-skeleton``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:169 2a56ec7319c94649a3c1d3385dc76802
+msgid "the pack exists and satisfies the members its trait tests"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:171 a86f10c4832c45ca9fe64e469511927c
+msgid "``Conformance.EveryRulePackConforms`` and its Bayes twin"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:172 55ff2590fde64f899201782c1789dd45
+msgid "``-class-a-intent``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:173 66f4239f3dd143aab523df24e70f0bde
+msgid "the pack is intended for a Class A role"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:175 b5f75e8712a94c0f86d1d3cf662e97a4
+msgid ""
+"nothing asserts the intent; C8 is what stops it rendering as more than "
+"``Declared`` (``claim_gate.py:31``)"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:177 163a43841e5a43c0bc2a26be8633b6d4
+msgid "``-conservative-fallback``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:178 4cf399dd65cd4cdabb555004177855e6
+msgid "an unknown input yields the conservative answer"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:180 1da593349a3445f3bea28504d24fe4b7
+msgid ""
+"the batch tests, one per domain, for example "
+"``F2Batch1Dryer.UnknownFabricIsLow``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:182 e918064018474b19956064d2d5425773
+msgid "``-uniform-prior-fallback``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:183 43272013c2b746fd95afb8833f0ebdbd
+msgid ""
+"the uniform prior falls back to its first, conservative category; the ids"
+" spell the separator both ways, so the suffix matches either form"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:186 a2acdd3cd4dd4e1d9d30f37ac410dbd5
+msgid ""
+"the batch tests, one per domain, for example "
+"``F2Batch1Bayes.EveryUniformPriorFallsBackToItsFirstCategory``"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:190 bfb65c026f8648ca824c624a67797e7b
+msgid "Citing a claim"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:192 67f369513ce946219f1df9a72293a745
+msgid "Write the id, not the level: ``claim:rule-engine-zero-heap``."
+msgstr ""
+
+#: ../../source/evidence/usage.rst:193 ed1ed7cb13114eb1b47b57843f413b8a
+msgid ""
+"A level-1 claim is intent. Repeat it as intent — \"intended for\" — never"
+" as a result."
+msgstr ""
+
+#: ../../source/evidence/usage.rst:195 d6f8348118be446c80a28dd96acf34ce
+msgid ""
+"With no ``test`` and no ``artifact``, the gate holds a declaration rather"
+" than the behaviour: a file is not a run. Say so when you lean on it."
+msgstr ""
+
+#: ../../source/evidence/usage.rst:197 23772a7cf10c48ca813acc940205c229
+msgid ""
+"A sentence that is not in the file is a new claim. Do not borrow a level "
+"from a neighbour: get it recorded, or drop it."
+msgstr ""
+
+#: ../../source/evidence/usage.rst:201 c0a951480a1542c2abbdfd582529d3e4
+msgid "Targets are not claims"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:203 135bc9f52ad34fae8dad9eba0d073e3e
+msgid ""
+"The per-decision time limit, the static-RAM limit and the zero-heap byte "
+"budget are deliberately absent: a claim below level 5 may not carry "
+"performance vocabulary (``claim_gate.py:18``), and nobody has measured "
+"one. They live in ``budget.json`` with an empty measurement and a written"
+" reason; :doc:`/framework/cost-model` prints them as limits."
+msgstr ""
+
+#: ../../source/evidence/usage.rst:210 c6096d79340a4adc80c21687bfb21b80
+msgid "What this page does not claim"
+msgstr ""
+
+#: ../../source/evidence/usage.rst:212 790d7d7d4ed94927b648931a0a3256df
+msgid ""
+"This page does not claim that a level is a result: it repeats the level "
+"each claim was recorded at, and a level says what ran, not whether the "
+"answer is right."
+msgstr ""
+

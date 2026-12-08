@@ -29,7 +29,7 @@ while "strong" is not.
        ``f2-rule-decidable-from-c``
      - **Out of range**
      - whether the answers are right; that is :doc:`/compliance/evidence` and
-       :doc:`/framework/verification`
+       :doc:`/evidence/verification`
 
 Why a capability has to pay
 ---------------------------

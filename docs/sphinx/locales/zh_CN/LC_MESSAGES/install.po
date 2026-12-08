@@ -1,0 +1,443 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:59+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/install.rst:2 f2cc0b57a8564ec2b8c54f85737ed365
+msgid "Installing and consuming xpert"
+msgstr ""
+
+#: ../../source/install.rst:4 21dbeb0ec724421d9f80ee19aecfc54f
+msgid ""
+"This page answers how a built package reaches a compiler, and what each "
+"failure looks like when it is nearly right. It does not answer what to do"
+" once the library links; that is :doc:`getting-started`."
+msgstr ""
+
+#: ../../source/install.rst:8 b1f4c7e884be497b84cdf242171f07f7
+msgid "Page card"
+msgstr ""
+
+#: ../../source/install.rst:13 bb43f0c36a3942b8930e63f0c908ee75
+msgid "**Audience**"
+msgstr ""
+
+#: ../../source/install.rst:14 c250bb8473de41e28749d64b1828a9be
+msgid "an integrator who has to put this library into somebody else's build"
+msgstr ""
+
+#: ../../source/install.rst:15 e0fe3a7599cf401d84a4880614cd3f28
+msgid "**Question**"
+msgstr ""
+
+#: ../../source/install.rst:16 c8bc3e0d65bd48eda3bc0dea48838019
+msgid "how is the package consumed, and which failure is this one?"
+msgstr ""
+
+#: ../../source/install.rst:17 c251f46e0da54cf083b132ad663b681b
+msgid "**Before you start**"
+msgstr ""
+
+#: ../../source/install.rst:18 96aa1e4b2f384d53a83cb5df5cdf404e
+msgid "Conan, CMake, a C++ compiler, and a C compiler only if you call the C ABI"
+msgstr ""
+
+#: ../../source/install.rst:19 977b4f1439c44d189e7fc4642641fb99
+msgid "**After this page**"
+msgstr ""
+
+#: ../../source/install.rst:20 7d66e8648e0a4c859c297f537212af7b
+msgid ""
+"you can choose a route, predict the link line, and name the cause of five"
+" failures"
+msgstr ""
+
+#: ../../source/install.rst:22 9eb0e6b78c014e9cb26cf33e40f2fadd
+msgid "**Evidence**"
+msgstr ""
+
+#: ../../source/install.rst:23 674102a7d75d416b8483097daf59f0cb
+msgid "none — the claim ledger carries no packaging or install claim"
+msgstr ""
+
+#: ../../source/install.rst:24 9d172c56a653424a8684ac50e5c4a3d1
+msgid "**Out of range**"
+msgstr ""
+
+#: ../../source/install.rst:25 3db64595b77b4adaa8e883fddac3c3e2
+msgid ""
+"the first decision: :doc:`getting-started`; the call contract: "
+":doc:`reference/api`"
+msgstr ""
+
+#: ../../source/install.rst:29 d0c1bca893634996bf46d39c7e9c725a
+msgid "The task"
+msgstr ""
+
+#: ../../source/install.rst:31 51fc1f197ebf4551ae568671fda18666
+msgid ""
+"\"Installed\" has one test here: a consumer target of yours compiles, "
+"links, and runs. A package that a recipe built and a consumer cannot link"
+" is not installed, whatever the recipe reported."
+msgstr ""
+
+#: ../../source/install.rst:36 3b947108d8f54c5a9c58633fa52d848b
+msgid "What you need"
+msgstr ""
+
+#: ../../source/install.rst:38 a2f54b4a38014315bd94ac348644d9b1
+msgid ""
+"Three of the files below — ``metadata.json``, ``conanfile.py`` and "
+"``CMakeLists.txt`` — are outside the citation gate's file set "
+"(``citation_gate.py:71``): a pointer to one of them is a path, not a "
+"checked line."
+msgstr ""
+
+#: ../../source/install.rst:47 d62e80c87aac47e7bec5fbafb75343e8
+msgid "Tool"
+msgstr ""
+
+#: ../../source/install.rst:48 82e8fa78478e44ccbc7db4bee0709802
+msgid "What it must give you"
+msgstr ""
+
+#: ../../source/install.rst:49 6d5862b02d1147dcab2e4e8c80faad7a
+msgid "Where that is declared"
+msgstr ""
+
+#: ../../source/install.rst:50 ../../source/install.rst:82
+#: d8820cdbbfa5432984bb186b8ff8e0ff d9cb8dad7088445097b7911e34586cfa
+msgid "Conan"
+msgstr ""
+
+#: ../../source/install.rst:51 3f5e7dfd953c4bccbff16341e9510497
+msgid ""
+"resolves the recipe and writes the toolchain and dependency config a "
+"consumer reads"
+msgstr ""
+
+#: ../../source/install.rst:53 5a8dea3c8ac9452ebdcfc0bbbff52056
+msgid "``conanfile.py``"
+msgstr ""
+
+#: ../../source/install.rst:54 c06d6ee22e854d8984fc3f9049b6d5ba
+msgid "CMake"
+msgstr ""
+
+#: ../../source/install.rst:55 2c68f86f864b451ab2096292ff24484c
+msgid "finds the exported config and turns it into a target"
+msgstr ""
+
+#: ../../source/install.rst:56 408d6edf04e54b2b8bb0f7dd55255de1
+msgid "``CMakeLists.txt``"
+msgstr ""
+
+#: ../../source/install.rst:57 32752d39ad2e433b8e27b6387e03ff0f
+msgid "C++ compiler"
+msgstr ""
+
+#: ../../source/install.rst:58 c697f80b1ca44e43bc6deaf7cb9a8c21
+msgid "compiles the headers; the language level is read at configure time"
+msgstr ""
+
+#: ../../source/install.rst:59 81c12e62e0934af8ae302ce1e472d660
+msgid "``metadata.json``"
+msgstr ""
+
+#: ../../source/install.rst:60 54ac5d26836041e895942be8a4b6be31
+msgid "C compiler"
+msgstr ""
+
+#: ../../source/install.rst:61 12d9bcb56eb0405a8df1cf6309b3f126
+msgid "compiles a C consumer; the C surface is declared as a C11 ABI"
+msgstr ""
+
+#: ../../source/install.rst:62 a95547b08efb40be87b89da1b878b177
+msgid "``washing_api.h:7``"
+msgstr ""
+
+#: ../../source/install.rst:63 82951b6748e04064bbfc2e0d926ecd22
+msgid "C++ runtime"
+msgstr ""
+
+#: ../../source/install.rst:64 55471832bf384ef4bec2ea19dd574392
+msgid ""
+"the declarations are C, the implementation is C++, so a C program still "
+"links the C++ runtime"
+msgstr ""
+
+#: ../../source/install.rst:66 54ea166fc6c6448baa4ba7064837f93d
+msgid "``xpert_api.h:13``"
+msgstr ""
+
+#: ../../source/install.rst:68 bf48a860a2c24aa99944fbd48e2f87c6
+msgid ""
+"The C11 row is the only language level repeated here, because a C caller "
+"needs it before writing a line; the C++ level is declared once and read "
+"at configure time."
+msgstr ""
+
+#: ../../source/install.rst:73 3ade3bc0972945be9ff1ac6054fba562
+msgid "Three ways to consume it"
+msgstr ""
+
+#: ../../source/install.rst:79 141382828ac24dbda61f7d97735ee760
+msgid "You have"
+msgstr ""
+
+#: ../../source/install.rst:80 73839c20cd3545fba1e8f8e022c39b84
+msgid "Do"
+msgstr ""
+
+#: ../../source/install.rst:81 05aa0d8f9d0542829ee8a1ee854210a2
+msgid "Then"
+msgstr ""
+
+#: ../../source/install.rst:83 394ad2c40a2e4341990a7e7052c72b36
+msgid "add the package to your ``requires()``"
+msgstr ""
+
+#: ../../source/install.rst:84 e95cca2b8a77411698e9bda563ad3623
+msgid ""
+"``find_package(xpert CONFIG REQUIRED)``, then ``target_link_libraries(app"
+" PRIVATE xpert::xpert)``"
+msgstr ""
+
+#: ../../source/install.rst:86 f8732fbd6e154b139d23f5458f74639f
+msgid "a generator folder, or an installed prefix"
+msgstr ""
+
+#: ../../source/install.rst:87 231216c6ffb34c52a974e25e4294e557
+msgid "put it on ``CMAKE_PREFIX_PATH``"
+msgstr ""
+
+#: ../../source/install.rst:88 cc0e9833cd5b4367be7ef2e945bbe766
+msgid "the same two calls and the same target"
+msgstr ""
+
+#: ../../source/install.rst:89 2678dc89cb534cc4a362112acaa13d60
+msgid "the repository itself"
+msgstr ""
+
+#: ../../source/install.rst:90 06e920ca69df41d5800c72c3a6ad5f8c
+msgid "``add_subdirectory``"
+msgstr ""
+
+#: ../../source/install.rst:91 affc50d2563f43848336d65a476a289c
+msgid "the in-tree target names, **without** the ``xpert::`` prefix"
+msgstr ""
+
+#: ../../source/install.rst:93 9ba41f3c67274613a8282f850e2facfe
+msgid ""
+"The prefix is added by the exported package config, not by the build "
+"tree. That is why the third route does not use it: a subdirectory build "
+"never runs the export step. ``CMakeLists.txt`` is where both facts are "
+"written, and the citation gate does not read it."
+msgstr ""
+
+#: ../../source/install.rst:98 1276be3c282b484abe346925547fa457
+msgid ""
+"Link the target the export names, not a library file path. The export "
+"carries both components and an interface target over them, and they are "
+"not interchangeable: the C ABI lives in the C++ component, so a C program"
+" linking only the C component fails at its entry point. The recorded "
+"packaging proof goes the other way on purpose — it links only "
+"``xpert::xpert_cpp`` and adds no include path of its own, because what it"
+" has to prove is that a consumer compiles and links, not that the library"
+" does (``packaging_gate.py:31``)."
+msgstr ""
+
+#: ../../source/install.rst:106 6b3830cfe284448e9ad47bd0787e2088
+msgid ""
+"A subdirectory build must also satisfy the public dependency itself: the "
+"headers include ``etl``, that include path arrives through the recipe "
+"when you consume the package, and in a subdirectory build nothing hands "
+"it to you (``packaging_gate.py:4``)."
+msgstr ""
+
+#: ../../source/install.rst:112 068e3d6b418e414da89dbe77274ada66
+msgid "A minimal program"
+msgstr ""
+
+#: ../../source/install.rst:114 4bc9538d83324872a322b68e09ebc4c7
+msgid ""
+"The program below is a C consumer. It is compiled as C and linked with "
+"the C++ driver, which is the pair of steps the documentation build itself"
+" performs on this same file (``docsexamples_gate.py:57``), so what is "
+"shown is the file that was compiled."
+msgstr ""
+
+#: ../../source/install.rst:119 2690908264dd490b8597dfd71333a7a7
+msgid ""
+"docs/sphinx/examples/getting_started.c — a C consumer, built as C and "
+"linked as C++"
+msgstr ""
+
+#: ../../source/install.rst:126 a08d301b359646babb0128f32f303ecc
+msgid "Where the version numbers come from"
+msgstr ""
+
+#: ../../source/install.rst:128 9326f4878dca4e0ca9bc72af0b048163
+msgid "Two numbers travel with the package, and neither can carry a check."
+msgstr ""
+
+#: ../../source/install.rst:130 890352754f77450d84999243c2e59060
+msgid ""
+"``xpert_version_string`` returns a literal (``version.c:16``). It is not "
+"derived from the release metadata, and no gate compares the two, so a "
+"release that bumps one and not the other ships a library reporting a "
+"version it is not (``xpert_api.h:11``)."
+msgstr ""
+
+#: ../../source/install.rst:135 cfe260bc52d34c41be20f6f08fa30c9b
+msgid ""
+"``XPERT_ABI_VERSION`` is a protocol counter, not a version: the header "
+"calls it a compatibility marker that increments on a breaking change "
+"(``xpert_types.h:24``), and its value is 100 (``xpert_types.h:26``). It "
+"is compared only against the function that returns the same macro, so the"
+" comparison cannot fail (``xpert_types.h:11``). Treat it as a value to "
+"record, not a test to run."
+msgstr ""
+
+#: ../../source/install.rst:142 69b957d902ae4d40b8bbc7cafcad2665
+msgid ""
+"The package version is declared once, in ``metadata.json``; this page "
+"does not repeat it, because a second copy is the copy that goes stale."
+msgstr ""
+
+#: ../../source/install.rst:146 eff9e9d23b334dc3af18dd0c84d2fda8
+msgid "How it goes wrong"
+msgstr ""
+
+#: ../../source/install.rst:152 650e488dd4f748eba8df855fe7b92995
+msgid "Symptom"
+msgstr ""
+
+#: ../../source/install.rst:153 e177b29170a74b67a099880364a00d15
+msgid "Cause"
+msgstr ""
+
+#: ../../source/install.rst:154 c501b500764d4153b9c6e28bae96b74c
+msgid "Check"
+msgstr ""
+
+#: ../../source/install.rst:155 a66a2ad0322a4501a311a724dcf07f31
+msgid "a C program fails to link on ``__cxa_*`` or ``std::__`` symbols"
+msgstr ""
+
+#: ../../source/install.rst:156 688d748fec3a4ee4b82b7fb1722324d9
+msgid ""
+"the target is being linked with the C driver. The declarations are C, the"
+" library is C++ (``xpert_api.h:13``)"
+msgstr ""
+
+#: ../../source/install.rst:158 e405845fb84a416da51fb7f11900dcfd
+msgid "set the target's linker language to C++, or add one empty C++ file"
+msgstr ""
+
+#: ../../source/install.rst:159 3712035ff9ff465da4916b984bddec28
+msgid ""
+"``undefined reference`` to a ``xpert_rule_*`` or ``xpert_washing_*`` "
+"entry point"
+msgstr ""
+
+#: ../../source/install.rst:161 eb02de8201c24264a09353eeb9203d55
+msgid ""
+"the C ABI's translation unit lives in the C++ component "
+"(``bridge.cpp:387``, ``bridge.cpp:201``), so the C component alone does "
+"not carry it"
+msgstr ""
+
+#: ../../source/install.rst:164 b13d249c1ec64f10944ecde72d030c72
+msgid "link the whole exported target, not one component"
+msgstr ""
+
+#: ../../source/install.rst:165 370ba0eb44fc4f7b9d61a565add032f4
+msgid "``fatal error: etl/span.h: no such file or directory``"
+msgstr ""
+
+#: ../../source/install.rst:166 c1a54034086c481c90889cbbbe4f8c49
+msgid ""
+"the public dependency's include directory did not reach you "
+"(``packaging_gate.py:4``)"
+msgstr ""
+
+#: ../../source/install.rst:168 9c2f7a6bb5824d39974a7288f1072a59
+msgid ""
+"rebuild the package so the requirement is declared with "
+"``transitive_headers`` (``packaging_gate.py:19``); do not paper over it "
+"with an include path of your own"
+msgstr ""
+
+#: ../../source/install.rst:171 55fe1ef5cf17437ca7f6a514cc3e61ed
+msgid "undefined ``gcov`` symbols from a Release consumer"
+msgstr ""
+
+#: ../../source/install.rst:172 6bdd731642ee4f92a39a22a8f0c05fd8
+msgid ""
+"an instrumented library in a build type where nobody asked for "
+"instrumentation (``packaging_gate.py:25``)"
+msgstr ""
+
+#: ../../source/install.rst:174 18f7a020677642c9a3b400fb7e5e9663
+msgid ""
+"consume a build produced in the type ``metadata.json`` declares, where "
+"the measurement floors live (``packaging_gate.py:26``)"
+msgstr ""
+
+#: ../../source/install.rst:176 04062e0d06d144578b3b2eafe360d694
+msgid "``find_package`` reports the package was not found"
+msgstr ""
+
+#: ../../source/install.rst:177 bfa3935819cb4fd79146b3bc0a934a0c
+msgid ""
+"the generator folder is not on the prefix path, or the CMake files were "
+"never generated"
+msgstr ""
+
+#: ../../source/install.rst:179 a2d5716d39254e1c8e3edd67f8ad9e85
+msgid ""
+"run the install step with ``CMakeDeps`` and ``CMakeToolchain`` before "
+"configuring, and check that the folder they wrote is the one CMake reads"
+msgstr ""
+
+#: ../../source/install.rst:183 daa226eb2cad40c0aa588a46a104769a
+msgid "Evidence"
+msgstr ""
+
+#: ../../source/install.rst:185 777f63280510450894cc8160bca958ca
+msgid ""
+"No claim id in the ledger covers packaging, the three routes, or the "
+"failures above. The load-bearing sentences are read from ``xpert_api.h``,"
+" ``xpert_types.h``, ``version.c``, ``bridge.cpp`` and "
+"``packaging_gate.py``. Two claims do touch what the linked library then "
+"does — ``f2-rule-decidable-from-c`` and ``interface-split-is-declared`` —"
+" and neither is about installation."
+msgstr ""
+
+#: ../../source/install.rst:191 e51d36f01c264284ae209b63ffbb4e27
+msgid ""
+"This page does not claim that any route is exercised end to end in "
+"continuous integration. The behavioural proof is a consumer that compiles"
+" and links, and ``packaging.json`` records it as a local step, not a CI "
+"one (``packaging_gate.py:33``). What this page claims is narrower: which "
+"target to link, why a C program needs the C++ driver, and where each "
+"version number is declared."
+msgstr ""
+

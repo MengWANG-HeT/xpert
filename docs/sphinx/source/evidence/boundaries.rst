@@ -150,7 +150,7 @@ Related
 - what each capability owes, cell by cell: :doc:`/evidence/capabilities`
 - which claim is behind which sentence: :doc:`/evidence/usage`
 - what has actually run, and how to reproduce it:
-  :doc:`/framework/verification`
+  :doc:`/evidence/verification`
 - what an allocation check can and cannot see: :doc:`/framework/cost-model`
 
 What this page does not claim

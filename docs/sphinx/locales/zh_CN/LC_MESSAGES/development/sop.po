@@ -1,0 +1,267 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:59+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/development/sop.rst:2 d38153e2df9749bcab8caff4fa3b3065
+msgid "Changing documentation without breaking the build"
+msgstr ""
+
+#: ../../source/development/sop.rst:4 6d661d18e74c4385a39e4ace192dc3de
+msgid ""
+"This page answers one question: in what order does a documentation change"
+" have to be made so the gates that judge it stay green? It does not claim"
+" a script enforces the order, or that following it makes a change correct"
+" rather than checkable."
+msgstr ""
+
+#: ../../source/development/sop.rst:9 8a8106e3ee544bd49a46efb4053a518c
+msgid "The order that works"
+msgstr ""
+
+#: ../../source/development/sop.rst:11 ce29003ad3b64bf5a57194c10639f8b8
+msgid ""
+"**Freeze the English text.** One H1, no unfilled placeholder, no date, no"
+" internal number. English is canonical; a translation is an event, not a "
+"parallel draft."
+msgstr ""
+
+#: ../../source/development/sop.rst:13 76e3c33bcb3d4cca82a7b851037fc0ba
+msgid ""
+"**If the page moves or is renamed, move everything with it.** The page, "
+"its catalog, the toctree entry and every cross-reference belong in one "
+"change. A toctree that still names the old path builds with a warning, "
+"and the translation gate looks the catalog up by its source path."
+msgstr ""
+
+#: ../../source/development/sop.rst:17 50c8006fad974741ad33a4d13b64d931
+msgid ""
+"**If code moved, re-point the citations.** A new file block shifts every "
+"line below it, so a ``path:line`` that was right yesterday may now point "
+"into another function. Run the citation gate before committing."
+msgstr ""
+
+#: ../../source/development/sop.rst:20 44922d5e2eff435da72db722be0c9b26
+msgid ""
+"**If an example changed, regenerate what it produces.** Transcript, CSV "
+"and figure are derived from the program; regenerate in that order, then "
+"re-pin."
+msgstr ""
+
+#: ../../source/development/sop.rst:22 ff9a4b1c66784a8498d97d8091e22fc6
+msgid ""
+"**If a pack, domain or claim changed, regenerate its mirror.** Both are "
+"generated, and a page that states the old count is drift."
+msgstr ""
+
+#: ../../source/development/sop.rst:24 ade0fccc58de4eb6989b3ce74261fc4b
+msgid ""
+"**Translate last.** Run the translation update, translate the new "
+"entries, clear every fuzzy marker you have actually translated, compile "
+"the catalogs, and commit the source text and the catalogs together."
+msgstr ""
+
+#: ../../source/development/sop.rst:27 dc8f384f4c344f12a87ed9fafa96e7b6
+msgid ""
+"**Run the document gates on the staged tree, then commit.** If the change"
+" is meant to be built, the push must carry the emoji the Docs job looks "
+"for."
+msgstr ""
+
+#: ../../source/development/sop.rst:31 b9419975e5dc4446873ac6a42bf06c9f
+msgid "What breaks after what"
+msgstr ""
+
+#: ../../source/development/sop.rst:37 4976a15be64a46a8917625ac96cdd323
+msgid "Change"
+msgstr ""
+
+#: ../../source/development/sop.rst:38 7ee625622a294f9bbe7535b7dd789201
+msgid "Regenerate or re-check"
+msgstr ""
+
+#: ../../source/development/sop.rst:39 f7ea650471a7427592b9457b7a6965fb
+msgid "Gate"
+msgstr ""
+
+#: ../../source/development/sop.rst:40 5198fda73ba5476dbfd6146156bb2f77
+msgid "a line moves in a cited file"
+msgstr ""
+
+#: ../../source/development/sop.rst:41 5bec85ed89fb4fc8822b02a8a87155c1
+msgid "every ``path:line`` that points into it"
+msgstr ""
+
+#: ../../source/development/sop.rst:42 c0dadf438aa842ec9f977935bc7f7fb6
+msgid "``citation_gate.py:4``"
+msgstr ""
+
+#: ../../source/development/sop.rst:43 51d1b43033994a1087a63e93ce099a18
+msgid "English text on a page changes"
+msgstr ""
+
+#: ../../source/development/sop.rst:44 d7dfc1f80f39439883b9579c65e405ed
+msgid "the catalog entry, its translation, the compiled catalog"
+msgstr ""
+
+#: ../../source/development/sop.rst:45 d56ba78353df4a55a82b801f1ef261c9
+msgid "``docsurface_gate.py:17``, ``docsurface_gate.py:550``"
+msgstr ""
+
+#: ../../source/development/sop.rst:46 70085228845e49508000f1a9c60389cb
+msgid "a section title changes"
+msgstr ""
+
+#: ../../source/development/sop.rst:47 6abecda715f246eb9471d7e77cdba6cb
+msgid "a new catalog entry for the title"
+msgstr ""
+
+#: ../../source/development/sop.rst:48 1cea07e597b94b91925f3a024180eb6a
+msgid "``docsurface_gate.py:86``"
+msgstr ""
+
+#: ../../source/development/sop.rst:49 f023835a8eff440f9a6c06b480422414
+msgid "a page moves"
+msgstr ""
+
+#: ../../source/development/sop.rst:50 deb362c1ab8545609347be3fbb105a4e
+msgid "the catalog path and every reference to the old path"
+msgstr ""
+
+#: ../../source/development/sop.rst:51 956bde679cf8433a840ae8845afdf84f
+msgid "``docsurface_gate.py:566``"
+msgstr ""
+
+#: ../../source/development/sop.rst:52 5ead72de57ab4cd0a1bb3acd39df7124
+msgid "a pack manifest changes"
+msgstr ""
+
+#: ../../source/development/sop.rst:53 baefb3b904404c9fbf77e9b8d56f46f4
+msgid "the compliance mirror and its provenance"
+msgstr ""
+
+#: ../../source/development/sop.rst:54 ac702dc48ae441c6bfa766fc6e9ac04a
+msgid "``docsurface_gate.py:11``"
+msgstr ""
+
+#: ../../source/development/sop.rst:55 d5fd202e505e4c949bb146f2c37c98dd
+msgid "an example program changes"
+msgstr ""
+
+#: ../../source/development/sop.rst:56 c6dce08624bb4fd399ff456335e6ae2c
+msgid "its transcript, its CSV, its figure, the figure pins"
+msgstr ""
+
+#: ../../source/development/sop.rst:57 10ca401511464bf08be51c3080f04dc3
+msgid "``docsexamples_gate.py:51``, ``docsexamples_gate.py:43``"
+msgstr ""
+
+#: ../../source/development/sop.rst:58 4efe0931fc2e40c79341c46af50cd2b0
+msgid "an include is added to a page"
+msgstr ""
+
+#: ../../source/development/sop.rst:59 8a9ee53bfd144c6d8200bc5f62b86ca9
+msgid "a tracked file with language, line numbers and a caption"
+msgstr ""
+
+#: ../../source/development/sop.rst:60 1a199757e77442cfa9d6e5242be72b60
+msgid "``docsexamples_gate.py:35``"
+msgstr ""
+
+#: ../../source/development/sop.rst:61 25d5568b7d9448eda4c7e99a167898d7
+msgid "a template-owned file changes"
+msgstr ""
+
+#: ../../source/development/sop.rst:62 bf10c831512d41f08e6ff610d4daf4cd
+msgid "a declared fork with a patch and an exit condition"
+msgstr ""
+
+#: ../../source/development/sop.rst:63 a66268a65f274774b06471700a6498ab
+msgid "``scaffold_gate.py:9``"
+msgstr ""
+
+#: ../../source/development/sop.rst:66 7e5ddf0bea77485f9d93738ceb3969cc
+msgid "The translation event"
+msgstr ""
+
+#: ../../source/development/sop.rst:68 bf98318c4a604dc28287f465c4a6e688
+msgid ""
+"The documentation build runs ``make gettext`` and ``sphinx-intl update`` "
+"and then renders HTML (``docs/build.py:538``, ``docs/build.py:548``). It "
+"never compiles a catalog: there is no ``msgfmt`` or equivalent in that "
+"file. The tracked helper that compiles one is "
+"``.github/project/docs/po2mo.py`` (``po2mo.py:2``), and it has to be run "
+"by hand for every catalog that changed."
+msgstr ""
+
+#: ../../source/development/sop.rst:78 b6ff200f71d24cd4860f8eadb8f1bc38
+msgid ""
+"Two rules make this sharper than it looks. The update marks a changed "
+"entry fuzzy; the gate refuses a fuzzy entry outside the header "
+"(``docsurface_gate.py:17``), and the compiler skips fuzzy entries, so an "
+"untranslated fuzzy entry silently keeps the English sentence. A catalog "
+"with no translated entry at all is a failure, not a placeholder "
+"(``docsurface_gate.py:46``)."
+msgstr ""
+
+#: ../../source/development/sop.rst:85 47b25da6d0674262895a8ec0146198d5
+msgid "What the contributor guide does not say"
+msgstr ""
+
+#: ../../source/development/sop.rst:87 0d021b45584e47969b28c07273bfcdf0
+msgid ""
+"The local loop ``.github/CONTRIBUTING.md`` documents is C and C++ work: "
+"format, tidy, MegaLinter, one build. That linter is scoped to C and C++, "
+"44 files and none of the gate scripts (``python_gate.py:7``). The "
+"installed hook is narrower still — formatting, the include guard, a "
+"scaffold check and the commit message — and no document gate is a hook. A"
+" contributor can follow the guide, see green, and never run a document "
+"gate."
+msgstr ""
+
+#: ../../source/development/sop.rst:93 d92ce370d1a14bd2adc53343fb2d03f9
+msgid ""
+"``README.md`` repeats the mismatch: it says three platforms build and run"
+" CI legs, while the matrix has three build legs (``ci-build-"
+"test.yml:29``) and two test legs (``full-test-automation.yml:39``), and "
+"the build leg switches the suite off (``ci-build-test.yml:77``). A green "
+"Windows build is a compile result."
+msgstr ""
+
+#: ../../source/development/sop.rst:98 889f3011bec54de3a0773659479b9ba7
+msgid ""
+"The Docs job is the sharper case. It starts only when the controller sees"
+" the documentation emoji (``metadata-controller.yml:214``), and the "
+"orchestrator gates the job on that output (``ci-orchestrator.yml:331``). "
+"The scope declaration calls this starvation (``scope_gate.py:16``): a "
+"change that breaks the build can land on a push without the emoji and "
+"stay green until somebody pushes one."
+msgstr ""
+
+#: ../../source/development/sop.rst:105 7c2224ec51fe48838bcd5939cc21860f
+msgid "What this page does not claim"
+msgstr ""
+
+#: ../../source/development/sop.rst:107 173bbdb971d94061a5d136206a810fdd
+msgid ""
+"This page does not claim that the order above is enforced anywhere, that "
+"a local run reproduces the CI image, or that a translated page is "
+"complete because it builds."
+msgstr ""
+

@@ -1,0 +1,360 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:59+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/framework/conventions.rst:2 2918453f05e84f8d8d3985dce032edd9
+msgid "Conventions: names, error codes, and what is enforced"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:4 cb66676bc1064bd68a5e6b2f4556a86c
+msgid ""
+"This page answers what this library expects of a name and an error code, "
+"and which of those expectations a check actually holds. It does not "
+"answer what a role means — that is :doc:`../guides/thresholds-and-"
+"safety`."
+msgstr ""
+
+#: ../../source/framework/conventions.rst:9 d1b5a2f3ed0745a488935ed6ee0c312c
+msgid "Align first, then compare"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:11 f471f9cc4a3841c183f0a044047f2ae7
+msgid ""
+"Nothing in this library can be compared against an outside implementation"
+" until the two agree on names, on the direction of \"no answer\", and on "
+"units. A comparison run before that measure the conventions, not the "
+"behaviour; the units half of the problem is on :doc:`symbols`."
+msgstr ""
+
+#: ../../source/framework/conventions.rst:16 5c660121fb6142feaa934b7a6e50b809
+msgid ""
+"The conventions below are not a preference: they are what the tree "
+"already does. The code is the specification, and where a header and this "
+"page disagree, the header is correct and the page is the defect."
+msgstr ""
+
+#: ../../source/framework/conventions.rst:21 0ac394d35f07483ea5a3f2012ee80045
+msgid "Names this library fixes"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:27 217230600a554625becb66f451f710d1
+msgid "Item"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:28 eb80cb52b61740a184f2c0001e927048
+msgid "Convention"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:29
+#: ../../source/framework/conventions.rst:84 2182256ceb2a4d9a899cfc1cb9026ddd
+#: 8ef6e3d6c97845ea94a6ebe32b98083f
+msgid "Enforced by"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:30 65a0994d9f0f49889d3d679a6fb33a8c
+msgid "type names"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:31 b6ce1bafe8424004b2a5eb66191a7e49
+msgid ""
+"UpperCamel, and the name states the role rather than the storage: "
+"``ThresholdDecl``, ``PackManifest``, ``FieldSpec`` (``manifest.hpp:34``, "
+"``manifest.hpp:66``, ``vocabulary.hpp:29``)"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:34 17b10798c9f9480abf22688bfd3ea5a3
+msgid "none -- ``.github/misc/.clang-tidy`` enables no identifier check"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:35 4bd3921956344ef4aeb1dd229607348d
+msgid "functions and free calls"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:36 3e820277fee94be6b44c19135961eca4
+msgid ""
+"lower_snake: ``guard_learnable`` (``thresholds.hpp:28``), "
+"``apply_feedback`` (``update.hpp:132``)"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:38
+#: ../../source/framework/conventions.rst:42
+#: ../../source/framework/conventions.rst:46
+#: ../../source/framework/conventions.rst:50 0bbbdbfaa8c94f19b46c7b64eb071d5c
+#: 1146d6d2e87f491ab9120769a419f053 24f4110bf28347fcbd4a3ebe67e26817
+#: 67dc918d670143ffb04a2337ed1c3b7c
+msgid "none -- same reason"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:39 30d66d79acd2484a94a76d9b1c43ef75
+msgid "constants"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:40 45dc7b70246c4446ab5c71b204067529
+msgid ""
+"``k`` then UpperCamel: ``kMaxObservationFields`` "
+"(``observation.hpp:30``), ``kDryWeightLimitG``"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:43 2c0c5c32f1324eda91ebbefd0b01717c
+msgid "data members"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:44 fe186d3bbcef4513a370a9504b614981
+msgid ""
+"lower_snake; a private member adds a trailing underscore: ``buffer_`` "
+"(``rule.hpp:106``)"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:47 9456931a76934deb8c081ce15b3da39e
+msgid "macros"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:48 e2c103363b8546398819428810362f42
+msgid ""
+"``XPERT_`` then upper snake: ``XPERT_ABI_VERSION``, ``XPERT_ERR_ROLE`` "
+"(``xpert_types.h:26``)"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:51 0e9ce807a98d4536870c9f49f893c25e
+msgid "exported C functions"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:52 1dd35c58b24c4300890cff10a6e95a59
+msgid ""
+"``xpert_`` then the family: ``xpert_rule_decide`` for the rule side, "
+"``xpert_bayes_adapt`` for the Bayesian side (``bridge.cpp:387``, "
+"``bridge.cpp:315``)"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:55 02b5678ff23b4af8bef87f99f130f878
+msgid "none -- the prefix is a convention, not a rule"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:56 3dc7c1c3c3c04521aec6f9865707c11b
+msgid "internal helpers"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:57 e76b4d29a6074dcaaf6ec190d9f1ed8a
+msgid ""
+"the prefix is dropped inside the anonymous namespace: ``rule_decide`` "
+"beside the exported ``xpert_rule_decide`` (``bridge.cpp:101``)"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:59 b81f1144a41f49c7a6da0cb96808ca49
+msgid "none -- and this is the row where dropping it is correct"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:60 3be4460252f24251ad4c7b3ccef65f6b
+msgid "header guard"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:61 86e4904dd3e4489db04d650bdecd9c57
+msgid "``#pragma once``, never a named guard macro (``rule.hpp:1``)"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:62 8599b525471c49dda688164cc2dabd16
+msgid "none -- every public header follows it and nothing checks the next one"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:63 1e33d7e54c974bf2b3e4d492b472cb90
+msgid "file suffix"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:64 ce0b95ff953e4c6fb54995264e8575a5
+msgid "``.h`` and ``.c`` for C, ``.hpp`` and ``.cpp`` for C++"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:65 935c18a855f34c25942df722bbce0477
+msgid ""
+"the build's file patterns, which is why a file with another suffix is "
+"silently not built"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:68 6acbd9b624c64195ab594ab8559bd987
+msgid ""
+"The last row has a mechanical consequence rather than a stylistic one: a "
+"header with the wrong suffix is not compiled, not reported, and not in "
+"the package. ``CMakeLists.txt`` holds the four patterns and sits outside "
+"the citation gate's file set (``citation_gate.py:71``)."
+msgstr ""
+
+#: ../../source/framework/conventions.rst:74 eb05375d02914c5e9ab375533da91c28
+msgid "The error-code family"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:76 3f64ac4242d9413b85f85ab35855cecf
+msgid "One enum, five families, and the family is the decade."
+msgstr ""
+
+#: ../../source/framework/conventions.rst:82 f4b6a0eb9abc4289969e49249900f8b9
+msgid "Family"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:83 0f7727ba1dc841d8bcc222c96696d0ed
+msgid "Values and what they mean"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:85 046363d6ebcb40e3b3989a9b006cd186
+msgid "general"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:86 a4e7dccfc31a4d758e2d211d80c1e23e
+msgid ""
+"0 OK, 1 null argument, 2 out of range, 3 wrong state "
+"(``xpert_types.h:32``)"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:88 20158fa753b544b08dddcc30f75f4b6a
+msgid ""
+"the indexed rule entry checks its pointers and returns 1 before "
+"dispatching (``bridge.cpp:389``)"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:90 7d985aaa4a474bebbd868b9111ab13e2
+msgid "model"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:91 acccb198211c4361bc9a2d2cd8464d4b
+msgid "10 schema, 11 version, 12 shape (``xpert_types.h:38``)"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:92 16e42de115714841b1eb994f7e0c345e
+msgid "the loader, through its out-parameter (``bridge.cpp:250``)"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:93 95faf49779dc4523aebc97cf7871cfb7
+msgid "state"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:94 6f3780336379429fa5cbb72becfce188
+msgid "20 version, 21 corrupt (``xpert_types.h:43``)"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:95 02d3d267b9a549a08fcc285432bc145c
+msgid "inference, when a stored distribution will not form (``infer.hpp:127``)"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:97 81321553b9934a96863a79a5d968a0b6
+msgid "feedback"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:98 0b2eb037fd8247df8e12514bd3c4be22
+msgid "30 inconsistent, 31 out of range (``xpert_types.h:47``)"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:99 1141aa334ad54f198e3c83aa1c32d3c7
+msgid "the adapt edge, on text it cannot parse (``bridge.cpp:321``)"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:100 e34bcbd616674a238d4f3a6c3f479b6b
+msgid "role"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:101 6c63b43f90f54862805e184a021b6af6
+msgid "40, a frozen role reached the updatable channel (``xpert_types.h:51``)"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:103 4283506ae8924cd582ae23e20e5596d5
+msgid ""
+"``guard_learnable`` produces it, and nothing in the library calls it "
+"(``thresholds.hpp:9``)"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:106 582fad1ac12b417a98ce2ec98bb515ce
+msgid ""
+"Each code has exactly one message, and an unrecognised number gets a "
+"fallback string instead of silence (``version.c:45``). That much is "
+"mechanical."
+msgstr ""
+
+#: ../../source/framework/conventions.rst:109 b69ccc7536af45b48323018eee284371
+msgid ""
+"The numbering is not. Three of the twelve values are produced by nothing "
+"in the library — the state code, the model-version code and the state-"
+"version code — so a branch on one of them can never fire "
+"(``error.hpp:13``). Of the twelve, exactly one value is pinned by a test;"
+" the others can be renumbered with every check green "
+"(``xpert_types.h:13``). Two consequences follow for a consumer: branch on"
+" the enumerator, never on the number, and do not treat a missing code as "
+"evidence that the condition cannot occur."
+msgstr ""
+
+#: ../../source/framework/conventions.rst:117 e3faafb7e5a24bc3b5bff391090fab0f
+msgid ""
+"The width is also not yours to assume. It is chosen by the compiler — "
+"four bytes by default, one under short enums — and a loader writes "
+"through a caller-owned pointer to it, so a caller built the other way "
+"hands over an object the library will overrun (``xpert_types.h:9``)."
+msgstr ""
+
+#: ../../source/framework/conventions.rst:123 4a53bc28d47740a6a39e20e663db20d1
+msgid "Comparing against an external reference"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:125 b581952715ee4a8d97abc184091d3260
+msgid "Three alignments turn a comparison into a measurement."
+msgstr ""
+
+#: ../../source/framework/conventions.rst:127 c8ddb278809b4ce1b2d1668387429a54
+msgid ""
+"**The error table.** A vendor's code set is usually flat and theirs; ours"
+" is five decades. Map each external condition to a family first, and "
+"record the ones that have none: a condition this library cannot express "
+"is a finding, not a gap to smooth over."
+msgstr ""
+
+#: ../../source/framework/conventions.rst:132 4ec63a18620e446ab3a3aefb11e23e4a
+msgid ""
+"**The direction of \"no answer\".** Our rule path refuses rather than "
+"truncates (``rule.hpp:88``), and our C++ result distinguishes \"no "
+"value\" with a separate flag (``types.hpp:281``) while our C surface "
+"encodes it in the value (``washing_api.h:54``). A reference that returns "
+"a default in either position will disagree with us on every missing "
+"input, and the disagreement is about the encoding, not the decision."
+msgstr ""
+
+#: ../../source/framework/conventions.rst:139 981aaf7c00dd462bbd82cb82806767bc
+msgid ""
+"**The units.** Two numbers in different frames compare the frames; "
+":doc:`symbols` is where each is written down."
+msgstr ""
+
+#: ../../source/framework/conventions.rst:143 ec6b33de48a5486b9c8b962021787d94
+msgid "What this page does not claim"
+msgstr ""
+
+#: ../../source/framework/conventions.rst:145 a49681a579404f5684544b7a64932797
+msgid ""
+"One claim id covers part of this page: ``bounded-containers-refuse``, for"
+" the refusal rule cited above. No claim in the ledger covers naming, the "
+"decade layout, the width of the error type, or the ``xpert_`` / "
+"``xpert_bayes_`` prefix split — those are read from the headers."
+msgstr ""
+
+#: ../../source/framework/conventions.rst:150 9eddbdc45ece44da89b4f501c28e3f13
+msgid ""
+"This page does not claim to be a coding standard. It records what the "
+"tree already does and names the check that holds each row; where the last"
+" column says ``none``, a new file can break the row and nothing turns "
+"red. A ``none`` row is an absence, and no citation can prove an absence —"
+" which is why those cells name the check that would have to exist instead"
+" of pointing at a line."
+msgstr ""
+

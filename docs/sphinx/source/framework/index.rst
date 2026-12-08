@@ -12,6 +12,9 @@ if you are integrating a domain.
    Core concepts <core-abstractions>
    Rule and Bayesian engines <engines>
    Domain vocabulary <vocabulary>
+   Symbols and units <symbols>
+   Conventions and error codes <conventions>
+   Cost model <cost-model>
    API and errors <api-surfaces>
    Methodology <methodology>
    MCU and SoC status <mcu-soc>

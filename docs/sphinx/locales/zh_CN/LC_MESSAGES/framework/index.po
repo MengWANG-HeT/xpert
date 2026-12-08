@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 13:54+0800\n"
+"POT-Creation-Date: 2026-12-08 18:59+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -36,6 +36,18 @@ msgid "Domain vocabulary"
 msgstr "领域词表"
 
 #: ../../source/framework/index.rst:8
+msgid "Symbols and units"
+msgstr ""
+
+#: ../../source/framework/index.rst:8
+msgid "Conventions and error codes"
+msgstr ""
+
+#: ../../source/framework/index.rst:8
+msgid "Cost model"
+msgstr ""
+
+#: ../../source/framework/index.rst:8
 msgid "API and errors"
 msgstr "API 与错误处理"
 
@@ -51,11 +63,11 @@ msgstr "MCU 与 SoC 状态"
 msgid "Glossary"
 msgstr "术语表"
 
-#: ../../source/framework/index.rst:2 34853613d61440bb94a7812a09e61c66
+#: ../../source/framework/index.rst:2 f4824648e43a420d9806118783a9e917
 msgid "Concepts and architecture"
 msgstr "概念与架构"
 
-#: ../../source/framework/index.rst:4 1850bffd9ab34a5c87778746e5127404
+#: ../../source/framework/index.rst:4 bdba5c24e9e94c3cb81b7f78e129127e
 msgid ""
 "The following pages explain the contracts used by xpert. Start with the "
 "fidelity labels if you are evaluating an example, or with the core data "

@@ -1,0 +1,366 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:59+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/architecture.rst:2 6eca2abd3e8b4a71995716e1fe15cec6
+msgid "Architecture: observation, decision, feedback"
+msgstr ""
+
+#: ../../source/architecture.rst:4 7aed62c4e09e40a5a6fc703d04ed5829
+msgid ""
+"This page answers where each stage of the loop lands in code, and which "
+"surface can reach it. It does not answer what a pack must declare — that "
+"is :doc:`reference/pack` — and it does not restate the headers or the "
+"error families, which belong to :doc:`../framework/api-surfaces`."
+msgstr ""
+
+#: ../../source/architecture.rst:10 8a4c49a94f6d4e549ca70c12dbe1e905
+msgid "The loop in one table"
+msgstr ""
+
+#: ../../source/architecture.rst:16 85255f5fbc73469cbfd0d17c0f092b81
+msgid "Stage"
+msgstr ""
+
+#: ../../source/architecture.rst:17 aba7bba1693e400b910ab99eae109b1a
+msgid "What moves"
+msgstr ""
+
+#: ../../source/architecture.rst:18 7b9c078d65e94f6eae930fa19e296563
+msgid "The call that carries it"
+msgstr ""
+
+#: ../../source/architecture.rst:19 5c7c7a2e10cd4729a12c9a936fb51afe
+msgid "Defined at"
+msgstr ""
+
+#: ../../source/architecture.rst:20 a4265cc36dd047dbaf68fce132f50485
+msgid "Observe"
+msgstr ""
+
+#: ../../source/architecture.rst:21 8dc955347fa243d5bef9fc468b49d2dc
+msgid ""
+"the host supplies named fields with a modally attached value; the "
+"container refuses a new name past its capacity"
+msgstr ""
+
+#: ../../source/architecture.rst:23 417d81cce0ae4fa695c1c8846b15b094
+msgid "``Observation::set``"
+msgstr ""
+
+#: ../../source/architecture.rst:24 3c9891365d93458189c01e499f913c3f
+msgid "``observation.hpp:54``"
+msgstr ""
+
+#: ../../source/architecture.rst:25 05d119b50700416b97cf778d35aa0698
+msgid "Parse"
+msgstr ""
+
+#: ../../source/architecture.rst:26 742aefa2181149489defcf515dbaf1be
+msgid ""
+"the rule path turns an observation into the domain's own request; a "
+"refusal is returned, never repaired"
+msgstr ""
+
+#: ../../source/architecture.rst:28 6452f10b2bc94497a89e97c5353a7309
+msgid "``RulePack::parse``"
+msgstr ""
+
+#: ../../source/architecture.rst:29 29b1ca269cfa4f42800c31c434b8023a
+msgid "``rule.hpp:73``"
+msgstr ""
+
+#: ../../source/architecture.rst:30 ../../source/architecture.rst:35
+#: 4b64765ffd504d7dbf66b119b0372e3e bb0d16dea2584abdb26d052083795c71
+msgid "Decide"
+msgstr ""
+
+#: ../../source/architecture.rst:31 7e939cc5b87a457fbdf6af5400e99257
+msgid ""
+"the rule path writes a partial assignment over the output vocabulary, "
+"into the engine's own buffer"
+msgstr ""
+
+#: ../../source/architecture.rst:33 459e01382b7740a891942e61d3adfc12
+msgid "``RulePack::write_decision``"
+msgstr ""
+
+#: ../../source/architecture.rst:34 1ce03c2119c24ac1bf8bd0b412ca3464
+msgid "``rule.hpp:78``"
+msgstr ""
+
+#: ../../source/architecture.rst:36 8b797ba21cc14382acc22dc30e55fbd7
+msgid ""
+"the Bayesian path produces one distribution per target, in the model's "
+"declared order, and takes each mode"
+msgstr ""
+
+#: ../../source/architecture.rst:38 906981641770422a8cb6c7ee1ca24653
+msgid "``bayes::infer``"
+msgstr ""
+
+#: ../../source/architecture.rst:39 b5d6f2cede13468fa107f96caa9bf9d8
+msgid "``infer.hpp:1025``"
+msgstr ""
+
+#: ../../source/architecture.rst:40 513d8b65fb8f49c78a852430d776d03a
+msgid "Act"
+msgstr ""
+
+#: ../../source/architecture.rst:41 8f5d664f78344217aea93f80f886fe4a
+msgid ""
+"the caller reads the fields, or one label string through the C ABI, and "
+"decides what to do; nothing here acts"
+msgstr ""
+
+#: ../../source/architecture.rst:43 c6008a2e5b5d41409b4134f9da239ec3
+msgid "``Decision``; ``xpert_rule_decide``"
+msgstr ""
+
+#: ../../source/architecture.rst:44 0d6c14b013be427ea588a4cbf975c0fd
+msgid "``decision.hpp:83``, ``bridge.cpp:387``"
+msgstr ""
+
+#: ../../source/architecture.rst:45 c7f823797a334f8baf217df4f87e8ecb
+msgid "Feedback"
+msgstr ""
+
+#: ../../source/architecture.rst:46 0ce78471333341f4be41ea2c2fe83493
+msgid ""
+"what happened goes back as evidence and edits the model in place; the "
+"next decide sees it"
+msgstr ""
+
+#: ../../source/architecture.rst:48 96761c4ece9f4289b32bcf7232be24ee
+msgid "``bayes::apply_feedback``"
+msgstr ""
+
+#: ../../source/architecture.rst:49 5ab123dfde8e4bffae44177e2dbf2c4f
+msgid "``update.hpp:132``"
+msgstr ""
+
+#: ../../source/architecture.rst:51 f75543479a054c02a22e4eb4c7fd426e
+msgid ""
+"The last row is the edge back to the fourth: feedback changes the model "
+"that the next inference reads, and that is the whole of the closure. On "
+"the rule path the edge does not exist — ``adapt`` is an empty body, so "
+"feedback handed to that engine is discarded while the class still "
+"satisfies the interface (``rule.hpp:94``, and the header says so at "
+"``rule.hpp:9``)."
+msgstr ""
+
+#: ../../source/architecture.rst:57 3bba29691dd74e99975c0b54e8ce2509
+msgid ""
+"There is no diagram on this page: every cell above is a pointer the "
+"citation gate re-checks on every run, and a drawing of the same six boxes"
+" would be a second copy of the table that nothing re-checks."
+msgstr ""
+
+#: ../../source/architecture.rst:62 33f1524f04ae404b91ee9284bc79ccd2
+msgid "Three surfaces into the same loop"
+msgstr ""
+
+#: ../../source/architecture.rst:68 9d1c7ad172874e8b954dfa8a89bf50b0
+msgid "Surface"
+msgstr ""
+
+#: ../../source/architecture.rst:69 b561831a3d9243018991de5974eff6bf
+msgid "Reaches"
+msgstr ""
+
+#: ../../source/architecture.rst:70 3802c29a80fd4538aa3bb73210a112dd
+msgid "Does not reach"
+msgstr ""
+
+#: ../../source/architecture.rst:71 38053b02337941d29a6b03802b81c430
+msgid "C++ templates"
+msgstr ""
+
+#: ../../source/architecture.rst:72 2b662aebfa104285b05069305950bd32
+msgid ""
+"every stage on one rule pack: decide, the no-op adapt, state out and in, "
+"manifest (``rule.hpp:72``, ``rule.hpp:97``, ``rule.hpp:103``)"
+msgstr ""
+
+#: ../../source/architecture.rst:74 9a2915c4dfbe43e1816744d81c9e5159
+msgid ""
+"the Bayesian model through this class; inference is a free function "
+"(``infer.hpp:1025``)"
+msgstr ""
+
+#: ../../source/architecture.rst:76 7618fa657d1e42d2b1e6f8243d7f77ba
+msgid "C ABI"
+msgstr ""
+
+#: ../../source/architecture.rst:77 e6c0d3fb11a0467aa1889b881f5a28af
+msgid ""
+"decide by index for any pack that declares a shape (``bridge.cpp:387``); "
+"one domain entry for the washing machine (``bridge.cpp:201``); infer, "
+"adapt and state on a loaded handle (``bridge.cpp:272``, "
+"``bridge.cpp:315``, ``bridge.cpp:330``, ``bridge.cpp:343``); the manifest"
+" (``bridge.cpp:358``)"
+msgstr ""
+
+#: ../../source/architecture.rst:82 5832aaad20cb4335876918447be2fcbc
+msgid ""
+"the typed ``Feedback`` channel: the C edge takes text and parses it "
+"(``bridge.cpp:315``)"
+msgstr ""
+
+#: ../../source/architecture.rst:84 17ee6c01816e4239a904e52e0e722d24
+msgid "Python"
+msgstr ""
+
+#: ../../source/architecture.rst:85 c505b709a85440f59d359f10433edc75
+msgid ""
+"what the C ABI reaches; the indexed entry exists so that callers other "
+"than C++ can decide packs other than the flagship (``xpert_api.h:66``)"
+msgstr ""
+
+#: ../../source/architecture.rst:87 ee8bca292ebb45afb857189179fa12a6
+msgid "anything the C ABI cannot reach"
+msgstr ""
+
+#: ../../source/architecture.rst:89 824d9a6de54b4e059ada2891e2b8fd79
+msgid ""
+"The three surfaces are not three implementations. The C ABI's entry "
+"points dispatch into the same templates and free functions a C++ caller "
+"uses (``bridge.cpp:387``, ``bridge.cpp:272``), which is why the codes and"
+" the shapes are the same on all three and the only differences are the "
+"ones in the table."
+msgstr ""
+
+#: ../../source/architecture.rst:95 c9679d5b779842168613399ff197da65
+msgid "The rule path"
+msgstr ""
+
+#: ../../source/architecture.rst:97 c9f70afecbd143fe943803679a22c105
+msgid ""
+"The rule engine is one template over a pack, and its decide is three "
+"calls (``rule.hpp:72``). Three things about the result are worth knowing "
+"before you build on it."
+msgstr ""
+
+#: ../../source/architecture.rst:101 4ef8aac2d45d4aceb4ded460d147f27e
+msgid ""
+"The decision borrows the engine's own buffer, so a second ``decide`` on "
+"the same engine overwrites the fields the earlier decision still refers "
+"to (``rule.hpp:11``). Copy what you need to keep."
+msgstr ""
+
+#: ../../source/architecture.rst:105 6f9caf29a6f741868484ad7738108355
+msgid ""
+"An overflow is refused rather than trimmed: a pack that reports more "
+"fields than the buffer holds gets ``XPERT_ERR_RANGE`` instead of a short "
+"answer that looks complete (``rule.hpp:88``)."
+msgstr ""
+
+#: ../../source/architecture.rst:109 5ad32df9bd554085b58148c26763b3fa
+msgid ""
+"State is nominal on this path. ``export_state`` reports schema version 1 "
+"with an empty byte range, and ``import_state`` ignores what it is given "
+"(``rule.hpp:97``, ``rule.hpp:100``)."
+msgstr ""
+
+#: ../../source/architecture.rst:114 a9a97460b3f34e0d8f7590579d1289b3
+msgid "The Bayesian path"
+msgstr ""
+
+#: ../../source/architecture.rst:116 565e5122bee042548bfef1c05305e0c1
+msgid ""
+"Inference validates the request once, then walks the model's declared "
+"target order and asks for one conditional distribution per target "
+"(``infer.hpp:1026``, ``infer.hpp:1032``). An empty cell falls back to the"
+" stored missing-observation prior (``infer.hpp:115``); a target whose "
+"distribution cannot be formed becomes null in the output instead of "
+"failing the whole call (``infer.hpp:1047``), which is the shape of an "
+"abstention on this path."
+msgstr ""
+
+#: ../../source/architecture.rst:123 fead72aa938546cd9261822d82e47ed9
+msgid ""
+"Of these six stages, the feedback edge is the only one that writes to the"
+" model. ``apply_feedback`` edits it as it iterates and has no rollback, "
+"so a call that returns an error can still have changed the earlier "
+"attributes (``update.hpp:11``). A model is loaded once and rewritten in "
+"place; nothing copies it before editing (``model.hpp:13``)."
+msgstr ""
+
+#: ../../source/architecture.rst:130 16517c7e932d4bfaa2a43b0c0be29c21
+msgid "What the loop does not do"
+msgstr ""
+
+#: ../../source/architecture.rst:132 85c332c531394ca89f85957e31de4dfe
+msgid ""
+"It does not act. The library returns a recommendation, and the control "
+"layer outside it decides whether the appliance moves."
+msgstr ""
+
+#: ../../source/architecture.rst:134 dbb8107e8d9241389df497eba3764f83
+msgid ""
+"It does not enforce a safety limit. A role is a type plus a manifest "
+"string, and the manifest's copy is not read by any check "
+"(``thresholds.hpp:25``, ``manifest.hpp:9``)."
+msgstr ""
+
+#: ../../source/architecture.rst:137 ce2eada5fcfa47a4a97a4924e9279819
+msgid ""
+"It does not make the rule path learn. The edge is a no-op there "
+"(``rule.hpp:94``)."
+msgstr ""
+
+#: ../../source/architecture.rst:139 a424330d8c7540d2a79b143b6525d500
+msgid ""
+"It does not make feedback transactional, and it does not give a decision "
+"a lifetime longer than the next call (``update.hpp:11``, "
+"``rule.hpp:11``)."
+msgstr ""
+
+#: ../../source/architecture.rst:141 af131cc3c4ec48aca40adbb4ebe1d3c4
+msgid ""
+"It does not run itself. The one component that looks like timing only "
+"returns a duration; nothing is delayed unless the caller waits "
+"(``pacing.hpp:9``), and when to observe, decide and feed back is the "
+"host's policy."
+msgstr ""
+
+#: ../../source/architecture.rst:146 aef6a596d6304e3e95ef9d490e231912
+msgid "What this page does not claim"
+msgstr ""
+
+#: ../../source/architecture.rst:148 a3cde2a8d8c4493f815772082d2751f6
+msgid ""
+"Two claim ids cover part of this page. ``interface-split-is-declared`` "
+"covers the split: the rule engine implements the interface on its pack's "
+"behalf and the Bayesian side does not implement it at all. ``f2-rule-"
+"decidable-from-c`` covers the indexed C entry: a delivered rule pack can "
+"be decided from C without a wrapper per domain. No claim in the ledger "
+"covers the composition of the loop, the borrow in ``rule.hpp``, the null "
+"abstention, or the absence of rollback — those are read from the headers."
+msgstr ""
+
+#: ../../source/architecture.rst:156 603f19ba93744deca6e059ed084ad694
+msgid ""
+"This page does not claim that the loop runs by itself, that the rule "
+"engine learns from feedback, or that any stage enforces a safety limit. "
+"It claims only which call carries each stage, and where that call is "
+"defined."
+msgstr ""
+
