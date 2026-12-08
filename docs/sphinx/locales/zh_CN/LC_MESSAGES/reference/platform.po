@@ -1,0 +1,329 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 15:16+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/reference/platform.rst:2 dc3fede4ca67414eb5a9b36bea00a017
+msgid "Platform primitives"
+msgstr "平台原语"
+
+#: ../../source/reference/platform.rst:4 977d2e510be242f1927a2953faf21a76
+msgid ""
+"The clock and the sleep are what a port supplies; the pacing shaper "
+"beside them is a library-side utility the presentation layer uses, off by"
+" default. The library never reaches the platform directly."
+msgstr "端口提供的是时钟与睡眠；紧挨着它们的节流整形器是库侧工具，由表现层调用，默认关闭。库从不直接触碰平台。"
+
+#: ../../source/reference/platform.rst:9 e4f153bef027408ebf43812c15e2973c
+msgid "This group serves"
+msgstr "本组服务于什么"
+
+#: ../../source/reference/platform.rst:11 3f30621cc5ce49f2a436f73887f316f5
+msgid ""
+"Read this page when you are porting the library to a host or a board. The"
+" clock and the sleep are supplied by the port, not by the decision "
+"engines; the pacing object is defined entirely in the header and is "
+"called only from the presentation layer. A decision never waits and never"
+" reads the clock."
+msgstr ""
+"当你把库移植到主机或板卡上时读这一页。时钟与睡眠由端口提供，而不是由决策引擎提供；节流对象完全定义在头文件里，只有表现层调用它。"
+"决策从不等待，也不读时钟。"
+
+#: ../../source/reference/platform.rst:17 1138c48ff87d4abda754f114982b6a1a
+msgid "Entry points"
+msgstr "入口"
+
+#: ../../source/reference/platform.rst:23 224e65c813384c4b8d9f347e8d08fa29
+msgid "Entry"
+msgstr "入口"
+
+#: ../../source/reference/platform.rst:24 e660c81ce16e42ebaff9d42ce03881c3
+msgid "Input"
+msgstr "输入"
+
+#: ../../source/reference/platform.rst:25 19faeaf23336460283d96a2116256f98
+msgid "Returns"
+msgstr "返回"
+
+#: ../../source/reference/platform.rst:26 96b3026a20144711b415ce7977ff7bc9
+msgid "Failure"
+msgstr "失败情形"
+
+#: ../../source/reference/platform.rst:27 6be54e8771cc449ca4db1c1168cc818d
+msgid "``now_ms``"
+msgstr "``now_ms``"
+
+#: ../../source/reference/platform.rst:28
+#: ../../source/reference/platform.rst:33
+#: ../../source/reference/platform.rst:36
+#: ../../source/reference/platform.rst:37
+#: ../../source/reference/platform.rst:40
+#: ../../source/reference/platform.rst:41
+#: ../../source/reference/platform.rst:44
+#: ../../source/reference/platform.rst:49 0c4caf2755d74284966ef12e2c30ae99
+#: 2f53c346f6634171a4b92dc57f69daaa 3ac64f1911394f1f8a520f20627e4a8e
+#: 7cf579bc93ce44b4b1d25718cfa68c57 a6dff82448a04b42b2309b8673167511
+#: c166468a51644d528296c67776cf56e4 c691b1fb00ea46cfab2726a610831d7a
+#: d9bfc7a03c804664b24f7b29ca235518
+msgid "nothing"
+msgstr "无"
+
+#: ../../source/reference/platform.rst:29 d896331b63af40278e020af21bbb7ad7
+msgid "the monotonic count, as ``std::uint64_t``"
+msgstr "单调计数值，类型 ``std::uint64_t``"
+
+#: ../../source/reference/platform.rst:30 d76ae05b2b5f4d09a90d3beb08ad9ade
+msgid ""
+"no error channel; it returns a number, and a port that cannot read a "
+"clock is a build-time matter"
+msgstr "无错误通道；它返回一个数，而读不到时钟的端口属于构建期问题"
+
+#: ../../source/reference/platform.rst:31 c886363fb7594e59bb8eadb3b35f0223
+msgid "``sleep_for_ms``"
+msgstr "``sleep_for_ms``"
+
+#: ../../source/reference/platform.rst:32 fe95211125cb467ca31dc440eab67320
+msgid "a delay"
+msgstr "一个延时"
+
+#: ../../source/reference/platform.rst:34 6ebdb0bb499943b8a9f060a2193b7bd3
+msgid ""
+"no error channel; the ``nanosleep`` branch retries on ``EINTR`` until the"
+" whole delay has passed (``clock.cpp:60``), while the macOS branch is a "
+"single ``usleep`` that can return early (``clock.cpp:49``)"
+msgstr ""
+"无错误通道；``nanosleep`` 分支在 ``EINTR`` 后重试，直到整段延时睡满（``clock.cpp:60``）；"
+"macOS 分支只是一次 ``usleep``，可能提前返回（``clock.cpp:49``）"
+
+#: ../../source/reference/platform.rst:35 97e66c1bf1e740e1b05f3c5bbd916f17
+msgid "``ResponsePacing::enable``"
+msgstr "``ResponsePacing::enable``"
+
+#: ../../source/reference/platform.rst:38
+#: ../../source/reference/platform.rst:42 4be76ac0711349ef98b1ce2787ef7469
+#: 87f2870215a04b39913268eb7844d34e
+msgid "cannot fail; it sets a mode field"
+msgstr "不会失败；它只是设置一个模式字段"
+
+#: ../../source/reference/platform.rst:39 15fa371cd8ca4a72a328996c4370508f
+msgid "``ResponsePacing::disable``"
+msgstr "``ResponsePacing::disable``"
+
+#: ../../source/reference/platform.rst:43 a6496917e1cc4bb6bd9dfb3cfa7b9ee5
+msgid "``ResponsePacing::next_delay_ms``"
+msgstr "``ResponsePacing::next_delay_ms``"
+
+#: ../../source/reference/platform.rst:45 9bdb2280f9034f189a08f2c6e77dccd6
+msgid "the next delay"
+msgstr "下一次延时"
+
+#: ../../source/reference/platform.rst:46 64c16475934e474a9ec61eacd2886074
+msgid ""
+"cannot fail; returns zero while disabled and otherwise clamps to the "
+"declared ceiling (``pacing.hpp:46``)"
+msgstr "不会失败；关闭时返回 0，否则钳制到声明的上限（``pacing.hpp:46``）"
+
+#: ../../source/reference/platform.rst:47 dde8d5a0bddb40119281716e347a067a
+msgid "``ResponsePacing::seed``"
+msgstr "``ResponsePacing::seed``"
+
+#: ../../source/reference/platform.rst:48 243f4634b91c49afa9212568415fa688
+msgid "a seed"
+msgstr "一个种子"
+
+#: ../../source/reference/platform.rst:50 ba83760096bd4da2ba06806864f10b8d
+msgid "cannot fail; a zero seed is replaced with a non-zero one"
+msgstr "不会失败；零种子会被替换为非零值"
+
+#: ../../source/reference/platform.rst:52 e83d20bd49784a6f967d2d02c0c3930b
+msgid ""
+"The table shows six of the group's entry points. The group has two free "
+"functions and twelve public members on ``ResponsePacing``; the table "
+"takes both functions and four members, and the remaining eight members "
+"are ``mode``, ``last_delay_ms``, ``sample_count``, ``sum_ms``, "
+"``min_ms``, ``max_ms``, ``mean_ms`` and ``reset_stats``, each a read or a"
+" reset with no error path."
+msgstr ""
+"表中列出本组六个入口。本组有两个自由函数和 ``ResponsePacing`` 的十二个公开成员；表中取两个函数和四个成员，"
+"其余八个成员是 ``mode``、``last_delay_ms``、``sample_count``、``sum_ms``、"
+"``min_ms``、``max_ms``、``mean_ms`` 与 ``reset_stats``，各自是一次读取或一次重置，"
+"都没有错误路径。"
+
+#: ../../source/reference/platform.rst:59 3ea31a7e29a848c3bdaa8c7de533fc13
+msgid "Data shapes"
+msgstr "数据形态"
+
+#: ../../source/reference/platform.rst:65 67a18fb8357944529044499476165b0a
+msgid "Shape"
+msgstr "形态"
+
+#: ../../source/reference/platform.rst:66 22ead58808b54f09be230f367e732ed0
+msgid "What it holds"
+msgstr "承载什么"
+
+#: ../../source/reference/platform.rst:67 e451449f96a242b8b66606e16aa6a217
+msgid "Units and frame"
+msgstr "单位与基准"
+
+#: ../../source/reference/platform.rst:68 9c7f797a4cb04f828973dc758b6a04ef
+msgid "Default meaning"
+msgstr "默认含义"
+
+#: ../../source/reference/platform.rst:69 05a8a3aeabab44c9bbbf2b2260b33ff4
+msgid "the clock value"
+msgstr "时钟值"
+
+#: ../../source/reference/platform.rst:70 4a9d7c9bb8484cd08dc1775d7bf8d1f3
+msgid "a count from a monotonic source"
+msgstr "来自单调源的计数"
+
+#: ../../source/reference/platform.rst:71 e0f86e6ff2064233a1d5cec63e3cd357
+msgid ""
+"the unit is the port's choice; the reference frame is \"some fixed "
+"origin\", never wall-clock time"
+msgstr "单位由端口自选；参考基准是「某个固定原点」，绝不是墙上时钟时间"
+
+#: ../../source/reference/platform.rst:72 eb2e2761ef284b65bdbfbda17b5a9a1b
+msgid "not applicable; every call returns a count"
+msgstr "不适用；每次调用都返回一个计数"
+
+#: ../../source/reference/platform.rst:73 87665aaf63ae43b1a6647adab3ff009f
+msgid "``ResponsePacing``"
+msgstr "``ResponsePacing``"
+
+#: ../../source/reference/platform.rst:74 125a22c3ba754b45b328fa4545e15461
+msgid "a mode, a generator state, a last value and five running statistics"
+msgstr "一个模式、一个发生器状态、一个最近值，以及五项滚动统计"
+
+#: ../../source/reference/platform.rst:75 78b1e3d28193404f8bb782bec6b6aa00
+msgid "delays are counted in the unit the three constants are declared in"
+msgstr "延时以三个常量声明时所用的单位计数"
+
+#: ../../source/reference/platform.rst:76 990e6f620d134fe4883a2582fc8635df
+msgid "disabled, with an internal non-zero seed and empty statistics"
+msgstr "关闭状态，内部种子非零，统计为空"
+
+#: ../../source/reference/platform.rst:77 1b41433350634e858c0135217ee1cfed
+msgid "``ResponsePacing::Mode``"
+msgstr "``ResponsePacing::Mode``"
+
+#: ../../source/reference/platform.rst:78 bb029df00e744ffc95e2a4b2b436200f
+msgid "``None`` or ``Enabled``"
+msgstr "``None`` 或 ``Enabled``"
+
+#: ../../source/reference/platform.rst:79 0316038ab2bf4abe94787fb39436b515
+msgid "a switch, not a quantity"
+msgstr "一个开关，不是一个量"
+
+#: ../../source/reference/platform.rst:80 aff87daef201418f955227b21c0a1eb6
+msgid "``None``"
+msgstr "``None``"
+
+#: ../../source/reference/platform.rst:81 0a67d901b23c4ac88d67e17c1869cdd4
+msgid "the three constants"
+msgstr "三个常量"
+
+#: ../../source/reference/platform.rst:82 97d1a2197938443d8ec5c5b456ba4f39
+msgid "a base, a spread and a ceiling for the delay"
+msgstr "延时的基准值、散布与上限"
+
+#: ../../source/reference/platform.rst:83 d8f0f8e4826340768523e337e5140726
+msgid "same unit as the delay"
+msgstr "与延时同一单位"
+
+#: ../../source/reference/platform.rst:84 bf46659c7aba4fa1b2d4ca568af154b4
+msgid "compile-time values; the port does not set them"
+msgstr "编译期取值；端口不设置它们"
+
+#: ../../source/reference/platform.rst:86 08734f8b667a4c1aab5c9bc7b780ffe4
+msgid ""
+"The pacing object is a presentation-layer shaper. It does not change a "
+"decision or its bytes, and CI and tests leave it disabled."
+msgstr "节流对象是表现层的整形器。它不改变决策，也不改变决策的字节；CI 与测试让它保持关闭。"
+
+#: ../../source/reference/platform.rst:90 23e3d169f5b349a7b0b7215c193019b5
+msgid "When it says no"
+msgstr "拒绝的情形"
+
+#: ../../source/reference/platform.rst:92 bcef35964af5420da125b65381fc5032
+msgid ""
+"This group has no error channel. Neither free function returns a code, "
+"and every member of ``ResponsePacing`` is a field write or a statistics "
+"read. A port that cannot satisfy the two free functions fails to link or "
+"fails to build, which is a compile-time answer rather than a runtime one."
+msgstr ""
+"本组没有错误通道。两个自由函数都不返回错误码，``ResponsePacing`` 的每个成员都是一次字段写入或一次统计读取。"
+"满足不了这两个自由函数的端口会链接失败或构建失败，这是编译期给出的答案，而不是运行期的。"
+
+#: ../../source/reference/platform.rst:98 4f3e1b57416c45218c2ca28983fc92a5
+msgid "What this group does not do"
+msgstr "本组不做什么"
+
+#: ../../source/reference/platform.rst:100 c9a408cae14e46fea984088cc461a863
+msgid ""
+"It does not decide, and it is not on the decision path. A decision is "
+"computed without reading the clock or sleeping."
+msgstr "它不做决策，也不在决策路径上。一次决策在计算时既不读时钟也不睡眠。"
+
+#: ../../source/reference/platform.rst:102 492f27179fdf4eef85213e28ef48cba4
+msgid ""
+"It does not guarantee that a delay is exact; the ``nanosleep`` branch re-"
+"issues the sleep after an interruption, but the macOS ``usleep`` branch "
+"does not, so an interrupted sleep there can return early."
+msgstr ""
+"它不保证延时精确；``nanosleep`` 分支会在被打断后重新发起睡眠，但 macOS 的 ``usleep`` 分支不会，"
+"因此那里的睡眠可能提前返回。"
+
+#: ../../source/reference/platform.rst:105 3206b831145e4e938792a857bae0fe03
+msgid ""
+"It does not list internals: the generator and the clamp are outside the "
+"contract."
+msgstr "它不列出内部实现：发生器与钳制不在契约之内。"
+
+#: ../../source/reference/platform.rst:107 f0ceacd344094b808cfe7716a81427d7
+msgid "It does not promise cycle counts or accuracy."
+msgstr "它不承诺周期数，也不承诺精度。"
+
+#: ../../source/reference/platform.rst:110 5a2ebce265b4449ab24806fe890d32f8
+msgid "Related"
+msgstr "相关页面"
+
+#: ../../source/reference/platform.rst:112 bf329cd03b4449b5bb4d3ef0da545b3a
+msgid "the values a decision is made of: :doc:`core`"
+msgstr "决策由哪些值构成：:doc:`core`"
+
+#: ../../source/reference/platform.rst:113 4486399b07ed4705adea3b48edf8510d
+msgid "where a port sits relative to the engines: :doc:`../framework/mcu-soc`"
+msgstr "端口相对引擎处在什么位置：:doc:`../framework/mcu-soc`"
+
+#: ../../source/reference/platform.rst:114 ae1c1711ac3b483c8f0dca0c35177581
+msgid ""
+"the call surface a port underpins: the C and Python API group in this "
+"section"
+msgstr "端口所支撑的调用面：本节的 C 与 Python API 组"
+
+#: ../../source/reference/platform.rst:116 b4ab3b9995f946bf9b61c1456dc21de2
+msgid ""
+"No claim in the ledger covers this page. The clock, the sleep and the "
+"pacing object are read from ``clock.hpp`` and ``pacing.hpp``; nothing in "
+"``claim-basis.json`` states a property about them, and nothing here rests"
+" on a number it did not read from a header."
+msgstr ""
+"账本里没有覆盖本页的断言。时钟、睡眠与节流对象读自 ``clock.hpp`` 与 ``pacing.hpp``；"
+"``claim-basis.json`` 没有对它们陈述任何性质，本页也没有任何一处依赖不是从头文件读到的数字。"

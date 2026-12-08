@@ -38,7 +38,7 @@ Entry points
    * - ``xpert_rule_shape``
      - a pack id and a buffer
      - the number of dimensions and their sizes
-     - ``XPERT_ERR_NULL`` for a missing argument, ``XPERT_ERR_RANGE`` for an unknown id or a buffer too small (``bridge.cpp:368``)
+     - ``XPERT_ERR_NULL`` for a missing argument, ``XPERT_ERR_RANGE`` for an unknown id or a buffer too small (``bridge.cpp:152``)
    * - ``xpert_rule_decide``
      - a pack id, per-dimension indices and a label buffer
      - one output label
@@ -50,21 +50,22 @@ Entry points
    * - ``xpert_pack_manifest_json``
      - a pack id and a buffer
      - that pack's manifest as JSON
-     - ``XPERT_ERR_NULL``, or ``XPERT_ERR_RANGE`` for an unknown id or a short buffer (``bridge.cpp:347``)
+     - ``XPERT_ERR_NULL``, or ``XPERT_ERR_RANGE`` for an unknown id or a short buffer (``bridge.cpp:367``)
    * - ``xpert_bayes_load_model``
      - a path
      - a handle, or a null pointer
-     - ``XPERT_ERR_NULL`` for a missing path; otherwise the loader's own code is written through the out-parameter (``bridge.cpp:249``)
+     - ``XPERT_ERR_NULL`` for a missing path; otherwise the loader's own code is written through the out-parameter (``bridge.cpp:250``)
    * - ``xpert_bayes_infer``
      - a handle, request JSON and an output buffer
      - the recommended values as JSON
-     - ``XPERT_ERR_NULL`` for a missing argument, ``XPERT_ERR_FEEDBACK_RANGE`` for text that does not parse or a request the model refuses (``bridge.cpp:267``), ``XPERT_ERR_RANGE`` for a short buffer
+     - ``XPERT_ERR_NULL`` for a missing argument, ``XPERT_ERR_FEEDBACK_RANGE`` for text that does not parse or a request the model refuses (``bridge.cpp:278``), ``XPERT_ERR_RANGE`` for a short buffer
    * - ``xpert_bayes_adapt``
      - a handle and feedback JSON
      - a status code
-     - ``XPERT_ERR_NULL``, ``XPERT_ERR_FEEDBACK_RANGE`` for text that does not parse, and whatever the update itself returns (``bridge.cpp:310``)
+     - ``XPERT_ERR_NULL``, ``XPERT_ERR_FEEDBACK_RANGE`` for text that does not parse, and whatever the update itself returns (``bridge.cpp:321``)
 
-These ten rows are a selection: the two headers declare fourteen functions. The
+These ten rows are a selection: ``xpert_api.h`` declares fourteen functions, and
+``xpert_types.h`` declares none — it holds the types they exchange. The
 remaining four are ``xpert_bayes_free``, ``xpert_bayes_infer_full``,
 ``xpert_bayes_export`` and ``xpert_bayes_import``, each following the same
 pattern — null check first, then the engine's own code passed through.
@@ -116,13 +117,13 @@ When it says no
      - Condition
      - What to do
    * - ``XPERT_ERR_NULL``
-     - a required pointer is null (``bridge.cpp:242``)
+     - a required pointer is null (``bridge.cpp:251``)
      - pass the argument; for a load, a null path cannot be recovered
    * - ``XPERT_ERR_RANGE``
      - an unknown pack id, an index outside the pack's shape, or an output buffer too small
      - query the shape first, then size the buffer from the answer
    * - ``XPERT_ERR_FEEDBACK_RANGE``
-     - request or feedback text does not parse, or the model rejects the observation (``bridge.cpp:267``)
+     - request or feedback text does not parse, or the model rejects the observation (``bridge.cpp:278``)
      - fix the JSON, or supply a value the model's vocabulary contains
    * - ``XPERT_ERR_MODEL_SCHEMA``
      - the model file cannot be read or its header is malformed, surfaced through ``xpert_bayes_load_model``

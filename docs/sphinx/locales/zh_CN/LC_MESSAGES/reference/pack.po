@@ -1,0 +1,684 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 15:16+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/reference/pack.rst:2 d0c353c38c0c4a6a9866052de06cc391
+msgid "Domain packs"
+msgstr "域包"
+
+#: ../../source/reference/pack.rst:4 36b09438e21948fca80926472691d178
+msgid ""
+"What a pack declares, and what a caller may ask about a registered pack. "
+"One problem is one domain; a domain may carry a rule pack, a Bayesian "
+"pack, or both."
+msgstr ""
+"一个域包声明什么，以及调用方可以对一个已注册的域包问什么。一个问题就是一个域；一个域可以携带规则包、贝叶斯包，或两者都带。"
+
+#: ../../source/reference/pack.rst:8 d3927468be464612a6cfab1a3ad0de13
+msgid "This group serves"
+msgstr "本组服务于什么"
+
+#: ../../source/reference/pack.rst:10 5758618e42e34adba80c076c3eec9f08
+msgid ""
+"Read this page when you are adding a domain, when you need to know what a"
+" delivered pack claims about itself, or when a caller hands you a pack id"
+" and you have to resolve it."
+msgstr "当你在新增一个域、需要知道一个交付的包如何描述自己，或者当调用方交给你一个域包 id 而你必须解析它时，读这一页。"
+
+#: ../../source/reference/pack.rst:15 5c848a068518466e86a484570dd05bce
+msgid "Entry points"
+msgstr "入口"
+
+#: ../../source/reference/pack.rst:21 b2dff7fef8cf4bceacfb3a7175c11cfe
+msgid "Entry"
+msgstr "入口"
+
+#: ../../source/reference/pack.rst:22 51f84219dae74f6ca192df28ca4fd680
+msgid "Input"
+msgstr "输入"
+
+#: ../../source/reference/pack.rst:23 9d8b8c0f45f742019ceaf4014bf19643
+msgid "Returns"
+msgstr "返回"
+
+#: ../../source/reference/pack.rst:24 21b3de45c7e34d0fb69d0e8a824e6aff
+msgid "Failure"
+msgstr "失败情形"
+
+#: ../../source/reference/pack.rst:25 f55384cc19f540bcb3ca473d1c9c6dde
+msgid "``is_rule_pack_v<Pack>``"
+msgstr "``is_rule_pack_v<Pack>``"
+
+#: ../../source/reference/pack.rst:26 ../../source/reference/pack.rst:30
+#: 0172d81dccf94a3bbba72f76f4f1739c 18299c2521124193b6f0334c668d2f3f
+msgid "a pack type"
+msgstr "一个域包类型"
+
+#: ../../source/reference/pack.rst:27 ../../source/reference/pack.rst:31
+#: 7b6459977d344db6a1bb279c61ca2317 bbeb0ec599214fa2b392608e5ade824f
+msgid "a ``bool`` constant"
+msgstr "一个 ``bool`` 常量"
+
+#: ../../source/reference/pack.rst:28 ../../source/reference/pack.rst:32
+#: 587c3c2c734d4e669d669dc8458f7e16 9cc42cf7b565437aaceefa25892a6201
+msgid "cannot fail; a missing member yields ``false``"
+msgstr "不会失败；缺少成员时得到 ``false``"
+
+#: ../../source/reference/pack.rst:29 d26870f0a60b494daab07ae236efb385
+msgid "``is_bayes_pack_v<Pack>``"
+msgstr "``is_bayes_pack_v<Pack>``"
+
+#: ../../source/reference/pack.rst:33 5693a14fc7fd4be7bb1fef2a6115b3c8
+msgid "``find_rule_manifest``"
+msgstr "``find_rule_manifest``"
+
+#: ../../source/reference/pack.rst:34 ../../source/reference/pack.rst:38
+#: b782cfd159774274b258f8b94dd009da e96490d055e0497fb6eefbd717fe33fc
+msgid "a pack id"
+msgstr "一个域包 id"
+
+#: ../../source/reference/pack.rst:35 ../../source/reference/pack.rst:39
+#: 46d02405b80e43489dfae9268cd1c966 cc00ffa6bc5b4e7e8ebd9c0d569adc34
+msgid "``std::optional<PackManifest>``"
+msgstr "``std::optional<PackManifest>``"
+
+#: ../../source/reference/pack.rst:36 ../../source/reference/pack.rst:40
+#: 72536a51878240838c98d26099503db4 7c13dd319d64480c85a198d377e1bf0d
+msgid "cannot fail; an unregistered id yields no value"
+msgstr "不会失败；未注册的 id 得不到值"
+
+#: ../../source/reference/pack.rst:37 71d014a1049242368ffad98d58cb7254
+msgid "``find_bayes_manifest``"
+msgstr "``find_bayes_manifest``"
+
+#: ../../source/reference/pack.rst:41 50ad7e9b41fc41669a6f71ebfed482bc
+msgid "``manifest_to_json``"
+msgstr "``manifest_to_json``"
+
+#: ../../source/reference/pack.rst:42 c6bac5055f75445c9cf1c9a5e120ead8
+msgid "a ``PackManifest``"
+msgstr "一个 ``PackManifest``"
+
+#: ../../source/reference/pack.rst:43 e4141d9535784370a1b72e5d09f8bd7a
+msgid "JSON text"
+msgstr "JSON 文本"
+
+#: ../../source/reference/pack.rst:44 89140d2f3d484eb785081dd9680eb891
+msgid "cannot fail; it appends into a string"
+msgstr "不会失败；它把内容追加到字符串里"
+
+#: ../../source/reference/pack.rst:45 3a049670a18146cb9fe40e18724a16ea
+msgid "``Vocabulary::add_input``"
+msgstr "``Vocabulary::add_input``"
+
+#: ../../source/reference/pack.rst:46 0c11468778ec4bdf9c4e49d3fea831d2
+msgid "a ``FieldSpec``"
+msgstr "一个 ``FieldSpec``"
+
+#: ../../source/reference/pack.rst:47 a4a058cedb1b4bf9a28fc14eea49924b
+msgid "``Expected<void>``"
+msgstr "``Expected<void>``"
+
+#: ../../source/reference/pack.rst:48 38dd15c91a784e2499c10f5f149327cc
+msgid ""
+"``XPERT_ERR_RANGE`` when the vocabulary is full and the canonical name is"
+" new"
+msgstr "词表已满且规范名是新的时返回 ``XPERT_ERR_RANGE``"
+
+#: ../../source/reference/pack.rst:49 92a0845d87024fc38b72e7ac2f5777be
+msgid "``check_rule_pack<Pack>``"
+msgstr "``check_rule_pack<Pack>``"
+
+#: ../../source/reference/pack.rst:50 ../../source/reference/pack.rst:54
+#: 6b16c8e39c8146c19f6f899cc21742d0 f8187614d6014f2591f0c28107ccf977
+msgid "nothing"
+msgstr "无"
+
+#: ../../source/reference/pack.rst:51 ../../source/reference/pack.rst:55
+#: e2d0729eca71407cb8ea24ed20849848 f0e127ca01434ecd9ca40449a6ef5329
+msgid "a ``ConformanceReport``"
+msgstr "一个 ``ConformanceReport``"
+
+#: ../../source/reference/pack.rst:52 ab3d3ff54dde44d09ca4c9aa0fb149b4
+msgid ""
+"no error channel; findings arrive in the report's ``failures`` and "
+"``skipped`` lists"
+msgstr "无错误通道；发现物出现在报告的 ``failures`` 与 ``skipped`` 列表里"
+
+#: ../../source/reference/pack.rst:53 77f1de4623f944faab18a701ff0cb5ac
+msgid "``check_bayes_pack<Pack>``"
+msgstr "``check_bayes_pack<Pack>``"
+
+#: ../../source/reference/pack.rst:56 0660740f3d0d4f08949ec634eb5f4c7e
+msgid "no error channel; findings arrive in the report's two lists"
+msgstr "无错误通道；发现物出现在报告的两个列表里"
+
+#: ../../source/reference/pack.rst:58 b7fa6ebf75474a36984f8e8d1f6c0ffe
+msgid ""
+"The table shows eight of the group's public calls. ``Vocabulary`` also "
+"offers ``add_output``, ``find_input``, ``find_output`` and "
+"``resolve_output``, and ``UniformModelBuilder`` offers a condition arm "
+"plus categorical and binned target arms. The two registries are type "
+"lists, so their lookup is a template instantiation rather than a call."
+msgstr ""
+"表中列出本组八个公开调用。``Vocabulary`` 另外提供 ``add_output``、``find_input``、"
+"``find_output`` 与 ``resolve_output``，``UniformModelBuilder`` "
+"另有一个条件臂以及类别与分箱两个目标臂。两个注册表都是类型清单，因此它们的查找是一次模板实例化，而不是一次调用。"
+
+#: ../../source/reference/pack.rst:65 16b013446aae4a18ae196a9fc5711e69
+msgid "What a pack must declare"
+msgstr "一个域包必须声明什么"
+
+#: ../../source/reference/pack.rst:67 b76228118702423d97f58840e2ca2996
+msgid ""
+"The trait an engine checks is five calls: ``decide``, ``adapt``, "
+"``export_state``, ``import_state`` and ``manifest``. The conformance "
+"checks ask for more than that, and every member below is detected with a "
+"``void_t`` probe rather than a concept, because the library is C++17."
+msgstr ""
+"引擎检查的 trait 是五个调用：``decide``、``adapt``、``export_state``、"
+"``import_state`` 与 ``manifest``。一致性检查要求的比这更多，下面每个成员都用 ``void_t`` "
+"探测来检测，而不是用 concept，因为本库是 C++17。"
+
+#: ../../source/reference/pack.rst:72 7c98dbd5c6604fd7bcec0b0f7de69f30
+msgid "A rule pack, beyond the five:"
+msgstr "规则包在这五个之外还要求："
+
+#: ../../source/reference/pack.rst:74 d31156dbfd0e41f0be71a4d8a08126bb
+msgid "``using Input`` and ``using Output``, the two types exchanged below"
+msgstr "``using Input`` 与 ``using Output``，即下面交换的那两个类型"
+
+#: ../../source/reference/pack.rst:75 66ce9df6eed0493bae8daf5b737fe709
+msgid "``static Output evaluate(const Input&)`` — the answer for one input"
+msgstr "``static Output evaluate(const Input&)``——对一个输入给出的答案"
+
+#: ../../source/reference/pack.rst:76 d429cd6518c84ebdb70ab0354b2dd581
+msgid ""
+"``static std::size_t input_case_count()`` — how many inputs it claims to "
+"have"
+msgstr "``static std::size_t input_case_count()``——它声称有多少个输入"
+
+#: ../../source/reference/pack.rst:77 2334f5f75bdf4015a022905b49bae6cd
+msgid "``static Input input_case(std::size_t)`` — input *i* of that count"
+msgstr "``static Input input_case(std::size_t)``——上述计数中的第 *i* 个输入"
+
+#: ../../source/reference/pack.rst:78 94633dea7e3f447aa24515fc13c8d216
+msgid ""
+"``static etl::span<const std::size_t> input_dim_sizes()`` — the factor "
+"sizes whose product must equal the count"
+msgstr ""
+"``static etl::span<const std::size_t> input_dim_sizes()``——各因素的大小，"
+"其乘积必须等于该计数"
+
+#: ../../source/reference/pack.rst:80 40a775fcd26244fda3ea03d151b4b7a2
+msgid ""
+"``static etl::span<const Name> output_labels()`` — one name per output "
+"value"
+msgstr "``static etl::span<const Name> output_labels()``——每个输出值一个名称"
+
+#: ../../source/reference/pack.rst:81 43229acb2b2f4b2d89d8e8d2b54cb514
+msgid "``static Name output_label(const Output&)`` — the name of one output"
+msgstr "``static Name output_label(const Output&)``——一个输出的名称"
+
+#: ../../source/reference/pack.rst:82 11676ca4255e46c093e1235c347b619e
+msgid ""
+"``static bool input_is_unknown(const Input&)`` — is this a missing "
+"observation"
+msgstr "``static bool input_is_unknown(const Input&)``——这是不是一个缺失的观测"
+
+#: ../../source/reference/pack.rst:83 0c54835af9e5408ea3487d5cbaa9f755
+msgid "``static bool is_conservative(const Output&)`` — is this the safe answer"
+msgstr "``static bool is_conservative(const Output&)``——这是不是那个安全的答案"
+
+#: ../../source/reference/pack.rst:84 ../../source/reference/pack.rst:89
+#: b3faa7cacc0d48b2ba0aadb0e0fac74b eba7d03868254a27b322f0ad41cafff2
+msgid "``static PackManifest manifest()``"
+msgstr "``static PackManifest manifest()``"
+
+#: ../../source/reference/pack.rst:86 52fd5333c4f6448ca07357fedc0f6f46
+msgid "A Bayesian pack, beyond the same five:"
+msgstr "贝叶斯包在同样这五个之外还要求："
+
+#: ../../source/reference/pack.rst:88 e2a43c5510924180bf75b8a0eac3a8e4
+msgid "``static bayes::Model make_uniform_model()`` — the untrained model"
+msgstr "``static bayes::Model make_uniform_model()``——未经训练的模型"
+
+#: ../../source/reference/pack.rst:91 96344b5c8683433b9a0953a7d3b14931
+msgid ""
+"A missing member is neither a pass nor a failure. The report puts a "
+"sentence in ``ConformanceReport::skipped`` and counts it, so a pack still"
+" being written reads as unfinished instead of red. That leaves a way to "
+"pass by omission, so one test asserts the exact set of packs that skip "
+"anything: a pack that quietly loses a member changes the set and turns "
+"the test red. Today that set is empty — both delivered rule packs satisfy"
+" every member, and a domain added without them fails the test rather than"
+" disappearing from the report."
+msgstr ""
+"缺少一个成员既不算通过，也不算失败。报告会在 ``ConformanceReport::skipped`` 里写一句话并计数，"
+"因此一个还在写的包读起来是「未完成」，而不是红色。这就留下了一条靠省略而通过的路，所以有一个测试断言了会跳过任何内容的那个精确集合："
+"一个悄悄丢掉成员的包会改变这个集合，从而让测试变红。今天这个集合是空的——两个交付的规则包满足每一个成员，"
+"而一个缺了它们的域会在测试里失败，而不是从报告里消失。"
+
+#: ../../source/reference/pack.rst:100 dd737bb2ec434803a1d0c68501a7f3a8
+msgid "Data shapes"
+msgstr "数据形态"
+
+#: ../../source/reference/pack.rst:106 dfb8ca2eafa449ff9d204c38fde0c96b
+msgid "Shape"
+msgstr "形态"
+
+#: ../../source/reference/pack.rst:107 5508944bf5584dffba23da8a3886b62b
+msgid "What it holds"
+msgstr "承载什么"
+
+#: ../../source/reference/pack.rst:108 bcda599f2ea54e7c80ac2c8161e755c3
+msgid "Units and frame"
+msgstr "单位与基准"
+
+#: ../../source/reference/pack.rst:109 f5c0fd22f14e4653824c8ec14443bffe
+msgid "Default meaning"
+msgstr "默认含义"
+
+#: ../../source/reference/pack.rst:110 487fe775139943a98cd83a2df235abcd
+msgid "``PackManifest``"
+msgstr "``PackManifest``"
+
+#: ../../source/reference/pack.rst:111 2defb29c475b4245ab870dc7d2abeb0b
+msgid ""
+"id, version, safety class, fidelity, model validity, and four spans of "
+"declarations"
+msgstr "id、版本、安全等级、保真度、模型有效性，以及四段声明"
+
+#: ../../source/reference/pack.rst:112 68852f164f4c4b6a85f74046893715bd
+msgid ""
+"versions are pack strings; the safety class is a declared role, not a "
+"certification"
+msgstr "版本是域包自己的字符串；安全等级是一个声明出来的角色，不是一份认证"
+
+#: ../../source/reference/pack.rst:113 aa7f1622c43c469dbf8926805fb62a01
+msgid ""
+"empty id and version, ``NotApplicable``, ``Skeleton``, ``Unverified``, no"
+" declarations"
+msgstr "空 id 与版本、``NotApplicable``、``Skeleton``、``Unverified``、没有声明"
+
+#: ../../source/reference/pack.rst:114 5ad7e63de05b484c9d66cdb3d9c06d6c
+msgid "``Fidelity``"
+msgstr "``Fidelity``"
+
+#: ../../source/reference/pack.rst:115 cde77a0186df4908ac39e34f53baacdb
+msgid "``Frozen`` or ``Skeleton``"
+msgstr "``Frozen`` 或 ``Skeleton``"
+
+#: ../../source/reference/pack.rst:116 9d096bc19590412ebdcdfaff112cea85
+msgid "a maturity label"
+msgstr "一个成熟度标签"
+
+#: ../../source/reference/pack.rst:117 ../../source/reference/pack.rst:121
+#: 0678671bd8f841f895f9888c60031c79 e01df5ec057c4441abeae486bb55fba7
+msgid "no default; the manifest names one"
+msgstr "无默认值；由 manifest 指定"
+
+#: ../../source/reference/pack.rst:118 eedd57a1a3d34f0d8aa452e850957132
+msgid "``ModelValidity``"
+msgstr "``ModelValidity``"
+
+#: ../../source/reference/pack.rst:119 af13cc2321e74e96aa2a33a6f6b70dbc
+msgid "``Reference`` or ``Unverified``"
+msgstr "``Reference`` 或 ``Unverified``"
+
+#: ../../source/reference/pack.rst:120 00c0f4b12cb24a2f9e25fa3c8a7673be
+msgid "states whether a reference exists, not whether the output is correct"
+msgstr "说明是否存在一份参照，不说明输出是否正确"
+
+#: ../../source/reference/pack.rst:122 5ccf50d49772426ea19db70feb19ef1a
+msgid "``ThresholdDecl``"
+msgstr "``ThresholdDecl``"
+
+#: ../../source/reference/pack.rst:123 4d8c33f69452437f90bef542a170d9c4
+msgid "a name, a role, and whether it may learn"
+msgstr "一个名称、一个角色，以及它是否可以学习"
+
+#: ../../source/reference/pack.rst:124 ../../source/reference/pack.rst:144
+#: c1c7d672e92a4bc0846189d4a6cc3427 cf457f0877054e9eaa9118669e8c7e8a
+msgid "no unit"
+msgstr "无单位"
+
+#: ../../source/reference/pack.rst:125 36a1da589d6147fcb89d87643fbaeb96
+msgid "empty name, no role, not learnable"
+msgstr "空名称、无角色、不可学习"
+
+#: ../../source/reference/pack.rst:126 8fe842804dd045a6a2ec8a60e46599a9
+msgid "``ClaimDecl``"
+msgstr "``ClaimDecl``"
+
+#: ../../source/reference/pack.rst:127 b73bceed0b224784b580e2f0079e40dd
+msgid "a claim id, an artifact path, a falsifier path"
+msgstr "一个断言 id、一个工件路径、一个可证伪路径"
+
+#: ../../source/reference/pack.rst:128 68ae805ae8474a0bad8ea54fa6367fb6
+msgid "paths, not quantities"
+msgstr "是路径，不是量"
+
+#: ../../source/reference/pack.rst:129 3f9a44a0d5354420b5d7563a91f11363
+msgid "all empty — a declaration nobody can check"
+msgstr "全为空——一条没人能核对的声明"
+
+#: ../../source/reference/pack.rst:130 3e18c58a92254ae9b80605c7ba93ca84
+msgid "``SourceRef``"
+msgstr "``SourceRef``"
+
+#: ../../source/reference/pack.rst:131 aaf65317099d430898c2a449f7d8131a
+msgid "id, type, title, url, access date, licence note, use, confidence"
+msgstr "id、类型、标题、url、访问日期、许可证说明、用途、置信度"
+
+#: ../../source/reference/pack.rst:132 0c1af5bc2417470db1cc45015f839e24
+msgid "the confidence is the author's word, not a measurement"
+msgstr "置信度是作者的说法，不是一次测量"
+
+#: ../../source/reference/pack.rst:133 38bb948f9d31472f8c68e78ffd8e6393
+msgid "all empty"
+msgstr "全为空"
+
+#: ../../source/reference/pack.rst:134 4648b53d45ca4691ac4b570dc42b095b
+msgid "``FieldSpec``"
+msgstr "``FieldSpec``"
+
+#: ../../source/reference/pack.rst:135 d58731bb74c646a9b4d50c72fb3706d4
+msgid "canonical name, two engine aliases, authoritative unit"
+msgstr "规范名、两个引擎别名、权威单位"
+
+#: ../../source/reference/pack.rst:136 00833b7156b64f77a950ee8060ce5bd1
+msgid "the unit is the one the library reports, such as a mass or a temperature"
+msgstr "单位是库所报告的那个，例如质量或温度"
+
+#: ../../source/reference/pack.rst:137 4f856254cc024ae7b37fd9c527cd6b4a
+msgid "empty names and unit"
+msgstr "名称与单位均为空"
+
+#: ../../source/reference/pack.rst:138 f7fe708a54b248beaa69a724df7d1781
+msgid "``Vocabulary``"
+msgstr "``Vocabulary``"
+
+#: ../../source/reference/pack.rst:139 22d7fafdd2bb478698cafa7cff6768bc
+msgid "two fixed-capacity field lists, one for input and one for output"
+msgstr "两个定容字段清单，一个用于输入、一个用于输出"
+
+#: ../../source/reference/pack.rst:140 dac8593f85d24576bfc6c79214b29ec2
+msgid "capacity 64 fields per list (``vocabulary.hpp:26``)"
+msgstr "每个清单 64 个字段（``vocabulary.hpp:26``）"
+
+#: ../../source/reference/pack.rst:141 47732911b4e7432d908eef68fb298bdc
+msgid "both lists empty"
+msgstr "两个清单都为空"
+
+#: ../../source/reference/pack.rst:142 bcd7c65140f446b680c228ecf158a944
+msgid "``ConformanceReport``"
+msgstr "``ConformanceReport``"
+
+#: ../../source/reference/pack.rst:143 277540bcce79421d8924db990674c60b
+msgid "the pack id and two string lists: failures and skipped"
+msgstr "域包 id 和两个字符串清单：failures 与 skipped"
+
+#: ../../source/reference/pack.rst:145 ef2dc9d2a71e4bf18dcad00a2d300826
+msgid "empty report, which means nothing was run"
+msgstr "空报告，意味着什么都没跑"
+
+#: ../../source/reference/pack.rst:146 45289104e5834dbeb3c141de8c9d041a
+msgid "``UniformModelBuilder``"
+msgstr "``UniformModelBuilder``"
+
+#: ../../source/reference/pack.rst:147 0540e9f4686b4b90948bce45c513fb19
+msgid "a model under construction, plus its declared dimensions"
+msgstr "一个正在构建的模型，以及它声明的维度"
+
+#: ../../source/reference/pack.rst:148 e2960e1a05464cf9b740d3bf0069bc88
+msgid "the counts start equal at the base prior"
+msgstr "计数从基准先验开始且彼此相等"
+
+#: ../../source/reference/pack.rst:149 090ca55e6c984d6bbe5344a8ef5e3cb6
+msgid "no attributes, so ``finish`` has nothing to hand over"
+msgstr "没有属性，因此 ``finish`` 没有东西可交付"
+
+#: ../../source/reference/pack.rst:151 ff7f4b4c82d54f7a8f66fab829e2d5ee
+msgid ""
+"``PackManifest`` is the single source for what a pack says about itself, "
+"and the count of delivered domains is derived from the two lists rather "
+"than written by hand (claim ``domain-list-derived``; "
+"``domain_list.hpp:36`` and ``domain_list.hpp:43`` are the lists)."
+msgstr ""
+"``PackManifest`` 是一个域包如何描述自己的唯一来源，交付的域数量由那两个清单推导出来，而不是手写（断言 "
+"``domain-list-derived``；``domain_list.hpp:36`` 与 "
+"``domain_list.hpp:43`` 就是那两个清单）。"
+
+#: ../../source/reference/pack.rst:157 5a54a2376201452cb2c4dbecf64d9c6b
+msgid "The uniform prior and its three invariants"
+msgstr "均匀先验及其三条不变量"
+
+#: ../../source/reference/pack.rst:159 6ce49ce45cde4b5fbb4c41c208ee0143
+msgid ""
+"``UniformModelBuilder`` turns a domain's own declarations into a "
+"``bayes::Model``. Three properties of the result are frozen contracts of "
+"the inference code rather than preferences of one domain, which is why "
+"they are written here instead of in a comment on one pack."
+msgstr ""
+"``UniformModelBuilder`` 把一个域自己的声明变成一个 ``bayes::Model``。"
+"结果的三个性质是推理代码冻结的契约，而非某一个域的偏好，这就是它们写在这里、而不是写在某个包注释里的原因。"
+
+#: ../../source/reference/pack.rst:164 18c4b76e826942ddb32a1a3fcc8fd91c
+msgid ""
+"``support[0]`` is the value a missing observation falls back to, so the "
+"most conservative value has to come first. The builder records that as "
+"``conservative_index: 0`` inside the same support data the engine reads, "
+"so the order and the claim cannot drift apart."
+msgstr ""
+"``support[0]`` 是缺失观测回退到的取值，所以最保守的取值必须排在首位。构建器把它记作引擎所读取的同一份支撑数据里的 "
+"``conservative_index: 0``，因此顺序与断言不会彼此漂移。"
+
+#: ../../source/reference/pack.rst:168 ce31ac372ee24967a9d532d817d052ee
+msgid ""
+"An equal ``alpha`` is an empty cell. Every cell starts at ``base_prior``,"
+" so a cell nobody observed equals the ``m0_alpha`` fallback and the "
+"distribution is uniform. A domain with no training data has no other "
+"honest prior."
+msgstr ""
+"相等的 ``alpha`` 就是一个空条件格。每个条件格都从 ``base_prior`` 起步，因此没有人观测过的条件格等于 "
+"``m0_alpha`` 回退，分布是均匀的。没有训练数据的域没有别的诚实先验。"
+
+#: ../../source/reference/pack.rst:171 3587e019b9444483adf391266c85c809
+msgid ""
+"``m0_alpha`` is frozen. The builder sets ``m0_frozen`` on every attribute"
+" it emits, because ``m0_alpha`` is the distribution an unreadable input "
+"falls to: if it learned, \"unknown input, safest output\" would stop "
+"holding after a few adaptations. ``alpha`` for a cell that was observed "
+"still learns, which is what keeps the feedback loop visible."
+msgstr ""
+"``m0_alpha`` 是冻结的。构建器对它产出的每个属性都设置 ``m0_frozen``，因为 ``m0_alpha`` "
+"是读不到的输入所落入的分布：如果它会学习，「未知输入、最安全输出」在几次适配之后就站不住了。被观测过的条件格的 ``alpha`` "
+"仍然会学习，这正是让反馈闭环保持可见的原因。"
+
+#: ../../source/reference/pack.rst:177 c973681dccd840ad817429c1719ca1e7
+msgid ""
+"Condition dimensions are what make the Bayesian half a model rather than "
+"a counter. Without ``condition_schema`` an attribute has one cell and "
+"``infer`` returns the same distribution for every observation. "
+"``add_condition`` registers the domain's own input dimensions and sets "
+"the cell count to their product."
+msgstr ""
+"条件维度才是让贝叶斯这一半成为模型、而不是计数器的东西。没有 ``condition_schema``，一个属性只有一个条件格，"
+"``infer`` 对任何观测都返回同一个分布。``add_condition`` 注册域自己的输入维度，"
+"并把条件格数量设为它们的乘积。"
+
+#: ../../source/reference/pack.rst:183 ef3f5a4cd56b4eb182ffa8a8226676cf
+msgid "Two checks that are easy to satisfy falsely"
+msgstr "两项很容易被虚假满足的检查"
+
+#: ../../source/reference/pack.rst:185 4faa38c1227e425b915de94f7ce9002b
+msgid ""
+"Both were once green without proving anything, so each reads its answer "
+"out of data rather than out of a claim."
+msgstr "两者都曾一度是绿的而什么也没证明，所以每一项都从数据里读出答案，而不是从断言里读。"
+
+#: ../../source/reference/pack.rst:188 65d73b91d6e44a5cb0bdedf9ed248145
+msgid ""
+"**Exhaustiveness.** ``input_case_count()`` is a pack's own assertion that"
+" it enumerated every input, and nothing can falsify it. Declaring "
+"``input_dim_sizes()`` supplies a denominator: the product of the factors "
+"must equal the count, and a mismatch fails the check."
+msgstr ""
+"**穷尽性。** ``input_case_count()`` 是域包自己关于「已枚举所有输入」的断言，没有什么能证伪它。声明 "
+"``input_dim_sizes()`` 提供了一个分母：各因素之积必须等于该计数，不一致就使检查失败。"
+
+#: ../../source/reference/pack.rst:192 ad82d64fa30f4c4f9fec55aac193dcd3
+msgid ""
+"**A conservative fallback.** A tie in the argmax takes the smallest "
+"index, so the value a missing observation falls back to is always "
+"``support[0]``. That makes \"the fallback is safe\" a property of the "
+"order of ``support``, which a later reordering would silently break. The "
+"pack therefore has to declare ``support.conservative_index``, and the "
+"check fails unless it is 0."
+msgstr ""
+"**保守的回退。** argmax 出现并列时取最小下标，因此缺失观测回退到的值永远是 ``support[0]``。"
+"这让「回退是安全的」成为 ``support`` 顺序的一个性质，而日后一次重排会悄悄打破它。因此域包必须声明 "
+"``support.conservative_index``，只要它不是 0，检查就失败。"
+
+#: ../../source/reference/pack.rst:199 c0ba1501eda74b0ab1e6c5709261996f
+msgid "When it says no"
+msgstr "拒绝的情形"
+
+#: ../../source/reference/pack.rst:201 9bba132f28b643eca62a44c7485f80bd
+msgid "``XPERT_ERR_RANGE`` is the only error code this group returns."
+msgstr "``XPERT_ERR_RANGE`` 是本组唯一返回的错误码。"
+
+#: ../../source/reference/pack.rst:207 b099be832a2148a39e33bc319cf14da7
+msgid "Code"
+msgstr "错误码"
+
+#: ../../source/reference/pack.rst:208 fac8c91a9cf14f7092185ec5d902ecf1
+msgid "Condition"
+msgstr "条件"
+
+#: ../../source/reference/pack.rst:209 5970916215dd402daf59474a593f3faa
+msgid "What to do"
+msgstr "怎么办"
+
+#: ../../source/reference/pack.rst:210 d3ab8dddd2914cefa2b657283ef50a68
+msgid "``XPERT_ERR_RANGE``"
+msgstr "``XPERT_ERR_RANGE``"
+
+#: ../../source/reference/pack.rst:211 d0cdcd51e74344e5912cc17ad97ebf0e
+msgid ""
+"``Vocabulary::add_input`` or ``add_output`` on a full list with a new "
+"canonical name (``vocabulary.hpp:47``)"
+msgstr ""
+"在已满的清单上用新的规范名调用 ``Vocabulary::add_input`` 或 ``add_output`` "
+"（``vocabulary.hpp:47``）"
+
+#: ../../source/reference/pack.rst:212 3af302d9189840889d5f6d0b57826f49
+msgid ""
+"reuse a name already in the list, which overwrites in place; otherwise "
+"raise the capacity constant and rebuild"
+msgstr "复用清单里已有的名称，就地覆盖；否则提高容量常量并重新构建"
+
+#: ../../source/reference/pack.rst:214 95e014f405cf4d60a28f0691ecf17233
+msgid ""
+"The conformance checks do not return codes. A finding is a sentence in "
+"``ConformanceReport::failures``, and an item that could not be checked is"
+" a sentence in ``skipped`` — missing contract is neither a pass nor a "
+"failure."
+msgstr ""
+"一致性检查不返回错误码。一项发现是 ``ConformanceReport::failures`` 里的一句话，"
+"一项无法检查的内容是 ``skipped`` 里的一句话——缺失契约既不算通过，也不算失败。"
+
+#: ../../source/reference/pack.rst:219 8c09e58584fd47679588559e85325a29
+msgid "What this group does not do"
+msgstr "本组不做什么"
+
+#: ../../source/reference/pack.rst:221 57fd304136a74c78a8a577c853dec560
+msgid ""
+"It does not decide. A pack declares; an engine evaluates. Neither trait "
+"turns a pack into a callable decision on its own."
+msgstr "它不做决策。域包负责声明；引擎负责求值。两个 trait 单独都不能把一个域包变成可调用的决策。"
+
+#: ../../source/reference/pack.rst:223 7c94990e31a547d2998f38ae52c03a79
+msgid ""
+"It does not certify. ``SafetyClass`` records an intended role, and no "
+"claim in the ledger raises it beyond that."
+msgstr "它不做认证。``SafetyClass`` 记录一个预期角色，账本里没有任何断言把它抬得更高。"
+
+#: ../../source/reference/pack.rst:225 a087fdd695bc42d7b743ce0c412c53f8
+msgid ""
+"It does not list internals: the traits' detection idiom and the "
+"registries' expansion are outside the contract."
+msgstr "它不列出内部实现：各 trait 的检测惯用法与注册表的展开都在契约之外。"
+
+#: ../../source/reference/pack.rst:227 78d306ffd43541cdbf80630518d40602
+msgid "It does not promise cycle counts or accuracy."
+msgstr "它不承诺周期数，也不承诺精度。"
+
+#: ../../source/reference/pack.rst:230 5572ff7e70f542a99ae9183faa88f926
+msgid "Related"
+msgstr "相关页面"
+
+#: ../../source/reference/pack.rst:232 f68987a7ef1e4aeea19a9089d4d64dcc
+msgid "the values a pack exchanges: :doc:`core`"
+msgstr "域包交换的值：:doc:`core`"
+
+#: ../../source/reference/pack.rst:233 adbb218edf5b49c583393a7c58ccc3af
+msgid "the domain vocabulary in prose: :doc:`../framework/vocabulary`"
+msgstr "以叙述方式介绍的域词表：:doc:`../framework/vocabulary`"
+
+#: ../../source/reference/pack.rst:234 1e510c8c63704a8c975cd5368d69c9a9
+msgid ""
+"why one pack can serve one engine and not the other: "
+":doc:`../framework/engines`"
+msgstr "为什么一个包可以服务一个引擎而不服务另一个：:doc:`../framework/engines`"
+
+#: ../../source/reference/pack.rst:236 20f3404ed7f64bb2a060305190214265
+msgid ""
+"Three claim ids cover part of this page. ``domain-list-derived`` covers "
+"the fact that the delivered count comes from the registry. ``bounded-"
+"containers-refuse`` covers the vocabulary's refusal instead of overwrite."
+" ``interface-split-is-declared`` covers which trait each engine "
+"satisfies. No claim in the ledger covers ``PackManifest``'s individual "
+"declaration lists or ``ConformanceReport``; those are read from "
+"``manifest.hpp`` and ``conformance.hpp``."
+msgstr ""
+"三个断言 id 覆盖本页的一部分。``domain-list-derived`` 覆盖「交付数量来自注册表」这一点。"
+"``bounded-containers-refuse`` 覆盖词表以拒绝代替覆盖。"
+"``interface-split-is-declared`` 覆盖每个引擎满足哪个 trait。账本里没有断言覆盖 "
+"``PackManifest`` 的各项声明清单或 ``ConformanceReport``；它们读自 "
+"``manifest.hpp`` 与 ``conformance.hpp``。"
+
+#: ../../source/reference/pack.rst:243 52b6f4bb8bbe4646bf77e368877f33cb
+msgid ""
+"The contract in *What a pack must declare* and the two checks below it "
+"are also uncovered: they describe what the check demands, which is a "
+"property of ``conformance.hpp`` rather than a measurement. One claim "
+"touches the uniform prior: ``f2-bayes-frozen-fallback`` shows the "
+"``m0_alpha`` fallback does not learn, measured on one delivered pack. The"
+" builder-wide statement above is broader than that gate: it comes from "
+"``uniform_model.hpp``, which sets ``m0_frozen`` on every attribute it "
+"emits."
+msgstr ""
+"「一个域包必须声明什么」里的契约，以及它下面的两项检查，同样没有断言覆盖：它们描述的是检查要求什么，这是 "
+"``conformance.hpp`` 的性质，而不是一次测量。只有一条断言触及均匀先验："
+"``f2-bayes-frozen-fallback`` 表明 ``m0_alpha`` 回退不会学习，是在一个交付的包上测得的。"
+"上文那条覆盖整个构建器的陈述比这道门更宽：它来自 ``uniform_model.hpp``，那里对它产出的每个属性都设置了 "
+"``m0_frozen``。"

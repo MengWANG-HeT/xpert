@@ -1,0 +1,419 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 15:41+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/reference/examples.rst:2 789ed8464f4c49558d640ac007f1c67a
+msgid "Domain examples"
+msgstr "领域示例"
+
+#: ../../source/reference/examples.rst:4 50aa125b2879405794fdd7a8de97f5c7
+msgid ""
+"The domains shipped as worked examples: one problem, a rule pack per "
+"domain, a uniform-prior Bayesian pack for nine of them, and the washing-"
+"machine C entry."
+msgstr "作为可运行示例交付的各域：一个问题、每个域一个规则包、其中九个带一个均匀先验的贝叶斯包，以及洗衣机的 C 入口。"
+
+#: ../../source/reference/examples.rst:8 571cac7d29c54048b17fb7790006ddf3
+msgid "This group serves"
+msgstr "本组服务于什么"
+
+#: ../../source/reference/examples.rst:10 2de430192da44c74b288a3fc0adf874f
+msgid ""
+"Read this page when you want a model to imitate rather than a theory, or "
+"when you are wiring one of the delivered domains into a caller. The "
+"washing machine is the frozen specification; the other nine are walk-"
+"through skeletons."
+msgstr "当你要的是一个可以仿效的模型而不是一套理论，或者当你把某个交付的域接到调用方里时，读这一页。洗衣机是冻结的规格；另外九个是走查用的骨架。"
+
+#: ../../source/reference/examples.rst:15 c6330f4c300242ccb9e3d5df3c636a3e
+msgid "Entry points"
+msgstr "入口"
+
+#: ../../source/reference/examples.rst:21 7efd0a761cbd419ba6fc52b2daeed781
+msgid "Entry"
+msgstr "入口"
+
+#: ../../source/reference/examples.rst:22 2ee4863388a1439aa3f9a28dc80077c2
+msgid "Input"
+msgstr "输入"
+
+#: ../../source/reference/examples.rst:23 9af567dcc2674e8997906027d7484661
+msgid "Returns"
+msgstr "返回"
+
+#: ../../source/reference/examples.rst:24 e46340ff12984ddfb5d59c655dab4dfd
+msgid "Failure"
+msgstr "失败情形"
+
+#: ../../source/reference/examples.rst:25 a62c0bba9d204babbae5d16b406066e6
+msgid "``DishwasherRulePack::manifest``"
+msgstr "``DishwasherRulePack::manifest``"
+
+#: ../../source/reference/examples.rst:26
+#: ../../source/reference/examples.rst:30
+#: ../../source/reference/examples.rst:34
+#: ../../source/reference/examples.rst:38
+#: ../../source/reference/examples.rst:42 1b884bd816644d8a96a42e364d516933
+#: 6b64d24ba99b4a048fe4c2700456d8c2 733244095a9545e58ba39280ef8f8088
+#: b3ed4494aa804e27848d5ed859d9bf72 bae60e18c8794d4e954399e7d6ba9958
+msgid "nothing"
+msgstr "无"
+
+#: ../../source/reference/examples.rst:27
+#: ../../source/reference/examples.rst:39
+#: ../../source/reference/examples.rst:43 b5c4b498695a46148f1f3b2f0620b778
+#: bd24b6b2490d49f6b9b95ccc4ece57b1 c6a7ef4a8a9646f283d56b44e80eb5c0
+msgid "a ``PackManifest``"
+msgstr "一个 ``PackManifest``"
+
+#: ../../source/reference/examples.rst:28 7530b3b7f13b403dac81be6e6826d603
+msgid ""
+"cannot fail; it fills a struct from constants and returns it "
+"(``dishwasher.hpp:149``)"
+msgstr "不会失败；它用常量填充一个结构体并返回（``dishwasher.hpp:149``）"
+
+#: ../../source/reference/examples.rst:29 bf91ea5e80964972918fbe45fc9f693d
+msgid "``DishwasherBayesPack::make_uniform_model``"
+msgstr "``DishwasherBayesPack::make_uniform_model``"
+
+#: ../../source/reference/examples.rst:31
+#: ../../source/reference/examples.rst:35 0a5d37351bf04836baf18a7f96d78bf9
+#: 9b230e5d77754a5597176be540d6d1a4
+msgid "a ``bayes::Model``"
+msgstr "一个 ``bayes::Model``"
+
+#: ../../source/reference/examples.rst:32 229c9d65f7dc46db820b9ea364dfc0fc
+msgid ""
+"cannot fail; it builds from declared dimensions and a fixed prior "
+"(``dishwasher.hpp:173``)"
+msgstr "不会失败；它由声明的维度与一个固定先验构建（``dishwasher.hpp:173``）"
+
+#: ../../source/reference/examples.rst:33 e15c3a5995ac4f48ac74f4c4984372e2
+msgid "``DryerBayesPack::make_uniform_model``"
+msgstr "``DryerBayesPack::make_uniform_model``"
+
+#: ../../source/reference/examples.rst:36 9b2f07c9dabc4d5a9024837aa99e48f4
+msgid "cannot fail; same construction as the other eight (``dryer.hpp:176``)"
+msgstr "不会失败；与另外八个是同样的构造（``dryer.hpp:176``）"
+
+#: ../../source/reference/examples.rst:37 8bff2629b0fc4a178996b56979e23646
+msgid "``TriageRulePack::manifest``"
+msgstr "``TriageRulePack::manifest``"
+
+#: ../../source/reference/examples.rst:40 010951cbb872411abd21f6528bce9e6c
+msgid "cannot fail; constants into a struct (``triage.hpp:139``)"
+msgstr "不会失败；常量填进结构体（``triage.hpp:139``）"
+
+#: ../../source/reference/examples.rst:41 3e2b0325c1bb4bd398e68f6504629150
+msgid "``WashingRulePack::manifest``"
+msgstr "``WashingRulePack::manifest``"
+
+#: ../../source/reference/examples.rst:44 bcd4fe98035840dd8985da01b51dfcfb
+msgid "cannot fail; the frozen manifest is a constant set (``rule_pack.hpp:777``)"
+msgstr "不会失败；冻结的 manifest 就是一组常量（``rule_pack.hpp:777``）"
+
+#: ../../source/reference/examples.rst:45 09b4b58ae3d142178123b17fa9a8768e
+msgid "``xpert_washing_evaluate``"
+msgstr "``xpert_washing_evaluate``"
+
+#: ../../source/reference/examples.rst:46 8c365d25043d4bea8a7a86ee070f7851
+msgid "a request struct and a result struct"
+msgstr "一个请求结构体和一个结果结构体"
+
+#: ../../source/reference/examples.rst:47 bee1a64152264a5fa0ab6f96a1e7b74b
+msgid "a status code"
+msgstr "一个状态码"
+
+#: ../../source/reference/examples.rst:48 d25405dc89f84021a8c6f7f177c74719
+msgid ""
+"``XPERT_ERR_NULL`` for a missing argument, ``XPERT_ERR_RANGE`` for more "
+"items than the array holds (``washing_api.h:64``)"
+msgstr ""
+"参数缺失时返回 ``XPERT_ERR_NULL``，项目数超过数组容量时返回 ``XPERT_ERR_RANGE`` "
+"（``washing_api.h:64``）"
+
+#: ../../source/reference/examples.rst:50 ff9ec0f7d5374769bdaf9ebe7e208c4b
+msgid ""
+"The table shows one representative call per shape rather than all of "
+"them. Each of the nine skeletons exposes the same two hooks, so nine "
+"manifest builders and nine uniform-model builders exist; the washing pack"
+" exposes a manifest and a richer rule pipeline instead of a Bayesian "
+"schema."
+msgstr ""
+"表中每种形态只列一个代表性调用，而不是全部。九个骨架各自暴露同样的两个钩子，因此存在九个 manifest "
+"构建器和九个均匀模型构建器；洗衣机的包暴露一个 manifest 和一条更丰富的规则流水线，而不是贝叶斯 schema。"
+
+#: ../../source/reference/examples.rst:56 10c2da517a404ec281b42bae6abe2d21
+msgid "Data shapes"
+msgstr "数据形态"
+
+#: ../../source/reference/examples.rst:62 69847e41979e4c21b83de7416c4a6a61
+msgid "Shape"
+msgstr "形态"
+
+#: ../../source/reference/examples.rst:63 b6c554e004194e30aef9aa254f4fc1a1
+msgid "What it holds"
+msgstr "承载什么"
+
+#: ../../source/reference/examples.rst:64 13711a00f5ea410788b06d6c48c9bde7
+msgid "Units and frame"
+msgstr "单位与基准"
+
+#: ../../source/reference/examples.rst:65 cc10a8218c6b48f2b02f034963f2a1ef
+msgid "Default meaning"
+msgstr "默认含义"
+
+#: ../../source/reference/examples.rst:66 4683cc4fb2504daca3f32e80b417aba8
+msgid "a domain ``Input``"
+msgstr "一个域的 ``Input``"
+
+#: ../../source/reference/examples.rst:67 798f7b18795d4514a4188cdf055a0442
+msgid "the enumeration values that domain reads"
+msgstr "该域读取的枚举值"
+
+#: ../../source/reference/examples.rst:68 9bcbf4130c224cdeb417ea2f7810a6a6
+msgid "a classification; any quantity it carries is named by the domain"
+msgstr "一个分类；它携带的任何量都由域命名"
+
+#: ../../source/reference/examples.rst:69 a0bbaa2d3f2341969e351d25f068743a
+msgid "zero-valued enumerators, which no domain treats as a real reading"
+msgstr "取值为零的枚举量，没有域把它当作真实读数"
+
+#: ../../source/reference/examples.rst:70 8e22b81f42394f78ab31b764e0e61a1e
+msgid "a domain ``Output``"
+msgstr "一个域的 ``Output``"
+
+#: ../../source/reference/examples.rst:71 82288dc41a1a485fac6aa586fbc04370
+msgid "the value the rule engine recommends"
+msgstr "规则引擎建议的值"
+
+#: ../../source/reference/examples.rst:72 3d2dbdd4b6944429bbf9753416de26d5
+msgid "a classification or a setpoint in the domain's own unit"
+msgstr "一个分类，或一个以域自身单位表示的设定点"
+
+#: ../../source/reference/examples.rst:73 452dd8f4cfc44293b24490868fc4b294
+msgid "zero-valued enumerators, which map to the conservative choice"
+msgstr "取值为零的枚举量，它们映射到保守选择"
+
+#: ../../source/reference/examples.rst:74 957faa261ac04239a926e3992c498e91
+msgid "``WashRequest``"
+msgstr "``WashRequest``"
+
+#: ../../source/reference/examples.rst:75 fbb28484239a47f294c940f24d9df729
+msgid "a garment array, a color strategy and a color group"
+msgstr "一个衣物数组、一个颜色策略和一个颜色组"
+
+#: ../../source/reference/examples.rst:76 8419e2be8b8e43c99d61ed3b4c50b550
+msgid "masses in grams; the garment struct names each field's unit"
+msgstr "质量以克为单位；衣物的结构体为每个字段写明单位"
+
+#: ../../source/reference/examples.rst:77 b93a4e3079f44867ab09d20f7851d598
+msgid "no items, which the C entry refuses to evaluate"
+msgstr "没有项目，C 入口会拒绝求值"
+
+#: ../../source/reference/examples.rst:78 86209b83842f454b99479792d0f63fec
+msgid "``WashResult``"
+msgstr "``WashResult``"
+
+#: ../../source/reference/examples.rst:79 b8152f9df5d9480fac887dc5b1a5eb46
+msgid "a status, a program, and the recommended settings"
+msgstr "一个状态、一个程序和推荐设置"
+
+#: ../../source/reference/examples.rst:80 4d0541dd286e4e05b9766307a870a16f
+msgid "temperature in degrees Celsius, spin in rpm, durations in minutes"
+msgstr "温度以摄氏度、转速以 rpm、时长以分钟"
+
+#: ../../source/reference/examples.rst:81 c2fc29d5bc2e4b75bb9189cf0465b9a4
+msgid "unspecified fields carry a negative sentinel rather than zero"
+msgstr "未指定的字段带一个负的哨兵值，而不是零"
+
+#: ../../source/reference/examples.rst:82 c1314b65dbdf4d2fba9957879865838e
+msgid "the C request struct"
+msgstr "C 请求结构体"
+
+#: ../../source/reference/examples.rst:83 08927c3ac2e54b2fa94c63b2bf7e4332
+msgid "a count, a fixed array of items, and two color fields"
+msgstr "一个计数、一个定长项目数组和两个颜色字段"
+
+#: ../../source/reference/examples.rst:84 f72d73a234c64abeb9dd095d526a95c6
+msgid "the same units as the C++ shapes, flattened"
+msgstr "与 C++ 形态相同的单位，但被展平"
+
+#: ../../source/reference/examples.rst:85 c26b7390ab9a4259aa8f4947ff7239b6
+msgid "a zero count, which is refused"
+msgstr "计数为零，会被拒绝"
+
+#: ../../source/reference/examples.rst:86 c92c626d8244443f9679e1f50c5f0e24
+msgid "the C result struct"
+msgstr "C 结果结构体"
+
+#: ../../source/reference/examples.rst:87 9ad2479f2bcd406d84654795a02edcff
+msgid "the same fields as ``WashResult``, as plain integers and pointers"
+msgstr "与 ``WashResult`` 相同的字段，以普通整数与指针表示"
+
+#: ../../source/reference/examples.rst:88 50bced26ac594e3c8437896ddd2e2771
+msgid "the same units"
+msgstr "相同的单位"
+
+#: ../../source/reference/examples.rst:89 ae4efd7152164cd5b78eb98871e94f64
+msgid "sentinels as in the C++ shape"
+msgstr "与 C++ 形态相同的哨兵值"
+
+#: ../../source/reference/examples.rst:91 0ff59b92cfdd4629915fae6e5a9c32f7
+msgid ""
+"The C array holds a fixed number of items (``washing_api.h:39``), and the"
+" C++ side derives its own bound from that same macro rather than "
+"declaring a second one (``types.hpp:33``)."
+msgstr ""
+"C 数组容纳固定数量的项目（``washing_api.h:39``），而 C++ "
+"侧从同一个宏推导出自己的上界，而不是另声明一个（``types.hpp:33``）。"
+
+#: ../../source/reference/examples.rst:95 a318c381691c4f26856d9aba1a6d2e00
+msgid ""
+"Every Bayesian pack here is a uniform-prior skeleton, not a trained model"
+" (claim ``dryer-bayes-skeleton``). Nine domains carry one and the washing"
+" machine does not: its Bayesian side is a runtime model file, which is "
+"why the rule list and the Bayesian list differ in length "
+"(``domain_list.hpp:36``, ``domain_list.hpp:43``)."
+msgstr ""
+"这里的每个贝叶斯包都是均匀先验骨架，不是训练过的模型（断言 ``dryer-bayes-"
+"skeleton``）。九个域各带一个，洗衣机不带：它的贝叶斯侧是运行期模型文件，这就是规则清单与贝叶斯清单长度不同的原因（``domain_list.hpp:36``、``domain_list.hpp:43``）。"
+
+#: ../../source/reference/examples.rst:102 47709f69fc08472a99ce0b8c81cf770d
+msgid "When it says no"
+msgstr "拒绝的情形"
+
+#: ../../source/reference/examples.rst:108 3c2c5ae900a84b3aae27ca330fbb6c94
+msgid "Code"
+msgstr "错误码"
+
+#: ../../source/reference/examples.rst:109 baf6b5a62c3f4713b2c9c77e07826d66
+msgid "Condition"
+msgstr "条件"
+
+#: ../../source/reference/examples.rst:110 48ccdd277a2545b59b3244d0bbbe79cd
+msgid "What to do"
+msgstr "怎么办"
+
+#: ../../source/reference/examples.rst:111 25ab96a3427c44b8a172fdf4957b2bc7
+msgid "``XPERT_ERR_NULL``"
+msgstr "``XPERT_ERR_NULL``"
+
+#: ../../source/reference/examples.rst:112 2c6876a89f64448480e38668c8dab0ee
+msgid ""
+"``xpert_washing_evaluate`` is given a null request or result pointer "
+"(``bridge.cpp:202``)"
+msgstr "传给 ``xpert_washing_evaluate`` 的请求或结果指针为空（``bridge.cpp:202``）"
+
+#: ../../source/reference/examples.rst:113 d2e456a9e93c44309b466efa827473a5
+msgid "pass both pointers; the C entry owns neither"
+msgstr "两个指针都传进来；C 入口不拥有其中任何一个"
+
+#: ../../source/reference/examples.rst:114 2a67c81b19844f8d95577a735f65d23a
+msgid "``XPERT_ERR_RANGE``"
+msgstr "``XPERT_ERR_RANGE``"
+
+#: ../../source/reference/examples.rst:115 a91e59c961b74ddcbb65a607c1b9fca7
+msgid ""
+"the request carries more items than the fixed array holds "
+"(``bridge.cpp:205``)"
+msgstr "请求携带的项目数超过定长数组容量（``bridge.cpp:205``）"
+
+#: ../../source/reference/examples.rst:116 b2098c70d9684c0c9c960619e683bbe6
+msgid "split the load, or raise the bound and rebuild both the C and C++ sides"
+msgstr "拆分这一炉，或提高上界并同时重建 C 与 C++ 两侧"
+
+#: ../../source/reference/examples.rst:118 1db23dc1cfef41eca987cdcd1dcc5dbc
+msgid ""
+"The two ``manifest`` builders and the nine uniform-model builders do not "
+"return codes: a skeleton either compiles with its declared dimensions or "
+"it does not."
+msgstr "这两个 ``manifest`` 构建器和九个均匀模型构建器都不返回错误码：一个骨架要么按它声明的维度通过编译，要么不通过。"
+
+#: ../../source/reference/examples.rst:122 23c2658803e74e0cad0ed63f316e0cea
+msgid "What this group does not do"
+msgstr "本组不做什么"
+
+#: ../../source/reference/examples.rst:124 db6c32f5604e4533a5f18dbf764cde26
+msgid ""
+"It does not claim that a skeleton is effective. Nine domains are walked "
+"through, and their outputs are not validated for real-world behaviour."
+msgstr "它不声称骨架是有效的。九个域只是被走查一遍，它们的输出没有为真实场景中的行为做过验证。"
+
+#: ../../source/reference/examples.rst:126 f177338e9421446492742d827805994f
+msgid ""
+"It does not make the ten domains symmetric. One domain is the frozen "
+"specification, nine are skeletons, and only nine have a Bayesian pack."
+msgstr "它不让十个域彼此对称。一个域是冻结的规格，九个是骨架，且只有九个带贝叶斯包。"
+
+#: ../../source/reference/examples.rst:128 e65382c9908440098b6b3d7a29bc0f3e
+msgid ""
+"It does not list internals: the per-domain rule tables are outside the "
+"contract and are read from the headers when needed."
+msgstr "它不列出内部实现：各域的规则表在契约之外，需要时从头文件里读。"
+
+#: ../../source/reference/examples.rst:130 a2a826a3c8394e87abaa7740f52ce08f
+msgid "It does not promise cycle counts or accuracy."
+msgstr "它不承诺周期数，也不承诺精度。"
+
+#: ../../source/reference/examples.rst:133 e5be6767064044f989459d15c2278e1d
+msgid "Related"
+msgstr "相关页面"
+
+#: ../../source/reference/examples.rst:135 4672134469f2404c89d7d8cebeab2a64
+msgid "what every pack shares: :doc:`pack`"
+msgstr "每个包共有的东西：:doc:`pack`"
+
+#: ../../source/reference/examples.rst:136 3067d5c58a194d2bb5c38e011c5eda3f
+msgid "the values a decision is made of: :doc:`core`"
+msgstr "决策由哪些值构成：:doc:`core`"
+
+#: ../../source/reference/examples.rst:137 1c3bcabc8f2342d1a886af454e3b8b29
+msgid "the engine that drives a rule pack: :doc:`rule`"
+msgstr "驱动规则包的引擎：:doc:`rule`"
+
+#: ../../source/reference/examples.rst:138 fc5a6fa67b704be1beced4c291a0c17b
+msgid "the engine behind the Bayesian packs: :doc:`bayes`"
+msgstr "贝叶斯包背后的引擎：:doc:`bayes`"
+
+#: ../../source/reference/examples.rst:139 4c8a1fa7c42a4c5fa8b6ed075d5b4101
+msgid "the flagship written up end to end: :doc:`../examples/washing_machine`"
+msgstr "从头到尾写透的旗舰域：:doc:`../examples/washing_machine`"
+
+#: ../../source/reference/examples.rst:140 e653183a5d694cac8806a995870ce5d4
+msgid "a skeleton written up end to end: :doc:`../examples/dryer`"
+msgstr "从头到尾写透的一个骨架：:doc:`../examples/dryer`"
+
+#: ../../source/reference/examples.rst:142 ee24ad5393b94f3b822d1a2671448113
+msgid ""
+"Three claim ids cover part of this page. ``washing-frozen`` covers the "
+"flagship's status as the frozen specification. ``dryer-skeleton`` covers "
+"the skeletons' character: runnable and explained, with no accuracy "
+"claimed. ``f2-bayes-observation-discriminates`` covers the conditional "
+"structure of the nine Bayesian packs, which is what keeps them from being"
+" a single uniform distribution. No claim in the ledger covers the "
+"individual domain enumerations; those are read from each "
+"``examples/*.hpp`` header."
+msgstr ""
+"三个断言 id 覆盖本页的一部分。``washing-frozen`` 覆盖旗舰域作为冻结规格的地位。``dryer-skeleton`` "
+"覆盖骨架的性格：可运行、有解释，且不声称精度。``f2-bayes-observation-discriminates`` "
+"覆盖九个贝叶斯包的条件结构，正是它使它们不只是一个均匀分布。账本里没有断言覆盖各个域的枚举量；它们读自每个 ``examples/*.hpp`` "
+"头文件。"
+
