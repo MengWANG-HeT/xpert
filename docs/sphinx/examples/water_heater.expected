@@ -1,0 +1,12 @@
+water_heater_rule: 9 cases over 3 x 3
+  safe49        7
+  warm55        1
+  store60       1
+case 0 -> safe49
+case 8 -> safe49
+unknown-last: use=Fallback inlet=Fallback
+heat_level     safe49      warm55      store60
+prior          0.3333      0.3333      0.3333      -> safe49
+apply_feedback -> 0
+post           0.5000      0.2500      0.2500      -> safe49
+no observation 0.3333      0.3333      0.3333      -> safe49

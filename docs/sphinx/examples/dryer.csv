@@ -1,0 +1,23 @@
+# xpert decision table v1
+# domain=dryer
+# dims=fabric:4,load_size:4
+# values=fabric:cotton|synthetic|wool|unknown
+# values=load_size:small|medium|large|unknown
+# labels=low|medium|high
+case,d0,d1,label
+0,0,0,high
+1,1,0,low
+2,2,0,low
+3,3,0,low
+4,0,1,high
+5,1,1,low
+6,2,1,low
+7,3,1,low
+8,0,2,medium
+9,1,2,low
+10,2,2,low
+11,3,2,low
+12,0,3,low
+13,1,3,low
+14,2,3,low
+15,3,3,low

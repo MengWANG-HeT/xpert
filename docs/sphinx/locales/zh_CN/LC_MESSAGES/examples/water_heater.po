@@ -3,12 +3,11 @@
 # This file is distributed under the same license as the xpert package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 16:27+0800\n"
+"POT-Creation-Date: 2026-12-08 14:36+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,19 +18,43 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/examples/water_heater.rst:2 814145556feb43b58f40d6e1e4fffb34
+#: ../../source/examples/water_heater.rst:2 b067007d6c2d4bcf99440c6d6ec4e2a5
 msgid "Water heater: an F2 example"
 msgstr "热水器：一个 F2 示例"
 
-#: ../../source/examples/water_heater.rst:-1 f7344cb67d1c40139320d63c93049f2a
+#: ../../source/examples/water_heater.rst:-1 214e21a2b0474d58aa91c92c01899a1f
 msgid "Fidelity"
 msgstr "保真度"
 
-#: ../../source/examples/water_heater.rst:8 7ddbbe82526c41cbb5fc06fb4d389bbe
+#: ../../source/examples/water_heater.rst:7 dfb4cac8b58e41028d2ea940127d6cea
+msgid ""
+"A domestic water heater stores energy in a tank and is asked for two "
+"temperatures that must not be the same: hot enough to be useful, cool "
+"enough at the tap not to scald."
+msgstr "家用热水器把能量存在水箱里，却被要求两个不能相同的温度：热到有用，冷到出口不会烫伤人。"
+
+#: ../../source/examples/water_heater.rst:11 2c51faa0ee4c469595e7a80fc805233c
+msgid ""
+"The reader brings the draw and the incoming water temperature. The "
+"decision is one of three setpoints: 49, 55 or 60 °C."
+msgstr "读者带来取水用途与进水温度。决策是三个设定温度之一：49、55 或 60 °C。"
+
+#: ../../source/examples/water_heater.rst:14 a446a1fc96bf4c36b64a6ef69cfc0e9d
+msgid ""
+"This page is the washing-machine loop with a different vocabulary and a "
+"different conservative answer: the scald-safe setpoint. A shower draw "
+"returns 49 °C unconditionally because this example has no thermostatic "
+"mixing valve, so the stored temperature is the temperature that reaches a"
+" person."
+msgstr ""
+"本页就是洗衣机那条闭环，换了一套词表，也换了一个保守答案：防烫的那个设定。淋浴取水无条件返回 49 "
+"°C，因为本示例没有恒温混水阀，所以储水温度就是到达人身上的温度。"
+
+#: ../../source/examples/water_heater.rst:20 01800c449de148d5970d53184b00aa32
 msgid "Dual-engine coexistence"
 msgstr "双引擎共存"
 
-#: ../../source/examples/water_heater.rst:12 2b6d5380baf9461c972b37717d888628
+#: ../../source/examples/water_heater.rst:24 ae36995f32924441adec60d82bf4b881
 msgid ""
 "This example is **uncalibrated**. It shows how a domestic hot-water "
 "setpoint domain is wired into both engines; it does not establish scald "
@@ -41,68 +64,79 @@ msgstr ""
 "本示例属于 :strong:`未标定` "
 "结构。它演示生活热水设定温度这一域如何同时接入两个引擎；它不为任何真实装置确立防烫安全、军团菌控制，也不确立对任何管道规范的符合性。"
 
-#: ../../source/examples/water_heater.rst:17 1c8ada478cd84849b5ae6b2eaefc96e7
+#: ../../source/examples/water_heater.rst:29 e00d70c05b524e37b5e25e4f9c753ff5
 msgid "Input vocabulary"
 msgstr "输入词表"
 
-#: ../../source/examples/water_heater.rst:23 a56c566876d8460696810d75581b3e3e
+#: ../../source/examples/water_heater.rst:35 5f34fe8f54c447c39b54a98f2fc550cb
 msgid "Dimension"
 msgstr "维度"
 
-#: ../../source/examples/water_heater.rst:24 453fbaceac794d5587e26d58a350d0e0
+#: ../../source/examples/water_heater.rst:36 7c1f7c76cecf4f57bc55b72ee9de3835
 msgid "Values"
 msgstr "取值"
 
-#: ../../source/examples/water_heater.rst:25 a7b619529b9648d1aae58fa95257614d
+#: ../../source/examples/water_heater.rst:37 4a12d707f41a4aea8965049a346861c2
 msgid "Unknown means"
 msgstr "Unknown 的含义"
 
-#: ../../source/examples/water_heater.rst:26 22bff498fd80437bb07a103433c1804f
+#: ../../source/examples/water_heater.rst:38 4d9f120341bb4cdcb902b896532eb317
 msgid "Use"
 msgstr "用途"
 
-#: ../../source/examples/water_heater.rst:27 9c01cd7f86f4480c9e44f9041a198182
+#: ../../source/examples/water_heater.rst:39 2b5fbb5161694e7c904dc971fd98926b
 msgid "shower, dishwashing"
 msgstr "淋浴、洗碗"
 
-#: ../../source/examples/water_heater.rst:28 05f6cad0664544c7bb5db294e034f1cf
+#: ../../source/examples/water_heater.rst:40 ce1ea9df6e26450ca195f1e1bb339892
 msgid "the draw was not identified"
 msgstr "无法判断是哪一路取水"
 
-#: ../../source/examples/water_heater.rst:29 678d7d8637754956b750f75685a71252
+#: ../../source/examples/water_heater.rst:41 0b4c3eb7773f4cb08cec37afbedcfc2e
 msgid "Inlet temperature"
 msgstr "进水温度"
 
-#: ../../source/examples/water_heater.rst:30 a9ce841c8afc4d24ac463e3204bc39ff
+#: ../../source/examples/water_heater.rst:42 4be7678044bb4af58768d9ed48587ba0
 msgid "cold, normal"
 msgstr "冷、常温"
 
-#: ../../source/examples/water_heater.rst:31 4e4ad2a7ec70415daeca286fcd4f345d
+#: ../../source/examples/water_heater.rst:43 bd06d18818ec41588bbba3460d45cca1
 msgid "the incoming water temperature was not read"
 msgstr "没有读取进水温度"
 
-#: ../../source/examples/water_heater.rst:33 cd1c99da143e41d38dc55119f692ebd2
+#: ../../source/examples/water_heater.rst:45 93143f46c9ab4a6bb54ad534d7aa4fb4
 msgid ""
 "The Bayesian pack declares one categorical target, ``heat_level``, over "
 "the three setpoint steps the rule engine can return."
 msgstr "贝叶斯包声明一个有类别目标 ``heat_level``，覆盖规则引擎可能返回的三个设定温度档。"
 
-#: ../../source/examples/water_heater.rst:37 3a9e61d054f941a3beb40ce08e467953
+#: ../../source/examples/water_heater.rst:48 4b8121941333473d9a4ac0f9ed4d7dce
+msgid ""
+"Two dimensions, three draws by three inlet temperatures. The header a "
+"reader would open is ``include/xpert/examples/water_heater.hpp``; the "
+"``Values`` column below is the ``Use`` and ``Inlet`` enumerators "
+"verbatim, and the same list becomes the figure's axis labels."
+msgstr ""
+"两个维度：3 种取水用途 × 3 档进水温度。读者会打开的头文件是 "
+"``include/xpert/examples/water_heater.hpp``，下表 ``Values`` 列逐字取自 ``Use`` 与"
+" ``Inlet`` 的枚举值，同一份列表也正是图的坐标轴刻度。"
+
+#: ../../source/examples/water_heater.rst:54 6955137ca8bf44df888578c311370aca
 msgid "Derived facts and conditions"
 msgstr "派生事实与条件"
 
-#: ../../source/examples/water_heater.rst:39 51bf43e83bb040a2927fffba2b7b65de
+#: ../../source/examples/water_heater.rst:56 7013593d8b3e4639abadec1e4e592df3
 msgid ""
 "No derived facts. The setpoint is a function of the level, so the level "
 "is the only thing the decision produces; the page shows the number as "
 "well because a reader needs it."
 msgstr "没有派生事实。设定温度是档位的函数，所以决策真正产出的只有档位；页面同时给出数字，因为读者需要它。"
 
-#: ../../source/examples/water_heater.rst:43 a7afe0bbff8548d883cb6f28b442819f
+#: ../../source/examples/water_heater.rst:60 933a750355e94a07bd5028fc0f55824d
 msgid "Decision cascade (rule engine)"
 msgstr "决策级联（规则引擎）"
 
-#: ../../source/examples/water_heater.rst:45 049b6fa734c143b4b322ad13b55f52cf
+#: ../../source/examples/water_heater.rst:62 fdd4bd1f02dc4cdcb144d4803ec27b6f
 msgid ""
 "Three use values by three inlet values is 9 cases, and the conformance "
 "suite asserts the declared product equals the declared case count. "
@@ -115,7 +149,7 @@ msgstr ""
 "°C：本示例的出水口没有恒温混合阀，所以储水温度就是人接触到的温度。其余用途逐级上调——常温进水 55 °C、冷水进水 60 "
 "°C——以储存足够的热水。"
 
-#: ../../source/examples/water_heater.rst:51 29049b7fd5f2442b8f745ac32defc255
+#: ../../source/examples/water_heater.rst:68 8a8391c9375c4b22a6e003f9b77d742c
 msgid ""
 "Either unknown value returns 49 °C. The conservative choice is not the "
 "coldest one: 49 °C is at the scald ceiling and above the range where "
@@ -125,125 +159,214 @@ msgstr ""
 "任一维为 Unknown 都返回 49 °C。保守选择并不是最冷的那一档：49 °C "
 "正好是防烫上限，且高于军团菌繁殖最快的区间，所以在不知道用途时只有这一档站得住。"
 
-#: ../../source/examples/water_heater.rst:56 f49d23fe2a164031a9a50c1003230297
+#: ../../source/examples/water_heater.rst:72 925915d503d44e268c243dc42b9c2823
+msgid ""
+"Nine cases, the smallest table in this set. The program walks "
+"``input_case()`` from 0 to 8, counts the setpoints and names cases 0 and "
+"8; the enumeration writes ``water_heater.csv``. Dimension 0 varies "
+"fastest, so case ``i`` is column ``i % 3`` and row ``i / 3``."
+msgstr ""
+"9 个用例小到可以全部打印。下面的程序从 0 到 8 走一遍 ``input_case()``，统计返回的加热档并点名两个用例；同一遍枚举写出了 "
+"``water_heater.csv``，也正是图所绘制的内容。第 0 维变化最快，所以第 ``i`` 例在第 ``i % 3`` 列、第 ``i"
+" / 3`` 行——这也是 ``xpert_rule_decide`` 采用的约定，正是 CSV 可以只写 ``d0`` 与 ``d1`` "
+"而不写用例号的原因。"
+
+#: ../../source/examples/water_heater.rst:77 94fe511a6b384daba329a9153a34d674
+msgid "examples/water_heater.cxx — the decision table"
+msgstr "examples/water_heater.cxx —— 决策表"
+
+#: ../../source/examples/water_heater.rst:90 7c0b9fba41f64c86b75e26bfcaf91540
+msgid ""
+"the nine water-heater cases, coloured by the setpoint step the rule "
+"engine returns"
+msgstr "9 个热水器用例，按规则引擎返回的加热档着色"
+
+#: ../../source/examples/water_heater.rst:90 13c659e0ea4f44d79d32dac75841af75
+msgid ""
+"Every cell is one call to ``evaluate()``. Seven of the nine return "
+"``safe49``: the whole shower column, the whole ``unknown`` use column, "
+"and the one cell where a known draw meets an unread inlet. **It does not "
+"show a stored volume, a recovery time or a confidence; the colours are "
+"steps, and this figure makes no claim about Legionella control at any of "
+"them.**"
+msgstr "每一格都是一次 ``evaluate()`` 调用。9 例中有 7 例返回 ``safe49``：整列淋浴、整列 ``unknown`` 用途，以及用途已知但进水温度未测的那一格。**它不显示储水容积、恢复时间或置信度；颜色是档位，而这张图对其中任何一档都不做军团菌控制的结论。**"
+
+#: ../../source/examples/water_heater.rst:96 fc983d6010b54cbfac3566f4fbf2dae2
+msgid "examples/water_heater.csv — the nine rows behind the figure"
+msgstr "examples/water_heater.csv —— 图背后的 9 行"
+
+#: ../../source/examples/water_heater.rst:101 cd24a06aff2a493396ad556983da619c
 msgid "Inference topology (Bayesian engine)"
 msgstr "推理拓扑（贝叶斯引擎）"
 
-#: ../../source/examples/water_heater.rst:58 f02ed92210f04274acd4a3ee450bcbfb
+#: ../../source/examples/water_heater.rst:103 e4e46ce01be24ddea99e15b6ebf3bd58
 msgid ""
-"``WaterHeaterBayesPack`` declares one attribute with no conditioning "
-"dimensions and a uniform prior, so every cell is empty and inference "
-"falls back to a uniform ``m0_alpha``; ``argmax`` returns the first index."
-" ``safe49`` is listed first and ``support.conservative_index: 0`` records"
-" that the ordering is deliberate."
+"``Water_heaterBayesPack`` declares two conditioning dimensions — use and "
+"inlet temperature — and one categorical target, so the model holds nine "
+"cells rather than one. The prior is uniform because no data was used: "
+"every cell starts at ``1.0`` and ``argmax`` therefore returns index 0. "
+"The schema lists ``safe49`` first and declares "
+"``support.conservative_index: 0`` beside that order, so the fallback is "
+"the conservative value rather than whichever value happened to be written"
+" down first."
 msgstr ""
-"``WaterHeaterBayesPack`` 声明一个没有条件维度的属性并配均匀先验，因此每个 cell 都是空的，推理回退到均匀的 "
-"``m0_alpha``；``argmax`` 返回第一个索引。``safe49`` "
-"排在首位，``support.conservative_index: 0`` 记录了这个顺序是刻意的。"
+"``WaterHeaterBayesPack`` 声明两个条件维度——用途与进水温度——和一个分类目标，所以模型有 9 个 cell "
+"而不是一个。先验均匀，因为没有用过数据：每个 cell 都从 ``1.0`` 起算，``argmax`` 因此返回下标 0。schema 把 "
+"``safe49`` 列在首位，并在同一顺序旁声明 ``support.conservative_index: "
+"0``，于是回退取的是保守值，而不是碰巧先写下的那个值。"
 
-#: ../../source/examples/water_heater.rst:63 62184f6d27134c1890d56d4a3d1670d0
+#: ../../source/examples/water_heater.rst:111 197d0ce1a4014385b1dc59ffd8f7b891
 msgid "The bars below are that distribution, not an illustration of one:"
 msgstr "下面的柱状图就是那个分布，不是对某个分布的示意图："
 
-#: ../../source/examples/water_heater.rst:69 9e37c8e30c7f45a49e1e9ff9a4da0587
+#: ../../source/examples/water_heater.rst:115 bee23c903a164316994bda7e9377b957
+msgid ""
+"``make_uniform_model()`` returns that model in memory, so the transcript "
+"below runs against the pack rather than against a loaded copy."
+msgstr "``make_uniform_model()`` 在内存里返回那个模型，所以下面的记录跑在包上，而不是跑在一个加载出来的副本上。"
+
+#: ../../source/examples/water_heater.rst:118 47ae7792453543cb993ce544ba41bcfd
+msgid "examples/water_heater.cxx — the inference loop"
+msgstr "examples/water_heater.cxx —— 推理闭环"
+
+#: ../../source/examples/water_heater.rst:127 f7fe030a9a534c1a901d564962c44390
 msgid "Output vocabulary"
 msgstr "输出词表"
 
-#: ../../source/examples/water_heater.rst:71 44dab551e3b84d7a9f9dc58830b5a5cb
+#: ../../source/examples/water_heater.rst:129 4c91fbc6c250471aa5af68db12471582
 msgid ""
-"The rule engine returns a level, a setpoint in degrees Celsius, and a "
-"certainty. The Bayesian engine returns the level as JSON. No per-field "
-"``origin`` is returned; unknown input is reported as ``Fallback`` "
-"certainty."
+"The rule engine returns a heating level, a setpoint in degrees Celsius "
+"and a certainty. The Bayesian engine returns the level as JSON, with "
+"``values`` for the argmax and ``dists`` for the three-way distribution. "
+"No per-field ``origin`` is returned; unknown input is reported as "
+"``Fallback`` certainty."
 msgstr ""
-"规则引擎返回档位、摄氏设定温度和一个确定性。贝叶斯引擎以 JSON 返回档位。这里不返回逐字段的 ``origin``；未知输入以 "
-"``Fallback`` 确定性上报。"
+"规则引擎返回加热档、以摄氏度计的设定温度，以及置信度。贝叶斯引擎把同一目标以 JSON 分三部分返回：``values`` （每个属性的 "
+"argmax）、``options`` （还有哪些可选）与 ``dists`` （上面的图所画的完整分布）。不返回逐字段 "
+"``origin``；未知输入由 ``Fallback`` 置信度表达，而图的颜色是标签，不是置信水平。"
 
-#: ../../source/examples/water_heater.rst:76 607aad889ee54f95934eeb674e9f5cdf
-msgid "How to run it, in this build's own numbers:"
-msgstr "在本次构建自己的数字下如何跑："
-
-
-#: ../../source/examples/water_heater.rst:91 669602270f8e483baa0d9157ee3ce517
-msgid ""
-"Indices are per dimension with dimension 0 varying fastest, the same "
-"convention the pack's own ``input_case()`` uses. An out-of-range index "
-"raises instead of being clamped, because a clamped index answers a "
-"different question than the one that was asked."
-msgstr "下标按维度给出，维度 0 变化最快，与包自己的 ``input_case()`` 使用同一约定。越界的下标会抛错而不是被截断，因为被截断的下标回答的是另一个问题。"
-
-
-#: ../../source/examples/water_heater.rst:96 89497baabb514bdb97a6bce2e32b46ff
+#: ../../source/examples/water_heater.rst:135 cef7cd4e997a4da7baf638e1047a09ee
 msgid "Thresholds and constraint roles"
 msgstr "阈值与约束角色"
 
-#: ../../source/examples/water_heater.rst:102 11b46c74513342d189563473b79e7e38
+#: ../../source/examples/water_heater.rst:141 d3d5242bbc1c4528b0700822a233abb6
 msgid "Threshold"
 msgstr "阈值"
 
-#: ../../source/examples/water_heater.rst:103 137e5cac1a23469093462d1dee421fa0
+#: ../../source/examples/water_heater.rst:142 45a1376d3c9a49d4bb461b09c6fc2e05
 msgid "Role"
 msgstr "角色"
 
-#: ../../source/examples/water_heater.rst:104 36679ad3e70e412cac8e70db90ce57b8
+#: ../../source/examples/water_heater.rst:143 a15dcf426f864d768113dddbe6058f5c
 msgid "Note"
 msgstr "说明"
 
-#: ../../source/examples/water_heater.rst:105 c27bf7a80a4f43a3b77b8514228335ae
+#: ../../source/examples/water_heater.rst:144 bd6245676fc8414b841092492dc2922d
 msgid "49 °C"
 msgstr "49 °C"
 
-#: ../../source/examples/water_heater.rst:106
-#: ../../source/examples/water_heater.rst:115 c276519c1c194c169e22bb7624d79f11
-#: fb82d22c22f84c21be41eb105929a5d2
+#: ../../source/examples/water_heater.rst:145
+#: ../../source/examples/water_heater.rst:156 072bcf3baf904cc2898caa4df99e9b1b
+#: b7a394818c1e453f91983a8ecbad93e7
 msgid "Safety"
 msgstr "安全"
 
-#: ../../source/examples/water_heater.rst:107 349cdf4ed3d748828a7dd868691fa189
+#: ../../source/examples/water_heater.rst:146 4a7803cd66c94cba92e95ebad33e991e
 msgid ""
 "the scald ceiling summarised from CPSC guidance; the shower path never "
 "exceeds it"
 msgstr "由 CPSC 指南归纳的防烫上限；淋浴路径从不超过它"
 
-#: ../../source/examples/water_heater.rst:108 423fb7d3a7e04b19842678f944c4ca4b
+#: ../../source/examples/water_heater.rst:148 5c1fe530170947558d7766995d52ebce
 msgid "60 °C storage"
 msgstr "60 °C 储存"
 
-#: ../../source/examples/water_heater.rst:109
-#: ../../source/examples/water_heater.rst:112 7afd509a012c461fa39996b571789c97
-#: b3730943a64948dc9d39f5dae0cc5ec4
+#: ../../source/examples/water_heater.rst:149
+#: ../../source/examples/water_heater.rst:153 e7a422bb93594a26a70abec9557f9e93
+#: fa07b5bbfa774ab39f74e924ea6067e9
 msgid "Engineering"
 msgstr "工程"
 
-#: ../../source/examples/water_heater.rst:110 278a9bbe86bd43bb99b1dc2cb9f094c4
+#: ../../source/examples/water_heater.rst:150 44bcc09d289c4cc39cf12fed7ba609e2
 msgid ""
 "the storage temperature the source recommends, and it presumes a mixing "
 "valve the example does not model"
 msgstr "来源建议的储存温度，且它预设了本示例未建模的混合阀"
 
-#: ../../source/examples/water_heater.rst:111 12978b118a024469bef0724f92e96bf3
+#: ../../source/examples/water_heater.rst:152 ea933c0cb8f4489587cf9d71d363e4ab
 msgid "55 °C"
 msgstr "55 °C"
 
-#: ../../source/examples/water_heater.rst:113 78cc44ca8b0e45a5ac101d3e10741848
+#: ../../source/examples/water_heater.rst:154 84945f58693e423f85c6f968f6249b57
 msgid "an example intermediate step, not a calibration"
 msgstr "示例中间档，不是标定结果"
 
-#: ../../source/examples/water_heater.rst:114 2de7c256932c4aa9a071529f4545126f
+#: ../../source/examples/water_heater.rst:155 d6a2b3be214c419dab9eb81e96a1fe8c
 msgid "49 °C as the unknown fallback"
 msgstr "未知输入回退 49 °C"
 
-#: ../../source/examples/water_heater.rst:116 8c911ec209e14a17aa91352ebacec3b9
+#: ../../source/examples/water_heater.rst:157 da587fd709f04a2096b28f76e849889d
 msgid ""
 "never learnable: a preference cannot raise the fallback past the scald "
 "ceiling"
 msgstr "永不可学习：偏好不能把回退值抬过防烫上限"
 
-#: ../../source/examples/water_heater.rst:119 8932568f9cb74e9e8f581891196ee573
+#: ../../source/examples/water_heater.rst:161 af402797390c4801a640623992430477
+msgid "Failure modes"
+msgstr "失效模式"
+
+#: ../../source/examples/water_heater.rst:167 b921aa18a5244cf59109b89d2dc2fd6c
+msgid "Mode"
+msgstr "情形"
+
+#: ../../source/examples/water_heater.rst:168 3b9b082995274fecb86c65a497394862
+msgid "What happens here"
+msgstr "本域的结果"
+
+#: ../../source/examples/water_heater.rst:169 c051511b0cde47188a6c6b145631f8ed
+msgid "Unknown input"
+msgstr "未知输入"
+
+#: ../../source/examples/water_heater.rst:170 109c2faacbe34a2793141f5543aa0e41
+msgid ""
+"either dimension at its last value returns the default ``HeatOut``: "
+"``safe49``, ``Fallback`` (``water_heater.hpp:89``). Cases 6 to 8 are that"
+" answer."
+msgstr ""
+"任一维取到最后一个值即返回默认的 ``HeatOut``：``safe49``、``Fallback`` "
+"（``water_heater.hpp:89``）。第 6 至 8 例都是这个答案。"
+
+#: ../../source/examples/water_heater.rst:173 a2caa159a0454d33909e4aad2343d716
+msgid "Conflicting input"
+msgstr "冲突输入"
+
+#: ../../source/examples/water_heater.rst:174 154f173aca5b4a5b946c9c4f6f526a65
+msgid ""
+"a cold inlet argues for 60 °C of storage while a shower draw caps at 49 "
+"°C. ``Use::Shower`` returns before the inlet is read at all, so case "
+"``0,0`` is ``safe49`` and never ``store60``: the draw wins over the "
+"inlet."
+msgstr ""
+"冷进水主张 60 °C 储存，而淋浴取水封顶 49 °C。``Use::Shower`` 在读进水之前就返回，所以 ``0,0`` 例是 "
+"``safe49``，永远不是 ``store60``：用途压过了进水温度。"
+
+#: ../../source/examples/water_heater.rst:178 6b77c08a3e46472383db6a9065f7ea18
+msgid "Out-of-range input"
+msgstr "越界输入"
+
+#: ../../source/examples/water_heater.rst:179 d317414673744920892d087507331041
+msgid ""
+"``input_case(9)`` wraps to case 0 and answers ``safe49``; "
+"``xpert_rule_decide`` refuses the index with ``XPERT_ERR_RANGE``."
+msgstr ""
+"``input_case(9)`` 绕回第 0 例，答 ``safe49``；``xpert_rule_decide`` 以 "
+"``XPERT_ERR_RANGE`` 拒绝该下标。"
+
+#: ../../source/examples/water_heater.rst:183 dc9fe0c4cb534fec895b049230bc30dc
 msgid "Learning demonstration"
 msgstr "学习演示"
 
-#: ../../source/examples/water_heater.rst:121 63a9699f939e414ab17cd34db690f729
+#: ../../source/examples/water_heater.rst:185 056bf254b9604796924fe3eebd1f8eb1
 msgid ""
 "The rule pack does not learn. The Bayesian pack is a two-dimensional "
 "conditional model (use case x inlet temperature) with a uniform prior, so"
@@ -252,15 +375,33 @@ msgid ""
 "whole point, because an unreadable draw has to keep landing on the safe "
 "setting rather than on whatever the household has been picking lately."
 msgstr ""
-"规则包不学习。贝叶斯包是二维条件模型（用途 × 进水温度档）配均匀先验，所以 ``adapt()`` 确实会移动上一次"
-"观测所选中那一格，而空 cell 回退保持冻结——在本域，冻结的回退就是全部意义所在：读不出来的取水需求必须"
-"一直落在安全档，而不是落在这户人家最近的偏好上。"
+"规则包不学习。贝叶斯包是二维条件模型（用途 × 进水温度档）配均匀先验，所以 ``adapt()`` 确实会移动上一次观测所选中那一格，而空 "
+"cell 回退保持冻结——在本域，冻结的回退就是全部意义所在：读不出来的取水需求必须一直落在安全档，而不是落在这户人家最近的偏好上。"
 
-#: ../../source/examples/water_heater.rst:129 4142cd0a46f546b7956ecc186fd80adc
+#: ../../source/examples/water_heater.rst:192 eb9458bf96eb4d0dac7310aca1f4e6be
+msgid ""
+"``safe49``, ``warm55`` and ``store60`` start at ``0.3333``. A feedback "
+"selecting ``safe49`` for a shower from a cold inlet lifts that cell to "
+"``0.5000`` and leaves the other two at ``0.2500``. The argmax was already"
+" ``safe49``, so the learning shows as a sharper distribution rather than "
+"a different answer. With no observation the three are ``0.3333`` again: "
+"the unheated answer stays available no matter how often somebody has "
+"asked for 60 °C."
+msgstr ""
+"``safe49``、``warm55``、``store60`` 各自从 ``0.3333`` 起步。一条为冷进水的淋浴选择 "
+"``safe49`` 的反馈把那一格抬到 ``0.5000``，另外两个留在 ``0.2500``。argmax 本来就是 "
+"``safe49``，所以学习表现为更尖的分布而不是另一个答案。没有观测时三者又回到 ``0.3333``：无论有人要过多少次 60 "
+"°C，不加温的答案始终都在。"
+
+#: ../../source/examples/water_heater.rst:200 f0a05ac62b7847ae98c158faa5cb4691
+msgid "examples/water_heater.expected — this page's numbers"
+msgstr "examples/water_heater.expected —— 本页的数字"
+
+#: ../../source/examples/water_heater.rst:205 249f4d9196ef4f42ba99d271834d2007
 msgid "Provenance and assumptions"
 msgstr "溯源与假设"
 
-#: ../../source/examples/water_heater.rst:131 44b2ba56f730428eaa23ab49881c690a
+#: ../../source/examples/water_heater.rst:207 03bad943603540c5a58b9c328b2b85bb
 msgid ""
 "The 25–45 °C growth band, the 60 °C storage recommendation and the 49 °C "
 "scald ceiling come from two public health sources, linked in the manifest"
@@ -270,11 +411,11 @@ msgstr ""
 "25–45 °C 生长区间、60 °C 储存建议与 49 °C 防烫上限取自两份公共卫生来源，已在 manifest "
 "中带访问日期链接。洗碗档、进水档位与回退值属于假设，并已如此标注。"
 
-#: ../../source/examples/water_heater.rst:136 37a2909716944f2db3b26bf582c0f8fa
+#: ../../source/examples/water_heater.rst:213 e183f0a83c0c49fc9440f47eb134067e
 msgid "Disclaimer and \"may not say\""
 msgstr "免责声明与“不可宣称”"
 
-#: ../../source/examples/water_heater.rst:138 e7ecf4cba4be4c1bab30c07bc2f961b2
+#: ../../source/examples/water_heater.rst:215 329bac0466b742d495ba0f1527060ac7
 msgid ""
 "This example does not establish scald safety, Legionella control, energy "
 "performance, or compliance with a plumbing code. No certification, no "
@@ -288,4 +429,56 @@ msgstr "本示例不确立防烫安全、军团菌控制、能效，也不确立
 #~ "and the page says so rather than"
 #~ " implying adaptation."
 #~ msgstr "两个包都不学习。均匀先验意味着在本示例中没有任何反馈能改变热水器的答案，页面如实说明这一点，而不是暗示存在自适应。"
+
+#~ msgid ""
+#~ "``WaterHeaterBayesPack`` declares one attribute "
+#~ "with no conditioning dimensions and a"
+#~ " uniform prior, so every cell is "
+#~ "empty and inference falls back to "
+#~ "a uniform ``m0_alpha``; ``argmax`` returns "
+#~ "the first index. ``safe49`` is listed"
+#~ " first and ``support.conservative_index: 0`` "
+#~ "records that the ordering is deliberate."
+#~ msgstr ""
+#~ "``WaterHeaterBayesPack`` 声明一个没有条件维度的属性并配均匀先验，因此每个 cell "
+#~ "都是空的，推理回退到均匀的 ``m0_alpha``；``argmax`` 返回第一个索引。``safe49``"
+#~ " 排在首位，``support.conservative_index: 0`` 记录了这个顺序是刻意的。"
+
+#~ msgid "How to run it, in this build's own numbers:"
+#~ msgstr "在本次构建自己的数字下如何跑："
+
+#~ msgid ""
+#~ "Indices are per dimension with dimension"
+#~ " 0 varying fastest, the same "
+#~ "convention the pack's own ``input_case()`` "
+#~ "uses. An out-of-range index raises"
+#~ " instead of being clamped, because a"
+#~ " clamped index answers a different "
+#~ "question than the one that was "
+#~ "asked."
+#~ msgstr ""
+#~ "下标按维度给出，维度 0 变化最快，与包自己的 ``input_case()`` "
+#~ "使用同一约定。越界的下标会抛错而不是被截断，因为被截断的下标回答的是另一个问题。"
+
+#~ msgid ""
+#~ "``WaterHeaterBayesPack`` declares two conditioning"
+#~ " dimensions and one target over three"
+#~ " levels, so nine cells. ``safe49`` is"
+#~ " listed first, so the uniform prior's"
+#~ " argmax agrees with the rule engine's"
+#~ " fallback. ``make_uniform_model()`` returns that"
+#~ " model in memory, and the transcript"
+#~ " below runs against the pack itself."
+#~ msgstr ""
+#~ "``WaterHeaterBayesPack`` 声明两个条件维度——用途与进水温度——和一个分类目标，所以模型有 "
+#~ "9 个 cell 而不是一个。先验均匀，因为没有用过数据：每个 cell 都从"
+#~ " ``1.0`` 起算，``argmax`` 因此返回下标 0。schema 把"
+#~ " ``safe49`` 列在首位，并在同一顺序旁声明 "
+#~ "``support.conservative_index: 0``，于是回退取的是保守值，而不是碰巧先写下的那个值。"
+
+#~ msgid "setting rather than on whatever the household has been picking lately."
+#~ msgstr ""
+
+#~ msgid "accuracy may be stated for it."
+#~ msgstr ""
 

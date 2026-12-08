@@ -4,6 +4,17 @@ Refrigerator: an F2 example
 .. domain-banner:: refrigerator_rule
    :title: Fidelity
 
+A refrigerator is one setpoint serving foods with incompatible wants. Raw meat
+wants cold, produce freezes, and the room the cabinet stands in keeps changing
+which of the two wins.
+
+The reader brings what is in the drawer and how warm the kitchen is. The
+decision is one of three cooling steps and the setpoint that goes with it.
+
+This page is the washing-machine loop with a different vocabulary and a
+different conservative answer: the coldest step, which protects the food that
+spoils rather than the food that freezes.
+
 Dual-engine coexistence
 -----------------------
 
@@ -23,7 +34,7 @@ Input vocabulary
      - Values
      - Unknown means
    * - Food
-     - raw meat, ready to eat, produce, dairy
+     - raw_meat, ready_to_eat, produce, dairy
      - the contents were not identified
    * - Ambient
      - hot, normal, cold
@@ -31,6 +42,12 @@ Input vocabulary
 
 The Bayesian pack declares one categorical target, ``level``, over the three
 cooling steps the rule engine can return.
+
+Two dimensions, five food types by four ambient bands. The header a reader
+would open is ``include/xpert/examples/refrigerator.hpp``; the ``Values``
+column below is the ``Food`` and ``Ambient`` enumerators verbatim —
+``raw_meat`` and ``ready_to_eat`` are identifiers, not prose, because the same
+strings become the figure's axis labels.
 
 Derived facts and conditions
 ----------------------------
@@ -48,45 +65,69 @@ takes the coldest step. Ready-to-eat food and dairy take the middle step, one
 colder when the room is hot. Produce takes the warmest step unless the room is
 hot, which keeps it from freezing. Either unknown value returns the coldest step.
 
+Twenty cases. The program walks ``input_case()`` from 0 to 19, counts the
+levels and names cases 0 and 19; the enumeration writes ``refrigerator.csv``.
+Dimension 0 varies fastest, so case ``i`` is column ``i % 5`` and row
+``i / 5``.
+
+.. literalinclude:: ../../examples/refrigerator.cxx
+   :language: cpp
+   :linenos:
+   :dedent: 4
+   :caption: examples/refrigerator.cxx — the decision table
+   :start-after: // [rule]
+   :end-before: // [/rule]
+
+.. figure:: ../../images/OUT_refrigerator_decision.png
+   :alt: the twenty refrigerator cases, coloured by the cooling step the rule engine returns
+   :width: 900
+   :align: center
+
+   Every cell is one call to ``evaluate()``. Thirteen of the twenty return
+   ``coldest``: the whole raw-meat column, the whole ``unknown`` food column,
+   the row where the ambient was not read, and the two cells where
+   ready-to-eat food or dairy meets a hot kitchen. **It does not show a
+   temperature in degrees, a shelf life or a confidence; the colours are
+   steps, and two ``coldest`` cells are the same step rather than the same
+   measurement.**
+
+.. literalinclude:: ../../examples/refrigerator.csv
+   :language: text
+   :caption: examples/refrigerator.csv — the twenty rows behind the figure
+
 Inference topology (Bayesian engine)
 ------------------------------------
 
-``RefrigeratorBayesPack`` declares one attribute with no conditioning dimensions
-and a uniform prior, so every cell is empty and inference falls back to a uniform
-``m0_alpha``; ``argmax`` returns the first index. ``coldest`` is listed first and
-``support.conservative_index: 0`` records that the ordering is deliberate.
+``RefrigeratorBayesPack`` declares two conditioning dimensions — food and
+ambient band — and one categorical target, so the model holds twenty cells
+rather than one. The prior is uniform because no data was used: every cell
+starts at ``1.0`` and ``argmax`` therefore returns index 0. The schema lists
+``coldest`` first and declares ``support.conservative_index: 0`` beside that
+order, so the fallback is the conservative value rather than whichever value
+happened to be written down first.
 
 The bars below are that distribution, not an illustration of one:
 
 .. domain-prior:: refrigerator_bayes
 
+``make_uniform_model()`` returns that model in memory; the three levels and
+their order come from the pack, not from a serialised copy of it.
+
+.. literalinclude:: ../../examples/refrigerator.cxx
+   :language: cpp
+   :linenos:
+   :dedent: 4
+   :caption: examples/refrigerator.cxx — the inference loop
+   :start-after: // [bayes]
+   :end-before: // [/bayes]
 
 Output vocabulary
 -----------------
 
-The rule engine returns a level, a setpoint in degrees Celsius, and a certainty.
-The Bayesian engine returns the level as JSON. No per-field ``origin`` is
-returned; unknown input is reported as ``Fallback`` certainty.
-
-
-How to run it, in this build's own numbers:
-
-.. code-block:: python
-
-   import xpert_python as x
-
-   x.rule_shape("refrigerator_rule")                      = [5, 4]
-   x.rule_decide("refrigerator_rule", [0, 0])             = "coldest"
-   x.rule_decide("refrigerator_rule", [4, 3])             = "coldest"
-
-   blob = x.bayes_uniform_model("refrigerator_bayes")
-   open("/tmp/refrigerator_rule.bin", "wb").write(blob)
-   model = x.BayesModel("/tmp/refrigerator_rule.bin")
-   model.infer("{}")                           # no observation: frozen prior
-
-Indices are per dimension with dimension 0 varying fastest, the same convention the pack's
-own ``input_case()`` uses. An out-of-range index raises instead of being clamped, because a
-clamped index answers a different question than the one that was asked.
+The rule engine returns a cooling level, a setpoint in degrees Celsius and a
+certainty. The Bayesian engine returns the level as JSON, with ``values`` for
+the argmax and ``dists`` for the three-way distribution. No per-field
+``origin`` is returned; unknown input is reported as ``Fallback`` certainty.
 
 Thresholds and constraint roles
 -------------------------------
@@ -100,7 +141,8 @@ Thresholds and constraint roles
      - Note
    * - 4 °C
      - Safety
-     - the cold-chain ceiling published by USDA/FDA; every step is at or below it
+     - the cold-chain ceiling published by USDA/FDA; every step is at or below
+       it
    * - 2 / 3 / 4 °C
      - Engineering
      - example setpoints, not a calibration of any appliance
@@ -108,24 +150,58 @@ Thresholds and constraint roles
      - Safety
      - never learnable: a preference cannot warm the fallback
 
+Failure modes
+~~~~~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 78
+
+   * - Mode
+     - What happens here
+   * - Unknown input
+     - either dimension at its last value returns the default ``CoolOut``:
+       ``coldest``, a 2 °C setpoint, ``Fallback`` (``refrigerator.hpp:83`` and
+       the struct at ``:56``). Cases 15 to 19 are that answer.
+   * - Conflicting input
+     - produce must not freeze while a hot kitchen argues for colder. The
+       ``Produce`` branch steps one level colder and no further, so case
+       ``2,0`` is ``cold`` and never ``coldest``: the food's own limit wins
+       over the ambient.
+   * - Out-of-range input
+     - ``input_case(20)`` wraps to case 0 and answers ``coldest``;
+       ``xpert_rule_decide`` returns ``XPERT_ERR_RANGE``.
+
 Learning demonstration
 ----------------------
 
-The rule pack does not learn. The Bayesian pack is a two-dimensional conditional model
-(food band x ambient band) with a uniform prior, so ``adapt()`` does move the cell the last
-observation picked while the empty-cell fallback stays frozen. Nothing here is calibrated:
-the prior is uniform and no training data was used, so what learning shows is that the loop
+The rule pack does not learn. The Bayesian pack is a two-dimensional
+conditional model (food band x ambient band) with a uniform prior, so
+``adapt()`` does move the cell the last observation picked while the
+empty-cell fallback stays frozen. Nothing here is calibrated: the prior is
+uniform and no training data was used, so what learning shows is that the loop
 is wired, not that a preference is worth following.
 
+``coldest``, ``cold`` and ``normal`` start at ``0.3333``. A feedback selecting
+``coldest`` for raw meat in a hot kitchen lifts that cell to ``0.5000`` and
+leaves the other two at ``0.2500``. Here the argmax was already ``coldest``,
+so the learning appears as a sharper distribution rather than a different
+answer — a reminder that a moved probability and a changed decision are two
+different observations. With no observation the three are ``0.3333`` again.
+
+.. literalinclude:: ../../examples/refrigerator.expected
+   :language: text
+   :caption: examples/refrigerator.expected — this page's numbers
 
 Provenance and assumptions
 --------------------------
 
-The 4 °C ceiling is from a published government food-storage chart, linked in the
-manifest. The three setpoints are assumptions and are marked as such.
+The 4 °C ceiling is from a published government food-storage chart, linked in
+the manifest. The three setpoints are assumptions and are marked as such.
 
 Disclaimer and "may not say"
 ----------------------------
 
-This example does not establish food safety, shelf life, energy performance, or
-compliance with a safety standard. No certification, no food-safety claim, and no measured accuracy may be stated for it.
+This example does not establish food safety, shelf life, energy performance,
+or compliance with a safety standard. No certification, no food-safety claim,
+and no measured accuracy may be stated for it.

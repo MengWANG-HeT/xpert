@@ -973,7 +973,6 @@ msgstr "parity 与证据摘要（F1 额外）"
 
 #: ../../source/examples/washing_machine.rst:308
 #: 50d5c35de5c444bea3d2d4750352d766
-#, fuzzy
 msgid ""
 "The rule engine matches the Python reference ``washing_machine_expert`` "
 "with zero divergence over the **5,000 committed sample cases** "

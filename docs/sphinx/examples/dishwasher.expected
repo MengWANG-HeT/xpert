@@ -1,0 +1,13 @@
+dishwasher_rule: 20 cases over 5 x 4
+  glass40      12
+  eco50         4
+  normal65      2
+  intensive70   2
+case 0 -> eco50
+case 19 -> glass40
+unknown-last: ware=Fallback soil=Fallback
+program        glass40     eco50       normal65    intensive70
+prior          0.2500      0.2500      0.2500      0.2500      -> glass40
+apply_feedback -> 0
+post           0.2000      0.2000      0.2000      0.4000      -> intensive70
+no observation 0.2500      0.2500      0.2500      0.2500      -> glass40

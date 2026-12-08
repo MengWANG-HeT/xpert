@@ -1,0 +1,27 @@
+# xpert decision table v1
+# domain=refrigerator
+# dims=food:5,ambient:4
+# values=food:raw_meat|ready_to_eat|produce|dairy|unknown
+# values=ambient:hot|normal|cold|unknown
+# labels=coldest|cold|normal
+case,d0,d1,label
+0,0,0,coldest
+1,1,0,coldest
+2,2,0,cold
+3,3,0,coldest
+4,4,0,coldest
+5,0,1,coldest
+6,1,1,cold
+7,2,1,normal
+8,3,1,cold
+9,4,1,coldest
+10,0,2,coldest
+11,1,2,cold
+12,2,2,normal
+13,3,2,cold
+14,4,2,coldest
+15,0,3,coldest
+16,1,3,coldest
+17,2,3,coldest
+18,3,3,coldest
+19,4,3,coldest

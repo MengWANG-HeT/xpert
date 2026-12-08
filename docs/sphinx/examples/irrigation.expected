@@ -1,0 +1,12 @@
+irrigation_rule: 16 cases over 4 x 4
+  skip         14
+  medium        1
+  long          1
+case 0 -> long
+case 15 -> skip
+unknown-last: soil=Fallback weather=Fallback
+plan           skip        medium      long
+prior          0.3333      0.3333      0.3333      -> skip
+apply_feedback -> 0
+post           0.2500      0.2500      0.5000      -> long
+no observation 0.3333      0.3333      0.3333      -> skip
