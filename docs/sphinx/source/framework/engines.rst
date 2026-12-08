@@ -46,8 +46,20 @@ The rule engine: compile-time domain pack
 
 Thresholds are partitioned by role (``ThresholdRole``): ``Safety``,
 ``Engineering``, and ``Preference`` (the only learnable role). **Safety never
-learns**: a compile-time ``static_assert`` and a runtime ``XPERT_ERR_ROLE``
-both reject a Safety threshold from entering the updatable channel.
+learns**, and what enforces that is a compile-time constraint plus a convention.
+``FrozenThreshold<Role, T>`` carries the role in its type and ``static_assert``s
+that the role is not ``Preference``, with ``SafetyThreshold`` and
+``EngineeringThreshold`` as its two aliases. ``ExternalThreshold<T>`` is the
+learnable one, and it is not parameterised by role at all: it reports
+``role = Preference`` by construction. So there is no type that knows it holds a
+learnable Safety value — but there is also nothing stopping a caller from putting
+a safety limit into an ``ExternalThreshold``, because the type never asks.
+
+The runtime half is written but not wired. ``guard_learnable`` returns
+``XPERT_ERR_ROLE`` for Safety and Engineering, and no code in the library calls
+it; a caller who skips it gets no refusal. ``thresholds.hpp`` says so in its own
+file-level warning. Treat the role split as a design rule the types help you keep,
+not as a runtime gate.
 
 The Bayesian engine: runtime data-driven
 ----------------------------------------

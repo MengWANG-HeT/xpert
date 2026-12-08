@@ -42,7 +42,7 @@
     "Figure"
   ],
   "figure_prefix": "../../images/",
-  "figure_name_hint": "OUT_<page-stem>_decision.png",
+  "figure_name_hint": "OUT_<program-stem>_decision.png",
   "page_card": [
     "Before you start",
     "After this page",
@@ -61,8 +61,19 @@
     "max_code_blocks": 1
   },
   "include_options": {
-    ".cxx": ["language", "linenos", "caption", "dedent"],
-    ".expected": ["language", "caption"],
-    ".csv": ["language", "caption"]
+    ".cxx": [
+      "language",
+      "linenos",
+      "caption",
+      "dedent"
+    ],
+    ".expected": [
+      "language",
+      "caption"
+    ],
+    ".csv": [
+      "language",
+      "caption"
+    ]
   }
 }

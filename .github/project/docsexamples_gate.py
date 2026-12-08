@@ -41,7 +41,14 @@ Rules:
      project header: the nine shipped examples do, so on a runner without conan they are
      reported as unchecked with the reason and the places it looked, while a fixture that
      includes only `<cstdio>` still compiles — a gate whose selftest cannot run is a selftest
-     that passes by refusing to look
+     that passes by refusing to look.
+     The compile LINKS the library's translation units. It did not, until 2026-12-08, and the
+     cost was invisible because every page had quietly been written around it: a page could
+     show header-only code and nothing else, so `xpert_rule_decide` and `xpert_bayes_load_model`
+     were `undefined reference` and three task pages in a row had to explain that the program
+     they showed did not call the entry point they were named after. The five TUs under `src/`
+     build with nothing but the ETL headers — no conan, no archive — so linking them widens
+     nothing. A program must not `#include` one of them, or the symbol is defined twice
   X8 the `Input vocabulary` table's `Values` cell equals the CSV's `# values=` minus
      `unknown`, row by row in the pack's declared dimension order. Everything else in the
      chain is generated; X8 is what keeps the one hand-written table honest
@@ -232,6 +239,21 @@ def _find_etl(env: dict, home: pathlib.Path) -> tuple[str | None, str]:
     return None, "; ".join(looked)
 
 
+def _library_tus(root: pathlib.Path) -> list[pathlib.Path]:
+    """The translation units a program links, in a stable order.
+
+    All of them, not a subset: `bridge.cpp` reaches into `bayes::` and `platform::`, and a
+    hand-picked list would be a second, silently-drifting statement of the dependency graph.
+    `version.c` is C, and g++ compiles it as C++ here, which is what the library's own
+    single-TU build already relies on.
+    """
+    src = root / "src"
+    if not src.is_dir():
+        return []
+    tus = [p for p in src.rglob("*") if p.is_file() and p.suffix in {".c", ".cpp"}]
+    return sorted(tus, key=lambda p: p.as_posix())
+
+
 def _guide_findings(root: pathlib.Path, guide: dict, pages: list[pathlib.Path],
                     tracked: set[str] | None) -> list[str]:
     """X9: a task page promises a program, a figure, seven parts and three failures."""
@@ -343,6 +365,21 @@ def _guide_findings(root: pathlib.Path, guide: dict, pages: list[pathlib.Path],
                                 f"under {figure_prefix}")
             if not (page.parent / figure["arg"]).is_file():
                 findings.append(f"X9.2 {page.name}:{figure['line']} points at {figure['arg']}, which does not exist")
+            # "produced by the program it shows" was in the message and in the design, and in
+            # no check: `figure_name_hint` sat in guides_page.json unread while a page could
+            # draw any picture at all. X6 already ties every `OUT_*_decision.png` to its CSV;
+            # this ties the figure to *this page's* program, which is the part a reader is
+            # asked to believe.
+            drawn = pathlib.Path(figure["arg"]).name
+            own = {pathlib.Path(name).stem for name in programs}
+            hint = str(guide.get("figure_name_hint") or "OUT_<program-stem>_decision.png")
+            want = hint.replace("<program-stem>", sorted(own)[0]) if own else ""
+            if own and drawn != want:
+                findings.append(
+                    f"X9.2 {page.name}:{figure['line']} draws {drawn}, but this page "
+                    f"shows {sorted(own)[0]}; the name has to be {want} so the figure and the "
+                    f"transcript cannot come from different builds (guides_page.json figure_name_hint)"
+                )
 
         # X9.3: the seven parts, in order, once each.
         parts = [title for _line, title, mark in _headings(text) if mark == "-"]
@@ -647,6 +684,15 @@ def _findings(root: pathlib.Path, doc: dict, guide: dict | None = None) -> tuple
                     command = [compiler, "-std=c++17", "-Wall", "-Wextra", "-Werror"]
                     if needs_project:
                         command += ["-I", str(root / "include"), "-isystem", etl]
+                        # Link the library's translation units. Without them a page could only
+                        # show header-only code, so `xpert_rule_decide` and `xpert_bayes_load_model`
+                        # — the two things a task page most needs to demonstrate — were
+                        # `undefined reference` and every page had to apologise for not calling
+                        # the entry point it was named after. The five TUs below build with
+                        # nothing but the ETL headers (verified: no conan, no archive), so this
+                        # does not widen the gate's dependencies. A program must not `#include`
+                        # one of them, or the symbol is defined twice.
+                        command += [str(tu) for tu in _library_tus(root)]
                     build = subprocess.run(
                         [*command, str(program), "-o", str(exe)],
                         capture_output=True, text=True, check=False,
@@ -989,7 +1035,7 @@ correct.
 Figure
 ------
 
-.. figure:: ../../images/OUT_doc_guide_decision.png
+.. figure:: ../../images/OUT_doc_decision.png
    :alt: the thing
 
    Cells. **It does not show a confidence.**
@@ -1024,7 +1070,6 @@ def _fixture(doc: dict | None = None) -> tuple[dict, pathlib.Path]:
     guide_pages.mkdir(parents=True, exist_ok=True)
     (guide_pages / "index.rst").write_text(_GUIDE_DOOR, encoding="utf-8")
     (guide_pages / "doc-guide.rst").write_text(_GUIDE_PAGE, encoding="utf-8")
-    (sphinx_images / "OUT_doc_guide_decision.png").write_bytes(b"\x89PNG\r\n\x1a\nfixture")
     (examples / "figures.json").write_text(
         json.dumps({"figures": {"doc": {"csv_sha256": _sha(examples / "doc.csv"), "png_sha256": _sha(images / "OUT_doc_decision.png")}}}),
         encoding="utf-8",
@@ -1210,6 +1255,41 @@ def selftest() -> int:
     cases.append(("X7 the csv wrong by one character fails", x7_csv))
     cases.append(("X7 a program that does not compile fails", x7_broken))
 
+    # The linking half. `doc.cxx` is header-only, so it would compile in a gate that linked
+    # nothing -- which is what X7 did, and why no page could call `xpert_rule_decide`. This
+    # fixture adds a translation unit under `src/` and a program that calls it, so the gate
+    # has to link to stay green. It abstains like every other X7 case when ETL is absent.
+    def x7_links_a_tu(root: pathlib.Path, doc: dict) -> tuple[bool, str]:
+        include = root / "include" / "xpert"
+        include.mkdir(parents=True, exist_ok=True)
+        (include / "doc_lib.hpp").write_text("int doc_lib_answer();\n", encoding="utf-8")
+        src = root / "src"
+        src.mkdir(parents=True, exist_ok=True)
+        (src / "doc_lib.cpp").write_text("int doc_lib_answer() { return 1; }\n", encoding="utf-8")
+        (_examples(root) / "doc.cxx").write_text(
+            '#include <cstdio>\n#include "xpert/doc_lib.hpp"\n'
+            'int main(int argc, char** argv) {\n'
+            '    if (doc_lib_answer() != 1) { return 2; }\n'
+            '    if (argc > 1 && argv != nullptr) {\n'
+            '        std::printf(\n'
+            '            "# xpert decision table v1\\n"\n'
+            '            "# domain=doc\\n"\n'
+            '            "# dims=ware:3,soil:3\\n"\n'
+            '            "# values=ware:ceramic|glass|unknown\\n"\n'
+            '            "# values=soil:light|heavy|unknown\\n"\n'
+            '            "# labels=eco50\\n"\n'
+            '            "case,d0,d1,label\\n"\n'
+            '            "0,0,0,eco50\\n");\n'
+            '        return 0;\n    }\n'
+            '    std::printf("doc_rule: 1 case\\n");\n'
+            '    return 0;\n}\n',
+            encoding="utf-8",
+        )
+        subprocess.run(["git", "add", "-A"], cwd=root, capture_output=True, check=False)
+        return _verdict(root, doc)
+
+    cases.append(("X7 links the library, so a page may call an entry point", x7_links_a_tu))
+
     # --- X8 --------------------------------------------------------------------------
     def x8_removed(root: pathlib.Path, doc: dict):
         _rewrite(_page(root), "     - ceramic, glass\n", "     - ceramic\n")
@@ -1256,17 +1336,26 @@ def selftest() -> int:
         _rewrite(
             _guide_page(root),
             "   Cells. **It does not show a confidence.**\n",
-            "   Cells.\n\n.. figure:: ../../images/OUT_doc_guide_decision.png\n   :alt: again\n\n   Again.\n",
+            "   Cells.\n\n.. figure:: ../../images/OUT_doc_decision.png\n   :alt: again\n\n   Again.\n",
         )
         return _verdict(root, doc, "`.. figure::`")
 
     def x9_figure_outside(root: pathlib.Path, doc: dict):
-        _rewrite(_guide_page(root), "../../images/OUT_doc_guide_decision.png", "../../examples/OUT_doc_guide_decision.png")
+        _rewrite(_guide_page(root), "../../images/OUT_doc_decision.png", "../../examples/OUT_doc_decision.png")
         return _verdict(root, doc, "belongs under ../../images/")
 
     def x9_figure_absent(root: pathlib.Path, doc: dict):
-        (root / SPHINX_IMAGES / "OUT_doc_guide_decision.png").unlink()
+        (root / SPHINX_IMAGES / "OUT_doc_decision.png").unlink()
         return _verdict(root, doc, "which does not exist")
+
+    def x9_figure_named_after_the_page(root: pathlib.Path, doc: dict):
+        # The design says the figure comes from the program the page shows; naming it after
+        # the page was allowed by every check while `figure_name_hint` went unread.
+        named = root / SPHINX_IMAGES / "OUT_doc_guide_decision.png"
+        named.write_bytes(b"\x89PNG\r\n\x1a\nfixture")
+        _rewrite(_guide_page(root), "OUT_doc_decision.png", "OUT_doc_guide_decision.png")
+        return _verdict(root, doc, "the name has to be OUT_doc_decision.png")
+
 
     def x9_missing_part(root: pathlib.Path, doc: dict):
         _rewrite(_guide_page(root), "Where the numbers come from\n---------------------------\n\nFrom the pack.\n\n", "")
@@ -1343,6 +1432,7 @@ def selftest() -> int:
     cases.append(("X9 a guide page with two figures fails", x9_two_figures))
     cases.append(("X9 a guide figure outside ../../images/ fails", x9_figure_outside))
     cases.append(("X9 a guide figure whose file is absent fails", x9_figure_absent))
+    cases.append(("X9 a guide figure named after the page, not its program, fails", x9_figure_named_after_the_page))
     cases.append(("X9 a guide page missing a part fails", x9_missing_part))
     cases.append(("X9 a guide page whose parts are out of order fails", x9_out_of_order))
     cases.append(("X9 a guide page with two failure rows fails", x9_two_failures))
