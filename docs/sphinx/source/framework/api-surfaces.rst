@@ -29,8 +29,8 @@ structures are declared in ``xpert/examples/washing_machine/washing_api.h``;
 they do not currently contain a size field. C consumers must link the C++
 runtime.
 
-* **ABI version** — ``XPERT_ABI_VERSION = 100`` (i.e. 1.0.0); the major
-  version increments on breaking change.
+* **ABI version** — ``XPERT_ABI_VERSION = 100``; a compatibility marker rather
+  than a library version, and it increments on a breaking change.
 * **Prefix separation** — ``xpert_*`` for the rule side, ``xpert_bayes_*`` for
   the Bayesian side (a split-reservation).
 

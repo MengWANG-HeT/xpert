@@ -27,7 +27,7 @@ uint32_t xpert_abi_version(void);
 /** 返回库版本字符串（静态字面量，如 "0.1.0"）。 */
 const char *xpert_version_string(void);
 
-/** 返回错误码对应的静态描述（E5）。 */
+/** 返回错误码的静态描述；未声明的值得到 "unknown error"。 */
 const char *xpert_err_str(xpert_err_t err);
 
 /* ---- 贝叶斯引擎 C ABI（B4：load_model / infer / adapt / free） ---- */
