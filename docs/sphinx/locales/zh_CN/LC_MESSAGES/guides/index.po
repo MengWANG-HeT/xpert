@@ -324,10 +324,10 @@ msgid ""
 "builds look for them, and the five source files under ``src/`` are "
 "compiled alongside — a page that calls ``xpert_rule_decide`` does not "
 "link against a prebuilt archive, and saying \"link ``xpert::xpert``\" "
-"would hide the four files that actually make it work."
+"would hide the five files that actually make it work."
 msgstr ""
 "每个程序都能在仓库根目录单独编译。ETL 头文件来自 Conan 缓存，也就是库自身构建时查找它们的地方；``src/`` 下的五个源文件一并编译——调"
-"用 ``xpert_rule_decide`` 的页面并不链接一个预编译归档，写成“链接 ``xpert::xpert``”会把真正起作用的四个文件藏起"
+"用 ``xpert_rule_decide`` 的页面并不链接一个预编译归档，写成“链接 ``xpert::xpert``”会把真正起作用的五个文件藏起"
 "来："
 
 #: ../../source/guides/index.rst:114 4e97ae6294ea4420a507535c2d88da10

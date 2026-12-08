@@ -34,8 +34,11 @@ The rules:
   V7  `enforced_by`, when present, resolves to a real test file and anchor; when absent the
       entry carries an exit, and the run prints how many entries nothing enforces
 
-V7's count is printed whether or not it is zero. "7 budgets declared, 0 enforced" is the
-honest state of this project today, and a silent run would imply otherwise.
+V7's count is printed whether or not it is zero. "3 budgets declared, 0 enforced" is the
+honest state of this project today, and a silent run would imply otherwise. The number in
+that sentence is an example of the message, not a fact about the file: read it off the run,
+because prose that copies it goes stale the first time a budget is added (this line said
+"7" while `budget.json` held three).
 
 Usage:
   budget_gate.py [--check | --selftest] [--root DIR]

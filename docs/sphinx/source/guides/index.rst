@@ -99,7 +99,7 @@ Each program compiles on its own, from the repository root. The ETL headers
 come from the Conan cache, which is where the library's own builds look for
 them, and the five source files under ``src/`` are compiled alongside — a page
 that calls ``xpert_rule_decide`` does not link against a prebuilt archive, and
-saying "link ``xpert::xpert``" would hide the four files that actually make it
+saying "link ``xpert::xpert``" would hide the five files that actually make it
 work.
 
 .. code-block:: sh

@@ -13,9 +13,14 @@ written:
     `READ of size 1` past the array -- while the rejection channel it already returned,
     `Expected<WashRequest>`, had never once been given `fail(...)`.
 
-The sixth, `output-fields`, is capped but not rejected: the excess is dropped and `Decision`
-has no channel to say so. It stays `defective` on purpose -- the gate is not allowed to
-upgrade a truncation because the other five became rejections.
+The sixth, `output-fields`, used to be capped but not rejected: the excess was dropped and
+`Decision` had no channel to say so, so it stayed `defective` on purpose -- the gate is not
+allowed to upgrade a truncation because the other five became rejections. That is no longer
+its state: `rule.hpp` now refuses a count it cannot fit (`if (n > buffer_.size())`) and the
+washing-machine pack refuses before writing a field it has no room for, so the entry is
+`guarded` with a two-sided guard and a test. The paragraph stays because the reason for the
+rule is still the reason: a declared gap is allowed, a silently upgraded one is not, and this
+file recorded the difference before the code caught up.
 
 A gate that merely reported the defects would have been a wall of red nobody can ship, and a
 gate that accepted them silently would be the false green this directory exists to prevent.
