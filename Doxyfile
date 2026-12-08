@@ -1,6 +1,10 @@
 # basic configuration
 PROJECT_NAME = %LIB_NAME%
-PROJECT_LOGO = ../../../images/ALL_logo.jpg
+PROJECT_LOGO = ../../../images/ALL_xpert_logo.svg
+# Doxygen 1.9.8 draws the logo inside the page but has no option naming a browser-tab icon, so
+# the icon comes from a footer template we own. Path is relative to the generated Doxyfile in
+# docs/doxygen/build/<lang>/v<ver>/, i.e. docs/doxygen/html_footer.html.
+HTML_FOOTER = ../../../html_footer.html
 INPUT = ./_%LAN%_v%VER%_docstrings/
 FILE_PATTERNS = %PATTERNS%
 RECURSIVE = YES

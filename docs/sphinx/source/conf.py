@@ -87,8 +87,8 @@ html_context = {
 # html output
 html_theme = 'sphinx_rtd_theme'  # use rtd theme
 html_static_path = ['_static']
-html_logo = '../images/OUT_logo.svg'
-html_favicon = '../images/ALL_logo.jpg'
+html_logo = '../images/ALL_xpert_logo.svg'
+html_favicon = '../images/ALL_xpert_logo.svg'
 html_css_files = [
     'custom.css',
 ]

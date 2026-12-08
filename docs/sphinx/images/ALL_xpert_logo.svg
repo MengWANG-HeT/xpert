@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">xpert</title>
+  <defs>
+    <linearGradient id="background" x1="38" y1="26" x2="218" y2="230" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10294a"/>
+      <stop offset="1" stop-color="#050f1f"/>
+    </linearGradient>
+    <linearGradient id="cool" x1="66" y1="61" x2="190" y2="195" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4fdff"/>
+      <stop offset=".48" stop-color="#91dfff"/>
+      <stop offset="1" stop-color="#328df6"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="188" y1="61" x2="70" y2="195" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d0fff9"/>
+      <stop offset=".52" stop-color="#48ead1"/>
+      <stop offset="1" stop-color="#0e9fb7"/>
+    </linearGradient>
+  </defs>
+  <path d="M128 14 216 64v128l-88 50-88-50V64Z" fill="url(#background)" stroke="#effbff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M128 30c41 0 76 25 91 61M223 128c0 52-43 95-95 95-35 0-66-19-82-48M33 128c0-25 10-48 26-65" fill="none" stroke="#8aeef7" stroke-opacity=".9" stroke-width="4" stroke-linecap="round"/>
+  <path d="M74 67c25 0 34 31 54 61s29 61 54 61" fill="none" stroke="#06182d" stroke-opacity=".5" stroke-width="27" stroke-linecap="round"/>
+  <path d="M74 67c25 0 34 31 54 61s29 61 54 61" fill="none" stroke="url(#cool)" stroke-width="19" stroke-linecap="round"/>
+  <path d="M182 67c-25 0-34 31-54 61s-29 61-54 61" fill="none" stroke="#06182d" stroke-opacity=".55" stroke-width="27" stroke-linecap="round"/>
+  <path d="M182 67c-25 0-34 31-54 61s-29 61-54 61" fill="none" stroke="url(#warm)" stroke-width="19" stroke-linecap="round"/>
+  <circle cx="128" cy="30" r="5" fill="#d1fbff"/>
+  <circle cx="223" cy="128" r="5" fill="#65f3dc"/>
+  <circle cx="46" cy="175" r="5" fill="#7dcaff"/>
+</svg>

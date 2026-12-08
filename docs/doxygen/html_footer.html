@@ -1,0 +1,25 @@
+<!-- HTML footer for doxygen 1.9.8, copied verbatim from `doxygen -w html header.html footer.html style.css`
+     with one addition: the browser-tab icon. Doxygen 1.9.8 has no favicon option -- `PROJECT_LOGO`
+     sets the logo drawn inside the page, not the tab -- so the only supported way to name one is a
+     footer (or header) that we own. The link goes immediately before `</body>`: browsers honour a
+     `<link rel="icon">` anywhere in the document, and keeping the rest of the template byte-identical
+     to upstream's is what stops this file from being a second, divergent Doxygen theme.
+     `$relpath^` is Doxygen's own substitution, so the icon resolves from `search/` as well as the root.
+     Re-run `doxygen -w html` on a Doxygen upgrade and diff, rather than editing this from memory. -->
+<link rel="icon" type="image/svg+xml" href="$relpath^ALL_xpert_logo.svg"/>
+<!-- start footer part -->
+<!--BEGIN GENERATE_TREEVIEW-->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    $navpath
+    <li class="footer">$generatedby <a href="https://www.doxygen.org/index.html"><img class="footer" src="$relpath^doxygen.svg" width="104" height="31" alt="doxygen"/></a> $doxygenversion </li>
+  </ul>
+</div>
+<!--END GENERATE_TREEVIEW-->
+<!--BEGIN !GENERATE_TREEVIEW-->
+<hr class="footer"/><address class="footer"><small>
+$generatedby&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="$relpath^doxygen.svg" width="104" height="31" alt="doxygen"/></a> $doxygenversion
+</small></address>
+<!--END !GENERATE_TREEVIEW-->
+</body>
+</html>
