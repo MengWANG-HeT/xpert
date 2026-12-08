@@ -58,7 +58,7 @@
       "target": {"value": 100, "unit": "us", "per": "decision"},
       "stretch": {"value": 50, "unit": "us", "per": "decision"},
       "target_from": {
-        "file": "docs/sphinx/source/framework/mcu-soc.rst",
+        "file": "docs/sphinx/source/evidence/mcu-soc.rst",
         "anchor": "at most 100 µs per"
       },
       "instrument": "board-bench",
@@ -75,7 +75,7 @@
       "target": {"value": 16, "unit": "KiB"},
       "stretch": {"value": 8, "unit": "KiB"},
       "target_from": {
-        "file": "docs/sphinx/source/framework/mcu-soc.rst",
+        "file": "docs/sphinx/source/evidence/mcu-soc.rst",
         "anchor": "16 KiB static RAM"
       },
       "instrument": "board-bench",
@@ -91,7 +91,7 @@
       "subject": "heap bytes allocated by the rule path during one decide()",
       "target": {"value": 0, "unit": "bytes"},
       "target_from": {
-        "file": "docs/sphinx/source/framework/mcu-soc.rst",
+        "file": "docs/sphinx/source/evidence/mcu-soc.rst",
         "anchor": "no heap"
       },
       "instrument": "board-bench",

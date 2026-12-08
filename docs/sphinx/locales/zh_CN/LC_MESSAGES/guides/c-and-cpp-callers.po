@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 17:08+0800\n"
+"POT-Creation-Date: 2026-12-08 20:23+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,101 +19,106 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/guides/c-and-cpp-callers.rst:2 8d5aa785f0154e9d89edb9a13d6740c4
+#: ../../source/guides/c-and-cpp-callers.rst:2 c831a104c3514f9ba17bd38d8d5c4957
 msgid "Calling the same kernel from C and from C++"
 msgstr "从 C 与从 C++ 调用同一个内核"
 
-#: ../../source/guides/c-and-cpp-callers.rst:4 6ec2e913e93a4a3a8b34ac8fa8a35577
+#: ../../source/guides/c-and-cpp-callers.rst:4 e1e5d37f175a4e998d96586d51b114a8
+#, fuzzy
 msgid ""
 "One rule pack, two doors. The C ABI reaches it by id and index, the C++ "
 "header reaches it by enumerator, and both end in the same "
 "``TriageRulePack::evaluate``. This page answers how to make each call and"
 " how to tell whether they agreed. It does not answer which door your "
-"project should use — that is :doc:`../framework/api-surfaces` — and it "
-"does not claim that agreement on a label means the two callers learned "
-"the same thing."
-msgstr "一个规则包，两扇门。C ABI 按 id 与下标抵达它，C++ 头文件按枚举抵达它，两条路最终都落在同一个 ``TriageRulePack::evaluate`` 上。本页回答两边的调用怎么写，以及怎么判断它们是否一致。它不回答你的项目该走哪扇门——那是 :doc:`../framework/api-surfaces` ——也不主张「标签一致」就意味着两个调用方知道了同一件事。"
+"project should use — that is :doc:`../reference/api` — and it does not "
+"claim that agreement on a label means the two callers learned the same "
+"thing."
+msgstr ""
+"一个规则包，两扇门。C ABI 按 id 与下标抵达它，C++ 头文件按枚举抵达它，两条路最终都落在同一个 "
+"``TriageRulePack::evaluate`` "
+"上。本页回答两边的调用怎么写，以及怎么判断它们是否一致。它不回答你的项目该走哪扇门——那是 :doc:`../framework/api-"
+"surfaces` ——也不主张「标签一致」就意味着两个调用方知道了同一件事。"
 
 #: ../../source/guides/c-and-cpp-callers.rst:12
-#: 28c8bae53e844b358678516f692d3e96
+#: 90ebe2033b4a459296f20ba9bca46834
 msgid "Page card"
 msgstr "页面卡片"
 
 #: ../../source/guides/c-and-cpp-callers.rst:17
-#: dc7dacccceb94bbb925ad5d9adc194a9
+#: 31c5d9d887fb487b9696fe6a87404937
 msgid "**Audience**"
 msgstr "**读者**"
 
 #: ../../source/guides/c-and-cpp-callers.rst:18
-#: d0027ea3cb754dfb9e41ae13f66ba070
+#: 1b09ea7ba6694b99b88ee5d971068f35
 msgid ""
 "an engineer with a C firmware build and a C++ host build of the same "
 "product"
 msgstr "同时维护同一产品 C 固件构建与 C++ 宿主构建的工程师"
 
 #: ../../source/guides/c-and-cpp-callers.rst:20
-#: cedaf28758e447f59b5915d831f3aa8e
+#: a684be21fd6d485b83ea3a5bdfb15794
 msgid "**Question**"
 msgstr "**问题**"
 
 #: ../../source/guides/c-and-cpp-callers.rst:21
-#: a6ce02c943df49e28cdb1ca6ed286d97
+#: 12810a6500b44b3cbef31f582575a9e3
 msgid "what do I call from each side, and what comes back differently?"
 msgstr "两边各自该调用什么，返回的东西又有哪些不同？"
 
 #: ../../source/guides/c-and-cpp-callers.rst:22
-#: f3cbccdc93a746adb057524591fbbe57
+#: a86bc579a0254ba5ba2e262317977074
 msgid "**Before you start**"
 msgstr "**开始之前**"
 
 #: ../../source/guides/c-and-cpp-callers.rst:23
-#: b2ffd5fb3be84b1e9db1a68d5d65a6b0
+#: 3e80b8fcc13244d8ab96439e5671681b
 msgid ""
 "the ``include/`` tree, the five translation units under ``src/``, and a "
 "C++17 compiler"
 msgstr "``include/`` 目录树、``src/`` 下的五个编译单元，以及一个 C++17 编译器"
 
 #: ../../source/guides/c-and-cpp-callers.rst:25
-#: c99280354b8e4f559b1cb2fe10464ff6
+#: 7d5c29fd7ed24ea68fd6a30784e5bc57
 msgid "**After this page**"
 msgstr "**读完本页**"
 
 #: ../../source/guides/c-and-cpp-callers.rst:26
-#: 5904ae4675414b9cb1b15d7ca08e6972
+#: ef231c254b52419b9803a84e6500d55a
 msgid ""
 "both calls in one program, and a list of what only one of them can tell "
 "you"
 msgstr "同一个程序里的两条调用，以及一张清单：哪些信息只有其中一条能告诉你"
 
 #: ../../source/guides/c-and-cpp-callers.rst:28
-#: 292efb05dad94e56b7c39962453b7fbc
+#: e4cdfb83b7214b188d41f8feae4ac6e5
 msgid "**Evidence**"
 msgstr "**证据**"
 
 #: ../../source/guides/c-and-cpp-callers.rst:29
-#: 46f8fa3572a5455cb39ee58884d95fee
+#: 7a4e99cc0ecb4386b4fbb8a99f6bba82
 msgid "``f2-rule-decidable-from-c``, ``interface-split-is-declared``"
 msgstr "``f2-rule-decidable-from-c``、``interface-split-is-declared``"
 
 #: ../../source/guides/c-and-cpp-callers.rst:30
-#: ba46a8616387468d91eed5abc9773fc8
+#: b2c095189ab747c19c7268246c682bbd
 msgid "**Out of range**"
 msgstr "**超出范围**"
 
 #: ../../source/guides/c-and-cpp-callers.rst:31
-#: 6d10a39a5c0a4f24bedbd4b1697db6e9
+#: 4b293cbcdf5c48e9bbf169bd9c5609d1
 msgid ""
 "binding the washing pack from C; it takes a garment array, not indices "
 "(see :doc:`../reference/api`)"
 msgstr "从 C 绑定洗衣机规则包；它要的是一个衣物数组，而不是下标(见 :doc:`../reference/api`)"
 
 #: ../../source/guides/c-and-cpp-callers.rst:35
-#: ad206f803481445098cab21475eb82b9
+#: 797540d2eda745f2ae213822256897db
 msgid "The task"
 msgstr "任务"
 
 #: ../../source/guides/c-and-cpp-callers.rst:37
-#: f02d96bc5ca949a984fa6776002130b1
+#: 654341aeeb7f4a3889f538266e70b7b9
 msgid ""
 "A C caller gets four functions that take a pack id: ``xpert_rule_shape``,"
 " ``xpert_rule_decide``, ``xpert_bayes_uniform_export`` and "
@@ -123,10 +128,16 @@ msgid ""
 "entirely — but both land on one ``evaluate``, so a project that ships "
 "both builds has two callers of one kernel and needs to know when they "
 "stop agreeing."
-msgstr "C 调用方拿到四个按 pack id 调用的函数：``xpert_rule_shape``、``xpert_rule_decide``、``xpert_bayes_uniform_export`` 与 ``xpert_pack_manifest_json``。C++ 调用方拿到的则是规则包本身，作为一个类型。两者互不封装——``xpert_rule_decide`` 按 id 遍历已注册的类型清单，带类型的调用则完全跳过这次遍历——但都落到同一个 ``evaluate`` 上，所以同时发布两种构建的项目，就是在一个内核上挂了两个调用方，必须知道它们从哪一刻起不再一致。"
+msgstr ""
+"C 调用方拿到四个按 pack id "
+"调用的函数：``xpert_rule_shape``、``xpert_rule_decide``、``xpert_bayes_uniform_export``"
+" 与 ``xpert_pack_manifest_json``。C++ "
+"调用方拿到的则是规则包本身，作为一个类型。两者互不封装——``xpert_rule_decide`` 按 id "
+"遍历已注册的类型清单，带类型的调用则完全跳过这次遍历——但都落到同一个 ``evaluate`` "
+"上，所以同时发布两种构建的项目，就是在一个内核上挂了两个调用方，必须知道它们从哪一刻起不再一致。"
 
 #: ../../source/guides/c-and-cpp-callers.rst:45
-#: df24701459a34263847a17811f7b4e90
+#: a9c693925fa44a7794d20aea7931d966
 msgid ""
 "They cannot disagree about the label without one of them being wrong: the"
 " C string is produced by the pack's own ``output_label``. They can and do"
@@ -134,151 +145,158 @@ msgid ""
 "returns a label and an error code and nothing else. You are done with "
 "this page when you have run the comparison and can say which of the "
 "sixteen cells the C door cannot describe."
-msgstr "只要有一个是对的，两者就不会在标签上分歧：C 侧那个字符串就是由规则包自己的 ``output_label`` 产出的。它们会、也确实会在答案意味着什么上分歧，因为 ``xpert_rule_decide`` 只返回一个标签和一个错误码，别的一无所有。跑完这个对比、并能说出这十六个格子里哪些是 C 那扇门描述不了的，本页就算读完。"
+msgstr ""
+"只要有一个是对的，两者就不会在标签上分歧：C 侧那个字符串就是由规则包自己的 ``output_label`` "
+"产出的。它们会、也确实会在答案意味着什么上分歧，因为 ``xpert_rule_decide`` "
+"只返回一个标签和一个错误码，别的一无所有。跑完这个对比、并能说出这十六个格子里哪些是 C 那扇门描述不了的，本页就算读完。"
 
 #: ../../source/guides/c-and-cpp-callers.rst:52
-#: 5a0551c034af484cb61df44e7798c7ac
+#: 6e004065dee34f1392823b223f78d551
 msgid "Two doors, one evaluate"
 msgstr "两扇门，一个 evaluate"
 
 #: ../../source/guides/c-and-cpp-callers.rst:56
-#: 1f8d02cee4a34358970b9c039e87fae5
+#: ddafddeb4880475abeded2d05c358c93
 msgid "What you call"
 msgstr "你调用什么"
 
 #: ../../source/guides/c-and-cpp-callers.rst:57
-#: d276ae17c303431b9673ec5367731558
+#: 46083d42a50f404aa0e14f35aae6cd09
 msgid "Where it is"
 msgstr "它在哪里"
 
 #: ../../source/guides/c-and-cpp-callers.rst:58
-#: fa8d94036f264f0bb47c122a9df332fb
+#: de9012a042d849818a9eeef88c3abf88
 msgid "What it hands back"
 msgstr "它交回什么"
 
 #: ../../source/guides/c-and-cpp-callers.rst:59
-#: a2c424afc53c4dddb03a449e7ce9b912
+#: e5434cae31c64611abda49b2dec172a1
 msgid "``xpert_rule_shape(\"triage_rule\", …)``"
 msgstr "``xpert_rule_shape(\"triage_rule\", …)``"
 
 #: ../../source/guides/c-and-cpp-callers.rst:60
-#: 34ef559e8e2d463986318a75051e069c
+#: 4e5c056c5a734761a1272616d7b05924
 msgid "declared in ``xpert/api/xpert_api.h``, defined in ``src/api/bridge.cpp``"
 msgstr "声明在 ``xpert/api/xpert_api.h``，定义在 ``src/api/bridge.cpp``"
 
 #: ../../source/guides/c-and-cpp-callers.rst:61
-#: 3cb45ab61b6b40b58440844f63576ca3
+#: 1330429a2eda4c7088da170e0855ddda
 msgid ""
 "a ``uint32_t`` per dimension, and the dimension count. Nothing about what"
 " the dimensions mean"
 msgstr "每个维度一个 ``uint32_t``，外加维度数。至于这些维度是什么意思，一个字都没有"
 
 #: ../../source/guides/c-and-cpp-callers.rst:63
-#: 2e8370e1c8b04db69d4068f8489612b4
+#: 896ff2b6c8b245ab9c84e6b1d143d40c
 msgid "``xpert_rule_decide(\"triage_rule\", indices, 2, buf, cap)``"
 msgstr "``xpert_rule_decide(\"triage_rule\", indices, 2, buf, cap)``"
 
 #: ../../source/guides/c-and-cpp-callers.rst:64
-#: 6322a581e408402e9ecb1885d1809cb8
+#: 5aaffc7ceaa34f619a882201debdd3b4
 msgid "same header, same file"
 msgstr "同一个头文件，同一个文件"
 
 #: ../../source/guides/c-and-cpp-callers.rst:65
-#: c3d6a9bae8d9496690fa637be2f4f547
+#: 98c28b99172d43f49ec935afe21f3825
 msgid ""
 "one NUL-terminated label and an ``xpert_err_t``. No certainty, no "
 "priority value, no per-field detail"
 msgstr "一个以 NUL 结尾的标签和一个 ``xpert_err_t``。没有置信度，没有优先级取值，也没有逐字段的细节"
 
 #: ../../source/guides/c-and-cpp-callers.rst:67
-#: 26fbfd84256043738b4c521f69a379a6
+#: b0ed2278d8044b3cba3d17fa8e8a7f53
 #, python-brace-format
 msgid "``TriageRulePack::evaluate(TriageRulePack::Input{…})``"
 msgstr "``TriageRulePack::evaluate(TriageRulePack::Input{…})``"
 
 #: ../../source/guides/c-and-cpp-callers.rst:68
-#: 4cbb7a96d358417d9f7e180d3586e8cd
+#: 01ce389050c143c6b32da3f00734d353
 msgid "``xpert/examples/triage.hpp``, header-only"
 msgstr "``xpert/examples/triage.hpp``，仅头文件"
 
 #: ../../source/guides/c-and-cpp-callers.rst:69
-#: 776d4570479449efae809f91549c5036
+#: aa6c61b296244b91a6480f7a7cbe09a1
 msgid ""
 "a ``TriageOut``: the priority and the ``Certainty`` that says whether the"
 " table decided the answer or the fallback branch did"
 msgstr "一个 ``TriageOut``：优先级，以及一个 ``Certainty``——它说明这个答案是规则表定下来的，还是回退分支给的"
 
 #: ../../source/guides/c-and-cpp-callers.rst:73
-#: f78938962536466baec6ece18b42e47c
+#: 5f54cf6d88104f85bdb3c39a9dc3e99f
 msgid "What you need"
 msgstr "你需要什么"
 
 #: ../../source/guides/c-and-cpp-callers.rst:79
-#: fd6e3555b1ea4200a7c45eb1ee7f0eb3
+#: b20e1f1cac0a43b18a9a7cf94784cba7
 msgid "Header"
 msgstr "头文件"
 
 #: ../../source/guides/c-and-cpp-callers.rst:80
-#: 579f294c7b6c428cb6991460bce316d7
+#: f036ce51904e4e8797fe9f68e6f0cdff
 msgid "What it is responsible for"
 msgstr "它负责什么"
 
 #: ../../source/guides/c-and-cpp-callers.rst:81
-#: 26c46494d0a44623b96f150d44f021a3
+#: 0061b190fe0441a69892953b53bf06e0
 msgid "``xpert/api/xpert_api.h``"
 msgstr "``xpert/api/xpert_api.h``"
 
 #: ../../source/guides/c-and-cpp-callers.rst:82
-#: 411ae9fb538f4662a97b3d2f537b7c3d
+#: 8383541430fb4cefb0e416c4c26e4b3e
 msgid ""
 "the four by-id entry points and ``xpert_err_t``. C declarations; the "
 "library behind them is C++, so a C caller still links the C++ runtime"
 msgstr "四个按 id 调用的入口，以及 ``xpert_err_t``。声明是 C，背后的库却是 C++，所以 C 调用方仍要链接 C++ 运行期"
 
 #: ../../source/guides/c-and-cpp-callers.rst:84
-#: 714b46c625cb4dfe87f476b97e6440eb
+#: 092dc803178042f0887da1a71ff8a7e7
 msgid "``xpert/examples/triage.hpp``"
 msgstr "``xpert/examples/triage.hpp``"
 
 #: ../../source/guides/c-and-cpp-callers.rst:85
-#: 895e5f9bea464fd398f8be9342fd80c0
+#: 628313fd8303439ab4313a62a5427354
 msgid ""
 "the pack: the two input enums, ``evaluate``, ``input_case``, "
 "``input_dim_sizes``, ``output_label``, and ``manifest()`` whose ``id`` is"
 " what the by-id door matches"
-msgstr "规则包本身：两个输入枚举，``evaluate``、``input_case``、``input_dim_sizes``、``output_label``，以及 ``manifest()``——按 id 调用的那扇门匹配的就是它的 ``id``"
+msgstr ""
+"规则包本身：两个输入枚举，``evaluate``、``input_case``、``input_dim_sizes``、``output_label``，以及"
+" ``manifest()``——按 id 调用的那扇门匹配的就是它的 ``id``"
 
 #: ../../source/guides/c-and-cpp-callers.rst:88
-#: 874d71240231480da46b3615f307dc31
+#: 6c99188a96054a8faea3ea334c7dd3b8
 msgid "``xpert/pack/domain_list.hpp``"
 msgstr "``xpert/pack/domain_list.hpp``"
 
 #: ../../source/guides/c-and-cpp-callers.rst:89
-#: 7ab6be9200d24ef2aa046b6b1749bf26
+#: 1b9e8b2d58d0453a8c0306c018e08725
 msgid ""
 "``RulePackList``, the compile-time list ``xpert_rule_decide`` walks. "
 "``washing_machine`` is deliberately not in it"
-msgstr "``RulePackList``，``xpert_rule_decide`` 遍历的那张编译期清单。``washing_machine`` 是刻意不在里面的"
+msgstr ""
+"``RulePackList``，``xpert_rule_decide`` 遍历的那张编译期清单。``washing_machine`` "
+"是刻意不在里面的"
 
 #: ../../source/guides/c-and-cpp-callers.rst:91
-#: e4f41adcb3bd4f80b9c96386621e25e9
+#: 1c065fc6328c4e24be50646bcbfe5948
 msgid "``src/api/bridge.cpp``"
 msgstr "``src/api/bridge.cpp``"
 
 #: ../../source/guides/c-and-cpp-callers.rst:92
-#: 7d9a617d062c4a3a935314be94b85f6b
+#: 1abd6b44de0b4eef9c4deb9794b6a106
 msgid ""
 "the six-line bodies behind both entry points. It is a translation unit, "
 "not a header: link it, never ``#include`` it"
 msgstr "两扇门背后各自那六行的函数体。它是编译单元而不是头文件：链接它，千万不要 ``#include`` 它"
 
 #: ../../source/guides/c-and-cpp-callers.rst:96
-#: ef9550b6d06e4a6799db4bbfdb263b37
+#: 14e9ea8f651e45138ad7632a90a57454
 msgid "A minimal program"
 msgstr "一个最小程序"
 
 #: ../../source/guides/c-and-cpp-callers.rst:98
-#: 9a580e6075de41a9ba3a78a65d39ffa4
+#: 16ab0c67a95c45deb8b32fd55765fa55
 msgid ""
 "One program, both doors, sixteen cells. The C half reads the shape and "
 "then hands over indices — the C side has no enum to read it from — and "
@@ -286,24 +304,24 @@ msgid ""
 msgstr "一个程序，两扇门，十六个格子。C 那一半先读形状再交下标——C 侧没有枚举可读——C++ 那一半则用枚举调用 ``evaluate``。"
 
 #: ../../source/guides/c-and-cpp-callers.rst:102
-#: 4780f51e71f947fdb25a1d4095ee08cb
+#: c73d8aae89cb4f3da8259d2d517cdd45
 msgid "docs/sphinx/examples/c_and_cpp_callers.cxx — the C door, called for real"
 msgstr "docs/sphinx/examples/c_and_cpp_callers.cxx —— 真正调用 C 那扇门"
 
 #: ../../source/guides/c-and-cpp-callers.rst:110
-#: 65f9049e4f494610a3f238b2162e9a61
+#: 520596d892ca47e88a2a46e999dc1782
 msgid "It prints one line per cell plus a summary:"
 msgstr "它每个格子打印一行，最后再打一段汇总："
 
 #: ../../source/guides/c-and-cpp-callers.rst:112
-#: 1adff0a9b19144a9b957c183d98ecb15
+#: 43451b4478f1439cacd4fa47c724762f
 msgid ""
 "docs/sphinx/examples/c_and_cpp_callers.expected — sixteen cells through "
 "both doors"
 msgstr "docs/sphinx/examples/c_and_cpp_callers.expected —— 十六个格子分别走两扇门"
 
 #: ../../source/guides/c-and-cpp-callers.rst:116
-#: cb222b1c2abb47f9bdcf1ed471c186d3
+#: 38680fee83ae412d9c5cc7f39a41672f
 msgid ""
 "Sixteen labels agree. Seven of the sixteen are the fallback branch, and "
 "the C door reports all seven as ``immediate`` — the same string it "
@@ -311,29 +329,33 @@ msgid ""
 "(``widespread`` + ``blocked``). The figure below is that asymmetry drawn:"
 " seven cells are ``fallback``, nine are ``deterministic``, and the C "
 "caller sees no difference at all."
-msgstr "十六个标签全部一致。其中七个走的是回退分支，而 C 那扇门把这七个一律报成 ``immediate``——和它报给唯一一个真由策略表定下的格子(``widespread`` + ``blocked``)的是同一个字符串。下面那张图就是这种不对称画出来的样子：七个格子是 ``fallback``，九个是 ``deterministic``，而 C 调用方完全看不出区别。"
+msgstr ""
+"十六个标签全部一致。其中七个走的是回退分支，而 C 那扇门把这七个一律报成 "
+"``immediate``——和它报给唯一一个真由策略表定下的格子(``widespread`` + "
+"``blocked``)的是同一个字符串。下面那张图就是这种不对称画出来的样子：七个格子是 ``fallback``，九个是 "
+"``deterministic``，而 C 调用方完全看不出区别。"
 
 #: ../../source/guides/c-and-cpp-callers.rst:122
-#: b45ba4e595974698bfea5edf8a20a497
+#: 4e216a3fabf54146abdec051fbbde041
 msgid ""
 "The other half of the program is the C++ side doing what the C side "
 "cannot: reading ``certainty``, and probing the four refusals."
 msgstr "程序的另一半是 C++ 侧做 C 侧做不到的事：读 ``certainty``，并探一探那四种拒绝。"
 
 #: ../../source/guides/c-and-cpp-callers.rst:125
-#: 105c2b6043d044b28348ab292ee36d67
+#: 83ad4fb9f69d4c48a4f69ecaba581b87
 msgid ""
 "docs/sphinx/examples/c_and_cpp_callers.cxx — the typed call, and four "
 "refusals from the C door"
 msgstr "docs/sphinx/examples/c_and_cpp_callers.cxx —— 带类型的调用，以及 C 那扇门的四种拒绝"
 
 #: ../../source/guides/c-and-cpp-callers.rst:134
-#: 4aa1f93d55804e90a0026354b2460355
+#: 06198c9073754b0a8dbf369b0b00ee02
 msgid "Where the numbers come from"
 msgstr "这些数字从哪来"
 
 #: ../../source/guides/c-and-cpp-callers.rst:136
-#: 09683f0de0aa4fc298dba0ec3690e523
+#: 760fc576cdb749559a078ce2d8db9887
 msgid ""
 "Sixteen is not typed anywhere. It is ``input_case_count()``, which is "
 "``kImpactCount * kBlockingCount`` in "
@@ -343,10 +365,15 @@ msgid ""
 "``input_dim_sizes()`` and the call is made with the ``dims`` the C door "
 "reported, so a pack whose shape moved would fail the decode rather than "
 "mislabel a cell."
-msgstr "十六这个数哪里都没有写死。它是 ``input_case_count()``，也就是 ``include/xpert/examples/triage.hpp`` 里的 ``kImpactCount * kBlockingCount``，程序遍历的正是这个计数。第一行里的 ``4 x 4`` 是 ``xpert_rule_shape`` 回答的，不是程序假定的：循环的两个下标来自 ``input_dim_sizes()``，调用时传的是 C 那扇门报出来的 ``dims``，所以一个形状变了的包会让解码失败，而不是把某个格子标错。"
+msgstr ""
+"十六这个数哪里都没有写死。它是 ``input_case_count()``，也就是 "
+"``include/xpert/examples/triage.hpp`` 里的 ``kImpactCount * "
+"kBlockingCount``，程序遍历的正是这个计数。第一行里的 ``4 x 4`` 是 ``xpert_rule_shape`` "
+"回答的，不是程序假定的：循环的两个下标来自 ``input_dim_sizes()``，调用时传的是 C 那扇门报出来的 "
+"``dims``，所以一个形状变了的包会让解码失败，而不是把某个格子标错。"
 
 #: ../../source/guides/c-and-cpp-callers.rst:144
-#: 7b5fead2beae432995412abafbbece65
+#: 1b75109ec4044e21851fafb6fa49340d
 msgid ""
 "The four value names — ``widespread``, ``department``, ``single``, "
 "``unknown`` — are read twice, from two different places. The program "
@@ -356,72 +383,85 @@ msgid ""
 "Three files spell the same four values and nothing in the type system "
 "ties them together; the printed ``order-check: 8/8`` is the only check "
 "that they still line up."
-msgstr "四个取值名——``widespread``、``department``、``single``、``unknown``——被读了两次，来自两个不同的地方。程序用自己那张 ``kImpactNames`` 数组打出来，而 ``check_order()`` 把这张数组同时和 ``input_case()`` 的枚举以及 ``TriageBayesPack::make_uniform_model()`` 里的 ``vocabularies`` 块做了比较。三个文件各自拼写同样四个取值，类型系统里没有任何东西把它们绑在一起；打印出来的 ``order-check: 8/8`` 是它们仍然对得上的唯一检查。"
+msgstr ""
+"四个取值名——``widespread``、``department``、``single``、``unknown``——被读了两次，来自两个不同的地方。程序用自己那张"
+" ``kImpactNames`` 数组打出来，而 ``check_order()`` 把这张数组同时和 ``input_case()`` "
+"的枚举以及 ``TriageBayesPack::make_uniform_model()`` 里的 ``vocabularies`` "
+"块做了比较。三个文件各自拼写同样四个取值，类型系统里没有任何东西把它们绑在一起；打印出来的 ``order-check: 8/8`` "
+"是它们仍然对得上的唯一检查。"
 
 #: ../../source/guides/c-and-cpp-callers.rst:152
-#: 5798038e6c2b400f9f92147223855458
+#: 871a84bf2cee4750bec3f64177645dfa
 msgid ""
 "``fallback cells: 7/16`` is the whole ``unknown`` row and the whole "
 "``unknown`` column, counted. The single overlap is ``unknown`` + "
 "``unknown``, which is why seven and not eight. ``one C label covers 8 "
 "cells: 7 fallback + 1 decided`` is the sentence the page exists for: "
 "``immediate`` is not a decision in seven of its eight appearances."
-msgstr "``fallback cells: 7/16`` 是整整一行 ``unknown`` 加整整一列 ``unknown`` 数出来的。唯一的重叠是 ``unknown`` + ``unknown``，所以是七而不是八。``one C label covers 8 cells: 7 fallback + 1 decided`` 正是本页存在的理由：``immediate`` 在这八次出现里有七次不是决策。"
+msgstr ""
+"``fallback cells: 7/16`` 是整整一行 ``unknown`` 加整整一列 ``unknown`` 数出来的。唯一的重叠是 "
+"``unknown`` + ``unknown``，所以是七而不是八。``one C label covers 8 cells: 7 "
+"fallback + 1 decided`` 正是本页存在的理由：``immediate`` 在这八次出现里有七次不是决策。"
 
 #: ../../source/guides/c-and-cpp-callers.rst:159
-#: ea73369b3ec34ca89fb74059f63770ff
+#: 2bdbf436f5c045d2b7e8d7168acfd66b
 msgid "How it goes wrong"
 msgstr "它会怎么出错"
 
 #: ../../source/guides/c-and-cpp-callers.rst:165
-#: 2a03bd41d9154573af9c15ffe5f40982
+#: 275605a5e02341ff9a4574191e1d8b5f
 msgid "Symptom"
 msgstr "症状"
 
 #: ../../source/guides/c-and-cpp-callers.rst:166
-#: 296f6c4b470a4b54a35f619945f8b9e6
+#: 31d0451e8e2a49b49a34dad6b58e0fd7
 msgid "Cause"
 msgstr "原因"
 
 #: ../../source/guides/c-and-cpp-callers.rst:167
-#: e2da94d3083b4022a081470dcf7f71cb
+#: 89dd6c67e9a346478303348901474de4
 msgid "Check"
 msgstr "检查"
 
 #: ../../source/guides/c-and-cpp-callers.rst:168
-#: 1939ff0bc3bd401f9b18debe312982b0
+#: 6de366cd1802421aa734a07cd469de0e
 msgid "``xpert_rule_decide(\"washing_machine\", …)`` answers ``out of range``"
 msgstr "``xpert_rule_decide(\"washing_machine\", …)`` 回答 ``out of range``"
 
 #: ../../source/guides/c-and-cpp-callers.rst:169
-#: 15390535d369474b86202185376d60c1
+#: fd972620303f48eaa0f9e0c566474bee
 msgid ""
 "``WashingRulePack`` declares none of the ``HasRuleSurface`` members, so "
 "the generic door refuses it — with the same code it uses for a typo'd id"
-msgstr "``WashingRulePack`` 没有声明任何一个 ``HasRuleSurface`` 成员，于是通用那扇门拒绝它——用的还是它对一个拼错的 id 给出的同一个码"
+msgstr ""
+"``WashingRulePack`` 没有声明任何一个 ``HasRuleSurface`` "
+"成员，于是通用那扇门拒绝它——用的还是它对一个拼错的 id 给出的同一个码"
 
 #: ../../source/guides/c-and-cpp-callers.rst:171
-#: 78abfbf02c5d486a9e1213e7c1156652
+#: 95eb8da72c4b40008e4f9b5a4609a97a
+#, fuzzy
 msgid ""
 "call ``xpert_rule_shape`` first. ``f2_abi_test.cpp`` pins this "
-"deliberately: the flagship has its own richer entry point and is not "
-"reachable by index"
+"deliberately: the washing machine has its own richer entry point and is "
+"not reachable by index"
 msgstr "先调用 ``xpert_rule_shape``。``f2_abi_test.cpp`` 是刻意把这件事钉住的：旗舰包有自己更丰富的入口，不走下标"
 
 #: ../../source/guides/c-and-cpp-callers.rst:174
-#: e2b9a9dadd1649609b99123b7435c330
+#: cc73dcbff1c2491c86f6605b4a72b614
 msgid "a fallback is treated as a decision"
 msgstr "把回退当成了决策"
 
 #: ../../source/guides/c-and-cpp-callers.rst:175
-#: 59afdb87229344ddbc297995dd73b573
+#: 10b6a5bf444548fe80653751f2963803
 msgid ""
 "``xpert_rule_decide`` returns a label and a code. ``certainty`` lives in "
 "``TriageOut`` and never crosses the C boundary"
-msgstr "``xpert_rule_decide`` 只返回一个标签和一个码。``certainty`` 住在 ``TriageOut`` 里，从不越过 C 边界"
+msgstr ""
+"``xpert_rule_decide`` 只返回一个标签和一个码。``certainty`` 住在 ``TriageOut`` 里，从不越过 C"
+" 边界"
 
 #: ../../source/guides/c-and-cpp-callers.rst:177
-#: d469b7c760564a4b9837701f47ee140e
+#: 3913569b2faf4ccda7c8cd8ff425ed08
 msgid ""
 "compare ``certainty`` on the typed half. A C consumer has no way to ask; "
 "if the distinction matters to it, it needs the typed call or a new out-"
@@ -429,19 +469,19 @@ msgid ""
 msgstr "在带类型的那一半比较 ``certainty``。C 消费方根本无从发问；如果这个区别对它重要，它要么改用带类型的调用，要么就需要一个新的出参"
 
 #: ../../source/guides/c-and-cpp-callers.rst:180
-#: f1b5e3b9d32f4eabbcc5ce4e44d7e42b
+#: eac5203847af4f549021240f7413aaf4
 msgid "three different mistakes arrive as one code"
 msgstr "三种不同的错误以同一个码抵达"
 
 #: ../../source/guides/c-and-cpp-callers.rst:181
-#: a75918459ebd49e7b667fd1e32f06460
+#: 66b964ebb83948a4ad21c0d5904244d7
 msgid ""
 "an unregistered pack id, an index past the shape, and a ``label_cap`` too"
 " small all return ``XPERT_ERR_RANGE``; the label buffer is left untouched"
 msgstr "未注册的 pack id、越过形状的下标、太小的 ``label_cap``，三者都返回 ``XPERT_ERR_RANGE``；标签缓冲区原封不动"
 
 #: ../../source/guides/c-and-cpp-callers.rst:184
-#: bb50d35afe52416f896fd5be27c7bfa8
+#: 66d27f758e6f4feab328c6690a9b9ac0
 msgid ""
 "the probe lines print all three. Check the id against "
 "``xpert_pack_manifest_json``, and size the label buffer from the "
@@ -449,42 +489,48 @@ msgid ""
 msgstr "那几行探测把三种都打印出来了。用 ``xpert_pack_manifest_json`` 核对 id，并按词表而不是按猜来定标签缓冲区的大小"
 
 #: ../../source/guides/c-and-cpp-callers.rst:187
-#: bbfe408428004d14a4b3686fb1f9f414
+#: 61ef98217bcc4324a684c8c2c50714cb
 msgid "a C caller built with ``-fshort-enums`` corrupts its own stack"
 msgstr "用 ``-fshort-enums`` 编出来的 C 调用方会写坏自己的栈"
 
 #: ../../source/guides/c-and-cpp-callers.rst:188
-#: a9da175f69734ed1b04d8e975f8ca76f
+#: 9da9f78453dd4c8cba4c4a06dfc931d4
 msgid ""
 "``xpert_err_t`` is 4 bytes by default and 1 under that flag, and "
 "``xpert_bayes_load_model`` writes through a caller-owned pointer"
-msgstr "``xpert_err_t`` 默认 4 字节，加上那个编译选项就是 1 字节，而 ``xpert_bayes_load_model`` 会往调用方自己持有的指针里写"
+msgstr ""
+"``xpert_err_t`` 默认 4 字节，加上那个编译选项就是 1 字节，而 ``xpert_bayes_load_model`` "
+"会往调用方自己持有的指针里写"
 
 #: ../../source/guides/c-and-cpp-callers.rst:190
-#: 6624f56336354e168f47b1919cff9c0c
+#: abfe0eeaf43642dca80da5dd8fa718bd
 msgid ""
 "never pass ``-fshort-enums`` to a build that calls the C ABI. Nothing in "
 "the headers detects the mismatch"
 msgstr "调用 C ABI 的构建永远不要加 ``-fshort-enums``。头文件里没有任何地方能发现这种不匹配"
 
 #: ../../source/guides/c-and-cpp-callers.rst:194
-#: ae830744964a479c88802b37ab34bd19
+#: 6c7ed2f609274509af0756e0800ad38e
 msgid "Evidence"
 msgstr "证据"
 
 #: ../../source/guides/c-and-cpp-callers.rst:196
-#: 693147d2e5ab4589bdf84d5461e0e66a
+#: e78cc1ca41f447119b84a715943f22b9
+#, fuzzy
 msgid ""
-"``f2-rule-decidable-from-c`` covers the claim that each F2 rule pack is "
-"decidable from C by index without a per-domain wrapper; its test is "
+"``f2-rule-decidable-from-c`` covers the claim that each example rule pack"
+" is decidable from C by index without a per-domain wrapper; its test is "
 "``test_package/test/unit/f2_abi_test.cpp``, and this page calls the same "
 "two functions that test calls. ``interface-split-is-declared`` covers why"
 " the two doors are two entry points rather than one shared "
 "implementation."
-msgstr "``f2-rule-decidable-from-c`` 覆盖的是「每个 F2 规则包都能从 C 按下标决策，无需逐域包装」这一主张；它的测试是 ``test_package/test/unit/f2_abi_test.cpp``，而本页调用的正是那个测试调用的两个函数。``interface-split-is-declared`` 覆盖的是这两扇门为什么是两个入口、而不是一份共享实现。"
+msgstr ""
+"``f2-rule-decidable-from-c`` 覆盖的是「每个 F2 规则包都能从 C 按下标决策，无需逐域包装」这一主张；它的测试是 "
+"``test_package/test/unit/f2_abi_test.cpp``，而本页调用的正是那个测试调用的两个函数"
+"。``interface-split-is-declared`` 覆盖的是这两扇门为什么是两个入口、而不是一份共享实现。"
 
 #: ../../source/guides/c-and-cpp-callers.rst:202
-#: babe08973ecc48a294d6f437f146342c
+#: ef83843872e946e4827c74d00bb2cb2b
 msgid ""
 "This page does not claim the C ABI can express everything the typed call "
 "can: it cannot express ``certainty``, and nothing here adds that. It does"
@@ -493,22 +539,25 @@ msgid ""
 " rows are a validation of the triage policy; they are the same policy "
 "table read twice, and the seven fallbacks are a property of the table, "
 "not of either door."
-msgstr "本页不主张 C ABI 能表达带类型调用能表达的一切：它表达不了 ``certainty``，而这里也没有为它补上。本页不主张两扇门在 ``triage_rule`` 以外的任何域上一致——程序只跑了这一个包。本页也不主张这十六行是对分诊策略的验证；它们只是同一张策略表读了两次，而那七个回退是这张表的性质，不是任何一扇门的性质。"
+msgstr ""
+"本页不主张 C ABI 能表达带类型调用能表达的一切：它表达不了 ``certainty``，而这里也没有为它补上。本页不主张两扇门在 "
+"``triage_rule`` "
+"以外的任何域上一致——程序只跑了这一个包。本页也不主张这十六行是对分诊策略的验证；它们只是同一张策略表读了两次，而那七个回退是这张表的性质，不是任何一扇门的性质。"
 
 #: ../../source/guides/c-and-cpp-callers.rst:210
-#: bcbbc01e64a04ef4a9b3e5b3b65163e4
+#: 1e2432782cba4296ab286937dd711940
 msgid "Figure"
 msgstr "图"
 
 #: ../../source/guides/c-and-cpp-callers.rst:217
-#: bfb3d4533650403ca16b28768d2fca72
+#: cb8be2c359b3402b83467475dda4b316
 msgid ""
 "the sixteen triage cells, coloured by whether the policy table decided "
 "the answer or the fallback branch did"
 msgstr "十六个分诊格子，按答案是策略表定的还是回退分支给的着色"
 
 #: ../../source/guides/c-and-cpp-callers.rst:217
-#: 409af4e65dda4fa2a7471acbf178a2ef
+#: 36421bfa1e52436398e1ab7f2ad94f8c
 msgid ""
 "Each cell is one pair of calls — the C door and the typed door — and the "
 "colour is the ``Certainty`` only the typed door returns. The ``unknown`` "
@@ -518,10 +567,14 @@ msgid ""
 "value.** It shows which branch produced the label, and the word "
 "``immediate`` in seven of these cells means \"the input was incomplete\","
 " not \"escalate now\"."
-msgstr "每个格子是一对调用——C 那扇门加带类型的那扇门——颜色则是只有后者才返回的 ``Certainty``。``unknown`` 那一行和那一列就是回退分支，它们之所以 C 标签是 ``immediate``，和那个真正定下来的格子是同一个道理。**它不显示概率、置信度或优先级取值。** 它显示的是哪条分支产出了这个标签，而这七个格子里的 ``immediate`` 意思是「输入不完整」，不是「立即升级」。"
+msgstr ""
+"每个格子是一对调用——C 那扇门加带类型的那扇门——颜色则是只有后者才返回的 ``Certainty``。``unknown`` "
+"那一行和那一列就是回退分支，它们之所以 C 标签是 "
+"``immediate``，和那个真正定下来的格子是同一个道理。**它不显示概率、置信度或优先级取值。** "
+"它显示的是哪条分支产出了这个标签，而这七个格子里的 ``immediate`` 意思是「输入不完整」，不是「立即升级」。"
 
 #: ../../source/guides/c-and-cpp-callers.rst:225
-#: 5e30612f9bdf4bdfb1cb1e32a3966cc5
+#: 575fc6702dcb4b25be1d912df4568b65
 msgid ""
 "docs/sphinx/examples/c_and_cpp_callers.csv — the sixteen rows behind the "
 "figure"

@@ -1,0 +1,335 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 20:23+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/bayesian/index.rst:2 87174b31c1634edc9532dfa3d23dcea0
+msgid "The Bayesian engine: decisions from counted feedback"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:4 39da6d0fd1524c169df637980257b93b
+msgid ""
+"This chapter answers what the Bayesian engine computes, what a model file"
+" must contain before it can answer, and what one feedback call changes. "
+"It does not answer which engine suits a decision — that is "
+":doc:`../guides/choose-engine` — and it does not claim that any model "
+"delivered with this library has been trained."
+msgstr ""
+
+#: ../../source/bayesian/index.rst:11 be10058d0e184433bcb68a23b6799ebd
+msgid "Why a second engine exists"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:13 e9fc135c40254c1491ff494d12a00abe
+msgid ""
+"A rule pack is a table somebody wrote down: the same observation follows "
+"the same branch, and the rule engine's adaptation step is an empty body "
+"(``rule.hpp:94``), so feedback changes nothing and reports nothing. That "
+"is right for a policy that can be stated; \"glass and thin plastic never "
+"go above fifty degrees\" is a sentence, and a table can hold it."
+msgstr ""
+
+#: ../../source/bayesian/index.rst:19 7e61d89f73d14f339cf77e72917ff441
+msgid ""
+"Some decisions are not sentences. Which programme a household picks, and "
+"at which temperature, is a preference: nobody can declare the number, but"
+" the corrections can be counted. A table cannot hold a preference nobody "
+"has expressed yet. The Bayesian engine keeps a table of counts per target"
+" attribute and adds one to the count for the chosen value when somebody "
+"corrects an answer (``update.hpp:170``). It does not reason; it counts, "
+"and the counts are the whole learned state (``model.hpp:13``)."
+msgstr ""
+
+#: ../../source/bayesian/index.rst:28 b8a8d86e3f554e2a82d2bd0a02c0b3eb
+msgid "The method in this library's vocabulary"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:30 29b9b68cb1694f928fa4d57205b67019
+msgid ""
+"For one target attribute the model holds a distribution over that "
+"attribute's own output values, conditional on the dimensions its schema "
+"names. These are the names the code uses; :doc:`../framework/glossary` "
+"defines each in one sentence."
+msgstr ""
+
+#: ../../source/bayesian/index.rst:34 f8e96dc442fa4b348301a3f22b0c2296
+msgid "The method, in the code's terms"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:38 daee0966ede84a4cbfbfc65aaa02f2b4
+msgid "Term"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:39 5bf574e75e5045f8b61cdd121b1612f9
+msgid "What it is here"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:40 66e2a2594fc146b59c4b49c34acb34c1
+msgid "Where it is written"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:41 490cbf0e629a49a19a315864bf68a101
+msgid "target attribute"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:42 861f6624212c4666ad991ea3c152ad30
+msgid "one predicted field, with its own output vocabulary"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:43 8e8754316d0f4e9c96f70b287ee72354
+msgid "``model.hpp:57``, ``model.hpp:61``"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:44 aa2af580bc354c98a33291ca314fdc0e
+msgid "dimension"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:45 47c38afd55ad49b68c7850e7db6d4232
+msgid "one conditioning field: a name, a source, a value type and a domain"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:46 86370ba502b442dab8b7170e6fbed322
+msgid "``model.hpp:60``"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:47 c293c13c1f9944a88383677e06439e00
+msgid "cell"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:48 77a04d0c3e1a489f856b9202006707fb
+msgid "one combination of dimension values, flattened into a row index"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:49 f87cc6721f4d415fad470aae6c043027
+msgid "``infer.hpp:30``"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:50 1ea720f050d242f3a361b5122f4f5be6
+msgid "``alpha``"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:51 92bcbdb3393344689038b30d830cdafb
+msgid "the dense table: one row per cell, one entry per output value"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:52 b4004394e9b94a3f9017b54ea50a0e71
+msgid "``infer.hpp:98``"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:53 654ed4d4a49c4401bfdf360c11612997
+msgid "``m0_alpha``"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:54 626b70e7618c4cb8acfcdb7eafbf94fe
+msgid "the row used when a cell is empty or a dimension may fall back"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:55 763add6450a7476b8374d8aa6f2a7b72
+msgid "``infer.hpp:110``"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:56 adffa3cbb4f94daf8962d7a16b21e65e
+msgid "``mask``"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:57 5b9580db9cd24ba88cf7abfdfa7dfc27
+msgid "a 0/1 legality table, multiplied into the row and renormalised"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:58 dcb5dcf82c9247f0b865f0f99487499c
+msgid "``infer.hpp:134``"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:59 fa531a45b7ca49fbbd819312bead2c91
+msgid "feedback"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:60 96a2e8d39412428f897bf8c0505aad63
+msgid "one increment per selected attribute, in one row"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:61 3a47224dc03343e5b52d08d4a0f38cc0
+msgid "``update.hpp:216``"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:63 34f1a623543547f0b6e385aa8f7fb749
+msgid ""
+"The row is a prior in the technical sense: a vector of positive "
+"concentrations, one per output value (``model.hpp:61``, "
+"``infer.hpp:98``). In a freshly built model every entry is one "
+"(``uniform_model.hpp:160``). Inference normalises the row — or the "
+"fallback row, when the row is empty — multiplies by the legality mask, "
+"and normalises again (``infer.hpp:134``). A feedback adds one to one "
+"entry when the cell can be located (``update.hpp:216``): the conjugate "
+"update for a categorical likelihood, where the concentration vector is "
+"the parameter. The decision is the largest entry (``infer.hpp:153``), "
+"compared strictly, so a tie keeps the lower index (``infer.hpp:156``)."
+msgstr ""
+
+#: ../../source/bayesian/index.rst:74 21d87dedcb4b4f9384c507a1a623c3f8
+msgid "One decision, step by step"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:76 cfbebe1237354d11a76437fae39d41af
+msgid ""
+"The pipeline is the same for every target. :doc:`../reference/bayes` "
+"lists the entry points and their failure codes; this is the order of the "
+"work."
+msgstr ""
+
+#: ../../source/bayesian/index.rst:79 9b498a8b8765403dafe69554f3e6e1dd
+msgid ""
+"The request is validated against each attribute's schema, not a domain "
+"name (``infer.hpp:946``); only sources beginning ``observed`` are checked"
+" (``infer.hpp:957``), and a ``m0_fallback`` dimension may be absent or "
+"out of vocabulary (``infer.hpp:965``)."
+msgstr ""
+
+#: ../../source/bayesian/index.rst:83 e2bb59424fa74c3ab7c187bbe0dd2e1a
+msgid ""
+"Targets run in ``topology_order``, so one may condition on an earlier one"
+" (``infer.hpp:1031``)."
+msgstr ""
+
+#: ../../source/bayesian/index.rst:85 6a4d040b85534c0d867698537b07fbf6
+msgid ""
+"Each observed dimension is located (``infer.hpp:618``); one that cannot "
+"be located ends the attribute or sends it to the fallback, per its "
+"declared rule (``infer.hpp:644``)."
+msgstr ""
+
+#: ../../source/bayesian/index.rst:88 63dc1ec5dfca4bec98df9b46c3e76874
+msgid ""
+"With no upstream dimension the single row is read (``infer.hpp:676``); "
+"with upstream dimensions the answer is mixed over their distributions "
+"(``infer.hpp:678``)."
+msgstr ""
+
+#: ../../source/bayesian/index.rst:91 06264ad4a83d4607a53f42fba840c099
+msgid ""
+"A deterministic gate that is closed returns only its sentinel value, with"
+" probability one (``infer.hpp:805``)."
+msgstr ""
+
+#: ../../source/bayesian/index.rst:93 99fa459dfe0e413c9a17055c562243f7
+msgid "The mask removes the values the physics forbids (``infer.hpp:134``)."
+msgstr ""
+
+#: ../../source/bayesian/index.rst:94 2c9c8bfaf6704bc0886ecdb01866fa8d
+msgid ""
+"The value is the largest entry of the final distribution "
+"(``infer.hpp:1052``); an abstaining attribute is returned as null, not as"
+" an error (``infer.hpp:1046``)."
+msgstr ""
+
+#: ../../source/bayesian/index.rst:99 a608525d6cd947a6b44bc76ecd6dcd66
+msgid "When this engine is the right choice"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:101 8f3d806acb334207b933ebf7ba9b3865
+msgid ""
+"Choose it when the decision is a preference you can observe and correct, "
+"and an empty model is an acceptable start; :doc:`../guides/choose-engine`"
+" counts where the two engines disagree."
+msgstr ""
+
+#: ../../source/bayesian/index.rst:105 2af854c2ec86466c9f07f8599d19889f
+msgid ""
+"The sentence to keep is this: a uniform prior is not a trained model. "
+"Every cell of a freshly built model holds the same count "
+"(``uniform_model.hpp:160``), so every prediction comes from the fallback "
+"row (``infer.hpp:110``) and the mode cannot leave the first declared "
+"value (``infer.hpp:156``). The model is valid, loadable and answerable; "
+"it has learned nothing. :doc:`../guides/load-a-bayes-model` shows how to "
+"load one, and :doc:`../guides/apply-feedback` the first call that changes"
+" it."
+msgstr ""
+
+#: ../../source/bayesian/index.rst:114 10ec5cbd92df4371aa92892200d6557d
+msgid "What the next two pages cover"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:116 dd84b659acc44e4c9b1952fd262e836a
+msgid "The chapter"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:120 5cbc7d970d954d0eb1426fb270b0c4ae
+msgid "Page"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:121 c56a09aa3ad643afaced6bd5cacb853b
+msgid "Question it answers"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:122 e17995ede20d4bd3b05f7249fb2cdf94
+msgid ":doc:`the-model`"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:123 7001205b4db24b31ad17418a0d1a6be0
+msgid ""
+"what the artefact is: the schema, the two count arrays, what the loader "
+"checks, the uniform builder, and the identity of the pinned file"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:125 bba60cdb8673464fbe7f8a45a742b1e2
+msgid ":doc:`learning-from-feedback`"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:126 df9c6e2fb55b432abeb0411e578d1b9a
+msgid ""
+"what one feedback changes, how the increment is computed, where the call "
+"fails without saying so, and what a single call does not prove"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:128 185550af514c409db94a2eb051813a28
+msgid ":doc:`../reference/bayes`"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:129 148ee9f897f8450ebcde05dfabda29ef
+msgid "the entry points, their inputs and their error codes"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:130 6432546ab01a4a8eaeb2daa5cb3a1101
+msgid ":doc:`../evidence/boundaries`"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:131 5864126b12a745d9a9673d5bfc3900b0
+msgid ""
+"every limit this method carries, with the assertion or the absence that "
+"pins it"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:135 7163f89d51e443478024dea922621c14
+msgid "What this page does not claim"
+msgstr ""
+
+#: ../../source/bayesian/index.rst:137 a6efa23ee5854b529f39e7ac92f1c2ba
+msgid ""
+"It does not claim that the Bayesian engine is more accurate than the rule"
+" engine, or that answers improve as counts accumulate: no page of this "
+"site reports an accuracy for either. It does not claim an answer is "
+"stable across feedback — the arrays are rewritten in place "
+"(``model.hpp:13``). It does not claim the inference path is allocation-"
+"free: every function in that header is inline and builds its "
+"distributions and candidate lists in ``std::vector`` and ``std::map`` "
+"(``infer.hpp:13``), and no allocation reading exists for that path. It "
+"does not repeat the limits that :doc:`../evidence/boundaries` lists with "
+"their pins."
+msgstr ""
+

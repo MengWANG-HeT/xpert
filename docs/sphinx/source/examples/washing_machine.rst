@@ -139,10 +139,15 @@ not the return value, because the two share the 0–3 range.
    :language: text
    :caption: examples/washing_machine.csv — the 72 rows counted above
 
-The slice is one plain top, material by soil, every other field flat at 1000 g —
-a slice, not the input space: ten fields per garment and 32 garments leave no
-enumerable product. ``washing_machine.csv`` holds the 72 rows; ``gentle`` and
-``denim`` count zero because no plain top reaches them.
+Ten fields per garment over 32 garments leave no enumerable product, so the
+table fixes every field but material and soil. ``washing_machine.csv`` holds the
+72 rows; ``gentle`` and ``denim`` count zero because no plain top reaches them.
+
+.. figure:: ../../images/OUT_washing_machine_decision.png
+   :alt: The decision table: programme and settings for one plain top across every soil level
+
+   One plain top at 1000 g, material by soil level, every other field flat —
+   drawn from ``washing_machine.csv`` and pinned in ``figures.json``.
 
 Inference topology (Bayesian engine)
 ------------------------------------
@@ -151,11 +156,12 @@ The shipped model declares twelve attributes and a ``topology_order`` of
 twelve, so inference walks a dependency chain. Drying is gated by the drying
 switch: where ``execution_plan.dry_enabled`` is 0 the KAT records
 ``dry_temperature_c`` and ``dry_minutes`` as ``not_applicable``. Each attribute
-runs locate-cell → normalise → argmax → gate → mask.
+runs locate-cell → build and mask → gate → take the mode (``infer.hpp:98``,
+``infer.hpp:800``, ``infer.hpp:1052``).
 
-There is no prior figure on this page: ``domain-prior`` reads a mirrored pack,
-and there is no washing Bayesian pack to mirror. The model's first anchor, a
-clean cotton top at 3.5 kg, resolves to 20 °C, 800 rpm and 50 minutes.
+No prior figure appears here: ``domain-prior`` reads a mirrored pack and no
+washing-machine Bayesian pack is registered. The model's first anchor, a clean
+cotton top at 3.5 kg, resolves to 20 °C, 800 rpm and 50 minutes.
 
 Output vocabulary
 -----------------
@@ -350,9 +356,9 @@ The rule engine matches the Python reference ``washing_machine_expert`` with
 zero divergence over the **5,000 committed sample cases**
 (``test_package/resources/parity_cases.sample.csv``). All eight programs and all
 four status codes appear, and the denim branch alone supplies 640 rows, so the
-sample is not a short prefix. The split reasons it exercises are soil, lint and
-soil-plus-temperature; a case whose only reason is visible contamination does
-not occur, and this page does not claim otherwise.
+sample is not a short prefix. It exercises soil, lint and soil-plus-temperature
+as split reasons; a case whose only reason is visible contamination does not
+occur here.
 
 A larger sweep run outside this repository is not evidence here: its logs are
 not shipped. On the adaptive half the evidence is the 78 KAT vectors, which pin

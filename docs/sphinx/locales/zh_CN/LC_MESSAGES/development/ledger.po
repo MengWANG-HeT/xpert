@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 18:59+0800\n"
+"POT-Creation-Date: 2026-12-08 20:23+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,26 +19,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/development/ledger.rst:2 41cacb58a0cb4a1fbbe9ff3665d06684
+#: ../../source/development/ledger.rst:2 b5912a8d6c6a4ccda5b096447a6efe21
 msgid "Ledger: what this repository got wrong"
 msgstr "台账：本仓库错在哪里"
 
-#: ../../source/development/ledger.rst:4 4e2976342e7649cab17301b177eb9380
+#: ../../source/development/ledger.rst:4 b2cfe3d34abf434d8890b1577c507f43
 msgid ""
 "This page answers one question: for each conclusion this repository now "
 "states as a rule, what did it believe before, and which commit corrected "
 "it? It is not a success list. Every row below is a sentence that was "
 "published, was wrong or unbacked, and was repaired."
-msgstr ""
-"本页回答一个问题：对本仓库如今作为规则陈述的每一个结论，它以前相信什么，"
-"又是哪个提交纠正了它？这不是一份成功清单。下面每一行都是一句曾经发表过、"
-"当时错了或没有依据、后来被修好的话。"
+msgstr "本页回答一个问题：对本仓库如今作为规则陈述的每一个结论，它以前相信什么，又是哪个提交纠正了它？这不是一份成功清单。下面每一行都是一句曾经发表过、当时错了或没有依据、后来被修好的话。"
 
-#: ../../source/development/ledger.rst:9 436b6d78a36c4592b8551a98532e81ad
+#: ../../source/development/ledger.rst:9 9b341605de0b4631a7d069b3555f984a
 msgid "How to read this page"
 msgstr "如何读本页"
 
-#: ../../source/development/ledger.rst:11 b37d34cd474e4853ad2205a58ba6b2e5
+#: ../../source/development/ledger.rst:11 5b1ce3ae041f4d2fa38d174796b4c0f4
 msgid ""
 "The date in a heading is the date of the commit that fixed the defect, "
 "not the date somebody noticed it; where the repository records an "
@@ -47,253 +44,226 @@ msgid ""
 "another, the pointer column names the change, because that is the commit "
 "a reader can open and diff."
 msgstr ""
-"标题里的日期是修好这个缺陷的那个提交的日期，不是有人注意到它的日期；"
-"仓库若把引入与修复记在不同的提交上，两个都会点名。"
-"门禁清单若把一个事故记在某一个提交、把改动记在另一个，"
-"指针那一列就点出改动那一个，因为那才是读者能打开并 diff 的提交。"
+"标题里的日期是修好这个缺陷的那个提交的日期，不是有人注意到它的日期；仓库若把引入与修复记在不同的提交上，两个都会点名。门禁清单若把一个事故记在某一个提交、把改动记在另一个，指针那一列就点出改动那一个，因为那才是读者能打开并"
+" diff 的提交。"
 
-#: ../../source/development/ledger.rst:17 8237573eddf74a10a6a220224a418a01
+#: ../../source/development/ledger.rst:17 b7ed3979c88a4238986ea800b6903f5e
 msgid ""
 "Every row ends with a ``path:line`` into the rule that now holds the "
 "line. The rule is not decoration: it is the artifact the next person gets"
 " when they repeat the mistake. Where an entry has no fix commit, it is "
 "marked open."
 msgstr ""
-"每一行都以一处 ``path:line`` 结尾，指向如今守住这句话的那条规则。"
-"规则不是装饰：它是下一个人重复同一个错误时能拿到的东西。"
-"某条记录没有修复提交的，标为未结。"
+"每一行都以一处 ``path:line`` "
+"结尾，指向如今守住这句话的那条规则。规则不是装饰：它是下一个人重复同一个错误时能拿到的东西。某条记录没有修复提交的，标为未结。"
 
-#: ../../source/development/ledger.rst:22 707d356e801d4d059327ee7927f44f44
+#: ../../source/development/ledger.rst:22 317c3dfb0e1f464f8e0404eb8f081a18
 msgid "Timeline"
 msgstr "时间线"
 
-#: ../../source/development/ledger.rst:25 fe87127778564f6eac75b57c83250029
+#: ../../source/development/ledger.rst:25 748769ea2a9c423a8a49437b6b363e79
 msgid "2026-12-03 — a compliance page that rendered nothing"
 msgstr "2026-12-03 —— 一个什么都渲染不出来的合规页"
 
-#: ../../source/development/ledger.rst:27 b66ef0550d9441049a4bcc6d65a7b81e
+#: ../../source/development/ledger.rst:27 f53dfa1727a94ec6b90483d099c249bb
 msgid ""
 "**Believed.** The compliance pages rendered the pack manifests, so a "
 "reader could see what each pack declared."
 msgstr "**曾经相信。** 合规页渲染了包清单，所以读者能看到每个包声明了什么。"
 
-#: ../../source/development/ledger.rst:30 8811da00a2b044419c463ceef06e0587
+#: ../../source/development/ledger.rst:30 a8c9b815c29e48ba971158a96c8cf9eb
+#, fuzzy
 msgid ""
-"**True.** The mirror they read lived under ``workspace/``, which git "
-"ignores. A clean clone had no data, the extension degraded to a notice, "
-"and the build stayed green while the page said nothing. The route was "
-"also starved: the docs job started only on a push carrying the "
-"documentation emoji."
+"**True.** The mirror they read lived in a git-ignored directory. A clean "
+"clone had no data, the extension degraded to a notice, and the build "
+"stayed green while the page said nothing. The route was also starved: the"
+" docs job started only on a push carrying the documentation emoji."
 msgstr ""
-"**事实。** 它们读的镜像放在 ``workspace/`` 下，而那是 git 忽略的。"
-"干净克隆没有任何数据，扩展降级成一条提示，构建保持绿色而页面什么都没说。"
-"这条路线同时也处于饥饿状态：docs 任务只在带文档 emoji 的 push 上启动。"
+"**事实。** 它们读的镜像放在 ``workspace/`` 下，而那是 git "
+"忽略的。干净克隆没有任何数据，扩展降级成一条提示，构建保持绿色而页面什么都没说。这条路线同时也处于饥饿状态：docs 任务只在带文档 emoji "
+"的 push 上启动。"
 
-#: ../../source/development/ledger.rst:35 0565549d5cba4654a5c8bd494136b05b
+#: ../../source/development/ledger.rst:35 ba907e99351f478389228f102435b928
 msgid ""
 "**Changed.** The mirror is tracked, the extension has no degradation "
 "path, and absence is a build failure rather than an environment "
 "difference."
-msgstr ""
-"**改动。** 镜像已入库，扩展不再有任何降级路径，缺失是构建失败，"
-"而不是环境差异。"
+msgstr "**改动。** 镜像已入库，扩展不再有任何降级路径，缺失是构建失败，而不是环境差异。"
 
-#: ../../source/development/ledger.rst:38 00ffbf24368042719e0d04ea389aeed3
+#: ../../source/development/ledger.rst:38 49377829f2ab446abed8b94025e1b02a
 msgid ""
 "**Pointer.** Introduced in ``9b7b308``, fixed in ``30b9773``; "
 "``docsurface_gate.py:4`` states the incident the rule was written for."
 msgstr ""
-"**指针。** 引入于 ``9b7b308`` ，修好于 ``30b9773``；"
-"``docsurface_gate.py:4`` 陈述了这条规则当初为哪个事故而写。"
+"**指针。** 引入于 ``9b7b308`` ，修好于 ``30b9773``；``docsurface_gate.py:4`` "
+"陈述了这条规则当初为哪个事故而写。"
 
-#: ../../source/development/ledger.rst:42 e13f7fe341f846ddbd0c72bfd42073a4
+#: ../../source/development/ledger.rst:42 a7bcd61a39634d1f819e3ffa3ecbba30
 msgid "2026-12-03 — parity claimed over a corpus that was never committed"
 msgstr "2026-12-03 —— 在一个从未入库的语料上声称对等性"
 
-#: ../../source/development/ledger.rst:44 98af11f9010d4659b45627f9d01dddba
+#: ../../source/development/ledger.rst:44 702f5eddc1fa4bf88f03822b0b4f1286
 msgid ""
 "**Believed.** The rule pack's declaration said parity held over a corpus "
 "of tens of thousands of cases with no mismatches."
-msgstr ""
-"**曾经相信。** 规则包的声明说，在一份数万条用例的语料上对等性成立，"
-"没有任何不符。"
+msgstr "**曾经相信。** 规则包的声明说，在一份数万条用例的语料上对等性成立，没有任何不符。"
 
-#: ../../source/development/ledger.rst:47 98bf5d7afa2c4c13bf14fbfb7958230f
+#: ../../source/development/ledger.rst:47 638b92da95824cfba86ec3a1c81c59c9
 msgid ""
 "**True.** The committed artifact was a sample. The large corpus is "
 "generated by a Python reference that stays out of the delivered library, "
 "so no clean clone could replay it, and nothing compared the CSV's row "
 "count to the sentence."
 msgstr ""
-"**事实。** 入库的那件产物只是一个样本。大语料由一个留在交付库之外的 Python "
-"参照实现生成，所以任何干净克隆都无法重放它，也没有什么把 CSV "
-"的行数与那句话对照过。"
+"**事实。** 入库的那件产物只是一个样本。大语料由一个留在交付库之外的 Python 参照实现生成，所以任何干净克隆都无法重放它，也没有什么把 "
+"CSV 的行数与那句话对照过。"
 
-#: ../../source/development/ledger.rst:51 c020a991858849dbb91565bb2735a581
+#: ../../source/development/ledger.rst:51 bd0ea634f6d6467f939c99596ba43cc8
 msgid ""
 "**Changed.** The claim is anchored to the gate that pins the mirror and "
 "to a test floor in the suite; the larger sweep is described as out of "
 "tree rather than as evidence."
-msgstr ""
-"**改动。** 这条声明锚定在钉住镜像的那道门禁与套件里的一个测试下限上；"
-"更大的扫描被描述为在树外，而不是证据。"
+msgstr "**改动。** 这条声明锚定在钉住镜像的那道门禁与套件里的一个测试下限上；更大的扫描被描述为在树外，而不是证据。"
 
-#: ../../source/development/ledger.rst:54 f7627b5660c64695aea60960eac15579
+#: ../../source/development/ledger.rst:54 b2f84c6ad1ec48caa9d281e4f6326fc4
 msgid ""
 "**Pointer.** ``a64f14e``; ``claim_gate.py:4`` names the sentence as the "
 "first of the three that started the claim table."
-msgstr ""
-"**指针。** ``a64f14e``；``claim_gate.py:4`` "
-"把这句话点名为开启声明表的三句里的第一句。"
+msgstr "**指针。** ``a64f14e``；``claim_gate.py:4`` 把这句话点名为开启声明表的三句里的第一句。"
 
-#: ../../source/development/ledger.rst:58 99e5845dbe19427d87477bec771497fe
+#: ../../source/development/ledger.rst:58 adaaf384b63348d59d5772ffcc680afd
 msgid "2026-12-03 — \"dual engines, one interface\""
 msgstr "2026-12-03 —— 「双引擎，一个接口」"
 
-#: ../../source/development/ledger.rst:60 084c20dfd7d94210b7f9dfb18658875d
+#: ../../source/development/ledger.rst:60 3b670c80743045c0a9126e04f3901c90
 msgid ""
 "**Believed.** The README said the rule packs implement the expert-system "
 "interface."
 msgstr "**曾经相信。** README 说规则包实现了专家系统接口。"
 
-#: ../../source/development/ledger.rst:62 74f556e833274f14ad914601e8de1aff
+#: ../../source/development/ledger.rst:62 51c1b823088042ec99a5ff8060ea132f
 msgid ""
 "**True.** No pack does. ``RuleEngine<RulePack>`` implements it on the "
 "pack's behalf, and the only type that ever satisfied the trait was "
 "assembled inside the test that asserted it."
 msgstr ""
-"**事实。** 没有任何包实现。``RuleEngine<RulePack>`` 代包实现它，"
-"而唯一曾满足该特征的类型，是在断言它的那个测试里拼装出来的。"
+"**事实。** 没有任何包实现。``RuleEngine<RulePack>`` "
+"代包实现它，而唯一曾满足该特征的类型，是在断言它的那个测试里拼装出来的。"
 
-#: ../../source/development/ledger.rst:65 bd9176bc6ac04a449d3beebd6ac3097b
+#: ../../source/development/ledger.rst:65 ab66cc35f487465a8e3663904f5889d6
 msgid ""
 "**Changed.** The split is declared in data, the engine's interface "
 "location is recorded, and a probe may no longer assert the trait of a "
 "registered pack."
-msgstr ""
-"**改动。** 拆分在数据里声明，引擎那侧接口的位置已记录，"
-"探针也不再可以对一个已注册包断言该特征。"
+msgstr "**改动。** 拆分在数据里声明，引擎那侧接口的位置已记录，探针也不再可以对一个已注册包断言该特征。"
 
-#: ../../source/development/ledger.rst:68 40bee76d18d64922a0724e91bc4ea593
+#: ../../source/development/ledger.rst:68 4db3e641e99c478880c9342fc41bbf89
 msgid ""
 "**Pointer.** ``2c85255`` and ``61fad9d``; ``interface_gate.py:5`` states "
 "the defect."
-msgstr ""
-"**指针。** ``2c85255`` 与 ``61fad9d``；``interface_gate.py:5`` "
-"陈述了这个缺陷。"
+msgstr "**指针。** ``2c85255`` 与 ``61fad9d``；``interface_gate.py:5`` 陈述了这个缺陷。"
 
-#: ../../source/development/ledger.rst:71 4aa0ca6a30c34fc0ac7273db8d5c4456
+#: ../../source/development/ledger.rst:71 d8fe98cd9ebc41c5a3dca28176aa1ffb
 msgid "2026-12-03 — a domain count nobody could derive"
 msgstr "2026-12-03 —— 一个没人能推导出来的域计数"
 
-#: ../../source/development/ledger.rst:73 fcccf36b0e484483bb97fff9f3d6f26e
+#: ../../source/development/ledger.rst:73 dcef3cec88a04226b8547313aaca4edf
+#, fuzzy
 msgid ""
-"**Believed.** A compliance page said the skeleton row covered \"the other"
-" 9 domains\" while three packs were registered and two domains were "
+"**Believed.** A compliance page said the example row covered \"the other "
+"9 domains\" while three packs were registered and two domains were "
 "delivered; the README read as though nine domains shipped."
-msgstr ""
-"**曾经相信。** 一个合规页说骨架那一行覆盖了「其余 9 个域」，"
-"而当时只注册了三个包、交付了两个域；README 读起来像已经交付了九个域。"
+msgstr "**曾经相信。** 一个合规页说骨架那一行覆盖了「其余 9 个域」，而当时只注册了三个包、交付了两个域；README 读起来像已经交付了九个域。"
 
-#: ../../source/development/ledger.rst:77 48b99dfa4d88438ca61a26c5d4e51ef5
+#: ../../source/development/ledger.rst:77 fd0924245e2a4409b22e360b5dfa117d
 msgid ""
 "**True.** The count was prose. Nothing compared it to the list of "
 "registered packs."
 msgstr "**事实。** 那个计数是散文。没有什么把它与已注册包的清单对照过。"
 
-#: ../../source/development/ledger.rst:79 c7080ec3083a4deb9dffa2fd533f75da
+#: ../../source/development/ledger.rst:79 f903aed65fce4e0b9552fe108e3571ca
 msgid ""
 "**Changed.** The count is derived from the registered types and the "
 "mirror, in both directions: a pack with no mirror file and a mirror file "
 "with no pack are both failures."
-msgstr ""
-"**改动。** 计数由已注册类型与镜像双向导出：有包却没有镜像文件、"
-"有镜像文件却没有包，都是失败。"
+msgstr "**改动。** 计数由已注册类型与镜像双向导出：有包却没有镜像文件、有镜像文件却没有包，都是失败。"
 
-#: ../../source/development/ledger.rst:82 5e0f7267a9764af382ca4a6d2c6c8c89
+#: ../../source/development/ledger.rst:82 ffc91bc697344d37be99b839bc8cf5e7
 msgid ""
 "**Pointer.** ``1d9757f`` and ``6b36c69``; ``domain_gate.py:8`` quotes the"
 " sentence."
 msgstr "**指针。** ``1d9757f`` 与 ``6b36c69``；``domain_gate.py:8`` 引用了那句话。"
 
-#: ../../source/development/ledger.rst:85 7387cbb034bf4127b8f5c95b46877b3e
+#: ../../source/development/ledger.rst:85 0216b0cde5aa408dbc7bda3b53012fc4
 msgid "2026-12-03 — a benchmark that could not fail"
 msgstr "2026-12-03 —— 一个不可能失败的基准"
 
-#: ../../source/development/ledger.rst:87 b4bc70fade224c26a6f3cf23f9b94a63
+#: ../../source/development/ledger.rst:87 8b8ad29a8f704a1bbe04b2304f445cf8
 msgid ""
 "**Believed.** The benchmark's published numbers and its exit status "
 "described runs that had succeeded."
 msgstr "**曾经相信。** 基准公布的数字与它的退出状态，描述的是已经成功的运行。"
 
-#: ../../source/development/ledger.rst:90 51990da3e5504f378395646b603f1e0c
+#: ../../source/development/ledger.rst:90 acd06507d2d047e59c7ec44c35c55774
 msgid ""
 "**True.** It published a number for cases that had failed, and reported "
 "success for runs whose cases had failed. Neither was visible in the exit "
 "code or in log parsing."
-msgstr ""
-"**事实。** 它为失败的用例公布了数字，也为用例失败了的运行报告了成功。"
-"这两件事在退出码里、在日志解析里都看不出来。"
+msgstr "**事实。** 它为失败的用例公布了数字，也为用例失败了的运行报告了成功。这两件事在退出码里、在日志解析里都看不出来。"
 
-#: ../../source/development/ledger.rst:93 996a27d85ab04d22823ecdffa8a43b2c
+#: ../../source/development/ledger.rst:93 d07bfd9ccf314d7bab2570655560434c
 msgid ""
 "**Changed.** A failed case now fails the run and prints no result line, "
 "and that half is checked by compiling and running the core with one case "
 "forced to fail."
-msgstr ""
-"**改动。** 失败的用例现在会让运行失败，并且不打印结果行；"
-"这一半由编译并运行核心、强制让一个用例失败来检查。"
+msgstr "**改动。** 失败的用例现在会让运行失败，并且不打印结果行；这一半由编译并运行核心、强制让一个用例失败来检查。"
 
-#: ../../source/development/ledger.rst:96 b8b78d8b0de145c58f83b47dca1930eb
+#: ../../source/development/ledger.rst:96 bc10b945d6e24a2897584719a834a205
 msgid "**Pointer.** ``35ce7b9``; ``bench_gate.py:4`` states the defect."
 msgstr "**指针。** ``35ce7b9``；``bench_gate.py:4`` 陈述了这个缺陷。"
 
-#: ../../source/development/ledger.rst:99 75c6c8a32ccd47ad94ecb8be0b4fc425
+#: ../../source/development/ledger.rst:99 3a6be826889a4272a22b349d4eaf460e
 msgid "2026-12-03 — a target quoted as a measurement"
 msgstr "2026-12-03 —— 被当成测量引用的目标值"
 
-#: ../../source/development/ledger.rst:101 27dee3ed03904e4997641b8f8d4fdf6b
+#: ../../source/development/ledger.rst:101 b9f1d50524bb4edf9c04e19aba9f2147
+#, fuzzy
 msgid ""
-"**Believed.** Two acceptance limits from the plan could sit in a table "
-"beside numbers."
+"**Believed.** Two declared acceptance limits could sit in a table beside "
+"numbers."
 msgstr "**曾经相信。** 计划里的两个验收上限可以跟数字一起摆在表里。"
 
-#: ../../source/development/ledger.rst:103 4a65e9489ab94be78b61f4cba5cb6e97
+#: ../../source/development/ledger.rst:103 f39feba1b8a64217b3352592ceb01c1a
 msgid ""
 "**True.** Nobody had measured either one, and a single column turns "
 "\"must fit\" into \"runs in\" in two hops: someone reads the limit, "
 "writes it in a summary, and the next reader has a measurement."
 msgstr ""
-"**事实。** 这两个上限谁都没测过，而单独一列只要两跳就能把「必须放得下」"
-"变成「运行耗时」：有人读到上限，把它写进一份摘要，"
-"下一个读者就拿到了一次测量。"
+"**事实。** "
+"这两个上限谁都没测过，而单独一列只要两跳就能把「必须放得下」变成「运行耗时」：有人读到上限，把它写进一份摘要，下一个读者就拿到了一次测量。"
 
-#: ../../source/development/ledger.rst:107 6057d4013a3f4c3b8831f311349daee7
+#: ../../source/development/ledger.rst:107 09aacde8423c48edbd4f05c326a51083
 msgid ""
 "**Changed.** A target and a measurement are different fields by "
 "construction. A measured line needs a board, a hardware instrument and a "
 "workload; an unmeasured line has to say why it is unmeasured."
-msgstr ""
-"**改动。** 目标与测量在构造上就是两个不同的字段。一行测量需要一块板子、"
-"一台硬件仪表和一份负载；一行未测量的，必须说明它为什么未测量。"
+msgstr "**改动。** 目标与测量在构造上就是两个不同的字段。一行测量需要一块板子、一台硬件仪表和一份负载；一行未测量的，必须说明它为什么未测量。"
 
-#: ../../source/development/ledger.rst:111 a5da3264b3f742b6a2e8e5f493340bca
+#: ../../source/development/ledger.rst:111 e5d4ac2d53c14da084e77dcfbeed4bd9
 msgid "**Pointer.** ``53bda25``; ``budget_gate.py:4`` states the defect."
 msgstr "**指针。** ``53bda25``；``budget_gate.py:4`` 陈述了这个缺陷。"
 
-#: ../../source/development/ledger.rst:114 fadb5a2a05f84050b5de51292950b343
+#: ../../source/development/ledger.rst:114 7cf2983d03c940b99d3df2158f96c7e8
 msgid "2026-12-04 — an audit that described a tree that was not there"
 msgstr "2026-12-04 —— 一份描述了一棵并不存在的树的审计报告"
 
-#: ../../source/development/ledger.rst:116 8abcb4b834c543f1bf898fd4c092e0b6
+#: ../../source/development/ledger.rst:116 5a88d1bd3ca444ae8bd39e5a63efc072
 msgid ""
 "**Believed.** The audit report described the repository, and \"ten pages "
 "isomorphic\" was a property somebody was maintaining."
-msgstr ""
-"**曾经相信。** 审计报告描述的就是这个仓库，而「十个页面同构」"
-"是有人在维护的性质。"
+msgstr "**曾经相信。** 审计报告描述的就是这个仓库，而「十个页面同构」是有人在维护的性质。"
 
-#: ../../source/development/ledger.rst:119 37bae7aeb61e4f38a78276b75ceb7969
+#: ../../source/development/ledger.rst:119 790fd2e5b6174579a3a63fc04357faf1
 msgid ""
 "**True.** The report said the format gate covered 35 files while the gate"
 " printed 44, called nine registered domains \"partly delivered\", and "
@@ -301,20 +271,17 @@ msgid ""
 "shape had no executor while three pages already disagreed on four section"
 " names."
 msgstr ""
-"**事实。** 报告说 format 门禁覆盖 35 个文件，而门禁打印的是 44；"
-"它把九个已注册域称作「部分交付」；它列出的合规卡片其实早已交付。"
-"关于页面形状的同一句话没有任何执行者，而三个页面已经在四个章节名上互相不一致。"
+"**事实。** 报告说 format 门禁覆盖 35 个文件，而门禁打印的是 "
+"44；它把九个已注册域称作「部分交付」；它列出的合规卡片其实早已交付。关于页面形状的同一句话没有任何执行者，而三个页面已经在四个章节名上互相不一致。"
 
-#: ../../source/development/ledger.rst:124 b65059473c684252a0925d0ccaa8d458
+#: ../../source/development/ledger.rst:124 3b01af56d2984503bec1481b2de1418c
 msgid ""
 "**Changed.** The audit rules now bind their statements to the metadata "
 "and to the gates, and the page gate reads the heading sequence out of "
 "every domain page."
-msgstr ""
-"**改动。** 审计规则现在把它的陈述绑定到元数据与门禁上，"
-"页面门禁从每个域页面读出标题序列。"
+msgstr "**改动。** 审计规则现在把它的陈述绑定到元数据与门禁上，页面门禁从每个域页面读出标题序列。"
 
-#: ../../source/development/ledger.rst:127 8d9fbdf907bb4d088e44b2e534a5e4c1
+#: ../../source/development/ledger.rst:127 a45ecea1ce374ad7a688021765048825
 msgid ""
 "**Pointer.** ``3655204`` and ``04ac4fd``; ``audit_gate.py:4`` and "
 "``domain_page_gate.py:4`` state both defects."
@@ -322,46 +289,42 @@ msgstr ""
 "**指针。** ``3655204`` 与 ``04ac4fd``；``audit_gate.py:4`` 与 "
 "``domain_page_gate.py:4`` 分别陈述了这两个缺陷。"
 
-#: ../../source/development/ledger.rst:131 688ae614db6649618c689da41b860232
+#: ../../source/development/ledger.rst:131 6efcc605b44c468c9d474c683e0aa4b8
 msgid "2026-12-04 — a zero-heap sentence with no gate"
 msgstr "2026-12-04 —— 一句关于零堆分配的、没有门禁的话"
 
-#: ../../source/development/ledger.rst:133 5e0329b2b97640b0afb6adfc0aaf01be
+#: ../../source/development/ledger.rst:133 e0327528f1ac42f59abe44ed853f9784
 msgid ""
 "**Believed.** The one-line description and a header comment said the rule"
 " engine is zero-heap and deterministic."
 msgstr "**曾经相信。** 一句话描述与一处头文件注释都说规则引擎是零堆分配且确定性的。"
 
-#: ../../source/development/ledger.rst:136 2f79b007a0c44f28b337317aaa0f0ac5
+#: ../../source/development/ledger.rst:136 746badd1ec9d4d33b950c872d42bd62f
 msgid ""
 "**True.** No gate mentioned an allocator and the claim table had no "
 "entry, so the sentence was true and unbacked at the same time."
-msgstr ""
-"**事实。** 没有任何门禁提到分配器，声明表里也没有条目，"
-"所以那句话同时既是真的、又没有依据。"
+msgstr "**事实。** 没有任何门禁提到分配器，声明表里也没有条目，所以那句话同时既是真的、又没有依据。"
 
-#: ../../source/development/ledger.rst:139 1be66a912e5b47eba097b27503fbae00
+#: ../../source/development/ledger.rst:139 7c7eddeb73294bba89ee387e906b8bcf
 msgid ""
 "**Changed.** A probe compiles, its object holds no allocation entry "
 "point, and the same input produces the same bytes twice; the claim table "
 "now owns the sentence."
-msgstr ""
-"**改动。** 一个探针会编译，其目标文件中不含分配入口，"
-"同一输入两次产出同样的字节；声明表如今承担这句话。"
+msgstr "**改动。** 一个探针会编译，其目标文件中不含分配入口，同一输入两次产出同样的字节；声明表如今承担这句话。"
 
-#: ../../source/development/ledger.rst:142 5986df120b1942399e067f5ce3fba9c5
+#: ../../source/development/ledger.rst:142 8f4cd45edddc43a48318a213d7d641e8
 msgid "**Pointer.** ``62e3de8``; ``heap_gate.py:4`` states the defect."
 msgstr "**指针。** ``62e3de8``；``heap_gate.py:4`` 陈述了这个缺陷。"
 
-#: ../../source/development/ledger.rst:145 9da871b6bc0c435997bf3574318e2cf1
+#: ../../source/development/ledger.rst:145 6ac284197827486da80236a5b017a853
 msgid "2026-12-04 — a package no C++ consumer could compile"
 msgstr "2026-12-04 —— 一个 C++ 使用方编译不了的包"
 
-#: ../../source/development/ledger.rst:147 4434c4854b5e42b49bd5ed09e9a0c0c5
+#: ../../source/development/ledger.rst:147 ea5a8e90b5c7414da953958f04b3a80a
 msgid "**Believed.** The package was usable from C++."
 msgstr "**曾经相信。** 这个包可以从 C++ 使用。"
 
-#: ../../source/development/ledger.rst:149 c64ad348cdbf460fa2a440e82bfc8caa
+#: ../../source/development/ledger.rst:149 4e9b2d2df414427c80959db4d96bc756
 msgid ""
 "**True.** A minimal consumer failed on a missing dependency header, "
 "because the component edge named the dependency as a component of itself "
@@ -369,228 +332,200 @@ msgid ""
 "coverage symbols in Release, because instrumentation ignored the build "
 "type."
 msgstr ""
-"**事实。** 一个最小使用方因为缺少依赖头文件而失败，"
-"原因是组件边把依赖写成了自身的组件，而 Conan 只校验包那一半。同一次运行在 "
+"**事实。** 一个最小使用方因为缺少依赖头文件而失败，原因是组件边把依赖写成了自身的组件，而 Conan 只校验包那一半。同一次运行在 "
 "Release 下还链接到未定义的覆盖率符号，因为插桩忽略了构建类型。"
 
-#: ../../source/development/ledger.rst:154 ec935510554141cebe8380bae372d903
+#: ../../source/development/ledger.rst:154 8d899a424ea343f39cd7557e837d02fc
 msgid ""
 "**Changed.** Every requirement passes its transitive headers explicitly, "
 "the exemption list names only packages that are really required, and "
 "instrumentation follows the build type."
-msgstr ""
-"**改动。** 每个依赖都显式传递它的传递性头文件，豁免清单只点名真正必需的包，"
-"插桩跟随构建类型。"
+msgstr "**改动。** 每个依赖都显式传递它的传递性头文件，豁免清单只点名真正必需的包，插桩跟随构建类型。"
 
-#: ../../source/development/ledger.rst:158 a989e3d4c0a745cea1a5f549d5f6c1a3
+#: ../../source/development/ledger.rst:158 1d61c08c941f4dbaaaa47366d818eafa
 msgid "**Pointer.** ``f798460``; ``packaging_gate.py:4`` states the defect."
 msgstr "**指针。** ``f798460``；``packaging_gate.py:4`` 陈述了这个缺陷。"
 
-#: ../../source/development/ledger.rst:161 9b2987f2939e4cc6a0954a88bc17f9dc
+#: ../../source/development/ledger.rst:161 f34e874153f74a1cb4a152ad3c76696a
 msgid "2026-12-07 — board results that shared no cases"
 msgstr "2026-12-07 —— 没有任何共同用例的板级结果"
 
-#: ../../source/development/ledger.rst:163 64523211005d41669a594ef103fc41f2
+#: ../../source/development/ledger.rst:163 e91dfa516cb64354b32dba8cb517106e
 msgid ""
 "**Believed.** The board chain and the host chain were anchored to the "
 "same reference, so two green runs meant board and host agreed."
-msgstr ""
-"**曾经相信。** 板级链与宿主链锚定在同一个参照上，"
-"所以两次绿色运行就意味着板与宿主一致。"
+msgstr "**曾经相信。** 板级链与宿主链锚定在同一个参照上，所以两次绿色运行就意味着板与宿主一致。"
 
-#: ../../source/development/ledger.rst:166 60505268e87b4dd7b19d7be72489ea5c
+#: ../../source/development/ledger.rst:166 a338dd7f065f4b1e8a800108ebd5f033
 msgid ""
 "**True.** Six of twelve frozen vectors did not appear in the corpus at "
 "all, and two of the remaining six were byte-identical, so the table was "
 "smaller than its own count."
-msgstr ""
-"**事实。** 十二条冻结向量里有六条根本没出现在语料中，"
-"剩下六条里还有两条逐字节相同，所以那张表比它自己的计数要小。"
+msgstr "**事实。** 十二条冻结向量里有六条根本没出现在语料中，剩下六条里还有两条逐字节相同，所以那张表比它自己的计数要小。"
 
-#: ../../source/development/ledger.rst:169 24da37302fea42299ec6b657d67b4260
+#: ../../source/development/ledger.rst:169 b13c8e3906d34911b1cefa988b4d5698
 msgid ""
 "**Changed.** The generator copies inputs and expected outputs from the "
 "same corpus row, and the gate re-derives that property from the two "
 "committed files instead of trusting it."
-msgstr ""
-"**改动。** 生成器从同一行语料复制输入与期望输出，"
-"门禁则从两个已提交的文件重新推导这条性质，而不是信任它。"
+msgstr "**改动。** 生成器从同一行语料复制输入与期望输出，门禁则从两个已提交的文件重新推导这条性质，而不是信任它。"
 
-#: ../../source/development/ledger.rst:172 5f61613909894fdeb060786dbeb49708
+#: ../../source/development/ledger.rst:172 d2e6593c38d14319b1d600de7301f81d
 msgid "**Pointer.** ``35fbef8``; ``kat_gate.py:9`` records the measurement."
 msgstr "**指针。** ``35fbef8``；``kat_gate.py:9`` 记录了那次测量。"
 
-#: ../../source/development/ledger.rst:175 d52d997c69ea4482bc70ee329a69ab91
+#: ../../source/development/ledger.rst:175 1781e7c4e91b4c98acbe69b4b7bd6871
 msgid "2026-12-07 — a toolchain pin that was a preference"
 msgstr "2026-12-07 —— 一个其实只是偏好的工具链钉值"
 
-#: ../../source/development/ledger.rst:177 474d204522444a659586842c685e37ba
+#: ../../source/development/ledger.rst:177 ac739b01eeb84959b71f0ad4c8d1e36f
 msgid "**Believed.** The cross toolchain came from the pinned directory."
 msgstr "**曾经相信。** 交叉工具链来自那个钉住的目录。"
 
-#: ../../source/development/ledger.rst:179 18bdb7a16fe541a48b4dc5d968bac9d7
+#: ../../source/development/ledger.rst:179 c8919cdf1f15483594ff434b8ef61515
 msgid ""
 "**True.** The resolver preferred that directory and then fell back to "
 "``PATH`` with a warning, so removing the directory still built — with a "
 "different compiler than the evidence named."
-msgstr ""
-"**事实。** 解析器优先用那个目录，然后带着一条告警回退到 ``PATH`` ，"
-"所以删掉那个目录照样能构建——只是用的编译器与证据点名的那个不同。"
+msgstr "**事实。** 解析器优先用那个目录，然后带着一条告警回退到 ``PATH`` ，所以删掉那个目录照样能构建——只是用的编译器与证据点名的那个不同。"
 
-#: ../../source/development/ledger.rst:183 9051ffc29d604ac7a39352e1dbcab725
+#: ../../source/development/ledger.rst:183 c36543241ddb44fc8c40f16f0aafb91f
 msgid ""
 "**Changed.** An absent toolchain is refused, and only an explicit opt-in "
 "restores the fallback. The rule is behavioural: it runs the resolver and "
 "reads the exit codes."
-msgstr ""
-"**改动。** 工具链缺失会被拒绝，只有显式选择加入才恢复回退。"
-"这条规则是行为性的：它运行解析器并读取退出码。"
+msgstr "**改动。** 工具链缺失会被拒绝，只有显式选择加入才恢复回退。这条规则是行为性的：它运行解析器并读取退出码。"
 
-#: ../../source/development/ledger.rst:186 d030e8ac5ace43dab378e09f68561a73
+#: ../../source/development/ledger.rst:186 db4f1f42a8e54b84955e36ac5562fda7
 msgid "**Pointer.** ``e3ec7e9``; ``toolchain_gate.py:5`` states the defect."
 msgstr "**指针。** ``e3ec7e9``；``toolchain_gate.py:5`` 陈述了这个缺陷。"
 
-#: ../../source/development/ledger.rst:189 6d3721f9c18443ef968c404774f2c00f
+#: ../../source/development/ledger.rst:189 d25bb0423569434093dd0121b7ace3be
 msgid "2026-12-07 — a linter count over zero Python files"
 msgstr "2026-12-07 —— 一个统计了零个 Python 文件的 linter 计数"
 
-#: ../../source/development/ledger.rst:191 ac86112d1a5d46a4a242db0349f20b03
+#: ../../source/development/ledger.rst:191 028912863cbc452baa30f7cb2a69056c
 msgid "**Believed.** The security job's linter summary covered the repository."
 msgstr "**曾经相信。** 安全任务的 linter 汇总覆盖了这个仓库。"
 
-#: ../../source/development/ledger.rst:193 c2df0828993d4efb8fefd240a2dde4f0
+#: ../../source/development/ledger.rst:193 5f9e129443c7410487aef2333fc0b8ec
 msgid ""
 "**True.** Its include filter selected only C and C++. The twenty-five "
 "files that decide whether every other claim holds were never linted, and "
 "six findings had accumulated."
 msgstr ""
-"**事实。** 它的 include 过滤只选中了 C 与 C++。"
-"决定其余每条声明是否成立的那二十五个文件从未被 lint 过，已经累积了六条发现。"
+"**事实。** 它的 include 过滤只选中了 C 与 C++。决定其余每条声明是否成立的那二十五个文件从未被 lint "
+"过，已经累积了六条发现。"
 
-#: ../../source/development/ledger.rst:196 09c98805122a49c39a7d960e987f996c
+#: ../../source/development/ledger.rst:196 8a17e4f46236464bb87d017045d39c7d
 msgid ""
 "**Changed.** The gate scripts are linted by a pinned linter, the count is"
 " checked against an inventory, and an empty scope is a failure rather "
 "than a clean run."
-msgstr ""
-"**改动。** 门禁脚本由一个钉住版本的 linter 检查，数量对照一份清单核对，"
-"空作用域是失败而不是一次干净的运行。"
+msgstr "**改动。** 门禁脚本由一个钉住版本的 linter 检查，数量对照一份清单核对，空作用域是失败而不是一次干净的运行。"
 
-#: ../../source/development/ledger.rst:199 157ea1a35e2d4c5fa8321c1a61057d20
+#: ../../source/development/ledger.rst:199 42a37605c7c0480a8b1e48270fad2edf
 msgid "**Pointer.** ``149c803``; ``python_gate.py:4`` records the measurement."
 msgstr "**指针。** ``149c803``；``python_gate.py:4`` 记录了那次测量。"
 
-#: ../../source/development/ledger.rst:202 baede30794594bc5a641319bbfe4d1cd
+#: ../../source/development/ledger.rst:202 0065bff987c842eba55d786750d45150
 msgid "2026-12-08 — a rule named K6 before K6 existed"
 msgstr "2026-12-08 —— 一条在 K6 存在之前就叫 K6 的规则"
 
-#: ../../source/development/ledger.rst:204 169d527f7d9d4fe581a25424ffb43a2c
+#: ../../source/development/ledger.rst:204 ece6b319ddc14c1c8d92085829868df3
 msgid ""
 "**Believed.** The Bayes vector provenance document said the gate's rule "
 "K6 checked the model's hash, so the model could not be swapped quietly."
-msgstr ""
-"**曾经相信。** 贝叶斯向量出处文档说门禁的 K6 规则校验模型的哈希，"
-"所以模型不能被悄悄换掉。"
+msgstr "**曾经相信。** 贝叶斯向量出处文档说门禁的 K6 规则校验模型的哈希，所以模型不能被悄悄换掉。"
 
-#: ../../source/development/ledger.rst:207 29f32c15eb1a4ccca9a6da6716ada77c
+#: ../../source/development/ledger.rst:207 8485cb4e86bd49b186ff9c9ccf59629b
 msgid ""
 "**True.** The rule list ended at K5. The only assertion was a byte "
 "length, and the provenance table names a second candidate model of "
 "exactly that length."
-msgstr ""
-"**事实。** 规则清单到 K5 就结束了。唯一的断言是一个字节长度，"
-"而出处表里点名的第二个候选模型恰好就是这个长度。"
+msgstr "**事实。** 规则清单到 K5 就结束了。唯一的断言是一个字节长度，而出处表里点名的第二个候选模型恰好就是这个长度。"
 
-#: ../../source/development/ledger.rst:210 c1be45be03bd4a18b07a778b159bba5f
+#: ../../source/development/ledger.rst:210 df1114eb271847e39f8bd6ef880addf5
 msgid ""
 "**Changed.** The pin is data: a hash, a length, a provenance path and the"
 " reason next to them, checked against the file."
-msgstr ""
-"**改动。** 钉值是数据：一个哈希、一个长度、一个出处路径，"
-"加上紧挨着它们的理由，并与文件本身核对。"
+msgstr "**改动。** 钉值是数据：一个哈希、一个长度、一个出处路径，加上紧挨着它们的理由，并与文件本身核对。"
 
-#: ../../source/development/ledger.rst:213 ae31a9b919b040c6bd4f2d510a97bc98
+#: ../../source/development/ledger.rst:213 91e644639c7f435c9cb793f5744a4606
 msgid "**Pointer.** ``f9b0f75``; ``kat_gate.py:28`` states the defect."
 msgstr "**指针。** ``f9b0f75``；``kat_gate.py:28`` 陈述了这个缺陷。"
 
-#: ../../source/development/ledger.rst:216 1ee5e4b7db7048d8a8f4ac5ecb380f1e
+#: ../../source/development/ledger.rst:216 ca70f86e8f064408b03726afbcd98cae
 msgid "2026-12-08 — nine \"Python\" transcripts that were not Python"
 msgstr "2026-12-08 —— 九份并不是 Python 的「Python」转录"
 
-#: ../../source/development/ledger.rst:218 087df4f435af44dcb2b73c5b26a5b6e6
+#: ../../source/development/ledger.rst:218 d476ef15a39c40b481d890fb2f1d290b
 msgid "**Believed.** Nine pages illustrated a working loop with Python snippets."
 msgstr "**曾经相信。** 九个页面用 Python 片段演示了一个能跑起来的循环。"
 
-#: ../../source/development/ledger.rst:220 ae45e84f5ad24dee876f2250808d8e5c
+#: ../../source/development/ledger.rst:220 7b8d0ca72c8f4cd5abc84a32bc4031c8
 msgid ""
 "**True.** They were terminal transcripts written as source. One line "
 "assigned to a function call, which is a syntax error, and no page in the "
 "tree used an include, so nothing could have run them."
 msgstr ""
-"**事实。** 它们是写成源码样子的终端转录。有一行把函数调用赋给变量，"
-"那是语法错误；而且树里没有任何页面用过 include，所以什么也不可能运行过它们。"
+"**事实。** 它们是写成源码样子的终端转录。有一行把函数调用赋给变量，那是语法错误；而且树里没有任何页面用过 "
+"include，所以什么也不可能运行过它们。"
 
-#: ../../source/development/ledger.rst:224 2ebc6e9522294c598fe960d7c3b416d9
+#: ../../source/development/ledger.rst:224 f9820804418f4b69860b509673bed2f2
 msgid ""
 "**Changed.** Each page shows a tracked program, its own output, a CSV and"
 " a figure, and the gate compiles the program, links the library and "
 "compares the output byte for byte."
-msgstr ""
-"**改动。** 每个页面都展示一个已入库的程序、它自己的输出、一个 CSV 和一张图，"
-"门禁会编译该程序、链接本库，并逐字节比对输出。"
+msgstr "**改动。** 每个页面都展示一个已入库的程序、它自己的输出、一个 CSV 和一张图，门禁会编译该程序、链接本库，并逐字节比对输出。"
 
-#: ../../source/development/ledger.rst:227 cd2f276d228849af8e87a2618eeed599
+#: ../../source/development/ledger.rst:227 251680f1c1654f9d88f401bde131cb38
 msgid ""
 "**Pointer.** Introduced in ``5867406``, fixed in ``eb4cd74``; "
 "``docsexamples_gate.py:4`` states the defect."
 msgstr ""
-"**指针。** 引入于 ``5867406`` ，修好于 ``eb4cd74``；"
-"``docsexamples_gate.py:4`` 陈述了这个缺陷。"
+"**指针。** 引入于 ``5867406`` ，修好于 ``eb4cd74``；``docsexamples_gate.py:4`` "
+"陈述了这个缺陷。"
 
-#: ../../source/development/ledger.rst:231 b55fb93841b04339b3598d66aaef4432
+#: ../../source/development/ledger.rst:231 baa4d463aa4e48d5826acc4db44f0ceb
 msgid "2026-12-08 — the front page showed code nobody compiled"
 msgstr "2026-12-08 —— 首页展示了没人编译过的代码"
 
-#: ../../source/development/ledger.rst:233 57e7d2becd914f47bb2ac4a82c4b89f1
+#: ../../source/development/ledger.rst:233 2bce99e629604bcf9162e019af04b870
 msgid "**Believed.** The link and program rules protected every page."
 msgstr "**曾经相信。** 链接规则与程序规则保护了每一个页面。"
 
-#: ../../source/development/ledger.rst:235 f19ae4579ce24f2d9759af102caa314d
+#: ../../source/development/ledger.rst:235 0c6c8bcb4d61466eadd7ab6e18912133
 msgid ""
 "**True.** Both walked one directory. Two includes on the front page "
 "pointed one level too high, produced eight build warnings, and the rule "
 "that exists to catch that reported a pass. The page's C program was "
 "copied into prose and never built."
 msgstr ""
-"**事实。** 两条规则都只走了一个目录。首页的两个 include 多指了一层，"
-"产生八条构建告警，而专门用来抓这件事的规则报的却是通过。那页的 C "
-"程序被抄进了散文里，从未被构建过。"
+"**事实。** 两条规则都只走了一个目录。首页的两个 include 多指了一层，产生八条构建告警，而专门用来抓这件事的规则报的却是通过。那页的 "
+"C 程序被抄进了散文里，从未被构建过。"
 
-#: ../../source/development/ledger.rst:239 b97922000fa74e638033ecb29affd449
+#: ../../source/development/ledger.rst:239 0481f261db2d42c19c6988aed6d71363
 msgid ""
 "**Changed.** Both rules walk every page, and the program rule compiles a "
 "C file with the C compiler and links it with the C++ one."
-msgstr ""
-"**改动。** 两条规则都会走每一个页面，程序规则会用 C 编译器编译一个 C 文件，"
-"再用 C++ 编译器链接它。"
+msgstr "**改动。** 两条规则都会走每一个页面，程序规则会用 C 编译器编译一个 C 文件，再用 C++ 编译器链接它。"
 
-#: ../../source/development/ledger.rst:242 f547472f7915437a83bc03861ef892d9
+#: ../../source/development/ledger.rst:242 e248ff878f15430995165b21bc2ff77e
 msgid ""
 "**Pointer.** ``cb026c6`` and ``9421cb6``; ``docsexamples_gate.py:25`` "
 "states the scope defect."
-msgstr ""
-"**指针。** ``cb026c6`` 与 ``9421cb6``；``docsexamples_gate.py:25`` "
-"陈述了作用域缺陷。"
+msgstr "**指针。** ``cb026c6`` 与 ``9421cb6``；``docsexamples_gate.py:25`` 陈述了作用域缺陷。"
 
-#: ../../source/development/ledger.rst:246 44aa565b15704c0bade9f038f18f45f4
+#: ../../source/development/ledger.rst:246 ebd776246df349c180cef75a98718f9e
 msgid "2026-12-08 — a translation that said the site had two examples"
 msgstr "2026-12-08 —— 一处说本站只有两个示例的翻译"
 
-#: ../../source/development/ledger.rst:248 96f4ace86da0480dba93533c49f23474
+#: ../../source/development/ledger.rst:248 27fce7e577d34124a7e54df71368673a
 msgid "**Believed.** The catalog rules covered the translations."
 msgstr "**曾经相信。** 目录规则覆盖了这些翻译。"
 
-#: ../../source/development/ledger.rst:250 141fcaa3fe5146e7836822359b692e9f
+#: ../../source/development/ledger.rst:250 8dbbd1c2546d4f9e98ce528469217da3
 msgid ""
 "**True.** One rule read an entry off a single line, so a stale entry "
 "whose text the update had wrapped over continuation lines was invisible; "
@@ -600,36 +535,32 @@ msgid ""
 "wrong, one of them rendering a literal marker with no warning at all."
 msgstr ""
 "**事实。** 一条规则只从单行读条目，于是一条过期的、文本已被 update "
-"折到续行上的条目就看不见了；那份目录一直在告诉中文读者本站交付了两个域示例，"
-"而英文列的是九个。第二条规则读的是这一种标记形式，目录写的却是另一种，"
-"于是四处译文是错的，其中一处把标记的字面文本渲染到页面上，构建却毫无告警。"
+"折到续行上的条目就看不见了；那份目录一直在告诉中文读者本站交付了两个域示例，而英文列的是九个。第二条规则读的是这一种标记形式，目录写的却是另一种，于是四处译文是错的，其中一处把标记的字面文本渲染到页面上，构建却毫无告警。"
 
-#: ../../source/development/ledger.rst:256 2b2ac66654744b468ac52a34c0b2ae8d
+#: ../../source/development/ledger.rst:256 71fba85e6511461db9a06302f9a36ae9
 msgid ""
 "**Changed.** Continuations are joined before an entry is judged, both "
 "markup forms are read, and the catalog compiler skips entries marked "
 "fuzzy instead of publishing them."
-msgstr ""
-"**改动。** 判断一条条目之前先拼接续行，两种标记形式都会被读取，"
-"目录编译器会跳过标记为 fuzzy 的条目，而不是把它们发布出去。"
+msgstr "**改动。** 判断一条条目之前先拼接续行，两种标记形式都会被读取，目录编译器会跳过标记为 fuzzy 的条目，而不是把它们发布出去。"
 
-#: ../../source/development/ledger.rst:259 5840dc5ff2a6440ebc2af9c94b22c955
+#: ../../source/development/ledger.rst:259 e4d83156b0114960bda04838c582c63d
 msgid ""
 "**Pointer.** ``5638bd9``, ``255529b`` and ``566c889``; "
 "``docsurface_gate.py:17`` states the first defect."
 msgstr ""
-"**指针。** ``5638bd9``、``255529b`` 与 ``566c889``；"
-"``docsurface_gate.py:17`` 陈述了第一个缺陷。"
+"**指针。** ``5638bd9``、``255529b`` 与 ``566c889``；``docsurface_gate.py:17`` "
+"陈述了第一个缺陷。"
 
-#: ../../source/development/ledger.rst:263 bf58c878dc4d4382adce5967a759edf4
+#: ../../source/development/ledger.rst:263 d46a4985a4374009b7830381958cdb26
 msgid "2026-12-08 — citations that resolved into the wrong function"
 msgstr "2026-12-08 —— 解析进了错误函数的引用"
 
-#: ../../source/development/ledger.rst:265 76680c734e35404abfc6cbe1110fce6c
+#: ../../source/development/ledger.rst:265 fddf153018c44bfc88829a5d40bda8b2
 msgid "**Believed.** A line citation checked by reading was safe to publish."
 msgstr "**曾经相信。** 靠阅读核对过的一处行引用，就可以安全发布。"
 
-#: ../../source/development/ledger.rst:267 1d1f83748e264b2eb078bc6be0e0be00
+#: ../../source/development/ledger.rst:267 3284b82209f24075877aebed3a9ba78e
 msgid ""
 "**True.** A new documentation block moved lines in twelve headers and "
 "thirty-three citations had to be re-pointed in one commit; a later change"
@@ -637,22 +568,19 @@ msgid ""
 "with it. Two of the repaired pointers resolved correctly and named the "
 "wrong function."
 msgstr ""
-"**事实。** 一个新增的文档块让十二个头文件里的行号移动，"
-"三十三处引用不得不在一个提交里重新指向；"
-"后来的一次改动把某个文件里所有函数下移了十一行，又连带九处。"
-"修好之后的指针里，有两处虽然解析正确，指的却是错误的函数。"
+"**事实。** "
+"一个新增的文档块让十二个头文件里的行号移动，三十三处引用不得不在一个提交里重新指向；后来的一次改动把某个文件里所有函数下移了十一行，又连带九处。修好之后的指针里，有两处虽然解析正确，指的却是错误的函数。"
 
-#: ../../source/development/ledger.rst:272 571145354b6648459d999dddd59f4a84
+#: ../../source/development/ledger.rst:272 492736bb9d1e463d82c7a7eccf122bbf
 msgid ""
 "**Changed.** Every citation is checked for existence, for carrying a "
 "statement, for being in a tracked file, and — when the row names a "
 "function — for landing inside that function or one it calls."
 msgstr ""
-"**改动。** 每一处引用都会检查：是否存在、是否落在一句有内容的陈述上、"
-"是否位于已入库的文件里，以及——当那一行点名了函数时——"
-"是否落在该函数或它调用的函数之内。"
+"**改动。** "
+"每一处引用都会检查：是否存在、是否落在一句有内容的陈述上、是否位于已入库的文件里，以及——当那一行点名了函数时——是否落在该函数或它调用的函数之内。"
 
-#: ../../source/development/ledger.rst:276 39e49e92f896414c84b063e16aba9204
+#: ../../source/development/ledger.rst:276 8383071a0c08462b911cbbc241d1a589
 msgid ""
 "**Pointer.** ``f45a77d``, ``9bfdb3f`` and ``3095b76``; "
 "``citation_gate.py:4`` states the defect."
@@ -660,100 +588,90 @@ msgstr ""
 "**指针。** ``f45a77d``、``9bfdb3f`` 与 ``3095b76``；``citation_gate.py:4`` "
 "陈述了这个缺陷。"
 
-#: ../../source/development/ledger.rst:280 fee3c74ff9cb472c8025849846c287ea
+#: ../../source/development/ledger.rst:280 5c0df1691e5c4f7499185c234cc76e9c
 msgid "Open"
 msgstr "未结"
 
-#: ../../source/development/ledger.rst:283 ad98adb7b2cf47cfaab77bbff779a752
+#: ../../source/development/ledger.rst:283 8bd97fa4d54b4f3ba76732847f9bf906
 msgid "2026-12-08 — the figure checker that does not check"
 msgstr "2026-12-08 —— 那个并不检查的图检查器"
 
-#: ../../source/development/ledger.rst:285 aa9ffafdf1074dcda6647bfc414224bf
+#: ../../source/development/ledger.rst:285 703362a4836d471099dd32a46b25128b
 msgid ""
 "**Believed.** The drawing tool's ``--check`` flag reported whether a "
 "figure still matched the data it was drawn from; its help text says so."
-msgstr ""
-"**曾经相信。** 画图工具的 ``--check`` "
-"开关报告一张图是否仍与它据以绘制的数据相符；它的帮助文本就是这么说的。"
+msgstr "**曾经相信。** 画图工具的 ``--check`` 开关报告一张图是否仍与它据以绘制的数据相符；它的帮助文本就是这么说的。"
 
-#: ../../source/development/ledger.rst:288 eef7f5bd76934324b4691864197fa6a9
+#: ../../source/development/ledger.rst:288 def007202065417791958438e672d4a0
 msgid ""
 "**True.** It tests that each image file exists and then prints a success "
 "line. It never reads the pin file, so it passes on a figure whose bytes "
 "no longer match the data. The real check is the gate, which recomputes "
 "both hashes."
 msgstr ""
-"**事实。** 它只测试每个图像文件是否存在，然后打印一行成功。"
-"它从不读钉值文件，所以在一张字节早已与数据不符的图上照样通过。"
-"真正的检查是门禁，它会把两个哈希都重算一遍。"
+"**事实。** "
+"它只测试每个图像文件是否存在，然后打印一行成功。它从不读钉值文件，所以在一张字节早已与数据不符的图上照样通过。真正的检查是门禁，它会把两个哈希都重算一遍。"
 
-#: ../../source/development/ledger.rst:292 3d7919e21f3b46109e42bb5c86393a71
+#: ../../source/development/ledger.rst:292 f541ed7a6eec46e6a9de509baf5dbbcb
 msgid ""
 "**Changed.** Nothing yet. This row is open, and it is deliberately left "
 "visible rather than fixed in the batch that found it: a tool's own help "
 "text is the claim that is wrong, and the fix belongs to whoever owns the "
 "figure pipeline."
 msgstr ""
-"**改动。** 还没有。这一行是未结的，并且被刻意留在可见处，"
-"而不是在发现它的那一批里顺手修掉：错的是工具自己的帮助文本，"
-"而修法属于拥有图流水线的人。"
+"**改动。** "
+"还没有。这一行是未结的，并且被刻意留在可见处，而不是在发现它的那一批里顺手修掉：错的是工具自己的帮助文本，而修法属于拥有图流水线的人。"
 
-#: ../../source/development/ledger.rst:296 ea5a521b389e4ab782e36bde2ace1e34
+#: ../../source/development/ledger.rst:296 fb1ea1181f2d4635997bdf121f8a7736
 msgid "**Pointer.** ``docsexamples_gate.py:43``."
 msgstr "**指针。** ``docsexamples_gate.py:43``。"
 
-#: ../../source/development/ledger.rst:299 f90edb7837d448238e963b0ff7459011
+#: ../../source/development/ledger.rst:299 eebb5762354147a1a6900ab5a8e94af6
 msgid "Models this repository retracted"
 msgstr "本仓库撤回的模型"
 
-#: ../../source/development/ledger.rst:301 1a8c1bdee4c44a0f861db8c994c0cf43
+#: ../../source/development/ledger.rst:301 c545190a096e4dd59b03e9d5eed1f0fb
 msgid ""
 "**One interface for two engines.** Retracted by ``2c85255``; the split is"
 " now data."
 msgstr "**两个引擎共用一个接口。** 由 ``2c85255`` 撤回；拆分如今是数据。"
 
-#: ../../source/development/ledger.rst:302 4074648d2ced4412aaa9a93068409e74
+#: ../../source/development/ledger.rst:302 bce0fa431cca4113b716976eb7057c73
 msgid ""
 "**Board equals host, from two independently green chains.** Retracted by "
 "``35fbef8``; equality is a construction over a shared table, not a "
 "comparison of two results."
-msgstr ""
-"**板级等于宿主，依据是两条各自绿色的链。** 由 ``35fbef8`` 撤回；"
-"相等是一张共享表上的构造，而不是两个结果的比较。"
+msgstr "**板级等于宿主，依据是两条各自绿色的链。** 由 ``35fbef8`` 撤回；相等是一张共享表上的构造，而不是两个结果的比较。"
 
-#: ../../source/development/ledger.rst:304 226585757141454daa18b7acb2074756
+#: ../../source/development/ledger.rst:304 e70db6704d1c4a74b08ff8190a425398
 msgid ""
 "**The audit report as a description of the tree.** Retracted by "
 "``3655204``; the audit derives its numbers by running the gates."
-msgstr ""
-"**把审计报告当作对树的描述。** 由 ``3655204`` 撤回；"
-"审计靠运行门禁来导出它的数字。"
+msgstr "**把审计报告当作对树的描述。** 由 ``3655204`` 撤回；审计靠运行门禁来导出它的数字。"
 
-#: ../../source/development/ledger.rst:306 1d104a0edf224a44bd818236a7854509
+#: ../../source/development/ledger.rst:306 a315e266b71840bbb484fda1e7eb5e71
 msgid ""
 "**A prose domain count.** Retracted by ``1d9757f``; the count comes from "
 "the registry."
 msgstr "**用散文写下的域计数。** 由 ``1d9757f`` 撤回；计数来自注册表。"
 
-#: ../../source/development/ledger.rst:307 3bcd693dd731465db411949297604bb1
+#: ../../source/development/ledger.rst:307 ea03d51f28ab40d39d4115b3aec786b3
 msgid ""
 "**A benchmark whose exit code means what it says.** Retracted by "
 "``35ce7b9``; a failed case now fails the run."
-msgstr ""
-"**一个退出码名副其实的基准。** 由 ``35ce7b9`` 撤回；"
-"失败的用例现在会让运行失败。"
+msgstr "**一个退出码名副其实的基准。** 由 ``35ce7b9`` 撤回；失败的用例现在会让运行失败。"
 
-#: ../../source/development/ledger.rst:309 aebf74c02b8f4a52832e348ba8c7baca
+#: ../../source/development/ledger.rst:309 acd47650b60b45cb8069080abf4f63ef
 msgid ""
 "**An acceptance target as a measurement.** Retracted by ``53bda25``; a "
 "target and a measurement are different fields."
 msgstr "**把验收目标当作测量。** 由 ``53bda25`` 撤回；目标与测量是两个不同的字段。"
 
-#: ../../source/development/ledger.rst:313 4726dbdab15e4c65a20a170c0fc5f271
+#: ../../source/development/ledger.rst:313 6e24895c06584efeb7272bd591cedf06
 msgid "Current state"
 msgstr "当前状态"
 
-#: ../../source/development/ledger.rst:315 b6b0b29998c24c8d97c653464def08dc
+#: ../../source/development/ledger.rst:315 953a726c61d647d1a2f81b14147066b5
 msgid ""
 "No claim in the table reaches level four, so every safety class renders "
 "as declared rather than verified, and that is reported on every run "
@@ -761,24 +679,19 @@ msgid ""
 "``--check`` flag, above. Everything else on this page is closed by a "
 "commit a reader can diff."
 msgstr ""
-"表里没有任何一条声明达到四级，所以每个安全等级渲染出来都是「已声明」"
-"而不是「已验证」，而每次运行都会报告这一点（``claim_gate.py:849``）。"
-"仍有一个缺陷未结：上面提到的画图工具 ``--check`` 开关。"
-"本页其余每一处都已由某个读者能 diff 的提交关闭。"
+"表里没有任何一条声明达到四级，所以每个安全等级渲染出来都是「已声明」而不是「已验证」，而每次运行都会报告这一点（``claim_gate.py:849``）。仍有一个缺陷未结：上面提到的画图工具"
+" ``--check`` 开关。本页其余每一处都已由某个读者能 diff 的提交关闭。"
 
-#: ../../source/development/ledger.rst:321 16e2c750d0ca420488278054b7e13967
+#: ../../source/development/ledger.rst:321 132aa5b3b733407ab262ad8d7f319e9a
 msgid "What this page does not claim"
 msgstr "本页不声明什么"
 
-#: ../../source/development/ledger.rst:323 a7d7a865e0f5412f8d26b5b28989db85
+#: ../../source/development/ledger.rst:323 5c4f94057e7b4084a2428dcf6030cbd9
 msgid ""
 "This page does not claim that the list is complete, that every stale "
 "statement in the repository has been found, or that a rule written after "
 "one accident cannot be blind to the next one. It claims that each row "
 "names a commit that changed something and a rule that would notice a "
 "repeat."
-msgstr ""
-"本页不声明这份清单是完整的，不声明仓库里每一句过时的话都已被找到，"
-"也不声明在一次事故之后写下的规则就不可能对下一次事故视而不见。它声明的是："
-"每一行都点出了一个确实改变了什么东西的提交，和一条会注意到重演的规则。"
+msgstr "本页不声明这份清单是完整的，不声明仓库里每一句过时的话都已被找到，也不声明在一次事故之后写下的规则就不可能对下一次事故视而不见。它声明的是：每一行都点出了一个确实改变了什么东西的提交，和一条会注意到重演的规则。"
 

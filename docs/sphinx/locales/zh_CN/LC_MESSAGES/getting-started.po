@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 17:05+0800\n"
+"POT-Creation-Date: 2026-12-08 20:23+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/getting-started.rst:2 d4acbf75fcb247b5828f14cfa1a05b88
+#: ../../source/getting-started.rst:2 8130808e394d4b4db266ecb5693225d7
 msgid "Getting started: a first decision"
 msgstr "入门：第一次决策"
 
-#: ../../source/getting-started.rst:4 0e839aa30f644270ab1742a87cf3b639
+#: ../../source/getting-started.rst:4 3c117a06d8bd445abc02c6390ccb9e1e
 msgid ""
 "This guide uses the washing-machine rule API from a small C program. It "
 "creates a recommendation for one lightly soiled cotton top, then checks "
@@ -31,11 +31,11 @@ msgid ""
 "machine."
 msgstr "本指南通过一个简短的 C 程序调用洗衣机规则 API，为一件轻污棉质上衣生成建议并检查结果。这只是决策示例，不是对真实设备的控制指令。"
 
-#: ../../source/getting-started.rst:9 ec53106ce8c845a3980c8b641ac65b35
+#: ../../source/getting-started.rst:9 c38d367bec9b4188ac8f6f134c9d1c83
 msgid "Prerequisites"
 msgstr "前置条件"
 
-#: ../../source/getting-started.rst:11 b877de292b2a4e28b8b5abf91e103246
+#: ../../source/getting-started.rst:11 116459e9b62d4eb2a8b26b95d8e18292
 msgid ""
 "Use a C11 compiler, a C++17 compiler and runtime, CMake and Conan 2. The "
 "C interface is implemented by C++ code: the final executable must link "
@@ -46,11 +46,11 @@ msgstr ""
 "需要 C11 编译器、C++17 编译器及运行时、CMake 和 Conan 2。C 接口由 C++ 实现，最终可执行文件必须链接 C++ "
 "运行时。项目尚不保证可从公共包仓库获取；以下步骤从当前检出构建本地包。"
 
-#: ../../source/getting-started.rst:16 b3772444b31f402da9a3924de987f5a8
+#: ../../source/getting-started.rst:16 823d8b741bc14a0b930df3605ec88d0c
 msgid "From the repository root, create a local release package:"
 msgstr "在仓库根目录创建本地 Release 包："
 
-#: ../../source/getting-started.rst:24 4b4efa95b0d14ed0a515b519fc5265fd
+#: ../../source/getting-started.rst:24 d3391ca44a444ff682d45ea9419f9af4
 msgid ""
 "If a suitable Conan default profile already exists, omit ``conan profile "
 "detect``. This builds an uninstrumented consumer package and skips the "
@@ -60,26 +60,25 @@ msgstr ""
 "如果已存在合适的 Conan 默认配置，可省略 ``conan profile detect``。此命令构建未插桩的客户端包并跳过 test "
 "package 测试套件；验证库时请另行运行测试。缺失的构建依赖可能需要联网获取。"
 
-#: ../../source/getting-started.rst:30 794f573df53e4f729b88f1fd97e34415
+#: ../../source/getting-started.rst:30 33d8f39c6ac64c86a6f626c04597a28a
 msgid "Write the consumer"
 msgstr "编写调用程序"
 
-#: ../../source/getting-started.rst:32 0b0673d1d64b48caabc76f0215d57f06
+#: ../../source/getting-started.rst:32 8f09d984c1df4c5baff9c9b2246316a6
 msgid ""
 "Create a separate ``consumer`` directory and put this program in it as "
 "``main.c``. It is a tracked file in this repository — the build checks "
 "that it compiles as C and that its output is the transcript shown below —"
 " so what you copy is what was run:"
 msgstr ""
-"另建一个 ``consumer`` 目录，把下面这个程序存成 ``main.c``。它是本仓库里的受跟踪文件——构建会检查它能作为 C 编译、且输出正是"
-"下文那段转录——所以你抄走的就是被跑过的那一份："
+"另建一个 ``consumer`` 目录，把下面这个程序存成 ``main.c``。它是本仓库里的受跟踪文件——构建会检查它能作为 C "
+"编译、且输出正是下文那段转录——所以你抄走的就是被跑过的那一份："
 
-#: ../../source/getting-started.rst:37 a7e5a7877a2342c8923b3ed3be512b8b
+#: ../../source/getting-started.rst:37 b2ff2d1715044582a37e995c6e59bd1e
 msgid "docs/sphinx/examples/getting_started.c"
-msgstr ""
-"docs/sphinx/examples/getting_started.c —— 本页展示的 C 程序"
+msgstr "docs/sphinx/examples/getting_started.c —— 本页展示的 C 程序"
 
-#: ../../source/getting-started.rst:42 ad4d11550d4549108816a011dbfebb92
+#: ../../source/getting-started.rst:42 be3db0e314f24b9aae9f025b0054eac0
 msgid ""
 "The numeric codes above are specific to this domain's C interface; "
 "consult ``xpert/examples/washing_machine/washing_api.h`` and the domain "
@@ -90,46 +89,46 @@ msgstr ""
 "``xpert/examples/washing_machine/washing_api.h`` 和领域类型。API "
 "调用成功不代表一定产生建议：务必检查 ``status``。"
 
-#: ../../source/getting-started.rst:48 62a281ca87db436e889a8a5bee7dc37e
+#: ../../source/getting-started.rst:48 d4664e0543144733896de41e0ecf8a7e
 msgid "Build and run"
 msgstr "构建与运行"
 
-#: ../../source/getting-started.rst:50 6812d8950fa942918a52e96e229b5074
+#: ../../source/getting-started.rst:50 112769fa75f94562ad68a3ce6d6ac538
 msgid ""
 "In ``consumer/CMakeLists.txt`` link the Conan target. The C source is "
 "compiled as C, and the C++ linker supplies the runtime:"
 msgstr "在 ``consumer/CMakeLists.txt`` 中链接 Conan 目标。C 源码按 C 编译，C++ 链接器负责提供运行时："
 
-#: ../../source/getting-started.rst:62 45fc9b86984a464f97d6cbe8b3d525ce
+#: ../../source/getting-started.rst:62 1766fd10a1424f3cb56657ceb4c05842
 msgid "From ``consumer`` generate the dependency files and build:"
 msgstr "在 ``consumer`` 目录中生成依赖文件并构建："
 
-#: ../../source/getting-started.rst:73 3af3c69c67064e83b378ba1a7884c7bb
+#: ../../source/getting-started.rst:73 b589511c51534ca79b3dbabcd2ba7c43
 msgid "For the example above the output is:"
 msgstr "上述示例的输出为："
 
-#: ../../source/getting-started.rst:75 4d97989172964933ab06bfb754d834f5
+#: ../../source/getting-started.rst:75 0bd45793d6f6461e88e8dfa4c9ee0972
 msgid "docs/sphinx/examples/getting_started.expected — the program's own stdout"
-msgstr ""
-"docs/sphinx/examples/getting_started.expected —— 程序自己的标准输出"
+msgstr "docs/sphinx/examples/getting_started.expected —— 程序自己的标准输出"
 
-#: ../../source/getting-started.rst:79 da5ae33e9b1d4e6d8a24de91ee309f02
+#: ../../source/getting-started.rst:79 5cf04ca10c434ea091a25636b8b42590
 msgid ""
 "The program's output is a recommendation derived from the bundled rule "
 "reference, not proof of washing performance. The output depends on the "
 "input; other requests can produce a split, reload or retry status."
 msgstr "程序输出是依据所附规则参考生成的建议，并不能证明洗涤效果。输出取决于输入；其他请求可能产生拆分、重新装载或重新输入状态。"
 
-#: ../../source/getting-started.rst:84 c65dac0283cd469d8714ef4412ed073f
+#: ../../source/getting-started.rst:84 2966daf053ce47ffb330bfa42337d4b4
 msgid "Where to go next"
 msgstr "接下来"
 
-#: ../../source/getting-started.rst:86 9ba29d06453c4f8e8ea2f54413649059
+#: ../../source/getting-started.rst:86 fcc81773e2094fd2b683703f3bb53557
+#, fuzzy
 msgid ""
 "See :doc:`examples/washing_machine` for the domain and its limits, and "
-":doc:`framework/api-surfaces` for the C++ and Python entry points. "
-"Bayesian inference requires a compatible ``model.bin``; the washing "
-"reference model is not shipped as part of this consumer example."
+":doc:`reference/api` for the C++ and Python entry points. Bayesian "
+"inference requires a compatible ``model.bin``; the washing reference "
+"model is not shipped as part of this consumer example."
 msgstr ""
 "领域细节和限制见 :doc:`examples/washing_machine`；C++ 与 Python 入口见 :doc:`framework"
 "/api-surfaces`。贝叶斯推理需要兼容的 ``model.bin``；洗衣机参考模型不随此调用示例提供。"

@@ -24,7 +24,8 @@
     "`required_phrases` is the part of DoD 7 that a section list cannot carry: a page can have",
     "all ten headings and still imply accuracy. Each entry needs one of its alternatives in the",
     "page body. The alternatives are paraphrases the existing pages already use, not a new",
-    "house style."
+    "house style.",
+    "2026-12-08: `Behaviour comparison` moved out of the f1 extras and into the shared sequence, and the two remaining extras were retitled without their maturity labels (`Stage-duration breakdown (F1 extra)` -> `Stage timing`, `Parity and evidence summary (F1 extra)` -> `Parity evidence`). Nine of ten pages can fill a behaviour comparison honestly from their own program output, so leaving it behind made the flagship look deeper than it was for a reason that was not depth; the two extras are the analyses only the flagship has data for, and they stay declared rather than silently dropped."
   ],
   "schema": 1,
   "pages": "docs/sphinx/source/examples",
@@ -38,13 +39,13 @@
       "Output vocabulary",
       "Thresholds and constraint roles",
       "Learning demonstration",
+      "Behaviour comparison",
       "Provenance and assumptions",
       "Disclaimer and \"may not say\""
     ],
     "f1_extra": [
-      "Deterministic vs adaptive (behaviour comparison)",
-      "Stage-duration breakdown (F1 extra)",
-      "Parity and evidence summary (F1 extra)"
+      "Stage timing",
+      "Parity evidence"
     ]
   },
   "level_by_page": {
@@ -81,6 +82,17 @@
         ],
         "why": "the flagship's Bayesian half is F2 too, and reference agreement is not a real-world outcome"
       }
+    ]
+  },
+  "word_band": {
+    "_comment": "The band a domain page's prose must sit in, by level. It is data rather than a constant in nav_gate.py because the level decides how many sections are required: the flagship carries two analyses the other nine have no data for, so its ceiling is higher by design. The floor is the same for both, because a page that cannot reach it is a stub whatever level it claims. The band exists to stop one page being three times another, which is what made nine of them read as afterthoughts.",
+    "f2": [
+      1100,
+      1700
+    ],
+    "f1": [
+      1100,
+      1900
     ]
   }
 }

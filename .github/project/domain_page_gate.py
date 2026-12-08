@@ -77,13 +77,24 @@ def _level(name: str, doc: dict) -> str:
 
 
 def _expected(doc: dict, level: str) -> list[str]:
+    """The canonical sequence for a level, with any extras where the data says they go.
+
+    This used to name `Learning demonstration` in code and splice the extras after it. That is
+    a heading from the data living in the rule that checks the data, so the sequence and its
+    gate disagreed the moment the shared section list changed -- and it did, when `Behaviour
+    comparison` moved into the shared set and pushed the learning section off the end. The
+    anchor is data now: `extras_after` names the section the extras follow, and its absence
+    means "append", which is what a section that is not shared by all ten pages should be.
+    """
     canon = doc.get("canonical") or {}
     base = list(canon.get("f2") or [])
     if level != "f1":
         return base
     extras = list(canon.get("f1_extra") or [])
-    anchor = "Learning demonstration"
-    if anchor in base and extras:
+    if not extras:
+        return base
+    anchor = canon.get("extras_after")
+    if anchor in base:
         at = base.index(anchor) + 1
         base[at:at] = extras
     else:
@@ -181,8 +192,8 @@ def check(root: pathlib.Path) -> int:
 # selftest
 # ---------------------------------------------------------------------------
 
-_GOOD = """Doc: an F2 example
-==================
+_GOOD = """Doc: a domain example
+=========================
 
 .. domain-banner:: doc
    :title: Fidelity
@@ -216,6 +227,9 @@ Thresholds and constraint roles
 
 Learning demonstration
 ----------------------
+
+Behaviour comparison
+--------------------
 
 Provenance and assumptions
 --------------------------

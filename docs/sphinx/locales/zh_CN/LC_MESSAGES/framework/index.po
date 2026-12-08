@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 18:59+0800\n"
+"POT-Creation-Date: 2026-12-08 20:24+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,60 +19,39 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/framework/index.rst:8
-msgid "Fidelity levels"
-msgstr "保真度分级"
-
-#: ../../source/framework/index.rst:8
-msgid "Core concepts"
+#: ../../source/framework/index.rst:2 6d7a28b508994aaa92c07e82722cbfd2
+#, fuzzy
+msgid "Concepts"
 msgstr "核心概念"
 
-#: ../../source/framework/index.rst:8
-msgid "Rule and Bayesian engines"
-msgstr "规则与贝叶斯引擎"
-
-#: ../../source/framework/index.rst:8
-msgid "Domain vocabulary"
-msgstr "领域词表"
-
-#: ../../source/framework/index.rst:8
-msgid "Symbols and units"
-msgstr ""
-
-#: ../../source/framework/index.rst:8
-msgid "Conventions and error codes"
-msgstr ""
-
-#: ../../source/framework/index.rst:8
-msgid "Cost model"
-msgstr ""
-
-#: ../../source/framework/index.rst:8
-msgid "API and errors"
-msgstr "API 与错误处理"
-
-#: ../../source/framework/index.rst:8
-msgid "Methodology"
-msgstr "方法论"
-
-#: ../../source/framework/index.rst:8
-msgid "MCU and SoC status"
-msgstr "MCU 与 SoC 状态"
-
-#: ../../source/framework/index.rst:8
-msgid "Glossary"
-msgstr "术语表"
-
-#: ../../source/framework/index.rst:2 f4824648e43a420d9806118783a9e917
-msgid "Concepts and architecture"
-msgstr "概念与架构"
-
-#: ../../source/framework/index.rst:4 bdba5c24e9e94c3cb81b7f78e129127e
+#: ../../source/framework/index.rst:4 557d5ea908db4f14a37fbc3acc0dc673
 msgid ""
-"The following pages explain the contracts used by xpert. Start with the "
-"fidelity labels if you are evaluating an example, or with the core data "
-"model if you are integrating a domain."
-msgstr "以下页面说明 xpert 使用的契约。评估案例时可先阅读保真度标签；集成领域时可从核心数据模型开始。"
+"The contracts this library is built from: the shape of a decision, the "
+"two engines that produce one, the vocabulary a domain declares, and the "
+"units and conventions that make two implementations comparable."
+msgstr ""
+
+#: ../../source/framework/index.rst:8 e0f417386907435fa3daace755a4ae10
+msgid ""
+"Read this chapter before an integration if you want to know what you are "
+"adapting to, and dip into it while reading an example if a term is "
+"unfamiliar."
+msgstr ""
+
+#: ../../source/framework/index.rst:11 f18a23e1a4c244228c670bfd19dffe0f
+msgid ""
+"The chapter lists eight pages, and they are not all the same kind. Three "
+"are the model itself -- what a decision is, what the two engines are, "
+"what a domain declares. Three are what makes two implementations "
+"comparable: the units and frames a value lives in, the names and error "
+"codes a caller relies on, and what the zero-heap design costs. One says "
+"how much an example proves. The last is the glossary, for when a term is "
+"unfamiliar."
+msgstr ""
+
+#: ../../source/framework/index.rst:18 f875d7c3c22e484c84bf7e617d27fed1
+msgid "The sidebar lists them; this page does not repeat the list."
+msgstr ""
 
 #~ msgid "Framework concepts"
 #~ msgstr "框架概念"
@@ -85,4 +64,58 @@ msgstr "以下页面说明 xpert 使用的契约。评估案例时可先阅读�
 #~ "builds on the vocabulary established "
 #~ "before it."
 #~ msgstr "本章记录 xpert 的框架级概念，与 ``include/xpert/**`` 一一对应。请按顺序阅读：每一页都建立在前一页确立的术语之上。"
+
+#~ msgid "Fidelity levels"
+#~ msgstr "保真度分级"
+
+#~ msgid "Rule and Bayesian engines"
+#~ msgstr "规则与贝叶斯引擎"
+
+#~ msgid "Conventions and error codes"
+#~ msgstr ""
+
+#~ msgid "Cost model"
+#~ msgstr ""
+
+#~ msgid "Methodology"
+#~ msgstr "方法论"
+
+#~ msgid "MCU and SoC status"
+#~ msgstr "MCU 与 SoC 状态"
+
+#~ msgid "Concepts and architecture"
+#~ msgstr "概念与架构"
+
+#~ msgid ""
+#~ "The following pages explain the "
+#~ "contracts used by xpert. Start with "
+#~ "the fidelity labels if you are "
+#~ "evaluating an example, or with the "
+#~ "core data model if you are "
+#~ "integrating a domain."
+#~ msgstr "以下页面说明 xpert 使用的契约。评估案例时可先阅读保真度标签；集成领域时可从核心数据模型开始。"
+
+#~ msgid "Core abstractions"
+#~ msgstr "核心概念"
+
+#~ msgid "Two engines"
+#~ msgstr ""
+
+#~ msgid "Domain vocabulary"
+#~ msgstr "领域词表"
+
+#~ msgid "Symbols and units"
+#~ msgstr ""
+
+#~ msgid "Names and error codes"
+#~ msgstr "API 与错误处理"
+
+#~ msgid "What the zero-heap design costs"
+#~ msgstr ""
+
+#~ msgid "How much an example proves"
+#~ msgstr ""
+
+#~ msgid "Glossary"
+#~ msgstr "术语表"
 

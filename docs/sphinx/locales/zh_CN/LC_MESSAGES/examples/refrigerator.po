@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 16:30+0800\n"
+"POT-Creation-Date: 2026-12-08 20:23+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -18,93 +18,94 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/examples/refrigerator.rst:2 380c266e63a94fe09522a3168fc2d3ae
-msgid "Refrigerator: an F2 example"
+#: ../../source/examples/refrigerator.rst:2 7f605ae4e2f34249a3b3290efc19dabf
+#, fuzzy
+msgid "Refrigerator"
 msgstr "冰箱：一个 F2 示例"
 
-#: ../../source/examples/refrigerator.rst:-1 52706d950d41487f9b135192dc364584
+#: ../../source/examples/refrigerator.rst:-1 bf6af4c626f04e838bbcc0d1e44c91bf
 msgid "Fidelity"
 msgstr "保真度"
 
-#: ../../source/examples/refrigerator.rst:7 2bd31553200b428c8119f5f4939bbbf4
+#: ../../source/examples/refrigerator.rst:7 b64b133b1d864637bcf5e4107612f487
 msgid ""
 "A refrigerator is one setpoint serving foods with incompatible wants. Raw"
 " meat wants cold, produce freezes, and the room the cabinet stands in "
 "keeps changing which of the two wins."
 msgstr "冰箱是一个设定温度同时伺候口味互不相容的食物：生肉要冷，蔬果会冻，而柜子所处的房间又不断改变这两者谁说了算。"
 
-#: ../../source/examples/refrigerator.rst:11 3ef5b0f153114f54834684b68477f5aa
+#: ../../source/examples/refrigerator.rst:11 0471717246734521b49641d4769b22cb
 msgid ""
 "The reader brings what is in the drawer and how warm the kitchen is. The "
 "decision is one of three cooling steps and the setpoint that goes with "
 "it."
 msgstr "读者带来抽屉里放了什么、厨房有多热。决策是三个制冷档之一，以及与之对应的设定温度。"
 
-#: ../../source/examples/refrigerator.rst:14 def6d51c424c4066a6d602c87e2468d5
+#: ../../source/examples/refrigerator.rst:14 34cace38489e4df28b50247a5a568ff7
 msgid ""
 "This page is the washing-machine loop with a different vocabulary and a "
 "different conservative answer: the coldest step, which protects the food "
 "that spoils rather than the food that freezes."
 msgstr "本页就是洗衣机那条闭环，换了一套词表，也换了一个保守答案：最冷的一档，它保护的是会坏的食物，而不是会冻的食物。"
 
-#: ../../source/examples/refrigerator.rst:19 e33005dc162b4db79e645b8dcb713607
+#: ../../source/examples/refrigerator.rst:19 92b21003c4a2446bb1b1050980437b57
 msgid "Dual-engine coexistence"
 msgstr "双引擎并存"
 
-#: ../../source/examples/refrigerator.rst:23 ed243c4360f7419e8e42e8331756c1c6
+#: ../../source/examples/refrigerator.rst:23 c60710764c1644db8eec526aa22f5dc5
 msgid ""
 "This example is **uncalibrated**. It shows how a refrigerator domain is "
 "wired into both engines; it does not establish food safety for any real "
 "appliance."
 msgstr "本示例属于 :strong:`未标定` 结构。它只演示冰箱域如何接入两个引擎，不构成对任何真实器具的食品安全结论。"
 
-#: ../../source/examples/refrigerator.rst:27 4456be9e89c24056919f732cc110a8d5
+#: ../../source/examples/refrigerator.rst:27 fde37cb57cb94ba8b4f911a1204095b7
 msgid "Input vocabulary"
 msgstr "输入词表"
 
-#: ../../source/examples/refrigerator.rst:33 989af43ab09a41d78ec951f5effe6f68
+#: ../../source/examples/refrigerator.rst:33 c5d58bda8076489aabee0d4ec613a8ec
 msgid "Dimension"
 msgstr "维度"
 
-#: ../../source/examples/refrigerator.rst:34 b2c71e3ec1a644dd83304804eb197b51
+#: ../../source/examples/refrigerator.rst:34 63a3925e71f94317bc127f96c15ac04d
 msgid "Values"
 msgstr "取值"
 
-#: ../../source/examples/refrigerator.rst:35 eab5013fadae4f01b13d92bf3f75e040
+#: ../../source/examples/refrigerator.rst:35 a66f912d32fb4f9da678b026aa2419ee
 msgid "Unknown means"
 msgstr "未知的含义"
 
-#: ../../source/examples/refrigerator.rst:36 ab5210b3564640e5acaba0ea0ad913cd
+#: ../../source/examples/refrigerator.rst:36 a12ce256a6574ded8d72aa02cefb1f1a
 msgid "Food"
 msgstr "食材类别"
 
-#: ../../source/examples/refrigerator.rst:37 238d6ef05ded4756a064d97b8e6d6fb2
+#: ../../source/examples/refrigerator.rst:37 52f5ae7070c14d4c92df912ffa25cdad
 msgid "raw_meat, ready_to_eat, produce, dairy"
 msgstr "``raw_meat``、``ready_to_eat``、``produce``、``dairy``"
 
-#: ../../source/examples/refrigerator.rst:38 665c01486ac142cc97c8874d6c5fff60
+#: ../../source/examples/refrigerator.rst:38 42ed6cb662554d8db85a6d7d22b4d38d
 msgid "the contents were not identified"
 msgstr "内容物没有识别"
 
-#: ../../source/examples/refrigerator.rst:39 1b968d03e02244d79c2cff1136caca87
+#: ../../source/examples/refrigerator.rst:39 bf3b72f33a3248a49b30c3f3eb1c5564
 msgid "Ambient"
 msgstr "环境温度"
 
-#: ../../source/examples/refrigerator.rst:40 8666cb977e874bd2a871162da105f594
+#: ../../source/examples/refrigerator.rst:40 d3a95e421995423ca942540609ae1422
 msgid "hot, normal, cold"
 msgstr "热、常温、冷"
 
-#: ../../source/examples/refrigerator.rst:41 bcac04258676455a8b5df98aadd69ad0
+#: ../../source/examples/refrigerator.rst:41 92453928b2c741a88544b8b294a956df
 msgid "the room temperature was not read"
 msgstr "环境温度没有读取"
 
-#: ../../source/examples/refrigerator.rst:43 9ae5d5f4ed6e4722bea9b8084fb701b1
+#: ../../source/examples/refrigerator.rst:43 ad9dbe8572ae4511a247b27709f34a3f
 msgid ""
 "The Bayesian pack declares one categorical target, ``level``, over the "
 "three cooling steps the rule engine can return."
 msgstr "贝叶斯包声明一个分类目标 ``level``，取值域是规则引擎可能返回的三个制冷档。"
 
-#: ../../source/examples/refrigerator.rst:46 c946b95b8c824e4d8f664b74f6119da3
+#: ../../source/examples/refrigerator.rst:46 dc4387f3c51949b18a97be5d9deb00af
 msgid ""
 "Two dimensions, five food types by four ambient bands. The header a "
 "reader would open is ``include/xpert/examples/refrigerator.hpp``; the "
@@ -112,26 +113,27 @@ msgid ""
 "verbatim — ``raw_meat`` and ``ready_to_eat`` are identifiers, not prose, "
 "because the same strings become the figure's axis labels."
 msgstr ""
-"两个维度：5 种食物 × 4 个环境温度带。读者会打开的头文件是 ``include/xpert/examples/refrigerator.hpp``"
-"，下表的 ``Values`` 列逐字取自 ``Food`` 与 ``Ambient`` 的枚举值——``raw_meat`` 与 "
-"``ready_to_eat`` 是标识符而不是散文，因为同一批字符串会变成图的坐标轴刻度。"
+"两个维度：5 种食物 × 4 个环境温度带。读者会打开的头文件是 "
+"``include/xpert/examples/refrigerator.hpp``，下表的 ``Values`` 列逐字取自 ``Food``"
+" 与 ``Ambient`` 的枚举值——``raw_meat`` 与 ``ready_to_eat`` "
+"是标识符而不是散文，因为同一批字符串会变成图的坐标轴刻度。"
 
-#: ../../source/examples/refrigerator.rst:53 c88ca3adc4104cff90ac1904a8353a0f
+#: ../../source/examples/refrigerator.rst:53 607d118aa410419495e304e585cf4e19
 msgid "Derived facts and conditions"
 msgstr "派生事实与条件"
 
-#: ../../source/examples/refrigerator.rst:55 a8534e087d924917a0a6401f3d62da69
+#: ../../source/examples/refrigerator.rst:55 7a6f78bc3ae8477f8523f191f4121cd1
 msgid ""
 "No derived facts. The setpoint is a function of the level, so the level "
 "is the only thing the decision produces; the page shows both because a "
 "reader needs the number, not the label."
 msgstr "没有派生事实。设定温度是档位的函数，所以决策只产出档位；本页两者都列，因为读者要的是数字而不是标签。"
 
-#: ../../source/examples/refrigerator.rst:60 602c0ba8b518425f85fc7bb1390c95ce
+#: ../../source/examples/refrigerator.rst:60 52f0cdde8ff84411a99c388f5ee49d8b
 msgid "Decision cascade (rule engine)"
 msgstr "决策级联（规则引擎）"
 
-#: ../../source/examples/refrigerator.rst:62 7be4399aef884a18af72a3c05acd0a0f
+#: ../../source/examples/refrigerator.rst:62 f8a078f68ee74d56a4bbb204101f44d4
 msgid ""
 "Five food values by four ambient values is 20 cases, and the conformance "
 "suite asserts the declared product equals the declared case count. Raw "
@@ -140,32 +142,33 @@ msgid ""
 "step unless the room is hot, which keeps it from freezing. Either unknown"
 " value returns the coldest step."
 msgstr ""
-"5 类食材 × 4 档环境 = 20 例，符合性套件断言声明的维度乘积等于声明的用例数。生肉始终取最冷档。即食食品与奶制品取中间档，室温高时再冷一档。蔬"
-"果取最暖档，除非室温高，以免冻伤。任一维未知即返回最冷档。"
+"5 类食材 × 4 档环境 = 20 "
+"例，符合性套件断言声明的维度乘积等于声明的用例数。生肉始终取最冷档。即食食品与奶制品取中间档，室温高时再冷一档。蔬果取最暖档，除非室温高，以免冻伤。任一维未知即返回最冷档。"
 
-#: ../../source/examples/refrigerator.rst:68 3747e4c6cd59488ca4cec144ea458223
+#: ../../source/examples/refrigerator.rst:68 cecd7e80950142839507e9645c695415
 msgid ""
 "Twenty cases. The program walks ``input_case()`` from 0 to 19, counts the"
 " levels and names cases 0 and 19; the enumeration writes "
 "``refrigerator.csv``. Dimension 0 varies fastest, so case ``i`` is column"
 " ``i % 5`` and row ``i / 5``."
 msgstr ""
-"20 个用例小到可以全部打印。下面的程序从 0 到 19 走一遍 ``input_case()``，统计返回的制冷档并点名两个用例；同一遍枚举写出了 "
-"``refrigerator.csv``，也正是图所绘制的内容。第 0 维变化最快，所以第 ``i`` 例在第 ``i % 5`` 列、第 "
-"``i / 5`` 行——这也是 ``xpert_rule_decide`` 采用的约定，正是 CSV 可以只写 ``d0`` 与 ``d1`` 而不写"
-"用例号的原因。"
+"20 个用例小到可以全部打印。下面的程序从 0 到 19 走一遍 "
+"``input_case()``，统计返回的制冷档并点名两个用例；同一遍枚举写出了 "
+"``refrigerator.csv``，也正是图所绘制的内容。第 0 维变化最快，所以第 ``i`` 例在第 ``i % 5`` 列、第 ``i"
+" / 5`` 行——这也是 ``xpert_rule_decide`` 采用的约定，正是 CSV 可以只写 ``d0`` 与 ``d1`` "
+"而不写用例号的原因。"
 
-#: ../../source/examples/refrigerator.rst:73 21921fe42c744645b78c378bc81ed596
+#: ../../source/examples/refrigerator.rst:73 c2c8b53e1d98494eb074604258d0c790
 msgid "examples/refrigerator.cxx — the decision table"
 msgstr "examples/refrigerator.cxx —— 决策表"
 
-#: ../../source/examples/refrigerator.rst:86 bda76334769d4861a78a49ce4d289ee6
+#: ../../source/examples/refrigerator.rst:86 2b3f05b0051c47a0b73b97842a68693d
 msgid ""
 "the twenty refrigerator cases, coloured by the cooling step the rule "
 "engine returns"
 msgstr "20 个冰箱用例，按规则引擎返回的制冷档着色"
 
-#: ../../source/examples/refrigerator.rst:86 9e3545e0184d4bcd9894c23e47e820d4
+#: ../../source/examples/refrigerator.rst:86 4ee78db379294f91a6d4dda6a7374685
 msgid ""
 "Every cell is one call to ``evaluate()``. Thirteen of the twenty return "
 "``coldest``: the whole raw-meat column, the whole ``unknown`` food "
@@ -175,19 +178,19 @@ msgid ""
 "steps, and two ``coldest`` cells are the same step rather than the same "
 "measurement."
 msgstr ""
-"每一格都是一次 ``evaluate()`` 调用。20 例中有 13 例返回 ``coldest``：整列生肉、整列 ``unknown`` 食物、整"
-"行环境温度未测，以及即食食品或乳制品遇上热厨房的两格。**它不显示以度为单位的温度、保质期或置信度**；颜色是档位，两个 ``coldest`` 格是同"
-"一档，而不是同一次测量。"
+"每一格都是一次 ``evaluate()`` 调用。20 例中有 13 例返回 ``coldest``：整列生肉、整列 ``unknown`` "
+"食物、整行环境温度未测，以及即食食品或乳制品遇上热厨房的两格。**它不显示以度为单位的温度、保质期或置信度**；颜色是档位，两个 "
+"``coldest`` 格是同一档，而不是同一次测量。"
 
-#: ../../source/examples/refrigerator.rst:94 6a30549fb6a941f0a847db027abd344c
+#: ../../source/examples/refrigerator.rst:94 93919bf9120c433bad5dd34e9e543665
 msgid "examples/refrigerator.csv — the twenty rows behind the figure"
 msgstr "examples/refrigerator.csv —— 图背后的 20 行"
 
-#: ../../source/examples/refrigerator.rst:99 6422924a6acd4b70a70a4c440497a119
+#: ../../source/examples/refrigerator.rst:99 c22dcba4b3b24b0d984f6b3f8e44e46e
 msgid "Inference topology (Bayesian engine)"
 msgstr "推理拓扑（贝叶斯引擎）"
 
-#: ../../source/examples/refrigerator.rst:101 e99ad49f8ec44b548a4c4a04fbb5ba86
+#: ../../source/examples/refrigerator.rst:101 9369a5f77f2d48eab7d80bf323655346
 msgid ""
 "``RefrigeratorBayesPack`` declares two conditioning dimensions — food and"
 " ambient band — and one categorical target, so the model holds twenty "
@@ -198,29 +201,30 @@ msgid ""
 "the conservative value rather than whichever value happened to be written"
 " down first."
 msgstr ""
-"``RefrigeratorBayesPack`` 声明两个条件维度——食物与环境温度——和一个分类目标，所以模型有 20 个 cell 而不是一个。先"
-"验均匀，因为没有用过数据：每个 cell 都从 ``1.0`` 起算，``argmax`` 因此返回下标 0。schema 把 ``coldest`` "
-"列在首位，并在同一顺序旁声明 ``support.conservative_index: 0``，于是回退取的是保守值，而不是碰巧先写下的那个值。"
+"``RefrigeratorBayesPack`` 声明两个条件维度——食物与环境温度——和一个分类目标，所以模型有 20 个 cell "
+"而不是一个。先验均匀，因为没有用过数据：每个 cell 都从 ``1.0`` 起算，``argmax`` 因此返回下标 0。schema 把 "
+"``coldest`` 列在首位，并在同一顺序旁声明 ``support.conservative_index: "
+"0``，于是回退取的是保守值，而不是碰巧先写下的那个值。"
 
-#: ../../source/examples/refrigerator.rst:109 c12926947ec749d2a37ea9b428a3185d
+#: ../../source/examples/refrigerator.rst:109 b1e758afd90c461cadc9b85ba0f574f8
 msgid "The bars below are that distribution, not an illustration of one:"
 msgstr "下图画的正是这条分布，不是示意："
 
-#: ../../source/examples/refrigerator.rst:113 d88bcd4cffdc4cb0afad636c0612697a
+#: ../../source/examples/refrigerator.rst:113 f45c649611db4181980c465ab797d797
 msgid ""
 "``make_uniform_model()`` returns that model in memory; the three levels "
 "and their order come from the pack, not from a serialised copy of it."
 msgstr "``make_uniform_model()`` 在内存里返回那个模型；三个档位与它们的顺序来自包，而不是来自一份序列化副本。"
 
-#: ../../source/examples/refrigerator.rst:116 c59ca2a24a2f48f4bf8673179957dc96
+#: ../../source/examples/refrigerator.rst:116 21594281eb53410eaea51e1393369379
 msgid "examples/refrigerator.cxx — the inference loop"
 msgstr "examples/refrigerator.cxx —— 推理闭环"
 
-#: ../../source/examples/refrigerator.rst:125 3ec2c142aa654300b98896a771877662
+#: ../../source/examples/refrigerator.rst:125 ee48377d054a4b0daccee302a65b986a
 msgid "Output vocabulary"
 msgstr "输出词表"
 
-#: ../../source/examples/refrigerator.rst:127 5fb5d995419e4fb2b86a4ab39a8dcf5f
+#: ../../source/examples/refrigerator.rst:127 7eed7ecb579b41d9b7917f4751fddd10
 msgid ""
 "The rule engine returns a cooling level, a setpoint in degrees Celsius "
 "and a certainty. The Bayesian engine returns the level as JSON, with "
@@ -228,90 +232,90 @@ msgid ""
 "No per-field ``origin`` is returned; unknown input is reported as "
 "``Fallback`` certainty."
 msgstr ""
-"规则引擎返回制冷档、以摄氏度计的设定温度，以及置信度。贝叶斯引擎把同一目标以 JSON 分三部分返回：``values`` （每个属性的 argmax）"
-"、``options`` （还有哪些可选）与 ``dists`` （上面的图所画的完整分布）。不返回逐字段 ``origin``；未知输入由 "
-"``Fallback`` 置信度表达，而图的颜色是标签，不是置信水平。"
+"规则引擎返回制冷档、以摄氏度计的设定温度，以及置信度。贝叶斯引擎把同一目标以 JSON 分三部分返回：``values`` （每个属性的 "
+"argmax）、``options`` （还有哪些可选）与 ``dists`` （上面的图所画的完整分布）。不返回逐字段 "
+"``origin``；未知输入由 ``Fallback`` 置信度表达，而图的颜色是标签，不是置信水平。"
 
-#: ../../source/examples/refrigerator.rst:133 bd2e9af3db984efeb77ae0514749ee23
+#: ../../source/examples/refrigerator.rst:133 cc10e4aeccfd4c19bc83415ea210a6cf
 msgid "Thresholds and constraint roles"
 msgstr "阈值与约束角色"
 
-#: ../../source/examples/refrigerator.rst:139 be362d90e02b4c31b5952f731719b5a7
+#: ../../source/examples/refrigerator.rst:139 13aaee869b2b4e2e8703ba7ab17f2e06
 msgid "Threshold"
 msgstr "阈值"
 
-#: ../../source/examples/refrigerator.rst:140 5de8e1d259d64daead1c7a962c865c47
+#: ../../source/examples/refrigerator.rst:140 750412f67b9b4201925301db197a973e
 msgid "Role"
 msgstr "角色"
 
-#: ../../source/examples/refrigerator.rst:141 4cdc935277994cecbc5c669f6a08cc1b
+#: ../../source/examples/refrigerator.rst:141 ffc65e39d7924968be2c3ed06b35df35
 msgid "Note"
 msgstr "说明"
 
-#: ../../source/examples/refrigerator.rst:142 794701591060475cac62861bd103283d
+#: ../../source/examples/refrigerator.rst:142 6c6d234535cb4125af2468c97a62bb9a
 msgid "4 °C"
 msgstr "4 °C"
 
 #: ../../source/examples/refrigerator.rst:143
-#: ../../source/examples/refrigerator.rst:150 0b8662d8177945ba8f433175f77d269d
-#: 9d94eb20517340299e3f0f822d86bd39
+#: ../../source/examples/refrigerator.rst:150 647124d730024358a30485cb8b34ec3e
+#: a81de2e13b2e440689eafdd671052a17
 msgid "Safety"
 msgstr "安全"
 
-#: ../../source/examples/refrigerator.rst:144 ea7b986fe25041d88fcfbdea56eda09e
+#: ../../source/examples/refrigerator.rst:144 b07a36a6ebdf410ebe15439816b42dc8
 msgid "the cold-chain ceiling published by USDA/FDA; every step is at or below it"
 msgstr "USDA/FDA 公布的冷链上限；每一档都不高于它"
 
-#: ../../source/examples/refrigerator.rst:146 c00529f7e8234f0da005d07e7e65735f
+#: ../../source/examples/refrigerator.rst:146 d9eb04743b3e435d9a19e6643bb1e793
 msgid "2 / 3 / 4 °C"
 msgstr "2 / 3 / 4 °C"
 
-#: ../../source/examples/refrigerator.rst:147 9cde5eb7e22e4e2fbaf0c026fd48100f
+#: ../../source/examples/refrigerator.rst:147 c261ed87754440f3b1c633cf22c11f89
 msgid "Engineering"
 msgstr "工程"
 
-#: ../../source/examples/refrigerator.rst:148 7a5faf61ef414d93a28152c1ee35e557
+#: ../../source/examples/refrigerator.rst:148 d2f6c44369ff4763aa4c1a385f6b58c2
 msgid "example setpoints, not a calibration of any appliance"
 msgstr "示例设定值，不是对任何器具的标定"
 
-#: ../../source/examples/refrigerator.rst:149 e203ff807d224320b1e3e29cf0f02431
+#: ../../source/examples/refrigerator.rst:149 3ded04cdb63a43859b255bc76d19b2fe
 msgid "coldest step as the unknown fallback"
 msgstr "未知输入回退最冷档"
 
-#: ../../source/examples/refrigerator.rst:151 b5f6b981a80242679acb41e98d0492dd
+#: ../../source/examples/refrigerator.rst:151 222ed73bb61c45c2afeb375aec5591ab
 msgid "never learnable: a preference cannot warm the fallback"
 msgstr "永不学习：偏好无法把回退调暖"
 
-#: ../../source/examples/refrigerator.rst:154 bb5745556bbb4fdca3d693c130fa86a4
+#: ../../source/examples/refrigerator.rst:154 b82fa6d0e89549b9bf7acd96c3118f08
 msgid "Failure modes"
 msgstr "失效模式"
 
-#: ../../source/examples/refrigerator.rst:160 ee6a1caacb494a138f41b008c9d78080
+#: ../../source/examples/refrigerator.rst:160 05e562e607ac423282336cd6f2789cc7
 msgid "Mode"
 msgstr "情形"
 
-#: ../../source/examples/refrigerator.rst:161 ce0cc57ee2a14f6c8eb372b4b14c8d61
+#: ../../source/examples/refrigerator.rst:161 f231d7a3095b41e4935d5f1ac181ba8f
 msgid "What happens here"
 msgstr "本域的结果"
 
-#: ../../source/examples/refrigerator.rst:162 3b87a8c8fbec4b558c822b4305ac8d67
+#: ../../source/examples/refrigerator.rst:162 5bd91ed205794cccb65167e66aaf7e36
 msgid "Unknown input"
 msgstr "未知输入"
 
-#: ../../source/examples/refrigerator.rst:163 745c4acc009742d8b8011071dfe6a7b5
+#: ../../source/examples/refrigerator.rst:163 dcbe7314da47403999afcdd3868bf6d0
 msgid ""
 "either dimension at its last value returns the default ``CoolOut``: "
 "``coldest``, a 2 °C setpoint, ``Fallback`` (``refrigerator.hpp:83`` and "
 "the struct at ``:56``). Cases 15 to 19 are that answer."
 msgstr ""
-"任一维取到最后一个值即返回默认的 ``CoolOut``：``coldest``、2 °C 设定、``Fallback`` （"
-"``refrigerator.hpp:83`` 与 ``:56`` 处的结构体）。第 15 至 19 例都是这个答案。"
+"任一维取到最后一个值即返回默认的 ``CoolOut``：``coldest``、2 °C 设定、``Fallback`` "
+"（``refrigerator.hpp:83`` 与 ``:56`` 处的结构体）。第 15 至 19 例都是这个答案。"
 
-#: ../../source/examples/refrigerator.rst:166 79e6e2286b1e4e63a3ddd4670827ca1e
+#: ../../source/examples/refrigerator.rst:166 22417d67d6424c39b73881cd2bb22ab3
 msgid "Conflicting input"
 msgstr "冲突输入"
 
-#: ../../source/examples/refrigerator.rst:167 c8ebf67480224a3fad54d25be49bc65b
+#: ../../source/examples/refrigerator.rst:167 6bb9c361579e4d1eb17ee157cdc0bb9a
 msgid ""
 "produce must not freeze while a hot kitchen argues for colder. The "
 "``Produce`` branch steps one level colder and no further, so case ``2,0``"
@@ -321,11 +325,11 @@ msgstr ""
 "蔬果不能冻，而热厨房又主张更冷。``Produce`` 分支只往更冷走一档就停，所以 ``2,0`` 例是 ``cold``，永远不是 "
 "``coldest``：食物自身的限制压过了环境。"
 
-#: ../../source/examples/refrigerator.rst:171 8ae34d8e84124accb310027380596fb5
+#: ../../source/examples/refrigerator.rst:171 3519c398ca634c2daf9d5cbe124f763d
 msgid "Out-of-range input"
 msgstr "越界输入"
 
-#: ../../source/examples/refrigerator.rst:172 08682a8378cb46d4970ac1cd7b5b1e30
+#: ../../source/examples/refrigerator.rst:172 bd3dfa22bd7c479da03eafc29cc7c0e9
 msgid ""
 "``input_case(20)`` wraps to case 0 and answers ``coldest``; "
 "``xpert_rule_decide`` returns ``XPERT_ERR_RANGE``."
@@ -333,11 +337,11 @@ msgstr ""
 "``input_case(20)`` 绕回第 0 例，答 ``coldest``；``xpert_rule_decide`` 返回 "
 "``XPERT_ERR_RANGE``。"
 
-#: ../../source/examples/refrigerator.rst:176 440af9cbce074b8b9b9a0431ddd2ec49
+#: ../../source/examples/refrigerator.rst:176 ebca9c020c9f45ec9ef8026010235319
 msgid "Learning demonstration"
 msgstr "学习演示"
 
-#: ../../source/examples/refrigerator.rst:178 a84caa8e70914b64a21f2f691f06cdb1
+#: ../../source/examples/refrigerator.rst:178 454997c1d82e4e8e935c21cc47ec2526
 msgid ""
 "The rule pack does not learn. The Bayesian pack is a two-dimensional "
 "conditional model (food band x ambient band) with a uniform prior, so "
@@ -346,10 +350,10 @@ msgid ""
 "is uniform and no training data was used, so what learning shows is that "
 "the loop is wired, not that a preference is worth following."
 msgstr ""
-"规则包不学习。贝叶斯包是二维条件模型（食材档 × 环境温度档）配均匀先验，所以 ``adapt()`` 确实会移动上一次观测所选中那一格，而空 cell"
-" 回退保持冻结。这里没有任何标定：先验均匀、没有用训练数据，因此学习所展示的只是闭环已接通，而不是某个偏好值得被采纳。"
+"规则包不学习。贝叶斯包是二维条件模型（食材档 × 环境温度档）配均匀先验，所以 ``adapt()`` 确实会移动上一次观测所选中那一格，而空 "
+"cell 回退保持冻结。这里没有任何标定：先验均匀、没有用训练数据，因此学习所展示的只是闭环已接通，而不是某个偏好值得被采纳。"
 
-#: ../../source/examples/refrigerator.rst:185 fc5593c2737449bdb360ca250793669a
+#: ../../source/examples/refrigerator.rst:185 b3f7c2e12c4d489e8d6518963675e9a7
 msgid ""
 "``coldest``, ``cold`` and ``normal`` start at ``0.3333``. A feedback "
 "selecting ``coldest`` for raw meat in a hot kitchen lifts that cell to "
@@ -359,37 +363,113 @@ msgid ""
 "a changed decision are two different observations. With no observation "
 "the three are ``0.3333`` again."
 msgstr ""
-"``coldest``、``cold``、``normal`` 各自从 ``0.3333`` 起步。一条为热厨房里的生肉选择 ``coldest`` 的"
-"反馈把那一格抬到 ``0.5000``，另外两个留在 ``0.2500``。这里 argmax 本来就是 ``coldest``，所以学习表现为更尖的分"
-"布而不是另一个答案——这提醒我们，概率变了和决策变了是两个不同的观察。没有观测时三者又回到 ``0.3333``。"
+"``coldest``、``cold``、``normal`` 各自从 ``0.3333`` 起步。一条为热厨房里的生肉选择 "
+"``coldest`` 的反馈把那一格抬到 ``0.5000``，另外两个留在 ``0.2500``。这里 argmax 本来就是 "
+"``coldest``，所以学习表现为更尖的分布而不是另一个答案——这提醒我们，概率变了和决策变了是两个不同的观察。没有观测时三者又回到 "
+"``0.3333``。"
 
-#: ../../source/examples/refrigerator.rst:192 36fa864a2d324537b9405a27c67c24b9
+#: ../../source/examples/refrigerator.rst:192 fd11bd228cd84decb13d8a1df1de1762
 msgid "examples/refrigerator.expected — this page's numbers"
 msgstr "examples/refrigerator.expected —— 本页的数字"
 
-#: ../../source/examples/refrigerator.rst:197 3cad778d49fb4aa393c88963c40f378a
+#: ../../source/examples/refrigerator.rst:197 fa0a95d48eb54308ba1df33b05e07cba
+msgid "Behaviour comparison"
+msgstr ""
+
+#: ../../source/examples/refrigerator.rst:199 06fb4cde25ea4dfca9bfec779ea6f5d8
+msgid ""
+"Both engines were asked the same question: ``raw_meat`` and ``hot``. The "
+"rule engine reads that cell of the decision table and returns ``coldest``"
+" — case 0 of ``refrigerator.csv``. The Bayesian engine is handed the same"
+" two values as observations:"
+msgstr ""
+
+#: ../../source/examples/refrigerator.rst:208 85a365db3f5b433bb92c89da7fa14533
+msgid "Call"
+msgstr ""
+
+#: ../../source/examples/refrigerator.rst:209 d0cc22ed1f1042539104585637176d86
+msgid "Answer"
+msgstr ""
+
+#: ../../source/examples/refrigerator.rst:210 e1a542832bb84a8390134ae5d1bd0305
+msgid "What produced it"
+msgstr ""
+
+#: ../../source/examples/refrigerator.rst:211 f1ffae33652544c4ba1674e457af2b1b
+msgid "Rule engine, ``raw_meat``/``hot``"
+msgstr ""
+
+#: ../../source/examples/refrigerator.rst:212
+#: ../../source/examples/refrigerator.rst:215
+#: ../../source/examples/refrigerator.rst:218
+#: ../../source/examples/refrigerator.rst:221 17a4ac00a20947fe8aca3584259394e9
+#: 228027437ad546639e09d8ffc0d0c95f 86ccccca43fc43efaff587467908d969
+#: 9ab9663c744c42e185ca3c3376d0e063
+msgid "``coldest``"
+msgstr ""
+
+#: ../../source/examples/refrigerator.rst:213 9fbd807f165e45c9bea7265213854fec
+msgid "the raw-meat branch takes the coldest step before the ambient is read"
+msgstr ""
+
+#: ../../source/examples/refrigerator.rst:214 c024f450057846f08467fae2f1f9e938
+msgid "Bayesian, prior"
+msgstr ""
+
+#: ../../source/examples/refrigerator.rst:216 f9fc26e933b44657bef93525134a7db7
+msgid "uniform, so the argmax is index 0 and says nothing yet about this input"
+msgstr ""
+
+#: ../../source/examples/refrigerator.rst:217 1872ab5780e9493887f05aa41cfc4d2b
+msgid "Bayesian, after one feedback"
+msgstr ""
+
+#: ../../source/examples/refrigerator.rst:219 24089f74efd642aeb24a23eb63272dc6
+msgid "the feedback named ``coldest``, which is the rule engine's own answer"
+msgstr ""
+
+#: ../../source/examples/refrigerator.rst:220 1aaa9043d7764e76b6688b5e9835072c
+msgid "Bayesian, no observation"
+msgstr ""
+
+#: ../../source/examples/refrigerator.rst:222 cb9ec7a22fb7421dae5900a2c53d8caf
+msgid "the frozen fallback, unchanged by that feedback"
+msgstr ""
+
+#: ../../source/examples/refrigerator.rst:224 ebf8a6e5a9e44cc7995a5219ca99d41c
+msgid ""
+"All four lines agree, and that is the least informative thing on the "
+"page: the prior's argmax is index 0 by construction, and this domain's "
+"conservative answer happens to be index 0 too, so the agreement is a "
+"property of the label order. What the numbers do show is the shape of "
+"learning — ``0.3333`` becomes ``0.5000`` without changing a decision. A "
+"moved probability and a changed answer are two different observations."
+msgstr ""
+
+#: ../../source/examples/refrigerator.rst:232 f616df2285ea4c69b43e33c6639b0124
 msgid "Provenance and assumptions"
 msgstr "溯源与假设"
 
-#: ../../source/examples/refrigerator.rst:199 c8a5d0be24974eab9102a340c56763ce
+#: ../../source/examples/refrigerator.rst:234 ee60082e7a02428389253b783b00cf66
 msgid ""
 "The 4 °C ceiling is from a published government food-storage chart, "
 "linked in the manifest. The three setpoints are assumptions and are "
 "marked as such."
 msgstr "4 °C 上限来自公开的政府食品储存图表，链接见 manifest。三个设定值是假设，并已如此标注。"
 
-#: ../../source/examples/refrigerator.rst:203 cec8c0b43652409c817a20086f90a270
+#: ../../source/examples/refrigerator.rst:238 e10ccc3458e34c00b198a05fa81fdf1b
 msgid "Disclaimer and \"may not say\""
 msgstr "免责声明与「不可说」"
 
-#: ../../source/examples/refrigerator.rst:205 bfd7e99599894ba5915918818e13f92d
+#: ../../source/examples/refrigerator.rst:240 66cdbca879a2401092b0149868f2cba5
 msgid ""
 "This example does not establish food safety, shelf life, energy "
 "performance, or compliance with a safety standard. No certification, no "
 "food-safety claim, and no measured accuracy may be stated for it."
 msgstr ""
-"任一维取到最后一个值即返回默认的 ``CoolOut``：``coldest``、2 °C 设定、``Fallback`` （"
-"``refrigerator.hpp:83`` 与 ``:56`` 处的结构体）。第 15 至 19 例都是这个答案。"
+"任一维取到最后一个值即返回默认的 ``CoolOut``：``coldest``、2 °C 设定、``Fallback`` "
+"（``refrigerator.hpp:83`` 与 ``:56`` 处的结构体）。第 15 至 19 例都是这个答案。"
 
 #~ msgid ""
 #~ "Neither pack learns. The uniform prior"

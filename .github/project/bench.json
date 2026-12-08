@@ -57,7 +57,7 @@
       ]
     },
     {
-      "file": "docs/sphinx/source/framework/mcu-soc.rst",
+      "file": "docs/sphinx/source/evidence/mcu-soc.rst",
       "must_contain": [
         "exit status is non-zero if any case failed",
         "withholds"

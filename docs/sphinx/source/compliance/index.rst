@@ -40,7 +40,7 @@ Four readers, four pages
        can close
    * - A domain integrator deciding reuse
      - :doc:`packs`
-     - the per-domain fidelity (F1/F2) and the manifest claims that must hold
+     - how far each delivered domain has been verified, and the manifest claims that must hold
    * - A customer's licence reviewer
      - :doc:`third-party`
      - every dependency with its licence and purpose

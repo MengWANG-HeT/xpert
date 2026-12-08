@@ -83,6 +83,10 @@
       "csv_sha256": "e63db2186284e0ec7578b252d9d175f500c31e34c8017c977adb21fef6417e5a",
       "png_sha256": "827f3162b016d99f07e9259776a0e3b30025b366911ad3c76a09bfd9107420b7"
     },
+    "washing_machine": {
+      "csv_sha256": "1c1d872ecb6a6fc49da0ac20e3b4b44d09c244ed5e7079bd1afb63ce1d10543d",
+      "png_sha256": "e9f5e76555583a0fa6f14541e9a0970a14e8f1d653623369a1ec83cb3e79ea2a"
+    },
     "water_heater": {
       "csv_sha256": "97b3cfa22c751c17b2a6312e328fcf7d9bb8c27ba63718552aa39a500e5b5ddf",
       "png_sha256": "da30e278735acd93328d3e5be4e74ccbe2754aba9fd72c0c989f95af50d10311"

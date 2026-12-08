@@ -1,5 +1,5 @@
 What the zero-heap design costs
-========================
+===============================
 This page answers what "zero heap, bounded heap" commits a caller to: which
 engine holds how much, which call spends memory, and which of those costs has
 ever been measured. It does not answer whether the library fits your part; that

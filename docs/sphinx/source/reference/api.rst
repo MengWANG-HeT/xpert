@@ -5,7 +5,7 @@ The frozen C surface callers outside C++ link against, and the Python module tha
 binds it. Two headers, one stable ABI, and a Python module built on top of it.
 
 Three surfaces, one set of engines
----------------------------------
+----------------------------------
 
 xpert exposes the same two engines through three surfaces. None of them is a
 reimplementation: each one hands its work to the layer below it.

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 16:30+0800\n"
+"POT-Creation-Date: 2026-12-08 20:23+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -18,103 +18,103 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/examples/maintenance.rst:2 fa9c8556ab6c485092a716cad25f9b71
-msgid "Maintenance decision: an F2 example"
+#: ../../source/examples/maintenance.rst:2 5e93810dac19446fb05fa7f525bea44c
+#, fuzzy
+msgid "Maintenance decision"
 msgstr "维护决策：一个 F2 示例"
 
-#: ../../source/examples/maintenance.rst:-1 42ada0d71ee14678af0948a7f531e8bd
+#: ../../source/examples/maintenance.rst:-1 8f8184cce3b04da49d38fa95e3bc79d2
 msgid "Fidelity"
 msgstr "保真度"
 
-#: ../../source/examples/maintenance.rst:7 0105edc9488f4d3fbbad715a251325af
+#: ../../source/examples/maintenance.rst:7 7abc7475c0e643ecaebb1636fd11840a
 msgid ""
 "Condition-based maintenance exists because two identical readings can "
 "demand different responses: the reading says how sick the machine is, and"
 " the machine's role says what being sick costs."
 msgstr "基于状态的维护之所以存在，是因为两个同样的读数可以要求不同的响应：读数说的是机器病得多重，而机器的角色说的是病成这样要付出什么代价。"
 
-#: ../../source/examples/maintenance.rst:11 1552e577980d44b491a27301dc5ff5c7
+#: ../../source/examples/maintenance.rst:11 69b010a88c8a45ba99651ecfbfadf667
 msgid ""
 "The reader brings a monitoring result and the consequence of that machine"
 " stopping. The decision is one of three actions: immediate, scheduled, or"
 " monitor."
 msgstr "读者带来监测结果，以及这台机器停机的后果。决策是三种动作之一：立即、排期或监视。"
 
-#: ../../source/examples/maintenance.rst:15 cd4ac33ae98f43c49e8d7e76ae721ca0
+#: ../../source/examples/maintenance.rst:15 02476d6f11c24ae2a5903a0afb1279e7
+#, fuzzy
 msgid ""
 "This page is the washing-machine loop with a different vocabulary and a "
-"different conservative answer. Where the other eight domains fall back to"
-" the gentlest action, this one falls back to the most expensive one, "
-"because an unread machine is an unknown risk rather than a small one."
-msgstr ""
-"本页就是洗衣机那条闭环，换了一套词表，也换了一个保守答案。另外八个域都回退到最温和的动作，本域回退到最贵的那个，因为一台读不懂的机器是未知风险，而不是小"
-"风险。"
+"different conservative answer: not the gentlest action but the most "
+"expensive one, because an unread machine is an unknown risk rather than a"
+" small one."
+msgstr "本页就是洗衣机那条闭环，换了一套词表，也换了一个保守答案。另外八个域都回退到最温和的动作，本域回退到最贵的那个，因为一台读不懂的机器是未知风险，而不是小风险。"
 
-#: ../../source/examples/maintenance.rst:21 ed155f69b9c7419b95ec25abf0c0f9f4
+#: ../../source/examples/maintenance.rst:20 9faebf33ea9846ac8e623c2f0e6a5ab6
 msgid "Dual-engine coexistence"
 msgstr "双引擎共存"
 
-#: ../../source/examples/maintenance.rst:25 ee4ccb6308f44f5c860c68b6f9ca4bda
+#: ../../source/examples/maintenance.rst:24 277c4504ef514610b9af87a0e0b4b13b
 msgid ""
 "This example is **uncalibrated**. It shows how a condition-based "
 "maintenance decision is wired into both engines; it does not establish "
 "equipment reliability, availability, or compliance with any inspection "
 "regime."
 msgstr ""
-"本示例属于 :strong:`未标定` 结构。它演示基于状态的维护决策如何同时接入两个引擎；它不为任何设备确立可靠性、可用性，也不确立对任何巡检制度的符"
-"合性。"
+"本示例属于 :strong:`未标定` "
+"结构。它演示基于状态的维护决策如何同时接入两个引擎；它不为任何设备确立可靠性、可用性，也不确立对任何巡检制度的符合性。"
 
-#: ../../source/examples/maintenance.rst:30 0e80c960595d43dfa69817cb2812ed82
+#: ../../source/examples/maintenance.rst:29 87ac57eb59554cf9bce0285f280f2b35
 msgid "Input vocabulary"
 msgstr "输入词表"
 
-#: ../../source/examples/maintenance.rst:36 9ee4d999e6ad4e9794da1e7d07a93b90
+#: ../../source/examples/maintenance.rst:35 c8151b529d7e4a2280da70d36122ca5e
 msgid "Dimension"
 msgstr "维度"
 
-#: ../../source/examples/maintenance.rst:37 ff106e55cd5144adaf6b41fd9356a966
+#: ../../source/examples/maintenance.rst:36 ba2cc6a8596e44a5af5da5b7663a0074
 msgid "Values"
 msgstr "取值"
 
-#: ../../source/examples/maintenance.rst:38 8900628d30624a608b7ca82ed9091f64
+#: ../../source/examples/maintenance.rst:37 91f46f0dde16474bac7badb59bfa1f5f
 msgid "Unknown means"
 msgstr "Unknown 的含义"
 
-#: ../../source/examples/maintenance.rst:39 569c7aaabea8462db16a4222562daf78
+#: ../../source/examples/maintenance.rst:38 8f0f30c4b29443f2baf1becb9f8c1503
 msgid "Condition"
 msgstr "设备状态"
 
-#: ../../source/examples/maintenance.rst:40 da06ed988b504324ac4ca0845f946ce4
+#: ../../source/examples/maintenance.rst:39 f59561024e0e456597e799f843f3b04c
 msgid "critical, degraded, nominal"
 msgstr "危急、退化、正常"
 
-#: ../../source/examples/maintenance.rst:41 2530a6acb7764482b28f706318a2a031
+#: ../../source/examples/maintenance.rst:40 9ead1ab668084296bbbaa9352d03ac93
 msgid "no condition monitoring result was available"
 msgstr "没有可用的状态监测结果"
 
-#: ../../source/examples/maintenance.rst:42 726b533638c346a99268b0c10ce0c1a8
+#: ../../source/examples/maintenance.rst:41 403bafb91a324b3aa74cce4e803581bf
 msgid "Criticality"
 msgstr "设备关键度"
 
-#: ../../source/examples/maintenance.rst:43 40d4b9329c8648608082b567f78bae51
+#: ../../source/examples/maintenance.rst:42 5f3e06d20c3a455b9b8f2b29e321bd2c
 msgid "line_stopping, supporting, non_essential"
 msgstr "``line_stopping``、``supporting``、``non_essential``"
 
-#: ../../source/examples/maintenance.rst:44 8bc4eee3271540638bfac4f1a545dd57
+#: ../../source/examples/maintenance.rst:43 138f293b8e1a45989cb118f33df96c45
 msgid "the consequence of this machine failing was not classified"
 msgstr "没有判定这台机器失效的后果等级"
 
-#: ../../source/examples/maintenance.rst:46 c641bb8ed46a492d89524190868bd0dc
+#: ../../source/examples/maintenance.rst:45 1fa12fac390d484c844be0178844c8bd
 msgid ""
 "Criticality is a property of the machine, not of the reading: the same "
 "reading on two identical fans can call for different action, which is the"
 " point of the domain. The Bayesian pack declares one categorical target, "
 "``action``, over the three actions the rule engine can return."
 msgstr ""
-"关键度是机器的属性，不是读数的属性：同样读数落在两台同型号风机上可以要求不同动作，这正是本域要说明的事。贝叶斯包声明一个有类别目标 ``action``"
-"，覆盖规则引擎可能返回的三种动作。"
+"关键度是机器的属性，不是读数的属性：同样读数落在两台同型号风机上可以要求不同动作，这正是本域要说明的事。贝叶斯包声明一个有类别目标 "
+"``action``，覆盖规则引擎可能返回的三种动作。"
 
-#: ../../source/examples/maintenance.rst:51 c2854cf4b5a7456ebc12d582866b226d
+#: ../../source/examples/maintenance.rst:50 98ef421956e94bed8f1906f57a6ba049
 msgid ""
 "Two dimensions, four conditions by four criticalities. The header a "
 "reader would open is ``include/xpert/examples/maintenance.hpp``; the "
@@ -123,25 +123,26 @@ msgid ""
 "identifiers, not prose, because the same strings become the figure's axis"
 " labels."
 msgstr ""
-"两个维度：4 种状态 × 4 个关键度。读者会打开的头文件是 ``include/xpert/examples/maintenance.hpp``，下表"
-"的 ``Values`` 列逐字取自 ``Condition`` 与 ``Criticality`` 的枚举值——``line_stopping`` 与"
-" ``non_essential`` 是标识符而不是散文，因为同一批字符串会变成图的坐标轴刻度。"
+"两个维度：4 种状态 × 4 个关键度。读者会打开的头文件是 "
+"``include/xpert/examples/maintenance.hpp``，下表的 ``Values`` 列逐字取自 "
+"``Condition`` 与 ``Criticality`` 的枚举值——``line_stopping`` 与 "
+"``non_essential`` 是标识符而不是散文，因为同一批字符串会变成图的坐标轴刻度。"
 
-#: ../../source/examples/maintenance.rst:58 72085f14e6ad4043b231d646f416c326
+#: ../../source/examples/maintenance.rst:57 c49499982e6640ff9a439acc993486f1
 msgid "Derived facts and conditions"
 msgstr "派生事实与条件"
 
-#: ../../source/examples/maintenance.rst:60 f8a96490f6af475a88d16339fbc1fd4a
+#: ../../source/examples/maintenance.rst:59 84abb105634d48ff879e70ea8d641b33
 msgid ""
 "No derived facts. The action is a function of condition and criticality, "
 "so it is the only thing the decision produces."
 msgstr "没有派生事实。动作是状态与关键度的函数，所以决策真正产出的只有动作。"
 
-#: ../../source/examples/maintenance.rst:64 a7b9061af0dc456582dbb42db909388f
+#: ../../source/examples/maintenance.rst:63 6f6914836a2a43bdb70ddbac3ce33c3c
 msgid "Decision cascade (rule engine)"
 msgstr "决策级联（规则引擎）"
 
-#: ../../source/examples/maintenance.rst:66 a38e8f8962374e71a349b3c27b66e386
+#: ../../source/examples/maintenance.rst:65 cba7068a3ade4954b2c9c6f872325ee3
 msgid ""
 "Four condition values by four criticality values is 16 cases, and the "
 "conformance suite asserts the declared product equals the declared case "
@@ -150,49 +151,47 @@ msgid ""
 "where the work is scheduled instead. A degraded machine is scheduled "
 "unless it is non-essential, where monitoring continues."
 msgstr ""
-"四种状态 × 四种关键度是 16 个用例，一致性套件会断言声明的乘积等于声明的用例数。正常的机器无论支撑什么，都只做监测。危急的机器若非非必要设备就立即"
-"派人，非必要设备则排期。退化的机器若非非必要设备就排期，非必要设备则继续监测。"
+"四种状态 × 四种关键度是 16 "
+"个用例，一致性套件会断言声明的乘积等于声明的用例数。正常的机器无论支撑什么，都只做监测。危急的机器若非非必要设备就立即派人，非必要设备则排期。退化的机器若非非必要设备就排期，非必要设备则继续监测。"
 
-#: ../../source/examples/maintenance.rst:72 8019de065b62406487f53ef8f98dfc05
+#: ../../source/examples/maintenance.rst:71 b12f96003eaf4ec18dcf6deae2afcb25
 msgid ""
 "The sweep test asserts the property the citation makes: for a fixed "
 "condition, a line-stopping machine never gets a weaker action than a non-"
 "essential one. That is the reliability-centred idea that maintenance is "
 "chosen by the consequence of failure, not by the reading alone."
-msgstr ""
-"扫描测试断言了所引来源的主张：在固定状态下，停线设备的动作永远不会弱于非必要设备。这就是可靠性中心维护的核心想法——维护方式由失效后果决定，而不是只看读"
-"数。"
+msgstr "扫描测试断言了所引来源的主张：在固定状态下，停线设备的动作永远不会弱于非必要设备。这就是可靠性中心维护的核心想法——维护方式由失效后果决定，而不是只看读数。"
 
-#: ../../source/examples/maintenance.rst:77 298df6e01dd64aa39c4fbcf3143d40ba
+#: ../../source/examples/maintenance.rst:76 32bfddaecc86417f94e7aafd50c80e94
 msgid ""
 "Either unknown value returns ``immediate``. The conservative choice is to"
 " send someone now: an unnecessary visit can be absorbed, while a machine "
 "that should have stopped and did not cannot."
 msgstr "任一维为 Unknown 都返回立即介入档 ``immediate`` 。保守选择是现在就派人：多跑一趟可以吸收，而该停没停的机器不能。"
 
-#: ../../source/examples/maintenance.rst:81 330e7ab894114d8ebeded206d02a745a
+#: ../../source/examples/maintenance.rst:80 450bd34b9b5945ca91a92f55c87ea5d7
 msgid ""
 "Sixteen cases. The program walks ``input_case()`` from 0 to 15, counts "
 "the actions and names cases 0 and 15; the enumeration writes "
 "``maintenance.csv``. Dimension 0 varies fastest, so case ``i`` is column "
 "``i % 4`` and row ``i / 4``."
 msgstr ""
-"16 个用例小到可以全部打印。下面的程序从 0 到 15 走一遍 ``input_case()``，统计返回的动作并点名两个用例；同一遍枚举写出了 "
-"``maintenance.csv``，也正是图所绘制的内容。第 0 维变化最快，所以第 ``i`` 例在第 ``i % 4`` 列、第 "
-"``i / 4`` 行——这也是 ``xpert_rule_decide`` 采用的约定，正是 CSV 可以只写 ``d0`` 与 ``d1`` 而不写"
-"用例号的原因。"
+"16 个用例小到可以全部打印。下面的程序从 0 到 15 走一遍 ``input_case()``，统计返回的动作并点名两个用例；同一遍枚举写出了"
+" ``maintenance.csv``，也正是图所绘制的内容。第 0 维变化最快，所以第 ``i`` 例在第 ``i % 4`` 列、第 ``i"
+" / 4`` 行——这也是 ``xpert_rule_decide`` 采用的约定，正是 CSV 可以只写 ``d0`` 与 ``d1`` "
+"而不写用例号的原因。"
 
-#: ../../source/examples/maintenance.rst:86 5455fd69aea947d9923f6325e0b63046
+#: ../../source/examples/maintenance.rst:85 9554f4fb65024028a031967e73062647
 msgid "examples/maintenance.cxx — the decision table"
 msgstr "examples/maintenance.cxx —— 决策表"
 
-#: ../../source/examples/maintenance.rst:99 843d9bdf7b494ffb977a022b0e6962e4
+#: ../../source/examples/maintenance.rst:98 822ec5f500d44ac89437601ce525399c
 msgid ""
 "the sixteen maintenance cases, coloured by the action the rule engine "
 "returns"
 msgstr "16 个维护用例，按规则引擎返回的动作着色"
 
-#: ../../source/examples/maintenance.rst:99 05cb88a676224c51a9dab5eb70e1b85e
+#: ../../source/examples/maintenance.rst:98 7275f5082a5648f4963c06f4cd3ea6a7
 msgid ""
 "Every cell is one call to ``evaluate()``. Nine of the sixteen return "
 "``immediate``: the seven cells where one of the two fields is "
@@ -201,19 +200,19 @@ msgid ""
 " colour is an action, and two ``immediate`` cells are the same "
 "instruction for different reasons."
 msgstr ""
-"每一格都是一次 ``evaluate()`` 调用。16 例中有 9 例返回 ``immediate``：两个字段之一为 ``unknown`` 的七格"
-"，加上关键机器处于停机或支撑地位的两种。**它不显示成本、停机时长或置信度**；颜色是一个动作，两个 ``immediate`` 格是出于不同原因的同一"
-"条指令。"
+"每一格都是一次 ``evaluate()`` 调用。16 例中有 9 例返回 ``immediate``：两个字段之一为 ``unknown`` "
+"的七格，加上关键机器处于停机或支撑地位的两种。**它不显示成本、停机时长或置信度**；颜色是一个动作，两个 ``immediate`` "
+"格是出于不同原因的同一条指令。"
 
-#: ../../source/examples/maintenance.rst:106 1be77d4d823644bd8c361957653b1606
+#: ../../source/examples/maintenance.rst:105 b862b380d237450cbb307d85c6d009cb
 msgid "examples/maintenance.csv — the sixteen rows behind the figure"
 msgstr "examples/maintenance.csv —— 图背后的 16 行"
 
-#: ../../source/examples/maintenance.rst:111 a659330722a646e8b12cd704ebcac7c4
+#: ../../source/examples/maintenance.rst:110 bde6760fb1764b3ebde6b996814afc32
 msgid "Inference topology (Bayesian engine)"
 msgstr "推理拓扑（贝叶斯引擎）"
 
-#: ../../source/examples/maintenance.rst:113 fff2b7249e5047e58c43bb6e8a3813d2
+#: ../../source/examples/maintenance.rst:112 306a9a58292a417bb055d75ba7311518
 msgid ""
 "``MaintenanceBayesPack`` declares two conditioning dimensions — condition"
 " and criticality — and one categorical target, so the model holds sixteen"
@@ -224,29 +223,30 @@ msgid ""
 "the conservative value rather than whichever value happened to be written"
 " down first."
 msgstr ""
-"``MaintenanceBayesPack`` 声明两个条件维度——状态与关键度——和一个分类目标，所以模型有 16 个 cell 而不是一个。先验均"
-"匀，因为没有用过数据：每个 cell 都从 ``1.0`` 起算，``argmax`` 因此返回下标 0。schema 把 ``immediate`` "
-"列在首位，并在同一顺序旁声明 ``support.conservative_index: 0``，于是回退取的是保守值，而不是碰巧先写下的那个值。"
+"``MaintenanceBayesPack`` 声明两个条件维度——状态与关键度——和一个分类目标，所以模型有 16 个 cell "
+"而不是一个。先验均匀，因为没有用过数据：每个 cell 都从 ``1.0`` 起算，``argmax`` 因此返回下标 0。schema 把 "
+"``immediate`` 列在首位，并在同一顺序旁声明 ``support.conservative_index: "
+"0``，于是回退取的是保守值，而不是碰巧先写下的那个值。"
 
-#: ../../source/examples/maintenance.rst:121 556b670a8e394491ba9b8650e36515b3
+#: ../../source/examples/maintenance.rst:120 f2826d8779084912b6eef226a3502e43
 msgid "The bars below are that distribution, not an illustration of one:"
 msgstr "下面的柱状图就是那个分布，不是对某个分布的示意图："
 
-#: ../../source/examples/maintenance.rst:125 01f4158f8e4f4541a03b800350db6da0
+#: ../../source/examples/maintenance.rst:124 7a5ee12d76044c9f9c5fa6d26cbfb4d3
 msgid ""
 "``make_uniform_model()`` returns that model in memory, so the transcript "
 "below runs against the pack itself rather than against a file."
 msgstr "``make_uniform_model()`` 在内存里返回那个模型，下面的记录直接跑在包上，而不是跑在一个文件上。"
 
-#: ../../source/examples/maintenance.rst:128 d5c6dced722d47419a7cfa24e87997e4
+#: ../../source/examples/maintenance.rst:127 c3e05b2c237e480eae52b21761ce35df
 msgid "examples/maintenance.cxx — the inference loop"
 msgstr "examples/maintenance.cxx —— 推理闭环"
 
-#: ../../source/examples/maintenance.rst:137 1fe577493ccf487a9b72846e15e2aa2d
+#: ../../source/examples/maintenance.rst:136 4258d79a32564c559a08e6eaeca033f7
 msgid "Output vocabulary"
 msgstr "输出词表"
 
-#: ../../source/examples/maintenance.rst:139 a07b5f812798474490ce5322ffb4cb77
+#: ../../source/examples/maintenance.rst:138 8dc5ea5d579544cc8ff6b9921abf0b25
 msgid ""
 "The rule engine returns an action and a certainty. The Bayesian engine "
 "returns the action as JSON, with ``values`` for the argmax and ``dists`` "
@@ -254,94 +254,94 @@ msgid ""
 "unknown input is reported as ``Fallback`` certainty, and in this domain "
 "that label accompanies the expensive answer rather than a cautious one."
 msgstr ""
-"规则引擎返回动作，以及置信度。贝叶斯引擎把同一目标以 JSON 分三部分返回：``values`` （每个属性的 argmax）、``options``"
-" （还有哪些可选）与 ``dists`` （上面的图所画的完整分布）。不返回逐字段 ``origin``；未知输入由 ``Fallback`` 置信度表"
-"达，而图的颜色是标签，不是置信水平。"
+"规则引擎返回动作，以及置信度。贝叶斯引擎把同一目标以 JSON 分三部分返回：``values`` （每个属性的 "
+"argmax）、``options`` （还有哪些可选）与 ``dists`` （上面的图所画的完整分布）。不返回逐字段 "
+"``origin``；未知输入由 ``Fallback`` 置信度表达，而图的颜色是标签，不是置信水平。"
 
-#: ../../source/examples/maintenance.rst:146 14f8d5f50a3d41348b1b73d0cf41d3ee
+#: ../../source/examples/maintenance.rst:145 e392930829cd49cabc5e01a366f563a8
 msgid "Thresholds and constraint roles"
 msgstr "阈值与约束角色"
 
-#: ../../source/examples/maintenance.rst:152 14f3f84bd9ee47bfbd773ff9dca6063c
+#: ../../source/examples/maintenance.rst:151 e2e52ce769ea4e9d95f05c13d4779027
 msgid "Threshold"
 msgstr "阈值"
 
-#: ../../source/examples/maintenance.rst:153 1b084837cff348158af5eee76759c447
+#: ../../source/examples/maintenance.rst:152 ac44e2b528ee465a9458772ad7a5e9ea
 msgid "Role"
 msgstr "角色"
 
-#: ../../source/examples/maintenance.rst:154 8599110af7a94191b87acf3e8c839e1b
+#: ../../source/examples/maintenance.rst:153 9f246d57723f4467bbaf49e99fcdf855
 msgid "Note"
 msgstr "说明"
 
-#: ../../source/examples/maintenance.rst:155 dee27952a41143a3b78de7c1489083a2
+#: ../../source/examples/maintenance.rst:154 1608357e471e442ab7cf18c43e0a2ebf
 msgid "a critical reading on a line-stopping machine"
 msgstr "停线设备出现危急读数"
 
-#: ../../source/examples/maintenance.rst:156
-#: ../../source/examples/maintenance.rst:164 bd16e122443d4ce5853a60cb19077612
-#: e631baa4ae114e30954bbe3b51d58b5b
+#: ../../source/examples/maintenance.rst:155
+#: ../../source/examples/maintenance.rst:163 48a1a1ff76b3495ebc79e5ed94d88646
+#: c8515d9c43c74e9a9b36e4fec6c49b43
 msgid "Safety"
 msgstr "安全"
 
-#: ../../source/examples/maintenance.rst:157 e0a07d9703724eb9a378a75378a47050
+#: ../../source/examples/maintenance.rst:156 f69464a720ec48c4bdeffd97ba2d5e58
 msgid ""
 "never learnable: no preference may keep a failing essential machine "
 "running"
 msgstr "永不可学习：不允许偏好让一台正在失效的关键设备继续运行"
 
-#: ../../source/examples/maintenance.rst:159 93664934591842cf99ac2bc1acfd948e
+#: ../../source/examples/maintenance.rst:158 c38af77c7cf14a6e9db23856c1354877
 msgid "three condition bands"
 msgstr "三档设备状态"
 
-#: ../../source/examples/maintenance.rst:160 3e9b7d0d27b94ae8bcaee08669779fd3
+#: ../../source/examples/maintenance.rst:159 71460c5331f84d6dae4f750dc901aa1e
 msgid "Engineering"
 msgstr "工程"
 
-#: ../../source/examples/maintenance.rst:161 032e5e7261474d0aaf9e9d5370eb4ac8
+#: ../../source/examples/maintenance.rst:160 f541e081fe3b41cd8345006090c2f6a7
 msgid "example bands, not a vibration or thermography threshold from any standard"
 msgstr "示例分级，不是任何标准里的振动或热像阈值"
 
-#: ../../source/examples/maintenance.rst:163 fa32474538494a3faaa0616732648571
+#: ../../source/examples/maintenance.rst:162 410d56b7214c49a3956647a89d9f9c3a
 msgid "unknown input returns immediate"
 msgstr "未知输入回退立即介入"
 
-#: ../../source/examples/maintenance.rst:165 66dad70de49a401fbfb5d94aae145387
+#: ../../source/examples/maintenance.rst:164 787253f9008f4eeb9f4d587e04204d4c
 msgid ""
 "never learnable: a preference cannot turn a missing reading into \"carry "
 "on\""
 msgstr "永不可学习：偏好不能把缺失的读数变成「照常运行」"
 
-#: ../../source/examples/maintenance.rst:169 e00c0de90ad24fd38955d91acc70cf4d
+#: ../../source/examples/maintenance.rst:168 fe18bb6538724263ac280650d6478441
 msgid "Failure modes"
 msgstr "失效模式"
 
-#: ../../source/examples/maintenance.rst:175 99ef984565894dbbb346bcee38c93367
+#: ../../source/examples/maintenance.rst:174 ea09bb40e1264a66b069cac477c23c65
 msgid "Mode"
 msgstr "情形"
 
-#: ../../source/examples/maintenance.rst:176 e553e1d7715f4b1db8567b2846493145
+#: ../../source/examples/maintenance.rst:175 baf2c38360c949a88f95e4614e6d6afb
 msgid "What happens here"
 msgstr "本域的结果"
 
-#: ../../source/examples/maintenance.rst:177 5b4e5e7f1afc4419a289d6d1cd754278
+#: ../../source/examples/maintenance.rst:176 503aa8f83362414b8603376dddaf670a
 msgid "Unknown input"
 msgstr "未知输入"
 
-#: ../../source/examples/maintenance.rst:178 918e6a76f8fd4d06b75314dde9e265f2
+#: ../../source/examples/maintenance.rst:177 742ff9062959495e98a28ca66fc8129f
 msgid ""
 "either dimension at its last value returns the default "
 "``MaintenanceOut``: ``immediate``, ``Fallback`` (``maintenance.hpp:84``)."
 " Cases 3, 7 and 11 to 15 are that answer."
 msgstr ""
-"任一维取到最后一个值即返回默认的 ``MaintenanceOut``：``immediate``、``Fallback`` （"
-"``maintenance.hpp:84``）。第 3、7 与 11 至 15 例都是这个答案。"
+"任一维取到最后一个值即返回默认的 ``MaintenanceOut``：``immediate``、``Fallback`` "
+"（``maintenance.hpp:84``）。第 3、7 与 11 至 15 例都是这个答案。"
 
-#: ../../source/examples/maintenance.rst:181 c9e70497140f450aacbad3ca4b9cdcb9
+#: ../../source/examples/maintenance.rst:180 4c0d22cff6544540a47f14071ac443e6
 msgid "Conflicting input"
 msgstr "冲突输入"
 
-#: ../../source/examples/maintenance.rst:182 8d288ddb98dc43f493ec89e90af02d63
+#: ../../source/examples/maintenance.rst:181 d01072d8daef444c8eec47b45aca6c8e
 msgid ""
 "a nominal machine whose failure would stop a line. The "
 "``Condition::Nominal`` return happens before criticality is read at all, "
@@ -352,11 +352,11 @@ msgstr ""
 "一台状态良好、但失效会停线的机器。``Condition::Nominal`` 的返回发生在读关键度之前，所以 ``2,0`` 例是 "
 "``monitor``：读数压过了后果，而这个顺序是本页最可能让读者意外的一处。"
 
-#: ../../source/examples/maintenance.rst:187 6d376ef54d9545348b1ce55c6918ef0e
+#: ../../source/examples/maintenance.rst:186 1fe11ac00c74414ca90cf81d79805a56
 msgid "Out-of-range input"
 msgstr "越界输入"
 
-#: ../../source/examples/maintenance.rst:188 d7828542dde64f508b17ff5e040420c7
+#: ../../source/examples/maintenance.rst:187 5851b94554084500972e1f73f5ae6054
 msgid ""
 "``input_case(16)`` wraps to case 0 and answers ``immediate``; "
 "``xpert_rule_decide`` refuses the index with ``XPERT_ERR_RANGE``."
@@ -364,11 +364,11 @@ msgstr ""
 "``input_case(16)`` 绕回第 0 例，答 ``immediate``；``xpert_rule_decide`` 以 "
 "``XPERT_ERR_RANGE`` 拒绝该下标。"
 
-#: ../../source/examples/maintenance.rst:192 0687e67e55f4498bb9f252a6750a3c09
+#: ../../source/examples/maintenance.rst:191 a47591d723d24d0caf62aaa0f9f16218
 msgid "Learning demonstration"
 msgstr "学习演示"
 
-#: ../../source/examples/maintenance.rst:194 e75f159887e44118bb4a2c7f8283dc78
+#: ../../source/examples/maintenance.rst:193 ef3652f247444d9a8979c7639df8f8f1
 msgid ""
 "The rule pack does not learn. The Bayesian pack is a two-dimensional "
 "conditional model (condition band x criticality) with a uniform prior, so"
@@ -378,11 +378,11 @@ msgid ""
 "running\" from past deferrals would learn exactly the wrong thing, so the"
 " fallback is the one part that is not allowed to move."
 msgstr ""
-"规则包不学习。贝叶斯包是二维条件模型（状态档 × 关键度）配均匀先验，所以 ``adapt()`` 确实会移动上一次观测所选中那一格，而空 cell 回"
-"退保持冻结。这条切分在本域比别处更要紧：一个让 :strong:`回退` 从历次延后里学到「我们通常继续跑」的部署，学到的正好是错的那件事，所以回退正是"
-"唯一不许动的那部分。"
+"规则包不学习。贝叶斯包是二维条件模型（状态档 × 关键度）配均匀先验，所以 ``adapt()`` 确实会移动上一次观测所选中那一格，而空 "
+"cell 回退保持冻结。这条切分在本域比别处更要紧：一个让 :strong:`回退` "
+"从历次延后里学到「我们通常继续跑」的部署，学到的正好是错的那件事，所以回退正是唯一不许动的那部分。"
 
-#: ../../source/examples/maintenance.rst:202 53fcc61825d24b62971e1a42c3a078f9
+#: ../../source/examples/maintenance.rst:201 a349c57517984f68b7b55fbe5884b88f
 msgid ""
 "``immediate``, ``scheduled`` and ``monitor`` start at ``0.3333``. A "
 "feedback selecting ``scheduled`` for a degraded machine that only "
@@ -393,18 +393,96 @@ msgid ""
 "may downgrade a machine nobody has inspected."
 msgstr ""
 "``immediate``、``scheduled``、``monitor`` 各自从 ``0.3333`` 起步。一条为支撑地位的劣化机器选择 "
-"``scheduled`` 的反馈把那一格抬到 ``0.5000``，另外两个留在 ``0.2500``。没有观测时三者又回到 ``0.3333``，a"
-"rgmax 是 ``immediate``。学来的偏好到不了读不懂的用例，这正是维护策略需要的：任何人的习惯都不得给一台没人检查过的机器降级。"
+"``scheduled`` 的反馈把那一格抬到 ``0.5000``，另外两个留在 ``0.2500``。没有观测时三者又回到 "
+"``0.3333``，argmax 是 "
+"``immediate``。学来的偏好到不了读不懂的用例，这正是维护策略需要的：任何人的习惯都不得给一台没人检查过的机器降级。"
 
-#: ../../source/examples/maintenance.rst:210 2934e0a59171465cb6553ad19eb87b5f
+#: ../../source/examples/maintenance.rst:209 95104080fc044f0faa03bc98c9f165ac
 msgid "examples/maintenance.expected — this page's numbers"
 msgstr "examples/maintenance.expected —— 本页的数字"
 
-#: ../../source/examples/maintenance.rst:215 33ee937ad6d441fe873cef5819715f03
+#: ../../source/examples/maintenance.rst:214 14de7dec961e4620adb63bb793320a91
+msgid "Behaviour comparison"
+msgstr ""
+
+#: ../../source/examples/maintenance.rst:216 ec622d578d0e4f2b960431e749d76706
+msgid ""
+"Both engines were asked the same question: ``degraded`` and "
+"``supporting``. The rule engine reads that cell of the decision table and"
+" returns ``scheduled`` — case 5 of ``maintenance.csv``. The Bayesian "
+"engine is handed the same two values as observations:"
+msgstr ""
+
+#: ../../source/examples/maintenance.rst:225 5218ea76ef014e96a68041479cdd8458
+msgid "Call"
+msgstr ""
+
+#: ../../source/examples/maintenance.rst:226 ecaf1992f6ef4fb4ac2be3b802ce699e
+msgid "Answer"
+msgstr ""
+
+#: ../../source/examples/maintenance.rst:227 07f4842ddc4349a3bbef22e40fab56c3
+msgid "What produced it"
+msgstr ""
+
+#: ../../source/examples/maintenance.rst:228 d047ff75dad64856900f8d764615944d
+msgid "Rule engine, ``degraded``/``supporting``"
+msgstr ""
+
+#: ../../source/examples/maintenance.rst:229
+#: ../../source/examples/maintenance.rst:235 2b3a455608174ebf8e97c783a952a05f
+#: e9c12ece5f114db38479db21ccd300ac
+msgid "``scheduled``"
+msgstr ""
+
+#: ../../source/examples/maintenance.rst:230 adaef8f54a1b4a0892f3dc9ee5bde7cb
+msgid "a degraded machine that only supports a line is scheduled, not attended"
+msgstr ""
+
+#: ../../source/examples/maintenance.rst:231 6aa0fb3d94ae4fa2989eb90c8493e4b9
+msgid "Bayesian, prior"
+msgstr ""
+
+#: ../../source/examples/maintenance.rst:232
+#: ../../source/examples/maintenance.rst:238 42072d9e4e444d70aa1624e71168b508
+#: 7c2cd90983454cfa9131359c00837472
+msgid "``immediate``"
+msgstr ""
+
+#: ../../source/examples/maintenance.rst:233 79993cf7cbeb4a2a8f76b65011aae1b6
+msgid "uniform, so the argmax is index 0 and says nothing yet about this input"
+msgstr ""
+
+#: ../../source/examples/maintenance.rst:234 c768707f07004ee0ad89a3e138348afa
+msgid "Bayesian, after one feedback"
+msgstr ""
+
+#: ../../source/examples/maintenance.rst:236 5a4ab8f4530244afbacb727041b3a26e
+msgid "the feedback named ``scheduled``, which is the rule engine's own answer"
+msgstr ""
+
+#: ../../source/examples/maintenance.rst:237 206df08ae41b4b63860046c73ecab647
+msgid "Bayesian, no observation"
+msgstr ""
+
+#: ../../source/examples/maintenance.rst:239 8b59c1b75cac43f6b6ebaee975824d2b
+msgid "the frozen fallback, unchanged by that feedback"
+msgstr ""
+
+#: ../../source/examples/maintenance.rst:241 653132a20e4241d7832088de565bbb4d
+msgid ""
+"``degraded`` and ``supporting`` is one of the three cells the cascade "
+"schedules, while a uniform prior returns ``immediate`` — also the "
+"unknown-input answer. After one feedback the two agree at ``0.5000``. The"
+" last line is the policy statement: a machine nobody inspected still gets"
+" ``immediate``, however often this site has chosen to defer."
+msgstr ""
+
+#: ../../source/examples/maintenance.rst:248 9ce9c577e6a94682b986b2d791f8a9aa
 msgid "Provenance and assumptions"
 msgstr "溯源与假设"
 
-#: ../../source/examples/maintenance.rst:217 e57ded5282a0466d9f671a5750f862b7
+#: ../../source/examples/maintenance.rst:250 dfc460ca5c244082897a1a50805024fa
 msgid ""
 "The four-way maintenance taxonomy (reactive, preventive, predictive, "
 "reliability-centred) comes from the US DOE FEMP operations-and-"
@@ -415,23 +493,23 @@ msgid ""
 "criticality classes and the mapping between them are assumptions and are "
 "marked as such."
 msgstr ""
-"维护方式的四分法（事后、预防、预测、可靠性中心）取自美国能源部 FEMP 的运行与维护指南；按后果选择维护方式这一条（同样的风机，支撑卫生间与用作排烟系"
-"统时维护方式不同）取自 NASA 的可靠性中心维护指南，两者都在 manifest 中带访问日期链接。三档状态、三档关键度以及它们之间的映射属于假设，并"
-"已如此标注。"
+"维护方式的四分法（事后、预防、预测、可靠性中心）取自美国能源部 FEMP "
+"的运行与维护指南；按后果选择维护方式这一条（同样的风机，支撑卫生间与用作排烟系统时维护方式不同）取自 NASA 的可靠性中心维护指南，两者都在 "
+"manifest 中带访问日期链接。三档状态、三档关键度以及它们之间的映射属于假设，并已如此标注。"
 
-#: ../../source/examples/maintenance.rst:226 34214511ff2a4d3cab9fd514bb9398ef
+#: ../../source/examples/maintenance.rst:259 701c6d3f08b94468b07f3d5907fe84d4
 msgid "Disclaimer and \"may not say\""
 msgstr "免责声明与“不可宣称”"
 
-#: ../../source/examples/maintenance.rst:228 73f1badaaded4d37a9881fa8fba6639e
+#: ../../source/examples/maintenance.rst:261 de0b36a1dcd84270947038864366e887
 msgid ""
 "This example does not establish equipment reliability, availability, "
 "failure probability, or compliance with ISO 13374-1 or IEC 60079-17. No "
 "certification, no failure-rate claim, and no measured accuracy may be "
 "stated for it."
 msgstr ""
-"本示例不确立设备可靠性、可用性、失效概率，也不确立对 ISO 13374-1 或 IEC 60079-17 的符合性。对它不得声明认证、不得声明失效率，"
-"也不得声明任何实测准确率。"
+"本示例不确立设备可靠性、可用性、失效概率，也不确立对 ISO 13374-1 或 IEC 60079-17 "
+"的符合性。对它不得声明认证、不得声明失效率，也不得声明任何实测准确率。"
 
 #~ msgid ""
 #~ "Neither pack learns. The uniform prior"

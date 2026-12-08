@@ -64,6 +64,9 @@ BAYES_MIN_PAGES = 3
 BAYES_MIN_WORDS = 2500
 CHAPTER_MIN = 3
 CHAPTER_MAX = 12
+# The word band is read from domain_page.json per level: the two classes require a different
+# number of sections, so a single ceiling in this file would report a correct flagship page as
+# padded. The floor is shared, because a page under it is a stub whatever level it claims.
 DOMAIN_MIN_WORDS = 1100
 DOMAIN_MAX_WORDS = 1700
 
@@ -237,16 +240,20 @@ def n4_domains(root: pathlib.Path) -> list[str]:
     doc = json.loads(contract.read_text(encoding="utf-8"))
     canonical = list(doc["canonical"]["f2"]) + list(doc["canonical"]["f1_extra"])
     pages_dir = root / str(doc.get("pages") or "docs/sphinx/source/examples")
+    levels = doc.get("level_by_page") or {}
+    bands = doc.get("word_band") or {}
     findings = []
     for page in sorted(pages_dir.glob("*.rst")):
         if page.stem.startswith("_"):
             continue
         text = page.read_text(encoding="utf-8")
         words = len(text.split())
-        if not (DOMAIN_MIN_WORDS <= words <= DOMAIN_MAX_WORDS):
+        low, high = (bands.get(levels.get(page.name, "f2"))
+                     or [DOMAIN_MIN_WORDS, DOMAIN_MAX_WORDS])
+        if not (low <= words <= high):
             findings.append(
-                f"N4 {page.name} carries {words} word(s), outside {DOMAIN_MIN_WORDS}-"
-                f"{DOMAIN_MAX_WORDS}; ten pages a reader compares must not differ by a factor"
+                f"N4 {page.name} carries {words} word(s), outside {low}-"
+                f"{high}; ten pages a reader compares must not differ by a factor"
             )
         if ".. literalinclude::" not in text:
             findings.append(

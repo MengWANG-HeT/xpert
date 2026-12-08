@@ -1,0 +1,454 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 20:23+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/bayesian/the-model.rst:2 2a9fe49264a94c1287fa3cde50be31ef
+msgid "What a Bayesian model is here"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:4 7368f2811ee0448989b2892e45cd84f8
+msgid ""
+"This page answers what the artefact contains, what the loader checks, "
+"what the uniform builder leaves empty, and how the file is identified. It"
+" does not answer what a feedback changes — that is :doc:`learning-from-"
+"feedback` — and it does not repeat the loader's field-by-field "
+"instructions (:doc:`../guides/load-a-bayes-model`)."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:11 9d362ac3c74d403cbfce04c06adb6700
+msgid "The artefact in memory"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:13 2c96a0a3a26a4f869cadd7bef36efb7b
+msgid ""
+"A ``Model`` is two version strings, a shared object, an order and a map "
+"of attributes (``model.hpp:72``). The shared object holds the "
+"vocabularies, bin edges and constraints (``model.hpp:75``); the order is "
+"target names (``model.hpp:76``) and the map is keyed by them "
+"(``model.hpp:77``)."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:18 985e765b9ada4db3adf5fb372ec34609
+msgid ""
+"One ``Attribute`` is one target (``model.hpp:57``). Four members carry "
+"what inference reads, one flag decides whether the fallback row learns, "
+"and one member nothing reads:"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:22 bf2075d44d2d4d4191428965e12ab448
+msgid "What an attribute carries"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:26 57163be246b44bcda11aeb2b0aee93bc
+msgid "Member"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:27 b58914c72e5f4564b7edef32235ac6af
+msgid "What it holds"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:28 510601b5981143dda35f52094a705c26
+msgid "Read by"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:29 1ebeeef6e86e4a22996e29271899f1ca
+msgid "``support``"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:30 156c0cc908a14d5db682b8af896f1e32
+msgid "the target's own output vocabulary: category names or bin edges"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:31 7fc9f46587494e828a59ea506b477f8d
+msgid "the returned value and the row width (``infer.hpp:55``)"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:32 d049ff83ae614d03abf50a6708cc4ad1
+msgid "``condition_schema``"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:33 2ce1e9fec5f5492caa071149632673d1
+msgid "the evidence dimensions, each with a name, a source and a value type"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:34 07da8978279f4d07b0bf90aa74128ade
+msgid "locating a row and sizing it (``infer.hpp:230``)"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:35 7e3a75ad78bd43e680276c54f155f4b9
+msgid "``arrays``"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:36 75bc2e61e28b4a1596bb58fe39cf64fa
+msgid "the arrays, keyed by name: counts and, optionally, a mask"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:37 a78e9250bb58458a98e49b8debee5d8f
+msgid "every read and every increment (``infer.hpp:98``)"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:38 341d8bcab02e4cba86a486fe24e11ce7
+msgid "``gate``"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:39 522b736f8c2d47b69e0249731996ac66
+msgid "whether the field applies at all, and the sentinel when it does not"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:40 5e3b89cb42d745fa8a37b1349f94c25f
+msgid "the branch before inference (``infer.hpp:799``)"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:41 f7d746493eb344f69cd4aa9217cfe0eb
+msgid "``m0_frozen``"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:42 d8a27e21277a424f87a45f657a7e6640
+msgid "whether feedback may move the fallback row"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:43 5e26b0d339294a6cb9d2037b605f5004
+msgid "the update (``update.hpp:167``)"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:44 5b1c31f7d6ee402f9e1dc79f34eb9a34
+msgid "``constraints``"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:45 e279d109878642ee9086b82af3cfab8e
+msgid "a list the loader copies"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:46 ce7a535e1b114f359d3ac1882aebf860
+msgid "nothing here: no inference or update code reads it (``model.cpp:118``)"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:48 7a7175fef7294d5397cdf71461038773
+msgid ""
+"An array is a dtype tag, a shape and a payload (``model.hpp:29``). Its "
+"four accessors check neither bound nor dtype (``model.hpp:9``), so a "
+"wrong accessor is a crash rather than an error."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:53 af4e07f426724307bef33fbf09c38a5f
+msgid "Target values are not in ``shared``"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:55 de2dba903c6a4ebfae934eda3456b3d1
+msgid ""
+"The two vocabularies are separate, and confusing them produces an index "
+"that means nothing. An observed categorical dimension's values live in "
+"``shared.vocabularies[domain]``, which sizes the dimension "
+"(``infer.hpp:241``); a target's values live in its own ``support``, which"
+" inference returns (``infer.hpp:55``). A name can appear in both at "
+"different positions, so compare by text, not by index."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:63 f77ee38d2cbf4ea5ba8731240ae81c69
+msgid "Two arrays and one flag"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:65 4e3ffe3beafc4dfda725a019fc10fd89
+#, python-brace-format
+msgid ""
+"``alpha`` is the table that carries evidence. Its shape is one row per "
+"cell and one entry per output value; the uniform builder writes ``{cells,"
+" k}`` and fills every entry with one (``uniform_model.hpp:159``). "
+"``m0_alpha`` is a single row of ``k`` entries "
+"(``uniform_model.hpp:165``), used when a cell holds no evidence."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:71 6322974a62464632b8451857f18f6718
+msgid ""
+"\"Empty\" is computed, not stored: a row counts as empty when all its "
+"entries are equal (``infer.hpp:82``). A row of ``[2, 2, 2]`` is therefore"
+" as empty as ``[1, 1, 1]``, and inference falls back to ``m0_alpha`` for "
+"both (``infer.hpp:110``). Nothing in the file records that a row was once"
+" different."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:76 61d16eed43f541c692f2ad06c9a0f3e3
+msgid ""
+"``m0_frozen`` guards exactly one write. When it is true, feedback skips "
+"the ``m0_alpha`` increment (``update.hpp:167``) while ``alpha`` still "
+"learns (``update.hpp:216``). The builder sets it true on every attribute "
+"it emits (``uniform_model.hpp:171``), so a delivered uniform model keeps "
+"its fallback at the declared distribution while a located cell can still "
+"move. The flag is a boolean in the header, defaulting to false when "
+"absent (``model.hpp:67``)."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:84 73f2aed18fb64c14a25edc25b385829e
+msgid "What the loader accepts, and how it refuses"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:86 a604b3b2778c436d9a3749f96f85f7f1
+msgid ""
+"``load_model`` reads a path and hands the bytes to ``load_model_bytes`` "
+"(``model.cpp:66``); both entry points run the same checks. The codes "
+"separate format from shape: a file that is not a whole model is "
+"``XPERT_ERR_MODEL_SCHEMA``, and a file that parses but cannot be "
+"addressed is ``XPERT_ERR_MODEL_SHAPE``."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:92 1b48fbddea934f56bd19510d4edea477
+msgid "The checks, in the order the loader makes them"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:96 36723195c68342d18ee23a6c9d587250
+msgid "Check"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:97 d0904c39f8ef47d1b5f734eac955dac4
+msgid "Code on failure"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:98 be1757df519940059c6746b67c98cd32
+msgid "Line"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:99 b5decf946d2e409ca9d1c4abbb649781
+msgid "the file opens"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:100
+#: ../../source/bayesian/the-model.rst:103
+#: ../../source/bayesian/the-model.rst:106
+#: ../../source/bayesian/the-model.rst:109
+#: ../../source/bayesian/the-model.rst:112 07032853760449d0a834e22f7cf51611
+#: 78606d4f382e4e3f9127dff00888de78 8c9eef15a665434ab58f8435697e2511
+#: 9f88ac6737864ce2a64b0cf9cf2039f3 eebabe0875f84c42baf389501f6a1875
+msgid "``MODEL_SCHEMA``"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:101 2e263bf45e984e18ac9212181469060a
+msgid "``model.cpp:54``"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:102 feab135ab0a449e3a6af55c6d17641d1
+msgid "the file is at least four bytes, so a length exists"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:104 3fb3de62320d4be1acba9f7b1a2fee54
+msgid "``model.cpp:60``"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:105 e37117ef8d8744de8eee44e5a64e1dfd
+msgid "the length prefix ends inside the file"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:107 c824a677b54c4d2b9f7df237abbad5f3
+msgid "``model.cpp:81``"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:108 755fb6880ad74e959beb5e2ea526a8b7
+msgid "the header parses as JSON"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:110 aa32c7cc5175465d955bb320903b0394
+msgid "``model.cpp:88``"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:111 83411ac712144ffd8610fe66e2afdb85
+msgid "``schema_version`` is present and not empty"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:113 5010713c077a4f2fa87954445875c1bb
+msgid "``model.cpp:94``"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:114 de938c5d701f494c83fada93a82e875b
+msgid "``attributes`` is an array"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:115
+#: ../../source/bayesian/the-model.rst:118
+#: ../../source/bayesian/the-model.rst:121 9aebf9c4bea2457aadcc810cb045bb58
+#: b84287d7c9564bae93dd11516f7b6ee5 ee7d1fcff7644a7f916399a4a3f4f4a9
+msgid "``MODEL_SHAPE``"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:116 5e571993e93a4662ba94b99bc5cd6389
+msgid "``model.cpp:97``"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:117 9aee319bc6004d519af8f3941bb7c019
+msgid "each array's offset and length stay inside the body"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:119 f89e051a22344b3587413e43562d0dda
+msgid "``model.cpp:136``"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:120 4133973a2d12437f82eebd9d1c44cbd5
+msgid "each array's ``dtype`` is ``float32`` or ``int32``"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:122 418f718b9f0d465d942c8c66276fec6c
+msgid "``model.cpp:147``"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:124 b29a84875050448497cf8dcdb94192f2
+msgid ""
+"Version is presence, not compatibility. The loader compares "
+"``schema_version`` with nothing (``model.cpp:94``); neither loader "
+"signature takes an expected version (``model.hpp:96``), and the code "
+"named for a version mismatch has no producer here (``error.hpp:13``). A "
+"file that declares any non-empty version loads the same way; comparing it"
+" is the caller's job."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:130 58327a56b00a4b70b0a3e56a9df1e711
+msgid ""
+"The same asymmetry runs through the rest of the header. A missing "
+"``target_attribute`` is read as the empty string, because the key is read"
+" without a presence check and the string accessor answers empty for a "
+"missing value (``model.cpp:113``, ``json.hpp:70``). A missing ``arrays`` "
+"member leaves the attribute with no arrays (``model.cpp:121``), which "
+"inference later reports as a shape failure (``infer.hpp:101``). The "
+"loader validates addresses, not meaning."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:139 53ee8678b1ac429bbcdb4e61ea4e0301
+msgid "The uniform builder: a valid model, nothing learned"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:141 99a0e91368d8494d82bb1dbf372dd4a4
+msgid ""
+"``UniformModelBuilder`` declares conditioning dimensions and then one "
+"target per attribute (``uniform_model.hpp:7``). For each target it writes"
+" a row per cell filled with one (``uniform_model.hpp:160``), a fallback "
+"row of one (``uniform_model.hpp:166``), a conservative index of zero "
+"(``uniform_model.hpp:146``), and the frozen flag "
+"(``uniform_model.hpp:171``). Each dimension is marked ``m0_fallback``, so"
+" a missing observation falls back rather than being refused "
+"(``uniform_model.hpp:87``). ``finish()`` returns the model by value "
+"(``uniform_model.hpp:120``); nothing validates it on the way out."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:150 a0c2607207d4457c8545371967ab704a
+msgid ""
+"What it leaves unlearned is deliberate. Every cell is equal, so every "
+"cell is empty by the equality test (``infer.hpp:82``) and every answer "
+"comes from ``m0_alpha`` (``infer.hpp:110``). With equal entries the mode "
+"is the lowest index (``infer.hpp:156``), which is why an untrained model "
+"answers the first declared value in every row — and why the builder's "
+"comment requires that first value to be the conservative one "
+"(``uniform_model.hpp:94``). The builder also cannot report a failure: "
+"each declaration returns the builder itself, and the cell count "
+"multiplies the dimension sizes into an ``std::int64_t`` with no overflow "
+"check (``uniform_model.hpp:9``)."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:160 b0719f6157814798be4662c1af86d684
+msgid ""
+"The conformance check for a Bayesian pack reads the model the builder "
+"produces: each attribute must have an ``alpha`` array "
+"(``conformance.hpp:278``), be empty at cell zero "
+"(``conformance.hpp:281``), declare ``conservative_index`` zero "
+"(``conformance.hpp:293``), and answer index zero "
+"(``conformance.hpp:324``) with equal probabilities on an empty "
+"observation (``conformance.hpp:330``)."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:166 a204cc3f7eca446b9a7a9999dd9f62a3
+msgid ""
+"A report is only as wide as its checks. ``ok()`` is ``failures.empty()`` "
+"and ignores the ``skipped`` list (``conformance.hpp:80``), so a pack that"
+" does not provide a uniform model reports ok while none of those checks "
+"ran (``conformance.hpp:349``). Read the two lists, not the boolean."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:172 267be812a29545f79d96b1bf98dfc868
+msgid "The file on disk"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:174 98551637e5b047828ab18010bc842bd2
+msgid ""
+"The format is a four-byte little-endian header length, the header as JSON"
+" text, and a body of raw numbers that the header addresses by byte offset"
+" (``model.cpp:75``, ``model.cpp:85``). No padding, checksum or "
+"compression; each array is copied by its named offset with one bounds "
+"check (``model.cpp:136``)."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:179 c103549aa7464295af4d0017af221b3e
+msgid ""
+"The writer is not byte-exact. The header goes through ``serialize_json``,"
+" which prints a double with ``std::to_string`` (``json.cpp:327``), so a "
+"value keeps six decimals and no more (``model.hpp:11``); an export "
+"followed by an import changes a float that needed a seventh. Offsets are "
+"recomputed from zero on write (``model.cpp:169``), so an export's byte "
+"layout need not match the file it was loaded from."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:186 332d11a82eae418c89b1bb833725cf51
+msgid ""
+"The reader is recursive: ``parse_value`` recurses once for each object "
+"and each array it meets (``json.cpp:43``, ``json.cpp:49``, "
+"``json.cpp:52``), and the only bound is the input length "
+"(``json.cpp:7``). Deeply nested text exhausts the stack instead of "
+"returning a code. That text need not come from a file: the C inference "
+"entry point hands caller bytes to the same parser (``json.cpp:7``). The "
+"JSON boundary is therefore not only a load-time boundary, and it has no "
+"depth limit at either entry."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:195 c9464ec4e5764dc0b755b1bd932f7fc3
+msgid "The file whose size is pinned"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:197 2c88304e529343429c5552ecf0d382ab
+msgid ""
+"The recorded-vector test runs against one frozen model: 68566 bytes, with"
+" a full sha256 digest beginning ``e201d1a3`` (``kat.json:22``, "
+"``kat.json:23``). The provenance document records the same length and "
+"digest, names its schema and twelve attributes, and explains why this "
+"file rather than the reference implementation's training model "
+"(``PROVENANCE.md:10``, ``PROVENANCE.md:11``, ``PROVENANCE.md:13``, "
+"``PROVENANCE.md:26``)."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:204 317b2a9feebc47089af23f336f60bb63
+msgid ""
+"The pin proves identity, not quality. The model the vectors were "
+"generated against is the model in the tree: the check hashes the file and"
+" compares it with the pin (``kat_gate.py:261``, ``kat_gate.py:263``), and"
+" compares the length too (``kat_gate.py:270``). A sibling model in the "
+"reference implementation has the same byte count and different content "
+"(``PROVENANCE.md:19``), so a length assertion alone would not notice a "
+"swap; that is why the digest is pinned too (``PROVENANCE.md:28``)."
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:213 7acf2f60c67447e18845467b454a4ca3
+msgid "What this page does not claim"
+msgstr ""
+
+#: ../../source/bayesian/the-model.rst:215 f55faa17421a4760ae05be38526e7c59
+msgid ""
+"It does not claim that a file which loads means something: the loader "
+"checks addresses and a dtype, not intent (``model.cpp:136``). It does not"
+" claim the format is versioned protectively — the version is copied and "
+"never compared (``model.cpp:103``). It does not claim byte-exact export "
+"(``model.hpp:11``), or that a delivered uniform model has been trained or"
+" calibrated: every cell starts equal (``uniform_model.hpp:160``). The "
+"entry points and their error codes are :doc:`../reference/bayes`."
+msgstr ""
+

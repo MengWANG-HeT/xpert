@@ -8,14 +8,11 @@ conventions that make two implementations comparable.
 Read this chapter before an integration if you want to know what you are
 adapting to, and dip into it while reading an example if a term is unfamiliar.
 
-.. toctree::
-   :maxdepth: 1
+The chapter lists eight pages, and they are not all the same kind. Three are the
+model itself -- what a decision is, what the two engines are, what a domain
+declares. Three are what makes two implementations comparable: the units and
+frames a value lives in, the names and error codes a caller relies on, and what
+the zero-heap design costs. One says how much an example proves. The last is the
+glossary, for when a term is unfamiliar.
 
-   Core abstractions <core-abstractions>
-   Two engines <engines>
-   Domain vocabulary <vocabulary>
-   Symbols and units <symbols>
-   Names and error codes <conventions>
-   What the zero-heap design costs <cost-model>
-   How much an example proves <fidelity>
-   Glossary <glossary>
+The sidebar lists them; this page does not repeat the list.

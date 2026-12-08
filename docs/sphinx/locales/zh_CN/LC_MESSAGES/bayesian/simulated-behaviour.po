@@ -1,0 +1,133 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 20:23+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/bayesian/simulated-behaviour.rst:2
+#: fca0af25a1b84f89b34741114789ccea
+msgid "What the simulations show, and what they do not"
+msgstr ""
+
+#: ../../source/bayesian/simulated-behaviour.rst:4
+#: e6bd05c7ead041b9a796b95f36a03f44
+msgid ""
+"Four plots illustrate how this engine behaves when feedback arrives. They"
+" are scenarios, not measurements: each one was drawn from a recorded "
+"simulation run of the C++ deliverable through the Python module, and none"
+" of them was produced by a program in this repository."
+msgstr ""
+
+#: ../../source/bayesian/simulated-behaviour.rst:9
+#: dc39d2b47a6f491a97ffbf0384e5ffeb
+msgid ""
+"That last sentence is the important one. The generator lives outside the "
+"tree, together with the run data it reads, so a clean clone cannot redraw"
+" these images. The site declares them as unpinned rather than presenting "
+"them as evidence, and the declaration says what would make each one "
+"checkable again."
+msgstr ""
+
+#: ../../source/bayesian/simulated-behaviour.rst:17
+#: 8b9e761481ef4a719a756cc81f1cd342
+msgid ""
+"Regret and agreement between the recommended value and the best value "
+"over a feedback sequence"
+msgstr ""
+
+#: ../../source/bayesian/simulated-behaviour.rst:17
+#: 79dc86e4264644d39d69891331f7961b
+msgid ""
+"**Convergence.** Regret and ``argmax`` agreement over a sequence of "
+"feedback events. The curve is one run with one seed; it shows the shape "
+"of the update, not a rate."
+msgstr ""
+
+#: ../../source/bayesian/simulated-behaviour.rst:24
+#: e74b9267e0664a60b49ca4db10d1a96d
+msgid ""
+"The rule engine holds its baseline while the Bayesian engine drifts "
+"toward a preference"
+msgstr ""
+
+#: ../../source/bayesian/simulated-behaviour.rst:24
+#: 9461062c6d1647e0be875e3f3a88638d
+msgid ""
+"**Drift, and the engine that does not drift.** The rule engine returns "
+"the same answer for the same input no matter how much feedback arrives; "
+"the Bayesian engine moves away from its prior as counts accumulate. Both "
+"are working as designed, which is why choosing between them is a decision"
+" about the domain rather than about accuracy."
+msgstr ""
+
+#: ../../source/bayesian/simulated-behaviour.rst:33
+#: 1427fe5fc45e47bcb07284dcda2672c6
+msgid ""
+"A prior distribution over water temperature and spin speed with the "
+"recommended point marked"
+msgstr ""
+
+#: ../../source/bayesian/simulated-behaviour.rst:33
+#: a78ca6b3478744b58994f4efb2eb9840
+msgid ""
+"**A prior, and the point it recommends.** The distribution over two "
+"attributes for one load, with the recommended value marked. The prior "
+"here is uniform, so the recommendation is the same for every load the "
+"model cannot distinguish."
+msgstr ""
+
+#: ../../source/bayesian/simulated-behaviour.rst:41
+#: b633721f5192413ca1fd5be1fbd76aec
+msgid "Two ways of counting accepted defaults, with different results"
+msgstr ""
+
+#: ../../source/bayesian/simulated-behaviour.rst:41
+#: d63f5440a8064065b3cb8e18af1dff01
+msgid ""
+"**Confirmation bias.** Two ways of treating a default the user accepted "
+"without comment: count it as agreement, or count only explicit "
+"corrections. The two produce visibly different posteriors from the same "
+"number of interactions, which is why feedback semantics belong in the "
+"contract and not in the caller's discretion."
+msgstr ""
+
+#: ../../source/bayesian/simulated-behaviour.rst:48
+#: fcd0917482384615ac0376d9577fd51c
+msgid "Reading the four together"
+msgstr ""
+
+#: ../../source/bayesian/simulated-behaviour.rst:50
+#: 573bb89330364e5b9ff9cd587562e624
+msgid ""
+"The first two answer \"does the update move, and does the rule engine "
+"stay put\". The last two answer \"what does the model believe before it "
+"has learned anything, and what changes that belief\". None of the four "
+"answers \"is the recommendation right\" — that question needs an outcome "
+"measured on a real machine, and no plot here has one."
+msgstr ""
+
+#: ../../source/bayesian/simulated-behaviour.rst:56
+#: 74bb970684774f5b9eccd9924ec9dc56
+msgid ""
+"This page does not claim that any model converges, that any feedback "
+"sequence is representative, or that a well-shaped curve means a useful "
+"recommendation. It claims only that these are the behaviours the "
+"implementation is designed to produce, and that the images come from runs"
+" whose inputs are not in this repository."
+msgstr ""
+
