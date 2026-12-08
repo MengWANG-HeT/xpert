@@ -1,0 +1,8 @@
+add_domain: kettle_rule is declared in this program and in no list
+            dryer_rule is declared in a header and registered in domain_list.hpp
+        declared: conform=yes infer=yes registry=no rule-abi=no bayes-registry=no bayes-abi=no
+        registered: conform=yes infer=yes registry=yes rule-abi=yes bayes-registry=yes bayes-abi=yes
+lookup  find_rule_manifest("kettle_rule")=absent find_bayes_manifest("kettle_bayes")=absent
+lookup  find_rule_manifest("dryer_rule")=found find_bayes_manifest("dryer_bayes")=found
+model   kettle-uniform-v1 builds with 1 attribute(s); infer({}) -> answered
+export  xpert_bayes_uniform_export("kettle_bayes") -> XPERT_ERR_RANGE
