@@ -91,6 +91,31 @@ python3 test_package/renode/run_renode.py renode-rv64-virt /tmp/xpert-renode/bay
 
 每条 `run_renode.py` 输出 `PASS` 即该链在目标板卡上行为正确。
 
+## 十域贝叶斯矩阵
+
+`run_bayes_matrix.sh` 逐域构建独立镜像并逐项运行，即使某项失败也继续后续项。
+它检查洗衣机的 78 条冻结向量、状态恢复和一条反馈更新，以及其余九域的先验、
+反馈后学习、未知输入回退与状态恢复。宿主单测使用相同检查；九域仍是未标定示例。
+
+```sh
+# OUT 必须是独立的输出目录；六次运行各自写入一个子目录。
+export OUT=/path/to/dedicated/results
+for cpu in m23 m3 m4 m7 m33 rv64; do
+  bash test_package/renode/run_bayes_matrix.sh "$cpu"
+done
+```
+
+各子目录的 `results.tsv` 指向逐项构建和运行日志；任何一项失败时脚本返回非零。
+ARM 镜像使用软浮点 ABI、各目标的链接容量和 8 KiB 栈预留；日志中的 `word[...]`
+是 newlib 堆扩展的高水位字节数，不含静态数据和栈，也不是实物测量。
+预留区底部有栈哨兵，但它不是完整的栈峰值测量。RISC-V 使用现有 64 MiB
+不回收测试分配器，因此不能据此推断最低 RAM。
+
+GD32F470 的现有模型只映射 32 KiB RAM 和 256 KiB Flash，是保守模型，不等于
+该芯片全部实际存储容量；F767 的 Renode SRAM 映射超过实物，本测试的链接器
+另限为 512 KiB。单域镜像通过不代表十个模型可同时驻留，也不代表任何真板
+或其他型号已经验证。
+
 ## 链说明
 
 | 链 | 目标 | 验证内容 |

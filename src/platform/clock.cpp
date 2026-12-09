@@ -20,7 +20,7 @@
 // SoC（macOS/Linux/Unix/Windows）：纯 C++ steady_clock + 平台睡眠。
 // 注意：macOS 不定义 __unix__，只定义 __APPLE__/__MACH__，必须显式覆盖。
 // Windows 必须显式列出：漏掉它不会编译失败，而是掉进文件末尾那个"裸机"分支，
-// 于是 now_ms() 恒为 0、sleep_for_ms() 什么都不做，而测试矩阵里没有 Windows leg（I23）。
+// 于是 now_ms() 恒为 0、sleep_for_ms() 什么都不做，而测试矩阵里没有 Windows 这一腿。
 #if defined(__APPLE__) || defined(__linux__) || defined(__unix__) || defined(_WIN32)
 
 #include <chrono>

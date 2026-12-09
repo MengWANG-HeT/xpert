@@ -52,7 +52,7 @@ inline constexpr std::uint32_t kRuleStateSchemaVersion = 1;
  * 留在 `Result` 里由 `write_decision` 写进输出词表，不是 `Expected` 的错误码。
  *
  * 这条边界必须守住：把 `RetryInput` 塞进 `Expected` 会让调用方失去"这次到底有没有决策"
- * 的判断能力，而那正是 Q4 要求在定容容器上恢复的东西（`output-fields`, I19）。
+ * 的判断能力，而那正是定容容器上要恢复的东西（`output-fields`）。
  *
  * ## 拒绝优先于截断
  *
@@ -82,7 +82,7 @@ template <typename RulePack> class RuleEngine {
         // The pack reports how many fields it wrote. A count past the buffer would become a span
         // that reads out of bounds, and capping it would turn an overflow into a plausible-looking
         // short answer -- refused instead, so the caller can tell "three fields" from "asked for a
-        // hundred, got three" (I19).
+        // hundred, got three".
         const std::size_t n = written.value();
         if (n > buffer_.size()) {
             return fail(XPERT_ERR_RANGE);

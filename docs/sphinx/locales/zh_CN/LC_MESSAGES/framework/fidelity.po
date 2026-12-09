@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 20:46+0800\n"
+"POT-Creation-Date: 2026-12-09 15:47+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,66 +19,68 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/framework/fidelity.rst:2 51fa46c2e2e145ef859f22094e96358a
+#: ../../source/framework/fidelity.rst:2 1d0702a9203e473b95ef70904baabd93
 msgid "How much an example proves"
 msgstr "一个例子能证明多少"
 
-#: ../../source/framework/fidelity.rst:4 e7381e975cea43e1ad9803f94b59c24f
+#: ../../source/framework/fidelity.rst:4 b233e770477249719c58e71ec0d446d7
 msgid ""
 "Two domain examples can both run and still have proved very different "
 "things. This page names the two levels, says what separates them, and "
 "says what neither one establishes."
 msgstr "两个领域例子都可以跑起来，却可能已经证明了完全不同的东西。本页给出这两个等级、它们的分界，以及两者都不能确立什么。"
 
-#: ../../source/framework/fidelity.rst:8 aab5ad1f89ea47df854fdf3722e91568
+#: ../../source/framework/fidelity.rst:8 e518660e70f94cc19441bca69d48b0c8
 msgid ""
 "The levels are about a **domain example**, not about an engine and not "
 "about safety."
 msgstr "这些等级说的是一个 **domain example**，既不是引擎，也不是安全性。"
 
-#: ../../source/framework/fidelity.rst:14 def6359d9e2b4c6a99e91b9826368d35
+#: ../../source/framework/fidelity.rst:14 308e5c9528e84ba8bb29446dbc12c645
 msgid "Level"
 msgstr "等级"
 
-#: ../../source/framework/fidelity.rst:15 903b9d30fc47480caad9b610877bf314
+#: ../../source/framework/fidelity.rst:15 14eb2b6a66274d2f96d3ee3c3d50ce12
 msgid "What it means"
 msgstr "含义"
 
-#: ../../source/framework/fidelity.rst:16 41dd22d99fe248c39631943ec33496a5
+#: ../../source/framework/fidelity.rst:16 b89341b01bea4ec6ad3a488cd81ad0b7
 msgid "What it does not establish"
 msgstr "不能确立什么"
 
-#: ../../source/framework/fidelity.rst:17 fde8f993812346118dd33a20cb94e1d5
-msgid "reference-aligned (``F1``)"
-msgstr "参考对齐（``F1``）"
+#: ../../source/framework/fidelity.rst:17 4d85f15dc69d47dda3c2ea73d16def06
+msgid "reference-aligned"
+msgstr ""
+"参考对齐"
 
-#: ../../source/framework/fidelity.rst:18 d28ab76ce8604d9a94ef251a1f6f85d9
+#: ../../source/framework/fidelity.rst:18 a93f6f5db0cb4598956710d408fbde44
 msgid ""
 "The domain's rule specification is frozen and the implementation is "
 "compared against that reference."
 msgstr "该领域的规则规格已经冻结，实现会与这份参考进行比较。"
 
-#: ../../source/framework/fidelity.rst:20 cf364ae93e81424bb96cea79f8479e95
+#: ../../source/framework/fidelity.rst:20 188b4fb875aa4511983f26a63ac2dc22
 msgid ""
 "whether the reference is correct for every machine, or produces the "
 "desired result in the real world"
 msgstr "参考是否对每台设备都成立，或者能否在真实世界产生预期效果"
 
-#: ../../source/framework/fidelity.rst:22 1b838e3f4c884ed29608cc5ce6e64497
-msgid "uncalibrated example (``F2``)"
-msgstr "未标定的例子（``F2``）"
+#: ../../source/framework/fidelity.rst:22 14b9454f2d35451b883870d00ad1a9cb
+msgid "uncalibrated example"
+msgstr ""
+"未标定的示例"
 
-#: ../../source/framework/fidelity.rst:23 eeef23c794b04b3f9afbb17f2409a2ca
+#: ../../source/framework/fidelity.rst:23 340f2d6d342e4ce0b3cfaa2dd2aa3182
 msgid ""
 "A runnable example that shows integration and extension, with its "
 "assumptions stated."
 msgstr "一个可运行的例子，用来展示集成与扩展方式，并写明它的假设。"
 
-#: ../../source/framework/fidelity.rst:25 db13a088f2d9447b9ee9941494c59d9e
+#: ../../source/framework/fidelity.rst:25 09a9d1624b38424a8319548afd8db93b
 msgid "accuracy, effectiveness, or suitability for production use"
 msgstr "准确性、有效性，或是否适合生产使用"
 
-#: ../../source/framework/fidelity.rst:27 4e17854550934af29db8f67e69cc6d29
+#: ../../source/framework/fidelity.rst:27 58fa77af9dc849e09c75b8af3926064a
 msgid ""
 "The washing-machine rule example is reference-aligned: its rules are the "
 "frozen specification and its implementation is compared against them. Its"
@@ -87,7 +89,7 @@ msgid ""
 "label belongs to an example and not to a library."
 msgstr "洗衣机规则例子是参考对齐的：它的规则就是冻结的规格，实现会与之比较。它的贝叶斯模型用合成数据训练，是未标定的，所以同一个领域的两个半边处在不同等级——这正是标签属于一个例子、而不属于一个库的原因。"
 
-#: ../../source/framework/fidelity.rst:33 4d266e430df14be08beea0003f239dae
+#: ../../source/framework/fidelity.rst:33 392254a4c72641bc93f5bfde0c77d27e
 msgid ""
 "The dryer is uncalibrated: its rule example executes, while its Bayesian "
 "pack declares placeholder types rather than providing a working model. A "
@@ -95,20 +97,29 @@ msgid ""
 "before relying on it."
 msgstr "烘干机是未标定的：它的规则例子可以执行，而它的贝叶斯包只声明了占位类型，并没有提供可用的模型。一个等级并不意味着两条路径都具备，所以在依赖某个例子之前请先读它。"
 
-#: ../../source/framework/fidelity.rst:38 ac7d78bd35cd43f6b8606009d1456242
+#: ../../source/framework/fidelity.rst:38 af43593ed8f7431b9c7724919a96acfc
 msgid ""
 "Reference agreement answers \"does this implementation match its "
 "reference?\". Real-world validation answers a different question: \"does "
 "the reference work for this application?\". The first does not prove the "
 "second."
-msgstr ""
-"参考一致性回答的是「这份实现与它的参考一致吗」。真实世界验证回答的是另一个问题：「这份参考对该应用有效吗」。前者不能证明后者。"
+msgstr "参考一致性回答的是「这份实现与它的参考一致吗」。真实世界验证回答的是另一个问题：「这份参考对该应用有效吗」。前者不能证明后者。"
 
-#: ../../source/framework/fidelity.rst:42 ddf69dfb40cd431e8bcc610871793896
+#: ../../source/framework/fidelity.rst:42 79f5551a7c2e4a37ba598e44ab21f4e8
 msgid ""
-"The labels themselves are this project's internal shorthand. A page "
-"elsewhere on this site describes the level in a sentence instead of "
-"naming it, because the label means nothing until a reader has been to "
-"this page."
-msgstr "这两个标签本身是本项目的内部速记。站点别处的页面用一句话描述等级而不点名，因为读者没到过本页之前，标签什么也不说明。"
+"Both levels are stated in words wherever a page uses them, so nothing "
+"here has to be decoded: a page that says \"uncalibrated\" has said what "
+"this page says, and this page is where the two words are compared rather "
+"than a place to look up a code."
+msgstr ""
+"这两个级别在用到它们的页面上都以文字说明，所以这里没有需要解码的东西：一页写着「未标定」，就等于说了本页说的话；本页是把这两个词放在一起对照的地方，而不是查代码的地方。"
 
+#~ msgid ""
+#~ "The labels themselves are this project's"
+#~ " internal shorthand. A page elsewhere "
+#~ "on this site describes the level "
+#~ "in a sentence instead of naming "
+#~ "it, because the label means nothing "
+#~ "until a reader has been to this"
+#~ " page."
+#~ msgstr "这两个标签本身是本项目的内部速记。站点别处的页面用一句话描述等级而不点名，因为读者没到过本页之前，标签什么也不说明。"

@@ -2,7 +2,7 @@ Maintenance decision
 ====================
 
 .. domain-banner:: maintenance_rule
-   :title: Fidelity
+   :title: Status of this example
 
 Condition-based maintenance exists because two identical readings can demand
 different responses: the reading says how sick the machine is, and the

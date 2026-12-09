@@ -54,10 +54,12 @@ header suggests it exists.
      - the build, at the first use of the type name
    * - 3
      - the same file — one line appended to ``RulePackList``
-     - ``domain_gate.py`` U1, ``xpert_rule_shape``
+     - ``domain_gate.py``, the rule that counts a registered rule pack once, and
+       ``xpert_rule_shape``
    * - 4
      - the same file — one line appended to ``BayesPackList``
-     - ``domain_gate.py`` U2, ``xpert_bayes_uniform_export``
+     - ``domain_gate.py``, the rule that requires one mirror file per registered
+       pack, and ``xpert_bayes_uniform_export``
    * - 5
      - ``test_package/test/unit/f2_batchN_test.cpp`` — the per-domain block
      - the tests job
@@ -68,20 +70,23 @@ header suggests it exists.
      - ``.github/project/claim-basis.json`` — three entries per pack: the
        ``safety_class`` subject, the ``fidelity`` subject, and one per
        ``claims[]`` value
-     - ``claim_gate.py`` C7, which reds a manifest declaration with no ledger row
+     - ``claim_gate.py``, the rule that reds a manifest declaration with no
+       ledger row
    * - 8–10
      - ``docs/sphinx/examples/<domain>.cxx`` and its ``.expected`` and ``.csv``
-     - ``docsexamples_gate.py`` X2 and X7
+     - ``docsexamples_gate.py``, the rules that require a transcript per program
+       and compile each program
    * - 11
      - ``docs/sphinx/source/examples/<domain>.rst`` — the ten canonical sections
-     - ``domain_page_gate.py`` R1–R6
+     - ``domain_page_gate.py``, the rules that hold the page to its canonical
+       sections, banner, table and figure
    * - 12
      - ``docs/sphinx/source/index.rst`` — one toctree line
      - Sphinx, as a warning rather than an error
    * - 13
      - ``README.md`` and ``docs/sphinx/source/compliance/packs.rst`` — the counts
        and the fidelity row
-     - ``domain_gate.py`` U3, which substitutes the counts from the registry
+     - ``domain_gate.py``, the rule that substitutes the counts from the registry
 
 Four more artefacts are generated, never hand-edited:
 ``docs/sphinx/source/_data/compliance/`` (from ``.github/project/docs/compliance.py``),
@@ -89,8 +94,8 @@ the figure plus ``figures.json`` (from ``docs/sphinx/examples/make_figures.py``)
 and the ``.po`` catalog (from ``sphinx-intl update``).
 
 Item 7 is the one to budget time for. Three entries per pack: the safety class,
-the fidelity, and one per ``claims[]`` value. Omit them and C7 reds with the exact
-manifest string it found no row for — a good error message arriving at the worst
+the fidelity, and one per ``claims[]`` value. Omit them and the ledger rule reds with the
+exact manifest string it found no row for — a good error message arriving at the worst
 moment, after everything else is green.
 
 What you need
@@ -157,14 +162,15 @@ of the checklist turns on the last two and nothing else, and a contributor who
 appends to ``RulePackList`` alone sees exactly half a green row.
 
 The ``_bayes`` suffix is load-bearing. ``domain_gate.py`` derives a domain by
-stripping ``_rule`` or ``_bayes``, ``claim_gate.py`` C7 groups claims by the
-pack id, and ``docs/compliance.py`` writes one mirror file per id — so an id
+stripping ``_rule`` or ``_bayes``, the ledger rule in ``claim_gate.py`` groups
+claims by the pack id, and ``docs/compliance.py`` writes one mirror file per id — so an id
 without the suffix becomes a domain of its own in the count, and the README's
 number of delivered domains moves by one with no pack added.
 
 Three values are not numbers and are read from the manifest rather than
 restated: the safety class, the fidelity and the validity. All nine uncalibrated
-domains declare ``ClassA`` / ``Skeleton`` / ``Unverified``, and ``claim_gate.py`` C8
+domains declare ``ClassA`` / ``Skeleton`` / ``Unverified``, and the rendering
+rule in ``claim_gate.py``
 renders the class as ``Declared`` because no board has measured one — so a new
 pack's ledger entry is level 1, not a copy of a neighbour's level 2.
 
@@ -182,10 +188,12 @@ How it goes wrong
        count
      - the compliance mirror is generated from ``PackManifest`` and was not
        re-run, so ``_data/compliance/packs/`` describes fewer packs than
-       ``domain_list.hpp`` registers. U2 checks that direction precisely because
-       ``domain_list.hpp`` is not a pinned source and D3 cannot see it
+       ``domain_list.hpp`` registers. The mirror rule checks that direction
+       precisely because
+       ``domain_list.hpp`` is not a pinned source, so the mirror rule cannot see
+       it
      - run ``python3 .github/project/docs/compliance.py``, then
-       ``domain_gate.py``. U2 names the pack type with no mirror file
+       ``domain_gate.py``. That rule names the pack type with no mirror file
    * - every gate is green and the new page's build raises
      - the page carries ``.. domain-prior::`` for a Bayesian pack whose entry is
        absent from ``priors.json``; the extension raises rather than degrading
@@ -194,7 +202,7 @@ How it goes wrong
        generator ran before the pack existed
    * - the tests pass in your branch and ``claim_gate.py`` reds in CI
      - a manifest ``claims[]`` value, or the ``safety_class`` / ``fidelity``
-       field, with no row in ``claim-basis.json``. C7 is the only rule that reads
+       field, with no row in ``claim-basis.json``. It is the only rule that reads
        the two files together
      - run ``claim_gate.py --check``. It prints the pack id and the exact
        declaration string it could not find a subject for
@@ -211,8 +219,8 @@ Evidence
 
 Three claim ids cover part of this page. ``domain-list-derived`` covers the
 statement that the counts come from the registry and that every prose surface is
-reconciled with it — that is U1–U3, and it is why items 3, 4 and 13 are one
-mechanical chain rather than three manual edits. ``f2-rule-decidable-from-c``
+reconciled with it — that is what the three counting rules do, and it is why
+items 3, 4 and 13 are one mechanical chain rather than three manual edits. ``f2-rule-decidable-from-c``
 covers the by-id dispatch this program calls for the delivered pack.
 ``interface-split-is-declared`` covers the split the page relies on: a rule pack
 is driven by an engine and a Bayesian pack is a schema read by free functions, so
@@ -220,7 +228,7 @@ is driven by an engine and a Bayesian pack is a schema read by free functions, s
 
 No claim id covers the checklist itself, the six-surface count, or the requirement
 that each pack carry a ledger row — that last one is a rule in
-``claim_gate.py`` (C7) and a paragraph here, and the rule is the enforceable half.
+``claim_gate.py`` and a paragraph here, and the rule is the enforceable half.
 This page does not claim that a domain which passes all thirteen items decides
 correctly: every generated artefact proves agreement with a declaration, and the
 declaration is what a human signed. It also does not claim that the unregistered

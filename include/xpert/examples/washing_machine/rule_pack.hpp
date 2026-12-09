@@ -612,7 +612,7 @@ struct WashingRulePack {
         WashResult out;
 
         // item_count 是可写字段（C ABI / 手搭请求都能越过 parse），这里按数组真实容量钳一次：
-        // 越界的请求只能得到保守回退，不能读越界（Q4 / I19）。
+        // 越界的请求只能得到保守回退，不能读越界。
         if (req.item_count > kMaxLoadItems) {
             out.status = Status::RetryInput;
             out.retry_prompt = messages::kRetryFields;
@@ -731,7 +731,7 @@ struct WashingRulePack {
         if (m != nullptr && m->is_observed() && m->value().kind == Value::Kind::Int) {
             const std::int64_t raw = m->value().as_int;
             // items[] 只有 kMaxLoadItems 个槽位；item_count 是 uint8_t，直接截断会让
-            // 40 通过检查再读越界（Q4 / I19）。越界是拒绝，不是截断。
+            // 40 通过检查再读越界。越界是拒绝，不是截断。
             if (raw < 0 || raw > static_cast<std::int64_t>(kMaxLoadItems)) {
                 return fail(XPERT_ERR_RANGE);
             }
@@ -755,7 +755,7 @@ struct WashingRulePack {
         return needed;
     }
 
-    // 标准 / 阈值 / 能力 / 溯源（单一事实源，§7.5.5）；均为静态字面量。
+    // 标准 / 阈值 / 能力 / 溯源（唯一事实源）；均为静态字面量。
     static constexpr StandardRef kStandards[] = {
         {"iec60730-1:2022", "IEC 60730-1:2022 Annex H (software classification)"},
         {"iec60335-1", "IEC 60335-1 (household appliance safety)"},

@@ -43,7 +43,7 @@ inline constexpr SourceRef kSources[] = {
     {"hvac-energy-settings", "vendor_manual", "How do I set my air conditioner to use less energy (installer guide)",
      "https://australianenergyupgrades.com.au/support-centre/hvac/ac-energy-efficiency-settings/", "2026-12-04",
      "公开网页；只摘录温度区间", "制冷 24–26 °C、制热 18–20 °C 的区间依据", "medium"},
-    {"hvac-assumption", "model_knowledge", "conservative-fallback schema (F2)", "", "", "",
+    {"hvac-assumption", "model_knowledge", "conservative-fallback schema (uncalibrated)", "", "", "",
      "assumption: Unknown → 送风 + 低风速 + 无设定温度；风速分档与除湿档位为示例常量，非标定", "low"},
 };
 
@@ -65,7 +65,7 @@ struct HvacOut {
     Certainty certainty = Certainty::Fallback;
 };
 
-/** 空调 F2 规则包。 */
+/** 空调规则包（示例，未标定）。 */
 struct HvacRulePack {
     struct Vocabulary {};
     struct Derivation {};
@@ -184,7 +184,7 @@ struct HvacRulePack {
     }
 };
 
-/** 空调 F2 贝叶斯包：均匀先验，「送风」排第 0（保守索引）。 */
+/** 空调贝叶斯包（示例，未标定）：均匀先验，「送风」排第 0（保守索引）。 */
 struct HvacBayesPack {
     struct Attributes {};
     struct ConditionSchema {};

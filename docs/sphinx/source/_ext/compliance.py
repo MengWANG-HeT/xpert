@@ -185,12 +185,72 @@ class CompliancePacksDirective(Directive):
         return [table]
 
 
-class DomainBannerDirective(Directive):
-    """Render a per-domain fidelity banner from packs/*.yml (plan §7.3).
+# The mirror carries the identifiers the library emits -- `Skeleton`, `Frozen`, `ClassA`,
+# `Unverified` -- because they are data a consumer can read back from a manifest. A page says
+# the same thing in words, because a reader meeting `F2` for the first time cannot tell an
+# internal label from a certification grade. The mapping lives here, at the rendering edge,
+# so the emitted identifiers stay stable.
+# The banner is generated, so it cannot live in a catalogue: Sphinx extracts msgids from
+# source text, and a `nodes.Text` built at build time never reaches the extractor. The two
+# languages are therefore stated here, next to the mapping they translate.
+_FIDELITY_WORDS = {
+    "en": {"Frozen": "reference-aligned", "Skeleton": "uncalibrated"},
+    "zh": {"Frozen": "参考对齐", "Skeleton": "未标定"},
+}
+_VALIDITY_WORDS = {
+    "en": {"Reference": "agrees with its reference, which is not the field",
+           "Unverified": "not verified in the field"},
+    "zh": {"Reference": "与它的参考一致，但那不是现场", "Unverified": "未在现场验证"},
+}
+_CLASS_WORDS = {
+    "en": {"ClassA": "A", "ClassB": "B", "ClassC": "C"},
+    "zh": {"ClassA": "A", "ClassB": "B", "ClassC": "C"},
+}
+_EVIDENCE_WORDS = {
+    "en": {"Declared": "declared, not measured",
+           "Tested": "checked on a host, not on hardware",
+           "Measured": "measured on hardware"},
+    "zh": {"Declared": "声明，未经实测",
+           "Tested": "在主机上检查过，不是在硬件上",
+           "Measured": "在硬件上实测"},
+}
+_BANNER = {
+    "en": {
+        "title": "Status of this example",
+        "fields": ("Example level", "Real-world validity", "Safety class"),
+        "skeleton": ("This example runs and can be extended. It claims no accuracy: its "
+                     "thresholds and its probability tables are placeholders written for the "
+                     "example, not values measured on a machine, and nobody has compared its "
+                     "advice with what a real device should have done."),
+        "frozen": ("This example's rules are the frozen specification, and the implementation "
+                   "is compared against them. That comparison says the code matches the "
+                   "specification. It does not say the specification is right for your "
+                   "machine, and it says nothing about outcomes in the field."),
+    },
+    "zh": {
+        "title": "这个示例的状态",
+        "fields": ("示例级别", "现场有效性", "安全等级"),
+        "skeleton": ("这个示例能跑，也能扩展，但它不声称准确：它的阈值与概率表是为示例写下的占位值，"
+                     "不是在某台机器上实测出来的；也没有人拿它的建议与真实设备本该做的事比对过。"),
+        "frozen": ("这个示例的规则就是冻结的规格，实现是拿来与规格比对的。那次比对说明代码符合规格，"
+                   "并不说明这份规格适合你的机器，也没有说明现场会出现什么结果。"),
+    },
+}
 
-    One positional argument: the domain id. The fidelity / validity / safety
-    class come from the generated mirror (single source of truth); on a clean
-    checkout it degrades to a notice instead of failing the docs build (G13).
+
+def _lang(env) -> str:
+    """The build language, folded to the two the site publishes."""
+    tag = str(getattr(env.config, "language", "en") or "en")
+    return "zh" if tag.lower().startswith("zh") else "en"
+
+
+class DomainBannerDirective(Directive):
+    """Render a per-domain status banner from packs/*.yml.
+
+    One positional argument: the domain id. The level, validity and safety
+    class come from the generated mirror, which is the single source of truth.
+    On a clean checkout the directive degrades to a notice instead of failing
+    the docs build.
     """
 
     required_arguments = 1
@@ -211,34 +271,35 @@ class DomainBannerDirective(Directive):
         validity = match.get("validity", "?")
         # `ClassA` on its own reads as a certification. It is a statement about the role the
         # recommender plays, and no board has run one -- so the mirror carries how the class
-        # is rendered (claim_gate C8 refuses a rendering above its evidence) and the banner
+        # is rendered (the claim gate refuses a rendering above its evidence) and the banner
         # prints it. Under-claiming is recoverable; an unearned "Class A" is not.
-        safety = match.get("safety_class", "?")
         basis = (match.get("evidence") or {}).get("safety_class")
-        if basis:
-            safety = f"{safety} ({basis})"
 
-        title = self.options.get("title", "Fidelity")
+        lang = _lang(self.state.document.settings.env)
+        words = _BANNER[lang]
+        level = _FIDELITY_WORDS[lang].get(fidelity, fidelity)
+        seen = _VALIDITY_WORDS[lang].get(validity, validity)
+        klass = _CLASS_WORDS[lang].get(match.get("safety_class", "?"),
+                                      match.get("safety_class", "?"))
+        if basis:
+            klass = f"{klass} ({_EVIDENCE_WORDS[lang].get(basis, basis)})"
+
+        title = self.options.get("title", words["title"])
         admonition = nodes.admonition()
         admonition += nodes.title(text=title)
         para = nodes.paragraph()
-        para += nodes.strong(text=f"Fidelity: {fidelity} · Validity: {validity} · Safety class: {safety}")
+        para += nodes.strong(text=f"{words['fields'][0]}: {level} · {words['fields'][1]}: "
+                                 f"{seen} · {words['fields'][2]}: {klass}")
         admonition += para
 
         posture = nodes.paragraph()
-        if fidelity == "Skeleton":
-            posture += nodes.Text(
-                "This domain is an F2 walk-through skeleton: runnable, explainable "
-                "and extensible, with no accuracy claimed (unverified)."
-            )
-        else:
-            posture += nodes.Text("This domain is F1 frozen: rules are the verified specification.")
+        posture += nodes.Text(words["skeleton"] if fidelity == "Skeleton" else words["frozen"])
         admonition += posture
         return [admonition]
 
 
 class DomainCoexistenceDirective(Directive):
-    """Render the dual-engine coexistence table shared by every F2 domain (§7.2).
+    """Render the dual-engine coexistence table shared by every uncalibrated example.
 
     The rule engine gives a deterministic answer. The Bayesian engine is a
     conditional model over the observed dimensions: an observation selects a
@@ -246,7 +307,7 @@ class DomainCoexistenceDirective(Directive):
     Two things stay fixed: the prior is uniform (no training data), and the
     empty-cell fallback ``m0_alpha`` is frozen, so a load whose observation
     cannot be read keeps getting the conservative category no matter how much
-    the neighbouring cells have learned (DoD 4, D-09).
+    the neighbouring cells have learned.
     """
 
     has_content = False
@@ -260,7 +321,7 @@ class DomainCoexistenceDirective(Directive):
 
         head = nodes.thead()
         hrow = nodes.row()
-        for label in ("Aspect", "Rule engine", "Bayesian engine (F2)"):
+        for label in ("Aspect", "Rule engine", "Bayesian engine"):
             entry = nodes.entry()
             entry += nodes.strong(text=label)
             hrow += entry
@@ -309,7 +370,7 @@ def _load_priors() -> dict:
         raise MissingMirror(
             "the prior distributions are generated from the engine by "
             "`.github/project/docs/compliance.py`. Run it locally to populate "
-            "`_data/compliance/priors.json`; the F2 pages draw their figure from it (B5)."
+            "`_data/compliance/priors.json`; each domain page draws its figure from it."
         )
     try:
         return json.loads(path.read_text(encoding="utf-8")).get("packs") or {}
@@ -395,7 +456,7 @@ def _assert_fits(svg: str, width: float, height: float) -> None:
 
 
 class DomainPriorDirective(Directive):
-    """Draw a pack's prior distribution from the generated engine export (B5).
+    """Draw a pack's prior distribution from the generated engine export.
 
     One positional argument: the Bayesian pack id. The numbers are what
     `infer_attribute` returns for an empty observation, so the figure and the engine cannot

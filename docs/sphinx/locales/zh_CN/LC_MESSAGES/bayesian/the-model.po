@@ -3,12 +3,11 @@
 # This file is distributed under the same license as the xpert package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 20:23+0800\n"
+"POT-Creation-Date: 2026-12-09 16:02+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,139 +18,148 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/bayesian/the-model.rst:2 2a9fe49264a94c1287fa3cde50be31ef
+#: ../../source/bayesian/the-model.rst:2 87b8ca0a2d254c6ca4dc2d23746a9279
 msgid "What a Bayesian model is here"
 msgstr "在这里，贝叶斯模型是什么"
 
-#: ../../source/bayesian/the-model.rst:4 7368f2811ee0448989b2892e45cd84f8
+#: ../../source/bayesian/the-model.rst:4 a86c9e0404c145f389154a68960ef421
 msgid ""
 "This page answers what the artefact contains, what the loader checks, "
 "what the uniform builder leaves empty, and how the file is identified. It"
 " does not answer what a feedback changes — that is :doc:`learning-from-"
 "feedback` — and it does not repeat the loader's field-by-field "
 "instructions (:doc:`../guides/load-a-bayes-model`)."
-msgstr "本页回答这个产物包含什么、加载器检查什么、均匀构建器留下什么空白，以及文件如何被识别。它不回答一次反馈改变什么——那是 :doc:`learning-from-feedback` ——也不重复加载器逐字段的说明（:doc:`../guides/load-a-bayes-model`）。"
+msgstr ""
+"本页回答这个产物包含什么、加载器检查什么、均匀构建器留下什么空白，以及文件如何被识别。它不回答一次反馈改变什么——那是 :doc"
+":`learning-from-feedback` ——也不重复加载器逐字段的说明（:doc:`../guides/load-a-bayes-"
+"model`）。"
 
-#: ../../source/bayesian/the-model.rst:11 9d362ac3c74d403cbfce04c06adb6700
+#: ../../source/bayesian/the-model.rst:11 5a55d0c64d5d4b279535fed00afb5307
 msgid "The artefact in memory"
 msgstr "内存中的产物"
 
-#: ../../source/bayesian/the-model.rst:13 2c96a0a3a26a4f869cadd7bef36efb7b
+#: ../../source/bayesian/the-model.rst:13 b28fa181be9045adbcb929b24a32cf0a
 msgid ""
 "A ``Model`` is two version strings, a shared object, an order and a map "
 "of attributes (``model.hpp:72``). The shared object holds the "
 "vocabularies, bin edges and constraints (``model.hpp:75``); the order is "
 "target names (``model.hpp:76``) and the map is keyed by them "
 "(``model.hpp:77``)."
-msgstr "一个 ``Model`` 是两个版本字符串、一个共享对象、一个顺序和一张属性映射（``model.hpp:72``）。共享对象持有词表、分箱边界和约束（``model.hpp:75``）；顺序是目标名（``model.hpp:76``），映射以它们为键（``model.hpp:77``）。"
+msgstr ""
+"一个 ``Model`` "
+"是两个版本字符串、一个共享对象、一个顺序和一张属性映射（``model.hpp:72``）。共享对象持有词表、分箱边界和约束（``model.hpp:75``）；顺序是目标名（``model.hpp:76``），映射以它们为键（``model.hpp:77``）。"
 
-#: ../../source/bayesian/the-model.rst:18 985e765b9ada4db3adf5fb372ec34609
+#: ../../source/bayesian/the-model.rst:18 f888890a2e4d4c14acdde54f67fc7d33
 msgid ""
 "One ``Attribute`` is one target (``model.hpp:57``). Four members carry "
 "what inference reads, one flag decides whether the fallback row learns, "
 "and one member nothing reads:"
-msgstr "一个 ``Attribute`` 就是一个目标（``model.hpp:57``）。四个成员承载推理所读的东西，一个标志决定回退行是否学习，还有一个成员没有任何东西读："
+msgstr ""
+"一个 ``Attribute`` "
+"就是一个目标（``model.hpp:57``）。四个成员承载推理所读的东西，一个标志决定回退行是否学习，还有一个成员没有任何东西读："
 
-#: ../../source/bayesian/the-model.rst:22 bf2075d44d2d4d4191428965e12ab448
+#: ../../source/bayesian/the-model.rst:22 4384cfc057024bb69b1b847d09f378e6
 msgid "What an attribute carries"
 msgstr "一个属性承载什么"
 
-#: ../../source/bayesian/the-model.rst:26 57163be246b44bcda11aeb2b0aee93bc
+#: ../../source/bayesian/the-model.rst:26 cfb1d5a6b9ff46ae958bb4de498c7716
 msgid "Member"
 msgstr "成员"
 
-#: ../../source/bayesian/the-model.rst:27 b58914c72e5f4564b7edef32235ac6af
+#: ../../source/bayesian/the-model.rst:27 6f58c3f245c94e7f8ee611e8b01c5c78
 msgid "What it holds"
 msgstr "它装什么"
 
-#: ../../source/bayesian/the-model.rst:28 510601b5981143dda35f52094a705c26
+#: ../../source/bayesian/the-model.rst:28 e8e6d5e8236d4aaf9a94a88a37baaac2
 msgid "Read by"
 msgstr "由谁读"
 
-#: ../../source/bayesian/the-model.rst:29 1ebeeef6e86e4a22996e29271899f1ca
+#: ../../source/bayesian/the-model.rst:29 6f48575ec5314370939737452122800e
 msgid "``support``"
 msgstr "``support``"
 
-#: ../../source/bayesian/the-model.rst:30 156c0cc908a14d5db682b8af896f1e32
+#: ../../source/bayesian/the-model.rst:30 c6ea1c4b9bf34db4be38799389b42461
 msgid "the target's own output vocabulary: category names or bin edges"
 msgstr "目标自己的输出词表：类别名或分箱边界"
 
-#: ../../source/bayesian/the-model.rst:31 7fc9f46587494e828a59ea506b477f8d
+#: ../../source/bayesian/the-model.rst:31 44b6ded969644958a982457eb32c7d78
 msgid "the returned value and the row width (``infer.hpp:55``)"
 msgstr "返回值与行宽（``infer.hpp:55``）"
 
-#: ../../source/bayesian/the-model.rst:32 d049ff83ae614d03abf50a6708cc4ad1
+#: ../../source/bayesian/the-model.rst:32 9908e42c4a764591ad40bdef7d5110b9
 msgid "``condition_schema``"
 msgstr "``condition_schema``"
 
-#: ../../source/bayesian/the-model.rst:33 2ce1e9fec5f5492caa071149632673d1
+#: ../../source/bayesian/the-model.rst:33 6a12680b36554a28a2a486735a031c17
 msgid "the evidence dimensions, each with a name, a source and a value type"
 msgstr "证据维度，每个带名称、来源和值类型"
 
-#: ../../source/bayesian/the-model.rst:34 07da8978279f4d07b0bf90aa74128ade
+#: ../../source/bayesian/the-model.rst:34 3ff39edeb38a4645aa126110773316fa
 msgid "locating a row and sizing it (``infer.hpp:230``)"
 msgstr "定位一行并定出它的大小（``infer.hpp:230``）"
 
-#: ../../source/bayesian/the-model.rst:35 7e3a75ad78bd43e680276c54f155f4b9
+#: ../../source/bayesian/the-model.rst:35 9bb7f5c7100247ce83ea677e79e98a82
 msgid "``arrays``"
 msgstr "``arrays``"
 
-#: ../../source/bayesian/the-model.rst:36 75bc2e61e28b4a1596bb58fe39cf64fa
+#: ../../source/bayesian/the-model.rst:36 ec51407dccfc4f66a6948842e7fe8f94
 msgid "the arrays, keyed by name: counts and, optionally, a mask"
 msgstr "按名称索引的数组：计数，以及可选的掩码"
 
-#: ../../source/bayesian/the-model.rst:37 a78e9250bb58458a98e49b8debee5d8f
+#: ../../source/bayesian/the-model.rst:37 852c2a4bb3c34864a247db9d6fbe254b
 msgid "every read and every increment (``infer.hpp:98``)"
 msgstr "每次读取和每次增量（``infer.hpp:98``）"
 
-#: ../../source/bayesian/the-model.rst:38 341d8bcab02e4cba86a486fe24e11ce7
+#: ../../source/bayesian/the-model.rst:38 d57ae703e29f46bfbb42c799b370feba
 msgid "``gate``"
 msgstr "``gate``"
 
-#: ../../source/bayesian/the-model.rst:39 522b736f8c2d47b69e0249731996ac66
+#: ../../source/bayesian/the-model.rst:39 7fe4178a8de64113b387c5eb54894090
 msgid "whether the field applies at all, and the sentinel when it does not"
 msgstr "该字段是否适用，以及不适用时的哨兵值"
 
-#: ../../source/bayesian/the-model.rst:40 5e3b89cb42d745fa8a37b1349f94c25f
+#: ../../source/bayesian/the-model.rst:40 4ee6258975b4475c82730b2f6a11c290
 msgid "the branch before inference (``infer.hpp:799``)"
 msgstr "推理之前的那条分支（``infer.hpp:799``）"
 
-#: ../../source/bayesian/the-model.rst:41 f7d746493eb344f69cd4aa9217cfe0eb
+#: ../../source/bayesian/the-model.rst:41 4b421ad762ec4d4dac269aa2b84b8819
 msgid "``m0_frozen``"
 msgstr "``m0_frozen``"
 
-#: ../../source/bayesian/the-model.rst:42 d8a27e21277a424f87a45f657a7e6640
+#: ../../source/bayesian/the-model.rst:42 e6fde192c80d42bc94db7a49d412a9a0
 msgid "whether feedback may move the fallback row"
 msgstr "反馈是否可以移动回退行"
 
-#: ../../source/bayesian/the-model.rst:43 5e26b0d339294a6cb9d2037b605f5004
+#: ../../source/bayesian/the-model.rst:43 4505716f8f3f42919440a0f388b82beb
 msgid "the update (``update.hpp:167``)"
 msgstr "更新（``update.hpp:167``）"
 
-#: ../../source/bayesian/the-model.rst:44 5b1c31f7d6ee402f9e1dc79f34eb9a34
+#: ../../source/bayesian/the-model.rst:44 3194ffbb2c3c4a13bbbfb8f0a171c951
 msgid "``constraints``"
 msgstr "``constraints``"
 
-#: ../../source/bayesian/the-model.rst:45 e279d109878642ee9086b82af3cfab8e
+#: ../../source/bayesian/the-model.rst:45 be674eef8c1e4206a636815717302986
 msgid "a list the loader copies"
 msgstr "一张加载器会复制的列表"
 
-#: ../../source/bayesian/the-model.rst:46 ce7a535e1b114f359d3ac1882aebf860
+#: ../../source/bayesian/the-model.rst:46 da712086a7d242d0bb8b214de15015b5
 msgid "nothing here: no inference or update code reads it (``model.cpp:118``)"
 msgstr "这里没有：没有任何推理或更新代码读它（``model.cpp:118``）"
 
-#: ../../source/bayesian/the-model.rst:48 7a7175fef7294d5397cdf71461038773
+#: ../../source/bayesian/the-model.rst:48 647db88acaee4ed48f5008284cd7f434
 msgid ""
 "An array is a dtype tag, a shape and a payload (``model.hpp:29``). Its "
 "four accessors check neither bound nor dtype (``model.hpp:9``), so a "
 "wrong accessor is a crash rather than an error."
-msgstr "一个数组是一个 dtype 标签、一个形状和一段载荷（``model.hpp:29``）。它的四个访问器既不检查边界也不检查 dtype（``model.hpp:9``），所以用错访问器是崩溃，而不是错误。"
+msgstr ""
+"一个数组是一个 dtype 标签、一个形状和一段载荷（``model.hpp:29``）。它的四个访问器既不检查边界也不检查 "
+"dtype（``model.hpp:9``），所以用错访问器是崩溃，而不是错误。"
 
-#: ../../source/bayesian/the-model.rst:53 af4e07f426724307bef33fbf09c38a5f
+#: ../../source/bayesian/the-model.rst:53 27c43f974a7f4e6ca1aca3a0bcf00bc6
 msgid "Target values are not in ``shared``"
 msgstr "目标值不在 ``shared`` 里"
 
-#: ../../source/bayesian/the-model.rst:55 de2dba903c6a4ebfae934eda3456b3d1
+#: ../../source/bayesian/the-model.rst:55 118e07e45c1c4d63a680746267ce0346
 msgid ""
 "The two vocabularies are separate, and confusing them produces an index "
 "that means nothing. An observed categorical dimension's values live in "
@@ -159,13 +167,17 @@ msgid ""
 "(``infer.hpp:241``); a target's values live in its own ``support``, which"
 " inference returns (``infer.hpp:55``). A name can appear in both at "
 "different positions, so compare by text, not by index."
-msgstr "两套词表是分开的，把它们混起来会产生一个毫无意义的索引。一个被观测的类别维度的值住在 ``shared.vocabularies[domain]``，它决定该维度的大小（``infer.hpp:241``）；一个目标的值住在它自己的 ``support`` 里，推理返回的是后者（``infer.hpp:55``）。同一个名字可以以不同位置出现在两边，所以按文本比较，不要按下标比较。"
+msgstr ""
+"两套词表是分开的，把它们混起来会产生一个毫无意义的索引。一个被观测的类别维度的值住在 "
+"``shared.vocabularies[domain]``，它决定该维度的大小（``infer.hpp:241``）；一个目标的值住在它自己的"
+" ``support`` "
+"里，推理返回的是后者（``infer.hpp:55``）。同一个名字可以以不同位置出现在两边，所以按文本比较，不要按下标比较。"
 
-#: ../../source/bayesian/the-model.rst:63 f77ee38d2cbf4ea5ba8731240ae81c69
+#: ../../source/bayesian/the-model.rst:63 668e045c89444e01a8f939eda2f61694
 msgid "Two arrays and one flag"
 msgstr "两个数组和一个标志"
 
-#: ../../source/bayesian/the-model.rst:65 4e3ffe3beafc4dfda725a019fc10fd89
+#: ../../source/bayesian/the-model.rst:65 d610282c8f2d411399d8a93135878af6
 #, python-brace-format
 msgid ""
 "``alpha`` is the table that carries evidence. Its shape is one row per "
@@ -173,18 +185,24 @@ msgid ""
 " k}`` and fills every entry with one (``uniform_model.hpp:159``). "
 "``m0_alpha`` is a single row of ``k`` entries "
 "(``uniform_model.hpp:165``), used when a cell holds no evidence."
-msgstr "``alpha`` 是承载证据的那张表。它的形状是每个 cell 一行、每个输出值一个条目；均匀构建器写成 ``{cells, k}``，并把每个条目填成 1（``uniform_model.hpp:159``）。``m0_alpha`` 是一行 ``k`` 个条目（``uniform_model.hpp:165``），在 cell 没有证据时使用。"
+msgstr ""
+"``alpha`` 是承载证据的那张表。它的形状是每个 cell 一行、每个输出值一个条目；均匀构建器写成 ``{cells, "
+"k}``，并把每个条目填成 1（``uniform_model.hpp:159``）。``m0_alpha`` 是一行 ``k`` "
+"个条目（``uniform_model.hpp:165``），在 cell 没有证据时使用。"
 
-#: ../../source/bayesian/the-model.rst:71 6322974a62464632b8451857f18f6718
+#: ../../source/bayesian/the-model.rst:71 71b526aa5cd54bed9c3e8e305ec517c1
 msgid ""
 "\"Empty\" is computed, not stored: a row counts as empty when all its "
 "entries are equal (``infer.hpp:82``). A row of ``[2, 2, 2]`` is therefore"
 " as empty as ``[1, 1, 1]``, and inference falls back to ``m0_alpha`` for "
 "both (``infer.hpp:110``). Nothing in the file records that a row was once"
 " different."
-msgstr "“空”是算出来的，不是存下来的：一行的所有条目相等时就算空（``infer.hpp:82``）。所以 ``[2, 2, 2]`` 这一行和 ``[1, 1, 1]`` 一样空，推理对两者都回退到 ``m0_alpha`` （``infer.hpp:110``）。文件里没有任何东西记录这一行曾经不同。"
+msgstr ""
+"“空”是算出来的，不是存下来的：一行的所有条目相等时就算空（``infer.hpp:82``）。所以 ``[2, 2, 2]`` 这一行和 "
+"``[1, 1, 1]`` 一样空，推理对两者都回退到 ``m0_alpha`` "
+"（``infer.hpp:110``）。文件里没有任何东西记录这一行曾经不同。"
 
-#: ../../source/bayesian/the-model.rst:76 61d16eed43f541c692f2ad06c9a0f3e3
+#: ../../source/bayesian/the-model.rst:76 c698567437244681aa0c342b62c8658a
 msgid ""
 "``m0_frozen`` guards exactly one write. When it is true, feedback skips "
 "the ``m0_alpha`` increment (``update.hpp:167``) while ``alpha`` still "
@@ -193,38 +211,45 @@ msgid ""
 "its fallback at the declared distribution while a located cell can still "
 "move. The flag is a boolean in the header, defaulting to false when "
 "absent (``model.hpp:67``)."
-msgstr "``m0_frozen`` 恰好守住一次写入。它为真时，反馈跳过 ``m0_alpha`` 增量（``update.hpp:167``），而 ``alpha`` 仍然学习（``update.hpp:216``）。构建器在它产出的每个属性上把它置为真（``uniform_model.hpp:171``），所以一个交付的均匀模型把回退保持在声明的分布上，而一个定位到的 cell 仍然可以移动。这个标志是头部里的一个布尔值，缺失时默认为假（``model.hpp:67``）。"
+msgstr ""
+"``m0_frozen`` 恰好守住一次写入。它为真时，反馈跳过 ``m0_alpha`` 增量（``update.hpp:167``），而 "
+"``alpha`` "
+"仍然学习（``update.hpp:216``）。构建器在它产出的每个属性上把它置为真（``uniform_model.hpp:171``），所以一个交付的均匀模型把回退保持在声明的分布上，而一个定位到的"
+" cell 仍然可以移动。这个标志是头部里的一个布尔值，缺失时默认为假（``model.hpp:67``）。"
 
-#: ../../source/bayesian/the-model.rst:84 73f2aed18fb64c14a25edc25b385829e
+#: ../../source/bayesian/the-model.rst:84 478fbca16d85415abda4db9bd0bfb062
 msgid "What the loader accepts, and how it refuses"
 msgstr "加载器接受什么，以及它如何拒绝"
 
-#: ../../source/bayesian/the-model.rst:86 a604b3b2778c436d9a3749f96f85f7f1
+#: ../../source/bayesian/the-model.rst:86 84ac0edb7d5f461799fe80dac37d2477
 msgid ""
 "``load_model`` reads a path and hands the bytes to ``load_model_bytes`` "
 "(``model.cpp:66``); both entry points run the same checks. The codes "
 "separate format from shape: a file that is not a whole model is "
 "``XPERT_ERR_MODEL_SCHEMA``, and a file that parses but cannot be "
 "addressed is ``XPERT_ERR_MODEL_SHAPE``."
-msgstr "``load_model`` 读一个路径，把字节交给 ``load_model_bytes`` （``model.cpp:66``）；两个入口跑同一批检查。错误码把格式与形状分开：一个不完整的模型文件是 ``XPERT_ERR_MODEL_SCHEMA``，一个能解析但无法寻址的文件是 ``XPERT_ERR_MODEL_SHAPE``。"
+msgstr ""
+"``load_model`` 读一个路径，把字节交给 ``load_model_bytes`` "
+"（``model.cpp:66``）；两个入口跑同一批检查。错误码把格式与形状分开：一个不完整的模型文件是 "
+"``XPERT_ERR_MODEL_SCHEMA``，一个能解析但无法寻址的文件是 ``XPERT_ERR_MODEL_SHAPE``。"
 
-#: ../../source/bayesian/the-model.rst:92 1b48fbddea934f56bd19510d4edea477
+#: ../../source/bayesian/the-model.rst:92 9e6fc0c99be948dba3e59ffd609e6d94
 msgid "The checks, in the order the loader makes them"
 msgstr "这些检查，按加载器执行的顺序"
 
-#: ../../source/bayesian/the-model.rst:96 36723195c68342d18ee23a6c9d587250
+#: ../../source/bayesian/the-model.rst:96 02f6d15befbf49c6ad193e76d557193c
 msgid "Check"
 msgstr "检查"
 
-#: ../../source/bayesian/the-model.rst:97 d0904c39f8ef47d1b5f734eac955dac4
+#: ../../source/bayesian/the-model.rst:97 6766f02b158c45f8b84b89730996913c
 msgid "Code on failure"
 msgstr "失败时的错误码"
 
-#: ../../source/bayesian/the-model.rst:98 be1757df519940059c6746b67c98cd32
+#: ../../source/bayesian/the-model.rst:98 81ebbd3256084a0a8f7d31f15064442a
 msgid "Line"
 msgstr "行号"
 
-#: ../../source/bayesian/the-model.rst:99 b5decf946d2e409ca9d1c4abbb649781
+#: ../../source/bayesian/the-model.rst:99 7a30dfbc639541009f48576a5fd1d954
 msgid "the file opens"
 msgstr "文件能打开"
 
@@ -232,80 +257,80 @@ msgstr "文件能打开"
 #: ../../source/bayesian/the-model.rst:103
 #: ../../source/bayesian/the-model.rst:106
 #: ../../source/bayesian/the-model.rst:109
-#: ../../source/bayesian/the-model.rst:112 07032853760449d0a834e22f7cf51611
-#: 78606d4f382e4e3f9127dff00888de78 8c9eef15a665434ab58f8435697e2511
-#: 9f88ac6737864ce2a64b0cf9cf2039f3 eebabe0875f84c42baf389501f6a1875
+#: ../../source/bayesian/the-model.rst:112 084fdc0f3c2a47a3a3aea0869f5586ce
+#: 123d4b76f1934947868aed4e9c11e747 4e6e8145ef6d48ecaf7462cf1f75dd58
+#: 6be528bef02d4d2f9e68a4f75a938a0f b445fefac94e447291d0ea4f6d106eba
 msgid "``MODEL_SCHEMA``"
 msgstr "``MODEL_SCHEMA``"
 
-#: ../../source/bayesian/the-model.rst:101 2e263bf45e984e18ac9212181469060a
+#: ../../source/bayesian/the-model.rst:101 05277d42b175441e91124e12ef512433
 msgid "``model.cpp:54``"
 msgstr "``model.cpp:54``"
 
-#: ../../source/bayesian/the-model.rst:102 feab135ab0a449e3a6af55c6d17641d1
+#: ../../source/bayesian/the-model.rst:102 284b5df842bb4c84a1770a18798d9df6
 msgid "the file is at least four bytes, so a length exists"
 msgstr "文件至少四个字节，所以长度存在"
 
-#: ../../source/bayesian/the-model.rst:104 3fb3de62320d4be1acba9f7b1a2fee54
+#: ../../source/bayesian/the-model.rst:104 55e7bc27de704b7e917e2741179ad0d3
 msgid "``model.cpp:60``"
 msgstr "``model.cpp:60``"
 
-#: ../../source/bayesian/the-model.rst:105 e37117ef8d8744de8eee44e5a64e1dfd
+#: ../../source/bayesian/the-model.rst:105 225d8d14e3bf43198026343dd48172d2
 msgid "the length prefix ends inside the file"
 msgstr "长度前缀结束在文件内部"
 
-#: ../../source/bayesian/the-model.rst:107 c824a677b54c4d2b9f7df237abbad5f3
+#: ../../source/bayesian/the-model.rst:107 67ec0d1e909843b2b0debcfe9260aa5c
 msgid "``model.cpp:81``"
 msgstr "``model.cpp:81``"
 
-#: ../../source/bayesian/the-model.rst:108 755fb6880ad74e959beb5e2ea526a8b7
+#: ../../source/bayesian/the-model.rst:108 18038daa90474cd19cbda69e452abd37
 msgid "the header parses as JSON"
 msgstr "头部能按 JSON 解析"
 
-#: ../../source/bayesian/the-model.rst:110 aa32c7cc5175465d955bb320903b0394
+#: ../../source/bayesian/the-model.rst:110 73f35e3b301148799fc617e9972b8e9a
 msgid "``model.cpp:88``"
 msgstr "``model.cpp:88``"
 
-#: ../../source/bayesian/the-model.rst:111 83411ac712144ffd8610fe66e2afdb85
+#: ../../source/bayesian/the-model.rst:111 ae3e3cf7f7cb49b899e5beb86f7fac2d
 msgid "``schema_version`` is present and not empty"
 msgstr "``schema_version`` 存在且非空"
 
-#: ../../source/bayesian/the-model.rst:113 5010713c077a4f2fa87954445875c1bb
+#: ../../source/bayesian/the-model.rst:113 79c995687be14972862482fd8cf67d4a
 msgid "``model.cpp:94``"
 msgstr "``model.cpp:94``"
 
-#: ../../source/bayesian/the-model.rst:114 de938c5d701f494c83fada93a82e875b
+#: ../../source/bayesian/the-model.rst:114 906d7ece1eb248aba2bee62c63bb7a0b
 msgid "``attributes`` is an array"
 msgstr "``attributes`` 是一个数组"
 
 #: ../../source/bayesian/the-model.rst:115
 #: ../../source/bayesian/the-model.rst:118
-#: ../../source/bayesian/the-model.rst:121 9aebf9c4bea2457aadcc810cb045bb58
-#: b84287d7c9564bae93dd11516f7b6ee5 ee7d1fcff7644a7f916399a4a3f4f4a9
+#: ../../source/bayesian/the-model.rst:121 60bcc0d7729d4ddea54472b7d385f056
+#: 70f11e7416bd4cc793d68c1db0c38b1a d7d30c6812d94ff7a697d0e68b2fbb68
 msgid "``MODEL_SHAPE``"
 msgstr "``MODEL_SHAPE``"
 
-#: ../../source/bayesian/the-model.rst:116 5e571993e93a4662ba94b99bc5cd6389
+#: ../../source/bayesian/the-model.rst:116 bfc5d5644fac40f1aa97212de651bd81
 msgid "``model.cpp:97``"
 msgstr "``model.cpp:97``"
 
-#: ../../source/bayesian/the-model.rst:117 9aee319bc6004d519af8f3941bb7c019
+#: ../../source/bayesian/the-model.rst:117 e5a8dda4e2c64819943e0265268aae27
 msgid "each array's offset and length stay inside the body"
 msgstr "每个数组的偏移和长度都留在主体内部"
 
-#: ../../source/bayesian/the-model.rst:119 f89e051a22344b3587413e43562d0dda
+#: ../../source/bayesian/the-model.rst:119 5ee8b62849f64147a2ffc1611013a61e
 msgid "``model.cpp:136``"
 msgstr "``model.cpp:136``"
 
-#: ../../source/bayesian/the-model.rst:120 4133973a2d12437f82eebd9d1c44cbd5
+#: ../../source/bayesian/the-model.rst:120 6600fa331d334dc09d53bafea29b3f71
 msgid "each array's ``dtype`` is ``float32`` or ``int32``"
 msgstr "每个数组的 ``dtype`` 是 ``float32`` 或 ``int32``"
 
-#: ../../source/bayesian/the-model.rst:122 418f718b9f0d465d942c8c66276fec6c
+#: ../../source/bayesian/the-model.rst:122 af3b99d476864e2fb49c4faae5657a68
 msgid "``model.cpp:147``"
 msgstr "``model.cpp:147``"
 
-#: ../../source/bayesian/the-model.rst:124 b29a84875050448497cf8dcdb94192f2
+#: ../../source/bayesian/the-model.rst:124 ed243c4f4f8745db98b0a3dc8f7bf974
 msgid ""
 "Version is presence, not compatibility. The loader compares "
 "``schema_version`` with nothing (``model.cpp:94``); neither loader "
@@ -313,9 +338,11 @@ msgid ""
 "named for a version mismatch has no producer here (``error.hpp:13``). A "
 "file that declares any non-empty version loads the same way; comparing it"
 " is the caller's job."
-msgstr "版本只是存在，不是兼容。加载器从不拿 ``schema_version`` 与任何东西比较（``model.cpp:94``）；两个加载器签名都不接收期望版本（``model.hpp:96``），而那个名字表示版本不匹配的错误码在这里没有生产者（``error.hpp:13``）。一个声明了任意非空版本的文件都以同样方式加载；比较它是调用方的事。"
+msgstr ""
+"版本只是存在，不是兼容。加载器从不拿 ``schema_version`` "
+"与任何东西比较（``model.cpp:94``）；两个加载器签名都不接收期望版本（``model.hpp:96``），而那个名字表示版本不匹配的错误码在这里没有生产者（``error.hpp:13``）。一个声明了任意非空版本的文件都以同样方式加载；比较它是调用方的事。"
 
-#: ../../source/bayesian/the-model.rst:130 58327a56b00a4b70b0a3e56a9df1e711
+#: ../../source/bayesian/the-model.rst:130 36633a13ba794a6a8572ff98cf8f47ca
 msgid ""
 "The same asymmetry runs through the rest of the header. A missing "
 "``target_attribute`` is read as the empty string, because the key is read"
@@ -324,13 +351,17 @@ msgid ""
 "member leaves the attribute with no arrays (``model.cpp:121``), which "
 "inference later reports as a shape failure (``infer.hpp:101``). The "
 "loader validates addresses, not meaning."
-msgstr "同样的不对称贯穿头部其余部分。缺失的 ``target_attribute`` 会被读成空字符串，因为读这个键时没有存在性检查，而字符串访问器对缺失值回答空（``model.cpp:113``、``json.hpp:70``）。缺失的 ``arrays`` 成员让该属性没有任何数组（``model.cpp:121``），推理稍后把它报告为形状失败（``infer.hpp:101``）。加载器校验的是地址，不是含义。"
+msgstr ""
+"同样的不对称贯穿头部其余部分。缺失的 ``target_attribute`` "
+"会被读成空字符串，因为读这个键时没有存在性检查，而字符串访问器对缺失值回答空（``model.cpp:113``、``json.hpp:70``）。缺失的"
+" ``arrays`` "
+"成员让该属性没有任何数组（``model.cpp:121``），推理稍后把它报告为形状失败（``infer.hpp:101``）。加载器校验的是地址，不是含义。"
 
-#: ../../source/bayesian/the-model.rst:139 53ee8678b1ac429bbcdb4e61ea4e0301
+#: ../../source/bayesian/the-model.rst:139 5130faafd71a4fc0b96cba0de23844c4
 msgid "The uniform builder: a valid model, nothing learned"
 msgstr "均匀构建器：一个有效模型，什么都没学到"
 
-#: ../../source/bayesian/the-model.rst:141 99a0e91368d8494d82bb1dbf372dd4a4
+#: ../../source/bayesian/the-model.rst:141 a7ae3390842a4230aff09083fafb518f
 msgid ""
 "``UniformModelBuilder`` declares conditioning dimensions and then one "
 "target per attribute (``uniform_model.hpp:7``). For each target it writes"
@@ -341,9 +372,16 @@ msgid ""
 " a missing observation falls back rather than being refused "
 "(``uniform_model.hpp:87``). ``finish()`` returns the model by value "
 "(``uniform_model.hpp:120``); nothing validates it on the way out."
-msgstr "``UniformModelBuilder`` 先声明条件维度，然后为每个属性声明一个目标（``uniform_model.hpp:7``）。对每个目标，它写出每个 cell 一行、填满 1（``uniform_model.hpp:160``），一行填满 1 的回退行（``uniform_model.hpp:166``），一个为 0 的保守下标（``uniform_model.hpp:146``），以及冻结标志（``uniform_model.hpp:171``）。每个维度都标成 ``m0_fallback``，所以缺失的观测会回退，而不是被拒绝（``uniform_model.hpp:87``）。``finish()`` 按值返回模型（``uniform_model.hpp:120``）；出去的路上没有任何东西校验它。"
+msgstr ""
+"``UniformModelBuilder`` "
+"先声明条件维度，然后为每个属性声明一个目标（``uniform_model.hpp:7``）。对每个目标，它写出每个 cell 一行、填满 "
+"1（``uniform_model.hpp:160``），一行填满 1 的回退行（``uniform_model.hpp:166``），一个为 0"
+" "
+"的保守下标（``uniform_model.hpp:146``），以及冻结标志（``uniform_model.hpp:171``）。每个维度都标成"
+" ``m0_fallback``，所以缺失的观测会回退，而不是被拒绝（``uniform_model.hpp:87``）。``finish()``"
+" 按值返回模型（``uniform_model.hpp:120``）；出去的路上没有任何东西校验它。"
 
-#: ../../source/bayesian/the-model.rst:150 a0c2607207d4457c8545371967ab704a
+#: ../../source/bayesian/the-model.rst:150 236fb224b6014d10a1226182b8587bdb
 msgid ""
 "What it leaves unlearned is deliberate. Every cell is equal, so every "
 "cell is empty by the equality test (``infer.hpp:82``) and every answer "
@@ -355,41 +393,54 @@ msgid ""
 "each declaration returns the builder itself, and the cell count "
 "multiplies the dimension sizes into an ``std::int64_t`` with no overflow "
 "check (``uniform_model.hpp:9``)."
-msgstr "它留下的未学习状态是刻意的。每个 cell 都相等，所以按相等性判定每个 cell 都是空的（``infer.hpp:82``），每个答案都来自 ``m0_alpha`` （``infer.hpp:110``）。条目相等时众数取最低下标（``infer.hpp:156``），这就是为什么一个未训练的模型在每一行都回答第一个声明的值——也是为什么构建器的注释要求第一个值必须是保守值（``uniform_model.hpp:94``）。构建器也无法报告失败：每次声明返回构建器自身，而 cell 数把各维度大小相乘进一个 ``std::int64_t``，没有溢出检查（``uniform_model.hpp:9``）。"
+msgstr ""
+"它留下的未学习状态是刻意的。每个 cell 都相等，所以按相等性判定每个 cell 都是空的（``infer.hpp:82``），每个答案都来自 "
+"``m0_alpha`` "
+"（``infer.hpp:110``）。条目相等时众数取最低下标（``infer.hpp:156``），这就是为什么一个未训练的模型在每一行都回答第一个声明的值——也是为什么构建器的注释要求第一个值必须是保守值（``uniform_model.hpp:94``）。构建器也无法报告失败：每次声明返回构建器自身，而"
+" cell 数把各维度大小相乘进一个 ``std::int64_t``，没有溢出检查（``uniform_model.hpp:9``）。"
 
-#: ../../source/bayesian/the-model.rst:160 b0719f6157814798be4662c1af86d684
+#: ../../source/bayesian/the-model.rst:160 2a75dd00479c4f09bdc232118f5ab601
 msgid ""
 "The conformance check for a Bayesian pack reads the model the builder "
 "produces: each attribute must have an ``alpha`` array "
-"(``conformance.hpp:278``), be empty at cell zero "
-"(``conformance.hpp:281``), declare ``conservative_index`` zero "
-"(``conformance.hpp:293``), and answer index zero "
-"(``conformance.hpp:324``) with equal probabilities on an empty "
-"observation (``conformance.hpp:330``)."
-msgstr "贝叶斯包的符合性检查读的正是构建器产出的模型：每个属性必须有 ``alpha`` 数组（``conformance.hpp:278``）、在第 0 个 cell 为空（``conformance.hpp:281``）、声明 ``conservative_index`` 为 0（``conformance.hpp:293``），并在空观测上以相等概率回答下标 0（``conformance.hpp:324``、``conformance.hpp:330``）。"
+"(``conformance.hpp:279``), carry a uniform alpha "
+"(``conformance.hpp:283``), declare ``support`` (``conformance.hpp:291``) "
+"with ``conservative_index`` zero (``conformance.hpp:297``), and answer "
+"index zero (``conformance.hpp:326``) with equal probabilities on an empty"
+" observation (``conformance.hpp:335``)."
+msgstr ""
+"贝叶斯包的符合性检查读的正是构建器产出的模型：每个属性必须有 ``alpha`` 数组（``conformance.hpp:279``）、在第 0"
+" 个 cell 为空（``conformance.hpp:281``）、声明 ``conservative_index`` 为 "
+"0（``conformance.hpp:293``），并在空观测上以相等概率回答下标 "
+"0（``conformance.hpp:324``、``conformance.hpp:330``）。"
 
-#: ../../source/bayesian/the-model.rst:166 a204cc3f7eca446b9a7a9999dd9f62a3
+#: ../../source/bayesian/the-model.rst:167 658d17e782ae4ae391401f8bf427257c
 msgid ""
 "A report is only as wide as its checks. ``ok()`` is ``failures.empty()`` "
 "and ignores the ``skipped`` list (``conformance.hpp:80``), so a pack that"
 " does not provide a uniform model reports ok while none of those checks "
-"ran (``conformance.hpp:349``). Read the two lists, not the boolean."
-msgstr "报告只和它的检查一样宽。``ok()`` 就是 ``failures.empty()``，忽略 ``skipped`` 列表（``conformance.hpp:80``），所以一个不提供均匀模型的包会在那些检查一条都没跑的情况下报告 ok（``conformance.hpp:349``）。读两个列表，不要读那个布尔值。"
+"ran (``conformance.hpp:351``). Read the two lists, not the boolean."
+msgstr "一份报告只有它检查过的范围那么宽。``ok()`` 就是 ``failures.empty()``，不看 ``skipped`` 列表（``conformance.hpp:80``），所以一个没有提供均匀模型的包会报告 ok，而那些检查一条都没跑（``conformance.hpp:351``）。要读的是那两个列表，不是这个布尔值。"
+"报告只和它的检查一样宽。``ok()`` 就是 ``failures.empty()``，忽略 ``skipped`` "
+"列表（``conformance.hpp:80``），所以一个不提供均匀模型的包会在那些检查一条都没跑的情况下报告 "
+"ok（``conformance.hpp:349``）。读两个列表，不要读那个布尔值。"
 
-#: ../../source/bayesian/the-model.rst:172 267be812a29545f79d96b1bf98dfc868
+#: ../../source/bayesian/the-model.rst:173 414b24f249674814abf56d0de8904c2d
 msgid "The file on disk"
 msgstr "磁盘上的文件"
 
-#: ../../source/bayesian/the-model.rst:174 98551637e5b047828ab18010bc842bd2
+#: ../../source/bayesian/the-model.rst:175 e9e4873564bf4372b554726987efa094
 msgid ""
 "The format is a four-byte little-endian header length, the header as JSON"
 " text, and a body of raw numbers that the header addresses by byte offset"
 " (``model.cpp:75``, ``model.cpp:85``). No padding, checksum or "
 "compression; each array is copied by its named offset with one bounds "
 "check (``model.cpp:136``)."
-msgstr "格式是一个四字节小端头部长度、作为 JSON 文本的头部，以及一段原始数字主体，头部按字节偏移寻址这段主体（``model.cpp:75``、``model.cpp:85``）。没有填充、校验和或压缩；每个数组按它命名的偏移复制，只做一次边界检查（``model.cpp:136``）。"
+msgstr ""
+"格式是一个四字节小端头部长度、作为 JSON "
+"文本的头部，以及一段原始数字主体，头部按字节偏移寻址这段主体（``model.cpp:75``、``model.cpp:85``）。没有填充、校验和或压缩；每个数组按它命名的偏移复制，只做一次边界检查（``model.cpp:136``）。"
 
-#: ../../source/bayesian/the-model.rst:179 c103549aa7464295af4d0017af221b3e
+#: ../../source/bayesian/the-model.rst:180 62d4b2b5b6224069a8b35a1812d638b3
 msgid ""
 "The writer is not byte-exact. The header goes through ``serialize_json``,"
 " which prints a double with ``std::to_string`` (``json.cpp:327``), so a "
@@ -397,9 +448,11 @@ msgid ""
 "followed by an import changes a float that needed a seventh. Offsets are "
 "recomputed from zero on write (``model.cpp:169``), so an export's byte "
 "layout need not match the file it was loaded from."
-msgstr "写入器不是字节精确的。头部经过 ``serialize_json``，它用 ``std::to_string`` 打印 double（``json.cpp:327``），所以一个值只保留六位小数，不会更多（``model.hpp:11``）；一次导出再导入，会改变一个需要第七位小数的浮点数。偏移在写入时从零重算（``model.cpp:169``），所以一次导出的字节布局不必与它加载时的文件一致。"
+msgstr ""
+"写入器不是字节精确的。头部经过 ``serialize_json``，它用 ``std::to_string`` 打印 "
+"double（``json.cpp:327``），所以一个值只保留六位小数，不会更多（``model.hpp:11``）；一次导出再导入，会改变一个需要第七位小数的浮点数。偏移在写入时从零重算（``model.cpp:169``），所以一次导出的字节布局不必与它加载时的文件一致。"
 
-#: ../../source/bayesian/the-model.rst:186 332d11a82eae418c89b1bb833725cf51
+#: ../../source/bayesian/the-model.rst:187 2006497a78494a52a14c385d83ace886
 msgid ""
 "The reader is recursive: ``parse_value`` recurses once for each object "
 "and each array it meets (``json.cpp:43``, ``json.cpp:49``, "
@@ -409,13 +462,17 @@ msgid ""
 "entry point hands caller bytes to the same parser (``json.cpp:7``). The "
 "JSON boundary is therefore not only a load-time boundary, and it has no "
 "depth limit at either entry."
-msgstr "读取器是递归的：``parse_value`` 每遇到一个对象和数组就递归一次（``json.cpp:43``、``json.cpp:49``、``json.cpp:52``），而唯一的边界是输入长度（``json.cpp:7``）。深层嵌套的文本会耗尽栈，而不是返回一个错误码。那段文本不必来自文件：C 推理入口把调用方给的字节交给同一个解析器（``json.cpp:7``）。所以 JSON 边界不只是加载期的边界，而且它在两个入口都没有深度限制。"
+msgstr ""
+"读取器是递归的：``parse_value`` "
+"每遇到一个对象和数组就递归一次（``json.cpp:43``、``json.cpp:49``、``json.cpp:52``），而唯一的边界是输入长度（``json.cpp:7``）。深层嵌套的文本会耗尽栈，而不是返回一个错误码。那段文本不必来自文件：C"
+" 推理入口把调用方给的字节交给同一个解析器（``json.cpp:7``）。所以 JSON "
+"边界不只是加载期的边界，而且它在两个入口都没有深度限制。"
 
-#: ../../source/bayesian/the-model.rst:195 c9464ec4e5764dc0b755b1bd932f7fc3
+#: ../../source/bayesian/the-model.rst:196 01a6d9a67a394724a44e8be799c13adf
 msgid "The file whose size is pinned"
 msgstr "大小被钉住的那个文件"
 
-#: ../../source/bayesian/the-model.rst:197 2c88304e529343429c5552ecf0d382ab
+#: ../../source/bayesian/the-model.rst:198 23f54c23b116411196329a325fd6f0aa
 msgid ""
 "The recorded-vector test runs against one frozen model: 68566 bytes, with"
 " a full sha256 digest beginning ``e201d1a3`` (``kat.json:22``, "
@@ -424,9 +481,11 @@ msgid ""
 "file rather than the reference implementation's training model "
 "(``PROVENANCE.md:10``, ``PROVENANCE.md:11``, ``PROVENANCE.md:13``, "
 "``PROVENANCE.md:26``)."
-msgstr "记录向量测试跑在一个冻结模型上：68566 字节，完整 sha256 摘要以 ``e201d1a3`` 开头（``kat.json:22``、``kat.json:23``）。来源文档记录同样的长度和摘要，说明它的模式和十二个属性，并解释为什么用这个文件而不是参考实现的训练模型（``PROVENANCE.md:10``、``PROVENANCE.md:11``、``PROVENANCE.md:13``、``PROVENANCE.md:26``）。"
+msgstr ""
+"记录向量测试跑在一个冻结模型上：68566 字节，完整 sha256 摘要以 ``e201d1a3`` "
+"开头（``kat.json:22``、``kat.json:23``）。来源文档记录同样的长度和摘要，说明它的模式和十二个属性，并解释为什么用这个文件而不是参考实现的训练模型（``PROVENANCE.md:10``、``PROVENANCE.md:11``、``PROVENANCE.md:13``、``PROVENANCE.md:26``）。"
 
-#: ../../source/bayesian/the-model.rst:204 317b2a9feebc47089af23f336f60bb63
+#: ../../source/bayesian/the-model.rst:205 ed740de3f50f407eb1a1501af231717d
 msgid ""
 "The pin proves identity, not quality. The model the vectors were "
 "generated against is the model in the tree: the check hashes the file and"
@@ -437,11 +496,11 @@ msgid ""
 "swap; that is why the digest is pinned too (``PROVENANCE.md:28``)."
 msgstr "钉子证明身份，不证明质量。生成向量的模型就是树里的这个模型：检查对文件求哈希并与钉子比较（``kat_gate.py:261``、``kat_gate.py:263``），也比较长度（``kat_gate.py:270``）。参考实现里有一个兄弟模型字节数相同而内容不同（``PROVENANCE.md:19``），所以只做长度断言不会发现替换；这就是为什么摘要也被钉住（``PROVENANCE.md:28``）。"
 
-#: ../../source/bayesian/the-model.rst:213 7acf2f60c67447e18845467b454a4ca3
+#: ../../source/bayesian/the-model.rst:214 0b1e7c64c0f1440db15bc34ddddcd305
 msgid "What this page does not claim"
 msgstr "本页不主张什么"
 
-#: ../../source/bayesian/the-model.rst:215 f55faa17421a4760ae05be38526e7c59
+#: ../../source/bayesian/the-model.rst:216 6cad5b0dce304bc6ae46990859e777d6
 msgid ""
 "It does not claim that a file which loads means something: the loader "
 "checks addresses and a dtype, not intent (``model.cpp:136``). It does not"
@@ -450,5 +509,9 @@ msgid ""
 "(``model.hpp:11``), or that a delivered uniform model has been trained or"
 " calibrated: every cell starts equal (``uniform_model.hpp:160``). The "
 "entry points and their error codes are :doc:`../reference/bayes`."
-msgstr "它不主张一个能加载的文件就有意义：加载器检查地址和 dtype，不检查意图（``model.cpp:136``）。它不主张这个格式有保护性的版本管理——版本被复制，从不比较（``model.cpp:103``）。它不主张导出是字节精确的（``model.hpp:11``），也不主张一个交付的均匀模型经过训练或标定：每个 cell 一开始都相等（``uniform_model.hpp:160``）。入口点及其错误码见 :doc:`../reference/bayes`。"
+msgstr ""
+"它不主张一个能加载的文件就有意义：加载器检查地址和 "
+"dtype，不检查意图（``model.cpp:136``）。它不主张这个格式有保护性的版本管理——版本被复制，从不比较（``model.cpp:103``）。它不主张导出是字节精确的（``model.hpp:11``），也不主张一个交付的均匀模型经过训练或标定：每个"
+" cell 一开始都相等（``uniform_model.hpp:160``）。入口点及其错误码见 "
+":doc:`../reference/bayes`。"
 

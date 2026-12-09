@@ -183,7 +183,7 @@ class Monitor:
             pass
 
 
-def run(board, image, label, verbose=False, chain=None):
+def run(board, image, label, verbose=False, chain=None, read_word=None):
     platform = PLATFORMS / f"{board['platform']}.repl"
     if not platform.is_file():
         raise SystemExit(f"run_renode: missing platform description {platform}")
@@ -265,6 +265,14 @@ def run(board, image, label, verbose=False, chain=None):
                             "CPU.SemihostingHandler, so there is no referee")
                 raise RuntimeError(f"no semihosting exit in the log{hint}")
             detail = f"semihosting exit {verdict}"
+        if read_word is not None:
+            out = monitor.cmd(f"sysbus ReadDoubleWord {read_word:#x}")
+            if "There was an error" in out:
+                raise RuntimeError(f"memory read failed at {read_word:#x}: {out.strip()}")
+            words = re.findall(r"0x([0-9a-fA-F]{8})", out)
+            if not words:
+                raise RuntimeError(f"no value read back from {read_word:#x}: {out.strip()}")
+            detail += f", word[{read_word:#x}]={int(words[-1], 16)}"
         monitor.close()
     finally:
         if process.poll() is None:
@@ -296,7 +304,11 @@ def main():
     parser.add_argument("label", nargs="?", default=None, help="display name for the run")
     parser.add_argument("--chain", default=None, help="chain id this image compares")
     parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--read-word", type=lambda value: int(value, 0), default=None,
+                        help="read a 32-bit memory address after execution")
     args = parser.parse_args()
+    if args.read_word is not None and args.read_word < 0:
+        parser.error("--read-word must not be negative")
 
     board = load_board(args.board)
     if board.get("backend") != "renode":
@@ -314,7 +326,7 @@ def main():
 
     label = args.label or board["id"]
     try:
-        return run(board, image, label, args.verbose, args.chain)
+        return run(board, image, label, args.verbose, args.chain, args.read_word)
     except RuntimeError as exc:
         print(f"[run_renode] FAIL {label}: {exc}", file=sys.stderr)
         return 1

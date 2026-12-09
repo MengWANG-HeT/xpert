@@ -14,12 +14,12 @@ safety.
    * - Level
      - What it means
      - What it does not establish
-   * - reference-aligned (``F1``)
+   * - reference-aligned
      - The domain's rule specification is frozen and the implementation is
        compared against that reference.
      - whether the reference is correct for every machine, or produces the
        desired result in the real world
-   * - uncalibrated example (``F2``)
+   * - uncalibrated example
      - A runnable example that shows integration and extension, with its
        assumptions stated.
      - accuracy, effectiveness, or suitability for production use
@@ -39,6 +39,7 @@ Reference agreement answers "does this implementation match its reference?".
 Real-world validation answers a different question: "does the reference work for
 this application?". The first does not prove the second.
 
-The labels themselves are this project's internal shorthand. A page elsewhere on
-this site describes the level in a sentence instead of naming it, because the
-label means nothing until a reader has been to this page.
+Both levels are stated in words wherever a page uses them, so nothing here has
+to be decoded: a page that says "uncalibrated" has said what this page says, and
+this page is where the two words are compared rather than a place to look up a
+code.

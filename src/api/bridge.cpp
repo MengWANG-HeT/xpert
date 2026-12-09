@@ -353,7 +353,7 @@ xpert_err_t xpert_bayes_import(xpert_bayes_model_t* model, const char* data, uin
     return XPERT_OK;
 }
 
-/* ---- 域包 manifest C ABI（合规页单一事实源，§7.5.5） ---- */
+/* ---- 域包 manifest C ABI（合规页的唯一事实源） ---- */
 
 xpert_err_t xpert_pack_manifest_json(const char* pack_id, char* out_json, uint32_t out_cap) {
     if (pack_id == nullptr || out_json == nullptr) {

@@ -47,9 +47,9 @@ struct Verdict {
 };
 
 /// One pack's three answers.  `manifest_claims` is printed beside them because it is the
-/// only part of the conformance report an F1 pack ever reaches: the fidelity gate at
-/// `conformance.hpp:153` returns before the decision-table section, and the resulting
-/// report is indistinguishable from a fully checked one.
+/// only part of the conformance report a reference-aligned pack ever reaches: the fidelity
+/// gate at `conformance.hpp:154` returns before the decision-table section, and the
+/// resulting report is indistinguishable from a fully checked one.
 template <typename Pack> Verdict rule_verdict(const char* id) {
     Verdict v;
     const xpert::ConformanceReport report = xpert::check_rule_pack<Pack>();

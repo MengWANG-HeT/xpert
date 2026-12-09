@@ -48,7 +48,7 @@ class FieldRegistry {
     /**
      * @brief 追加一条声明；重复 canonical 覆盖。
      *
-     * 满载且是新 canonical 时返回 `XPERT_ERR_RANGE`（Q4 / I19）。
+     * 满载且是新 canonical 时返回 `XPERT_ERR_RANGE`。
      */
     [[nodiscard]] Expected<void> add(FieldDecl decl) {
         for (auto& e : entries_) {

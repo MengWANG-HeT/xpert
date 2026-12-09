@@ -2,7 +2,7 @@ EV charging
 ===========
 
 .. domain-banner:: ev_charging_rule
-   :title: Fidelity
+   :title: Status of this example
 
 A charger is asked to answer two questions with one current: how much charge
 the pack already holds, and how long until the next trip. The wrong answer to

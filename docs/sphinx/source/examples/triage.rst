@@ -2,7 +2,7 @@ Work-item triage
 ================
 
 .. domain-banner:: triage_rule
-   :title: Fidelity
+   :title: Status of this example
 
 **This is not a medical device, and it does not triage patients.** It triages service-desk
 and field-service work items. The inputs are how many people are affected and whether their

@@ -43,7 +43,7 @@ inline constexpr SourceRef kSources[] = {
      "https://www.nasa.gov/wp-content/uploads/2023/02/nasa_rcmguide.pdf", "2026-12-04",
      "美国政府公开出版物摘要；只存链接与 ≤2 句摘要，不存档正文",
      "RCM 依据失效后果选择维护方式：同样的风机，支撑卫生间与用作排烟系统的维护方式不同", "high"},
-    {"mt-assumption", "model_knowledge", "conservative-fallback schema (F2)", "", "", "",
+    {"mt-assumption", "model_knowledge", "conservative-fallback schema (uncalibrated)", "", "", "",
      "assumption: Unknown → 立即介入；三档状态与三档关键度为示例分级，非任何设备的失效模型", "low"},
 };
 
@@ -62,7 +62,7 @@ struct MaintenanceOut {
     Certainty certainty = Certainty::Fallback;
 };
 
-/** 维护决策 F2 规则包。 */
+/** 维护决策规则包（示例，未标定）。 */
 struct MaintenanceRulePack {
     struct Vocabulary {};
     struct Derivation {};
@@ -149,7 +149,7 @@ struct MaintenanceRulePack {
     }
 };
 
-/** 维护决策 F2 贝叶斯包：均匀先验，「立即介入」排第 0（保守索引）。 */
+/** 维护决策贝叶斯包（示例，未标定）：均匀先验，「立即介入」排第 0（保守索引）。 */
 struct MaintenanceBayesPack {
     struct Attributes {};
     struct ConditionSchema {};

@@ -393,7 +393,7 @@ TEST(ConformanceFixtures, B1UnnamedLabelFails) {
 TEST(ConformanceFixtures, B4TooManySourcesFails) {
     const auto r = xpert::check_rule_pack<TooManySourcesRule>();
     EXPECT_FALSE(r.ok());
-    EXPECT_TRUE(has_failure(r, "caps a domain at 8")) << join(r.failures);
+    EXPECT_TRUE(has_failure(r, "more than the 8 a domain may declare")) << join(r.failures);
 }
 
 TEST(ConformanceFixtures, MissingContractsIsSkippedNotPassed) {

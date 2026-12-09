@@ -34,7 +34,7 @@ These are the only measured numbers in this repository, and they are **not
 target numbers**. They were taken on an x86-64 desktop so that the benchmark
 harness has a recorded value to compare against later, and so that a change in
 the harness or in the engines shows up as a number rather than as nothing.
-Nothing below answers G9.
+Nothing below answers the question a target budget asks: what your part does.
 
 .. list-table:: Measured on this host, not a target
    :header-rows: 1
@@ -102,7 +102,7 @@ Known limitations
   ``<cmath>``. The remaining ``-ffreestanding`` conflict in the benchmark
   template comes from the pinned etl 20.47.1, whose ``limits.h`` includes
   ``<math.h>`` unconditionally. The rule engine's Cortex-M readiness is
-  already demonstrated by the QEMU KAT build (``--specs=nosys.specs``, no
+  already demonstrated by the QEMU vector build (``--specs=nosys.specs``, no
   ``-ffreestanding``); the benchmark template's flag set is a separate,
   template-owned compatibility question.
 * The benchmark framework emits ``CASE_ERROR`` for a failed case and withholds

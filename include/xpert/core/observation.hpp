@@ -42,7 +42,7 @@ class Observation {
      * @brief 写入一条字段（重复名覆盖）。
      *
      * 满载且是新字段时返回 `XPERT_ERR_RANGE`：定容容器必须有上界拒绝路径，否则第
-     * `kMaxObservationFields + 1` 条会写越界（Q4 / I19）。
+     * `kMaxObservationFields + 1` 条会写越界。
      */
     [[nodiscard]] Expected<void> set(Name name, Modal<Value> value) {
         for (auto& f : fields_) {

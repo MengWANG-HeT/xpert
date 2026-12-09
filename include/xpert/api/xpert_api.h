@@ -93,7 +93,7 @@ xpert_err_t xpert_rule_decide(const char *pack_id, const uint16_t *indices, uint
 /**
  * @brief 取某个域包的均匀先验模型字节流（model.bin 格式）。
  *
- * F2 域的贝叶斯半边没有训练数据，模型是代码里生成的；没有这条入口时
+ * 未标定的示例里，贝叶斯这一半没有训练数据，模型是代码里生成的；没有这条入口时
  * `xpert_bayes_load_model`（只吃文件路径）永远拿不到它，于是这些包在 C ABI 上不可用。
  *
  * @param pack_id 域包 id（"<domain>_bayes"）
@@ -104,7 +104,7 @@ xpert_err_t xpert_rule_decide(const char *pack_id, const uint16_t *indices, uint
  */
 xpert_err_t xpert_bayes_uniform_export(const char *pack_id, char *out_buf, uint32_t buf_cap, uint32_t *out_len);
 
-/* ---- 域包 manifest C ABI（合规页单一事实源，§7.5.5） ---- */
+/* ---- 域包 manifest C ABI（合规页的唯一事实源） ---- */
 
 /** 序列化域包 manifest → JSON（out_json 需预留 out_cap 字节，含结尾 '\0'）。 */
 xpert_err_t xpert_pack_manifest_json(const char *pack_id, char *out_json, uint32_t out_cap);

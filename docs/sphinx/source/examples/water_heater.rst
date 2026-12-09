@@ -2,7 +2,7 @@ Water heater
 ============
 
 .. domain-banner:: water_heater_rule
-   :title: Fidelity
+   :title: Status of this example
 
 A domestic water heater stores energy in a tank and is asked for two
 temperatures that must not be the same: hot enough to be useful, cool enough

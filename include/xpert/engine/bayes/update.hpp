@@ -162,7 +162,7 @@ inline xpert_err_t apply_feedback(Model& model, const BayesFeedback& feedback) {
 
         // m0_alpha 是"观测缺失"落回的那个分布。它默认随反馈更新（与训练侧
         // m0_count[k] += w 先于 cell 定位一致）；但声明了 `m0_frozen` 的属性不更新它 ——
-        // 否则学几次之后，「未知输入 → 最安全输出」（DoD 4）会悄悄失效，而这正是
+        // 否则学几次之后，「未知输入 → 最安全输出」会悄悄失效，而这正是
         // Safety 永不可学习（D-09）防的事。alpha[cell] 照常学，所以闭环不受影响。
         if (!attr.m0_frozen) {
             auto m0_it = attr.arrays.find("m0_alpha");

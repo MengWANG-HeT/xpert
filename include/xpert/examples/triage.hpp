@@ -43,7 +43,7 @@ inline constexpr SourceRef kSources[] = {
     {"tr-itsm-matrix", "vendor_manual", "Incident priority matrix guide (service desk template)",
      "https://kcitsmtoolkit.com/guides/priority-matrix", "2026-12-04",
      "商业网页；只摘录 4×4 影响面/紧急度网格的形状，不复制表格内容", "影响面与紧急度是刻意独立的两个维度", "medium"},
-    {"tr-assumption", "model_knowledge", "conservative-fallback schema (F2)", "", "", "",
+    {"tr-assumption", "model_knowledge", "conservative-fallback schema (uncalibrated)", "", "", "",
      "assumption: 用「阻塞度」代替「紧急度」以只剩可观测的两态；三档影响面为示例分级，非任何 SLA 标定", "low"},
 };
 
@@ -62,7 +62,7 @@ struct TriageOut {
     Certainty certainty = Certainty::Fallback;
 };
 
-/** 工作项分诊 F2 规则包。 */
+/** 工作项分诊规则包（示例，未标定）。 */
 struct TriageRulePack {
     struct Vocabulary {};
     struct Derivation {};
@@ -150,7 +150,7 @@ struct TriageRulePack {
     }
 };
 
-/** 工作项分诊 F2 贝叶斯包：均匀先验，「立即升级」排第 0（保守索引）。 */
+/** 工作项分诊贝叶斯包（示例，未标定）：均匀先验，「立即升级」排第 0（保守索引）。 */
 struct TriageBayesPack {
     struct Attributes {};
     struct ConditionSchema {};

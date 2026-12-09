@@ -2,17 +2,17 @@
  * @mainpage xpert — 通用专家系统框架
  *
  * @section intro [en] Introduction
- *     xpert is a general expert-system framework: a deterministic rule engine and a
- *     Bayesian adaptive engine, dual engines per domain, sharing one ExpertSystem interface.
+ *     xpert is a general expert-system framework: a deterministic rule engine, a
+ *     Bayesian adaptive engine, and two separate interfaces -- neither engine wraps the other.
  * @section intro [zh] 简介
- *     xpert 是通用专家系统框架：规则引擎 + 贝叶斯自适应引擎，每域双引擎，共享 ExpertSystem 接口。
+ *     xpert 是通用专家系统框架：规则引擎 + 贝叶斯自适应引擎，两条接口彼此独立，不是同一个。
  *
  * @section methods [en] Two methods
- *     - RuleEngine: compile-time templates, zero heap (MCU).
- *     - BayesEngine: runtime data-driven, bounded heap (load_model once).
+ *     - Rule engine: compile-time templates, nothing allocated on the decision path (MCU).
+ *     - Bayesian engine: free functions over a header-only schema, bounded heap (load_model once).
  * @section methods [zh] 两种方法
- *     - 规则引擎：编译期模板、零堆（MCU）。
- *     - 贝叶斯引擎：运行期数据驱动、有界堆（load_model 一次性分配）。
+ *     - 规则引擎：编译期模板，决策路径上不分配（MCU）。
+ *     - 贝叶斯引擎：header-only 的 schema 加自由函数，堆有界（load_model 一次性分配）。
  *
  * @section usage [en] Usage
  *     @code{.cpp}

@@ -22,7 +22,7 @@
 
 namespace xpert::examples::dryer {
 
-// 标准 / 能力 / 溯源（F2 域单一事实源，§7.5.5）。
+// 标准 / 能力 / 溯源：这一份就是该域的唯一事实源。
 inline constexpr StandardRef kDryerStandards[] = {
     {"iec60730-1:2022", "IEC 60730-1:2022 Annex H (software classification)"},
     {"iec60335-2-11", "IEC 60335-2-11 (tumble dryers)"},
@@ -40,7 +40,7 @@ inline constexpr SourceRef kDryerSources[] = {
     {"dryer-maytag", "vendor_manual", "Tumble dry: what it means and how to use it (Maytag)",
      "https://www.maytag.com/blog/washers-and-dryers/what-is-tumble-dry.html", "2026-12-04",
      "公开网页；只摘录 low/medium/high 的用途描述", "「低温用于针织/娇贵面料」→ 保守档选择依据", "medium"},
-    {"dryer-assumption", "model_knowledge", "conservative-fallback schema (F2)", "", "", "",
+    {"dryer-assumption", "model_knowledge", "conservative-fallback schema (uncalibrated)", "", "", "",
      "assumption: Unknown → 低温短时，非实测；时长数值为示例常量，不是安全限值", "low"},
 };
 
@@ -61,7 +61,7 @@ struct DryResult {
     Certainty certainty = Certainty::Fallback;
 };
 
-/** 烘干机 F2 规则包（五件套 + 完整决策表）。 */
+/** 烘干机规则包（示例，未标定；五件套 + 完整决策表）。 */
 struct DryerRulePack {
     struct Vocabulary {};
     struct Derivation {};
@@ -125,7 +125,7 @@ struct DryerRulePack {
         return etl::span<const std::size_t>(dims);
     }
 
-    /** 输出域全部标签（DoD 2：每个值有名字）。 */
+    /** 输出域全部标签：每个取值都有名字。 */
     static etl::span<const Name> output_labels() {
         static constexpr Name labels[] = {"low", "medium", "high"};
         return etl::span<const Name>(labels);
@@ -163,7 +163,7 @@ struct DryerRulePack {
     }
 };
 
-/** 烘干机 F2 贝叶斯包：均匀先验，「低温」排第 0（A2 保守索引）。 */
+/** 烘干机贝叶斯包（示例，未标定）：均匀先验，「低温」排第 0（保守索引）。 */
 struct DryerBayesPack {
     struct Attributes {};
     struct ConditionSchema {};

@@ -32,14 +32,14 @@
 
 namespace xpert {
 
-/** 全部规则包（F1 + F2）。新增域在末尾加一行。 */
+/** 全部规则包：参考对齐的与未标定的都在这里。新增域在末尾加一行。 */
 using RulePackList = TypeList<examples::washing_machine::WashingRulePack, examples::dryer::DryerRulePack,
                               examples::dishwasher::DishwasherRulePack, examples::refrigerator::RefrigeratorRulePack,
                               examples::hvac_mode::HvacRulePack, examples::water_heater::WaterHeaterRulePack,
                               examples::irrigation::IrrigationRulePack, examples::ev_charging::EvChargingRulePack,
                               examples::maintenance::MaintenanceRulePack, examples::triage::TriageRulePack>;
 
-/** 全部 header-only 贝叶斯包（F2）。新增域在末尾加一行。 */
+/** 全部 header-only 贝叶斯包（目前都是未标定的示例）。新增域在末尾加一行。 */
 using BayesPackList = TypeList<examples::dryer::DryerBayesPack, examples::dishwasher::DishwasherBayesPack,
                                examples::refrigerator::RefrigeratorBayesPack, examples::hvac_mode::HvacBayesPack,
                                examples::water_heater::WaterHeaterBayesPack, examples::irrigation::IrrigationBayesPack,

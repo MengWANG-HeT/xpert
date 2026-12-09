@@ -43,7 +43,7 @@ inline constexpr SourceRef kSources[] = {
      "https://plumbinginformationsite.com/guides/water-heater-temperature/", "2026-12-04",
      "公开网页摘要；只摘录 49 °C 防烫上限与 60 °C 储存建议的前提", "CPSC 防烫 49 °C（120 °F）；60 °C 需末端恒温混合阀",
      "medium"},
-    {"wh-assumption", "model_knowledge", "conservative-fallback schema (F2)", "", "", "",
+    {"wh-assumption", "model_knowledge", "conservative-fallback schema (uncalibrated)", "", "", "",
      "assumption: Unknown → 49 °C；55/60 °C 两档为示例设定值，非整机标定", "low"},
 };
 
@@ -63,7 +63,7 @@ struct HeatOut {
     Certainty certainty = Certainty::Fallback;
 };
 
-/** 热水器 F2 规则包。 */
+/** 热水器规则包（示例，未标定）。 */
 struct WaterHeaterRulePack {
     struct Vocabulary {};
     struct Derivation {};
@@ -153,7 +153,7 @@ struct WaterHeaterRulePack {
     }
 };
 
-/** 热水器 F2 贝叶斯包：均匀先验，「防烫档」排第 0。 */
+/** 热水器贝叶斯包（示例，未标定）：均匀先验，「防烫档」排第 0。 */
 struct WaterHeaterBayesPack {
     struct Attributes {};
     struct ConditionSchema {};

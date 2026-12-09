@@ -42,7 +42,7 @@ inline constexpr SourceRef kSources[] = {
     {"irr-epa", "standard_summary", "Soil moisture-based irrigation controllers (US EPA WaterSense)",
      "https://www.epa.gov/watersense/soil-moisture-based-irrigation-controllers", "2026-12-04",
      "美国政府公开出版物摘要；只存链接与 ≤2 句摘要，不存档正文", "SMS 控制器在达到湿度阈值时取消计划灌溉", "high"},
-    {"irr-assumption", "model_knowledge", "conservative-fallback schema (F2)", "", "", "",
+    {"irr-assumption", "model_knowledge", "conservative-fallback schema (uncalibrated)", "", "", "",
      "assumption: Unknown → 不灌溉；10/25 分钟两档为示例时长，非作物模型输出", "low"},
 };
 
@@ -62,7 +62,7 @@ struct IrrigationOut {
     Certainty certainty = Certainty::Fallback;
 };
 
-/** 灌溉 F2 规则包。 */
+/** 灌溉规则包（示例，未标定）。 */
 struct IrrigationRulePack {
     struct Vocabulary {};
     struct Derivation {};
@@ -150,7 +150,7 @@ struct IrrigationRulePack {
     }
 };
 
-/** 灌溉 F2 贝叶斯包：均匀先验，「不灌溉」排第 0。 */
+/** 灌溉贝叶斯包（示例，未标定）：均匀先验，「不灌溉」排第 0。 */
 struct IrrigationBayesPack {
     struct Attributes {};
     struct ConditionSchema {};

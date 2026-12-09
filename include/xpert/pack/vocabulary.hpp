@@ -43,10 +43,10 @@ struct FieldSpec {
 /** 域级词表：输入 + 输出字段的规范描述。 */
 class Vocabulary {
   public:
-    /** @brief 追加输入字段描述；满载返回 `XPERT_ERR_RANGE`（Q4 / I19）。 */
+    /** @brief 追加输入字段描述；满载返回 `XPERT_ERR_RANGE`。 */
     [[nodiscard]] Expected<void> add_input(FieldSpec spec) { return add_impl(inputs_, spec); }
 
-    /** @brief 追加输出字段描述；满载返回 `XPERT_ERR_RANGE`（Q4 / I19）。 */
+    /** @brief 追加输出字段描述；满载返回 `XPERT_ERR_RANGE`。 */
     [[nodiscard]] Expected<void> add_output(FieldSpec spec) { return add_impl(outputs_, spec); }
 
     [[nodiscard]] const FieldSpec* find_input(Name canonical) const { return find_impl(inputs_, canonical); }

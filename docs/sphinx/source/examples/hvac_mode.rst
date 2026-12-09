@@ -2,7 +2,7 @@ Air conditioner
 ===============
 
 .. domain-banner:: hvac_mode_rule
-   :title: Fidelity
+   :title: Status of this example
 
 An occupant asks an air conditioner for a mode, not a temperature. The machine
 therefore has to decide whether the request is still worth honouring for the

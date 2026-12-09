@@ -110,21 +110,21 @@ consistently throughout the documentation. Each entry gives the English term
    * - Term
      - 中文
      - Definition
-   * - ``F1 / F2``
-     - 保真度一级/二级
-     - The first level aligns with a frozen reference; the second is an uncalibrated experimental example. Neither proves real-world effectiveness; see :doc:`fidelity`.
-   * - ``E1–E4``
+   * - reference-aligned / uncalibrated
+     - 参考对齐 / 未标定
+     - The first level aligns with a frozen reference; the second is a runnable example whose values are placeholders. Neither proves real-world effectiveness; see :doc:`fidelity`.
+   * - evidence level 1 to 4
      - 证据一级~四级
-     - constructive / specification-consistent / uncertainty-bounded / runtime-and-human
-   * - ``validity``
+     - designed / checked on a host / run in a simulator / run on hardware
+   * - validity
      - 模型有效性
-     - ``Reference`` (has a baseline) / ``Unverified`` (uncalibrated)
-   * - ``fidelity``
-     - 保真度
-     - ``Frozen`` / ``Skeleton``
-   * - ``safety_class``
+     - ``Reference`` (has a baseline) / ``Unverified`` (has none)
+   * - fidelity
+     - 校准程度
+     - ``Frozen`` (the rules are the specification) / ``Skeleton`` (the values are placeholders)
+   * - safety class
      - 安全等级
-     - ``ClassA`` / ``ClassB`` / ``NotApplicable`` (IEC 60730-1 software classification)
+     - ``ClassA`` / ``ClassB`` / ``NotApplicable`` (IEC 60730-1 software classification), and no board has measured one
 
 .. list-table:: State and extensibility
    :header-rows: 1

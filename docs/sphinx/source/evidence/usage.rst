@@ -49,8 +49,8 @@ The columns map to the file's fields: ``id``, ``text`` copied verbatim,
 compares this copy with the file, which is the weakest link here.
 
 A test pin is a name rather than a line: test files sit outside the set of files
-a citation may point into, so the name is the pointer and C6 proves that a named
-test still exists and still contains its anchor (``claim_gate.py:27``).
+a citation may point into, so the name is the pointer, and one rule proves that a named test
+still exists and still contains its anchor (``claim_gate.py:27``).
 
 Two fields are not rows. ``commit`` is the revision a claim was established at,
 which the gate requires to be an ancestor of HEAD (``claim_gate.py:22``); ``why``
@@ -79,77 +79,84 @@ The claims the whole site leans on
    * - ``rule-parity-5000``
      - rule pack parity holds over 5000 committed cases with 0 mismatches
      - 2
-     - ``docsurface_gate.py:11`` D3
+     - ``docsurface_gate.py:11``, the rule that holds the mirrored copy to the
+       sentence it repeats
      - ``WashingRuleParity.SampleCsvMatchesPythonOracle`` over the committed
        corpus
    * - ``bayes-golden-kat``
-     - the Bayesian engine reproduces the golden KAT values
+     - the Bayesian engine reproduces the golden answer vectors
      - 3
-     - ``ci_policy_gate.py:7`` Y1, Y2
+     - ``ci_policy_gate.py:7``, the two rules that keep a heavy check inside the
+       caller declared for it
      - the artifact directory ``test_package/resources/kat/bayes_kat/``
    * - ``bounded-containers-refuse``
      - every fixed-capacity container refuses an overflow instead of overwriting
      - 2
-     - ``bounds_gate.py:29`` B1–B7
+     - ``bounds_gate.py:29``, the seven rules that exercise each fixed-capacity
+       container past its limit
      - ``Bounds.ObservationRefusesTheFieldPastItsCapacity``
    * - ``rule-engine-zero-heap``
      - the rule engine allocates nothing and decides identically for identical
        input
      - 2
-     - ``heap_gate.py:9`` H1–H5
+     - ``heap_gate.py:9``, the five rules that compile a probe, read its
+       undefined symbols and compare repeated runs
      - the artifact ``.github/project/probes/rule_zero_heap.cpp``
    * - ``bench-failure-is-red``
      - a failed benchmark case fails the run and publishes no measurement
      - 2
-     - ``bench_gate.py:10`` B1–B4
+     - ``bench_gate.py:10``, the four rules that hold the benchmark report to its
+       own exit code
      - the gate, which compiles and runs the core
    * - ``interface-split-is-declared``
      - the two engines do not share one ExpertSystem implementation, and the
        split is declared
      - 2
-     - ``interface_gate.py:12`` V1–V5
+     - ``interface_gate.py:12``, the five rules that read the split out of
+       ``pack.hpp``
      - the gate, which reads the trait out of ``pack.hpp`` and refuses a test
        that applies it to a registered pack
    * - ``domain-list-derived``
      - the delivered domain count is derived from the registered packs, not
        written by hand
      - 2
-     - ``domain_gate.py:13`` U1–U3
+     - ``domain_gate.py:13``, the three rules that count packs and reconcile
+       every surface with that count
      - the gate, which reconciles every surface with one source
    * - ``washing-frozen``
      - the washing-machine pack is the frozen reference specification; its rules are
        the spec
      - 2
-     - ``domain_gate.py:13`` U2, U3
+     - ``domain_gate.py:13``, the counting rules
      - the gate, which reads the declaration
    * - ``safety-class-a``
      - the washing-machine pack is intended for a Class A appliance safety
        context
      - 1
-     - ``claim_gate.py:31`` C7, C8
-     - C8 renders it ``Declared`` until a level 4 claim exists
+     - ``claim_gate.py:31``, the ledger rule and the rendering rule
+     - the rendering rule prints it ``Declared`` until a level 4 claim exists
    * - ``f2-bayes-frozen-fallback``
      - in a nine-domain Bayesian pack the observed cell learns while the
        missing-observation fallback does not
      - 2
-     - ``claim_gate.py:27`` C6, C7
+     - ``claim_gate.py:27``, the rules that check a named test and its ledger row
      - ``BayesUpdate.FrozenM0AbsorbsNothingWhileTheCellLearns``
    * - ``f2-bayes-observation-discriminates``
      - a nine-domain Bayesian pack is a real conditional model, not a
        dimensionless uniform prior
      - 2
-     - ``claim_gate.py:27`` C6, C7
+     - ``claim_gate.py:27``, the rules that check a named test and its ledger row
      - ``F2Abi.EveryBayesPackExportsALoadableUniformModel``
    * - ``f2-rule-decidable-from-c``
      - each nine-domain rule pack is decidable from C by index, without a
        hand-written wrapper per domain
      - 2
-     - ``claim_gate.py:27`` C6, C7
+     - ``claim_gate.py:27``, the rules that check a named test and its ledger row
      - ``F2Abi.TriageRuleDecidesTheDocumentedFallback``
    * - ``triage-not-a-medical-device``
      - the triage domain is not a medical device and does not triage patients
      - 1
-     - ``claim_gate.py:29`` C7, C8
+     - ``claim_gate.py:29``, the ledger rule and the rendering rule
      - the gate, which reads the declaration
 
 The per-domain families
@@ -174,8 +181,8 @@ the rest are the rows above plus the ceilings each domain page cites.
    * - ``-class-a-intent``
      - the pack is intended for a Class A role
      - 1
-     - nothing asserts the intent; C8 is what stops it rendering as more than
-       ``Declared`` (``claim_gate.py:31``)
+     - nothing asserts the intent; the rendering rule is what stops it printing
+       as more than ``Declared`` (``claim_gate.py:31``)
    * - ``-conservative-fallback``
      - an unknown input yields the conservative answer
      - 2

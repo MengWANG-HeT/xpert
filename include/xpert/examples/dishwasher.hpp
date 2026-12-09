@@ -39,7 +39,7 @@ inline constexpr SourceRef kSources[] = {
     {"dw-beko", "vendor_manual", "Beko dishwasher programmes explained",
      "https://www.beko.com/bn-en/support/dishwasher--using--article/beko-dishwasher-programmes-explained", "2026-12-04",
      "公开网页；只摘录程序温度区间", "常规 60~65 °C 档的存在与用途", "medium"},
-    {"dw-assumption", "model_knowledge", "conservative-fallback schema (F2)", "", "", "",
+    {"dw-assumption", "model_knowledge", "conservative-fallback schema (uncalibrated)", "", "", "",
      "assumption: Unknown → 玻璃 40 °C 不热烘；判据为「最低温 + 无热烘」，非实测", "low"},
 };
 
@@ -60,7 +60,7 @@ struct WashOut {
     Certainty certainty = Certainty::Fallback;
 };
 
-/** 洗碗机 F2 规则包。 */
+/** 洗碗机规则包（示例，未标定）。 */
 struct DishwasherRulePack {
     struct Vocabulary {};
     struct Derivation {};
@@ -160,7 +160,7 @@ struct DishwasherRulePack {
     }
 };
 
-/** 洗碗机 F2 贝叶斯包：均匀先验，「最温和」排第 0。 */
+/** 洗碗机贝叶斯包（示例，未标定）：均匀先验，「最温和」排第 0。 */
 struct DishwasherBayesPack {
     struct Attributes {};
     struct ConditionSchema {};

@@ -2,7 +2,7 @@ Irrigation
 ==========
 
 .. domain-banner:: irrigation_rule
-   :title: Fidelity
+   :title: Status of this example
 
 An irrigation controller decides one thing — whether to open a valve, and for
 how long — from two readings that disagree more often than they agree: how dry

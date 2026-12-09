@@ -38,11 +38,12 @@ The task
 Four questions get conflated into "the tests pass", and they have different
 answers. *Does the pack conform?* — it enumerates its own declared input space
 and its own declared labels, which are its own claims. *Does it agree with the
-reference?* — 5,000 rows of a Python oracle's output, committed and replayed.
-*Will the same answer appear on the target?* — a 256-vector table that the QEMU
-and Renode drivers and the host unit test all compile from one header. *Is the
-artefact I am reading the one that was checked?* — sha256 pins over headers and
-figures, and a gate that recomputes them.
+reference?* — 5,000 committed rows written by a separate Python implementation,
+replayed on every run. *Will the same answer appear on the target?* — a
+256-vector table that the QEMU and Renode drivers and the host unit test all
+compile from one header. *Is the artefact I am reading the one that was
+checked?* — sha256 pins over headers and figures, and a gate that recomputes
+them.
 
 None of the four is a measurement of the world, and they are not
 interchangeable: a pack can pass all four and be wrong about every appliance.
@@ -61,7 +62,7 @@ What you need
      - What it is responsible for
    * - ``xpert/pack/conformance.hpp``
      - the two report entry points. ``check_rule_pack`` reads the manifest, then —
-       only for a ``Skeleton`` pack (``conformance.hpp:153``) — enumerates the
+       only for a ``Skeleton`` pack (``conformance.hpp:154``) — enumerates the
        decision table
    * - ``xpert/pack/pack.hpp``
      - the two traits. ``is_rule_pack_v`` is a ``void_t`` over five member type
@@ -71,13 +72,15 @@ What you need
        ``XPERT_OK`` from these is a stronger statement than a true trait: the
        shipped call path reached the pack
    * - ``test_package/resources/parity_cases.sample.csv``
-     - 5,000 rows of the reference oracle, 32 columns: 22 inputs, 10 outputs
+     - 5,000 rows produced by the separate Python implementation, 32 columns:
+       22 inputs, 10 outputs
    * - ``test_package/resources/kat/rule_kat/rule_kat_check.hpp``
      - the comparison loop the board drivers compile. Including it is what makes
        "board equals host" a corollary instead of a second implementation
    * - ``.github/project/kat_gate.py``
-     - K1–K5: every frozen vector's input appears in the corpus, its expected
-       outputs equal that row's outputs, and the host test really reads the table
+     - the five rules that hold the vectors to the corpus: every frozen vector's
+       input appears in the corpus, its expected outputs equal that row's outputs,
+       and the host test really reads the table
 
 A minimal program
 -----------------
@@ -123,8 +126,8 @@ over an emptied table returns 0 and an empty loop is always correct.
 5,000 and not 61,172. The larger corpus was never committed, so a clean clone
 cannot replay it; what CI runs is the 5,000-row sample, stratified so that all
 eight programme ids, all four status codes and the non-recommendation status
-appear. The oracle itself is out of tree by decision — it is the Python
-reference, and the delivered library does not include Python.
+appear. The Python implementation that produced the rows is out of tree by decision: it
+is the reference, and the delivered library does not include Python.
 :doc:`../evidence/verification` states that boundary; the row in
 ``docs/evidence-matrix.md`` names the paths.
 
@@ -160,22 +163,23 @@ How it goes wrong
    * - the vector test passes and the board is testing nothing
      - ``check_cases()`` is a loop over ``kRuleKatCount``; an empty table returns
        0 immediately and the loop body never runs
-     - assert the count first. ``kat_gate.py`` K4 also refuses two vectors with
-       the same input, because a duplicate inflates the count and hides a branch
+     - assert the count first. The vector gate also refuses two vectors with the
+       same input, because a duplicate inflates the count and hides a branch
    * - the vectors pass, the corpus passes, and the two disagree
-     - a vector table generated from its own oracle instead of from the corpus
-       row. Both sides can be individually correct while ``board == PC`` is
-       false — that is the defect K1 and K2 exist for
+     - a vector table generated from its own implementation instead of from the
+       corpus row. Both sides can be individually correct while ``board == PC``
+       is false, and that is the defect the first two rules of the vector gate
+       exist for
      - re-derive containment: every vector's input must appear in the CSV and its
        expected outputs must equal that row's. The gate does this without a
-       compiler, which is why it runs where the oracle cannot
+       compiler, which is why it runs where the Python reference cannot
 
 Evidence
 --------
 
 Four claim ids cover part of this page. ``rule-parity-5000`` covers the parity
-sentence and the 5,000-row artefact, and ``docsurface_gate.py`` D3 covers the
-mirror that repeats it. ``bayes-golden-kat`` covers the Bayesian vectors at the
+sentence and the 5,000-row artefact, and the mirror rule inside
+``docsurface_gate.py`` covers the copy that repeats it. ``bayes-golden-kat`` covers the Bayesian vectors at the
 level QEMU gives them — a simulator, not a chip. ``f2-rule-decidable-from-c``
 covers the by-id dispatch this program calls. ``domain-list-derived`` covers the
 two counts, because both are read from the registry rather than typed.
@@ -184,11 +188,11 @@ Three things this page shows and no claim id covers: ``check_rule_pack`` itself,
 the number 256, and the sha256 of ``model.bin``. The first is a header the
 conformance tests exercise; the second is asserted in the host test and nowhere
 in the ledger; the third was a genuine hole until recently. ``PROVENANCE.md``
-named a ``kat_gate.py`` rule ``K6`` that pinned the model's hash, and there was
-no K6 — the rule list ended at K5, and the only thing holding the file was a byte
-count that the other candidate model also satisfies. Writing this page is what
-found that; ``K6`` now exists, reads the pin from ``kat.json``, and checks the
-hash, the length and the provenance document against each other.
+named a rule of ``kat_gate.py`` that pinned the model's hash, and no such rule
+existed — the list ended one short, and the only thing holding the file was a
+byte count that the other candidate model also satisfies. Writing this page is
+what found that; the rule now exists, reads the pin from ``kat.json``, and checks
+the hash, the length and the provenance document against each other.
 
 So this page does not claim that a green report means a pack decides correctly,
 and it does not claim that the 256 vectors sample the input space — ``kat.json``

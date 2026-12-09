@@ -4,7 +4,7 @@
 =======
 
 .. domain-banner:: <domain>
-   :title: Fidelity
+   :title: Status of this example
 
 <One paragraph naming the tension this domain actually has: what two of its states
 pull in opposite directions, in the vocabulary of the people who work with it. A
@@ -32,7 +32,7 @@ Dual-engine coexistence
 Input vocabulary
 ----------------
 
-<!-- TODO: each enum value has a name and defined behaviour (DoD 2). -->
+<!-- TODO: each enum value has a name and defined behaviour. -->
 
 .. list-table::
    :header-rows: 1
@@ -61,7 +61,7 @@ Decision cascade (rule engine)
 ------------------------------
 
 <!-- TODO: decision cascade / decision table; every declared input combination
-returns a defined state (DoD 3); Unknown -> most conservative output (DoD 4). -->
+returns a defined state; Unknown -> most conservative output. -->
 
 <One paragraph on the case count, the enumeration, and the index convention:
 dimension 0 varies fastest, so case i is column i % dim0 and row i / dim0 — the
@@ -92,7 +92,7 @@ Inference topology (Bayesian engine)
 ------------------------------------
 
 <!-- TODO: schema (target attribute + conditions + support + gate + shared
-vocabulary) + uniform prior over cells, frozen empty-cell fallback (DoD 4). -->
+vocabulary) + uniform prior over cells, frozen empty-cell fallback. -->
 
 <One paragraph naming the two conditioning dimensions, the cell count, and the
 target value the schema lists first with support.conservative_index: 0 beside it.>
@@ -200,9 +200,9 @@ agree.>
 Provenance and assumptions
 --------------------------
 
-<!-- TODO: every rule/threshold carries a src or assumption (G16). -->
+<!-- TODO: every rule and threshold carries a source or a stated assumption. -->
 
 Disclaimer and "may not say"
 ----------------------------
 
-<!-- TODO: no accuracy / efficacy / certification claim (DoD 7). -->
+<!-- TODO: no accuracy / efficacy / certification claim. -->

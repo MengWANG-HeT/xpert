@@ -2,7 +2,7 @@ Dryer
 =====
 
 .. domain-banner:: dryer_rule
-   :title: Fidelity
+   :title: Status of this example
 
 A tumble dryer trades time against heat. Every fibre has a temperature it
 tolerates, and the size of the load decides how long that temperature has to

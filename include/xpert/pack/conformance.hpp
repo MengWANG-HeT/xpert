@@ -4,12 +4,12 @@
  * @ingroup group_pack
  * @file conformance.hpp
  *
- * @brief [en] The F2 conformance check: a pack against the contract it declares about itself.
- * @brief [zh] F2 符合性检查：按包自己声明的契约逐条求证，把差距写成句子回报。
+ * @brief [en] The conformance check: a pack against the contract it declares about itself.
+ * @brief [zh] 符合性检查：按包自己声明的契约逐条求证，把差距写成句子回报。
  * @warning [en] `ok()` is `failures.empty()` and ignores `skipped`, so a pack that implements none of the optional members reports as ok: the checks that could not run are listed in `skipped` and counted nowhere.
  * @warning [zh] `ok()` 就是 `failures.empty()`，不看 `skipped`，所以一个可选成员都没实现的包也报告为 ok：跑不了的检查只是列在 `skipped` 里，不参与任何判断。
- * @warning [en] `check_rule_pack` returns at the fidelity gate before it records anything, so an F1 rule pack's report has an empty `skipped` too: a fully checked report and one where the case-count, conservative-fallback and exhaustiveness checks never ran differ only in `failures`. `check_bayes_pack` has no such gate.
- * @warning [zh] `check_rule_pack` 在保真度闸门处就返回，还没有记录任何跳过项，所以 F1 规则包的 `skipped` 也是空的：一份完整检查过的报告，和一份用例计数、保守回退、穷尽性都没跑的报告，只在 `failures` 上不同。`check_bayes_pack` 没有这道闸门。
+ * @warning [en] `check_rule_pack` returns at the fidelity gate before it records anything, so a reference-aligned rule pack's report has an empty `skipped` too: a fully checked report and one where the case-count, conservative-fallback and exhaustiveness checks never ran differ only in `failures`. `check_bayes_pack` has no such gate.
+ * @warning [zh] `check_rule_pack` 在保真度闸门处就返回，还没有记录任何跳过项，所以参考对齐的规则包 `skipped` 也是空的：一份完整检查过的报告，和一份用例计数、保守回退、穷尽性都没跑的报告，只在 `failures` 上不同。`check_bayes_pack` 没有这道闸门。
  * @note [en] Every capability here is a `void_t` probe on a pack's members and both entry points are header-only templates, so nothing in this file allocates per call beyond the `std::string` and `std::vector` sentences it builds in the report.
  * @note [zh] 这里每项能力都是对包成员做 `void_t` 探测，两个入口都是 header-only 模板；除了报告里拼出的 `std::string` 与 `std::vector` 句子，本文件每次调用不再额外分配。
  * @since 0.1
@@ -82,10 +82,11 @@ struct ConformanceReport {
 
 namespace detail {
 
-/** §7.6：每域来源数上限。超过就没有做完「时间盒 + ≤8 条」的纪律。 */
+/** How many sources one domain may declare; past this the list stops being a short, reviewed set. */
 inline constexpr std::size_t kMaxSourcesPerDomain = 8;
 
-/** A1：一次符合性检查最多枚举多少组合。超过说明维度声明得比域的真实输入空间大。 */
+/** How many input combinations one check may enumerate; past this the declared dimensions
+ * describe a larger input space than the domain really has. */
 inline constexpr std::size_t kMaxConformanceCases = 4096;
 
 inline void check_manifest_fields(const PackManifest& m, ConformanceReport& r) {
@@ -96,25 +97,25 @@ inline void check_manifest_fields(const PackManifest& m, ConformanceReport& r) {
         r.failures.push_back("manifest.version empty");
     }
     if (m.claims.empty()) {
-        r.failures.push_back("manifest.claims empty (DoD 1)");
+        r.failures.push_back("manifest.claims empty");
     }
     for (std::size_t i = 0; i < m.claims.size(); ++i) {
         if (m.claims[i].claim.empty()) {
             r.failures.push_back("claim[" + std::to_string(i) + "].claim empty");
         }
         if (m.claims[i].artifact.empty()) {
-            r.failures.push_back("claim[" + std::to_string(i) + "].artifact empty (G16)");
+            r.failures.push_back("claim[" + std::to_string(i) + "].artifact empty");
         }
         if (m.claims[i].falsifier.empty()) {
-            r.failures.push_back("claim[" + std::to_string(i) + "].falsifier empty (G16)");
+            r.failures.push_back("claim[" + std::to_string(i) + "].falsifier empty");
         }
     }
     if (m.sources.empty()) {
-        r.failures.push_back("manifest.sources empty (G16: 每条规则需 src/assumption)");
+        r.failures.push_back("manifest.sources empty (every rule needs a source or a stated assumption)");
     }
     if (m.sources.size() > kMaxSourcesPerDomain) {
-        r.failures.push_back("manifest.sources has " + std::to_string(m.sources.size()) +
-                             " entries, §7.6 caps a domain at " + std::to_string(kMaxSourcesPerDomain));
+        r.failures.push_back("manifest.sources has " + std::to_string(m.sources.size()) + " entries, more than the " +
+                             std::to_string(kMaxSourcesPerDomain) + " a domain may declare");
     }
 }
 
@@ -137,19 +138,19 @@ inline std::vector<float> probs_of(const bayes::Json& dist) {
 // 检测入口
 // ---------------------------------------------------------------------------
 
-/** 检测 F2 规则包：DoD 1/2/3/4（代码侧）。 */
+/** 检查未标定的规则包：清单、用例、标签与保守回退（代码侧）。 */
 template <typename Pack> ConformanceReport check_rule_pack() {
     ConformanceReport r;
     const PackManifest m = Pack::manifest();
     r.pack = std::string(m.id);
     if (!is_rule_pack_v<Pack>) {
-        r.failures.push_back("rule five-piece missing (DoD 1)");
+        r.failures.push_back("rule pack does not declare all five required pieces");
     }
     detail::check_manifest_fields(m, r);
 
-    // F1 定稿域的取证渠道是 parity/KAT（G3），不是这里的决策表契约：
+    // 参考对齐的域用对拍和冻结向量取证，这里的决策表契约不适用于它：
     // 洗衣机有 18 材质 × 12 构造的输入空间，`input_dim_sizes()` 对它没有意义。
-    // 契约只约束 F2（Skeleton）——「谁来证」按保真度分工，不按文件分发。
+    // 契约只约束未标定的示例——「谁来证」按校准程度分工，不按文件分发。
     if (m.fidelity != Fidelity::Skeleton) {
         return r;
     }
@@ -157,7 +158,7 @@ template <typename Pack> ConformanceReport check_rule_pack() {
     if constexpr (HasRuleDecisionTable<Pack>::value && HasRuleConservative<Pack>::value) {
         const std::size_t n = Pack::input_case_count();
         if (n == 0) {
-            r.failures.push_back("input_case_count() == 0 (DoD 3)");
+            r.failures.push_back("input_case_count() == 0");
         }
 
         // A1：穷尽性。只信 input_case_count() 等于「域说自己穷尽」，而那句话无法证伪。
@@ -177,7 +178,7 @@ template <typename Pack> ConformanceReport check_rule_pack() {
                 product *= dims[d];
             }
             if (product == 0) {
-                r.failures.push_back("input_dim_sizes() declares a zero-sized dimension (DoD 3)");
+                r.failures.push_back("input_dim_sizes() declares a zero-sized dimension");
             } else if (product > detail::kMaxConformanceCases) {
                 r.failures.push_back("input_dim_sizes() product exceeds " +
                                      std::to_string(detail::kMaxConformanceCases) +
@@ -185,10 +186,10 @@ template <typename Pack> ConformanceReport check_rule_pack() {
             } else if (product != n) {
                 r.failures.push_back("input_case_count() = " + std::to_string(n) +
                                      " but the declared dimensions give " + std::to_string(product) +
-                                     " combinations -- the table is not exhaustive (DoD 3)");
+                                     " combinations -- the table is not exhaustive");
             }
         } else {
-            r.skipped.push_back("no input_dim_sizes(): exhaustiveness is asserted, not checked (DoD 3)");
+            r.skipped.push_back("no input_dim_sizes(), so exhaustiveness is asserted rather than checked");
         }
 
         std::vector<std::string> observed;
@@ -198,12 +199,12 @@ template <typename Pack> ConformanceReport check_rule_pack() {
             const auto out = Pack::evaluate(in);
             const std::string label(Pack::output_label(out));
             if (label.empty()) {
-                r.failures.push_back("case " + std::to_string(i) + " output undefined (DoD 2/3)");
+                r.failures.push_back("case " + std::to_string(i) + " output undefined");
             } else {
                 observed.push_back(label);
             }
             if (Pack::input_is_unknown(in) && !Pack::is_conservative(out)) {
-                r.failures.push_back("case " + std::to_string(i) + " unknown -> non-conservative (DoD 4)");
+                r.failures.push_back("case " + std::to_string(i) + " unknown -> non-conservative");
             }
         }
 
@@ -211,12 +212,12 @@ template <typename Pack> ConformanceReport check_rule_pack() {
         if constexpr (HasRuleOutputLabels<Pack>::value) {
             const auto labels = Pack::output_labels();
             if (labels.size() == 0) {
-                r.failures.push_back("output_labels() is empty (DoD 2)");
+                r.failures.push_back("output_labels() is empty");
             }
             for (std::size_t i = 0; i < labels.size(); ++i) {
                 const std::string declared(labels[i]);
                 if (declared.empty()) {
-                    r.failures.push_back("output_labels()[" + std::to_string(i) + "] is empty (DoD 2)");
+                    r.failures.push_back("output_labels()[" + std::to_string(i) + "] is empty");
                     continue;
                 }
                 bool produced = false;
@@ -229,7 +230,7 @@ template <typename Pack> ConformanceReport check_rule_pack() {
                 if (!produced) {
                     r.failures.push_back(
                         "output label '" + declared +
-                        "' is declared but no input combination produces it (DoD 2: defined behaviour)");
+                        "' is declared but no input combination produces it (a declared value must be reachable)");
                 }
             }
             for (const std::string& seen : observed) {
@@ -242,25 +243,26 @@ template <typename Pack> ConformanceReport check_rule_pack() {
                 }
                 if (!declared) {
                     r.failures.push_back("case produces label '" + seen +
-                                         "' that output_labels() never declares (DoD 2: a value with no name)");
+                                         "' that output_labels() never declares (a value with no name)");
                 }
             }
         } else {
-            r.skipped.push_back("no output_labels(): every output value must have a name (DoD 2)");
+            r.skipped.push_back("no output_labels(), so the label checks did not run");
         }
     }
     if constexpr (!(HasRuleDecisionTable<Pack>::value && HasRuleConservative<Pack>::value)) {
-        r.skipped.push_back("no decision table or conservative predicate: DoD 2/3/4 are not checked");
+        r.skipped.push_back(
+            "no decision table or conservative predicate, so the case, label and fallback checks did not run");
     }
     return r;
 }
 
-/** 检测 F2 贝叶斯包：DoD 1/4/6（代码侧）。 */
+/** 检查未标定的贝叶斯包：清单、保守回退与均匀先验（代码侧）。 */
 template <typename Pack> ConformanceReport check_bayes_pack() {
     ConformanceReport r;
     r.pack = std::string(Pack::manifest().id);
     if (!is_bayes_pack_v<Pack>) {
-        r.failures.push_back("bayes seven-piece missing (DoD 1)");
+        r.failures.push_back("Bayesian pack does not declare all seven required pieces");
     }
     detail::check_manifest_fields(Pack::manifest(), r);
 
@@ -279,7 +281,7 @@ template <typename Pack> ConformanceReport check_bayes_pack() {
                 continue;
             }
             if (!bayes::is_empty_cell(alpha_it->second, 0)) {
-                r.failures.push_back("attribute '" + kv.first + "' alpha not uniform (DoD 4)");
+                r.failures.push_back("attribute '" + kv.first + "' alpha not uniform");
             }
 
             // A2：回退值 = support 的第 0 项（argmax 平局取最小索引是冻结契约），
@@ -287,21 +289,21 @@ template <typename Pack> ConformanceReport check_bayes_pack() {
             // 那份数据里，而不是写在注释里：重排 categories 而忘记同步就会红。
             const bayes::Json& support = kv.second.support;
             if (!support.is_object()) {
-                r.failures.push_back("attribute '" + kv.first + "' has no support object (DoD 4)");
+                r.failures.push_back("attribute '" + kv.first + "' has no support object");
                 continue;
             }
             const bayes::Json& ci = support.at("conservative_index");
             if (ci.is_null()) {
                 r.failures.push_back("attribute '" + kv.first +
                                      "' declares no support.conservative_index; the fallback value is support[0] and "
-                                     "nothing states that it is the conservative one (DoD 4)");
+                                     "nothing states that it is the conservative one");
             } else if (ci.get_int() != 0) {
                 r.failures.push_back("attribute '" + kv.first +
                                      "' declares support.conservative_index = " + std::to_string(ci.get_int()) +
-                                     " but the uniform fallback returns support[0], which is not conservative (DoD 4)");
+                                     " but the uniform fallback returns support[0], which is not conservative");
             }
         }
-        // 空观测 → 每属性走「缺失回退」→ m0_alpha（均匀）→ argmax 取最小索引（DoD 4/6）。
+        // 空观测 → 每属性走「缺失回退」→ m0_alpha（均匀）→ argmax 取最小索引。
         //
         // 这里调 infer_attribute（单属性）而不是 infer()：本检查只关心「空观测落到均匀先验」
         // 这一条，不需要整条请求的组装与门控。infer() 的入参校验自 infer.hpp:929 起已由
@@ -318,13 +320,13 @@ template <typename Pack> ConformanceReport check_bayes_pack() {
             }
             const std::vector<float> probs = d.value().probs;
             if (probs.empty()) {
-                r.failures.push_back("target '" + target + "' uniform distribution is empty (DoD 6)");
+                r.failures.push_back("target '" + target + "' uniform distribution is empty");
                 continue;
             }
             if (bayes::argmax_index(probs) != 0) {
-                r.failures.push_back("target '" + target + "' uniform argmax != 0 (DoD 6)");
+                r.failures.push_back("target '" + target + "' uniform argmax != 0");
             }
-            // B5：页面上那张「均匀先验概率图」画的必须是真实分布。若某个先验其实不平
+            // 页面上那张「均匀先验概率图」画的必须是真实分布。若某个先验其实不平
             // （例如 alpha 不是全等，或 m0_alpha 带偏），argmax 仍可能是 0 而检查全绿，
             // 而图会与推理不一致 —— 图和数据各有各的真相。这里断言确实等概率。
             const float equal_share = 1.0f / static_cast<float>(probs.size());
@@ -333,7 +335,7 @@ template <typename Pack> ConformanceReport check_bayes_pack() {
                 if (diff > 1.0e-5f || diff < -1.0e-5f) {
                     r.failures.push_back("target '" + target + "' is not uniform: p[" + std::to_string(i) + "] = " +
                                          std::to_string(probs[i]) + ", expected " + std::to_string(equal_share) +
-                                         " (B5: the prior figure would not match the engine)");
+                                         " (the prior figure would then disagree with the engine)");
                     break;
                 }
             }
@@ -342,11 +344,11 @@ template <typename Pack> ConformanceReport check_bayes_pack() {
             if (!d.value().values.empty() && !bayes::json_equal(d.value().values[0], expected)) {
                 r.failures.push_back("target '" + target +
                                      "' fallback value is not support[0]; the declared order does not answer the "
-                                     "fallback (DoD 4)");
+                                     "fallback");
             }
         }
     } else {
-        r.skipped.push_back("no make_uniform_model(): DoD 4/6 are not checked on the Bayesian side");
+        r.skipped.push_back("no make_uniform_model(), so the Bayesian fallback checks did not run");
     }
     return r;
 }

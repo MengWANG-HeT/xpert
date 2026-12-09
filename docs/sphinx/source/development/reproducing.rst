@@ -82,8 +82,8 @@ The document gates
      - the formatted file count
      - ``gates.py:173``
 
-Figures and the KAT pins
-------------------------
+Figures and the frozen-vector pins
+----------------------------------
 
 Two different checks are easy to confuse. The figure pins live in
 ``docs/sphinx/examples/figures.json`` and are recomputed by the examples gate, which
@@ -97,7 +97,7 @@ To redraw, install matplotlib at the pinned version and run the tool without ``-
 it rewrites the pins as it draws. Commit the CSV, the PNG and the pins together, or the
 gate is red for a reason you already know.
 
-The KAT pins work the same way from the other side. The vectors are derived from the
+The frozen-vector pins work the same way from the other side. The vectors are derived from the
 corpus, and the gate re-derives the containment from the two committed files, so the
 generator is not trusted (``kat_gate.py:18``). The Bayesian model's identity is a hash and
 a length, not a byte count alone (``kat_gate.py:28``).

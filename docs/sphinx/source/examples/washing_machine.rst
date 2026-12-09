@@ -2,7 +2,7 @@ Washing machine
 ===============
 
 .. domain-banner:: washing_machine
-   :title: Fidelity
+   :title: Status of this example
 
 The washing machine is the domain this library was built around: one rule pack,
 a frozen eight-program catalogue, and a Python reference the port is compared
@@ -42,7 +42,7 @@ The adaptive half ships as a frozen known-answer asset —
      - the engine has a feedback path; no registered pack receives one
    * - Evidence
      - zero divergence over the committed cases
-     - 78 KAT vectors; no accuracy against a real load
+     - 78 frozen answer vectors; no accuracy against a real load
 
 Input vocabulary
 ----------------
@@ -154,7 +154,7 @@ Inference topology (Bayesian engine)
 
 The shipped model declares twelve attributes and a ``topology_order`` of
 twelve, so inference walks a dependency chain. Drying is gated by the drying
-switch: where ``execution_plan.dry_enabled`` is 0 the KAT records
+switch: where ``execution_plan.dry_enabled`` is 0 the frozen vectors record
 ``dry_temperature_c`` and ``dry_minutes`` as ``not_applicable``. Each attribute
 runs locate-cell → build and mask → gate → take the mode (``infer.hpp:98``,
 ``infer.hpp:800``, ``infer.hpp:1052``).
@@ -216,7 +216,7 @@ are that statement as an experiment — ``same_input_1`` and ``same_input_2``
 differ in nothing.
 
 The adaptive half has a feedback path in the engine, but nothing here feeds this
-domain's model through it: the model is a KAT asset, and the KAT exercises
+domain's model through it: the model is a frozen asset, and the vectors exercise
 inference, not learning. No program here can produce a prior/posterior pair.
 
 Behaviour comparison
@@ -244,7 +244,7 @@ Provenance and assumptions
   frozen reference specification.
 * **Adaptive model** — the reference implementation's deployment artefact,
   schema ``washing-model-v1``, twelve attributes, reproduced as a test vector
-  whose sha256 the KAT gate pins.
+  whose sha256 the vector gate pins.
 
 Disclaimer and "may not say"
 ----------------------------
@@ -361,6 +361,6 @@ as split reasons; a case whose only reason is visible contamination does not
 occur here.
 
 A larger sweep run outside this repository is not evidence here: its logs are
-not shipped. On the adaptive half the evidence is the 78 KAT vectors, which pin
+not shipped. On the adaptive half the evidence is the 78 frozen vectors, which pin
 implementation against contract attribute by attribute and say nothing about
 "contract = real world".

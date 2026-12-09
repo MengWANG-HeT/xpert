@@ -35,7 +35,7 @@ sources:
     confidence: high
   - id: mt-assumption
     type: model_knowledge
-    title: conservative-fallback schema (F2)
+    title: conservative-fallback schema (uncalibrated)
     url: 
     accessed_on: 
     license_note: 

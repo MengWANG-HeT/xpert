@@ -43,7 +43,7 @@ inline constexpr SourceRef kSources[] = {
      "https://www.energysage.com/ev-charging/ev-charging-best-practices/", "2026-12-04",
      "商业网页；只摘录 20–80% 日常区间与「减少频繁直流快充」两句，不复制正文",
      "日常使用宜把电量保持在约 20–80%，并把直流快充留给出行日", "medium"},
-    {"ev-assumption", "model_knowledge", "conservative-fallback schema (F2)", "", "", "",
+    {"ev-assumption", "model_knowledge", "conservative-fallback schema (uncalibrated)", "", "", "",
      "assumption: Unknown → 慢充；80% 上限、三档电量与三种窗口为示例常量，非整车或充电桩标定", "low"},
 };
 
@@ -63,7 +63,7 @@ struct ChargeOut {
     Certainty certainty = Certainty::Fallback;
 };
 
-/** EV 充电 F2 规则包。 */
+/** EV 充电规则包（示例，未标定）。 */
 struct EvChargingRulePack {
     struct Vocabulary {};
     struct Derivation {};
@@ -156,7 +156,7 @@ struct EvChargingRulePack {
     }
 };
 
-/** EV 充电 F2 贝叶斯包：均匀先验，「慢充」排第 0（保守索引）。 */
+/** EV 充电贝叶斯包（示例，未标定）：均匀先验，「慢充」排第 0（保守索引）。 */
 struct EvChargingBayesPack {
     struct Attributes {};
     struct ConditionSchema {};

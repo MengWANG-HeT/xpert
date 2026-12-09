@@ -80,7 +80,7 @@ class UniformModelBuilder {
         source.kind = bayes::Json::Kind::Str;
         source.as_str = std::string("observed_attributes.") + field;
         dim.obj["source"] = source;
-        // 观测缺失必须被**允许**：F2 域的DoD 4 是"未知输入 → 最安全输出"，而这条路径要
+        // 观测缺失必须被**允许**：未标定的示例要求"未知输入 → 最安全输出"，而这条路径要
         // 走"定位失败 → 回退冻结的 m0_alpha"。不写 missing_rule 时 `validate_request`
         // 按"物理必需"处理，直接返回 XPERT_ERR_FEEDBACK_RANGE —— 回退逻辑根本没机会执行，
         // 域看起来"能编译"但任何部分观测都被拒绝。
@@ -166,7 +166,7 @@ class UniformModelBuilder {
         m0.f32.assign(k_sz, kBasePrior);
         a.arrays["m0_alpha"] = m0;
 
-        // 空 cell 回退是 DoD 4 的落点：把它标成冻结，`adapt()` 才不会把"未知输入"
+        // 空 cell 回退是"未知输入 → 最安全输出"的落点：把它标成冻结，`adapt()` 才不会把"未知输入"
         // 学成"非保守输出"。已知观测落到的 alpha[cell] 仍然可学，闭环因此照常可见。
         a.m0_frozen = true;
 
@@ -175,7 +175,7 @@ class UniformModelBuilder {
         return *this;
     }
 
-    /** 对称先验常数：F2 域没有任何计数，所有取值等概率。 */
+    /** 对称先验常数：未标定的示例没有任何计数，所有取值等概率。 */
     static constexpr float kBasePrior = 1.0f;
 
     bayes::Model model_;

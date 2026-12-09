@@ -37,7 +37,7 @@ inline constexpr SourceRef kSources[] = {
     {"fridge-foodsafety", "standard_summary", "Cold food storage chart (FoodSafety.gov, USDA/FDA)",
      "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts", "2026-12-04",
      "美国政府公开出版物摘要；只存链接与 ≤2 句摘要，不存档正文", "冷藏上限 40 °F (4 °C)，冷冻 0 °F (-18 °C)", "high"},
-    {"fridge-assumption", "model_knowledge", "conservative-fallback schema (F2)", "", "", "",
+    {"fridge-assumption", "model_knowledge", "conservative-fallback schema (uncalibrated)", "", "", "",
      "assumption: Unknown → 2 °C；2/3/4 °C 三档为示例设定值，非整机标定", "low"},
 };
 
@@ -57,7 +57,7 @@ struct CoolOut {
     Certainty certainty = Certainty::Fallback;
 };
 
-/** 冰箱 F2 规则包。 */
+/** 冰箱规则包（示例，未标定）。 */
 struct RefrigeratorRulePack {
     struct Vocabulary {};
     struct Derivation {};
@@ -149,7 +149,7 @@ struct RefrigeratorRulePack {
     }
 };
 
-/** 冰箱 F2 贝叶斯包：均匀先验，「最冷」排第 0。 */
+/** 冰箱贝叶斯包（示例，未标定）：均匀先验，「最冷」排第 0。 */
 struct RefrigeratorBayesPack {
     struct Attributes {};
     struct ConditionSchema {};

@@ -8,6 +8,6 @@ probe: five-type shell is_rule_pack_v=1
 probe: unset field get()==nullptr 1
 probe: set-unknown get()==nullptr 0 is_observed=0
 probe: 1 failure(s)
-  - input_case_count() = 5 but the declared dimensions give 9 combinations -- the table is not exhaustive (DoD 3)
+  - input_case_count() = 5 but the declared dimensions give 9 combinations -- the table is not exhaustive
 probe: 1 failure(s)
-  - output label 'delicate30' is declared but no input combination produces it (DoD 2: defined behaviour)
+  - output label 'delicate30' is declared but no input combination produces it (a declared value must be reachable)

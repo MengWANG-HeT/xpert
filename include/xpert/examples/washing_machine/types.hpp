@@ -28,7 +28,7 @@ namespace xpert::examples::washing_machine {
  *
  * 唯一来源是 C ABI 的 `XPERT_WASHING_MAX_ITEMS`：C 侧用它声明 `items[]` 与做入参范围检查，
  * C++ 侧必须用同一个值声明 `WashRequest::items[]`，否则「检查守宏、写入填字面量」会让
- * 一次看似良性的上限调整直接把越界写进冻结 ABI（I19）。
+ * 一次看似良性的上限调整就能把越界写进冻结的 ABI。
  */
 inline constexpr std::size_t kMaxLoadItems = XPERT_WASHING_MAX_ITEMS;
 

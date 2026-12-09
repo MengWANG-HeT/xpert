@@ -41,13 +41,14 @@ The limits
    * - **No reading has been taken on silicon.**
      - Every timing and RAM number on this site is either a target or a host
        figure. Neither tells you what your part does.
-     - V6 and V3 of ``budget_gate.py`` (``budget_gate.py:31``,
-       ``budget_gate.py:25``)
+     - the budget gate, which refuses a target presented as a reading and a
+       reading with no witness (``budget_gate.py:31``, ``budget_gate.py:25``)
    * - **Zero heap is the engine's property, not the archive's.**
      - Linking the C ABI brings an allocator with it. A firmware that must not
        allocate links the header-only engine, or accepts one.
-     - H2 of ``heap_gate.py`` over the probe object (``heap_gate.py:11``), which
-       pins the positive half; the archive is the counter-example
+     - the allocation rule of ``heap_gate.py`` over the probe object
+       (``heap_gate.py:11``), which pins the positive half; the archive is the
+       counter-example
        (``bridge.cpp:267``)
    * - **The Bayesian path allocates on every call.**
      - Parsing, distributions and candidate lists are built per call, and the
@@ -58,7 +59,7 @@ The limits
    * - **Capacity is fixed at compile time.**
      - A field past the declared capacity is an error, not a reallocation. Size
        the observation around the capacity rather than the other way round.
-     - ``bounded-containers-refuse``, B1 of ``bounds_gate.py``
+     - ``bounded-containers-refuse``, the first rule of ``bounds_gate.py``
        (``bounds_gate.py:29``), and
        ``Bounds.ObservationRefusesTheFieldPastItsCapacity``
    * - **A decision is invalidated by the next decision.**

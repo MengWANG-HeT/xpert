@@ -2,7 +2,7 @@ Dishwasher
 ==========
 
 .. domain-banner:: dishwasher_rule
-   :title: Fidelity
+   :title: Status of this example
 
 Glass and thin plastic deform at a water temperature a ceramic plate shrugs
 off, while the detergent still needs heat to work. A dishwasher's only real

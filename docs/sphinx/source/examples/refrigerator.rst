@@ -2,7 +2,7 @@ Refrigerator
 ============
 
 .. domain-banner:: refrigerator_rule
-   :title: Fidelity
+   :title: Status of this example
 
 A refrigerator is one setpoint serving foods with incompatible wants. Raw meat
 wants cold, produce freezes, and the room the cabinet stands in keeps changing

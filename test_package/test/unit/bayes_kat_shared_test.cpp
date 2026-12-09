@@ -8,6 +8,7 @@
 // 不是 include 目录。`"bayes_kat_check.hpp"` 会先在被包含文件自己的目录里找，
 // 于是宿主与目标读的仍然是同一份文件。
 #include "../../resources/kat/bayes_kat/bayes_kat_check.hpp"
+#include "../../resources/kat/bayes_kat/bayes_adapt_check.hpp"
 
 // 贝叶斯侧的「板级 == 宿主」同样由构造保证：
 // 这个文件包含的 `bayes_kat_check.hpp` 里的 `bayes_kat_run()`，与 QEMU、Renode 的
@@ -71,6 +72,12 @@ TEST(BayesKatShared, TheHostMatchesEveryFrozenVector) {
     EXPECT_EQ(rc, BAYES_KAT_PASS) << "rc=" << rc
                                   << " case=" << (bayes_kat_fail_label != nullptr ? bayes_kat_fail_label : "?")
                                   << " attr=" << bayes_kat_fail_attr << " " << bayes_kat_fail_detail;
+}
+
+TEST(BayesKatShared, FeedbackOnTheFrozenModelSurvivesRestore) {
+    const std::string bytes = load_bytes();
+    ASSERT_FALSE(bytes.empty());
+    EXPECT_EQ(bayes_kat_adapt(bytes), 0);
 }
 
 TEST(BayesKatShared, TheVectorsCoverEveryVocabularyValueAndBothFallbackStates) {
