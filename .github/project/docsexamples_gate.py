@@ -562,8 +562,16 @@ def _findings(root: pathlib.Path, doc: dict, guide: dict | None = None) -> tuple
     # --- X2 -------------------------------------------------------------------------
     included: dict[str, set[str]] = {}
     # Every page, not only the two chapters this gate otherwise walks. The front page shows a
-    # program too, and a rule that asks "does any page show this" has to mean any page.
-    every_page = [*pages, *guide_pages, *sorted((root / "docs/sphinx/source").glob("*.rst"))]
+    # program too, and a rule that asks "does any page show this" has to mean any page. The walk
+    # is recursive for the same reason: a chapter that is not `examples/` or `guides/` -- the
+    # Bayesian chapter is one -- shows a program of its own, and a non-recursive glob made every
+    # such program report as output nobody shows. The template is skipped because its include
+    # paths are placeholders, not files.
+    every_page = [
+        path
+        for path in sorted((root / "docs/sphinx/source").rglob("*.rst"))
+        if path.name != "_domain_template.rst"
+    ]
     for page in every_page:
         for directive in _directives(page.read_text(encoding="utf-8")):
             if directive["name"] == "literalinclude":
@@ -695,30 +703,45 @@ def _findings(root: pathlib.Path, doc: dict, guide: dict | None = None) -> tuple
         if not pins:
             findings.append(f"X6 {PINS} pins no figure")
         for domain, pin in sorted(pins.items()):
-            table = root / EXAMPLES / f"{domain}.csv"
-            figure = root / IMAGES / f"OUT_{domain}_decision.png"
+            # A grid is one figure per CSV, named after the program that wrote it. A curve
+            # table is one figure per *panel*, so its entry names its CSV explicitly and its
+            # PNG carries the panel's name -- one curve CSV can write several PNGs, and
+            # deriving the file name from the entry key would ask for a CSV that no program
+            # produces.
+            if str(pin.get("kind") or "") == "curves":
+                if not str(pin.get("csv") or ""):
+                    findings.append(
+                        f"X6 {domain}: a curves pin with no `csv`; which table drew this figure "
+                        f"has to be written down, because the file name cannot say it"
+                    )
+                    continue
+                table = root / EXAMPLES / str(pin["csv"])
+                figure = root / IMAGES / f"OUT_{domain}.png"
+            else:
+                table = root / EXAMPLES / f"{domain}.csv"
+                figure = root / IMAGES / f"OUT_{domain}_decision.png"
             if not table.is_file():
-                findings.append(f"X6 {domain}: pinned, but {EXAMPLES}/{domain}.csv is missing")
+                findings.append(f"X6 {domain}: pinned, but {EXAMPLES}/{table.name} is missing")
             else:
                 want, got = str(pin.get("csv_sha256") or ""), _sha(table)
                 if want != got:
-                    findings.append(f"X6 {domain}: {EXAMPLES}/{domain}.csv hashes {got[:12]}, the pin says {want[:12]}; redraw and re-pin")
+                    findings.append(f"X6 {domain}: {EXAMPLES}/{table.name} hashes {got[:12]}, the pin says {want[:12]}; redraw and re-pin")
             if not figure.is_file():
-                findings.append(f"X6 {domain}: pinned, but {IMAGES}/OUT_{domain}_decision.png is missing")
+                findings.append(f"X6 {domain}: pinned, but {IMAGES}/{figure.name} is missing")
             else:
                 want, got = str(pin.get("png_sha256") or ""), _sha(figure)
                 if want != got:
-                    findings.append(f"X6 {domain}: {IMAGES}/OUT_{domain}_decision.png hashes {got[:12]}, the pin says {want[:12]}")
-            rendered = root / SPHINX_IMAGES / f"OUT_{domain}_decision.png"
+                    findings.append(f"X6 {domain}: {IMAGES}/{figure.name} hashes {got[:12]}, the pin says {want[:12]}")
+            rendered = root / SPHINX_IMAGES / figure.name
             if not rendered.is_file():
                 findings.append(
-                    f"X6 {SPHINX_IMAGES}/OUT_{domain}_decision.png is missing; a page resolves "
+                    f"X6 {SPHINX_IMAGES}/{figure.name} is missing; a page resolves "
                     f"`../../images/` against {SPHINX_IMAGES} and build.py copies it there, so the pin "
                     f"covers a file the build never renders"
                 )
             elif table.is_file() and figure.is_file() and _sha(rendered) != _sha(figure):
                 findings.append(
-                    f"X6 {SPHINX_IMAGES}/OUT_{domain}_decision.png differs from {IMAGES}/OUT_{domain}_decision.png; "
+                    f"X6 {SPHINX_IMAGES}/{figure.name} differs from {IMAGES}/{figure.name}; "
                     f"the pinned figure and the rendered one are not the same bytes"
                 )
         declared = _unpinned(root)

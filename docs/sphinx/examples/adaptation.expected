@@ -1,0 +1,141 @@
+xpert adaptation v1: 8 feedback rounds per lane, uniform priors, uncalibrated packs
+P(answer=ask) is the posterior mass on the value the human keeps asking for, before that round
+
+panel dishwasher_lanes
+
+  lane dishwasher/rule  domain dishwasher (4 values: glass40 eco50 normal65 intensive70)
+    input ware=ceramic soil=medium; the human asks for normal65 every round
+    round  answer     P(answer=normal65)
+        0  normal65   1.0000
+        1  normal65   1.0000
+        2  normal65   1.0000
+        3  normal65   1.0000
+        4  normal65   1.0000
+        5  normal65   1.0000
+        6  normal65   1.0000
+        7  normal65   1.0000
+        8  normal65   1.0000
+    the answer is normal65 at all 9 rounds: evaluate() reads the input and nothing else
+
+  lane dishwasher/bayes  domain dishwasher (4 values: glass40 eco50 normal65 intensive70)
+    input ware=ceramic soil=medium; the human asks for normal65 every round
+    round  answer     P(answer=normal65)
+        0  glass40    0.2500
+        1  normal65   0.4000
+        2  normal65   0.5000
+        3  normal65   0.5714
+        4  normal65   0.6250
+        5  normal65   0.6667
+        6  normal65   0.7000
+        7  normal65   0.7273
+        8  normal65   0.7500
+    the answer becomes normal65 at round 1 and stays there
+
+  lane dishwasher/bayes-frozen  domain dishwasher (4 values: glass40 eco50 normal65 intensive70)
+    input no observation (both dimensions absent); the human asks for intensive70 every round
+    round  answer     P(answer=intensive70)
+        0  glass40    0.2500
+        1  glass40    0.2500
+        2  glass40    0.2500
+        3  glass40    0.2500
+        4  glass40    0.2500
+        5  glass40    0.2500
+        6  glass40    0.2500
+        7  glass40    0.2500
+        8  glass40    0.2500
+    the answer never becomes intensive70: the frozen fallback is not learnable
+
+panel domain_fan
+
+  lane dishwasher/rule  domain dishwasher (4 values: glass40 eco50 normal65 intensive70)
+    input ware=ceramic soil=medium; the human asks for normal65 every round
+    round  answer     P(answer=normal65)
+        0  normal65   1.0000
+        1  normal65   1.0000
+        2  normal65   1.0000
+        3  normal65   1.0000
+        4  normal65   1.0000
+        5  normal65   1.0000
+        6  normal65   1.0000
+        7  normal65   1.0000
+        8  normal65   1.0000
+    the answer is normal65 at all 9 rounds: evaluate() reads the input and nothing else
+
+  lane dishwasher/bayes  domain dishwasher (4 values: glass40 eco50 normal65 intensive70)
+    input ware=ceramic soil=medium; the human asks for normal65 every round
+    round  answer     P(answer=normal65)
+        0  glass40    0.2500
+        1  normal65   0.4000
+        2  normal65   0.5000
+        3  normal65   0.5714
+        4  normal65   0.6250
+        5  normal65   0.6667
+        6  normal65   0.7000
+        7  normal65   0.7273
+        8  normal65   0.7500
+    the answer becomes normal65 at round 1 and stays there
+
+  lane dryer/rule  domain dryer (3 values: low medium high)
+    input fabric=cotton load_size=small; the human asks for high every round
+    round  answer     P(answer=high)
+        0  high       1.0000
+        1  high       1.0000
+        2  high       1.0000
+        3  high       1.0000
+        4  high       1.0000
+        5  high       1.0000
+        6  high       1.0000
+        7  high       1.0000
+        8  high       1.0000
+    the answer is high at all 9 rounds: evaluate() reads the input and nothing else
+
+  lane dryer/bayes  domain dryer (3 values: low medium high)
+    input fabric=cotton load_size=small; the human asks for high every round
+    round  answer     P(answer=high)
+        0  low        0.3333
+        1  high       0.5000
+        2  high       0.6000
+        3  high       0.6667
+        4  high       0.7143
+        5  high       0.7500
+        6  high       0.7778
+        7  high       0.8000
+        8  high       0.8182
+    the answer becomes high at round 1 and stays there
+
+  lane ev_charging/rule  domain ev_charging (4 values: trickle standard fast defer)
+    input soc=low window=short; the human asks for fast every round
+    round  answer     P(answer=fast)
+        0  fast       1.0000
+        1  fast       1.0000
+        2  fast       1.0000
+        3  fast       1.0000
+        4  fast       1.0000
+        5  fast       1.0000
+        6  fast       1.0000
+        7  fast       1.0000
+        8  fast       1.0000
+    the answer is fast at all 9 rounds: evaluate() reads the input and nothing else
+
+  lane ev_charging/bayes  domain ev_charging (4 values: trickle standard fast defer)
+    input soc=low window=short; the human asks for fast every round
+    round  answer     P(answer=fast)
+        0  trickle    0.2500
+        1  fast       0.4000
+        2  fast       0.5000
+        3  fast       0.5714
+        4  fast       0.6250
+        5  fast       0.6667
+        6  fast       0.7000
+        7  fast       0.7273
+        8  fast       0.7500
+    the answer becomes fast at round 1 and stays there
+
+flips:
+  dishwasher/rule          never
+  dishwasher/bayes         round 1
+  dishwasher/bayes-frozen  never
+  dryer/rule               never
+  dryer/bayes              round 1
+  ev_charging/rule         never
+  ev_charging/bayes        round 1

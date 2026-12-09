@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
-"""Draw `OUT_<domain>_decision.png` from `<domain>.csv`, and pin what it drew.
+"""Draw the figures the example CSVs describe, and pin what it drew.
+
+Two shapes are drawn, and the CSV's own header says which one it is:
+
+  * a two-dimensional decision grid (`d0,d1,label` rows) becomes
+    `OUT_<stem>_decision.png`, one coloured cell per input case;
+  * a curve table (`# kind=curves`, `round,panel,series,value` rows) becomes
+    `OUT_<panel>_trend.png`, one line per series over the feedback rounds.
+
+A grid dense enough that a word cannot fit in a cell is drawn with numbers and a legend
+instead; which of the two was used is recorded per grid figure as `cell_labels`, because a
+pinned picture nothing describes is a picture whose shape nobody can check.
 
 This is a MANUAL step, deliberately.  It is not run by `docs/build.py`, not run by
 `docs-build.yml`, and not run by any gate:
@@ -13,7 +24,8 @@ This is a MANUAL step, deliberately.  It is not run by `docs/build.py`, not run 
 So the version below is pinned instead, and `docsexamples_gate.py` X6 pins the result: it
 stores `{csv_sha256, png_sha256}` in `figures.json` and recomputes both without importing
 matplotlib, so a figure that no longer matches its data is red in CI on a machine that has
-never installed a plotting library.
+never installed a plotting library. A curve figure is pinned under its panel's name and
+names the CSV it was read from, because one curve table writes one PNG per panel.
 
 Requires matplotlib == 3.11.2 (the version this output was drawn with; run it as
 `/tmp/cidocs/bin/python docs/sphinx/examples/make_figures.py`).
@@ -24,8 +36,8 @@ the scaffold cannot declare, and the pinned `png_sha256` values start moving on 
 library upgrade.
 
 Usage:
-  python3 docs/sphinx/examples/make_figures.py            # redraw all nine, rewrite figures.json
-  python3 docs/sphinx/examples/make_figures.py --check     # redraw nothing, report drift
+  python3 docs/sphinx/examples/make_figures.py            # redraw everything, rewrite figures.json
+  python3 docs/sphinx/examples/make_figures.py --check     # redraw nothing, compare the pins
 """
 
 from __future__ import annotations
@@ -50,6 +62,48 @@ def fig_name(domain: str) -> str:
     return f"OUT_{domain}_decision.png"
 
 
+def trend_name(panel: str) -> str:
+    return f"OUT_{panel}_trend.png"
+
+
+def pyplot():
+    """matplotlib, at the pinned version, on the headless backend, or nothing."""
+    import matplotlib
+
+    if matplotlib.__version__ != PINNED_MATPLOTLIB:
+        raise SystemExit(
+            f"matplotlib {matplotlib.__version__} is not the pinned {PINNED_MATPLOTLIB}; "
+            "the png_sha256 values in figures.json are only reproducible on the pinned one"
+        )
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    return plt
+
+
+def read_header(path: pathlib.Path) -> dict:
+    """The `# key=value` preamble alone: no rows, and no plotting library.
+
+    `--check` runs on a machine that has never installed matplotlib, so the decision about
+    which kind of figure a CSV describes may not depend on one.
+    """
+    meta: dict = {"series": [], "flips": {}, "panels": []}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("# "):
+            continue
+        key, _, value = line[2:].partition("=")
+        if key == "panel":
+            meta["panels"].extend(part for part in value.split("|") if part)
+        elif key == "series":
+            meta["series"].append(value)
+        elif key == "flip":
+            name, _, where = value.rpartition(":")
+            meta["flips"][name] = where
+        else:
+            meta[key] = value
+    return meta
+
+
 def read_table(path: pathlib.Path) -> tuple[dict, list[dict]]:
     """The CSV is a contract: `# key=value` lines, then `case,d0,d1,label` rows."""
     meta: dict = {"values": {}}
@@ -70,16 +124,9 @@ def read_table(path: pathlib.Path) -> tuple[dict, list[dict]]:
     return meta, rows
 
 
-def draw(csv_path: pathlib.Path, png_path: pathlib.Path) -> None:
-    import matplotlib
-
-    if matplotlib.__version__ != PINNED_MATPLOTLIB:
-        raise SystemExit(
-            f"matplotlib {matplotlib.__version__} is not the pinned {PINNED_MATPLOTLIB}; "
-            "the png_sha256 values in figures.json are only reproducible on the pinned one"
-        )
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
+def draw(csv_path: pathlib.Path, png_path: pathlib.Path) -> str:
+    """Draw one decision grid, and return which shape the cells were labelled with."""
+    plt = pyplot()
     from matplotlib.colors import to_rgba
 
     meta, rows = read_table(csv_path)
@@ -161,10 +208,113 @@ def draw(csv_path: pathlib.Path, png_path: pathlib.Path) -> None:
     # every upgrade a new `png_sha256` for an unchanged picture.
     fig.savefig(png_path, dpi=DPI, metadata={"Software": None})
     plt.close(fig)
+    return "words" if words_fit else "numbered"
+
+
+METHOD_TEXT = {
+    "rule": "rule engine",
+    "bayes": "Bayes posterior",
+    "bayes-frozen": "Bayes, m0_frozen",
+}
+
+
+def draw_curves(csv_path: pathlib.Path, panel: str, png_path: pathlib.Path) -> None:
+    """Draw one panel of a curve table: probability over rounds, one line per series."""
+    plt = pyplot()
+
+    header = read_header(csv_path)
+    rows = [
+        row
+        for row in csv.DictReader(
+            line
+            for line in csv_path.read_text(encoding="utf-8").splitlines()
+            if line and not line.startswith("#")
+        )
+        if row["panel"] == panel
+    ]
+    if not rows:
+        raise SystemExit(f"{csv_path}: no rows for panel {panel!r}")
+
+    # Series order follows the header, so a line keeps its place -- and its colour -- from one
+    # run to the next.
+    series = [name for name in header["series"] if any(row["series"] == name for row in rows)]
+    points = {
+        name: sorted((int(row["round"]), float(row["value"])) for row in rows if row["series"] == name)
+        for name in series
+    }
+    domains: list[str] = []
+    for name in series:
+        domain = name.partition("/")[0]
+        if domain not in domains:
+            domains.append(domain)
+    palette = plt.get_cmap("tab10")
+    # The method is in the line style as well as the colour: a rule lane is dashed because it
+    # cannot move, a learned lane is solid, and the frozen lane is dotted because it is not
+    # learned either -- it is simply never learnable.
+    styles = {"rule": (0, (4, 2)), "bayes": "solid", "bayes-frozen": (0, (1, 1.6))}
+
+    fig, ax = plt.subplots(figsize=(WIDTH_PX / DPI, WIDTH_PX / DPI * 0.62), dpi=DPI)
+    handles = []
+    for name in series:
+        domain, _, method = name.partition("/")
+        rounds = [x for x, _ in points[name]]
+        values = [y for _, y in points[name]]
+        flip = header["flips"].get(name, "never")
+        label = f"{domain} · {METHOD_TEXT.get(method, method)}"
+        label += f" (argmax flips at round {flip})" if flip != "never" else " (never flips)"
+        line, = ax.plot(rounds, values, color=palette(domains.index(domain) % 10),
+                        linestyle=styles.get(method, "solid"), linewidth=1.8,
+                        marker="o", markersize=3, label=label)
+        handles.append(line)
+
+    # The vertical line is the round the argmax changes: before it the engine answers something
+    # else, after it the answer is what the human asked for. One line per distinct round -- two
+    # curves that flip together do not need two lines on top of each other. A lane that never
+    # flips contributes no line, and says so in its legend entry.
+    flips = sorted({int(where) for where in header["flips"].values() if where.isdigit()})
+    for order, at in enumerate(flips):
+        ax.axvline(at, color="0.35", linestyle=":", linewidth=1.2)
+        ax.annotate(f"argmax flips (round {at})", xy=(at, 0.98), xytext=(4, -2 - 10 * order),
+                    textcoords="offset points", fontsize=7, color="0.3", va="top")
+
+    last_round = max(int(row["round"]) for row in rows)
+    ax.set_xlabel("feedback round")
+    # Not "accuracy": this is the posterior mass the pack puts on one value, and a rising line
+    # on an uncalibrated prior is not a measurement of anything but the counts.
+    ax.set_ylabel("P(the answer is what the human asked for)")
+    ax.set_ylim(0, 1.05)
+    ax.set_xlim(-0.3, last_round + 0.3)
+    ax.set_xticks(range(0, last_round + 1))
+    ax.grid(axis="y", color="0.9", linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.legend(handles=handles, loc="lower right", fontsize=7, frameon=True, framealpha=0.9)
+    fig.tight_layout()
+    fig.savefig(png_path, dpi=DPI, metadata={"Software": None})
+    plt.close(fig)
 
 
 def sha256(path: pathlib.Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def expected_figures(tables: list[pathlib.Path]) -> dict:
+    """`key -> (csv, png, mirror)` for every figure the CSVs in this directory describe.
+
+    A grid CSV is one figure keyed by its stem. A curve CSV is one figure per panel, keyed by
+    `<panel>_trend`, because a panel is what a page draws -- and each of them is read from the
+    same CSV, so that CSV's hash is pinned into every panel's entry.
+    """
+    out: dict = {}
+    for table in tables:
+        header = read_header(table)
+        if header.get("kind") == "curves":
+            for panel in header["panels"]:
+                key = f"{panel}_trend"
+                out[key] = (table, IMAGES / trend_name(panel), SPHINX_IMAGES / trend_name(panel))
+        else:
+            key = table.stem
+            out[key] = (table, IMAGES / fig_name(key), SPHINX_IMAGES / fig_name(key))
+    return out
 
 
 def main(argv: list[str]) -> int:
@@ -172,8 +322,8 @@ def main(argv: list[str]) -> int:
     if not tables:
         print(f"[figures] no .csv in {HERE}; nothing to draw")
         return 1
-    pins = {}
-    drift = []
+    expected = expected_figures(tables)
+
     if "--check" in argv:
         # `--check` used to test only that each PNG existed and then print success, which is a
         # false claim in the flag's own help text: a figure drawn from data that has since
@@ -183,47 +333,63 @@ def main(argv: list[str]) -> int:
         pinned = {}
         if PINS.is_file():
             pinned = json.loads(PINS.read_text(encoding="utf-8")).get("figures") or {}
-        for table in tables:
-            domain = table.stem
-            png = IMAGES / fig_name(domain)
-            mirror = SPHINX_IMAGES / fig_name(domain)
-            entry = pinned.get(domain)
+        drift = []
+        for key, (table, png, mirror) in sorted(expected.items()):
+            entry = pinned.get(key)
             if not png.is_file():
                 drift.append(f"{png.relative_to(REPO)} is missing")
                 continue
             if entry is None:
-                drift.append(f"{domain} is drawn but not pinned; run without --check")
+                drift.append(f"{key} is drawn from {table.name} but not pinned; run without --check")
                 continue
             if sha256(table) != entry.get("csv_sha256"):
-                drift.append(f"{domain}: the CSV changed since the figure was drawn")
+                drift.append(f"{key}: {table.name} changed since the figure was drawn")
             elif sha256(png) != entry.get("png_sha256"):
-                drift.append(f"{domain}: the PNG changed since it was pinned")
+                drift.append(f"{key}: the PNG changed since it was pinned")
             elif not mirror.is_file() or sha256(mirror) != entry.get("png_sha256"):
                 drift.append(f"{mirror.relative_to(REPO)} is not the pinned image")
-        for domain in sorted(set(pinned) - {t.stem for t in tables}):
-            drift.append(f"{domain} is pinned but has no CSV")
+        for key in sorted(set(pinned) - set(expected)):
+            drift.append(f"{key} is pinned but no CSV describes it")
         if drift:
             print("[figures] drift:\n  " + "\n  ".join(drift))
             return 1
-        print(f"[figures] ok {len(tables)} figure(s) match their pins (nothing redrawn)")
+        print(f"[figures] ok {len(expected)} figure(s) match their pins (nothing redrawn)")
         return 0
 
-    for table in tables:
-        domain = table.stem
-        png = IMAGES / fig_name(domain)
-        mirror = SPHINX_IMAGES / fig_name(domain)
-        draw(table, png)
+    pins = {}
+    for key, (table, png, mirror) in sorted(expected.items()):
+        if read_header(table).get("kind") == "curves":
+            draw_curves(table, key.removesuffix("_trend"), png)
+            # No `cell_labels`: a curve has no cells. The CSV is named instead, because the
+            # entry key is the panel and the panel is not the file that produced it.
+            pins[key] = {
+                "kind": "curves",
+                "csv": table.name,
+                "csv_sha256": sha256(table),
+                "png_sha256": sha256(png),
+            }
+        else:
+            # The shape is the value `draw()` returned, not a second computation of the same
+            # rule: a pin that recomputes its own claim can disagree with the picture it pins.
+            shape = draw(table, png)
+            pins[key] = {
+                "csv_sha256": sha256(table),
+                "png_sha256": sha256(png),
+                "cell_labels": shape,
+            }
         mirror.write_bytes(png.read_bytes())
-        pins[domain] = {"csv_sha256": sha256(table), "png_sha256": sha256(png)}
 
     PINS.write_text(
         json.dumps(
             {
                 "_comment": [
-                    "Pins for docs/images/OUT_<domain>_decision.png. X6 in docsexamples_gate.py",
-                    "recomputes both hashes and reds when either moved, so a figure that no",
-                    "longer matches its data cannot be committed quietly. Written by",
-                    "make_figures.py, which is a manual step -- see that file's docstring.",
+                    "Pins for docs/images/OUT_*.png. X6 in docsexamples_gate.py recomputes both",
+                    "hashes and reds when either moved, so a figure that no longer matches its",
+                    "data cannot be committed quietly. `cell_labels` records whether a grid was",
+                    "drawn with words or with numbers and a legend; a `kind: curves` entry names",
+                    "the CSV it was drawn from, because one curve table writes one PNG per",
+                    "panel. Written by make_figures.py, which is a manual step -- see its",
+                    "docstring.",
                 ],
                 "matplotlib": PINNED_MATPLOTLIB,
                 "figures": pins,

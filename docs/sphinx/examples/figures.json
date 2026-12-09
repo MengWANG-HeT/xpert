@@ -1,95 +1,131 @@
 {
   "_comment": [
-    "Pins for docs/images/OUT_<domain>_decision.png. X6 in docsexamples_gate.py",
-    "recomputes both hashes and reds when either moved, so a figure that no",
-    "longer matches its data cannot be committed quietly. Written by",
-    "make_figures.py, which is a manual step -- see that file's docstring."
+    "Pins for docs/images/OUT_*.png. X6 in docsexamples_gate.py recomputes both",
+    "hashes and reds when either moved, so a figure that no longer matches its",
+    "data cannot be committed quietly. `cell_labels` records whether a grid was",
+    "drawn with words or with numbers and a legend; a `kind: curves` entry names",
+    "the CSV it was drawn from, because one curve table writes one PNG per",
+    "panel. Written by make_figures.py, which is a manual step -- see its",
+    "docstring."
   ],
   "matplotlib": "3.11.2",
   "figures": {
     "add_domain": {
       "csv_sha256": "d3c886fa023fe43c4add0d5ecf1f0aa30571b4b6b18999f0e2ed8224aea9de15",
-      "png_sha256": "e781a502ebc4f61764ade12907c64faaa94b64d6407405cca65ae3d904746809"
+      "png_sha256": "e781a502ebc4f61764ade12907c64faaa94b64d6407405cca65ae3d904746809",
+      "cell_labels": "words"
     },
     "apply_feedback": {
       "csv_sha256": "c80ef6bbb05ad5eb18ac1a7e3f2ddcdbd5ab5ca8326f680a78e2b563ba803d14",
-      "png_sha256": "fa46631365e1fbb09c39ec03466ad8a9629fe7ca71b6625553142ba0e28eb292"
+      "png_sha256": "fa46631365e1fbb09c39ec03466ad8a9629fe7ca71b6625553142ba0e28eb292",
+      "cell_labels": "words"
     },
     "c_and_cpp_callers": {
       "csv_sha256": "4e6f7d0e869f50d784228c0034d5ca0a47d6624ede0837b784fb7b0b351e8fb1",
-      "png_sha256": "885b6c901bc55b693a04471117c16549bc94a5bb4ce219a077aee835b85b81ed"
+      "png_sha256": "885b6c901bc55b693a04471117c16549bc94a5bb4ce219a077aee835b85b81ed",
+      "cell_labels": "words"
     },
     "choose_engine": {
       "csv_sha256": "10678d04d7d0a36a6fac515bf8951d8ec066600fef53005971269ff67d415e79",
-      "png_sha256": "26a5027290d9887b548a311ab6195af38215f27e5a28b82d874f5b9f7a297cc6"
+      "png_sha256": "26a5027290d9887b548a311ab6195af38215f27e5a28b82d874f5b9f7a297cc6",
+      "cell_labels": "words"
     },
     "dishwasher": {
       "csv_sha256": "d4f401fa42ac7fcf63bb4c0125bf822d38247672fb92427a496a58cf16a92102",
-      "png_sha256": "02cdab83e83eb46ea5ca2b98f427e5a649b57db33c3ff0389f9c2737a29bd9fe"
+      "png_sha256": "02cdab83e83eb46ea5ca2b98f427e5a649b57db33c3ff0389f9c2737a29bd9fe",
+      "cell_labels": "words"
+    },
+    "dishwasher_lanes_trend": {
+      "kind": "curves",
+      "csv": "adaptation.csv",
+      "csv_sha256": "9d936c7d568c0fba4aacf3004e7df8f589f71c8cf3b735bcac420df37e712d5b",
+      "png_sha256": "451a4ded1ae5817f566ea581f97a5463929426476a42e96d6eb6a13dada51416"
+    },
+    "domain_fan_trend": {
+      "kind": "curves",
+      "csv": "adaptation.csv",
+      "csv_sha256": "9d936c7d568c0fba4aacf3004e7df8f589f71c8cf3b735bcac420df37e712d5b",
+      "png_sha256": "32085f0427088681c81acd3322fabf3cbc3b255e0bf7fbd0d815c9ad77a2ec54"
     },
     "dryer": {
       "csv_sha256": "d03386934f6a9195c373ff82b9c6e06f9789975387f5093e674448676023da9d",
-      "png_sha256": "5e08e9e038454dbae9ba727eae99c47d8068a38b8f1a6b33d0b2eb4793c25181"
+      "png_sha256": "5e08e9e038454dbae9ba727eae99c47d8068a38b8f1a6b33d0b2eb4793c25181",
+      "cell_labels": "words"
     },
     "ev_charging": {
       "csv_sha256": "50c4f05752403bf4c5f3dc437fbf77c54ba27e65fbcc2c38812ee244699dec51",
-      "png_sha256": "b483bbb250e9d8075a70d2196aaa2aebe8bd5a64248871b666a4872c668b3429"
+      "png_sha256": "b483bbb250e9d8075a70d2196aaa2aebe8bd5a64248871b666a4872c668b3429",
+      "cell_labels": "words"
     },
     "hvac_mode": {
       "csv_sha256": "483e6d3b7b68a4aa5f8b82f8dea39203e8b8a91b92499acaca42a5c86a852562",
-      "png_sha256": "506a309e163f414ca321509aab7219f5f0395a29d9af1633a9667d4b33abc74f"
+      "png_sha256": "506a309e163f414ca321509aab7219f5f0395a29d9af1633a9667d4b33abc74f",
+      "cell_labels": "words"
     },
     "irrigation": {
       "csv_sha256": "10b411b928f398c97311eb195013dccf0a157d1ca52fc7bfb480c7c55c18bc67",
-      "png_sha256": "4dba8812bc6a0ac04c377ef7216c9cb6f005a6e457dd27aff721332fb0199863"
+      "png_sha256": "4dba8812bc6a0ac04c377ef7216c9cb6f005a6e457dd27aff721332fb0199863",
+      "cell_labels": "words"
     },
     "load_a_bayes_model": {
       "csv_sha256": "8340e43ceb7161322cb5b5d9015d83c291a98de5cdce20da71189dd4c497624e",
-      "png_sha256": "c4fdc0cca7c5b8c12d5bf29ff689a0edfe61df6efcbe8e7968c6c2bdec890bad"
+      "png_sha256": "c4fdc0cca7c5b8c12d5bf29ff689a0edfe61df6efcbe8e7968c6c2bdec890bad",
+      "cell_labels": "words"
     },
     "maintenance": {
       "csv_sha256": "20b4c9b0c8ab0213830fcd23f2feaccdb0a112c71c0cfed9027b6515813a4f1d",
-      "png_sha256": "b3e150526bdfe3e3726194856434c9b8650acf84f839c044585ad95f933a94fa"
+      "png_sha256": "b3e150526bdfe3e3726194856434c9b8650acf84f839c044585ad95f933a94fa",
+      "cell_labels": "words"
     },
     "mcu_and_zero_heap": {
       "csv_sha256": "defdabc954b38e5297044affa0027afaadb9984a36cc45a55e4c39a4ec145d1c",
-      "png_sha256": "f783dfb6f870d25a22151ebe08854566c75134071449263aefa6a9685748f7a1"
+      "png_sha256": "f783dfb6f870d25a22151ebe08854566c75134071449263aefa6a9685748f7a1",
+      "cell_labels": "words"
     },
     "python_and_sil": {
       "csv_sha256": "e5d9007714e3086a046c3765e52c917e79d724f19025f251f13aa1f011691cc9",
-      "png_sha256": "ed6f42402587ad8c85b1afa15235e8b9774977961e24afd00e7964f4d1a99bfc"
+      "png_sha256": "ed6f42402587ad8c85b1afa15235e8b9774977961e24afd00e7964f4d1a99bfc",
+      "cell_labels": "words"
     },
     "refrigerator": {
       "csv_sha256": "59b115685e3f3cfce5b49b03da47ff56b3a68afb6c85c129c18d2f648c05cf34",
-      "png_sha256": "64b0788c9c822d240b9514622e3cd91a30973825dc71d168676d9ab7aea8f85e"
+      "png_sha256": "64b0788c9c822d240b9514622e3cd91a30973825dc71d168676d9ab7aea8f85e",
+      "cell_labels": "words"
     },
     "rule_pack": {
       "csv_sha256": "5701dda77fe4f3a88d112dafe8a34d75f376c73fea506c1a1e58d947c6007708",
-      "png_sha256": "3c681dfc2a791595da5436f390920098f1b0a974d4b236d9333510c6fb7b447c"
+      "png_sha256": "3c681dfc2a791595da5436f390920098f1b0a974d4b236d9333510c6fb7b447c",
+      "cell_labels": "words"
     },
     "thresholds_and_safety": {
       "csv_sha256": "1952deffeb2e5323a253ce8d9ddf4da56e74ec6f5076bbc1adc466266311069d",
-      "png_sha256": "8c2b1a3b12e9ac4e8ea1ac4c8579e1bf5807ba90916c57a7513a13f83fa1d50d"
+      "png_sha256": "8c2b1a3b12e9ac4e8ea1ac4c8579e1bf5807ba90916c57a7513a13f83fa1d50d",
+      "cell_labels": "words"
     },
     "triage": {
       "csv_sha256": "276230e3079d1997314e5df4e4974bed633975894ea76a4285d0675a9005c837",
-      "png_sha256": "ee54d361a36aac8d3c9742d0924d0a423224d315cd7bcfffd275fe8d3b4433a0"
+      "png_sha256": "ee54d361a36aac8d3c9742d0924d0a423224d315cd7bcfffd275fe8d3b4433a0",
+      "cell_labels": "words"
     },
     "verify_pack": {
       "csv_sha256": "0476f2953394f2e30c011e0b7112a06dcfbb5bc1d5eb591e37fd3435401ddc23",
-      "png_sha256": "d21004d337a009d9b897eb7a3057751dafdfd30bb816f56fe49e86169756c98c"
+      "png_sha256": "d21004d337a009d9b897eb7a3057751dafdfd30bb816f56fe49e86169756c98c",
+      "cell_labels": "words"
     },
     "walkthrough": {
       "csv_sha256": "e63db2186284e0ec7578b252d9d175f500c31e34c8017c977adb21fef6417e5a",
-      "png_sha256": "827f3162b016d99f07e9259776a0e3b30025b366911ad3c76a09bfd9107420b7"
+      "png_sha256": "827f3162b016d99f07e9259776a0e3b30025b366911ad3c76a09bfd9107420b7",
+      "cell_labels": "words"
     },
     "washing_machine": {
       "csv_sha256": "1c1d872ecb6a6fc49da0ac20e3b4b44d09c244ed5e7079bd1afb63ce1d10543d",
-      "png_sha256": "ee420d151b17b5a481e4a21be4ccb6d343706f6aa3c1d3a2c4af55c821a0f4c0"
+      "png_sha256": "ee420d151b17b5a481e4a21be4ccb6d343706f6aa3c1d3a2c4af55c821a0f4c0",
+      "cell_labels": "numbered"
     },
     "water_heater": {
       "csv_sha256": "97b3cfa22c751c17b2a6312e328fcf7d9bb8c27ba63718552aa39a500e5b5ddf",
-      "png_sha256": "da30e278735acd93328d3e5be4e74ccbe2754aba9fd72c0c989f95af50d10311"
+      "png_sha256": "da30e278735acd93328d3e5be4e74ccbe2754aba9fd72c0c989f95af50d10311",
+      "cell_labels": "words"
     }
   }
 }
