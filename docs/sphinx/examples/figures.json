@@ -39,13 +39,13 @@
       "kind": "curves",
       "csv": "adaptation.csv",
       "csv_sha256": "9d936c7d568c0fba4aacf3004e7df8f589f71c8cf3b735bcac420df37e712d5b",
-      "png_sha256": "451a4ded1ae5817f566ea581f97a5463929426476a42e96d6eb6a13dada51416"
+      "png_sha256": "7f632da46aa61a8ccbd632376cc6459a6ef13b742c164a6841d92fda50773ee6"
     },
     "domain_fan_trend": {
       "kind": "curves",
       "csv": "adaptation.csv",
       "csv_sha256": "9d936c7d568c0fba4aacf3004e7df8f589f71c8cf3b735bcac420df37e712d5b",
-      "png_sha256": "32085f0427088681c81acd3322fabf3cbc3b255e0bf7fbd0d815c9ad77a2ec54"
+      "png_sha256": "08ecf5c8b29b5248423c5aee894c8979cee2c89f04c0ded403da419272eeaf11"
     },
     "dryer": {
       "csv_sha256": "d03386934f6a9195c373ff82b9c6e06f9789975387f5093e674448676023da9d",

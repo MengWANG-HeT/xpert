@@ -253,6 +253,12 @@ def draw_curves(csv_path: pathlib.Path, panel: str, png_path: pathlib.Path) -> N
     # learned either -- it is simply never learnable.
     styles = {"rule": (0, (4, 2)), "bayes": "solid", "bayes-frozen": (0, (1, 1.6))}
 
+    # Three rule lanes all sit at 1.0, so they draw the same line three times and the legend
+    # names three series a reader can only see one of. A small offset per domain makes each one
+    # a separate line; it is a drawing device, and the axis says so.
+    lanes = [n for n in series if n.partition("/")[2] == "rule"]
+    offset = {name: (i - (len(lanes) - 1) / 2) * 0.012 for i, name in enumerate(lanes)}
+
     fig, ax = plt.subplots(figsize=(WIDTH_PX / DPI, WIDTH_PX / DPI * 0.62), dpi=DPI)
     handles = []
     for name in series:
@@ -262,7 +268,9 @@ def draw_curves(csv_path: pathlib.Path, panel: str, png_path: pathlib.Path) -> N
         flip = header["flips"].get(name, "never")
         label = f"{domain} · {METHOD_TEXT.get(method, method)}"
         label += f" (argmax flips at round {flip})" if flip != "never" else " (never flips)"
-        line, = ax.plot(rounds, values, color=palette(domains.index(domain) % 10),
+        shift = offset.get(name, 0.0)
+        line, = ax.plot(rounds, [v - shift for v in values],
+                        color=palette(domains.index(domain) % 10),
                         linestyle=styles.get(method, "solid"), linewidth=1.8,
                         marker="o", markersize=3, label=label)
         handles.append(line)
@@ -282,12 +290,17 @@ def draw_curves(csv_path: pathlib.Path, panel: str, png_path: pathlib.Path) -> N
     # Not "accuracy": this is the posterior mass the pack puts on one value, and a rising line
     # on an uncalibrated prior is not a measurement of anything but the counts.
     ax.set_ylabel("P(the answer is what the human asked for)")
-    ax.set_ylim(0, 1.05)
+    ax.set_ylim(0, 1.08)
     ax.set_xlim(-0.3, last_round + 0.3)
     ax.set_xticks(range(0, last_round + 1))
     ax.grid(axis="y", color="0.9", linewidth=0.8)
     ax.set_axisbelow(True)
     ax.legend(handles=handles, loc="lower right", fontsize=7, frameon=True, framealpha=0.9)
+    if offset:
+        # An offset that a reader cannot see is a lie about the data, so it is stated on the
+        # axis rather than hidden in the code.
+        ax.set_title("rule lanes are offset by 0.01 so three lines at 1.0 are visible",
+                     fontsize=7, color="0.35", loc="left")
     fig.tight_layout()
     fig.savefig(png_path, dpi=DPI, metadata={"Software": None})
     plt.close(fig)
