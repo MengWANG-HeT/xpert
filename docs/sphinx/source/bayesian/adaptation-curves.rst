@@ -55,7 +55,7 @@ a uniform prior therefore puts ``1/4``, ``1/3`` and ``1/4`` on the asked-for val
    Three dashed rule lanes, all at ``1.0000``: each domain's rules already answer what the human
    asks, so their point mass is one and their line cannot leave it. Three solid posteriors,
    starting at ``0.2500``, ``0.3333`` and ``0.2500`` and converging upwards at different rates:
-   with four values the eighth correction leaves ``8/12`` on the asked-for value, with three it
+   with four values the eighth correction leaves ``9/12`` on the asked-for value, with three it
    leaves ``9/11``. That difference is arithmetic, not a property of the domain — it is the
    count divided by the count plus the prior's weight, and nothing else.
 
