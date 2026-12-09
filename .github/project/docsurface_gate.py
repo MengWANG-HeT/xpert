@@ -719,6 +719,57 @@ def _prose_weight(text: str) -> int:
     return len(re.sub(r"\s+", "", masked))
 
 
+_MATH_DIRECTIVE = re.compile(r"^(\s*)\.\.\s+math::\s*$")
+
+
+def _math_bodies(text: str) -> set[str]:
+    """The body of every ``.. math::`` directive in a page, whitespace-collapsed.
+
+    D13 refuses a translated entry that is byte-identical to its msgid, because an English
+    sentence wearing a translation's clothes still renders English. A formula has no sentence
+    to translate: `q_k = \\alpha_{c,k} / \\sum_j \\alpha_{c,j}` says the same thing in every
+    language, so the only correct msgstr is the formula itself. The rule could not tell the
+    two apart and read every block as an untranslated paragraph -- measured on
+    `bayesian/mathematics` when it gained a catalog: eleven blocks, eleven reports, none of
+    them prose.
+
+    Read from the directive rather than guessed from the msgid: a formula is whatever follows
+    `.. math::` once its options are dropped, which stays exact on a page that mixes formulas
+    with prose that happens to look like one.
+    """
+    blocks: set[str] = set()
+
+    def flush() -> None:
+        joined = re.sub(r"\s+", " ", " ".join(body)).strip()
+        if joined:
+            blocks.add(joined)
+
+    indent: int | None = None
+    body: list[str] = []
+    for line in text.splitlines():
+        match = _MATH_DIRECTIVE.match(line)
+        if match:
+            if indent is not None:
+                flush()
+            indent, body = len(match.group(1)), []
+            continue
+        if indent is None:
+            continue
+        if not line.strip():
+            continue
+        if len(line) - len(line.lstrip()) <= indent:
+            flush()
+            indent, body = None, []
+            continue
+        stripped = line.strip()
+        if stripped.startswith(":"):
+            continue  # a directive option (`:label:`), not the formula
+        body.append(stripped)
+    if indent is not None:
+        flush()
+    return blocks
+
+
 def _catalog_coverage(root: pathlib.Path, doc: dict) -> list[str]:
     """D13: a catalog has to cover its page, not merely contain entries.
 
@@ -754,6 +805,7 @@ def _catalog_coverage(root: pathlib.Path, doc: dict) -> list[str]:
         text = po.read_text(encoding="utf-8")
         entries = _po_entries(text)
         flat = {re.sub(r"\s+", " ", key).strip() for key in entries}
+        formulas = _math_bodies(src.read_text(encoding="utf-8"))
         for line, title in _titles(src.read_text(encoding="utf-8")):
             titles_seen += 1
             if re.sub(r"\s+", " ", title).strip() not in flat:
@@ -763,6 +815,8 @@ def _catalog_coverage(root: pathlib.Path, doc: dict) -> list[str]:
                     f"so a translated reader sees it in English and no rule says so"
                 )
         for key, value in entries.items():
+            if re.sub(r"\s+", " ", key).strip() in formulas:
+                continue  # a formula is not prose: the identical string is the translation
             if value.strip() and re.sub(r"\s+", " ", value).strip() == re.sub(r"\s+", " ", key).strip():
                 if _prose_weight(key) >= 20:
                     identical_prose += 1
@@ -1889,6 +1943,20 @@ def selftest() -> int:
                 + '\n#: ../../source/page.rst:3 def\n'
                 + 'msgid "``program`` / ``program_name``"\nmsgstr "``program`` / ``program_name``"\n',
                 source="Chapter\n=======\n\n``program`` / ``program_name``\n",
+            ),
+        ),
+        (
+            "D13 a formula is allowed to be identical: math has no language",
+            "",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                + '\n#: ../../source/page.rst:1 abc\nmsgid "Chapter"\nmsgstr "\u7ae0"\n'
+                + '\n#: ../../source/page.rst:5 m1\n'
+                + 'msgid "q_k \\\\;=\\\\; \\\\frac{\\\\alpha_{c,k}}{\\\\sum_{j} \\\\alpha_{c,j}} ."\n'
+                + 'msgstr "q_k \\\\;=\\\\; \\\\frac{\\\\alpha_{c,k}}{\\\\sum_{j} \\\\alpha_{c,j}} ."\n',
+                source="Chapter\n=======\n\n.. math::\n   :label: eq\n\n"
+                "   q_k \\;=\\; \\frac{\\alpha_{c,k}}{\\sum_{j} \\alpha_{c,j}} .\n",
             ),
         ),
         (
