@@ -44,6 +44,24 @@
     margin-bottom: 0;
 }
 
+/* The table is three short columns; on a phone it still ran 66-103px past the column and the
+   theme's scroll wrapper turned it into a cut-off box. The theme sets `white-space: nowrap` on
+   every cell, so "fallback (conservative)" could not wrap: the wrapper kept its 308px width and
+   scrolled 361px of content. Letting the cells wrap is the whole fix. */
+@media (max-width: 768px) {
+    .domain-prior table.prior-table {
+        width: 100%;
+        table-layout: fixed;
+        overflow-wrap: break-word;
+    }
+
+    .domain-prior table.prior-table th,
+    .domain-prior table.prior-table td {
+        white-space: normal;
+        padding: 6px 8px;
+    }
+}
+
 
 /* equation number right align */
 .eqno {
