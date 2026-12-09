@@ -30,8 +30,11 @@ __pycache__/
 /docs/_cache/
 /docs/doxygen/build/
 /docs/sphinx/build/
-/docs/sphinx/source/_static
-/docs/sphinx/source/_templates
+# `source/_static` and `source/_templates` are NOT ignored. Nothing generates into them --
+# `custom.css` and `sidebar.js` are hand-written and referenced from `conf.py` -- and the rule
+# that used to list them here is why a new stylesheet or script could sit untracked on the
+# author's disk while the build passed locally and CI had no such file. `custom.css` was
+# force-added years of commits ago, which is exactly the shape of a rule that was wrong.
 
 # test framework
 /test_package/test/export/
