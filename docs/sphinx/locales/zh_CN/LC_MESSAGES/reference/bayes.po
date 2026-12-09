@@ -292,7 +292,7 @@ msgstr "无单位；每个值由域的输出词表定义"
 
 #: ../../source/reference/bayes.rst:88 84a1ff2faf4c45ebbf0eba85fbd2e14c
 msgid "three nulls until ``infer`` fills them"
-msgstr ""
+msgstr "三个 null，直到 ``infer`` 把它们填上"
 
 #: ../../source/reference/bayes.rst:89 ce541312b6944f139e21f069c715ebfb
 msgid "``BayesFeedback``"
@@ -513,7 +513,7 @@ msgid ""
 "the file cannot be opened, or its header does not parse "
 "(``model.cpp:54``), or the body is shorter than the declared header "
 "(``model.cpp:61``)"
-msgstr ""
+msgstr "文件打不开，或它的头解析不了（``model.cpp:54``），或正文比声明的头还短（``model.cpp:61``）"
 
 #: ../../source/reference/bayes.rst:182 3203d1c3fcf842c08cf9da9dadb71662
 msgid ""

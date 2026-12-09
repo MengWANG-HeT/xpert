@@ -33,29 +33,29 @@ msgstr ""
 
 #: ../../source/reference/api.rst:8 c49494ceb244498282b291f232288136
 msgid "Three surfaces, one set of engines"
-msgstr ""
+msgstr "三个接口面，一套引擎"
 
 #: ../../source/reference/api.rst:10 7949ad294f1f4ffb8b8d78f512f71245
 msgid ""
 "xpert exposes the same two engines through three surfaces. None of them "
 "is a reimplementation: each one hands its work to the layer below it."
-msgstr ""
+msgstr "xpert 通过三个接口面暴露同样的两个引擎。三者都不是重新实现：每一个都把自己的工作交给它下面的一层。"
 
 #: ../../source/reference/api.rst:17 4df4ea8e20fb46dbbc57cfaf575a883b
 msgid "Surface"
-msgstr ""
+msgstr "接口面"
 
 #: ../../source/reference/api.rst:18 31b042cbb14440f6945457ff42c4f051
 msgid "Header or entry"
-msgstr ""
+msgstr "头文件或入口"
 
 #: ../../source/reference/api.rst:19 b3b2992309e5424f972c12e2cb8eb940
 msgid "Who calls it"
-msgstr ""
+msgstr "谁调用它"
 
 #: ../../source/reference/api.rst:20 f1d4dfbc028f411ea44871e82efccf59
 msgid "C11 ABI"
-msgstr ""
+msgstr "C11 ABI 接口"
 
 #: ../../source/reference/api.rst:21 621900fe5dd94ab7814e24dc2f85df44
 msgid "``api/xpert_types.h`` + ``api/xpert_api.h``"
@@ -66,11 +66,11 @@ msgid ""
 "non-C++ controllers, scripts, third-party firmware; a C caller still "
 "links the C++ runtime, because the declarations are C and the bodies are "
 "C++ (``xpert_api.h:13``)"
-msgstr ""
+msgstr "非 C++ 的控制器、脚本、第三方固件；C 调用方仍然要链接 C++ 运行期，因为这些声明是 C，而实现体是 C++（``xpert_api.h:13``）"
 
 #: ../../source/reference/api.rst:25 33bea54d1cf74449b074e213007a1380
 msgid "C++ headers"
-msgstr ""
+msgstr "C++ 头文件"
 
 #: ../../source/reference/api.rst:26 3951740eab024e61aa027757d24f091a
 msgid "``include/xpert/**``"
@@ -78,11 +78,11 @@ msgstr ""
 
 #: ../../source/reference/api.rst:27 937d696832b8444b94caa71afc654d0a
 msgid "C++ consumers that can instantiate the rule engine over their own pack"
-msgstr ""
+msgstr "能在自己的域包上实例化规则引擎的 C++ 使用方"
 
 #: ../../source/reference/api.rst:28 d8328cddfae44736a2ddbec2f143e393
 msgid "Python"
-msgstr ""
+msgstr "Python 接口"
 
 #: ../../source/reference/api.rst:29 b0de3921799c4316ad625a523bef2b42
 msgid "``import xpert_python``"
@@ -92,14 +92,14 @@ msgstr ""
 msgid ""
 "simulation and case authoring; the module binds the C ABI and adds no "
 "logic of its own"
-msgstr ""
+msgstr "仿真与用例编写；该模块绑定 C ABI，不添加自己的逻辑"
 
 #: ../../source/reference/api.rst:33 fe6ffaac3c174daf803bd56f23338390
 msgid ""
 "The exported names carry the split: ``xpert_*`` is the rule side and "
 "``xpert_bayes_*`` is the Bayesian side, so a linker error names which "
 "half is missing."
-msgstr ""
+msgstr "导出的名字带着这种拆分：``xpert_*`` 是规则一侧，``xpert_bayes_*`` 是贝叶斯一侧，所以链接错误会点明缺的是哪一半。"
 
 #: ../../source/reference/api.rst:38 a162ab72506c4b4dbc4ae2ec04ad1f0a
 msgid "This group serves"
@@ -423,13 +423,13 @@ msgstr "每个输出缓冲区及其容量都由调用方提供。库从不替调
 
 #: ../../source/reference/api.rst:140 8f940e1e0fd3409c9b63e5e3942727a4
 msgid "The five error-code families"
-msgstr ""
+msgstr "五类错误码"
 
 #: ../../source/reference/api.rst:142 1fbd061d85fb4003958c6ad6d7c93529
 msgid ""
 "``xpert_err_t`` is one enumeration with a decade per family, so a code's "
 "number says which layer produced it."
-msgstr ""
+msgstr "``xpert_err_t`` 是一个枚举，每一类占一个十位段，因此错误码的数字就说明它是哪一层产生的。"
 
 #: ../../source/reference/api.rst:145 3a0795d55be9437cb3de824bae17d01b
 msgid "``xpert_err_t`` (``api/xpert_types.h``)"
@@ -445,7 +445,7 @@ msgstr "错误码"
 
 #: ../../source/reference/api.rst:151 b857404de6a84fbc888e0a0bd9d33f3a
 msgid "Numbers"
-msgstr ""
+msgstr "编号"
 
 #: ../../source/reference/api.rst:152 9ed354eac4054b38985433d508ea4104
 msgid "What it means"
@@ -453,7 +453,7 @@ msgstr "含义"
 
 #: ../../source/reference/api.rst:153 40cd449bfa4043d295c2262e2d350d52
 msgid "General"
-msgstr ""
+msgstr "通用"
 
 #: ../../source/reference/api.rst:154 4c574487dfdc422683d9ea635436cfd5
 msgid "``XPERT_OK`` / ``_NULL`` / ``_RANGE`` / ``_STATE``"
@@ -465,7 +465,7 @@ msgstr ""
 
 #: ../../source/reference/api.rst:156 5f0022f4aa544f3cb4b3fad8b01cda6b
 msgid "success, a missing pointer, an out-of-range value, a state error"
-msgstr ""
+msgstr "成功、缺失的指针、越界的值、状态错误"
 
 #: ../../source/reference/api.rst:157 e42f4773e6924bb692a380dd5d18d3d2
 msgid "Model"
@@ -481,7 +481,7 @@ msgstr ""
 
 #: ../../source/reference/api.rst:160 37ae38b922de448f922dae714803a381
 msgid "the model file contradicts the contract, its version, or its shape"
-msgstr ""
+msgstr "模型文件与契约、版本或形状相矛盾"
 
 #: ../../source/reference/api.rst:161 0325a8b0ac24425dbca35778853eb5df
 msgid "State"
@@ -497,11 +497,11 @@ msgstr ""
 
 #: ../../source/reference/api.rst:164 5d0157d764904af8bc076722e4782a32
 msgid "an imported state blob from another version, or unreadable"
-msgstr ""
+msgstr "导入的状态快照来自另一个版本，或者读不出来"
 
 #: ../../source/reference/api.rst:165 1d2ed296b5ed4214b5188138dbe737cb
 msgid "Feedback"
-msgstr ""
+msgstr "反馈"
 
 #: ../../source/reference/api.rst:166 63ba00f9bb9242bcafe24d213afe5015
 msgid "``XPERT_ERR_FEEDBACK_INCONSISTENT`` / ``_RANGE``"
@@ -513,11 +513,11 @@ msgstr ""
 
 #: ../../source/reference/api.rst:168 34bc5e8f4a3f48f68168667227f22874
 msgid "self-contradictory feedback, or a value outside the vocabulary"
-msgstr ""
+msgstr "自相矛盾的反馈，或超出词表的取值"
 
 #: ../../source/reference/api.rst:169 4798e448c5de4fdc950326404efa7b5e
 msgid "Role"
-msgstr ""
+msgstr "角色"
 
 #: ../../source/reference/api.rst:170 70d95448c1a941a3a9e8b177db3ab759
 msgid "``XPERT_ERR_ROLE``"
@@ -529,7 +529,7 @@ msgstr ""
 
 #: ../../source/reference/api.rst:172 cab23bc049b34a54a8ca3015499e63ce
 msgid "a frozen threshold entered the updatable channel"
-msgstr ""
+msgstr "有冻结阈值进入了可更新通道"
 
 #: ../../source/reference/api.rst:174 a4fcc27d47c443399e3915780573669a
 msgid ""
@@ -539,7 +539,7 @@ msgid ""
 "``xpert_err_str`` and produced by nothing in the library "
 "(``error.hpp:13``). A branch on one cannot fire. "
 ":doc:`../evidence/boundaries` carries that as a limitation."
-msgstr ""
+msgstr "其中两类几乎完全用不到，头文件自己也这么说：``XPERT_ERR_STATE``、``XPERT_ERR_MODEL_VERSION`` 与 ``XPERT_ERR_STATE_VERSION`` 已声明、会被 ``xpert_err_str`` 转成字符串，而库内没有任何代码产生它们（``error.hpp:13``）。对其中之一做分支无法命中。:doc:`../evidence/boundaries` 把这一点作为限制记录下来。"
 
 #: ../../source/reference/api.rst:181 20a790ad225a46958cf048d1597bb884
 msgid "When it says no"
@@ -677,7 +677,7 @@ msgstr "manifest 里有什么：:doc:`pack`"
 
 #: ../../source/reference/api.rst:228 e866a479d8b2406197fa54496e39599e
 msgid "the surfaces and the error families in prose: this page"
-msgstr ""
+msgstr "接口面与错误码族的文字说明：本页"
 
 #: ../../source/reference/api.rst:230 6a10debd1bdb4c049d2eed4dc2e18de4
 msgid ""

@@ -28,14 +28,14 @@ msgid ""
 "The contracts this library is built from: the shape of a decision, the "
 "two engines that produce one, the vocabulary a domain declares, and the "
 "units and conventions that make two implementations comparable."
-msgstr ""
+msgstr "本库赖以构建的契约：一次决策的形状、产生决策的两个引擎、领域声明的词表，以及让两份实现可比较的单位与约定。"
 
 #: ../../source/framework/index.rst:8 e0f417386907435fa3daace755a4ae10
 msgid ""
 "Read this chapter before an integration if you want to know what you are "
 "adapting to, and dip into it while reading an example if a term is "
 "unfamiliar."
-msgstr ""
+msgstr "如果你想知道自己要适配的是什么，就在集成前读这一章；如果在读示例时遇到不熟悉的术语，就随手翻回来查。"
 
 #: ../../source/framework/index.rst:11 f18a23e1a4c244228c670bfd19dffe0f
 msgid ""
@@ -46,11 +46,11 @@ msgid ""
 "codes a caller relies on, and what the zero-heap design costs. One says "
 "how much an example proves. The last is the glossary, for when a term is "
 "unfamiliar."
-msgstr ""
+msgstr "本章列出八页，它们并不都是同一类。三页讲模型本身——决策是什么、两个引擎是什么、领域声明什么。三页讲是什么让两份实现可比较：一个取值所处的单位与基准、调用方所依赖的名称与错误码，以及零堆设计付出什么代价。一页讲一个示例能证明多少。最后一页是术语表，术语不熟时查它。"
 
 #: ../../source/framework/index.rst:18 f875d7c3c22e484c84bf7e617d27fed1
 msgid "The sidebar lists them; this page does not repeat the list."
-msgstr ""
+msgstr "侧边栏已列出它们；本页不再重复这份清单。"
 
 #~ msgid "Framework concepts"
 #~ msgstr "框架概念"

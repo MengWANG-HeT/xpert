@@ -212,7 +212,7 @@ msgstr "经由这个类去够贝叶斯模型；推理是自由函数（``infer.h
 
 #: ../../source/architecture.rst:76 e83f9097ccc24fadb0b50820a3ba1432
 msgid "C ABI"
-msgstr ""
+msgstr "C ABI 接口"
 
 #: ../../source/architecture.rst:77 dbed3e9e5a8842a39b359d268e4c5f87
 msgid ""
@@ -234,7 +234,7 @@ msgstr "带类型的 ``Feedback`` 通道：C 这条边收文本并解析它（``
 
 #: ../../source/architecture.rst:84 f7fbbf96e7eb447eb51547c17589345a
 msgid "Python"
-msgstr ""
+msgstr "Python 接口"
 
 #: ../../source/architecture.rst:85 fb52062b4298431380eb79220c3d39ae
 msgid ""
