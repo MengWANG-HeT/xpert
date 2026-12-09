@@ -218,7 +218,7 @@ observations:
      - What produced it
    * - Rule engine, ``medium``/``short``
      - ``fast``
-     - a short window on a medium pack is the only path to fast charging
+     - a short window on a low or medium pack is one of the two paths to fast charging
    * - Bayesian, prior
      - ``trickle``
      - uniform, so the argmax is index 0 and says nothing yet about this input
@@ -229,8 +229,9 @@ observations:
      - ``trickle``
      - the frozen fallback, unchanged by that feedback
 
-``medium`` in a ``short`` window is the only cell the cascade fast-charges,
-and a uniform prior has no reason to prefer it. The feedback lifts ``fast`` to
+``medium`` in a ``short`` window is one of the two cells the cascade
+fast-charges (``low`` in the same window is the other), and a uniform prior has
+no reason to prefer either. The feedback lifts ``fast`` to
 ``0.4000`` and the two agree — again because the selection was the rule's
 answer. The fourth line is ``trickle``, not ``defer``: the fallback is the only
 step that neither strands the driver nor stresses the pack, and learning does

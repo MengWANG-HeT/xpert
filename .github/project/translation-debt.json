@@ -1,0 +1,20 @@
+{
+  "_comment": [
+    "Untranslated prose that a page is allowed to ship, with the reason and the exit.",
+    "D11 prints how much of each catalog is translated and never fails, so a page rewritten",
+    "in English renders half in Chinese and no rule says so: the catalog still has entries,",
+    "the build still succeeds, and the percentage moves without anyone reading it. D15 is the",
+    "rule that makes the gap a statement instead of a silence.",
+    "",
+    "Keyed by the catalog path under the locales root, without the `.po` suffix.",
+    "`allowed` is a count of untranslated *sentences*, where a product name, a licence, a unit",
+    "or a bare `path:line` is not a sentence and is not counted -- an allowance that counted",
+    "them would let one real sentence hide behind nineteen names.",
+    "`why` says what the gap is, and `exit` says what closes it. D15 is red in both",
+    "directions: a page that grows past its allowance is red, and an allowance that outlives",
+    "its debt is red too, so an entry here cannot be forgotten. An allowance that never moves",
+    "because nobody is translating is the thing this file must not become."
+  ],
+  "schema": 1,
+  "debt": {}
+}

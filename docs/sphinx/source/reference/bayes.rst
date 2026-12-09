@@ -178,7 +178,7 @@ When it says no
      - Condition
      - What to do
    * - ``XPERT_ERR_MODEL_SCHEMA``
-     - the file cannot be opened, or its header does not parse (``model.cpp:54``), or the body is shorter than the declared header (``model.cpp:61``)
+     - the file cannot be opened (``model.cpp:54``), or is shorter than the four-byte length prefix (``:61``), or the prefix ends past the file (``:81``), or the header is not JSON (``:89``)
      - check the path and that the file is a whole model.bin, not a truncated copy
    * - ``XPERT_ERR_MODEL_SHAPE``
      - the header parsed but a required member is missing or the wrong type, such as the attribute list (``model.cpp:98``)

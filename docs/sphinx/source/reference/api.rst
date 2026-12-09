@@ -122,7 +122,7 @@ Data shapes
    * - ``xpert_bayes_model_t``
      - an opaque handle to a loaded model
      - no unit; the model carries the domain's vocabulary
-     - a null pointer, which every function rejects
+     - a null pointer, which every call but ``xpert_bayes_free`` rejects
    * - the ABI version constant
      - the interface number this build exposes
      - a compatibility marker, not a library version

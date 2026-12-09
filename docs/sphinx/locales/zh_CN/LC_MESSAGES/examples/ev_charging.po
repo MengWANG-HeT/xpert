@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 20:23+0800\n"
+"POT-Creation-Date: 2026-12-09 08:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -18,40 +18,40 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/examples/ev_charging.rst:2 b7c7012fadf847cb8ba601676e773dea
+#: ../../source/examples/ev_charging.rst:2 20419309fab746b98b6712f7770fc378
 msgid "EV charging"
 msgstr "电动汽车充电"
 
-#: ../../source/examples/ev_charging.rst:-1 b071aab3d79c4191a0336ae81361829d
+#: ../../source/examples/ev_charging.rst:-1 6e2e6a025eab47f3a98f64a032d398c1
 msgid "Fidelity"
 msgstr "保真度"
 
-#: ../../source/examples/ev_charging.rst:7 b74684b6827244ff8daf509b290ac1d0
+#: ../../source/examples/ev_charging.rst:7 e8831eec4890400f94b79b47da5a8b1e
 msgid ""
 "A charger is asked to answer two questions with one current: how much "
 "charge the pack already holds, and how long until the next trip. The "
 "wrong answer to either strands the driver or wears the pack."
 msgstr "充电器被要求用一股电流同时回答两个问题：电池包里已经有多少电，以及离下一次出行还有多久。任一问题答错，要么把车主困在路上，要么磨损电芯。"
 
-#: ../../source/examples/ev_charging.rst:11 a8dea26da5db45a7b9fe9f22fb190d34
+#: ../../source/examples/ev_charging.rst:11 8a1caa59abfa4f3198fccbaa4c3db900
 msgid ""
 "The reader brings the state of charge and the length of the parking "
 "window. The decision is a plan; the current and the target charge follow "
 "from the plan rather than from the request."
 msgstr "读者带来荷电状态与可停车窗的长度。决策是一个方案；电流与目标电量由方案推出，而不是由请求直接给出。"
 
-#: ../../source/examples/ev_charging.rst:15 210f5ce3dd294fa5af903ac13ba64919
+#: ../../source/examples/ev_charging.rst:15 d48464f6e1834824b139d7a4ef8c93db
 msgid ""
 "This page is the washing-machine loop with a different vocabulary and a "
 "different conservative answer: trickling is not \"do nothing much\", it "
 "is the only step that can neither strand the driver nor stress the cells."
 msgstr "本页就是洗衣机那条闭环，换了一套词表，也换了一个保守答案：涓流不是少做点事，它是唯一既不会把车主困住、也不会给电芯压力的那一档。"
 
-#: ../../source/examples/ev_charging.rst:20 c47bd064e7bf41219fca46ac9df44215
+#: ../../source/examples/ev_charging.rst:20 3ba219af842f4e17af9d2c595dc83cdd
 msgid "Dual-engine coexistence"
 msgstr "双引擎共存"
 
-#: ../../source/examples/ev_charging.rst:24 bd6746011e0241beb8d830b4474379a6
+#: ../../source/examples/ev_charging.rst:24 47dffdd1cf7c4ef5a76ddcdedbda959e
 msgid ""
 "This example is **uncalibrated**. It shows how an electric-vehicle "
 "charging domain is wired into both engines; it does not establish battery"
@@ -61,47 +61,47 @@ msgstr ""
 "本示例属于 :strong:`未标定` "
 "结构。它演示电动汽车充电这一域如何同时接入两个引擎；它不为任何真实车辆或充电桩确立电池寿命、续航、充电时长，也不确立兼容性。"
 
-#: ../../source/examples/ev_charging.rst:29 c8a3169cd4474334a7db06e77b842495
+#: ../../source/examples/ev_charging.rst:29 ee6b1e68e37a424b92c416cb6d9b5421
 msgid "Input vocabulary"
 msgstr "输入词表"
 
-#: ../../source/examples/ev_charging.rst:35 3a906766048b471598e6d54b04a9add2
+#: ../../source/examples/ev_charging.rst:35 1cd9cedefec645a3ba17695aa2af31df
 msgid "Dimension"
 msgstr "维度"
 
-#: ../../source/examples/ev_charging.rst:36 fe11c95322a94ed698778063ff06097c
+#: ../../source/examples/ev_charging.rst:36 c0df24341359407f8ec14f331e229bd0
 msgid "Values"
 msgstr "取值"
 
-#: ../../source/examples/ev_charging.rst:37 088c8a5d393d45c9ab79643eaecbec98
+#: ../../source/examples/ev_charging.rst:37 0032269782e840828b96b9207e0de270
 msgid "Unknown means"
 msgstr "Unknown 的含义"
 
-#: ../../source/examples/ev_charging.rst:38 c354b02bb7be40708c5036a5f7994d9f
+#: ../../source/examples/ev_charging.rst:38 8bec26ef7c5241629d76fbd4e1a6e4f0
 msgid "State of charge"
 msgstr "剩余电量"
 
-#: ../../source/examples/ev_charging.rst:39 eac22c17d0ca45f2ad7e13962e39752b
+#: ../../source/examples/ev_charging.rst:39 77bcdbb609224f79a86484de08f9f8ab
 msgid "low, medium, high"
 msgstr "低、中、高"
 
-#: ../../source/examples/ev_charging.rst:40 9f051a8a0c504079ae99f0ce17cf6ffa
+#: ../../source/examples/ev_charging.rst:40 abfce863e7c447749a4a1b1dd19e61c7
 msgid "nothing reported the pack's charge"
 msgstr "没有任何东西报告过电池的荷电状态"
 
-#: ../../source/examples/ev_charging.rst:41 c0cc35e2d3634eb19e0ad61f03ab7a42
+#: ../../source/examples/ev_charging.rst:41 2aec0a13fd19488294903de6a6bb239b
 msgid "Charging window"
 msgstr "可用充电窗口"
 
-#: ../../source/examples/ev_charging.rst:42 6fc8182f61964c9e94244371c3d1b734
+#: ../../source/examples/ev_charging.rst:42 00ef42c203ff4b909ccaad904f3de16c
 msgid "overnight, short, unavailable"
 msgstr "过夜、短暂、不可用"
 
-#: ../../source/examples/ev_charging.rst:43 da63485c4d084ee4adda26d5f8545596
+#: ../../source/examples/ev_charging.rst:43 ee3cf1740e934ba2bd22fc46bd4dfd5b
 msgid "the time available before the next trip was not known"
 msgstr "下一次出行前还有多少时间未知"
 
-#: ../../source/examples/ev_charging.rst:45 b2e32673707442ab81de2d18c4406cfe
+#: ../../source/examples/ev_charging.rst:45 1f38555c48d248d1b2ce16f14fe4916c
 msgid ""
 "``unavailable`` is a fact, not an unknown: it says there is no charging "
 "opportunity at all, and it is answered differently from ``unknown`` on "
@@ -111,7 +111,7 @@ msgstr ""
 "``unavailable`` 是一个事实，而不是未知：它说根本没有充电机会，而且它与 ``unknown`` "
 "刻意给出不同答案。贝叶斯包声明一个有类别目标 ``plan``，覆盖规则引擎可能返回的四种方案。"
 
-#: ../../source/examples/ev_charging.rst:49 6d2b4578ef5845ee8771d79ef6663dc6
+#: ../../source/examples/ev_charging.rst:49 1f87cacb209c429e99d9d3a01c8627f9
 msgid ""
 "Two dimensions, four charge bands by four windows. The header a reader "
 "would open is ``include/xpert/examples/ev_charging.hpp``; the ``Values`` "
@@ -122,22 +122,22 @@ msgstr ""
 " ``Window`` 的枚举值。``unavailable`` 是第四个窗口取值，不是 ``unknown`` "
 "的另一种写法：一个说没有机会，另一个说没人去看。"
 
-#: ../../source/examples/ev_charging.rst:54 31501744d25546baa590cee6addbed89
+#: ../../source/examples/ev_charging.rst:54 7ab30b49d1884917890803486a1f3a6b
 msgid "Derived facts and conditions"
 msgstr "派生事实与条件"
 
-#: ../../source/examples/ev_charging.rst:56 fcf6a461f4c24b48bac756ec801f2143
+#: ../../source/examples/ev_charging.rst:56 c6df477c1669451ebac8201c75ec73fb
 msgid ""
 "No derived facts. The target charge is a constant of the domain — the "
 "daily ceiling — rather than a function of the inputs, so the plan is the "
 "only thing the decision produces."
 msgstr "没有派生事实。目标电量是该域的常量（日常上沿），不是输入的函数，所以决策真正产出的只有方案。"
 
-#: ../../source/examples/ev_charging.rst:60 b17ca96aa3f0478c8083d2e310199752
+#: ../../source/examples/ev_charging.rst:60 92d07c73c6894c60b1044c55071b9852
 msgid "Decision cascade (rule engine)"
 msgstr "决策级联（规则引擎）"
 
-#: ../../source/examples/ev_charging.rst:62 0254a669026b44daa31d9048c523ec4a
+#: ../../source/examples/ev_charging.rst:62 891fc461bc924a3fa6d921eceebf653e
 msgid ""
 "Four charge values by four window values is 16 cases, and the conformance"
 " suite asserts the declared product equals the declared case count. "
@@ -151,7 +151,7 @@ msgstr ""
 "推迟充电，高电量同样推迟：两者都意味着没有什么值得做。只有「低或中电量 + "
 "短暂窗口」这一条路径才快充，因为只有这种情形下省下的时间值得多用的电流。其余都是过夜标准充电。"
 
-#: ../../source/examples/ev_charging.rst:68 d83400b4f1f948ddb093e4a94e0d892f
+#: ../../source/examples/ev_charging.rst:68 ec50b0eeda1f44f9a1e4df8a35cbb942
 msgid ""
 "Either unknown value returns ``trickle``. The conservative choice here is"
 " not \"do nothing\": deferring could strand the driver, and fast charging"
@@ -162,7 +162,7 @@ msgstr ""
 "任一维为 Unknown 都返回慢充档 ``trickle`` "
 "。这里的保守选择并不是「什么都不做」：推迟可能把人丢在路上，快充可能损耗电池。慢充是唯一既不误事也不伤电池的档，所以它当回退值，而不是某个排序里最轻的一档。"
 
-#: ../../source/examples/ev_charging.rst:73 388f97ff15734142bfa3730ae790aca5
+#: ../../source/examples/ev_charging.rst:73 f95ab7aa7f5b4f5b90e4cbb24fc7e9b8
 msgid ""
 "Sixteen cases. The program walks ``input_case()`` from 0 to 15, counts "
 "the plans and names cases 0 and 15; the enumeration is what writes "
@@ -176,15 +176,15 @@ msgstr ""
 " / 4`` 行——这也是 ``xpert_rule_decide`` 采用的约定，正是 CSV 可以只写 ``d0`` 与 ``d1`` "
 "而不写用例号的原因。"
 
-#: ../../source/examples/ev_charging.rst:80 471c99bfe86540c89dcda76f584b21e0
+#: ../../source/examples/ev_charging.rst:80 b6b99c7b32814997a12696279da0de0e
 msgid "examples/ev_charging.cxx — the decision table"
 msgstr "examples/ev_charging.cxx —— 决策表"
 
-#: ../../source/examples/ev_charging.rst:93 d314745581fe417f97079ec85d094333
+#: ../../source/examples/ev_charging.rst:93 c8f940b44e5e4472953ded40bc1e60d6
 msgid "the sixteen charging cases, coloured by the plan the rule engine returns"
 msgstr "16 个充电用例，按规则引擎返回的方案着色"
 
-#: ../../source/examples/ev_charging.rst:93 ba66befdc0294bfd9be0d5fb85efa8a1
+#: ../../source/examples/ev_charging.rst:93 1a583032712d4580a5ae557cc9012bdd
 msgid ""
 "Every cell is one call to ``evaluate()``. Seven of the sixteen return "
 "``trickle``, and they form the last window row plus the last charge "
@@ -196,15 +196,15 @@ msgstr ""
 "每一格都是一次 ``evaluate()`` 调用。16 例中有 7 例返回 "
 "``trickle``，它们构成最后一行窗口加最后一列电荷——这就是当回退同时也是一个真有人想要的方案时，回退长什么样。**它不显示电流、目标电量或概率；这张网格是决策表，不是风险图。**"
 
-#: ../../source/examples/ev_charging.rst:99 0546dd9144604d659d436348c2cd5a03
+#: ../../source/examples/ev_charging.rst:99 4ceb3cbbae434dab88880a50e4add0f9
 msgid "examples/ev_charging.csv — the sixteen rows behind the figure"
 msgstr "examples/ev_charging.csv —— 图背后的 16 行"
 
-#: ../../source/examples/ev_charging.rst:104 e7ec849153e046b6b456aa251efd0eb8
+#: ../../source/examples/ev_charging.rst:104 78dfab1803d9457dbacb6e5ef51ac5a3
 msgid "Inference topology (Bayesian engine)"
 msgstr "推理拓扑（贝叶斯引擎）"
 
-#: ../../source/examples/ev_charging.rst:106 fd10f932327a4f0e8d530ae179156097
+#: ../../source/examples/ev_charging.rst:106 0a1bffb80dea44deb0f248732c9d9832
 msgid ""
 "``Ev_chargingBayesPack`` declares two conditioning dimensions — state of "
 "charge and window — and one categorical target, so the model holds "
@@ -220,11 +220,11 @@ msgstr ""
 "``trickle`` 列在首位，并在同一顺序旁声明 ``support.conservative_index: "
 "0``，于是回退取的是保守值，而不是碰巧先写下的那个值。"
 
-#: ../../source/examples/ev_charging.rst:114 478852698e6343d29227b28adfae11c3
+#: ../../source/examples/ev_charging.rst:114 561f1053403f4b769358e0cc7d2f584c
 msgid "The bars below are that distribution, not an illustration of one:"
 msgstr "下面的柱状图就是那个分布，不是对某个分布的示意图："
 
-#: ../../source/examples/ev_charging.rst:118 98a904f5be064d7a99d91fd9a8d1eda9
+#: ../../source/examples/ev_charging.rst:118 ad4fe1389cb3480591c67c973ef69600
 msgid ""
 "``make_uniform_model()`` builds the model in memory; the ``/tmp`` export "
 "the old listing wrote is gone, and with it the case where the file name "
@@ -233,15 +233,15 @@ msgstr ""
 "``make_uniform_model()`` 在内存里构建模型；旧清单写出的那个 ``/tmp`` "
 "导出物已经不在了，与它一起消失的还有文件名与包名对不上的那个问题。"
 
-#: ../../source/examples/ev_charging.rst:122 b31705f620dd4279b83bf9fe8e7cd9b9
+#: ../../source/examples/ev_charging.rst:122 a55eb8209663456c87ee49ada94077a3
 msgid "examples/ev_charging.cxx — the inference loop"
 msgstr "examples/ev_charging.cxx —— 推理闭环"
 
-#: ../../source/examples/ev_charging.rst:131 a4ed88294af34a069881f2331465cd0b
+#: ../../source/examples/ev_charging.rst:131 512c2c2136e84795941ef1946188a21e
 msgid "Output vocabulary"
 msgstr "输出词表"
 
-#: ../../source/examples/ev_charging.rst:133 64796ba1d34f48c5a6eac9b7791d3c64
+#: ../../source/examples/ev_charging.rst:133 15f7f91599a54b5aadf652ce4ae6bdea
 msgid ""
 "The rule engine returns a plan, a target state of charge and a certainty."
 " The Bayesian engine returns the plan as JSON, with ``values`` for the "
@@ -253,93 +253,93 @@ msgstr ""
 "argmax）、``options`` （还有哪些可选）与 ``dists`` （上面的图所画的完整分布）。不返回逐字段 "
 "``origin``；未知输入由 ``Fallback`` 置信度表达，而图的颜色是标签，不是置信水平。"
 
-#: ../../source/examples/ev_charging.rst:140 1dadd01ad444425d8936147ad0b722cc
+#: ../../source/examples/ev_charging.rst:140 5fe716c4cea0404ba8fceb76190e16db
 msgid "Thresholds and constraint roles"
 msgstr "阈值与约束角色"
 
-#: ../../source/examples/ev_charging.rst:146 eb421a668943439493add08403cccef0
+#: ../../source/examples/ev_charging.rst:146 e918559210f640d3ae33ae6b2c737860
 msgid "Threshold"
 msgstr "阈值"
 
-#: ../../source/examples/ev_charging.rst:147 c8c7a460ac7a4f6da88fd3e3cfe77aa1
+#: ../../source/examples/ev_charging.rst:147 ac34c1566cd845cc8094b35a81e9f92c
 msgid "Role"
 msgstr "角色"
 
-#: ../../source/examples/ev_charging.rst:148 19c6bef4a1af4bfc88c98002980580ef
+#: ../../source/examples/ev_charging.rst:148 c650d22f10424a108298698ce11be536
 msgid "Note"
 msgstr "说明"
 
-#: ../../source/examples/ev_charging.rst:149 3835e338cb0d40029cb09ecd28aeb659
+#: ../../source/examples/ev_charging.rst:149 b9da69ca68424cd294afe9f64b6300af
 #, python-format
 msgid "80 % daily ceiling"
 msgstr "80 % 日常上沿"
 
 #: ../../source/examples/ev_charging.rst:150
-#: ../../source/examples/ev_charging.rst:154 05df71e899034b499d981453829130b4
-#: e4bd0c09688445f6b3374d8349251abe
+#: ../../source/examples/ev_charging.rst:154 079e42fff07c400d9e2ef1cabfa1db05
+#: f9a9261871d34a72bad72260d60329fe
 msgid "Engineering"
 msgstr "工程"
 
-#: ../../source/examples/ev_charging.rst:151 c2a5eec6aa8c431ea8dafda9366cbca0
+#: ../../source/examples/ev_charging.rst:151 162235413eb848e28cb884434a817740
 msgid ""
 "the upper edge of the band the sources recommend keeping to on ordinary "
 "days"
 msgstr "来源建议日常保持的电量区间上沿"
 
-#: ../../source/examples/ev_charging.rst:153 7eea417e410642f6adceac5cc275b763
+#: ../../source/examples/ev_charging.rst:153 e1738e8257164c118a396190bd9cb65b
 msgid "fast charging only under a short window"
 msgstr "仅短暂窗口才快充"
 
-#: ../../source/examples/ev_charging.rst:155 6dadfaae2d42438b8a87dbd00740e94d
+#: ../../source/examples/ev_charging.rst:155 176d905220c74cce882e625de50963c1
 msgid ""
 "follows the cited finding that charging slows near full to protect the "
 "pack"
 msgstr "依据所引结论：接近满电时充电变慢以保护电池"
 
-#: ../../source/examples/ev_charging.rst:157 6cabbfcb363447e39b6acaf0fc4b2100
+#: ../../source/examples/ev_charging.rst:157 326f62bbc3fb4436ba6580e7284f5a69
 msgid "unknown input returns trickle"
 msgstr "未知输入回退慢充"
 
-#: ../../source/examples/ev_charging.rst:158 49eaa976386840d08e14d635d262b148
+#: ../../source/examples/ev_charging.rst:158 fd3e1b8926c445aa955012d9971b79c6
 msgid "Safety"
 msgstr "安全"
 
-#: ../../source/examples/ev_charging.rst:159 e781e2dc84c84558a2b1b84c6756837f
+#: ../../source/examples/ev_charging.rst:159 68e150f185e948ac94faf511655ee7e8
 msgid ""
 "never learnable: a preference cannot turn a missing reading into a fast "
 "charge"
 msgstr "永不可学习：偏好不能把缺失的读数变成快充"
 
-#: ../../source/examples/ev_charging.rst:163 5ac2715ddc31496b96e43173b96e7dda
+#: ../../source/examples/ev_charging.rst:163 4e8f7041d39e49989e0c168ba254c3fc
 msgid "Failure modes"
 msgstr "失效模式"
 
-#: ../../source/examples/ev_charging.rst:169 c7f963d4f79d42edb138fa086e0d38b0
+#: ../../source/examples/ev_charging.rst:169 620ccf68325b44549d13d6cd6eba91ff
 msgid "Mode"
 msgstr "情形"
 
-#: ../../source/examples/ev_charging.rst:170 5c8e8205c9c04e2fa44cc7895cd4202e
+#: ../../source/examples/ev_charging.rst:170 95a3490980a94f2ea84348d526c297e1
 msgid "What happens here"
 msgstr "本域的结果"
 
-#: ../../source/examples/ev_charging.rst:171 0c79daa4ceba436a8c098d4ac93b03fb
+#: ../../source/examples/ev_charging.rst:171 ae0ee8bde5a84fffbb36a6012b66f0bb
 msgid "Unknown input"
 msgstr "未知输入"
 
-#: ../../source/examples/ev_charging.rst:172 4e8cec95cdfc4eeaaa1c6901db2036e2
+#: ../../source/examples/ev_charging.rst:172 58d4fbe3b49d4638858fa4ed7f8c5215
 msgid ""
 "either dimension at its last value returns the default ``ChargeOut``: "
 "``trickle``, an 80 % target, ``Fallback`` (``ev_charging.hpp:88``). Cases"
 " 12 to 15 are that answer."
 msgstr ""
-"任一维取到最后一个值即返回默认的 ``ChargeOut``：``trickle``、80 % 目标、``Fallback`` "
-"（``ev_charging.hpp:88``）。第 12 至 15 例都是这个答案。"
+"任一维取到最后一个值即返回默认的 ``ChargeOut``：``trickle``、80 % 目标电量、"
+"``Fallback`` （``ev_charging.hpp:88``）。第 12 至 15 例都是这个答案。"
 
-#: ../../source/examples/ev_charging.rst:175 e584c36325c7484ebb575c77480bb9fb
+#: ../../source/examples/ev_charging.rst:175 4d9e97d187e84fc5ba20ca8f5f60a073
 msgid "Conflicting input"
 msgstr "冲突输入"
 
-#: ../../source/examples/ev_charging.rst:176 5994ac0090164e1e8bd8d71a17d569dc
+#: ../../source/examples/ev_charging.rst:176 364df0c4a6234585b9dfcd9c472373f1
 msgid ""
 "a high state of charge says there is nothing to do, a short window says "
 "charge hard. The ``Soc::High`` test precedes the ``Window::Short`` test, "
@@ -348,11 +348,11 @@ msgstr ""
 "高荷电说无事可做，短窗说要猛充。``Soc::High`` 的判断先于 ``Window::Short`` 的判断，所以 ``2,1`` 例是 "
 "``defer``：电池包的状态压过了赶时间。"
 
-#: ../../source/examples/ev_charging.rst:179 4b1b7abc82d643cf8b07117606e1e42c
+#: ../../source/examples/ev_charging.rst:179 10b578a01a9a4725b463324da4b69fb5
 msgid "Out-of-range input"
 msgstr "越界输入"
 
-#: ../../source/examples/ev_charging.rst:180 4886fec9091542238c76490793af8b3c
+#: ../../source/examples/ev_charging.rst:180 78666ded4d914e99b295b4f6a9e35b21
 msgid ""
 "``input_case(16)`` wraps to case 0 and answers ``standard``; "
 "``xpert_rule_decide`` refuses the index with ``XPERT_ERR_RANGE``."
@@ -360,11 +360,11 @@ msgstr ""
 "``input_case(16)`` 绕回第 0 例，答 ``standard``；``xpert_rule_decide`` 以 "
 "``XPERT_ERR_RANGE`` 拒绝该下标。"
 
-#: ../../source/examples/ev_charging.rst:184 0a528fb71130450fa23ddfebbd90672b
+#: ../../source/examples/ev_charging.rst:184 cc95f13c28e94343bb5bd86f091d562e
 msgid "Learning demonstration"
 msgstr "学习演示"
 
-#: ../../source/examples/ev_charging.rst:186 bb28f88b689742909ebb009d0435b7f0
+#: ../../source/examples/ev_charging.rst:186 85340cb6e7a94575bc0417dd8e2fbc57
 msgid ""
 "The rule pack does not learn. The Bayesian pack is a two-dimensional "
 "conditional model (state of charge x departure window) with a uniform "
@@ -377,7 +377,7 @@ msgstr ""
 "规则包不学习。贝叶斯包是二维条件模型（电量 × 出发窗口）配均匀先验，所以 ``adapt()`` 确实会移动上一次观测所选中那一格，而空 "
 "cell 回退保持冻结。这里没有任何标定：先验均匀、没有用训练数据，因此学习所展示的只是闭环已接通，而不是某个充电偏好值得被采纳。"
 
-#: ../../source/examples/ev_charging.rst:193 2f3c316c979546e697c4a2182ade182b
+#: ../../source/examples/ev_charging.rst:193 79a18141b2dc4dfea16bb0caf540f7d4
 msgid ""
 "``trickle``, ``standard``, ``fast`` and ``defer`` start at ``0.2500``. A "
 "feedback selecting ``fast`` for a medium pack in a short window lifts "
@@ -392,93 +392,100 @@ msgstr ""
 "``0.2500``。这条冻结行正是让学习不成为风险的东西：一个读不出电量的车主，无论这家人选过多少次 ``fast``，拿到的仍然是 "
 "``trickle``。"
 
-#: ../../source/examples/ev_charging.rst:200 32caed3dc5b6459c88f907fd557efab7
+#: ../../source/examples/ev_charging.rst:200 2c86070efe5143878f7f85ea5d1afc62
 msgid "examples/ev_charging.expected — this page's numbers"
 msgstr "examples/ev_charging.expected —— 本页的数字"
 
-#: ../../source/examples/ev_charging.rst:205 d29465cdc4d04d5b809fb1958141e1b8
+#: ../../source/examples/ev_charging.rst:205 3b9a29f4aabe46ab9ad24cce5377b641
 msgid "Behaviour comparison"
 msgstr "行为对比"
 
-#: ../../source/examples/ev_charging.rst:207 2311fda2cdd64c23b4700a1692ba310d
+#: ../../source/examples/ev_charging.rst:207 48aca40093e84f048af5112598c12cbd
 msgid ""
 "Both engines were asked the same question: ``medium`` and ``short``. The "
 "rule engine reads that cell of the decision table and returns ``fast`` — "
 "case 5 of ``ev_charging.csv``. The Bayesian engine is handed the same two"
 " values as observations:"
-msgstr "两个引擎被问了同一个问题：``medium`` 与 ``short``。规则引擎读决策表的这一格，返回 ``fast``——``ev_charging.csv`` 的第 5 例。同样的两个取值作为观测交给贝叶斯引擎："
+msgstr ""
+"两个引擎被问了同一个问题：``medium`` 与 ``short``。规则引擎读决策表的这一格，返回 "
+"``fast``——``ev_charging.csv`` 的第 5 例。同样的两个取值作为观测交给贝叶斯引擎："
 
-#: ../../source/examples/ev_charging.rst:216 face032132094985b8a639d2736a2ae6
+#: ../../source/examples/ev_charging.rst:216 261ca5045c9c40c1a6b364922c961238
 msgid "Call"
 msgstr "调用"
 
-#: ../../source/examples/ev_charging.rst:217 e140dedea3fd499da600dac9c2bb1968
+#: ../../source/examples/ev_charging.rst:217 9d4c6eb8bd0f4bb59aca6e40e6c1543c
 msgid "Answer"
 msgstr "答案"
 
-#: ../../source/examples/ev_charging.rst:218 620dbe32168244319b7f8dfae4b3bef0
+#: ../../source/examples/ev_charging.rst:218 573a6d1e0ab2497899052edf126e0d98
 msgid "What produced it"
 msgstr "由什么产生"
 
-#: ../../source/examples/ev_charging.rst:219 f2c8a117626643f19c3f89ae7e496d5f
+#: ../../source/examples/ev_charging.rst:219 018c758321a9415fac111f61479ab090
 msgid "Rule engine, ``medium``/``short``"
 msgstr "规则引擎，``medium``/``short``"
 
 #: ../../source/examples/ev_charging.rst:220
-#: ../../source/examples/ev_charging.rst:226 18a0666b95fe4f858a99cb1eeaa158b0
-#: 51ace90d24044b068e72f1e60117a6f2
+#: ../../source/examples/ev_charging.rst:226 1c457d8ad9b2423782342ab45815d778
+#: 5db4f52b22074343be08d661b628298f
 msgid "``fast``"
 msgstr ""
 
-#: ../../source/examples/ev_charging.rst:221 8e4634e4e11d4192862816d9051db57b
-msgid "a short window on a medium pack is the only path to fast charging"
-msgstr "中电量配短暂窗口是通往快充的两条路径之一"
+#: ../../source/examples/ev_charging.rst:221 a69c52a4fac64c5dac31e01bfa7fa7f2
+msgid ""
+"a short window on a low or medium pack is one of the two paths to fast "
+"charging"
+msgstr "低电量或中电量配短暂窗口，是通往快充的两条路径之一"
 
-#: ../../source/examples/ev_charging.rst:222 ad6f1a9d8ba140b491b95a1bf9830151
+#: ../../source/examples/ev_charging.rst:222 0042a92e0a124fc1bf6ca392baff0e37
 msgid "Bayesian, prior"
 msgstr "贝叶斯，先验"
 
 #: ../../source/examples/ev_charging.rst:223
-#: ../../source/examples/ev_charging.rst:229 c583cc8f7dc449dc96d087238f252108
-#: cb3e6362eaaf4fb0a260aedafd40b9f4
+#: ../../source/examples/ev_charging.rst:229 343d19aa26d7465892adb8b7b1540ebd
+#: 6b335f61ad114ebea86bd6850370d6e0
 msgid "``trickle``"
 msgstr ""
 
-#: ../../source/examples/ev_charging.rst:224 e8beab4d05ed46b1b217e5248f570165
+#: ../../source/examples/ev_charging.rst:224 5af41bef05d04eb08502a60d41b31430
 msgid "uniform, so the argmax is index 0 and says nothing yet about this input"
 msgstr "均匀，所以 argmax 为下标 0，对这个输入还什么都没说"
 
-#: ../../source/examples/ev_charging.rst:225 c1ba567c94f7431097b203382dc5ac94
+#: ../../source/examples/ev_charging.rst:225 638d315cb2434e3b9967cfb8ee245e5a
 msgid "Bayesian, after one feedback"
 msgstr "贝叶斯，一次反馈后"
 
-#: ../../source/examples/ev_charging.rst:227 aa04f31e555947e8bf77bddde5d2e0b1
+#: ../../source/examples/ev_charging.rst:227 e2c0c3f00543471e93f93ae1dcf2745f
 msgid "the feedback named ``fast``, which is the rule engine's own answer"
 msgstr "反馈点名的是 ``fast``，正是规则引擎自己的答案"
 
-#: ../../source/examples/ev_charging.rst:228 2a22454483e942f487b781deeaeae1aa
+#: ../../source/examples/ev_charging.rst:228 c038ce65d0ed47d1bbbc7cef3a37289b
 msgid "Bayesian, no observation"
 msgstr "贝叶斯，无观测"
 
-#: ../../source/examples/ev_charging.rst:230 a488d2e6d6c34138aa1f7925fe6798d3
+#: ../../source/examples/ev_charging.rst:230 9bf707c0589345cabc47e782d1adb971
 msgid "the frozen fallback, unchanged by that feedback"
 msgstr "冻结的回退值，不受那条反馈影响"
 
-#: ../../source/examples/ev_charging.rst:232 bbdf874cd32f416fa43f5fe0195f70aa
+#: ../../source/examples/ev_charging.rst:232 867e184a4c38466ea4ec88d812f3f350
 msgid ""
-"``medium`` in a ``short`` window is the only cell the cascade fast-"
-"charges, and a uniform prior has no reason to prefer it. The feedback "
-"lifts ``fast`` to ``0.4000`` and the two agree — again because the "
-"selection was the rule's answer. The fourth line is ``trickle``, not "
-"``defer``: the fallback is the only step that neither strands the driver "
-"nor stresses the pack, and learning does not move it."
-msgstr "``medium`` 配 ``short`` 是级联会快充的两格之一，均匀先验没有理由偏好它。反馈把 ``fast`` 抬到 ``0.4000``，两者就此一致——同样是因为选的就是规则引擎的答案。第四行是 ``trickle``，不是 ``defer``：回退是唯一既不会把车主丢在路上、也不会给电池包压力的一档，而学习不会移动它。"
+"``medium`` in a ``short`` window is one of the two cells the cascade "
+"fast-charges (``low`` in the same window is the other), and a uniform "
+"prior has no reason to prefer either. The feedback lifts ``fast`` to "
+"``0.4000`` and the two agree — again because the selection was the rule's"
+" answer. The fourth line is ``trickle``, not ``defer``: the fallback is "
+"the only step that neither strands the driver nor stresses the pack, and "
+"learning does not move it."
+msgstr ""
+"``medium`` 配 ``short`` 是级联会快充的两格之一（同一窗口下的 ``low`` 是另一格），均匀先验没有理由偏好"
+"其中任何一格。反馈把 ``fast`` 抬到 ``0.4000`` 的前一样式——"
 
-#: ../../source/examples/ev_charging.rst:240 bacd58204a4d4a13984b847ab917202a
+#: ../../source/examples/ev_charging.rst:241 e52e6e166da944969d47234b357ef4e6
 msgid "Provenance and assumptions"
 msgstr "溯源与假设"
 
-#: ../../source/examples/ev_charging.rst:242 667ba3e549b94395af1512956a8872b2
+#: ../../source/examples/ev_charging.rst:243 12c40f6593554d1087ec1cbfeecfff7f
 #, python-format
 msgid ""
 "The three charging levels, the \"charging slows near full\" finding and "
@@ -491,11 +498,11 @@ msgstr ""
 "三档充电等级、「接近满电时充电变慢」这一结论以及 20–80 % 日常区间，取自一篇美国交通部页面和一篇消费者充电指南，已在 manifest "
 "中带访问日期链接。三档电量、三种窗口、80 % 上沿以及把慢充定为回退值，属于假设，并已如此标注。"
 
-#: ../../source/examples/ev_charging.rst:249 9ff7507480ac4210af158b5f2a9f22e4
+#: ../../source/examples/ev_charging.rst:250 1f5e66df3ee740ed905e85364502a749
 msgid "Disclaimer and \"may not say\""
 msgstr "免责声明与“不可宣称”"
 
-#: ../../source/examples/ev_charging.rst:251 eed4502b142946feb3cebef57896e583
+#: ../../source/examples/ev_charging.rst:252 bcc07b3a770a416cad74e1599be36d76
 msgid ""
 "This example does not establish battery life, range, charging time, or "
 "compliance with IEC 61851-1 or ISO 15118-1. No certification, no battery-"

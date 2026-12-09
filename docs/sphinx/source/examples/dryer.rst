@@ -167,8 +167,9 @@ Failure modes
      - What happens here
    * - Unknown input
      - either dimension at its last value returns ``low`` with 40 minutes and
-       ``Fallback`` (``dryer.hpp:84``), and it is the ``DryResult`` default at
-       ``:59`` that supplies the 40. Cases 12 to 15 are that answer.
+       ``Fallback`` (``dryer.hpp:84``), which the branch assigns itself at
+       ``:85``--``:87`` rather than leaving to the struct's default. Cases 12
+       to 15 are that answer.
    * - Conflicting input
      - cotton at high heat would over-dry a large load, so the ``Cotton``
        branch reads ``in.load`` and takes ``medium`` for ``large``: case

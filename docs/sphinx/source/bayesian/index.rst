@@ -81,7 +81,7 @@ entry points and their failure codes; this is the order of the work.
    (``infer.hpp:957``), and a ``m0_fallback`` dimension may be absent or out of
    vocabulary (``infer.hpp:965``).
 #. Targets run in ``topology_order``, so one may condition on an earlier one
-   (``infer.hpp:1031``).
+   (``infer.hpp:1032``).
 #. The gate is evaluated **before** any distribution is built
    (``infer.hpp:799``). A closed deterministic gate returns only its sentinel
    value, with probability one, and a gate whose observation is missing marks

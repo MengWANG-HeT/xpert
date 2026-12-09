@@ -104,6 +104,18 @@ absence a defect rather than an environment difference:
       about without owning -- SiL/MiL/HiL, QEMU, Renode -- are declared in
       `glossary_external` with a reason each
 
+  D15 a catalog's untranslated prose is a declared debt, not a silence. D11 prints the
+      coverage but is forbidden from failing on it, on the ground that how much must be
+      translated is a product decision. That is right, and it left a hole with a specific
+      shape: on 2026-12-08 ten domain pages were rewritten to a shared structure, 150
+      sentences became new msgids, every one of them rendered in English on the Chinese
+      site, and **no rule went red** -- D11 printed the same percentage it had printed the
+      day before, because the catalog had grown rather than shrunk. The debt is now a
+      number somebody writes down in `translation-debt.json` with a reason and an exit, the
+      same shape as `figures-unpinned.json` and `budget.json`. A catalog carrying
+      untranslated prose and no declaration is red; so is a declaration the working tree has
+      outgrown, and so is one that is stale because the work is now done.
+
 D5 is the rule that keeps this from silently reverting: re-adding `_degrade_note` and
 calling it from a directive would restore the false green, and the string check catches
 it in the same commit it is written.
@@ -170,6 +182,62 @@ def _po_strings(prefix: str, block: str) -> str | None:
         return None
     return "".join(_unescape(part) for part in re.findall(_PO_STRING, match.group(1)))
 
+
+DEBT = ".github/project/translation-debt.json"
+
+
+def _prose_debt(root: pathlib.Path, doc: dict) -> list[str]:
+    """D15: untranslated prose is allowed only where a declaration says how much and why.
+
+    D11 prints a percentage and never fails, so a rewritten page can ship half in English with
+    every rule green: the catalog still has entries and the tree still builds. This is the rule
+    that makes the gap a statement -- a number, a reason and an exit -- instead of a silence.
+    """
+    from json import JSONDecodeError
+
+    declared: dict[str, dict] = {}
+    path = root / DEBT
+    if path.is_file():
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except JSONDecodeError as exc:
+            return [f"D15 {DEBT} is not valid JSON: {exc}"]
+        declared = {k: v for k, v in (raw.get("debt") or {}).items() if not k.startswith("_")}
+    findings: list[str] = []
+    measured: dict[str, int] = {}
+    for key, _entries, countable in _catalogs(root, doc):
+        left = sum(1 for msgid, value in countable.items()
+                   if not value.strip() and _is_sentence(msgid))
+        measured[key] = left
+        entry = declared.get(key)
+        if entry is None:
+            if left:
+                findings.append(
+                    f"D15 {key}.po leaves {left} prose sentence(s) untranslated and declares "
+                    f"no allowance in {DEBT}; a page that renders half in English is a silence "
+                    f"no rule was counting"
+                )
+            continue
+        allowed = int(entry.get("allowed") or 0)
+        if left > allowed:
+            findings.append(
+                f"D15 {key}.po leaves {left} prose sentence(s) untranslated but declares "
+                f"{allowed}; the page grew past its declared debt without the declaration moving"
+            )
+        if left < allowed:
+            findings.append(
+                f"D15 {key}.po declares {allowed} untranslated sentence(s) but has {left}; "
+                f"the allowance has outlived the debt it was written for -- lower it or drop it"
+            )
+        for field in ("why", "exit"):
+            if not str(entry.get(field) or "").strip():
+                findings.append(f"D15 {DEBT} entry {key!r} has no {field}; a declared gap says why")
+    for key in sorted(declared):
+        if key not in measured:
+            findings.append(
+                f"D15 {DEBT} declares {key!r}, which is not a catalog in this tree"
+            )
+    return findings
 
 def _po_entries(text: str) -> dict[str, str]:
     """msgid -> msgstr for every entry the .po declares (fuzzy entries excluded)."""
@@ -443,9 +511,51 @@ def _is_prose(text: str) -> bool:
     a translator to invent a synonym for ``rule_pipeline_1``. Masking the inline literals first
     is what separates "``Fallback``" (a term, stays) from "Fallback is the safe answer" (prose,
     must be translated) -- the same masking D7 already relies on to tell a literal from prose.
+
     """
     masked = _INLINE.sub("", text)
     return bool(re.search(r"[^\W\d_]", masked, re.UNICODE))
+
+
+def _is_sentence(text: str) -> bool:
+    """Whether an entry is a sentence rather than a name, a unit or a ``path:line``.
+
+    A stricter reading than `_is_prose`, used by the one rule that fails rather than reports.
+    A product name (``Conan``, ``CMake``), a licence (``MIT``, ``BSD-3-Clause``), a unit
+    (``°C``, ``16 KiB``) and a bare ``path:line`` each have zero or one word-shaped token, and
+    none of them is translation work. Counting them would let one real untranslated sentence
+    hide behind nineteen names, because the allowance is a single number per page.
+
+    `_is_prose` keeps the looser reading because D11's percentage is a report over everything
+    a catalog extracted, and narrowing its denominator would quietly change a number people
+    have been reading.
+    """
+    masked = _INLINE.sub("", text)
+    words = [t for t in masked.split() if re.search(r"[^\W\d_]{2,}", t, re.UNICODE)]
+    return len(words) >= 2
+
+
+def _catalogs(root: pathlib.Path, doc: dict):
+    """(key, entries, countable) per catalog, in path order.
+
+    `countable` is the prose a translator is responsible for: identifiers, numbers and the
+    cells a bilingual table already answers are removed, because demanding Chinese for
+    ``rule_pipeline_1`` or for a column that is Chinese already invites invented work.
+    """
+    directory = root / str(doc.get("locales") or "")
+    # Keyed by catalog path, not by page key: `directory` is the locales root, so a page key
+    # computed against it carries the `zh_CN/LC_MESSAGES/` layer that the pairing does not.
+    sources = {po.resolve(): src for _key, src, po in _pages_with_catalogs(root, doc)}
+    if not directory.is_dir():
+        return
+    for po in sorted(directory.rglob("*.po")):
+        key = po.relative_to(directory).with_suffix("").as_posix()
+        entries = _po_entries(po.read_text(encoding="utf-8"))
+        src = sources.get(po.resolve())
+        exempt = _bilingual_cells(src) if src is not None else set()
+        countable = {k: v for k, v in entries.items()
+                     if _flat(k) not in exempt and _is_prose(k)}
+        yield key, entries, countable
 
 
 def _coverage(root: pathlib.Path, doc: dict) -> list[tuple[str, int, int, int]]:
@@ -454,31 +564,11 @@ def _coverage(root: pathlib.Path, doc: dict) -> list[tuple[str, int, int, int]]:
     `entries` and `translated` both exclude the cells a bilingual table already answers, so
     the percentage is over prose that a translator is actually responsible for.
     """
-    directory = root / str(doc.get("locales") or "")
-    # Keyed by catalog path, not by page key: `directory` is the locales root, so a page key
-    # computed against it carries the `zh_CN/LC_MESSAGES/` layer that the pairing does not.
-    sources = {po.resolve(): src for _key, src, po in _pages_with_catalogs(root, doc)}
-    rows = []
-    if not directory.is_dir():
-        return rows
-    for po in sorted(directory.rglob("*.po")):
-        key = po.relative_to(directory).with_suffix("").as_posix()
-        entries = _po_entries(po.read_text(encoding="utf-8"))
-        src = sources.get(po.resolve())
-        exempt = _bilingual_cells(src) if src is not None else set()
-        # Exempt cells are satisfied by construction, so they leave both sides of the ratio.
-        # An entry that is exempt *and* translated leaves the numerator too -- otherwise the
-        # count could exceed the denominator it is printed against.
-        keeping = {k: v for k, v in entries.items()
-                   if _flat(k) not in exempt and _is_prose(k)}
-        counted = keeping
-        rows.append((
-            key,
-            len(counted),
-            sum(1 for value in counted.values() if value.strip()),
-            len(entries) - len(counted),
-        ))
-    return rows
+    return [
+        (key, len(countable), sum(1 for v in countable.values() if v.strip()),
+         len(entries) - len(countable))
+        for key, entries, countable in _catalogs(root, doc)
+    ]
 
 
 def _vacuous_catalogs(root: pathlib.Path, doc: dict) -> list[str]:
@@ -1050,6 +1140,7 @@ def check(root: pathlib.Path) -> list[str]:
 
     # D13: a catalog has to cover its page, not merely contain entries.
     failures.extend(_catalog_coverage(root, doc))
+    failures.extend(_prose_debt(root, doc))
 
     # D14: a term the glossary defines must be a term the project has.
     failures.extend(_glossary_terms(root, doc))
@@ -1197,6 +1288,20 @@ def _fixture_locale(root: pathlib.Path, *, po_body=None, mo_body=None, mo_keep_e
     return root
 
 
+CATALOG = "zh_CN/LC_MESSAGES/page"
+# A sentence, not a word: D15 counts sentences, so a one-word fixture would prove nothing.
+UNTRANSLATED = HEADER + '\nmsgid "Hello there"\nmsgstr ""\n'
+
+
+def _fixture_debt(root: pathlib.Path, *, po_body=None, debt=None):
+    """A locale tree plus a `translation-debt.json`, so D15 can be exercised in both directions."""
+    root = _fixture_locale(root, po_body=UNTRANSLATED if po_body is None else po_body)
+    claim = root / DEBT
+    claim.parent.mkdir(parents=True, exist_ok=True)
+    claim.write_text(json.dumps({"debt": debt or {}}, indent=2), encoding="utf-8")
+    return root
+
+
 def _fixture_glossary(root: pathlib.Path, *, rows, external=None):
     """A one-page glossary, so D14 can be exercised without the real 45-row table."""
     body = "Glossary\n========\n\n.. list-table:: Terms\n   :header-rows: 1\n\n"
@@ -1241,7 +1346,7 @@ class _CoverageMismatch(Exception):
 
 
 def _expect_coverage(root: pathlib.Path, *, entries: int, translated: int, exempt: int,
-                     extra: str = "") -> None:
+                     extra: str = "", untranslated: int = 0) -> None:
     """Build a page with a bilingual table, then read `_coverage` the way `main()` does.
 
     The exemption rules exist because a percentage is a claim about work left to do. A page
@@ -1251,6 +1356,10 @@ def _expect_coverage(root: pathlib.Path, *, entries: int, translated: int, exemp
 
     Cell entries are in the catalog on purpose: a cell that was never extracted is invisible to
     every rule here, so a fixture without them would prove nothing about the accounting.
+
+    `untranslated` is what these fixtures leave for D15 to find. A coverage fixture holds one
+    untranslated sentence on purpose, so without a matching declaration every "passes" case here
+    would fail for a reason it is not testing.
     """
     cells = (
         '\n#: ../../source/page.rst:5 c1\nmsgid "Term"\nmsgstr "\u672f\u8bed"\n'
@@ -1274,6 +1383,16 @@ def _expect_coverage(root: pathlib.Path, *, entries: int, translated: int, exemp
             "     - the modal input of one decision\n"
         ),
     )
+    if untranslated:
+        claim = root / DEBT
+        claim.parent.mkdir(parents=True, exist_ok=True)
+        claim.write_text(
+            json.dumps({"debt": {CATALOG: {"allowed": untranslated,
+                                           "why": "this fixture keeps one sentence in English",
+                                           "exit": "never -- the fixture is the point"}}},
+                       indent=2),
+            encoding="utf-8",
+        )
     doc, _ = _load(root)
     _page, got_entries, got_translated, got_exempt = _coverage(root, doc)[0]
     # The green case proves the accounting; the others exist so a change in either direction
@@ -1822,11 +1941,13 @@ def selftest() -> int:
         (
             "D11 a partially translated catalog is not a failure",
             "",
-            lambda t: _fixture_locale(
+            lambda t: _fixture_debt(
                 t,
                 po_body=HEADER
                 + '\n#: ../../source/page.rst:1 abc\nmsgid "Hello"\nmsgstr "\u4f60\u597d"\n'
-                + '\nmsgid "Bye"\nmsgstr ""\n',
+                + '\nmsgid "Bye for now"\nmsgstr ""\n',
+                debt={CATALOG: {"allowed": 1, "why": "one sentence still in English",
+                                "exit": "never -- the fixture is the point"}},
             ),
         ),
         (
@@ -1837,14 +1958,14 @@ def selftest() -> int:
         (
             "D11 a bilingual table's cells are neither translated nor missing",
             "",
-            lambda t: _expect_coverage(t, entries=4, translated=3, exempt=3),
+            lambda t: _expect_coverage(t, entries=4, translated=3, exempt=3, untranslated=1),
         ),
         (
             "D11 an identifier and a number need no translation",
             "",
             lambda t: _expect_coverage(t, entries=4, translated=3, exempt=5,
                                        extra='\nmsgid "``rule_pipeline_1``"\nmsgstr ""\n'
-                                             '\nmsgid "46"\nmsgstr ""\n'),
+                                             '\nmsgid "46"\nmsgstr ""\n', untranslated=1),
         ),
         (
             "D11 a sentence beside those exemptions is still counted as missing",
@@ -1852,7 +1973,45 @@ def selftest() -> int:
             lambda t: _expect_coverage(t, entries=5, translated=3, exempt=4,
                                        extra='\nmsgid "``rule_pipeline_1``"\nmsgstr ""\n'
                                              '\nmsgid "the cascade answers in constant time"\n'
-                                             'msgstr ""\n'),
+                                             'msgstr ""\n', untranslated=2),
+        ),
+        (
+            "D15 untranslated prose with no declaration fails",
+            "declares no allowance",
+            lambda t: _fixture_debt(t),
+        ),
+        (
+            "D15 a declaration the page outgrew fails",
+            "grew past its declared debt",
+            lambda t: _fixture_debt(
+                t,
+                po_body=HEADER + '\nmsgid "Hello there"\nmsgstr ""\n'
+                                   '\nmsgid "Bye now"\nmsgstr ""\n',
+                debt={CATALOG: {"allowed": 1, "why": "a rewrite is in flight", "exit": "when it lands"}},
+            ),
+        ),
+        (
+            "D15 a name and a unit are not sentences and need no allowance",
+            "",
+            lambda t: _fixture_locale(
+                t,
+                po_body=HEADER
+                # One translated sentence keeps D11 off this fixture's back: the question
+                # here is what D15 counts, not whether the catalog is empty.
+                + '\nmsgid "Hello there"\nmsgstr "你好"\n'
+                + '\nmsgid "Conan"\nmsgstr ""\n'
+                + '\nmsgid "``docsurface_gate.py:11``"\nmsgstr ""\n'
+                + '\nmsgid "16 KiB"\nmsgstr ""\n',
+            ),
+        ),
+        (
+            "D15 a declaration that outlived its debt fails",
+            "outlived the debt",
+            lambda t: _fixture_debt(
+                t,
+                po_body=HEADER + '\n' + HELLO,
+                debt={CATALOG: {"allowed": 4, "why": "a rewrite", "exit": "when it lands"}},
+            ),
         ),
         (
             "D5 a restored degradation path fails",
