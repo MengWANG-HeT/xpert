@@ -21,7 +21,7 @@ msgstr ""
 
 #: ../../source/bayesian/index.rst:2 0e7aa9024cab46f2b5170e151cdd3111
 msgid "The Bayesian engine"
-msgstr ""
+msgstr "贝叶斯引擎"
 
 #: ../../source/bayesian/index.rst:4 33b31f10cc1e4da1bb6b81abc5e95408
 msgid ""

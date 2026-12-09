@@ -326,7 +326,6 @@ msgid "Claim ids, not evidence levels"
 msgstr "只引用 claim id，不重复证据等级"
 
 #: ../../source/guides/index.rst:126 75892d6c5a484c499cd286af79df11a7
-#, fuzzy
 msgid ""
 "A page cites a claim by its id — ``interface-split-is-declared``, ``rule-"
 "parity-5000`` — and never restates the level behind that id, nor the "
@@ -337,7 +336,7 @@ msgid ""
 msgstr ""
 "页面按 id 引用 claim——``interface-split-is-declared``、``rule-"
 "parity-5000``——绝不重述那个 id 背后的等级，也不重述它包含的数字。等级只在 ``claim-basis.json`` "
-"里记录一次，且每条不同；抄一份，在等级移动的那天就错了，即使抄的时候是对的。需要等级本身，就去读台账。"
+"里记录一次，且每条不同；抄一份，在等级移动的那天就错了，即使抄的时候是对的。需要等级本身，就去读 :doc:`../evidence/usage`。"
 
 #~ msgid ""
 #~ "Each program compiles on its own, "

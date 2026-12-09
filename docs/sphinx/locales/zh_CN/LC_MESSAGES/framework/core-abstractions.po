@@ -21,9 +21,8 @@ msgstr ""
 
 #: ../../source/framework/core-abstractions.rst:2
 #: eb997dbf81b04012a476214b9e0ffe32
-#, fuzzy
 msgid "Core abstractions"
-msgstr "稳定 core 抽象"
+msgstr "核心抽象"
 
 #: ../../source/framework/core-abstractions.rst:4
 #: bbc7eb84c00144b683699a26087d9cc5

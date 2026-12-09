@@ -20,9 +20,8 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/framework/conventions.rst:2 0c4a0d11517f493cb8992ff5813f9b4d
-#, fuzzy
 msgid "Conventions and error codes"
-msgstr "约定：命名、错误码，以及哪些被强制执行"
+msgstr "约定与错误码"
 
 #: ../../source/framework/conventions.rst:4 66d80e5ebc0e439096762ca5563bdee7
 msgid ""

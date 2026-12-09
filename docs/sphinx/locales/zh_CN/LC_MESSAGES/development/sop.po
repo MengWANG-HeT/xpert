@@ -21,7 +21,7 @@ msgstr ""
 
 #: ../../source/development/sop.rst:2 9a65827de55f43c1b8c7b48d984c818f
 msgid "Changing a page safely"
-msgstr ""
+msgstr "安全地修改一个页面"
 
 #: ../../source/development/sop.rst:4 1530156029db477cbda345434c34f578
 msgid ""

@@ -33,6 +33,11 @@ page*, and that is where these six defects lived:
      figure would claim that the Bayesian answer always moves.
   S6  a chapter opens with a way in. The door page states what the chapter is for, tells the
      reader where to start, shows the shape of the thing, and says what it does not claim.
+  S7  a formula has a renderer, and the renderer is pinned. Every other page on this site is
+     self-contained at read time; the mathematics page is the one that needs a script in the
+     reader's browser. Sphinx's default is `mathjax@3`, a floating major, so a 3.x release
+     could change how a formula renders with nothing here changing -- the same defect shape
+     D12 records for docutils, and the same answer.
 
 Usage:
   site_gate.py [--check | --selftest] [--root DIR]
@@ -58,6 +63,7 @@ SIDEBAR = "docs/sphinx/source/_static/sidebar.js"
 FIGURES = "docs/sphinx/examples/figures.json"
 EXAMPLES = "docs/sphinx/examples"
 DEVELOPMENT = "development"
+BAYES = "bayesian"
 
 TITLE_MAX = 48
 # A cell narrower than this cannot hold the longest programme name at 9 pt: measured on the
@@ -266,6 +272,40 @@ def s6_doors(root: pathlib.Path) -> list[str]:
     return findings
 
 
+def s7_math(root: pathlib.Path) -> list[str]:
+    """S7: a formula has a renderer in the reader's browser, and it is pinned."""
+    findings = []
+    conf = root / CONF
+    if not conf.is_file():
+        return [f"S7 {CONF} is missing"]
+    text = conf.read_text(encoding="utf-8")
+    match = re.search(r"^mathjax_path\s*=\s*['\"]([^'\"]+)['\"]", text, re.MULTILINE)
+    if match is None:
+        findings.append(
+            f"S7 {CONF} sets no `mathjax_path`, so the renderer is Sphinx's default "
+            f"`mathjax@3` -- a floating major for the one script a reader has to load"
+        )
+    # The version may sit in the path (`/npm/mathjax@3.2.2/es5/`) or in a query; what has to be
+    # there is three numbers with two dots, not a bare major.
+    elif not re.search(r"\d+\.\d+\.\d+", match.group(1)):
+        findings.append(
+            f"S7 {CONF} pins MathJax as {match.group(1)!r}, which names no exact version; "
+            f"`mathjax@3` is a major, and a minor release may re-render every formula"
+        )
+    # A renderer with no formula on any page is a dependency nobody can see; a formula with no
+    # renderer is raw LaTeX in the reader's face.
+    chapter = root / SOURCE / BAYES
+    equations = 0
+    for page in sorted(chapter.glob("*.rst")):
+        equations += len(re.findall(r"^\.\. math::", page.read_text(encoding="utf-8"), re.MULTILINE))
+    if equations == 0:
+        findings.append(
+            f"S7 no page under {BAYES}/ carries a `.. math::` block; the mathematics page is "
+            f"the reason this site loads a renderer at all"
+        )
+    return findings
+
+
 def _captions(root: pathlib.Path):
     """(caption, [doc, ...]) in file order, read from the top-level toctree."""
     index = root / INDEX
@@ -312,6 +352,7 @@ def _findings(root: pathlib.Path) -> list[str]:
     out += s4_dense_grids(root)
     out += s5_curves(root)
     out += s6_doors(root)
+    out += s7_math(root)
     return out
 
 
@@ -332,8 +373,13 @@ def _base(root: pathlib.Path) -> pathlib.Path:
         ".domain-prior {\n    margin: 1.4em 0;\n}\n", encoding="utf-8"
     )
     (root / SOURCE / "conf.py").write_text(
-        "html_js_files = ['sidebar.js']\n", encoding="utf-8"
+        "mathjax_path = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js'\n"
+        "html_js_files = ['sidebar.js']\n",
+        encoding="utf-8",
     )
+    (root / SOURCE / "bayesian").mkdir(parents=True, exist_ok=True)
+    (root / SOURCE / "bayesian" / "math.rst").write_text(
+        "Math\n====\n\n.. math::\n\n   q_k = a / b\n", encoding="utf-8")
     (root / SOURCE / "_static" / "sidebar.js").write_text(
         "nav.reset = function () {};\n"
         "nav.onScroll = function () {};\n"
@@ -456,6 +502,19 @@ def selftest() -> int:
             encoding="utf-8")
         return _verdict(root, "no door page")
 
+    def floating_mathjax():
+        root = _base(pathlib.Path(tempfile.mkdtemp()))
+        (root / SOURCE / "conf.py").write_text(
+            "mathjax_path = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js'\n"
+            "html_js_files = ['sidebar.js']\n", encoding="utf-8")
+        return _verdict(root, "names no exact version")
+
+    def no_renderer():
+        root = _base(pathlib.Path(tempfile.mkdtemp()))
+        (root / SOURCE / "conf.py").write_text(
+            "html_js_files = ['sidebar.js']\n", encoding="utf-8")
+        return _verdict(root, "sets no `mathjax_path`")
+
     def thin_door():
         root = _base(pathlib.Path(tempfile.mkdtemp()))
         (root / SOURCE / "guide" / "index.rst").write_text(
@@ -488,6 +547,8 @@ def selftest() -> int:
         ("S6 a chapter with no door page fails", chapter_without_door),
         ("S6 a door page with no way in fails", thin_door),
         ("S6 an index page that is only a link list fails", list_that_is_not_a_door),
+        ("S7 a floating MathJax major fails", floating_mathjax),
+        ("S7 no renderer declared fails", no_renderer),
     ]:
         cases.append((name, build))
 
@@ -522,7 +583,7 @@ def main(argv: list[str]) -> int:
     if findings:
         print(f"[site] {len(findings)} finding(s)", flush=True)
         return 1
-    print("[site] ok prior block, sidebar, titles, grid labels, curves, chapter doors", flush=True)
+    print("[site] ok prior block, sidebar, titles, grid labels, curves, chapter doors, math renderer", flush=True)
     return 0
 
 

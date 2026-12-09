@@ -50,6 +50,14 @@ version = _allocate_doc_version(release, _metadata.get('doc_versions'))
 
 numfig = True
 numfig_format = {'figure': 'Figure %s', 'code-block': 'Code %s'}
+
+# MathJax is the only thing this site fetches while a reader reads it; every other page is
+# self-contained. Sphinx's default is `mathjax@3` -- a floating major, so a 3.x release could
+# change how a formula renders with nothing in this repository changing. Pinned exactly, for
+# the reason D12 pins docutils: a rendering rule calibrated on one version is a claim about
+# that version. `site_gate` S7 keeps it pinned and keeps the equations on the page.
+mathjax_path = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js'
+
 extensions = [
     'sphinx.ext.autodoc',
     'sphinx.ext.viewcode',
