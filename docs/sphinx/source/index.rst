@@ -91,6 +91,7 @@ Contents
 
    bayesian/index
    bayesian/the-model
+   bayesian/mathematics
    bayesian/learning-from-feedback
    bayesian/simulated-behaviour
 
