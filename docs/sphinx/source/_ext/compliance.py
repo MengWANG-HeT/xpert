@@ -342,9 +342,12 @@ def _prior_svg(values: list[str], probs: list[float], conservative: str) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}" '
         f'role="img" aria-label="uniform prior distribution">',
-        f'<text x="0" y="12" font-size="11" fill="#444">probability</text>',
+        '<text x="0" y="12" font-size="11" fill="#444">probability</text>',
     ]
-    for i, (value, prob) in enumerate(zip(values, probs)):
+    # `strict=True` is the contract this loop already assumed: `run()` refuses a pack whose
+    # values and probs differ in length, and a silent truncation here would draw a chart the
+    # table beside it disagrees with.
+    for i, (value, prob) in enumerate(zip(values, probs, strict=True)):
         y = chart_top + i * _BAR_H
         bar = max(1.0, prob * _BAR_W)
         fill = "#2b6cb0" if value != conservative else "#276749"
@@ -443,7 +446,7 @@ class DomainPriorDirective(Directive):
             head += hrow
             group += head
             body = nodes.tbody()
-            for value, prob in zip(values, probs):
+            for value, prob in zip(values, probs, strict=True):
                 row = nodes.row()
                 for text in (value, f"{prob:.3f}", "fallback (conservative)" if value == conservative else ""):
                     cell = nodes.entry()

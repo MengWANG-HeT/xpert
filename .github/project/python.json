@@ -38,7 +38,7 @@
   ],
   "pin": "0.14.10",
   "not_covered_here": [
-    "docs/sphinx/source/**/*.py, docs/build.py and test_package/**/*.py -- real Python, deliberately out of this first scope; naming them here keeps the omission a stated fact rather than an assumption",
+    "docs/sphinx/source/**/*.py, docs/sphinx/tests/**/*.py, docs/build.py and test_package/**/*.py -- real Python, deliberately out of this first scope; naming them here keeps the omission a stated fact rather than an assumption. `docs/sphinx/tests/` was added with the prior-chart regression tests and is named separately because the first clause was written when that directory did not exist, and a directory that appears after a declaration is exactly the gap the declaration is supposed to stop",
     "style and import-order rules (I, B, UP) -- the first pass selects the defect classes that change behaviour (undefined names, unused imports, ambiguous identifiers, placeholder-less f-strings); widening the selection is a separate decision with its own red-proof",
     "that ruff's rule set is complete -- a rule that is off cannot fire, and this file states which selection it runs"
   ]
