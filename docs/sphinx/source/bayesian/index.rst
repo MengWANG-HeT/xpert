@@ -1,5 +1,5 @@
-The Bayesian engine: decisions from counted feedback
-====================================================
+The Bayesian engine
+===================
 
 This chapter answers what the Bayesian engine computes, what a model file must
 contain before it can answer, and what one feedback call changes. It does not

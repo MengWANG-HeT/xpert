@@ -28,6 +28,23 @@
 }
 
 
+/* One block for the prior bars and the table that repeats their numbers.
+   Without it the SVG is inline-level and the table starts on the same line, so the
+   figure and its table touch on all ten domain pages. */
+.domain-prior {
+    margin: 1.4em 0;
+}
+
+.domain-prior svg {
+    display: block;
+    margin-bottom: 0.9em;
+}
+
+.domain-prior table.prior-table {
+    margin-bottom: 0;
+}
+
+
 /* equation number right align */
 .eqno {
     float: right;

@@ -92,3 +92,8 @@ html_favicon = '../images/ALL_xpert_logo.svg'
 html_css_files = [
     'custom.css',
 ]
+# After the theme's own script tags, so `SphinxRtdTheme` exists when it runs; it replaces the
+# theme's menu-scroll handlers rather than adding to them -- see the file for why.
+html_js_files = [
+    'sidebar.js',
+]

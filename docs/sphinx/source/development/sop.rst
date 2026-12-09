@@ -1,5 +1,5 @@
-Changing documentation without breaking the build
-=================================================
+Changing a page safely
+======================
 
 This page answers one question: in what order does a documentation change have to be made
 so the gates that judge it stay green? It does not claim a script enforces the order, or

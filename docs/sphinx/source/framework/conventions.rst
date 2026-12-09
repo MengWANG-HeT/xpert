@@ -1,5 +1,5 @@
-Conventions: names, error codes, and what is enforced
-=====================================================
+Conventions and error codes
+===========================
 
 This page answers what this library expects of a name and an error code, and
 which of those expectations a check actually holds. It does not answer what a

@@ -385,7 +385,12 @@ class DomainPriorDirective(Directive):
                     f"priors.json {pack_id}:{attribute.get('target')}: values and probs differ in length"
                 )
             conservative = values[0]
-            out.append(nodes.raw("", _prior_svg(values, probs, conservative), format="html"))
+            # The bars and the table are one figure. Emitted bare the SVG is inline-level and
+            # the table began on the same line, so the two touched on every domain page; a
+            # container is what gives them one block and a margin above and below
+            # (`.domain-prior` in custom.css).
+            block = nodes.container(classes=["domain-prior"])
+            block += nodes.raw("", _prior_svg(values, probs, conservative), format="html")
 
             # A table carries the same numbers for non-HTML builders and screen readers; the
             # figure is the readable form, not the only form.
@@ -412,7 +417,8 @@ class DomainPriorDirective(Directive):
                 body += row
             group += body
             table += group
-            out.append(table)
+            block += table
+            out.append(block)
         return out
 
 

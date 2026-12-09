@@ -91,7 +91,9 @@ Contents
 
    bayesian/index
    bayesian/the-model
+   bayesian/mathematics
    bayesian/learning-from-feedback
+   bayesian/adaptation-curves
    bayesian/simulated-behaviour
 
 .. toctree::
@@ -158,6 +160,6 @@ Contents
    :maxdepth: 1
    :numbered: 2
 
+   development/index
    development/reproducing
-   development/ledger
    development/sop

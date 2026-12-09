@@ -1,0 +1,338 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, HeT-FTI
+# This file is distributed under the same license as the xpert package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: xpert 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 09:48+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: zh_CN\n"
+"Language-Team: zh_CN <LL@li.org>\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../source/development/index.rst:2 4c765ec9c42742ecad99c329b62b6305
+msgid "Development and provenance"
+msgstr ""
+
+#: ../../source/development/index.rst:4 37fc05b80ad6490db95048931c878ecc
+msgid ""
+"This chapter answers one question a reader asks before trusting anything "
+"else on this site: how is this repository built, checked and published, "
+"and what can you repeat yourself? It is organised by what you are trying "
+"to do, not by the order the work happens in."
+msgstr ""
+
+#: ../../source/development/index.rst:9 8ece1d79b06545829f0ccb0bec6a2466
+msgid ""
+"Every number on this site is produced by a command, and every rule that "
+"judges a change is a script in this repository rather than a service you "
+"cannot inspect. That is the whole claim: not that the project is right, "
+"but that a reader with a clean clone can arrive at the same statements "
+"and can see what would go red if one of them stopped being true."
+msgstr ""
+
+#: ../../source/development/index.rst:16 ceecb2f042a9427fa5fff0997f132327
+msgid "Where to start"
+msgstr ""
+
+#: ../../source/development/index.rst:22 299bfce532d94de78f2fd3cfbc1789ad
+msgid "If you are…"
+msgstr ""
+
+#: ../../source/development/index.rst:23 a86cd2cdd8164dc8ba72a394ee377082
+msgid "Read"
+msgstr ""
+
+#: ../../source/development/index.rst:24 3eeef23c62aa41958a55bf7a05981b10
+msgid "Because"
+msgstr ""
+
+#: ../../source/development/index.rst:25 03876eb412954f108bec9098d2919e2f
+msgid "Checking a number you just read"
+msgstr ""
+
+#: ../../source/development/index.rst:26 ca8b03e9528046eca454924a4b568d6c
+msgid ":doc:`reproducing`"
+msgstr ""
+
+#: ../../source/development/index.rst:27 9ca92cac726e4569a0b1bebfeea855a2
+msgid ""
+"one table maps each published figure, count and transcript to the command"
+" that regenerates or re-checks it, and says what has to be installed "
+"first"
+msgstr ""
+
+#: ../../source/development/index.rst:29 53931c718041468da9a2c073243bab8f
+msgid "Changing a page"
+msgstr ""
+
+#: ../../source/development/index.rst:30 0426e6ca18124ca0b0eaebca350479de
+msgid ":doc:`sop`"
+msgstr ""
+
+#: ../../source/development/index.rst:31 141128bd370c4a8f8018e390ccef3d4a
+msgid ""
+"the order matters: a page that moves before its catalog builds, and a "
+"citation that moves before its code does not"
+msgstr ""
+
+#: ../../source/development/index.rst:33 8669c644a1234d0298caf6d65b649f70
+msgid "Wondering what a green run settles"
+msgstr ""
+
+#: ../../source/development/index.rst:34 4087b9a13ecb4289974156852dd1e59b
+msgid "this page, below"
+msgstr ""
+
+#: ../../source/development/index.rst:35 c54fa2a9f3384bb0969ff92ceb738c92
+msgid ""
+"a passing gate is a statement about what was checked, and the honest "
+"limits are listed rather than implied"
+msgstr ""
+
+#: ../../source/development/index.rst:39 20457653147d4762a9b16843e75d534f
+msgid "What the pipeline is"
+msgstr ""
+
+#: ../../source/development/index.rst:41 2369ef8d9f744230acda1e6dc1b226f0
+msgid ""
+"A push reaches a reader through four stages, and each one exists because "
+"an earlier version of this site published something no stage had looked "
+"at."
+msgstr ""
+
+#: ../../source/development/index.rst:48 46b80ce943554d459b06d811e478c82a
+msgid "#"
+msgstr ""
+
+#: ../../source/development/index.rst:49 ba23f552a7c942ca9cb09144dd317b65
+msgid "Stage"
+msgstr ""
+
+#: ../../source/development/index.rst:50 3f7d07d4aad1476ebfdcc3da8dcc53ff
+msgid "What it decides"
+msgstr ""
+
+#: ../../source/development/index.rst:51 50eaeaf1eedd4d5daab0b715ea46a2d3
+msgid "1"
+msgstr ""
+
+#: ../../source/development/index.rst:52 b664fdda3174446d877bf16d5db83fa3
+msgid "``scaffold_gate``"
+msgstr ""
+
+#: ../../source/development/index.rst:53 b45e36adad184d46ae8ab8dad1281f51
+msgid ""
+"whether this repository still agrees with the template it was generated "
+"from, apart from the nine forks it declares with a reason each"
+msgstr ""
+
+#: ../../source/development/index.rst:55 b80ea64f64a3431aa4c40ce928a59f00
+msgid "2"
+msgstr ""
+
+#: ../../source/development/index.rst:56 8763822802094a04bf3a047737ca7436
+msgid "``ci.sh`` — 28 project gates"
+msgstr ""
+
+#: ../../source/development/index.rst:57 c629b2f3be68428b8970dc5da8add15f
+msgid ""
+"whether every rule this project wrote for itself still holds: the claims,"
+" the citations, the translations, the compiled examples, the navigation, "
+"the dependency switches"
+msgstr ""
+
+#: ../../source/development/index.rst:60 d2560bb4090c4700a046166aca8c6101
+msgid "3"
+msgstr ""
+
+#: ../../source/development/index.rst:61 647a6926fa62406095e867652d221562
+msgid "the build jobs"
+msgstr ""
+
+#: ../../source/development/index.rst:62 568a2ad8027a400c84a356e830b9bcf5
+msgid ""
+"whether the package compiles on the three consumer faces and the target "
+"toolchains, and whether the documentation renders with no warning"
+msgstr ""
+
+#: ../../source/development/index.rst:64 98fc3ba7a7824ec08daf3a427e0094cc
+msgid "4"
+msgstr ""
+
+#: ../../source/development/index.rst:65 d6a8ef2d518a4b998dc656e82c2ee06e
+msgid "the publish step"
+msgstr ""
+
+#: ../../source/development/index.rst:66 72538d598621436eb6b35c1b18604dd1
+msgid ""
+"whether the rendered site is the one the gates judged, and whether the "
+"version and changelog follow from the commits"
+msgstr ""
+
+#: ../../source/development/index.rst:69 b5e70d2774db4ce4bc7a05a09055daa1
+msgid ""
+"Stages 1 and 2 run on every push. Stage 3 runs when the commit says it "
+"changed something that can be compiled or published, which is why a "
+"documentation commit carries ``:book:`` — the marker is a declaration "
+"about what the change touches, not decoration. Stage 4 runs only on the "
+"branch that publishes."
+msgstr ""
+
+#: ../../source/development/index.rst:74 2a06e68979644528bd03ae177f4a6cca
+msgid ""
+"Each gate is a script under ``.github/project/`` and each one carries its"
+" own fixtures: a rule that cannot be made to fail on a small example is a"
+" rule that passes by refusing to look."
+msgstr ""
+
+#: ../../source/development/index.rst:78 0af0304f5b5945c6953745d5b28470df
+msgid "The parts of the tree that produce this site"
+msgstr ""
+
+#: ../../source/development/index.rst:82 8f13c9d7467f440eb7bbae327267ed95
+msgid "Path"
+msgstr ""
+
+#: ../../source/development/index.rst:83 f344bde215e948e0b1aa5ee07fc7a239
+msgid "What it holds"
+msgstr ""
+
+#: ../../source/development/index.rst:84 b62b523df26549e181ddcf70ba02b3a4
+msgid "``include/``, ``src/``"
+msgstr ""
+
+#: ../../source/development/index.rst:85 7e424bb2929d425abbc40c39bb63e09e
+msgid ""
+"the library: paired headers and sources, no third-party dependency beyond"
+" the ETL headers"
+msgstr ""
+
+#: ../../source/development/index.rst:87 904db3eac7f54a7da548a1a4ab952a75
+msgid "``test_package/``"
+msgstr ""
+
+#: ../../source/development/index.rst:88 78e1ad66b3354281b6653139f9f563d9
+msgid ""
+"the Conan test package: unit, stress, pure-C and Python consumers, and "
+"the known-answer assets the documented numbers come from"
+msgstr ""
+
+#: ../../source/development/index.rst:90 f89ef80df86b4658b2247a10b6bf9ecc
+msgid "``.github/project/``"
+msgstr ""
+
+#: ../../source/development/index.rst:91 4b557e9586f142afbdd75ca0c868e73d
+msgid "every gate, and the JSON that records an exception with its reason"
+msgstr ""
+
+#: ../../source/development/index.rst:92 e63a87deefcb4cfd8175434bc4cfac1c
+msgid "``docs/sphinx/examples/``"
+msgstr ""
+
+#: ../../source/development/index.rst:93 cdd30027973c44fc83af5b78a26d0f9f
+msgid ""
+"the programs a page shows, with the transcript and CSV each one must "
+"produce"
+msgstr ""
+
+#: ../../source/development/index.rst:95 1b202adb4e8e484ba9e904b4c18c6bc2
+msgid "``docs/sphinx/source/``"
+msgstr ""
+
+#: ../../source/development/index.rst:96 0ddc9690c5a542be8181b8d86389f1ed
+msgid ""
+"the pages, in English, and their translations under "
+"``docs/sphinx/locales/``"
+msgstr ""
+
+#: ../../source/development/index.rst:99 86616e034bef4b3f8a9dc739fcacb82e
+msgid "What this chapter does not claim"
+msgstr ""
+
+#: ../../source/development/index.rst:101 4e3d779568cc4bdf9248d3ad505f9151
+msgid ""
+"A green run is a statement about the checks that ran, and the ones that "
+"did not run are the interesting part."
+msgstr ""
+
+#: ../../source/development/index.rst:108 ac70b363fc2645f28b0e47308b86035d
+msgid "Item"
+msgstr ""
+
+#: ../../source/development/index.rst:109 68aea792544647328fea6060c50420a2
+msgid "Why a green run does not settle it"
+msgstr ""
+
+#: ../../source/development/index.rst:110 01251353d61f4daa92152efb214807b5
+msgid "That the answers are correct"
+msgstr ""
+
+#: ../../source/development/index.rst:111 686a2d38bf7c41bd8b678565000a1cae
+msgid ""
+"the gates check that a claim matches its artifact, not that the artifact "
+"is right about the world; no domain pack is calibrated against measured "
+"data"
+msgstr ""
+
+#: ../../source/development/index.rst:114 57fd7f4bf824473383e8fe3b5ca10ff6
+msgid "That the target behaves like the host"
+msgstr ""
+
+#: ../../source/development/index.rst:115 29677e4cc63e48e4b66e351d1c918e89
+msgid ""
+"a cross-compiled build proves the code compiles for the target; only a "
+"run on silicon moves a claim past level 3, and none does today"
+msgstr ""
+
+#: ../../source/development/index.rst:117 b5cd1d0a18f54742a5ff5bbcbfa859c9
+msgid "That the translations are faithful"
+msgstr ""
+
+#: ../../source/development/index.rst:118 8da98d42d4444522a6f2ba0f9f3bd1ec
+msgid ""
+"a gate can require an entry to be translated and can refuse a sentence "
+"that drifted from its source; it cannot tell whether the Chinese says the"
+" same thing"
+msgstr ""
+
+#: ../../source/development/index.rst:121 0e13fd71fe9141059424fe24e92f6b23
+msgid "That the rules are complete"
+msgstr ""
+
+#: ../../source/development/index.rst:122 a34de55de73545c599a3f06149842237
+msgid ""
+"each gate was written after a specific failure, and the failure it was "
+"written for is named in its own docstring; a rule written after one "
+"accident is blind to the next one"
+msgstr ""
+
+#: ../../source/development/index.rst:125 778c6d47fd694c46b110cf08a66b58eb
+msgid "That a local run equals CI"
+msgstr ""
+
+#: ../../source/development/index.rst:126 9eeb886d29ba43a787488d0f92158595
+msgid ""
+"the toolchains are pinned to exact versions *because* they differed; "
+"where the two still differ, the reason is recorded in the data rather "
+"than assumed away"
+msgstr ""
+
+#: ../../source/development/index.rst:130 88612b0afeb7490c99c7d5252b6a3cd9
+msgid ""
+"Two of these have a known open item rather than a closed one, and they "
+"are listed here instead of being left out: the four ``xpert_sim_*`` plots"
+" cannot be regenerated from this repository alone (declared in "
+"``.github/project/figures-unpinned.json``), and no claim reaches level "
+"four."
+msgstr ""
+

@@ -1,5 +1,5 @@
-Core abstractions: the observe → decide → feedback-adapt loop
-=============================================================
+Core abstractions
+=================
 
 xpert models a closed loop: observe, decide, and optionally adapt from
 feedback. A deterministic rule engine can make a decision without learning;

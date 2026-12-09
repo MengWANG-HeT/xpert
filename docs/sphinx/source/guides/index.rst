@@ -127,4 +127,5 @@ A page cites a claim by its id — ``interface-split-is-declared``,
 ``rule-parity-5000`` — and never restates the level behind that id, nor the
 number inside it. The level is recorded once, in ``claim-basis.json``, and it
 differs per claim; a copy is wrong the day the level moves, even when the copy
-was right when it was written. If you need the level itself, read the ledger.
+was right when it was written. If you need the level itself, read
+:doc:`../evidence/usage`.

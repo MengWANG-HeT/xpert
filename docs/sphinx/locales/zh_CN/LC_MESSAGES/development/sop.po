@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 18:59+0800\n"
+"POT-Creation-Date: 2026-12-09 09:51+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,207 +19,192 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/development/sop.rst:2 d38153e2df9749bcab8caff4fa3b3065
-msgid "Changing documentation without breaking the build"
-msgstr "在不弄坏构建的前提下修改文档"
+#: ../../source/development/sop.rst:2 9a65827de55f43c1b8c7b48d984c818f
+msgid "Changing a page safely"
+msgstr ""
 
-#: ../../source/development/sop.rst:4 6d661d18e74c4385a39e4ace192dc3de
+#: ../../source/development/sop.rst:4 1530156029db477cbda345434c34f578
 msgid ""
 "This page answers one question: in what order does a documentation change"
 " have to be made so the gates that judge it stay green? It does not claim"
 " a script enforces the order, or that following it makes a change correct"
 " rather than checkable."
-msgstr ""
-"本页回答一个问题：一次文档改动必须按什么顺序做，"
-"评判它的那些门禁才会保持绿色？它不声明有脚本在强制这个顺序，"
-"也不声明照做就能让改动变正确，而不只是变得可检查。"
+msgstr "本页回答一个问题：一次文档改动必须按什么顺序做，评判它的那些门禁才会保持绿色？它不声明有脚本在强制这个顺序，也不声明照做就能让改动变正确，而不只是变得可检查。"
 
-#: ../../source/development/sop.rst:9 8a8106e3ee544bd49a46efb4053a518c
+#: ../../source/development/sop.rst:9 e716f8741a0744b3a2365c34b574d736
 msgid "The order that works"
 msgstr "行得通的顺序"
 
-#: ../../source/development/sop.rst:11 ce29003ad3b64bf5a57194c10639f8b8
+#: ../../source/development/sop.rst:11 579f7e4cfcf6438689c2fb89ea7e03a2
 msgid ""
 "**Freeze the English text.** One H1, no unfilled placeholder, no date, no"
 " internal number. English is canonical; a translation is an event, not a "
 "parallel draft."
-msgstr ""
-"**先把英文文本写定。** 一个 H1，不留未填的占位符，不写日期，不写内部编号。"
-"英文是正本；翻译是一次事件，不是并行的草稿。"
+msgstr "**先把英文文本写定。** 一个 H1，不留未填的占位符，不写日期，不写内部编号。英文是正本；翻译是一次事件，不是并行的草稿。"
 
-#: ../../source/development/sop.rst:13 76e3c33bcb3d4cca82a7b851037fc0ba
+#: ../../source/development/sop.rst:13 a6b5892a67074f39bc8d5ae751205e7e
 msgid ""
 "**If the page moves or is renamed, move everything with it.** The page, "
 "its catalog, the toctree entry and every cross-reference belong in one "
 "change. A toctree that still names the old path builds with a warning, "
 "and the translation gate looks the catalog up by its source path."
 msgstr ""
-"**如果页面移动或改名，就把一切跟着搬。** 页面、它的目录、toctree "
-"条目以及每一处交叉引用都属于同一次改动。仍然点着旧路径的 toctree "
-"构建时会告警，而翻译门禁是按源路径去找目录的。"
+"**如果页面移动或改名，就把一切跟着搬。** 页面、它的目录、toctree 条目以及每一处交叉引用都属于同一次改动。仍然点着旧路径的 "
+"toctree 构建时会告警，而翻译门禁是按源路径去找目录的。"
 
-#: ../../source/development/sop.rst:17 50c8006fad974741ad33a4d13b64d931
+#: ../../source/development/sop.rst:17 4da62efab43e44ebb220f65f6fde2ed3
 msgid ""
 "**If code moved, re-point the citations.** A new file block shifts every "
 "line below it, so a ``path:line`` that was right yesterday may now point "
 "into another function. Run the citation gate before committing."
 msgstr ""
-"**如果代码移动了，就把引用重新指过去。** "
-"一个新增的文件块会把它下面的每一行都移位，所以昨天还正确的 ``path:line`` ，"
-"今天可能指进另一个函数。提交之前先跑 citation 门禁。"
+"**如果代码移动了，就把引用重新指过去。** 一个新增的文件块会把它下面的每一行都移位，所以昨天还正确的 ``path:line`` "
+"，今天可能指进另一个函数。提交之前先跑 citation 门禁。"
 
-#: ../../source/development/sop.rst:20 44922d5e2eff435da72db722be0c9b26
+#: ../../source/development/sop.rst:20 9dd167de7a4b4a5d86332173ad596fda
 msgid ""
 "**If an example changed, regenerate what it produces.** Transcript, CSV "
 "and figure are derived from the program; regenerate in that order, then "
 "re-pin."
-msgstr ""
-"**如果示例改了，就重新生成它产出的东西。** 转录、CSV 与图都由程序导出；"
-"按这个顺序重新生成，然后重新钉值。"
+msgstr "**如果示例改了，就重新生成它产出的东西。** 转录、CSV 与图都由程序导出；按这个顺序重新生成，然后重新钉值。"
 
-#: ../../source/development/sop.rst:22 ff9a4b1c66784a8498d97d8091e22fc6
+#: ../../source/development/sop.rst:22 3468ca72a8024b33a27a9e91acbe0179
 msgid ""
 "**If a pack, domain or claim changed, regenerate its mirror.** Both are "
 "generated, and a page that states the old count is drift."
-msgstr ""
-"**如果包、域或声明改了，就重新生成它的镜像。** 两者都是生成的，"
-"仍在说旧计数的页面就是漂移。"
+msgstr "**如果包、域或声明改了，就重新生成它的镜像。** 两者都是生成的，仍在说旧计数的页面就是漂移。"
 
-#: ../../source/development/sop.rst:24 ade0fccc58de4eb6989b3ce74261fc4b
+#: ../../source/development/sop.rst:24 52bba5b8c70a4c94b2648db6bd7c77b4
 msgid ""
 "**Translate last.** Run the translation update, translate the new "
 "entries, clear every fuzzy marker you have actually translated, compile "
 "the catalogs, and commit the source text and the catalogs together."
-msgstr ""
-"**最后再翻译。** 跑翻译更新，翻译新增条目，清掉每一个你确实翻译过的 fuzzy "
-"标记，编译目录，并把源文本与目录一起提交。"
+msgstr "**最后再翻译。** 跑翻译更新，翻译新增条目，清掉每一个你确实翻译过的 fuzzy 标记，编译目录，并把源文本与目录一起提交。"
 
-#: ../../source/development/sop.rst:27 dc8f384f4c344f12a87ed9fafa96e7b6
+#: ../../source/development/sop.rst:27 60f1b6dd88e94bdeaf044bf73779c442
 msgid ""
 "**Run the document gates on the staged tree, then commit.** If the change"
 " is meant to be built, the push must carry the emoji the Docs job looks "
 "for."
-msgstr ""
-"**在暂存后的树上跑文档门禁，然后提交。** 如果这次改动本来就该被构建，那次 "
-"push 必须带上 Docs 任务寻找的那个 emoji。"
+msgstr "**在暂存后的树上跑文档门禁，然后提交。** 如果这次改动本来就该被构建，那次 push 必须带上 Docs 任务寻找的那个 emoji。"
 
-#: ../../source/development/sop.rst:31 b9419975e5dc4446873ac6a42bf06c9f
+#: ../../source/development/sop.rst:31 53129e6a7fdc492d86d75f6bb0415e6b
 msgid "What breaks after what"
 msgstr "什么改动会连带弄坏什么"
 
-#: ../../source/development/sop.rst:37 4976a15be64a46a8917625ac96cdd323
+#: ../../source/development/sop.rst:37 c3f858e6e1064050a56a1e10c5ada19d
 msgid "Change"
 msgstr "改动"
 
-#: ../../source/development/sop.rst:38 7ee625622a294f9bbe7535b7dd789201
+#: ../../source/development/sop.rst:38 95e2b6f1c43a4d86bd690f116c06a1f9
 msgid "Regenerate or re-check"
 msgstr "重新生成或重新校验"
 
-#: ../../source/development/sop.rst:39 f7ea650471a7427592b9457b7a6965fb
+#: ../../source/development/sop.rst:39 c59a857091e4434b9e48556797f7d33f
 msgid "Gate"
 msgstr "门禁"
 
-#: ../../source/development/sop.rst:40 5198fda73ba5476dbfd6146156bb2f77
+#: ../../source/development/sop.rst:40 3131a2c34ef54ba9b24c106b13661e75
 msgid "a line moves in a cited file"
 msgstr "被引用的文件里有一行移动"
 
-#: ../../source/development/sop.rst:41 5bec85ed89fb4fc8822b02a8a87155c1
+#: ../../source/development/sop.rst:41 797bfd5eed1d46cfb50a160f54c4d517
 msgid "every ``path:line`` that points into it"
 msgstr "每一处指向它的 ``path:line``"
 
-#: ../../source/development/sop.rst:42 c0dadf438aa842ec9f977935bc7f7fb6
+#: ../../source/development/sop.rst:42 90930138b38547658e5e593fb686d9d9
 msgid "``citation_gate.py:4``"
 msgstr ""
 
-#: ../../source/development/sop.rst:43 51d1b43033994a1087a63e93ce099a18
+#: ../../source/development/sop.rst:43 9188b21462f3483493de88dfc2ea6cbe
 msgid "English text on a page changes"
 msgstr "某页的英文文本变了"
 
-#: ../../source/development/sop.rst:44 d7dfc1f80f39439883b9579c65e405ed
+#: ../../source/development/sop.rst:44 21cd144cd8344d97af8a18f22c98a3be
 msgid "the catalog entry, its translation, the compiled catalog"
 msgstr "目录条目、它的翻译、编译后的目录"
 
-#: ../../source/development/sop.rst:45 d56ba78353df4a55a82b801f1ef261c9
+#: ../../source/development/sop.rst:45 f15222959b104151928c147063faa13c
 msgid "``docsurface_gate.py:17``, ``docsurface_gate.py:550``"
 msgstr ""
 
-#: ../../source/development/sop.rst:46 70085228845e49508000f1a9c60389cb
+#: ../../source/development/sop.rst:46 ab41660dc79d40fd9de49a43f9d1c67d
 msgid "a section title changes"
 msgstr "某个章节标题变了"
 
-#: ../../source/development/sop.rst:47 6abecda715f246eb9471d7e77cdba6cb
+#: ../../source/development/sop.rst:47 9ce5edb83f0e483d8bf6bd0e64ba69a6
 msgid "a new catalog entry for the title"
 msgstr "为该标题新增一条目录条目"
 
-#: ../../source/development/sop.rst:48 1cea07e597b94b91925f3a024180eb6a
+#: ../../source/development/sop.rst:48 28555f9871be483694edf1a4c13662db
 msgid "``docsurface_gate.py:86``"
 msgstr ""
 
-#: ../../source/development/sop.rst:49 f023835a8eff440f9a6c06b480422414
+#: ../../source/development/sop.rst:49 98a359012a2744738fdc1557d6221988
 msgid "a page moves"
 msgstr "某个页面移动了"
 
-#: ../../source/development/sop.rst:50 deb362c1ab8545609347be3fbb105a4e
+#: ../../source/development/sop.rst:50 4f39214ccd3a41f381be8c9e5b15b50d
 msgid "the catalog path and every reference to the old path"
 msgstr "目录路径，以及每一处对旧路径的引用"
 
-#: ../../source/development/sop.rst:51 956bde679cf8433a840ae8845afdf84f
+#: ../../source/development/sop.rst:51 c7aee34a3cab436881907ed2f8b07d2b
 msgid "``docsurface_gate.py:566``"
 msgstr ""
 
-#: ../../source/development/sop.rst:52 5ead72de57ab4cd0a1bb3acd39df7124
+#: ../../source/development/sop.rst:52 d747c45c9de14c65838b13792f9a1ce3
 msgid "a pack manifest changes"
 msgstr "某个包清单变了"
 
-#: ../../source/development/sop.rst:53 baefb3b904404c9fbf77e9b8d56f46f4
+#: ../../source/development/sop.rst:53 cfa8271996f44f079bc80901bc22a5a8
 msgid "the compliance mirror and its provenance"
 msgstr "合规镜像及其出处"
 
-#: ../../source/development/sop.rst:54 ac702dc48ae441c6bfa766fc6e9ac04a
+#: ../../source/development/sop.rst:54 cfbc2344fe8642f69bd5b6c61bcdf24c
 msgid "``docsurface_gate.py:11``"
 msgstr ""
 
-#: ../../source/development/sop.rst:55 d5fd202e505e4c949bb146f2c37c98dd
+#: ../../source/development/sop.rst:55 16ea296f32674cbd8083cbb05c8ab48b
 msgid "an example program changes"
 msgstr "某个示例程序变了"
 
-#: ../../source/development/sop.rst:56 c6dce08624bb4fd399ff456335e6ae2c
+#: ../../source/development/sop.rst:56 2fb70e8cd4db4673ac185e4460d9d0a9
 msgid "its transcript, its CSV, its figure, the figure pins"
 msgstr "它的转录、它的 CSV、它的图、图的钉值"
 
-#: ../../source/development/sop.rst:57 10ca401511464bf08be51c3080f04dc3
+#: ../../source/development/sop.rst:57 e12d9ad215d14bbcafb3697031450800
 msgid "``docsexamples_gate.py:51``, ``docsexamples_gate.py:43``"
 msgstr ""
 
-#: ../../source/development/sop.rst:58 4efe0931fc2e40c79341c46af50cd2b0
+#: ../../source/development/sop.rst:58 d993fd4946564e6ebe51e31fc66c9d54
 msgid "an include is added to a page"
 msgstr "某页新增一个 include"
 
-#: ../../source/development/sop.rst:59 8a9ee53bfd144c6d8200bc5f62b86ca9
+#: ../../source/development/sop.rst:59 b81a62fb4bf4478db3f0ffa3255b6bc5
 msgid "a tracked file with language, line numbers and a caption"
 msgstr "一个带语言、行号与标题的已入库文件"
 
-#: ../../source/development/sop.rst:60 1a199757e77442cfa9d6e5242be72b60
+#: ../../source/development/sop.rst:60 6f75787f11184c9f977ecfc298fd88ed
 msgid "``docsexamples_gate.py:35``"
 msgstr ""
 
-#: ../../source/development/sop.rst:61 25d5568b7d9448eda4c7e99a167898d7
+#: ../../source/development/sop.rst:61 dded77779eea45ef94aa8505af03485f
 msgid "a template-owned file changes"
 msgstr "某个归模板所有的文件变了"
 
-#: ../../source/development/sop.rst:62 bf10c831512d41f08e6ff610d4daf4cd
+#: ../../source/development/sop.rst:62 ab4eea08a8f648459ea36e23736e571d
 msgid "a declared fork with a patch and an exit condition"
 msgstr "一处声明的分叉，带补丁与退出条件"
 
-#: ../../source/development/sop.rst:63 a66268a65f274774b06471700a6498ab
+#: ../../source/development/sop.rst:63 baa026468ad84c749518337635bf0600
 msgid "``scaffold_gate.py:9``"
 msgstr ""
 
-#: ../../source/development/sop.rst:66 7e5ddf0bea77485f9d93738ceb3969cc
+#: ../../source/development/sop.rst:66 24ba7bc364744c7eace01aa6b7730438
 msgid "The translation event"
 msgstr "翻译这次事件"
 
-#: ../../source/development/sop.rst:68 bf98318c4a604dc28287f465c4a6e688
+#: ../../source/development/sop.rst:68 80e1339998934943bb1d150fc003260b
 msgid ""
 "The documentation build runs ``make gettext`` and ``sphinx-intl update`` "
 "and then renders HTML (``docs/build.py:538``, ``docs/build.py:548``). It "
@@ -229,12 +214,11 @@ msgid ""
 "by hand for every catalog that changed."
 msgstr ""
 "文档构建先跑 ``make gettext`` 与 ``sphinx-intl update`` ，然后渲染 "
-"HTML（``docs/build.py:538``、``docs/build.py:548``）。它从不编译目录："
-"那个文件里没有 ``msgfmt`` ，也没有等价物。编译目录的、已入库的辅助脚本是 "
-"``.github/project/docs/po2mo.py`` （``po2mo.py:2``），"
-"每份改动过的目录都得手动跑它。"
+"HTML（``docs/build.py:538``、``docs/build.py:548``）。它从不编译目录：那个文件里没有 "
+"``msgfmt`` ，也没有等价物。编译目录的、已入库的辅助脚本是 ``.github/project/docs/po2mo.py`` "
+"（``po2mo.py:2``），每份改动过的目录都得手动跑它。"
 
-#: ../../source/development/sop.rst:78 b6ff200f71d24cd4860f8eadb8f1bc38
+#: ../../source/development/sop.rst:78 b34045cb4b52416c81aa9147562e3cca
 msgid ""
 "Two rules make this sharper than it looks. The update marks a changed "
 "entry fuzzy; the gate refuses a fuzzy entry outside the header "
@@ -243,16 +227,15 @@ msgid ""
 "with no translated entry at all is a failure, not a placeholder "
 "(``docsurface_gate.py:46``)."
 msgstr ""
-"两条规则让这件事比看上去更尖锐。更新会把改动过的条目标成 fuzzy；门禁拒绝 "
-"header 之外的 fuzzy 条目（``docsurface_gate.py:17``），而编译器会跳过 fuzzy "
-"条目，所以一条没翻译的 fuzzy 条目会悄悄保留英文句子。"
-"一份完全没有译文的目录是失败，不是占位符（``docsurface_gate.py:46``）。"
+"两条规则让这件事比看上去更尖锐。更新会把改动过的条目标成 fuzzy；门禁拒绝 header 之外的 fuzzy "
+"条目（``docsurface_gate.py:17``），而编译器会跳过 fuzzy 条目，所以一条没翻译的 fuzzy "
+"条目会悄悄保留英文句子。一份完全没有译文的目录是失败，不是占位符（``docsurface_gate.py:46``）。"
 
-#: ../../source/development/sop.rst:85 47b25da6d0674262895a8ec0146198d5
+#: ../../source/development/sop.rst:85 bd80bde20ee94cc19016b341aab5840a
 msgid "What the contributor guide does not say"
 msgstr "贡献者指南没有说的事"
 
-#: ../../source/development/sop.rst:87 0d021b45584e47969b28c07273bfcdf0
+#: ../../source/development/sop.rst:87 6d51f2ef51b7431fbddf4b9fc2ee778a
 msgid ""
 "The local loop ``.github/CONTRIBUTING.md`` documents is C and C++ work: "
 "format, tidy, MegaLinter, one build. That linter is scoped to C and C++, "
@@ -262,13 +245,12 @@ msgid ""
 " contributor can follow the guide, see green, and never run a document "
 "gate."
 msgstr ""
-"``.github/CONTRIBUTING.md`` 记录的本地循环是 C 与 C++ 的工作：format、tidy、"
-"MegaLinter、一次构建。那个 linter 的作用域限于 C 与 C++，44 个文件，"
-"不含任何门禁脚本（``python_gate.py:7``）。装好的 hook 更窄——格式化、include "
-"guard、一次脚手架检查以及提交信息——没有任何文档门禁是一个 hook。"
-"贡献者可以照着指南做，看到一片绿色，却从未跑过任何文档门禁。"
+"``.github/CONTRIBUTING.md`` 记录的本地循环是 C 与 C++ "
+"的工作：format、tidy、MegaLinter、一次构建。那个 linter 的作用域限于 C 与 C++，44 "
+"个文件，不含任何门禁脚本（``python_gate.py:7``）。装好的 hook 更窄——格式化、include "
+"guard、一次脚手架检查以及提交信息——没有任何文档门禁是一个 hook。贡献者可以照着指南做，看到一片绿色，却从未跑过任何文档门禁。"
 
-#: ../../source/development/sop.rst:93 d92ce370d1a14bd2adc53343fb2d03f9
+#: ../../source/development/sop.rst:93 2727eb364ae04d6a90602dadaea9c04f
 msgid ""
 "``README.md`` repeats the mismatch: it says three platforms build and run"
 " CI legs, while the matrix has three build legs (``ci-build-"
@@ -276,13 +258,11 @@ msgid ""
 "the build leg switches the suite off (``ci-build-test.yml:77``). A green "
 "Windows build is a compile result."
 msgstr ""
-"``README.md`` 重复了这个不一致：它说三个平台既构建又运行 CI 分支，"
-"而矩阵只有三个构建分支（``ci-build-test.yml:29``）"
-"与两个测试分支（``full-test-automation.yml:39``），"
-"并且构建分支把套件关掉（``ci-build-test.yml:77``）。一次绿色的 Windows "
-"构建是编译结果。"
+"``README.md`` 重复了这个不一致：它说三个平台既构建又运行 CI 分支，而矩阵只有三个构建分支（``ci-build-"
+"test.yml:29``）与两个测试分支（``full-test-automation.yml:39``），并且构建分支把套件关掉（``ci-"
+"build-test.yml:77``）。一次绿色的 Windows 构建是编译结果。"
 
-#: ../../source/development/sop.rst:98 889f3011bec54de3a0773659479b9ba7
+#: ../../source/development/sop.rst:98 956591f812b44315a3deb69ab3f13607
 msgid ""
 "The Docs job is the sharper case. It starts only when the controller sees"
 " the documentation emoji (``metadata-controller.yml:214``), and the "
@@ -291,22 +271,22 @@ msgid ""
 "change that breaks the build can land on a push without the emoji and "
 "stay green until somebody pushes one."
 msgstr ""
-"Docs 任务是更尖锐的例子。它只在控制器看到文档 emoji "
-"时才启动（``metadata-controller.yml:214``），"
-"编排器又用那个输出作为该任务的门（``ci-orchestrator.yml:331``）。"
-"作用域声明把这种情形称为饥饿（``scope_gate.py:16``）：一次会弄坏构建的改动，"
-"可以随着一个不带 emoji 的 push 落地并保持绿色，直到有人推一个带 emoji 的。"
+"Docs 任务是更尖锐的例子。它只在控制器看到文档 emoji 时才启动（``metadata-"
+"controller.yml:214``），编排器又用那个输出作为该任务的门（``ci-"
+"orchestrator.yml:331``）。作用域声明把这种情形称为饥饿（``scope_gate.py:16``）：一次会弄坏构建的改动，可以随着一个不带"
+" emoji 的 push 落地并保持绿色，直到有人推一个带 emoji 的。"
 
-#: ../../source/development/sop.rst:105 7c2224ec51fe48838bcd5939cc21860f
+#: ../../source/development/sop.rst:105 61495390a488448e907b010bead0c181
 msgid "What this page does not claim"
 msgstr "本页不声明什么"
 
-#: ../../source/development/sop.rst:107 173bbdb971d94061a5d136206a810fdd
+#: ../../source/development/sop.rst:107 f5fcbfc583a84d24b4ecb9b49e5ae41f
 msgid ""
 "This page does not claim that the order above is enforced anywhere, that "
 "a local run reproduces the CI image, or that a translated page is "
 "complete because it builds."
-msgstr ""
-"本页不声明上面那个顺序在任何地方被强制执行，不声明本地运行能复现 CI 镜像，"
-"也不声明一个翻译页面因为能构建就算完整。"
+msgstr "本页不声明上面那个顺序在任何地方被强制执行，不声明本地运行能复现 CI 镜像，也不声明一个翻译页面因为能构建就算完整。"
+
+#~ msgid "Changing documentation without breaking the build"
+#~ msgstr "在不弄坏构建的前提下修改文档"
 

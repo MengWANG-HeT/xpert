@@ -9,11 +9,11 @@
   "figures": {
     "add_domain": {
       "csv_sha256": "d3c886fa023fe43c4add0d5ecf1f0aa30571b4b6b18999f0e2ed8224aea9de15",
-      "png_sha256": "af56b97a73702d1c648c19a124b4f28a7f5ebc4414e6c4d34748465c5529b7d0"
+      "png_sha256": "e781a502ebc4f61764ade12907c64faaa94b64d6407405cca65ae3d904746809"
     },
     "apply_feedback": {
       "csv_sha256": "c80ef6bbb05ad5eb18ac1a7e3f2ddcdbd5ab5ca8326f680a78e2b563ba803d14",
-      "png_sha256": "183e09176fcf7efa2ff579b8d1f8591dadc9c2bbba794aa08e5ae36460d113ab"
+      "png_sha256": "fa46631365e1fbb09c39ec03466ad8a9629fe7ca71b6625553142ba0e28eb292"
     },
     "c_and_cpp_callers": {
       "csv_sha256": "4e6f7d0e869f50d784228c0034d5ca0a47d6624ede0837b784fb7b0b351e8fb1",
@@ -53,7 +53,7 @@
     },
     "mcu_and_zero_heap": {
       "csv_sha256": "defdabc954b38e5297044affa0027afaadb9984a36cc45a55e4c39a4ec145d1c",
-      "png_sha256": "ab3a52d7c58035b81467bcc005c62bfeddea71df6af7f04c3eb7af306869e755"
+      "png_sha256": "f783dfb6f870d25a22151ebe08854566c75134071449263aefa6a9685748f7a1"
     },
     "python_and_sil": {
       "csv_sha256": "e5d9007714e3086a046c3765e52c917e79d724f19025f251f13aa1f011691cc9",
@@ -77,7 +77,7 @@
     },
     "verify_pack": {
       "csv_sha256": "0476f2953394f2e30c011e0b7112a06dcfbb5bc1d5eb591e37fd3435401ddc23",
-      "png_sha256": "8acdf2d167c39c5b0f0b9e212d142240828b5a550686d36f7435230e2aa5ea0a"
+      "png_sha256": "d21004d337a009d9b897eb7a3057751dafdfd30bb816f56fe49e86169756c98c"
     },
     "walkthrough": {
       "csv_sha256": "e63db2186284e0ec7578b252d9d175f500c31e34c8017c977adb21fef6417e5a",
@@ -85,7 +85,7 @@
     },
     "washing_machine": {
       "csv_sha256": "1c1d872ecb6a6fc49da0ac20e3b4b44d09c244ed5e7079bd1afb63ce1d10543d",
-      "png_sha256": "e9f5e76555583a0fa6f14541e9a0970a14e8f1d653623369a1ec83cb3e79ea2a"
+      "png_sha256": "ee420d151b17b5a481e4a21be4ccb6d343706f6aa3c1d3a2c4af55c821a0f4c0"
     },
     "water_heater": {
       "csv_sha256": "97b3cfa22c751c17b2a6312e328fcf7d9bb8c27ba63718552aa39a500e5b5ddf",

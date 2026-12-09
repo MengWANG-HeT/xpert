@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 17:36+0800\n"
+"POT-Creation-Date: 2026-12-09 09:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/guides/index.rst:2 e3523aacfdff405d9b53e929afeff907
+#: ../../source/guides/index.rst:2 140dca7bd8454c628d74a5f2180d50f4
 msgid "Guides by task"
 msgstr "任务指南"
 
-#: ../../source/guides/index.rst:4 7977581475dd436a9a4ab8271633a17f
+#: ../../source/guides/index.rst:4 2b95c98b36224d0fbc4d28105c81abe8
 msgid ""
 "This chapter answers one question: I already know what I am trying to do,"
 " so which page do I open? It does not explain what the library is — that "
@@ -35,289 +35,262 @@ msgstr ""
 ":doc:`../framework/index`；它也不列单次调用返回什么，那是 "
 ":doc:`../reference/index`。当你跑过某一页展示的程序、并看到它引用的输出，那一页就算读完了。"
 
-#: ../../source/guides/index.rst:11 33253058812f485ebcb3cafa857cf4ac
+#: ../../source/guides/index.rst:11 81a3d2b82fcd4b5ab174fd4641b7c06b
 msgid "Which page to open"
 msgstr "该打开哪一页"
 
-#: ../../source/guides/index.rst:17 01affe403a36407b8087369f295ec8f9
+#: ../../source/guides/index.rst:17 0d22ca5837e64019af779a851a6d06ad
 msgid "Task"
 msgstr "任务"
 
-#: ../../source/guides/index.rst:18 5ebe64a4e53641bfa75ed30cf4298ec6
+#: ../../source/guides/index.rst:18 449f33f66d374fafbb88ab09b58238b1
 msgid "Page"
 msgstr "页面"
 
-#: ../../source/guides/index.rst:19 a61881e6e4dc42e0a3fff34197450544
+#: ../../source/guides/index.rst:19 25a64b84521b437381c7ddc18e8b1867
 msgid "Because"
 msgstr "理由"
 
-#: ../../source/guides/index.rst:20 0156e0d2a6b64bcd9eada13206db3b70
+#: ../../source/guides/index.rst:20 7b408883615748dba08e05a00b82adf3
 msgid "Decide whether my decision belongs in a rule table or in a model"
 msgstr "判断我的决策该写成规则表还是模型"
 
-#: ../../source/guides/index.rst:21 cbc8c0b8e6644b7a8c4d502a7514183b
+#: ../../source/guides/index.rst:21 1fcbf24e805b46edaa6a08cb7800075a
 msgid ":doc:`choose-engine`"
 msgstr ":doc:`choose-engine`"
 
-#: ../../source/guides/index.rst:22 b4a73e1fb10b4738902cccc3cfc2dd73
+#: ../../source/guides/index.rst:22 782054d12b654fb49be2c5b1ab6477ec
 msgid ""
 "the two engines answer different questions, and a model with no evidence "
 "names its first declared value in every cell rather than saying it does "
 "not know"
 msgstr "两个引擎回答的问题不同，而没有证据的模型在每一格都给出它第一个声明的值，而不是说它不知道"
 
-#: ../../source/guides/index.rst:25 33e96b1b862441d493355e99c772ce5e
+#: ../../source/guides/index.rst:25 7136063f82164659abe85247fb524e68
 msgid "Turn a policy somebody can write down into something the engine runs"
 msgstr "把别人能写下来的策略变成引擎能跑的东西"
 
-#: ../../source/guides/index.rst:26 dcf21340edec45f391de10d3065b91c7
+#: ../../source/guides/index.rst:26 500de87e9f2b48ccadb4fb93945c7daf
 msgid ":doc:`write-a-rule-pack`"
 msgstr ":doc:`write-a-rule-pack`"
 
-#: ../../source/guides/index.rst:27 e10569133382402289c6f7c0a3faa125
+#: ../../source/guides/index.rst:27 bbb38e95f3e14a8395c2904bbeba081d
 msgid ""
 "three separate surfaces decide whether a pack is usable, and the compile-"
 "time one accepts a pack with no behaviour at all"
 msgstr "三个彼此独立的接口面决定一个包是否可用，而其中编译期那个对毫无行为的包也说通过"
 
-#: ../../source/guides/index.rst:29 eca75180e6334b8fa98037af5b6a5e44
+#: ../../source/guides/index.rst:29 af2d719056d74556b2311e518d4ff5b4
 msgid "Look up a signature, a field or a failure code"
 msgstr "查一个签名、一个字段或一个失败码"
 
-#: ../../source/guides/index.rst:30 52cfdba7b2c24d9191042d152e551789
+#: ../../source/guides/index.rst:30 8a4d2b434ff04708aa1c3b51cfc5bf35
 msgid ":doc:`../reference/index`"
 msgstr ":doc:`../reference/index`"
 
-#: ../../source/guides/index.rst:31 5998ead82bd94aa49b33ce5443412d46
+#: ../../source/guides/index.rst:31 af62c502dca34d34830d3f9335eb2a95
 msgid ""
 "a reference page is a contract — what a call returns and when it refuses "
 "— not an order in which to do things"
 msgstr "参考页是契约——一次调用返回什么、什么时候拒绝——而不是做事顺序"
 
-#: ../../source/guides/index.rst:33 d460d0e970564aafacb1a9f45ab1e242
+#: ../../source/guides/index.rst:33 16e1a1c644ff4bcc819665fa4ccf6158
 msgid "Understand why the two engines are not one engine"
 msgstr "弄清为什么两个引擎不是同一个引擎"
 
-#: ../../source/guides/index.rst:34 80fab2a236eb4f7a9e20bfee7eceb777
+#: ../../source/guides/index.rst:34 4865f8bdcee04477b192839cba1b0e8b
 msgid ":doc:`../framework/engines`"
 msgstr ":doc:`../framework/engines`"
 
-#: ../../source/guides/index.rst:35 fc5e9d47aba646d09ab4309f0746b756
+#: ../../source/guides/index.rst:35 add823667b204d1c9fc718aacb3f8899
 msgid ""
 "the comparison table and the declared split live there; this chapter only"
 " points at them"
 msgstr "对照表与已声明的拆分都在那里；本章只负责指过去"
 
-#: ../../source/guides/index.rst:37 e59fe9efaa694b7ebba328552b16f32f
+#: ../../source/guides/index.rst:37 94ccd91a4357461fa893b0f3a9591465
 msgid "Load a model file and act on what it says"
-msgstr ""
-"装载一个模型文件，并按它说的去做"
+msgstr "装载一个模型文件，并按它说的去做"
 
-#: ../../source/guides/index.rst:38 ca5974fced59420da1f86f8ad68f38fc
+#: ../../source/guides/index.rst:38 178a28da6eb747ababdaa786afeacbb9
 msgid ":doc:`load-a-bayes-model`"
-msgstr ""
-":doc:`load-a-bayes-model`"
+msgstr ":doc:`load-a-bayes-model`"
 
-#: ../../source/guides/index.rst:39 f939ac75a1a94a15a7cd9bcff224246a
+#: ../../source/guides/index.rst:39 6780e40e0da0436e85d56af54dcedb23
 msgid ""
 "the loader trusts four header fields it never checks, so a file that "
 "loads is not the same as a file that is right"
-msgstr ""
-"加载器信任四个它从不检查的头部字段，所以“能装载”和“是对的”不是一回事"
+msgstr "加载器信任四个它从不检查的头部字段，所以“能装载”和“是对的”不是一回事"
 
-#: ../../source/guides/index.rst:41 96b3978ca7134206b9363958b0fbd1e4
+#: ../../source/guides/index.rst:41 11a846a5ff1246ef9f51224b637ffeaf
 msgid "Make the engine's answer change when somebody disagrees with it"
-msgstr ""
-"当有人不同意时，让引擎的答案随之改变"
+msgstr "当有人不同意时，让引擎的答案随之改变"
 
-#: ../../source/guides/index.rst:42 ca48a7e495594226a4eaff39b1e8d5e8
+#: ../../source/guides/index.rst:42 d800cd78f6c94f13af2742ee7e29ffa4
 msgid ":doc:`apply-feedback`"
-msgstr ""
-":doc:`apply-feedback`"
+msgstr ":doc:`apply-feedback`"
 
-#: ../../source/guides/index.rst:43 2e3a6943528d4c009e418e25797ae653
+#: ../../source/guides/index.rst:43 4d8c080037e940538fb85655d19814fa
 msgid ""
 "a call is not transactional and there is no rollback, so a refused update"
 " can leave the posterior moved"
-msgstr ""
-"一次调用不是事务性的，也没有回滚，所以被拒绝的更新仍可能已经把后验挪动了"
+msgstr "一次调用不是事务性的，也没有回滚，所以被拒绝的更新仍可能已经把后验挪动了"
 
-#: ../../source/guides/index.rst:45 33925cee9dcb4df4b3c27211fec9f285
+#: ../../source/guides/index.rst:45 239008e3ad8b4bc7868c3376e4e8d6a2
 msgid "Decide which threshold may learn and which may not"
-msgstr ""
-"判断哪个阈值可以学、哪个不可以"
+msgstr "判断哪个阈值可以学、哪个不可以"
 
-#: ../../source/guides/index.rst:46 c70dc68d220743b59c18b1a39ea4c42d
+#: ../../source/guides/index.rst:46 4deaec24e35f4488ad1f7c70ece0824c
 msgid ":doc:`thresholds-and-safety`"
-msgstr ""
-":doc:`thresholds-and-safety`"
+msgstr ":doc:`thresholds-and-safety`"
 
-#: ../../source/guides/index.rst:47 4f51bb153cce4458b4ea81ca850b24e4
+#: ../../source/guides/index.rst:47 7c960736c889449b9ae22aff889fdcc2
 msgid ""
 "the compile-time refusal runs and the runtime one does not, and a "
 "manifest can mark a safety limit learnable with every check green"
-msgstr ""
-"编译期那道拒绝会生效，运行期那道不会；而 manifest 可以把一个安全上限标成可学习，所有检查照样全绿"
+msgstr "编译期那道拒绝会生效，运行期那道不会；而 manifest 可以把一个安全上限标成可学习，所有检查照样全绿"
 
-#: ../../source/guides/index.rst:49 f6e0e695383d486ca9a1eb1df565466d
+#: ../../source/guides/index.rst:49 49e3887019a7493c8e40314dd6401d7c
 msgid "Call the same kernel from C and from C++"
-msgstr ""
-"从 C 和从 C++ 调用同一个内核"
+msgstr "从 C 和从 C++ 调用同一个内核"
 
-#: ../../source/guides/index.rst:50 dd920eee4c464fbe90fb45508ce4533f
+#: ../../source/guides/index.rst:50 9ccc033f50e44decb7b63f0789a63415
 msgid ":doc:`c-and-cpp-callers`"
-msgstr ""
-":doc:`c-and-cpp-callers`"
+msgstr ":doc:`c-and-cpp-callers`"
 
-#: ../../source/guides/index.rst:51 e3bb7ea94f4245ebbd0f38278d90fd3d
+#: ../../source/guides/index.rst:51 18493a49ac384948ae5bde3892fd4c7b
 msgid ""
 "both paths reach the same table, but the C one returns a label and "
 "nothing else, so a fallback and a decision are the same nine bytes"
-msgstr ""
-"两条路径到达同一张表，但 C 那条只返回一个标签，所以回退与决策是同样的九个字节"
+msgstr "两条路径到达同一张表，但 C 那条只返回一个标签，所以回退与决策是同样的九个字节"
 
-#: ../../source/guides/index.rst:53 eb064e492dc64e2cb9aee6c6b0683630
+#: ../../source/guides/index.rst:53 1ac3fa9aa9324aaab28a61b7cb9230fc
 msgid "Drive a software-in-the-loop harness from Python"
-msgstr ""
-"从 Python 驱动一个软件在环测试台"
+msgstr "从 Python 驱动一个软件在环测试台"
 
-#: ../../source/guides/index.rst:54 2e62f122615248939eedb74fc64b63ff
+#: ../../source/guides/index.rst:54 07d169d45fa44b0d9286dd8bed8994ce
 msgid ":doc:`python-and-sil`"
-msgstr ""
-":doc:`python-and-sil`"
+msgstr ":doc:`python-and-sil`"
 
-#: ../../source/guides/index.rst:55 0dacb492d58e4f21b3e4468979f0cc6f
+#: ../../source/guides/index.rst:55 5bb9177bb17c4518b41532160cc75222
 msgid ""
 "the module is real and no program in this repository exercises it, so the"
 " page shows the call it makes rather than a transcript nobody runs"
-msgstr ""
-"模块是真的，但本仓库没有任何程序跑它，所以这一页展示它发出的调用，而不是一段没人跑过的转录"
+msgstr "模块是真的，但本仓库没有任何程序跑它，所以这一页展示它发出的调用，而不是一段没人跑过的转录"
 
-#: ../../source/guides/index.rst:57 d0922d5f1d7449e8875a5ee628ea5f5f
+#: ../../source/guides/index.rst:57 1262a17f769e4cf69cc7fa12b3a8895c
 msgid "Decide whether this library can run on a microcontroller"
-msgstr ""
-"判断这个库能不能跑在单片机上"
+msgstr "判断这个库能不能跑在单片机上"
 
-#: ../../source/guides/index.rst:58 141f44dc8ced4a4f8962063f7f7cbb04
+#: ../../source/guides/index.rst:58 574eb6645df94478a95198058d7a3710
 msgid ":doc:`mcu-and-zero-heap`"
-msgstr ""
-":doc:`mcu-and-zero-heap`"
+msgstr ":doc:`mcu-and-zero-heap`"
 
-#: ../../source/guides/index.rst:59 6928dc3a91a8402597a9899a4a420a10
+#: ../../source/guides/index.rst:59 bc89fbeca2164ee1981da1a060556ddc
 msgid ""
 "the engine allocates nothing and the C ABI allocates, and nothing here "
 "has run on silicon"
-msgstr ""
-"引擎不分配，而 C ABI 会分配；而且这里没有任何东西在真实硅片上跑过"
+msgstr "引擎不分配，而 C ABI 会分配；而且这里没有任何东西在真实硅片上跑过"
 
-#: ../../source/guides/index.rst:61 39bbd06052f64e64a3db349d755cfc38
+#: ../../source/guides/index.rst:61 92ad80a5acc840ffa204fa34f8d67913
 msgid "Prove that a pack is correct"
-msgstr ""
-"证明一个包是正确的"
+msgstr "证明一个包是正确的"
 
-#: ../../source/guides/index.rst:62 16c4083f9c8f4b04b2f4223e9e5b57d4
+#: ../../source/guides/index.rst:62 42df7eb4d7844bcab66c3ee1f75c5328
 msgid ":doc:`verify-a-pack`"
-msgstr ""
-":doc:`verify-a-pack`"
+msgstr ":doc:`verify-a-pack`"
 
-#: ../../source/guides/index.rst:63 40d5e130430a4b83855303568abdf2c7
+#: ../../source/guides/index.rst:63 9639a68e2237499f965c31f343893681
 msgid ""
 "four questions hide inside \"the tests pass\", and a green conformance "
 "report can mean the table was never looked at"
-msgstr ""
-"“测试通过”里藏着四个不同的问题，而一份绿色的 conformance 报告可能意味着表根本没被看过"
+msgstr "“测试通过”里藏着四个不同的问题，而一份绿色的 conformance 报告可能意味着表根本没被看过"
 
-#: ../../source/guides/index.rst:65 de787e1a27ee4b1a8d1bb6ae4beaccf8
+#: ../../source/guides/index.rst:65 9e51aaf016534f69a5f5d1c012efa84e
 msgid "Add a domain of my own"
-msgstr ""
-"新增一个我自己的域"
+msgstr "新增一个我自己的域"
 
-#: ../../source/guides/index.rst:66 955890b553a84332ba721e53d0c98337
+#: ../../source/guides/index.rst:66 e91702f2ddb4460d8f6ed910484cc423
 msgid ":doc:`add-a-domain`"
-msgstr ""
-":doc:`add-a-domain`"
+msgstr ":doc:`add-a-domain`"
 
-#: ../../source/guides/index.rst:67 2f5cc43c84d94d1d8523c98dbd559c15
+#: ../../source/guides/index.rst:67 9aec2f64f20c4f30b8ed6fcff47cdbf1
 msgid ""
 "thirteen edits in five groups, and the ledger entry that reds is the one "
 "nothing reminds you about"
-msgstr ""
-"五个组共十三处修改，其中会让门禁变红的那条账本条目，恰恰没有任何东西提醒你"
+msgstr "五个组共十三处修改，其中会让门禁变红的那条账本条目，恰恰没有任何东西提醒你"
 
-#: ../../source/guides/index.rst:69 2c544245eeb844be9ce3988e0bc6c05d
+#: ../../source/guides/index.rst:69 d58ee581790d4a2fac3dcde26d81a364
 msgid "Follow one load from observation to label"
-msgstr ""
-"跟着一次装载，从观测走到标签"
+msgstr "跟着一次装载，从观测走到标签"
 
-#: ../../source/guides/index.rst:70 b2649ac814e34c9f992cdddd2347e8f3
+#: ../../source/guides/index.rst:70 27e80d86307b4dc7aab7db4d7a26b183
 msgid ":doc:`walkthrough`"
-msgstr ""
-":doc:`walkthrough`"
+msgstr ":doc:`walkthrough`"
 
-#: ../../source/guides/index.rst:71 e5f6a3adee1f41fe971ec1010d16cab1
+#: ../../source/guides/index.rst:71 60b9a980454f44db8cf6bbfc944aa13e
 msgid ""
 "seven steps, one number each, ending with the measured reason no domain "
 "walks both engines today"
-msgstr ""
-"七步，每步一个数，最后给出今天没有任何域能同时走两个引擎的实测原因"
+msgstr "七步，每步一个数，最后给出今天没有任何域能同时走两个引擎的实测原因"
 
-#: ../../source/guides/index.rst:75 b2d4896704cb40a282cdf8cfb4d2d0ff
+#: ../../source/guides/index.rst:75 d6961834308b43b68b40bea455ba3b5b
 msgid "The seven parts of a task page"
 msgstr "任务页的七个部分"
 
-#: ../../source/guides/index.rst:77 14b06860285c4dc095d20449c83da778
+#: ../../source/guides/index.rst:77 4a97a8eae0c24992ab90d73e8f7fc02c
 msgid ""
 "Every task page in this chapter carries the same seven parts, in this "
 "order. A page missing one is unfinished, not shorter."
 msgstr "本章的每一页任务页都按这个顺序带同样的七个部分。缺一个部分意味着页面未完成，而不是页面更短。"
 
-#: ../../source/guides/index.rst:80 39caaa3712584dad95c2048081e6b149
+#: ../../source/guides/index.rst:80 962d4183a86849a39b49ebfa5a3eba5c
 msgid ""
 "**The task** — the question in your own words, and what finishing the "
 "page means."
 msgstr "**任务**——用你自己的话提出的问题，以及读完本页意味着什么。"
 
-#: ../../source/guides/index.rst:82 6dc588f313f8445da5a509ecb1b573c3
+#: ../../source/guides/index.rst:82 b3127537bd64470b8f9975303e8c04e9
 msgid ""
 "**What you need** — each header or module, and what it is responsible "
 "for, not only where it lives."
 msgstr "**你需要什么**——每个头文件或模块，以及它负责什么，而不只是它放在哪。"
 
-#: ../../source/guides/index.rst:84 d5e19846b93e4304b3bdd8bdc073306e
+#: ../../source/guides/index.rst:84 87aa9f19d5d64b9890ee11803728dbc4
 msgid ""
 "**A minimal program** — an include of a tracked source file, never code "
 "typed into the page."
 msgstr "**一个最小程序**——对仓库中受版本管理的源文件的 include，而不是敲进页面的代码。"
 
-#: ../../source/guides/index.rst:86 c2995722eb5145b2bde6a582330123cd
+#: ../../source/guides/index.rst:86 634b5981dc594b32a3b165b3086d334c
 msgid ""
 "**Where the numbers come from** — for every constant, the nameplate, "
 "helper or registry it was read from."
 msgstr "**这些数字从哪来**——每个常量取自哪里：铭牌、辅助函数还是注册表。"
 
-#: ../../source/guides/index.rst:88 e683dcd72c9048bf9013a448d65f9c47
+#: ../../source/guides/index.rst:88 672199fab2e64066bc234735840961bf
 msgid ""
 "**How it goes wrong** — at least three failures that compile cleanly, "
 "each with its symptom, its cause and the check that catches it."
 msgstr "**它会怎么出错**——至少三种能编译通过的失败，每一个都给出症状、原因和能抓住它的检查。"
 
-#: ../../source/guides/index.rst:90 293176e9747a4b97901afb3d4cee7785
+#: ../../source/guides/index.rst:90 0abe91e22d494b169be24633f01b2d0b
 msgid ""
 "**Evidence** — the claim ids that cover the page, and what the page does "
 "not claim."
 msgstr "**证据**——覆盖本页的 claim id，以及本页不主张什么。"
 
-#: ../../source/guides/index.rst:92 2e32ed94818f4a0ca93ce46424f79fe7
+#: ../../source/guides/index.rst:92 7f3905f5b910441c9ae36681df134bd5
 msgid ""
 "**Figure** — drawn by the same program, with a caption that says what it "
 "does not show."
 msgstr "**图**——由同一个程序产出，图注说明它不显示什么。"
 
-#: ../../source/guides/index.rst:96 042f420ab581431fb299c030d882ff8d
+#: ../../source/guides/index.rst:96 b343b08e1a0c4f3fb0c8fcce6cf6851d
 msgid "Running a page's program"
 msgstr "运行页面里的程序"
 
-#: ../../source/guides/index.rst:98 6dd510f6898a424bad930b574a99f40c
+#: ../../source/guides/index.rst:98 b3c96f9b58074d90a6a874d6de84bee4
 msgid ""
 "Each program compiles on its own, from the repository root. The ETL "
 "headers come from the Conan cache, which is where the library's own "
@@ -326,21 +299,21 @@ msgid ""
 "link against a prebuilt archive, and saying \"link ``xpert::xpert``\" "
 "would hide the five files that actually make it work."
 msgstr ""
-"每个程序都能在仓库根目录单独编译。ETL 头文件来自 Conan 缓存，也就是库自身构建时查找它们的地方；``src/`` 下的五个源文件一并编译——调"
-"用 ``xpert_rule_decide`` 的页面并不链接一个预编译归档，写成“链接 ``xpert::xpert``”会把真正起作用的五个文件藏起"
-"来："
+"每个程序都能在仓库根目录单独编译。ETL 头文件来自 Conan 缓存，也就是库自身构建时查找它们的地方；``src/`` "
+"下的五个源文件一并编译——调用 ``xpert_rule_decide`` 的页面并不链接一个预编译归档，写成“链接 "
+"``xpert::xpert``”会把真正起作用的五个文件藏起来："
 
-#: ../../source/guides/index.rst:114 4e97ae6294ea4420a507535c2d88da10
+#: ../../source/guides/index.rst:114 765e2809c9874d76ba1c1d3e82a01ba1
 msgid ""
 "A page whose program uses only headers compiles without the ``src/`` "
 "list. Which one you are looking at is decided by the program, not by the "
 "page: if the linker names an ``xpert_*`` symbol it cannot find, the "
 "page's program calls an entry point and needs the five files."
 msgstr ""
-"只用头文件的程序不需要 ``src/`` 那一串。你手上是哪种，由程序决定而不是由页面决定：如果链接器报出一个找不到的 ``xpert_*`` 符号，那"
-"这个页面的程序就调用了入口点，需要那五个文件。"
+"只用头文件的程序不需要 ``src/`` 那一串。你手上是哪种，由程序决定而不是由页面决定：如果链接器报出一个找不到的 ``xpert_*`` "
+"符号，那这个页面的程序就调用了入口点，需要那五个文件。"
 
-#: ../../source/guides/index.rst:119 7842542f379843859ca101d1a74643a5
+#: ../../source/guides/index.rst:119 55f4e96973e84dd9aa22c29807a75bf8
 msgid ""
 "The program prints the transcript its page quotes, and ``--csv`` writes "
 "the table its figure is drawn from. Both are checked whenever the "
@@ -348,18 +321,19 @@ msgid ""
 "longer produces."
 msgstr "程序打印页面引用的那段输出，``--csv`` 写出画图所用的表。每次运行本仓库自己的门禁都会核对这两样，所以页面不可能引用程序已不再产出的输出。"
 
-#: ../../source/guides/index.rst:124 d3308de228054c5eb917b687b884fa5d
+#: ../../source/guides/index.rst:124 8e5f536bfd3049d186ddf2ae6e513ecf
 msgid "Claim ids, not evidence levels"
 msgstr "只引用 claim id，不重复证据等级"
 
-#: ../../source/guides/index.rst:126 75731215a46044c08eec5b2fd459d084
+#: ../../source/guides/index.rst:126 75892d6c5a484c499cd286af79df11a7
+#, fuzzy
 msgid ""
 "A page cites a claim by its id — ``interface-split-is-declared``, ``rule-"
 "parity-5000`` — and never restates the level behind that id, nor the "
 "number inside it. The level is recorded once, in ``claim-basis.json``, "
 "and it differs per claim; a copy is wrong the day the level moves, even "
 "when the copy was right when it was written. If you need the level "
-"itself, read the ledger."
+"itself, read :doc:`../evidence/usage`."
 msgstr ""
 "页面按 id 引用 claim——``interface-split-is-declared``、``rule-"
 "parity-5000``——绝不重述那个 id 背后的等级，也不重述它包含的数字。等级只在 ``claim-basis.json`` "
