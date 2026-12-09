@@ -1,0 +1,99 @@
+# xpert adaptation v1
+# kind=curves
+# panel=dishwasher_lanes|domain_fan
+# series=dishwasher/rule
+# series=dishwasher/bayes
+# series=dishwasher/bayes-frozen
+# series=dryer/rule
+# series=dryer/bayes
+# series=ev_charging/rule
+# series=ev_charging/bayes
+# flip=dishwasher/rule:never
+# flip=dishwasher/bayes:1
+# flip=dishwasher/bayes-frozen:never
+# flip=dryer/rule:never
+# flip=dryer/bayes:1
+# flip=ev_charging/rule:never
+# flip=ev_charging/bayes:1
+round,panel,series,value
+0,dishwasher_lanes,dishwasher/rule,1.0000
+1,dishwasher_lanes,dishwasher/rule,1.0000
+2,dishwasher_lanes,dishwasher/rule,1.0000
+3,dishwasher_lanes,dishwasher/rule,1.0000
+4,dishwasher_lanes,dishwasher/rule,1.0000
+5,dishwasher_lanes,dishwasher/rule,1.0000
+6,dishwasher_lanes,dishwasher/rule,1.0000
+7,dishwasher_lanes,dishwasher/rule,1.0000
+8,dishwasher_lanes,dishwasher/rule,1.0000
+0,dishwasher_lanes,dishwasher/bayes,0.2500
+1,dishwasher_lanes,dishwasher/bayes,0.4000
+2,dishwasher_lanes,dishwasher/bayes,0.5000
+3,dishwasher_lanes,dishwasher/bayes,0.5714
+4,dishwasher_lanes,dishwasher/bayes,0.6250
+5,dishwasher_lanes,dishwasher/bayes,0.6667
+6,dishwasher_lanes,dishwasher/bayes,0.7000
+7,dishwasher_lanes,dishwasher/bayes,0.7273
+8,dishwasher_lanes,dishwasher/bayes,0.7500
+0,dishwasher_lanes,dishwasher/bayes-frozen,0.2500
+1,dishwasher_lanes,dishwasher/bayes-frozen,0.2500
+2,dishwasher_lanes,dishwasher/bayes-frozen,0.2500
+3,dishwasher_lanes,dishwasher/bayes-frozen,0.2500
+4,dishwasher_lanes,dishwasher/bayes-frozen,0.2500
+5,dishwasher_lanes,dishwasher/bayes-frozen,0.2500
+6,dishwasher_lanes,dishwasher/bayes-frozen,0.2500
+7,dishwasher_lanes,dishwasher/bayes-frozen,0.2500
+8,dishwasher_lanes,dishwasher/bayes-frozen,0.2500
+0,domain_fan,dishwasher/rule,1.0000
+1,domain_fan,dishwasher/rule,1.0000
+2,domain_fan,dishwasher/rule,1.0000
+3,domain_fan,dishwasher/rule,1.0000
+4,domain_fan,dishwasher/rule,1.0000
+5,domain_fan,dishwasher/rule,1.0000
+6,domain_fan,dishwasher/rule,1.0000
+7,domain_fan,dishwasher/rule,1.0000
+8,domain_fan,dishwasher/rule,1.0000
+0,domain_fan,dishwasher/bayes,0.2500
+1,domain_fan,dishwasher/bayes,0.4000
+2,domain_fan,dishwasher/bayes,0.5000
+3,domain_fan,dishwasher/bayes,0.5714
+4,domain_fan,dishwasher/bayes,0.6250
+5,domain_fan,dishwasher/bayes,0.6667
+6,domain_fan,dishwasher/bayes,0.7000
+7,domain_fan,dishwasher/bayes,0.7273
+8,domain_fan,dishwasher/bayes,0.7500
+0,domain_fan,dryer/rule,1.0000
+1,domain_fan,dryer/rule,1.0000
+2,domain_fan,dryer/rule,1.0000
+3,domain_fan,dryer/rule,1.0000
+4,domain_fan,dryer/rule,1.0000
+5,domain_fan,dryer/rule,1.0000
+6,domain_fan,dryer/rule,1.0000
+7,domain_fan,dryer/rule,1.0000
+8,domain_fan,dryer/rule,1.0000
+0,domain_fan,dryer/bayes,0.3333
+1,domain_fan,dryer/bayes,0.5000
+2,domain_fan,dryer/bayes,0.6000
+3,domain_fan,dryer/bayes,0.6667
+4,domain_fan,dryer/bayes,0.7143
+5,domain_fan,dryer/bayes,0.7500
+6,domain_fan,dryer/bayes,0.7778
+7,domain_fan,dryer/bayes,0.8000
+8,domain_fan,dryer/bayes,0.8182
+0,domain_fan,ev_charging/rule,1.0000
+1,domain_fan,ev_charging/rule,1.0000
+2,domain_fan,ev_charging/rule,1.0000
+3,domain_fan,ev_charging/rule,1.0000
+4,domain_fan,ev_charging/rule,1.0000
+5,domain_fan,ev_charging/rule,1.0000
+6,domain_fan,ev_charging/rule,1.0000
+7,domain_fan,ev_charging/rule,1.0000
+8,domain_fan,ev_charging/rule,1.0000
+0,domain_fan,ev_charging/bayes,0.2500
+1,domain_fan,ev_charging/bayes,0.4000
+2,domain_fan,ev_charging/bayes,0.5000
+3,domain_fan,ev_charging/bayes,0.5714
+4,domain_fan,ev_charging/bayes,0.6250
+5,domain_fan,ev_charging/bayes,0.6667
+6,domain_fan,ev_charging/bayes,0.7000
+7,domain_fan,ev_charging/bayes,0.7273
+8,domain_fan,ev_charging/bayes,0.7500
