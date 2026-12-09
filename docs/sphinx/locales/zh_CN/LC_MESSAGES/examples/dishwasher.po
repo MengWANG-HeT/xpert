@@ -20,7 +20,7 @@ msgstr ""
 
 #: ../../source/examples/dishwasher.rst:2 f70e60fa6a814c9fbb0fa7ab7c7f8043
 msgid "Dishwasher"
-msgstr ""
+msgstr "洗碗机"
 
 #: ../../source/examples/dishwasher.rst:-1 750831f7985d46dfb2f1f54da3671ac4
 msgid "Fidelity"
@@ -391,7 +391,7 @@ msgstr "examples/dishwasher.expected —— 本页的数字"
 
 #: ../../source/examples/dishwasher.rst:212 c74acc8984624ca2afa4581151f967b5
 msgid "Behaviour comparison"
-msgstr ""
+msgstr "行为对比"
 
 #: ../../source/examples/dishwasher.rst:214 862db9acf4f94895ba2ac81279797bb0
 msgid ""
@@ -399,23 +399,23 @@ msgid ""
 " rule engine reads that cell of the decision table and returns "
 "``intensive70`` — case 10 of ``dishwasher.csv``. The Bayesian engine is "
 "handed the same two values as observations:"
-msgstr ""
+msgstr "两个引擎被问了同一个问题：``ceramic`` 与 ``heavy``。规则引擎读决策表的这一格，返回 ``intensive70``——``dishwasher.csv`` 的第 10 例。同样的两个取值作为观测交给贝叶斯引擎："
 
 #: ../../source/examples/dishwasher.rst:223 01ed9b47023048b3a4b3055b0a17505f
 msgid "Call"
-msgstr ""
+msgstr "调用"
 
 #: ../../source/examples/dishwasher.rst:224 4d6474275d0b48648adefd10c60c4043
 msgid "Answer"
-msgstr ""
+msgstr "答案"
 
 #: ../../source/examples/dishwasher.rst:225 8d6ed8230d4c4fe1971bd37423c24631
 msgid "What produced it"
-msgstr ""
+msgstr "由什么产生"
 
 #: ../../source/examples/dishwasher.rst:226 4d47fb2df9bd4adfa99b91850dcb14f0
 msgid "Rule engine, ``ceramic``/``heavy``"
-msgstr ""
+msgstr "规则引擎，``ceramic``/``heavy``"
 
 #: ../../source/examples/dishwasher.rst:227
 #: ../../source/examples/dishwasher.rst:233 481a8d3363174758b419a1c04caea7d8
@@ -425,11 +425,11 @@ msgstr ""
 
 #: ../../source/examples/dishwasher.rst:228 7b0fdcf56be240c4b803a7305c5eae35
 msgid "the soil switch reaches the hottest programme for ceramic on heavy soil"
-msgstr ""
+msgstr "污渍 switch 在陶瓷遇到重污时走到最热的程序"
 
 #: ../../source/examples/dishwasher.rst:229 76726e3d15ea40a785865d274e5225ac
 msgid "Bayesian, prior"
-msgstr ""
+msgstr "贝叶斯，先验"
 
 #: ../../source/examples/dishwasher.rst:230
 #: ../../source/examples/dishwasher.rst:236 15327f435ce6453bac98b88109964246
@@ -439,23 +439,23 @@ msgstr ""
 
 #: ../../source/examples/dishwasher.rst:231 bb14d0b1f1c347dbae928277d34c8e8f
 msgid "uniform, so the argmax is index 0 and says nothing yet about this input"
-msgstr ""
+msgstr "均匀，所以 argmax 为下标 0，对这个输入还什么都没说"
 
 #: ../../source/examples/dishwasher.rst:232 2b97e33fee05464ea938b3dd651103fe
 msgid "Bayesian, after one feedback"
-msgstr ""
+msgstr "贝叶斯，一次反馈后"
 
 #: ../../source/examples/dishwasher.rst:234 315dbadbed5540d598f0126e08e3928a
 msgid "the feedback named ``intensive70``, which is the rule engine's own answer"
-msgstr ""
+msgstr "反馈点名的是 ``intensive70``，正是规则引擎自己的答案"
 
 #: ../../source/examples/dishwasher.rst:235 0b0a7c698d4a4e14ad4833f361ef8579
 msgid "Bayesian, no observation"
-msgstr ""
+msgstr "贝叶斯，无观测"
 
 #: ../../source/examples/dishwasher.rst:237 2d1ee8804dd5406bb3a19a40c6798073
 msgid "the frozen fallback, unchanged by that feedback"
-msgstr ""
+msgstr "冻结的回退值，不受那条反馈影响"
 
 #: ../../source/examples/dishwasher.rst:239 81f0164d74f9413fac55f653c82b2a32
 msgid ""
@@ -465,7 +465,7 @@ msgid ""
 " because that selection was fed in. The fourth is the one worth quoting: "
 "twelve of the twenty cells return ``glass40``, and after learning the "
 "model still answers it for a load it cannot read."
-msgstr ""
+msgstr "在这个输入上，两个引擎在反馈到来之前并不一致：均匀概率让 ``glass40`` 成为 argmax，而级联读到重污后走向 ``intensive70``。第三行之所以一致，只是因为那个选择是被喂进去的。第四行才是值得引用的一行：二十格中有十二格返回 ``glass40``，而在学习之后，模型对读不懂的负载仍然这样回答。"
 
 #: ../../source/examples/dishwasher.rst:247 3a895ae29a364ce6bc98e31005be7875
 msgid "Provenance and assumptions"
@@ -488,9 +488,7 @@ msgid ""
 "energy consumption, or compliance with a safety standard. No "
 "certification, no hygiene claim, and no measured accuracy may be stated "
 "for it."
-msgstr ""
-"任一维取到最后一个值即返回默认的 ``WashOut``——``glass40``、40 °C、不热烘干、``Fallback`` "
-"（``evaluate()``，``dishwasher.hpp:82``）。第 4、9 与 14 至 19 例都是这个答案。"
+msgstr "本示例不确立洗净性能、卫生、水耗或能耗，也不确立对任何安全标准的符合性。对它不得声明认证、不得声明卫生合规，也不得声明任何实测准确率。"
 
 #~ msgid ""
 #~ "The rule pack does not learn and"

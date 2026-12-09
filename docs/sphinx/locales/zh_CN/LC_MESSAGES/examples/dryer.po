@@ -20,7 +20,7 @@ msgstr ""
 
 #: ../../source/examples/dryer.rst:2 bd05c861cb6c4a188d9d2ed4ced2c8cf
 msgid "Dryer"
-msgstr ""
+msgstr "烘干机"
 
 #: ../../source/examples/dryer.rst:-1 2808b8ecdb7944a49fd15a96ad2ea6b6
 msgid "Fidelity"
@@ -152,11 +152,7 @@ msgid ""
 "the temperatures and names cases 0 and 15; that enumeration is what "
 "writes ``dryer.csv``. Dimension 0 varies fastest, so case ``i`` is column"
 " ``i % 4`` and row ``i / 4``."
-msgstr ""
-"16 个用例小到可以全部打印。下面的程序从 0 到 15 走一遍 "
-"``input_case()``，统计返回的温度档并点名两个用例；同一遍枚举写出了 ``dryer.csv``，也正是图所绘制的内容。第 0 "
-"维变化最快，所以第 ``i`` 例在第 ``i % 4`` 列、第 ``i / 4`` 行——这也是 ``xpert_rule_decide`` "
-"采用的约定，正是 CSV 可以只写 ``d0`` 与 ``d1`` 而不写用例号的原因。"
+msgstr "16 个用例。下面的程序从 0 到 15 走一遍 ``input_case()``，统计返回的温度档，并点名第 0 与第 15 例；同一遍枚举写出了 ``dryer.csv``。第 0 维变化最快，所以第 ``i`` 例在第 ``i % 4`` 列、第 ``i / 4`` 行。"
 
 #: ../../source/examples/dryer.rst:76 f1d234070bee445abd37ead1d2f1d9d8
 msgid "examples/dryer.cxx — the decision table"
@@ -233,10 +229,7 @@ msgid ""
 "the temperature as JSON: ``values`` for the argmax, ``dists`` for the "
 "three-way distribution above. Neither returns a per-field ``origin``; the"
 " pack reports ``Fallback`` certainty for unknown input instead."
-msgstr ""
-"规则引擎返回温度档、以分钟计的时长、是否启用烘干，以及置信度。贝叶斯引擎把同一目标以 JSON 分三部分返回：``values`` （每个属性的 "
-"argmax）、``options`` （还有哪些可选）与 ``dists`` （上面的图所画的完整分布）。不返回逐字段 "
-"``origin``；未知输入由 ``Fallback`` 置信度表达，而图的颜色是标签，不是置信水平。"
+msgstr "规则引擎返回温度档、以分钟计的时长、是否启用烘干，以及确定性。贝叶斯引擎把温度以 JSON 返回：``values`` 是 argmax，``dists`` 是上面的三路分布。两者都不返回逐字段 ``origin``；对未知输入，包改为报告 ``Fallback`` 确定性。"
 
 #: ../../source/examples/dryer.rst:138 d5d35e0602ce4189bd8ef12ceb963dd4
 msgid "Thresholds and constraint roles"
@@ -310,9 +303,7 @@ msgid ""
 "either dimension at its last value returns ``low`` with 40 minutes and "
 "``Fallback`` (``dryer.hpp:84``), and it is the ``DryResult`` default at "
 "``:59`` that supplies the 40. Cases 12 to 15 are that answer."
-msgstr ""
-"任一维取到最后一个值即返回 ``low``、40 分钟与 ``Fallback`` （``dryer.hpp:84``），而那 40 分钟来自 "
-"``:59`` 处的 ``DryResult`` 默认值。第 12 至 15 例都是这个答案。"
+msgstr "任一维取到最后一个值即返回 ``low``、40 分钟与 ``Fallback`` （``dryer.hpp:84``）；这 40 分钟由该分支在 ``:85`` 至 ``:87`` 自行赋值，而不是留给结构体的默认值。第 12 至 15 例都是这个答案。"
 
 #: ../../source/examples/dryer.rst:172 ee39feec61014737a9a369eb9843ef19
 msgid "Conflicting input"
@@ -377,7 +368,7 @@ msgstr "examples/dryer.expected —— 本页的数字"
 
 #: ../../source/examples/dryer.rst:203 02d9504caac74b01a15934321de39f5d
 msgid "Behaviour comparison"
-msgstr ""
+msgstr "行为对比"
 
 #: ../../source/examples/dryer.rst:205 8af4870de4b24481a9140bb7c19af080
 msgid ""
@@ -385,23 +376,23 @@ msgid ""
 "rule engine reads that cell of the decision table and returns ``medium`` "
 "— case 8 of ``dryer.csv``. The Bayesian engine is handed the same two "
 "values as observations:"
-msgstr ""
+msgstr "两个引擎被问了同一个问题：``cotton`` 与 ``large``。规则引擎读决策表的这一格，返回 ``medium``——``dryer.csv`` 的第 8 例。同样的两个取值作为观测交给贝叶斯引擎："
 
 #: ../../source/examples/dryer.rst:214 ff0fc767efb24cafb040dde174eca1cf
 msgid "Call"
-msgstr ""
+msgstr "调用"
 
 #: ../../source/examples/dryer.rst:215 2892a7b027b04743b618dd68b50a62ff
 msgid "Answer"
-msgstr ""
+msgstr "答案"
 
 #: ../../source/examples/dryer.rst:216 b1f29e83d4194c838017356bc0502a78
 msgid "What produced it"
-msgstr ""
+msgstr "由什么产生"
 
 #: ../../source/examples/dryer.rst:217 f4de0727e0ca48688a40fbb13c011cef
 msgid "Rule engine, ``cotton``/``large``"
-msgstr ""
+msgstr "规则引擎，``cotton``/``large``"
 
 #: ../../source/examples/dryer.rst:218 ../../source/examples/dryer.rst:224
 #: 2a6f39d41a5646c488d1dac2dbb68092 575418c6e5fc46d587d510b886eea442
@@ -410,11 +401,11 @@ msgstr ""
 
 #: ../../source/examples/dryer.rst:219 4f405344fde141beb1ba550bafa7f8ee
 msgid "the cotton branch reads the load and steps down from ``high``"
-msgstr ""
+msgstr "棉分支读取装载量，并从 ``high`` 往下降一档"
 
 #: ../../source/examples/dryer.rst:220 d9328c4fb3bf438298cf70c46ace1bd2
 msgid "Bayesian, prior"
-msgstr ""
+msgstr "贝叶斯，先验"
 
 #: ../../source/examples/dryer.rst:221 ../../source/examples/dryer.rst:227
 #: 9584a4b4314242ac8dd56933b6958f89 cbe56c834b044dd29b71baf30d02989e
@@ -423,23 +414,23 @@ msgstr ""
 
 #: ../../source/examples/dryer.rst:222 83680e4e66994e24aac0e83e086ffa82
 msgid "uniform, so the argmax is index 0 and says nothing yet about this input"
-msgstr ""
+msgstr "均匀，所以 argmax 为下标 0，对这个输入还什么都没说"
 
 #: ../../source/examples/dryer.rst:223 7054a8d875c7434d914df6a45f5d8d57
 msgid "Bayesian, after one feedback"
-msgstr ""
+msgstr "贝叶斯，一次反馈后"
 
 #: ../../source/examples/dryer.rst:225 c85e0a1d09854eaa9e2632f0ca3c2ba5
 msgid "the feedback named ``medium``, which is the rule engine's own answer"
-msgstr ""
+msgstr "反馈点名的是 ``medium``，正是规则引擎自己的答案"
 
 #: ../../source/examples/dryer.rst:226 cff474687f694091a037d247f3e57d67
 msgid "Bayesian, no observation"
-msgstr ""
+msgstr "贝叶斯，无观测"
 
 #: ../../source/examples/dryer.rst:228 13eb6717dd104fe49240e13751f57c00
 msgid "the frozen fallback, unchanged by that feedback"
-msgstr ""
+msgstr "冻结的回退值，不受那条反馈影响"
 
 #: ../../source/examples/dryer.rst:230 cbe7d9328ec04c08abd3fca5b51122d7
 msgid ""
@@ -449,7 +440,7 @@ msgid ""
 "rule's own answer — a test of the wiring, not evidence that two models "
 "agree. The fourth line is the safety property: after that learning, a "
 "load it cannot read still gets ``low``."
-msgstr ""
+msgstr "第一行是真正的分歧：均匀先验对棉没有看法，它报出的 argmax 是下标 0。第三行与规则引擎一致，只是因为那条反馈被选成了规则自己的答案——这是对连线的测试，而不是两个模型一致的证据。第四行是安全属性：经过那次学习，它读不懂的负载仍然得到 ``low``。"
 
 #: ../../source/examples/dryer.rst:238 463047730df4403999988f4f3e4f1dd4
 msgid "Provenance and assumptions"
@@ -476,9 +467,7 @@ msgid ""
 "garment protection or compliance with a safety standard. No "
 "certification, no suitability claim for a specific garment, and no "
 "measured accuracy may be stated for it."
-msgstr ""
-"任一维取到最后一个值即返回 ``low``、40 分钟与 ``Fallback`` （``dryer.hpp:84``），而那 40 分钟来自 "
-"``:59`` 处的 ``DryResult`` 默认值。第 12 至 15 例都是这个答案。"
+msgstr "本示例不确立烘干效果、能效、衣物保护，也不确立对任何安全标准的符合性。对它不得声明认证、不得声明对某件特定衣物的适用性，也不得声明任何实测准确率。"
 
 #~ msgid "Dryer (F2 walk-through domain)"
 #~ msgstr "烘干机（F2 贯通域）"
