@@ -115,6 +115,57 @@ This runs ``make gettext`` and ``sphinx-intl update`` and then renders HTML
 (``po2mo.py:2``). A translated page with a stale catalog therefore still renders the old
 sentence until somebody compiles it.
 
+What only a local machine can check
+-----------------------------------
+
+Three checks in the pipeline need something a hosted runner does not have, so a green
+cloud run says nothing about them and a red local one may be the machine rather than the
+tree.
+
+**The example programs.** The examples gate compiles each program and abstains per file,
+naming where it looked (``docsexamples_gate.py:51``). The project-gates job installs no
+Conan package, so it reports the whole set unchecked. Populate the cache once with
+``conan create .``, or point ``ETL_INC`` at the ETL include directory, and the same command
+compiles every program and diffs its stdout and its CSV against the committed files.
+
+**MegaLinter.** The SAST layer runs inside the pinned container image, so it needs a
+container engine. The native gates in the same workflow — format, tidy, the include guard,
+the secret scan — do not, and they are the ones a contributor can run without one.
+
+**The cross-compile check.** Two environment traps, both of which report as a wrong
+architecture rather than as a wrong machine. The check asks Conan for a package and takes
+the first one it lists (``cross_compile_check.py:127``), so two targets sharing one cache
+can inspect the archive the *other* target built; give each target a cache of its own.
+And ``readelf`` prints in the machine's locale (``cross_compile_check.py:206``) while the
+parse expects the English field names, so a localised machine needs ``LC_ALL=C``.
+
+One machine's full run, 2026-12-09
+----------------------------------
+
+A snapshot, not a pin: one laptop, one Conan cache, one locale. It is here so that a later
+reader can see what a complete run produces rather than what it is supposed to produce, and
+a stale snapshot is not a defect — the numbers above own themselves, and this table owns
+nothing.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Step
+     - What it showed
+   * - ``bash .github/project/ci.sh``
+     - 29 gates and 30 ``--selftest`` suites, nothing skipped
+   * - the examples gate, with the cache populated
+     - 23 of 23 programs compiled, and stdout and CSV matched byte for byte
+   * - ``conan create`` with the suite
+     - 234 cases passed, line coverage 93.6% of 3140 lines
+   * - ``docs/build.py``
+     - both languages of the site and all four Doxygen trees, no ``ERROR:`` line
+   * - format, tidy, the include guard
+     - clean
+   * - both cross targets, each against its own cache
+     - ``ELF32`` ARM for the M-core leg, ``ELF64`` AArch64 for the A-core one
+
 Numbers with no re-check command
 --------------------------------
 
