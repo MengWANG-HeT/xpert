@@ -399,7 +399,7 @@ msgstr "examples/hvac_mode.expected —— 本页的数字"
 
 #: ../../source/examples/hvac_mode.rst:209 bbc0743c44954def9f6dcca81ab4f105
 msgid "Behaviour comparison"
-msgstr ""
+msgstr "行为对比"
 
 #: ../../source/examples/hvac_mode.rst:211 ced435ec79ff4a998c1ae102143e4c00
 msgid ""
@@ -407,23 +407,23 @@ msgid ""
 " engine reads that cell of the decision table and returns ``cool`` — case"
 " 0 of ``hvac_mode.csv``. The Bayesian engine is handed the same two "
 "values as observations:"
-msgstr ""
+msgstr "两个引擎被问了同一个问题：``cool`` 与 ``hot``。规则引擎读决策表的这一格，返回 ``cool``——``hvac_mode.csv`` 的第 0 例。同样的两个取值作为观测交给贝叶斯引擎："
 
 #: ../../source/examples/hvac_mode.rst:220 ea691d3d807244b38198ee8e6385f6bc
 msgid "Call"
-msgstr ""
+msgstr "调用"
 
 #: ../../source/examples/hvac_mode.rst:221 d113d468d349440eb17b40c1cf96725a
 msgid "Answer"
-msgstr ""
+msgstr "答案"
 
 #: ../../source/examples/hvac_mode.rst:222 bbda850fbff2402cbb30507656739cfb
 msgid "What produced it"
-msgstr ""
+msgstr "由什么产生"
 
 #: ../../source/examples/hvac_mode.rst:223 eb0d18cc46ac4d8a940bd4fac653ba47
 msgid "Rule engine, ``cool``/``hot``"
-msgstr ""
+msgstr "规则引擎，``cool``/``hot``"
 
 #: ../../source/examples/hvac_mode.rst:224
 #: ../../source/examples/hvac_mode.rst:230 31f1955a8b4a40308369baf223df1b0e
@@ -433,11 +433,11 @@ msgstr ""
 
 #: ../../source/examples/hvac_mode.rst:225 af30bf1a56e7438e8c638513fd89322c
 msgid "the cool branch holds a 24 °C setpoint for a hot room"
-msgstr ""
+msgstr "制冷分支为热房间保持 24 °C 的设定温度"
 
 #: ../../source/examples/hvac_mode.rst:226 24ccb9c48ac24343b39ac72bcf45e42f
 msgid "Bayesian, prior"
-msgstr ""
+msgstr "贝叶斯，先验"
 
 #: ../../source/examples/hvac_mode.rst:227
 #: ../../source/examples/hvac_mode.rst:233 8fd3297a8a6741499ab8292208aa9d9e
@@ -447,23 +447,23 @@ msgstr ""
 
 #: ../../source/examples/hvac_mode.rst:228 0573a91532d8450787a4af130d484818
 msgid "uniform, so the argmax is index 0 and says nothing yet about this input"
-msgstr ""
+msgstr "均匀，所以 argmax 为下标 0，对这个输入还什么都没说"
 
 #: ../../source/examples/hvac_mode.rst:229 1b0ed755919541949fb8b6651a3c53e3
 msgid "Bayesian, after one feedback"
-msgstr ""
+msgstr "贝叶斯，一次反馈后"
 
 #: ../../source/examples/hvac_mode.rst:231 ab88d5ccbc264d728d7665a8acd28bbd
 msgid "the feedback named ``cool``, which is the rule engine's own answer"
-msgstr ""
+msgstr "反馈点名的是 ``cool``，正是规则引擎自己的答案"
 
 #: ../../source/examples/hvac_mode.rst:232 d7f98041d3c84bd2b8dd31c77f1c6a3e
 msgid "Bayesian, no observation"
-msgstr ""
+msgstr "贝叶斯，无观测"
 
 #: ../../source/examples/hvac_mode.rst:234 67d8fe87d061408aaa5f40a165be443f
 msgid "the frozen fallback, unchanged by that feedback"
-msgstr ""
+msgstr "冻结的回退值，不受那条反馈影响"
 
 #: ../../source/examples/hvac_mode.rst:236 eda2f73372424e3499b60a0fb7453df8
 msgid ""
@@ -473,7 +473,7 @@ msgid ""
 "target order differs from the condition list here (``fan`` first, "
 "``cool`` second), which is why a uniform prior looks cautious even when "
 "the request is not."
-msgstr ""
+msgstr "先验选 ``fan``——也是没人测量过的房间会得到的答案——而级联读请求与档位，决定制冷。第三行一致，只是因为喂进去的就是这个选择。本域的目标顺序与条件列表不同（``fan`` 在前、``cool`` 在后），所以均匀先验看上去总是偏谨慎，即使请求本身并非如此。"
 
 #: ../../source/examples/hvac_mode.rst:243 21124123fcda45c59067ee0f40d3315c
 msgid "Provenance and assumptions"
