@@ -92,6 +92,23 @@ def s1_prior_block(root: pathlib.Path) -> list[str]:
         findings.append(
             f"S1 {EXTENSION} builds a container but does not put the SVG in it"
         )
+    # A container and a margin separate the figure from the table. They say nothing about the
+    # figure's own contents: the bars were drawn past the declared viewport on every domain
+    # page and the browser clipped them without a word, so the picture read as crowded rather
+    # than truncated. Three things have to be there for that to be a build failure:
+    # a guard that refuses to emit an overflowing chart, a viewBox so the chart can shrink on a
+    # narrow screen, and the CSS that lets it shrink.
+    if "_assert_fits(" not in body:
+        findings.append(
+            f"S1 {EXTENSION} draws the chart with no `_assert_fits` call; an SVG whose bars "
+            f"exceed its height is clipped silently, which is how five pixels went missing "
+            f"from every prior chart"
+        )
+    if "viewBox=" not in body:
+        findings.append(
+            f"S1 {EXTENSION} writes no `viewBox`; without one the chart cannot scale down and "
+            f"a phone gets a horizontally clipped figure"
+        )
     if not css.is_file():
         findings.append(f"S1 {STYLESHEET} is missing")
         return findings
@@ -105,6 +122,14 @@ def s1_prior_block(root: pathlib.Path) -> list[str]:
         findings.append(
             f"S1 {STYLESHEET} `.domain-prior` sets no margin, so the figure still touches what"
             f"is above and below it"
+        )
+    svg_rule = re.search(r"\.domain-prior svg\s*\{([^}]*)\}", sheet)
+    if svg_rule is None:
+        findings.append(f"S1 {STYLESHEET} has no `.domain-prior svg` rule")
+    elif not re.search(r"max-width\s*:\s*100%", svg_rule.group(1)):
+        findings.append(
+            f"S1 {STYLESHEET} `.domain-prior svg` sets no `max-width: 100%`, so the chart "
+            f"keeps its 420px width on a narrow screen and is clipped horizontally"
         )
     return findings
 
@@ -366,11 +391,13 @@ def _base(root: pathlib.Path) -> pathlib.Path:
     (root / EXAMPLES).mkdir(parents=True, exist_ok=True)
     (root / SOURCE / "_ext" / "compliance.py").write_text(
         'block = nodes.container(classes=["domain-prior"])\n'
-        'block += nodes.raw("", "<svg/>", format="html")\n',
+        'block += nodes.raw("", "<svg viewBox=\'0 0 1 1\'/>", format="html")\n'
+        '_assert_fits(svg, width, height)\n',
         encoding="utf-8",
     )
     (root / SOURCE / "_static" / "custom.css").write_text(
-        ".domain-prior {\n    margin: 1.4em 0;\n}\n", encoding="utf-8"
+        ".domain-prior {\n    margin: 1.4em 0;\n}\n"
+        ".domain-prior svg {\n    max-width: 100%;\n}\n", encoding="utf-8"
     )
     (root / SOURCE / "conf.py").write_text(
         "mathjax_path = 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js'\n"
@@ -448,6 +475,29 @@ def selftest() -> int:
         (root / SOURCE / "_ext" / "compliance.py").write_text(
             'out.append(nodes.raw("", svg, format="html"))\n', encoding="utf-8")
         return _verdict(root, "S1")
+
+    def no_overflow_guard():
+        root = _base(pathlib.Path(tempfile.mkdtemp()))
+        (root / SOURCE / "_ext" / "compliance.py").write_text(
+            'block = nodes.container(classes=["domain-prior"])\n'
+            'block += nodes.raw("", "<svg viewBox=\'0 0 1 1\'/>", format="html")\n',
+            encoding="utf-8")
+        return _verdict(root, "no `_assert_fits` call")
+
+    def no_viewbox():
+        root = _base(pathlib.Path(tempfile.mkdtemp()))
+        (root / SOURCE / "_ext" / "compliance.py").write_text(
+            'block = nodes.container(classes=["domain-prior"])\n'
+            'block += nodes.raw("", "<svg/>", format="html")\n'
+            '_assert_fits(svg, width, height)\n', encoding="utf-8")
+        return _verdict(root, "writes no `viewBox`")
+
+    def rigid_chart():
+        root = _base(pathlib.Path(tempfile.mkdtemp()))
+        (root / SOURCE / "_static" / "custom.css").write_text(
+            ".domain-prior {\n    margin: 1.4em 0;\n}\n"
+            ".domain-prior svg {\n    display: block;\n}\n", encoding="utf-8")
+        return _verdict(root, "max-width: 100%")
 
     def no_margin():
         root = _base(pathlib.Path(tempfile.mkdtemp()))
@@ -537,6 +587,9 @@ def selftest() -> int:
 
     for name, build in [
         ("S1 a bare SVG beside its table fails", no_container),
+        ("S1 a chart with no overflow guard fails", no_overflow_guard),
+        ("S1 a chart with no viewBox fails", no_viewbox),
+        ("S1 a chart that cannot shrink fails", rigid_chart),
         ("S1 a container with no margin fails", no_margin),
         ("S2 a missing override fails", no_script),
         ("S2 an override that leaves the handler bound fails", unbind_missing),

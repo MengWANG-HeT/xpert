@@ -88,6 +88,12 @@ run_check "compliance (release-level)" python3 .github/project/docs/compliance.p
 # Skills contract: canonical skills and every generated view agree.
 run_check "skills contract" python3 .github/skills/_shared/skillkit/cli.py validate --strict
 
+# The Sphinx extension's own code. `site_gate` S1 reads the extension as text, which catches a
+# guard being removed but never runs the drawing code; this runs it. The test stubs docutils,
+# so it holds on this runner and on one that has the docs dependencies installed -- a tests step
+# that skips on the machine that runs the gates is a step nobody sees fail.
+run_check "sphinx extension tests" python3 -m unittest discover -s docs/sphinx/tests -p "test_*.py"
+
 # Phase 2: every gate proves itself.
 for gate in "${gates[@]}"; do
     run_check "gate ${gate##*/} --selftest" python3 "${gate}" --selftest

@@ -28,15 +28,15 @@
 }
 
 
-/* One block for the prior bars and the table that repeats their numbers.
-   Without it the SVG is inline-level and the table starts on the same line, so the
-   figure and its table touch on all ten domain pages. */
+/* Keep the prior chart and its table separated from surrounding content. */
 .domain-prior {
     margin: 1.4em 0;
 }
 
 .domain-prior svg {
     display: block;
+    max-width: 100%;
+    height: auto;
     margin-bottom: 0.9em;
 }
 

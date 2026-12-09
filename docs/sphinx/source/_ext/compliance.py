@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 
 from docutils import nodes
 from docutils.parsers.rst import Directive, directives
@@ -327,16 +328,24 @@ def _prior_svg(values: list[str], probs: list[float], conservative: str) -> str:
     The bars are the engine's own probabilities, so a non-uniform prior is visible rather
     than asserted in prose. The conservative value is marked because the fallback answer is
     `support[0]` and the reader needs to see which bar that is.
+
+    The viewport is computed from the last row rather than guessed. It used to be
+    `22 * n + 8`, which cut five pixels off the final bar on every domain page: the drawing
+    starts at y=18, so the last row ends at `18 + 22 n`. Nothing noticed, because an SVG whose
+    contents overflow is silently clipped -- the figure looked crowded rather than truncated.
+    `_assert_fits` is what turns that silence into a failed build.
     """
-    height = _BAR_H * len(values) + 8
+    chart_top = 18
+    height = chart_top + _BAR_H * len(values) + 4
     width = _LABEL_W + _BAR_W + 64
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" '
         f'role="img" aria-label="uniform prior distribution">',
         f'<text x="0" y="12" font-size="11" fill="#444">probability</text>',
     ]
     for i, (value, prob) in enumerate(zip(values, probs)):
-        y = 18 + i * _BAR_H
+        y = chart_top + i * _BAR_H
         bar = max(1.0, prob * _BAR_W)
         fill = "#2b6cb0" if value != conservative else "#276749"
         parts.append(f'<text x="0" y="{y + 14}" font-size="12">{value}</text>')
@@ -349,7 +358,37 @@ def _prior_svg(values: list[str], probs: list[float], conservative: str) -> str:
             f'{prob:.3f}</text>'
         )
     parts.append("</svg>")
-    return "".join(parts)
+    svg = "".join(parts)
+    _assert_fits(svg, width, height)
+    return svg
+
+
+def _assert_fits(svg: str, width: float, height: float) -> None:
+    """Refuse a chart whose own contents fall outside the viewport it declares.
+
+    An overflowing SVG is clipped by the browser with no warning, so the defect renders as a
+    slightly crowded figure instead of an error. The elements are re-read from the string that
+    is about to be published, so the check cannot disagree with the drawing code above it.
+    """
+    for match in re.finditer(r'<rect[^>]*\by="([^"]+)"[^>]*\bheight="([^"]+)"', svg):
+        if float(match.group(1)) + float(match.group(2)) > height:
+            raise ValueError(
+                f"prior chart: a bar ends at y={match.group(1)}+{match.group(2)}, "
+                f"past the {height}px viewport"
+            )
+    for match in re.finditer(r'<text[^>]*\by="([^"]+)"[^>]*\bfont-size="([^"]+)"', svg):
+        # The baseline needs room below it for descenders.
+        if float(match.group(1)) + 0.3 * float(match.group(2)) > height:
+            raise ValueError(
+                f"prior chart: a label at y={match.group(1)} has no room below it in a "
+                f"{height}px viewport"
+            )
+    for match in re.finditer(r'<rect[^>]*\bx="([^"]+)"[^>]*\bwidth="([^"]+)"', svg):
+        if float(match.group(1)) + float(match.group(2)) > width:
+            raise ValueError(
+                f"prior chart: a bar ends at x={match.group(1)}+{match.group(2)}, "
+                f"past the {width}px viewport"
+            )
 
 
 class DomainPriorDirective(Directive):
@@ -385,10 +424,6 @@ class DomainPriorDirective(Directive):
                     f"priors.json {pack_id}:{attribute.get('target')}: values and probs differ in length"
                 )
             conservative = values[0]
-            # The bars and the table are one figure. Emitted bare the SVG is inline-level and
-            # the table began on the same line, so the two touched on every domain page; a
-            # container is what gives them one block and a margin above and below
-            # (`.domain-prior` in custom.css).
             block = nodes.container(classes=["domain-prior"])
             block += nodes.raw("", _prior_svg(values, probs, conservative), format="html")
 
