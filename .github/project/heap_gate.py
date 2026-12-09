@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """xpert heap gate — the rule path allocates nothing and answers the same way twice.
 
-Q5 exists because the project's own one-line description depends on it: README.md line 23
-calls the rule engine `确定性规则引擎（编译期模板、零堆）`, and `rule.hpp` repeats it. Both were
-prose. Nothing measured it, and `claim-basis.json` had no claim behind it, so the sentence
-sat on the tracked surface as an unbacked tick (I40).
+Q5 exists because the project's own one-line description depends on it: the README calls the
+rule engine `a deterministic rule engine` with `no allocation on the rule path`, and
+`rule.hpp` repeats it. Both were prose. Nothing measured it, and `claim-basis.json` had no
+claim behind it, so the sentence sat on the tracked surface as an unbacked tick (I40).
 
   H1  the probe compiles. A probe that does not build measures nothing, and silence is not
       a pass -- a missing compiler is H5's business, a rejected program is a failure

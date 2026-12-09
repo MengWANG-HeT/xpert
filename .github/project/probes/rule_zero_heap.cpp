@@ -2,7 +2,8 @@
  * @file rule_zero_heap.cpp
  * @brief Q5 probe: the rule engine allocates nothing and decides the same way twice.
  *
- * `rule.hpp` and README.md line 23 both say the rule engine is zero-heap and deterministic.
+ * `rule.hpp` and the README's own one-line description both say the rule engine allocates
+ * nothing and decides the same way twice.
  * A sentence like that is a claim, and until now nothing measured it.
  *
  * This program is the measurement, not a demo. It is compiled on its own, the object is

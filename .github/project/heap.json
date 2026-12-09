@@ -1,8 +1,8 @@
 {
   "_comment": [
-    "Q5: the rule path is zero-heap and deterministic. README.md line 23 and rule.hpp both say",
-    "so, and until this gate existed nothing measured it -- an unbacked tick in the one sentence",
-    "the project is named after.",
+    "Q5: the rule path is zero-heap and deterministic. README.md's Project Overview and rule.hpp",
+    "both say so, and until this gate existed nothing measured it -- an unbacked tick in the one",
+    "sentence the project is named after.",
     "",
     "`probe` is compiled on its own and then handed to nm. That half is static: it sees every",
     "instantiation the object contains, whether or not the code runs, so an allocation on an",

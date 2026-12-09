@@ -1,108 +1,186 @@
-# xpert — 通用专家系统框架
+# xpert — a general expert-system framework
 
 ![CI](https://github.com/MengWANG-HeT/xpert/actions/workflows/ci-orchestrator.yml/badge.svg)
 ![License](https://img.shields.io/github/license/MengWANG-HeT/xpert?color=blue&label=license)
+![C++](https://img.shields.io/badge/C%2B%2B-17-blue?logo=c%2B%2B&logoColor=white)
+![C](https://img.shields.io/badge/C-11-blue?logo=c&logoColor=white)
+![Conan](https://img.shields.io/badge/conan-2.x-6699cb?logo=conan&logoColor=white)
+![CMake](https://img.shields.io/badge/cmake-3.28%2B-orange?logo=cmake)
 ![Docs](https://img.shields.io/badge/docs-Sphinx%20%2B%20Doxygen-green)
 
-xpert 把「观测 → 建议 → 反馈更新」做成一个库：一个域声明自己的输入输出与规则，引擎负责决策，
-应用负责判断与执行。它不操作设备，也不保证真实世界的结果。
+xpert turns *observe → advise → update from feedback* into a library. A domain declares its inputs,
+outputs and rules; the engine turns that declaration into a decision; the application judges and acts.
+The library never reads a sensor, never drives an actuator, and never claims that the advice was right.
 
-规则引擎把专家知识编译成确定性的 if-else；贝叶斯引擎把同一份知识表示成条件化计数，并按显式
-反馈更新。两条路径互不依赖，可以只用其中一条。
+## Project Overview
 
-<!-- contract: the five sentences below are read by domain_gate U3, interface_gate V5 and
-     heap_gate Q5. Edit the prose around them freely; edit these two blocks only when the
-     code they describe changed, or the gate is right to red. -->
+- **Language**: C++17 core with a C11-callable surface; the embedded leg compiles with
+  `-fno-exceptions -fno-rtti`
+- **Two independent engines**: a deterministic rule engine that compiles expert knowledge into
+  if/else at compile time (no allocation on the rule path), and a Bayesian adaptation engine that
+  represents the same knowledge as conditional counts, updated from explicit feedback, on a bounded
+  heap. Either engine is usable on its own
+- **Ten domain packs**: one domain exercised end to end, nine carried as declarations — every one of
+  the ten builds and runs a program
+- **Metadata-driven**: `metadata.json` is the single source of truth for build, dependencies, docs
+  and CI; a command line is not the place to change a target
+- **Two documentation systems, both bilingual**: a task-oriented Sphinx site and a header-level
+  Doxygen reference, generated from the same English sources
+- **Self-auditing**: the scripts under `.github/project/` re-check the sentences in this file, the
+  counts it states and the numbers it does not state; the manifest is `p3-gates.json`
 
-**接口分工**
+## Features
 
-`RuleEngine<RulePack>` 实现完整的 `ExpertSystem` 接口（`decide` / `adapt` / `export_state` /
-`import_state` / `manifest`）。域包本身不是 `ExpertSystem`：规则包提供五件套与四个静态钩子，
-由引擎代为满足接口；贝叶斯包是 header-only 的 schema，经 `bayes::infer` / `bayes::update`
-自由函数消费。**两条接口是 split 的，不是同一个**。
+- Compile-time rule evaluation: a rule pack is a type, so a decision is a pure function of the input
+- Feedback-driven adaptation: `bayes::infer` / `bayes::update` are free functions over a
+  header-only schema, so a pack carries neither engine state nor an engine dependency
+- One interface, satisfied by the engine rather than by the pack: `decide` / `adapt` /
+  `export_state` / `import_state` / `manifest`
+- State export and import, so a decision can be replayed and a model can outlive a process
+- Deterministic ordering everywhere: the same input yields the same decision, and the same
+  serialized state yields the same model
+- Allocation policy enforced by a gate rather than by a comment: the rule path allocates nothing,
+  the Bayesian path stays inside a declared bound
+- A C11 header carrying the same contract for callers that cannot use templates
+- Cross-compilation to Cortex-A Linux and Cortex-M baremetal from the same Conan recipe
 
-**引擎与域**
+## The two engines
 
-- **Methods**: 确定性规则引擎（编译期模板、零堆）+ 贝叶斯自适应引擎（运行期数据驱动、有界堆）
-- **Domain packs**: 已交付 10 个——洗衣机（规则侧参考对齐、贝叶斯侧未标定，内容最完整），
-  烘干机、洗碗机、冰箱、空调、热水器、灌溉、EV 充电、维护、工作项分诊（规则 + 贝叶斯，均未标定）；
-  计划再交付 0 个未标定域，所以这是事实而不是一句计划
+| | Rule engine | Bayesian engine |
+|---|---|---|
+| Knowledge is | a type: ordered rules and thresholds | counts: a schema with conditional tables |
+| A decision is | a pure function of the input | a posterior over the declared outcomes |
+| Learns from | a code change | explicit feedback passed to `bayes::update` |
+| Allocation | none on the rule path | bounded, declared in `metadata.json` |
+| Reviewed against | a reference implementation, for one domain | nothing external; uncalibrated by construction |
+| Fails by | falling through to its declared default | widening the intervals when the evidence is thin |
+
+Neither engine wraps the other. A domain may ship both, and the documentation site compares the two
+side by side on the domain pages.
+
+## Domain packs
+
+<!-- contract: the sentences below are pinned by domain_gate U3 and interface_gate V5, because
+     each of them was once wrong on this page and no other file said so. Edit the prose around
+     them freely; edit these blocks only when the code they describe changed, or the gate is
+     right to go red. -->
+
+`RuleEngine<RulePack>` implements the whole `ExpertSystem` interface (`decide` / `adapt` /
+`export_state` / `import_state` / `manifest`). A domain pack is not an `ExpertSystem`: a rule pack
+supplies five pieces of data and four static hooks, and the engine satisfies the interface on its
+behalf; a Bayesian pack is a header-only schema consumed by the `bayes::infer` / `bayes::update`
+free functions. **The two interfaces are split, not one.**
+
+- **Methods**: a deterministic rule engine (compile-time templates, no allocation on the rule path)
+  and a Bayesian adaptation engine (runtime data, bounded heap)
+- **Domain packs**: **10 domain packs are delivered** — washing machine (rule side aligned against
+  a reference implementation, Bayesian side uncalibrated, the most complete of the ten), then
+  dryer, dishwasher, refrigerator, air conditioner, water heater, irrigation, EV charging,
+  maintenance and work-item triage (rule and Bayesian sides, all uncalibrated);
+  **0 uncalibrated domains beyond these are planned**, so this is a fact rather than a plan
 
 <!-- /contract -->
 
-## 从这里开始
+## Quick start
 
-| 你想做什么 | 去哪 |
-|---|---|
-| 编译一个 C 消费者，跑出第一次决策 | [入门](docs/sphinx/source/getting-started.rst) |
-| 按任务查：选引擎、写规则包、验证一个包 | [任务指南](docs/sphinx/source/guides/index.rst) |
-| 搞清数据模型、两个引擎怎么分工 | [概念](docs/sphinx/source/framework/index.rst) |
-| 查某个入口点的签名与它怎么失败 | [契约参考](docs/sphinx/source/reference/index.rst) |
-| 看一个真实域的完整例子 | [域示例](docs/sphinx/source/examples/washing_machine.rst) |
-| 核对某个数字怎么复现、这个仓库怎么被检查 | [开发与溯源](docs/sphinx/source/development/index.rst) |
-
-## 它不做什么
-
-- **不替你做安全联锁。** 库不读传感器、不驱动执行器；集成方必须有自己的独立保护。
-- **不证明建议正确。** 与参考实现一致只说明实现符合规格，不说明真实世界的结果。
-- **不给未标定的域打包票。** 未标定域的阈值是占位假设，未经独立领域研究。
-- **不承诺公开包仓库可用。** 目前从本仓库源码构建。
-
-这些界限的完整版本，连同每条主张的证据等级，在
-[claim-basis.json](.github/project/claim-basis.json) 与
-[合规说明](docs/sphinx/source/compliance/index.rst)。
-
-## 证据在哪
-
-| 你想核实 | 文件 |
-|---|---|
-| 每条主张的等级与反证条件 | `.github/project/claim-basis.json` |
-| 站点文档（双语、按任务组织） | `docs/sphinx/` |
-| 头文件级 API 文档（双语） | `docs/doxygen/` |
-| 门禁：谁在检查上面这些说法 | `.github/project/*_gate.py`，清单见 `p3-gates.json` |
-
-## 构建
-
-需要 Python 3.10+、Conan 2、CMake 3.28+、一个 C++17 与一个 C11 编译器。
+Requirements: Python 3.10+, Conan 2, CMake 3.28+, one C++17 compiler and one C11 compiler.
 
 ```bash
 conan profile detect --force
 conan create . -s build_type=Release --build=missing
 ```
 
-依赖、编译器矩阵、交叉编译目标与 CI 触发规则都在 `metadata.json` 里；改那一份文件，而不是改命令。
-`test_package/` 跑主机侧 GTest，`benchmark/` 跑目标板测量，两者不互相替代。
+That single command configures, builds, installs the package and runs the `test_package` suite
+against the installed artifact. Dependencies, the compiler matrix, the cross-compilation targets and
+the CI triggers live in `metadata.json`; changing a target means changing that file, not the command.
 
-## 支持范围
+`test_package/` runs host-side GTest, `benchmark/` measures on a target board. Neither replaces the
+other, and the documentation states which of the two backs each published number.
 
-- **桌面**：Windows / Linux / macOS，三平台都是构建并运行 CI 腿。
-- **交叉编译**：`arm-linux-a53`（Cortex-A，aarch64 Linux）与 `mcu-m4`（Cortex-M，`arm-none-eabi`，
-  `-fno-exceptions -fno-rtti`）。两者都验证到「能编译出目标架构的库」，**没有任何结果来自真实硅片**。
-- **C++ 模块**：实验性，CI 不覆盖。
-- 其它目标可经生成的 Conan profile 构建，但在有 CI 腿之前不算支持。
+## Documentation map
 
-## 工具链下游契约
+| You want to | Read |
+|---|---|
+| compile a C consumer and get a first decision | [Getting started](docs/sphinx/source/getting-started.rst) |
+| pick an engine, write a rule pack, verify a pack | [Guides](docs/sphinx/source/guides/index.rst) |
+| understand the data model and how the engines divide the work | [Concepts](docs/sphinx/source/framework/index.rst) |
+| check a signature and how that entry point fails | [Reference](docs/sphinx/source/reference/index.rst) |
+| walk a complete domain, program included | [Domain examples](docs/sphinx/source/examples/washing_machine.rst) |
+| see how a number is reproduced and how this repository is audited | [Development](docs/sphinx/source/development/index.rst) |
 
-HeT DevTools 扩展会在托管通道里构建本仓库（自带 venv、`CONAN_HOME` 与生成的 Conan profile）。
-以下接口向后兼容，默认行为与 CI 逐字节相同：
+The material is published twice: the Sphinx site above is organized by task, the Doxygen reference
+under `docs/doxygen/` is organized by header and symbol. Both are built from English sources and
+translated in the same run.
 
-| 变量 | 取值 | 含义 |
+## What it does not do
+
+- **It is not your safety interlock.** The library reads no sensor and drives no actuator, so an
+  integrator needs independent protection.
+- **It does not prove the advice correct.** Agreement with a reference implementation shows that the
+  implementation meets its specification, not that the real world agrees.
+- **It does not vouch for an uncalibrated domain.** Thresholds in an uncalibrated pack are
+  placeholder assumptions, not the result of independent domain research.
+- **It does not promise a public package registry.** Build from this repository's sources.
+- **It does not dress a cross-build up as a measurement.** A cross-compilation leg proves that the
+  library builds for a target architecture; it is not a result from silicon.
+
+## Evidence and claim grades
+
+| You want to verify | File |
+|---|---|
+| the grade of every claim, and what would refute it | `.github/project/claim-basis.json` |
+| the documentation site (bilingual, task-oriented) | `docs/sphinx/` |
+| header-level API documentation (bilingual) | `docs/doxygen/` |
+| who checks the sentences above | `.github/project/*_gate.py`, manifest in `p3-gates.json` |
+
+The full version of these limits, including the evidence grade behind each claim, is in
+[claim-basis.json](.github/project/claim-basis.json) and the
+[compliance notes](docs/sphinx/source/compliance/index.rst).
+
+## Platform support
+
+This table states what CI **actually builds and runs**, not what the language permits:
+
+| Target | Builds the package | GTest suite | Coverage |
+|---|---|---|---|
+| Linux (`ubuntu-latest`) | ✓ | ✓ | ✓ |
+| macOS (`macos-latest`) | ✓ | ✓ | ✓ |
+| Windows (`windows-latest`) | ✓ | — | — |
+| `arm-linux-a53` (Cortex-A, aarch64 Linux) | ✓ | — | — |
+| `mcu-m4` (Cortex-M baremetal, `arm-none-eabi`) | ✓ | — | — |
+
+A green Windows build is a compile result, not a test result. Both cross-compilation legs verify
+that a library for the target architecture compiles and links; **no result comes from real
+silicon**. C++ modules are experimental and no leg compiles a module interface. Any other target
+builds through a generated Conan profile, but stays unsupported until a CI leg covers it.
+
+## Toolchain downstream contract
+
+The HeT DevTools extension also builds this repository in a *managed lane*: its own private
+virtualenv, its own `CONAN_HOME`, and a generated Conan profile instead of a probed one. The
+interfaces below are backward compatible — by default the behaviour is the byte-for-byte CI one.
+
+| Interface | Value | Meaning |
 |---|---|---|
-| `HET_CMAKE_MIN` | 版本号 | 覆盖 `cmake_minimum_required` 下限（CI 基线 3.28） |
-| `HET_CMAKE_BUILD_REQUIRE` | `none` 或版本号 | 跳过或替换 ConanCenter 的 `cmake/<cmake_version>` |
-| `metadata.graphviz_bin` | 目录 | 缺省时用 `PATH` 上的 `dot`；机器相关，通常不应提交 |
-| `conancenter` remote 名 | 保持标准名 | 下游私有 `CONAN_HOME` 可能指向企业镜像，不要假设其 URL |
-| `user.het:run_tests` | `True` / `False` | 单次收窄 `metadata.trigger_tests`，并让库不带插桩 |
+| `HET_CMAKE_MIN` | version string | overrides the `cmake_minimum_required` floor (CI baseline is 3.28) |
+| `HET_CMAKE_BUILD_REQUIRE` | `none` or a version | skips or replaces ConanCenter's `cmake/<cmake_version>` |
+| `metadata.graphviz_bin` | directory path | absent means `dot` from `PATH`; machine-specific, normally not committed |
+| `conancenter` remote name | keep the standard name | a downstream private `CONAN_HOME` may point it at a corporate mirror — never assume its URL |
+| `user.het:run_tests` | `True` / `False` | narrows `metadata.trigger_tests` for one invocation and builds the library without instrumentation |
 
-实现分别在 `CMakeLists.txt`、`conanfile.py`、`test_package/conanfile.py` 与 `docs/build.py`。
+The implementations live in `CMakeLists.txt`, `conanfile.py`, `test_package/conanfile.py` and
+`docs/build.py`.
 
-## 提交与版本
+## Commit and release
 
-提交遵循 Conventional Commits 的超集，emoji 写在括号里：`<type>(<emoji>): <description>`，
-例如 `feat(:fire:): cross-compile support`。版本号由 **semantic-release** 按前缀自动决定
-（`feat` → minor，`fix`/`perf` → patch，`!`/`BREAKING CHANGE` → major），并据此生成 `CHANGELOG.md`
-与改写 `metadata.json` 的 `version`。
+Commits follow a superset of Conventional Commits with the emoji inside the parentheses:
+`<type>(<emoji>): <description>`, for example `feat(:fire:): cross-compile support`. The emoji is
+what selects the CI pipelines, so a commit message is also a build request.
 
-## 许可
+Versions are decided by **semantic-release** from the prefix (`feat` → minor, `fix` / `perf` →
+patch, `!` or `BREAKING CHANGE` → major); the same run writes `CHANGELOG.md` and rewrites
+`metadata.json`'s `version`.
 
-[Apache-2.0](LICENSE)。
+## License
+
+[Apache-2.0](LICENSE).

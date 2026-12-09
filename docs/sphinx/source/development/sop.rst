@@ -90,10 +90,10 @@ scripts (``python_gate.py:7``). The installed hook is narrower still — formatt
 include guard, a scaffold check and the commit message — and no document gate is a hook.
 A contributor can follow the guide, see green, and never run a document gate.
 
-``README.md`` repeats the mismatch: it says three platforms build and run CI legs, while
-the matrix has three build legs (``ci-build-test.yml:29``) and two test legs
-(``full-test-automation.yml:39``), and the build leg switches the suite off
-(``ci-build-test.yml:77``). A green Windows build is a compile result.
+The matrix reads wider than the testing does: three build legs (``ci-build-test.yml:29``)
+and two test legs (``full-test-automation.yml:39``), and the build leg switches the GTest
+suite off (``ci-build-test.yml:77``). A green Windows build is a compile result, and a page
+that counts three tested platforms has counted one too many.
 
 The Docs job is the sharper case. It starts only when the controller sees the
 documentation emoji (``metadata-controller.yml:214``), and the orchestrator gates the

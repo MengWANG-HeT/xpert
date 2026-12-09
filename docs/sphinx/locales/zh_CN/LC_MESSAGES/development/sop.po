@@ -250,17 +250,17 @@ msgstr ""
 "个文件，不含任何门禁脚本（``python_gate.py:7``）。装好的 hook 更窄——格式化、include "
 "guard、一次脚手架检查以及提交信息——没有任何文档门禁是一个 hook。贡献者可以照着指南做，看到一片绿色，却从未跑过任何文档门禁。"
 
-#: ../../source/development/sop.rst:93 2727eb364ae04d6a90602dadaea9c04f
+#: ../../source/development/sop.rst:93 d8c7b8ebe8184fb88bf11f9aa00b2f7f
 msgid ""
-"``README.md`` repeats the mismatch: it says three platforms build and run"
-" CI legs, while the matrix has three build legs (``ci-build-"
-"test.yml:29``) and two test legs (``full-test-automation.yml:39``), and "
-"the build leg switches the suite off (``ci-build-test.yml:77``). A green "
-"Windows build is a compile result."
+"The matrix reads wider than the testing does: three build legs (``ci-"
+"build-test.yml:29``) and two test legs (``full-test-automation.yml:39``),"
+" and the build leg switches the GTest suite off (``ci-build-"
+"test.yml:77``). A green Windows build is a compile result, and a page "
+"that counts three tested platforms has counted one too many."
 msgstr ""
-"``README.md`` 重复了这个不一致：它说三个平台既构建又运行 CI 分支，而矩阵只有三个构建分支（``ci-build-"
-"test.yml:29``）与两个测试分支（``full-test-automation.yml:39``），并且构建分支把套件关掉（``ci-"
-"build-test.yml:77``）。一次绿色的 Windows 构建是编译结果。"
+"矩阵比测试覆盖得更宽：三个构建分支（``ci-build-test.yml:29``）与两个测试分支（"
+"``full-test-automation.yml:39``），而构建分支把 GTest 套件关掉（``ci-build-test.yml:"
+"77``）。一次绿色的 Windows 构建是编译结果；把三个平台都算作已测平台的页面，多算了一个。"
 
 #: ../../source/development/sop.rst:98 956591f812b44315a3deb69ab3f13607
 msgid ""

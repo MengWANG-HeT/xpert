@@ -69,8 +69,8 @@
       "path": "README.md",
       "why": "the front page said the rule packs implement the interface, which is false; it now names the engine",
       "must_contain": [
-        "`RuleEngine<RulePack>` 实现完整的 `ExpertSystem` 接口",
-        "两条接口是 split 的，不是同一个"
+        "`RuleEngine<RulePack>` implements the whole `ExpertSystem` interface",
+        "The two interfaces are split, not one."
       ]
     },
     {
