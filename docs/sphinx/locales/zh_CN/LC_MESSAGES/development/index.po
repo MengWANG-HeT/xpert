@@ -21,7 +21,7 @@ msgstr ""
 
 #: ../../source/development/index.rst:2 4c765ec9c42742ecad99c329b62b6305
 msgid "Development and provenance"
-msgstr ""
+msgstr "开发与来源"
 
 #: ../../source/development/index.rst:4 37fc05b80ad6490db95048931c878ecc
 msgid ""
@@ -29,7 +29,7 @@ msgid ""
 "else on this site: how is this repository built, checked and published, "
 "and what can you repeat yourself? It is organised by what you are trying "
 "to do, not by the order the work happens in."
-msgstr ""
+msgstr "本章回答读者在相信本站其他任何东西之前会问的一个问题：这个仓库如何构建、如何检查、如何发布，以及你自己能复现什么？它按你想做的事来组织，而不是按工作发生的顺序。"
 
 #: ../../source/development/index.rst:9 8ece1d79b06545829f0ccb0bec6a2466
 msgid ""
@@ -38,27 +38,27 @@ msgid ""
 "cannot inspect. That is the whole claim: not that the project is right, "
 "but that a reader with a clean clone can arrive at the same statements "
 "and can see what would go red if one of them stopped being true."
-msgstr ""
+msgstr "本站上的每一个数字都由一条命令产生，而每一条判断改动的规则都是这个仓库里的脚本，而不是你无法查看的服务。这就是全部主张：不是项目是对的，而是一个拿到干净克隆的读者能够走到同样的陈述，并且能够看到其中某一句不再成立时什么会变红。"
 
 #: ../../source/development/index.rst:16 ceecb2f042a9427fa5fff0997f132327
 msgid "Where to start"
-msgstr ""
+msgstr "从哪里开始"
 
 #: ../../source/development/index.rst:22 299bfce532d94de78f2fd3cfbc1789ad
 msgid "If you are…"
-msgstr ""
+msgstr "如果你正在……"
 
 #: ../../source/development/index.rst:23 a86cd2cdd8164dc8ba72a394ee377082
 msgid "Read"
-msgstr ""
+msgstr "读"
 
 #: ../../source/development/index.rst:24 3eeef23c62aa41958a55bf7a05981b10
 msgid "Because"
-msgstr ""
+msgstr "因为"
 
 #: ../../source/development/index.rst:25 03876eb412954f108bec9098d2919e2f
 msgid "Checking a number you just read"
-msgstr ""
+msgstr "核对一个刚读到的数字"
 
 #: ../../source/development/index.rst:26 ca8b03e9528046eca454924a4b568d6c
 msgid ":doc:`reproducing`"
@@ -69,11 +69,11 @@ msgid ""
 "one table maps each published figure, count and transcript to the command"
 " that regenerates or re-checks it, and says what has to be installed "
 "first"
-msgstr ""
+msgstr "一张表把每个已发布的图、计数和转录映射到重新生成或重新检查它的命令，并说明必须先装好什么"
 
 #: ../../source/development/index.rst:29 53931c718041468da9a2c073243bab8f
 msgid "Changing a page"
-msgstr ""
+msgstr "修改一个页面"
 
 #: ../../source/development/index.rst:30 0426e6ca18124ca0b0eaebca350479de
 msgid ":doc:`sop`"
@@ -83,32 +83,32 @@ msgstr ""
 msgid ""
 "the order matters: a page that moves before its catalog builds, and a "
 "citation that moves before its code does not"
-msgstr ""
+msgstr "顺序很重要：页面先于它的目录移动就构不出来，引用先于它的代码移动就对不上"
 
 #: ../../source/development/index.rst:33 8669c644a1234d0298caf6d65b649f70
 msgid "Wondering what a green run settles"
-msgstr ""
+msgstr "想知道一次绿色的运行能定下什么"
 
 #: ../../source/development/index.rst:34 4087b9a13ecb4289974156852dd1e59b
 msgid "this page, below"
-msgstr ""
+msgstr "本页，见下文"
 
 #: ../../source/development/index.rst:35 c54fa2a9f3384bb0969ff92ceb738c92
 msgid ""
 "a passing gate is a statement about what was checked, and the honest "
 "limits are listed rather than implied"
-msgstr ""
+msgstr "一次通过的门禁是关于检查过什么的一份陈述，而诚实的限制是被列出来的，而不是被暗示的"
 
 #: ../../source/development/index.rst:39 20457653147d4762a9b16843e75d534f
 msgid "What the pipeline is"
-msgstr ""
+msgstr "流水线是什么"
 
 #: ../../source/development/index.rst:41 2369ef8d9f744230acda1e6dc1b226f0
 msgid ""
 "A push reaches a reader through four stages, and each one exists because "
 "an earlier version of this site published something no stage had looked "
 "at."
-msgstr ""
+msgstr "一次推送经过四个阶段才到达读者，而每一个阶段的存在，都是因为本站的早先版本发表过没有任何阶段看过的东西。"
 
 #: ../../source/development/index.rst:48 46b80ce943554d459b06d811e478c82a
 msgid "#"
@@ -116,11 +116,11 @@ msgstr ""
 
 #: ../../source/development/index.rst:49 ba23f552a7c942ca9cb09144dd317b65
 msgid "Stage"
-msgstr ""
+msgstr "阶段"
 
 #: ../../source/development/index.rst:50 3f7d07d4aad1476ebfdcc3da8dcc53ff
 msgid "What it decides"
-msgstr ""
+msgstr "它决定什么"
 
 #: ../../source/development/index.rst:51 50eaeaf1eedd4d5daab0b715ea46a2d3
 msgid "1"
@@ -134,7 +134,7 @@ msgstr ""
 msgid ""
 "whether this repository still agrees with the template it was generated "
 "from, apart from the nine forks it declares with a reason each"
-msgstr ""
+msgstr "这个仓库是否仍然与它生成自的模板一致，除了它以各自的理由声明的那九处分叉"
 
 #: ../../source/development/index.rst:55 b80ea64f64a3431aa4c40ce928a59f00
 msgid "2"
@@ -142,14 +142,14 @@ msgstr ""
 
 #: ../../source/development/index.rst:56 8763822802094a04bf3a047737ca7436
 msgid "``ci.sh`` — 28 project gates"
-msgstr ""
+msgstr "``ci.sh`` —— 28 个项目门禁"
 
 #: ../../source/development/index.rst:57 c629b2f3be68428b8970dc5da8add15f
 msgid ""
 "whether every rule this project wrote for itself still holds: the claims,"
 " the citations, the translations, the compiled examples, the navigation, "
 "the dependency switches"
-msgstr ""
+msgstr "这个项目为自己写下的每一条规则是否仍然成立：主张、引用、译文、已编译的示例、导航、依赖开关"
 
 #: ../../source/development/index.rst:60 d2560bb4090c4700a046166aca8c6101
 msgid "3"
@@ -157,13 +157,13 @@ msgstr ""
 
 #: ../../source/development/index.rst:61 647a6926fa62406095e867652d221562
 msgid "the build jobs"
-msgstr ""
+msgstr "构建任务"
 
 #: ../../source/development/index.rst:62 568a2ad8027a400c84a356e830b9bcf5
 msgid ""
 "whether the package compiles on the three consumer faces and the target "
 "toolchains, and whether the documentation renders with no warning"
-msgstr ""
+msgstr "这个包是否在三个消费者面和目标工具链上编译通过，以及文档是否在没有任何警告的情况下渲染"
 
 #: ../../source/development/index.rst:64 98fc3ba7a7824ec08daf3a427e0094cc
 msgid "4"
@@ -171,13 +171,13 @@ msgstr ""
 
 #: ../../source/development/index.rst:65 d6a8ef2d518a4b998dc656e82c2ee06e
 msgid "the publish step"
-msgstr ""
+msgstr "发布步骤"
 
 #: ../../source/development/index.rst:66 72538d598621436eb6b35c1b18604dd1
 msgid ""
 "whether the rendered site is the one the gates judged, and whether the "
 "version and changelog follow from the commits"
-msgstr ""
+msgstr "渲染出的站点是否就是门禁所判断的那一个，以及版本和变更日志是否由提交推出"
 
 #: ../../source/development/index.rst:69 b5e70d2774db4ce4bc7a05a09055daa1
 msgid ""
@@ -186,26 +186,26 @@ msgid ""
 "documentation commit carries ``:book:`` — the marker is a declaration "
 "about what the change touches, not decoration. Stage 4 runs only on the "
 "branch that publishes."
-msgstr ""
+msgstr "阶段 1 和阶段 2 在每次推送时运行。阶段 3 在提交声明自己改动了可编译或可发布的东西时运行，这就是为什么一次文档提交带着 ``:book:``——这个标记是关于改动触及什么的一份声明，不是装饰。阶段 4 只在发布的那条分支上运行。"
 
 #: ../../source/development/index.rst:74 2a06e68979644528bd03ae177f4a6cca
 msgid ""
 "Each gate is a script under ``.github/project/`` and each one carries its"
 " own fixtures: a rule that cannot be made to fail on a small example is a"
 " rule that passes by refusing to look."
-msgstr ""
+msgstr "每个门禁都是 ``.github/project/`` 下的一个脚本，而且每一个都带自己的夹具：一条无法被诱使在一个小例子上失败的规则，就是一条靠拒绝去看而通过的规则。"
 
 #: ../../source/development/index.rst:78 0af0304f5b5945c6953745d5b28470df
 msgid "The parts of the tree that produce this site"
-msgstr ""
+msgstr "产出本站的目录树的各个部分"
 
 #: ../../source/development/index.rst:82 8f13c9d7467f440eb7bbae327267ed95
 msgid "Path"
-msgstr ""
+msgstr "路径"
 
 #: ../../source/development/index.rst:83 f344bde215e948e0b1aa5ee07fc7a239
 msgid "What it holds"
-msgstr ""
+msgstr "它装着什么"
 
 #: ../../source/development/index.rst:84 b62b523df26549e181ddcf70ba02b3a4
 msgid "``include/``, ``src/``"
@@ -215,7 +215,7 @@ msgstr ""
 msgid ""
 "the library: paired headers and sources, no third-party dependency beyond"
 " the ETL headers"
-msgstr ""
+msgstr "库本身：成对的头文件与源文件，除 ETL 头文件之外没有第三方依赖"
 
 #: ../../source/development/index.rst:87 904db3eac7f54a7da548a1a4ab952a75
 msgid "``test_package/``"
@@ -225,7 +225,7 @@ msgstr ""
 msgid ""
 "the Conan test package: unit, stress, pure-C and Python consumers, and "
 "the known-answer assets the documented numbers come from"
-msgstr ""
+msgstr "Conan 测试包：单元、压力、纯 C 和 Python 消费者，以及文档中的数字所依据的已知答案资产"
 
 #: ../../source/development/index.rst:90 f89ef80df86b4658b2247a10b6bf9ecc
 msgid "``.github/project/``"
@@ -233,7 +233,7 @@ msgstr ""
 
 #: ../../source/development/index.rst:91 4b557e9586f142afbdd75ca0c868e73d
 msgid "every gate, and the JSON that records an exception with its reason"
-msgstr ""
+msgstr "每个门禁，以及把例外连同其理由记录下来的 JSON"
 
 #: ../../source/development/index.rst:92 e63a87deefcb4cfd8175434bc4cfac1c
 msgid "``docs/sphinx/examples/``"
@@ -243,7 +243,7 @@ msgstr ""
 msgid ""
 "the programs a page shows, with the transcript and CSV each one must "
 "produce"
-msgstr ""
+msgstr "页面所展示的程序，以及每个程序必须产生的转录和 CSV"
 
 #: ../../source/development/index.rst:95 1b202adb4e8e484ba9e904b4c18c6bc2
 msgid "``docs/sphinx/source/``"
@@ -253,79 +253,79 @@ msgstr ""
 msgid ""
 "the pages, in English, and their translations under "
 "``docs/sphinx/locales/``"
-msgstr ""
+msgstr "页面（英文），以及 ``docs/sphinx/locales/`` 下它们的译文"
 
 #: ../../source/development/index.rst:99 86616e034bef4b3f8a9dc739fcacb82e
 msgid "What this chapter does not claim"
-msgstr ""
+msgstr "本章不主张什么"
 
 #: ../../source/development/index.rst:101 4e3d779568cc4bdf9248d3ad505f9151
 msgid ""
 "A green run is a statement about the checks that ran, and the ones that "
 "did not run are the interesting part."
-msgstr ""
+msgstr "一次绿色的运行是关于跑过的那些检查的一份陈述，而没跑的那些才是有意思的部分。"
 
 #: ../../source/development/index.rst:108 ac70b363fc2645f28b0e47308b86035d
 msgid "Item"
-msgstr ""
+msgstr "条目"
 
 #: ../../source/development/index.rst:109 68aea792544647328fea6060c50420a2
 msgid "Why a green run does not settle it"
-msgstr ""
+msgstr "为什么一次绿色的运行定不下它"
 
 #: ../../source/development/index.rst:110 01251353d61f4daa92152efb214807b5
 msgid "That the answers are correct"
-msgstr ""
+msgstr "答案是正确的"
 
 #: ../../source/development/index.rst:111 686a2d38bf7c41bd8b678565000a1cae
 msgid ""
 "the gates check that a claim matches its artifact, not that the artifact "
 "is right about the world; no domain pack is calibrated against measured "
 "data"
-msgstr ""
+msgstr "门禁检查的是一条主张与它的产物相符，而不是产物对世界是对的；没有任何域包对着实测数据标定过"
 
 #: ../../source/development/index.rst:114 57fd7f4bf824473383e8fe3b5ca10ff6
 msgid "That the target behaves like the host"
-msgstr ""
+msgstr "目标板的行为与主机一样"
 
 #: ../../source/development/index.rst:115 29677e4cc63e48e4b66e351d1c918e89
 msgid ""
 "a cross-compiled build proves the code compiles for the target; only a "
 "run on silicon moves a claim past level 3, and none does today"
-msgstr ""
+msgstr "交叉编译的构建证明代码能为目标编译；只有跑在硅片上才能把一条主张推过第 3 级，而今天没有一条做到"
 
 #: ../../source/development/index.rst:117 b5cd1d0a18f54742a5ff5bbcbfa859c9
 msgid "That the translations are faithful"
-msgstr ""
+msgstr "译文是忠实的"
 
 #: ../../source/development/index.rst:118 8da98d42d4444522a6f2ba0f9f3bd1ec
 msgid ""
 "a gate can require an entry to be translated and can refuse a sentence "
 "that drifted from its source; it cannot tell whether the Chinese says the"
 " same thing"
-msgstr ""
+msgstr "门禁可以要求一个条目被翻译，也可以拒绝一句偏离了源文的句子；它无法判断中文说的是不是同一件事"
 
 #: ../../source/development/index.rst:121 0e13fd71fe9141059424fe24e92f6b23
 msgid "That the rules are complete"
-msgstr ""
+msgstr "规则是完整的"
 
 #: ../../source/development/index.rst:122 a34de55de73545c599a3f06149842237
 msgid ""
 "each gate was written after a specific failure, and the failure it was "
 "written for is named in its own docstring; a rule written after one "
 "accident is blind to the next one"
-msgstr ""
+msgstr "每个门禁都是在一次具体的失败之后写的，而它为之而写的那次失败命名在它自己的 docstring 里；一条在一次事故之后写下的规则对下一次是盲的"
 
 #: ../../source/development/index.rst:125 778c6d47fd694c46b110cf08a66b58eb
 msgid "That a local run equals CI"
-msgstr ""
+msgstr "本地运行等于 CI"
 
 #: ../../source/development/index.rst:126 9eeb886d29ba43a787488d0f92158595
 msgid ""
 "the toolchains are pinned to exact versions *because* they differed; "
 "where the two still differ, the reason is recorded in the data rather "
 "than assumed away"
-msgstr ""
+msgstr "工具链被锁定到确切版本，正是因为它们曾经不同；在两者仍然不同的地方，理由被记录在数据里，而不是被假设掉"
 
 #: ../../source/development/index.rst:130 88612b0afeb7490c99c7d5252b6a3cd9
 msgid ""
@@ -334,5 +334,5 @@ msgid ""
 " cannot be regenerated from this repository alone (declared in "
 "``.github/project/figures-unpinned.json``), and no claim reaches level "
 "four."
-msgstr ""
+msgstr "其中两项有已知的未结事项而不是已结事项，它们被列在这里而不是被省略：四个 ``xpert_sim_*`` 图无法只靠这个仓库重新生成（声明在 ``.github/project/figures-unpinned.json``），而且没有任何主张达到第四级。"
 
