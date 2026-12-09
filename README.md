@@ -39,6 +39,7 @@ xpert 把「观测 → 建议 → 反馈更新」做成一个库：一个域声�
 | 搞清数据模型、两个引擎怎么分工 | [概念](docs/sphinx/source/framework/index.rst) |
 | 查某个入口点的签名与它怎么失败 | [契约参考](docs/sphinx/source/reference/index.rst) |
 | 看一个真实域的完整例子 | [域示例](docs/sphinx/source/examples/washing_machine.rst) |
+| 核对某个数字怎么复现、这个仓库怎么被检查 | [开发与溯源](docs/sphinx/source/development/index.rst) |
 
 ## 它不做什么
 
