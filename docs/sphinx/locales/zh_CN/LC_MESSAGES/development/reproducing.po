@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 10:21+0800\n"
+"POT-Creation-Date: 2026-12-10 11:02+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/development/reproducing.rst:2 ed9ab13f6ffa4c92b9bc85bb68605d3e
+#: ../../source/development/reproducing.rst:2 265a712310e74bfabb839a3197ebd405
 msgid "Reproducing the numbers on this site"
 msgstr "复现本站上的数字"
 
-#: ../../source/development/reproducing.rst:4 24475c985561458b8dd17c9fe1e5e163
+#: ../../source/development/reproducing.rst:4 01e0cdf3b4454e548c874ca1f4f3ca83
 msgid ""
 "This page answers one question: which command regenerates or re-checks "
 "each number this site prints, and what has to be installed first? It does"
@@ -33,11 +33,11 @@ msgstr ""
 "本页回答一个问题：本站打印的每一个数字，由哪条命令重新生成或重新校验，以及必须先装好什么？它不声明一条在某个操作系统、某个编译器或某个 Conan"
 " 缓存上通过的命令，在别处也会通过。"
 
-#: ../../source/development/reproducing.rst:9 9878c516198242ff956befee6c9b058a
+#: ../../source/development/reproducing.rst:9 972c96406a64490ea2a1cf0ad14b3862
 msgid "Before you run anything"
 msgstr "运行任何东西之前"
 
-#: ../../source/development/reproducing.rst:11 c4b5318e10f049dbb94c17206318cbbd
+#: ../../source/development/reproducing.rst:11 dc4c565d3e7f4f03a0f0ebab64e84c9a
 msgid ""
 "The gates are Python scripts with no dependency beyond the standard "
 "library and git. The package suite needs Conan 2, a C++17 compiler and "
@@ -52,15 +52,15 @@ msgstr ""
 "Docs 任务安装的那套钉死版本的 Sphinx 栈（``docs-build.yml:30``）。重绘一张图还需要与钉值记录一致的 "
 "matplotlib，别的都不需要。"
 
-#: ../../source/development/reproducing.rst:19 84a9864ab9ec404fbaa3dcc601e1b1f9
+#: ../../source/development/reproducing.rst:19 335bc3ce415b4dbdb5be61097094bb06
 msgid "One command that runs every project gate"
 msgstr "一条运行所有项目门禁的命令"
 
-#: ../../source/development/reproducing.rst:21 2f89e22780124e718189287ebbfa7bd2
+#: ../../source/development/reproducing.rst:21 c34920753bcf47d7be9704414183c7c1
 msgid "From the repository root:"
 msgstr "在仓库根目录下："
 
-#: ../../source/development/reproducing.rst:27 eb5c55cb55f2450b8342633b5890452b
+#: ../../source/development/reproducing.rst:27 939601fb3ae34b52902ee6fe167eb252
 msgid ""
 "The script discovers every ``*_gate.py`` rather than carrying a list, and"
 " the inventory refuses a gate that exists but is named by no covered "
@@ -74,24 +74,24 @@ msgstr ""
 "``--selftest`` ，因为一道从未被证明会失败的门禁，是谁都不该信的门禁（``p3_gate.py:19``）。CI 经由 "
 "project-gates 任务到达同一个文件（``ci-orchestrator.yml:230``）。"
 
-#: ../../source/development/reproducing.rst:33 c6b78b42218441569461e5b9e4c8dc33
+#: ../../source/development/reproducing.rst:33 9f98bcdd1199468b9f98b5c603b1decf
 msgid ""
 "The script does not run the emulator sweeps, and that is a rule, not an "
 "omission: a heavy check may only run in the caller declared for it "
 "(``ci_policy_gate.py:10``)."
 msgstr "脚本不跑仿真器扫描，那是一条规则而不是疏漏：重检查只能跑在为它声明的调用方里（``ci_policy_gate.py:32``）。"
 
-#: ../../source/development/reproducing.rst:37 7c862171fe0b40cb94891ef6279fc273
+#: ../../source/development/reproducing.rst:37 6c7283d5413649199daa225af2c9bba7
 msgid "The package and its suite"
 msgstr "包与它的测试套件"
 
-#: ../../source/development/reproducing.rst:39 60051117ca59481cae4edd57a5e8af8f
+#: ../../source/development/reproducing.rst:39 c508974159fb4effb07416512c1a5e72
 msgid ""
 "The Tests job builds and runs the suite with the build type the "
 "controller injects:"
 msgstr "Tests 任务用控制器注入的构建类型构建并运行测试套件："
 
-#: ../../source/development/reproducing.rst:45 1ab45871479543c6b556bda1474359be
+#: ../../source/development/reproducing.rst:45 fad1cb7e8eb440e8b920888067cd7518
 msgid ""
 "Reproduce the shape rather than the number. Tests run on two OS legs "
 "(``full-test-automation.yml:39``). The build job covers three OS legs "
@@ -109,113 +109,130 @@ msgstr ""
 "``test_package/test/export/coverage/`` 下（``full-test-"
 "automation.yml:127``）。"
 
-#: ../../source/development/reproducing.rst:54 59e3d0f7a3054515ba5f47caa7555486
+#: ../../source/development/reproducing.rst:54 c77ed88c2fa34c89a22f055438b1d7d3
 msgid "The document gates"
 msgstr "文档门禁"
 
-#: ../../source/development/reproducing.rst:60 d00dff513a5944d6b415d3b8a2904c06
+#: ../../source/development/reproducing.rst:60 9a55ecc9084d446da9bf33a6a68d4c7d
 msgid "Command"
 msgstr "命令"
 
-#: ../../source/development/reproducing.rst:61 acfd6d5379cc4531a978127bff50f98b
+#: ../../source/development/reproducing.rst:61 b0771e29bb9e42199f1d9dbb06590b14
 msgid "Number or property it re-checks"
 msgstr "它重新校验的数字或属性"
 
-#: ../../source/development/reproducing.rst:62 f2f0aede3eb349dab0926972294ebc2a
+#: ../../source/development/reproducing.rst:62 11b576a892334558b72d6c193dbcc0ff
 msgid "Owner"
 msgstr "归属"
 
-#: ../../source/development/reproducing.rst:63 e899ae8710e8406fa5dc8adaf60442d5
+#: ../../source/development/reproducing.rst:63 7cdd4ac3ba3d4824afd2f06dcb56c5db
 msgid "``python3 .github/project/claim_gate.py``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:64 16401684f3a84414b3b026020b437ba2
+#: ../../source/development/reproducing.rst:64 0856ff64b37042f1b85e550e0cd431e3
 msgid "the claim count and the level spread; no claim above level three today"
 msgstr "声明的数量与级别分布；今天没有一条声明高于三级"
 
-#: ../../source/development/reproducing.rst:65 3630a1bf39184113aa0686ee286fd0dd
+#: ../../source/development/reproducing.rst:65 1db6b5936ec141889cffdb8b3282b822
 msgid "``claim_gate.py:829``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:66 6e67b4e6114643789695946a3d1ef952
+#: ../../source/development/reproducing.rst:66 89a15dc0aaba4260b1fa7448d9422f84
 msgid "``python3 .github/project/domain_gate.py``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:67 1f7232cdfb8c45308357386451bb617f
+#: ../../source/development/reproducing.rst:67 1128ed80a7f2420b87832098f1410818
 msgid "registered packs, delivered domains, planned domains"
 msgstr "已注册包、已交付域、计划中的域"
 
-#: ../../source/development/reproducing.rst:68 43aa397013324ba3a23170ccb3709130
+#: ../../source/development/reproducing.rst:68 65c6201430e74cfba530492993ddd238
 msgid "``domain_gate.py:393``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:69 c851170ef0434ed390e49bd23a76f068
+#: ../../source/development/reproducing.rst:69 88d282fa75fd440aa6222b1e69b32ff7
 msgid "``python3 .github/project/kat_gate.py``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:70 41a4ec8909024000850376570b09b5cd
+#: ../../source/development/reproducing.rst:70 1c8d99787b31459dab08bda739a19e46
 msgid "every vector appears in the corpus, and the model hash matches its pin"
 msgstr "每条向量都出现在语料里，且模型哈希与它的钉值一致"
 
-#: ../../source/development/reproducing.rst:71 1122ad241ac649a5ab5132d41e3b89fe
+#: ../../source/development/reproducing.rst:71 31c0f77b0ef247e3a67960a5c03237c8
 msgid "``kat_gate.py:18``, ``kat_gate.py:28``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:72 fb3c12c8421e4058aa033743ffafb876
+#: ../../source/development/reproducing.rst:72 fb5b4cdc09014c109a020943ce1f8750
 msgid "``python3 .github/project/docsexamples_gate.py``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:73 723fb3ca420d4c4099bc4a63f690b9d6
+#: ../../source/development/reproducing.rst:73 db36156ce2f3406aa5113205e683e202
 msgid ""
 "both figure hashes, and every shown program compiles and matches its "
 "transcript"
 msgstr "两张图的哈希，以及每个展示出来的程序都能编译并与它的转录相符"
 
-#: ../../source/development/reproducing.rst:74 408d655d57874cf78df1ca4554d54785
+#: ../../source/development/reproducing.rst:74 209982e90c99451ab0c0572d551c6cf9
 msgid "``docsexamples_gate.py:43``, ``docsexamples_gate.py:51``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:75 f00c09d201e6443f81411390bd5c7a83
+#: ../../source/development/reproducing.rst:75 8b3cc8c7a7f4448e88a4a00f32595ff1
 msgid "``python3 .github/project/citation_gate.py``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:76 dc1a127db4ae4fd780833f8f46e4c79b
+#: ../../source/development/reproducing.rst:76 bc7c2830ba6447819b7b65564425bd16
 msgid "every ``path:line`` in the site resolves to a statement"
 msgstr "站内每一处 ``path:line`` 都解析到一条陈述"
 
-#: ../../source/development/reproducing.rst:77 65939ba2f0814c6a81dbce38c1a6c786
+#: ../../source/development/reproducing.rst:77 e2060a4edff54909854d0fefc6309055
 msgid "``citation_gate.py:252``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:78 2a18663c9b4d45838710bb1794dbd255
+#: ../../source/development/reproducing.rst:78 8ef1a7b10abc454bad37da3028d612a1
 msgid "``python3 .github/project/docsurface_gate.py``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:79 329e4fd330b84c738501d7607f446019
+#: ../../source/development/reproducing.rst:79 49f19e4dfed94e609c921d2617bc4cbb
 msgid "the compliance mirror, and how much of each catalog is translated"
 msgstr "合规镜像，以及每份目录被翻译了多少"
 
-#: ../../source/development/reproducing.rst:80 0dfa0a1355bb48f484d4d541f55f7a08
+#: ../../source/development/reproducing.rst:80 074b4ba1497c4f8aaa72b9370d5ba065
 msgid "``docsurface_gate.py:1911``, ``docsurface_gate.py:1920``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:81 83a7f6ec438c44e891fe8810fea09c98
+#: ../../source/development/reproducing.rst:81 013d54c8034543a58f3c6d45dc7b9981
+msgid "``python3 .github/project/version_gate.py``"
+msgstr ""
+
+#: ../../source/development/reproducing.rst:82 d55ca549903d4beb945ac476c29681ac
+msgid ""
+"the release number, on every surface that states it: ``doc_versions``, "
+"the string ``xpert_version_string`` returns, each ``@since`` stamp, the "
+"install command a reader is told to run, and the baseline tag"
+msgstr ""
+"发布号，以及所有声明它的地方：``doc_versions``、``xpert_version_string`` 返回的字符串、每一处 "
+"``@since`` 戳记、告诉读者去安装的那条命令，以及基线 tag"
+
+#: ../../source/development/reproducing.rst:85 3af927e24c6142f68b72e9e1c5b98004
+msgid "``version_gate.py:161``"
+msgstr ""
+
+#: ../../source/development/reproducing.rst:86 e56aae893a56413b919fec252fc14d10
 msgid "``python3 .github/misc/gates.py format``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:82 bcb81b622d1e46ec98eb1bd7684f8fd6
+#: ../../source/development/reproducing.rst:87 ca451cb17a624d2db6502920872aac94
 msgid "the formatted file count"
 msgstr "已格式化文件的数量"
 
-#: ../../source/development/reproducing.rst:83 c872d99dc29c4cc7a95157318060a68e
+#: ../../source/development/reproducing.rst:88 ebbd41d00ff9410f8fcb626fcfb3a2af
 msgid "``gates.py:173``"
 msgstr ""
 
-#: ../../source/development/reproducing.rst:86 bb961f8935d1496db5ec08ceb264c066
+#: ../../source/development/reproducing.rst:91 4356c58c232041c09f2939e8187f6273
 msgid "Figures and the frozen-vector pins"
 msgstr "图与冻结向量的钉值"
 
-#: ../../source/development/reproducing.rst:88 9e5ba6761de44a8d8fe2fe8190cce893
+#: ../../source/development/reproducing.rst:93 5d64dde76c1e4497ac762cfc8cbbc387
 msgid ""
 "Two different checks are easy to confuse. The figure pins live in "
 "``docs/sphinx/examples/figures.json`` and are recomputed by the examples "
@@ -231,7 +248,8 @@ msgstr ""
 "的哈希，没有编译器或绘图库时两者都不报告（``docsexamples_gate.py:43``）。画图的工具也接受 ``--check`` "
 "，但那个开关不是钉值检查：它只测试每个 PNG 是否存在，然后报告成功，所以它可以在一个字节早已与钉值不符的图上通过。请把门禁当作那个检查。"
 
-#: ../../source/development/reproducing.rst:96 a6084e1a3d184e0a96ef8d68c98e1e00
+#: ../../source/development/reproducing.rst:101
+#: 108915197e6440d2b8dfc887475c13bb
 msgid ""
 "To redraw, install matplotlib at the pinned version and run the tool "
 "without ``--check``; it rewrites the pins as it draws. Commit the CSV, "
@@ -241,8 +259,8 @@ msgstr ""
 "要重画，就装上与钉值一致的 matplotlib，并不带 ``--check`` 运行该工具；它边画边重写钉值。把 CSV、PNG "
 "与钉值一起提交，否则门禁会因为一个你早就知道的理由变红。"
 
-#: ../../source/development/reproducing.rst:100
-#: 5c9a593d50a1491f8c56086d52832fc2
+#: ../../source/development/reproducing.rst:105
+#: c6e1bc1cb01d4786b460abc8e5057afb
 msgid ""
 "The frozen-vector pins work the same way from the other side. The vectors"
 " are derived from the corpus, and the gate re-derives the containment "
@@ -251,13 +269,13 @@ msgid ""
 "length, not a byte count alone (``kat_gate.py:28``)."
 msgstr "冻结向量的钉值从另一头做同一件事。向量由语料导出，而门禁从两份入库文件重新推出包含关系，所以生成器不被信任（``kat_gate.py:18``）。贝叶斯模型的身份是一个哈希加一个长度，而不只是一个字节数（``kat_gate.py:28``）。"
 
-#: ../../source/development/reproducing.rst:106
-#: 4c8c42fd7b6c40889ecad83ce9c84856
+#: ../../source/development/reproducing.rst:111
+#: 4a63b8945bad44ab83def14c89065e78
 msgid "The documentation build"
 msgstr "文档构建"
 
-#: ../../source/development/reproducing.rst:112
-#: 93092ba8363f45f2b7f4818f484640b2
+#: ../../source/development/reproducing.rst:117
+#: 962e375eadd047978ad5a05237a6bdfb
 msgid ""
 "This runs ``make gettext`` and ``sphinx-intl update`` and then renders "
 "HTML (``docs/build.py:537``, ``docs/build.py:538``, "
@@ -271,21 +289,21 @@ msgstr ""
 " ``.mo`` ；做这件事的、已入库的辅助脚本是 ``.github/project/docs/po2mo.py`` "
 "（``po2mo.py:2``）。因此，一个目录已过期的翻译页面，在有人编译它之前仍然渲染旧句子。"
 
-#: ../../source/development/reproducing.rst:119
-#: 19ece912af0140c8b2ecbe1c6ec969d1
+#: ../../source/development/reproducing.rst:124
+#: d143a0208c2f4ab4b0170976e43eadbf
 msgid "What only a local machine can check"
 msgstr "只有本地机器才能做的检查"
 
-#: ../../source/development/reproducing.rst:121
-#: e20ca188369e49df85104aa7edc799ab
+#: ../../source/development/reproducing.rst:126
+#: cb807d978fbf45f59e8e257132e21f4e
 msgid ""
 "Two checks in the pipeline need something a hosted runner does not have, "
 "so a green cloud run says nothing about them and a red local one may be "
 "the machine rather than the tree."
 msgstr "流水线里有两项检查需要托管 runner 不具备的东西：云端一片绿并不说明它们，而本地红了，可能是这台机器的毛病，不是这棵树的问题。"
 
-#: ../../source/development/reproducing.rst:125
-#: 59ce3a123e7b45f1bb9c37a6391a61f8
+#: ../../source/development/reproducing.rst:130
+#: a081f7014316405093788b2bd1039e10
 msgid ""
 "**MegaLinter.** The SAST layer runs inside the pinned container image, so"
 " it needs a container engine. The native gates in the same workflow — "
@@ -296,8 +314,8 @@ msgstr ""
 "这一层跑在钉住版本的容器镜像里，所以需要一个容器引擎。同一工作流里的原生门禁——format、tidy、include "
 "guard、密钥扫描——不需要，而它们正是贡献者没有容器引擎也能跑的那些。"
 
-#: ../../source/development/reproducing.rst:129
-#: 015c1e0e1f8b4122b43867cabf6c7b7b
+#: ../../source/development/reproducing.rst:134
+#: 10ead11ac2044f709d7c56816c702274
 msgid ""
 "**The cross-compile check.** Two environment traps, both of which report "
 "as a wrong architecture rather than as a wrong machine. The check asks "
@@ -313,8 +331,8 @@ msgstr ""
 " ``readelf`` 按本机 locale "
 "输出（``cross_compile_check.py:206``），而解析代码要的是英文字段名，所以本地化的机器需要 ``LC_ALL=C``。"
 
-#: ../../source/development/reproducing.rst:136
-#: ed68f1e722684091813de397a2431984
+#: ../../source/development/reproducing.rst:141
+#: baab8dabc0cf428d8bc6a4e088f4c460
 msgid ""
 "The example programs used to be a third entry in this list, on the "
 "argument that the project-gates job should keep installing nothing. It "
@@ -333,13 +351,13 @@ msgstr ""
 "个程序的编译与比对，约两分钟，而这个任务本来就比最慢的那个先结束。两道门禁仍然按文件弃权并指出它找过哪里，所以没有 Conan "
 "的机器会报告自己没检查什么，而不是直接失败（``docsexamples_gate.py:51``、``doxexamples_gate.py:281``）；区别在于云端那次运行不再落在这种状态里。"
 
-#: ../../source/development/reproducing.rst:147
-#: 0869e1c404a84c469eca366184a10a2c
+#: ../../source/development/reproducing.rst:152
+#: 57e51cdcd8bf494b8fe30d3bce0e08dd
 msgid "One machine's full run, 2026-12-09"
 msgstr "一台机器的全量运行，2026-12-09"
 
-#: ../../source/development/reproducing.rst:149
-#: b1c80b584bad472faff6c49927f698e8
+#: ../../source/development/reproducing.rst:154
+#: 7e45bfdec65740a88d7140b56d61616b
 msgid ""
 "A snapshot, not a pin: one laptop, one Conan cache, one locale. It is "
 "here so that a later reader can see what a complete run produces rather "
@@ -349,89 +367,89 @@ msgstr ""
 "这是快照，不是钉值：一台笔记本、一份 Conan 缓存、一个 "
 "locale。它放在这里，是为了让后来的读者看到一次完整运行产出了什么，而不只是它应该产出什么；快照过期不是缺陷——上面的数字各有各的归属，而这张表什么都不拥有。"
 
-#: ../../source/development/reproducing.rst:158
-#: cfc5d10ff8c948baaa1b66f119a9b2a3
+#: ../../source/development/reproducing.rst:163
+#: 0ce0d901281f49228bab1adb12fdbdb5
 msgid "Step"
 msgstr "步骤"
 
-#: ../../source/development/reproducing.rst:159
-#: 2c3f5df53f744c98bb2e76d1e4ccab53
+#: ../../source/development/reproducing.rst:164
+#: ec7c2757f5b54c87968331e130b082ee
 msgid "What it showed"
 msgstr "它显示了什么"
 
-#: ../../source/development/reproducing.rst:160
-#: 35627697bf8b48d2894928b25d96c2c1
+#: ../../source/development/reproducing.rst:165
+#: 6144d4817b0749c4865f9f8dcec6cc76
 msgid "``bash .github/project/ci.sh``"
 msgstr "``bash .github/project/ci.sh``"
 
-#: ../../source/development/reproducing.rst:161
-#: a7e037b61e2b40a981e14936910c9da9
+#: ../../source/development/reproducing.rst:166
+#: 89a542aab2b34568be7c821a2ef03b47
 msgid "29 gates and 30 ``--selftest`` suites, nothing skipped"
 msgstr "29 个门禁与 30 个 ``--selftest`` 套件，没有一项被跳过"
 
-#: ../../source/development/reproducing.rst:162
-#: d59d570e0702486589168f4664cbf128
+#: ../../source/development/reproducing.rst:167
+#: 6fa69f3e41ce4c98b3868ad984feaec1
 msgid "the examples gate, with the cache populated"
 msgstr "填好缓存后的示例门禁"
 
-#: ../../source/development/reproducing.rst:163
-#: 9365836e52d84856a43130b681c12ec7
+#: ../../source/development/reproducing.rst:168
+#: 6989ac14120e4eeabd2480c8e5b5bbc9
 msgid "23 of 23 programs compiled, and stdout and CSV matched byte for byte"
 msgstr "23 个程序全部编译通过，stdout 与 CSV 逐字节一致"
 
-#: ../../source/development/reproducing.rst:164
-#: 9273c86904f7446b944130132a2a687a
+#: ../../source/development/reproducing.rst:169
+#: 3e0e8f1bb8a24ed687d8edf0085e798f
 msgid "``conan create`` with the suite"
 msgstr "``conan create`` 并跑套件"
 
-#: ../../source/development/reproducing.rst:165
-#: 406a3074ec6b4ede8dc20d615fcff4dd
+#: ../../source/development/reproducing.rst:170
+#: 888db8017b544a36b5dd43c3ca6cdbf7
 #, python-format
 msgid "234 cases passed, line coverage 93.6% of 3140 lines"
 msgstr "234 个用例通过，行覆盖为 3140 行中的 93.6%"
 
-#: ../../source/development/reproducing.rst:166
-#: e5d2721f7c724c36813355377849038a
+#: ../../source/development/reproducing.rst:171
+#: 87321ecfbe5e470c8d756499aefac93a
 msgid "``docs/build.py``"
 msgstr "``docs/build.py``"
 
-#: ../../source/development/reproducing.rst:167
-#: f7a206d2eb6840dfbd0c48bb6cbed1cd
+#: ../../source/development/reproducing.rst:172
+#: a73a25d361a847ec883aba76a7470e50
 msgid "both languages of the site and all four Doxygen trees, no ``ERROR:`` line"
 msgstr "站点两种语言与四棵 Doxygen 树，没有一行 ``ERROR:``"
 
-#: ../../source/development/reproducing.rst:168
-#: 80279b3e4ab74475bf82d55046f73aff
+#: ../../source/development/reproducing.rst:173
+#: 275aa4a8287f48e693e69332842a45ed
 msgid "format, tidy, the include guard"
 msgstr "format、tidy 与 include guard"
 
-#: ../../source/development/reproducing.rst:169
-#: f011fdfc554f4ad2a8eeda81f6213ac4
+#: ../../source/development/reproducing.rst:174
+#: 8d2574c06b664b03b4dc88bcfd4f84b8
 msgid "clean"
 msgstr "干净"
 
-#: ../../source/development/reproducing.rst:170
-#: c5d64fa10135469b95dff3d11b492fa2
+#: ../../source/development/reproducing.rst:175
+#: 332d571c5f8f459680b459e3f20a25f4
 msgid "both cross targets, each against its own cache"
 msgstr "两个交叉目标，各自使用自己的缓存"
 
-#: ../../source/development/reproducing.rst:171
-#: e38181cf53b64af5b7a2b351612fc75c
+#: ../../source/development/reproducing.rst:176
+#: a819eb56a8e9460a8590dbf38d040b84
 msgid "``ELF32`` ARM for the M-core leg, ``ELF64`` AArch64 for the A-core one"
 msgstr "M 核分支为 ``ELF32`` ARM，A 核分支为 ``ELF64`` AArch64"
 
-#: ../../source/development/reproducing.rst:174
-#: 0c4d74192048433a9b0874916b8a3049
+#: ../../source/development/reproducing.rst:179
+#: b9357e6495394de3ac3bbc2429527fd2
 msgid "Numbers with no re-check command"
 msgstr "没有重新校验命令的数字"
 
-#: ../../source/development/reproducing.rst:176
-#: 4761807cd6694382b5a3e0a959654d1e
+#: ../../source/development/reproducing.rst:181
+#: fd68b6f571484d0291293bbf97652e1b
 msgid "Three numbers on this site have an owner but no command of their own:"
 msgstr "本站有三个数字有归属，却没有自己的命令："
 
-#: ../../source/development/reproducing.rst:178
-#: c7f3016dc5b04157ab471c32592bf536
+#: ../../source/development/reproducing.rst:183
+#: 8ac7efefd31e414790ceb1f6a7b77b1a
 msgid ""
 "the host test count. It exists only in the transcript the Tests job "
 "uploads (``full-test-automation.yml:110``); counting assertions in the "
@@ -441,36 +459,36 @@ msgstr ""
 "宿主测试的数量。它只存在于 Tests 任务上传的转录里（``full-test-"
 "automation.yml:110``）；在源码里数断言不是同一个数字，一旦加入一个参数化用例就会漂移。"
 
-#: ../../source/development/reproducing.rst:181
-#: bef50f28e3b9487d9b3f61992e7031da
+#: ../../source/development/reproducing.rst:186
+#: 61fac784d4d74ca9b9c2804225ef47d8
 msgid ""
 "the page count of the site. No registry enumerates pages. The only page "
 "counts with an owner are the guide count (``docsexamples_gate.py:488``) "
 "and the domain count (``domain_gate.py:393``)."
 msgstr "本站的页面数量。没有任何注册表在枚举页面。唯一有归属的页面计数是指南数量（``docsexamples_gate.py:488``）与域数量（``domain_gate.py:393``）。"
 
-#: ../../source/development/reproducing.rst:184
-#: 492516e2f7b54b5f853a4218b2bc000c
+#: ../../source/development/reproducing.rst:189
+#: a73b41d8053f423d98987583708612eb
 msgid ""
 "the figure \"drift\" report the drawing tool advertises. It reports "
 "presence, not drift; the pin check is the gate "
 "(``docsexamples_gate.py:43``)."
 msgstr "画图工具所宣传的图「漂移」报告。它报告的是存在，不是漂移；钉值检查在门禁里（``docsexamples_gate.py:43``）。"
 
-#: ../../source/development/reproducing.rst:187
-#: fee507e37fd340c296b0000117bfb4ed
+#: ../../source/development/reproducing.rst:192
+#: ea1e775885f84390a633ad61cc259696
 msgid ""
 "Where a number has no command, this page names the file that owns it "
 "instead of inventing one."
 msgstr "当某个数字没有命令时，本页说清拥有它的文件，而不是编一条命令出来。"
 
-#: ../../source/development/reproducing.rst:191
-#: f56912eef95f4191be6855c131cdd295
+#: ../../source/development/reproducing.rst:196
+#: 54ee77e88b6c44299486d16a559002fb
 msgid "What this page does not claim"
 msgstr "本页不声明什么"
 
-#: ../../source/development/reproducing.rst:193
-#: 057b96fca0d8485ea07c2ea4ed9689be
+#: ../../source/development/reproducing.rst:198
+#: bcda932bd2a34d2591abd2ba2d9feb55
 msgid ""
 "This page does not claim that these commands reproduce CI byte for byte, "
 "that a passing gate is evidence for a claim the gate does not name, or "

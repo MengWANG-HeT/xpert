@@ -25,6 +25,12 @@ user-invocable: true
 3. Since the last tag there is at least one releasable commit (`feat`/`fix`/`perf`/`!`). 上次 tag 以来有可发布提交。
    **The emoji and the bump are two independent halves**: `(:package:):` only opens the gate. A push whose commits are all `chore`/`docs`/`ci` bumps nothing, so semantic-release logs *"There are no relevant changes, so no new version is released."* and exits clean — a silent no-op that looks like a green release. `(:package:):` may ride on an existing `feat`/`fix` commit instead of being a commit of its own. 发布 emoji 只是开门；没有 bump 型提交就静默什么都不发。
 4. `build_type` is at the project default (`Debug`) —— see Fool-proofing. 见下“防呆”。
+5. `python3 .github/project/version_gate.py` is green. It holds `metadata.json`, `doc_versions`,
+   the literal `src/version.c` returns, every `@since`, the install command a reader is told to
+   run, and the baseline tag to **one** number. The release automation rewrites `version` only,
+   so `doc_versions` and `src/version.c` are still yours to move — and the release commit
+   carries `[skip ci]`, so this gate reports that drift on the next push rather than in the
+   commit that caused it. 版本门禁必须绿；发版只回写 version，其余三处仍需手工同步。
 
 ## 3-Step Checklist（三步操作清单）
 
