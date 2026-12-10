@@ -30,44 +30,45 @@
 
 namespace xpert::rule {
 
-/** 决策输出字段上限。 */
+/**
+ * @brief [en] The most fields one decision may write.
+ * @brief [zh] 决策输出字段上限。
+ */
 inline constexpr std::size_t kMaxOutputFields = 64;
 
-/** 规则引擎状态 schema（确定性，无状态体）。 */
+/**
+ * @brief [en] The schema version of the rule engine's state, which is deterministic and has no body.
+ * @brief [zh] 规则引擎状态 schema（确定性，无状态体）。
+ */
 inline constexpr std::uint32_t kRuleStateSchemaVersion = 1;
 
 /**
- * @brief 确定性规则引擎：实现 ExpertSystem 接口（decide / adapt / export / import / manifest）。
+ * @brief [en] The deterministic rule engine, implementing the `ExpertSystem` interface: decide, adapt, export, import, manifest.
+ * @brief [zh] 确定性规则引擎：实现 ExpertSystem 接口（decide / adapt / export / import / manifest）。
  *
- * 要求 RulePack 提供：
- *   - `static Expected<Request> parse(const Observation&)`
- *   - `static Result evaluate(const Request&)`
- *   - `static Expected<std::size_t> write_decision(const Result&, etl::span<FieldValue>)`
- *   - `static PackManifest manifest()`
+ * @note [en] A `RulePack` has to supply `static Expected<Request> parse(const Observation&)`, `static Result evaluate(const Request&)`, `static Expected<std::size_t> write_decision(const Result&, etl::span<FieldValue>)`, and `static PackManifest manifest()`.
+ * @note [zh] 要求 RulePack 提供 `static Expected<Request> parse(const Observation&)`、`static Result evaluate(const Request&)`、`static Expected<std::size_t> write_decision(const Result&, etl::span<FieldValue>)`，以及 `static PackManifest manifest()`。
  *
- * ## 失败通道与域状态是两件事
+ * @par [en] The failure channel and the domain's own verdict are different things
+ * `decide` returns `Expected<Decision>`, and what fails is **transport**: an observation that does not parse, or output that does not fit. No decision was produced. What the domain itself concluded -- "split this load", "load it again" -- is a **domain state**; it stays inside `Result` and `write_decision` writes it into the output vocabulary. It is not an error code in `Expected`.
  *
- * `decide` 返回 `Expected<Decision>`：失败的是**传输**（观测解析不了、输出装不下），
- * 它没有产生任何决策。域自己的结论——「建议拆分」「需要重新装载」——是**域状态**，
- * 留在 `Result` 里由 `write_decision` 写进输出词表，不是 `Expected` 的错误码。
+ * @par [zh] 失败通道与域状态是两件事
+ * `decide` 返回 `Expected<Decision>`：失败的是**传输**（观测解析不了、输出装不下），它没有产生任何决策。域自己的结论——「建议拆分」「需要重新装载」——是**域状态**，留在 `Result` 里由 `write_decision` 写进输出词表，不是 `Expected` 的错误码。
  *
- * 这条边界必须守住：把 `RetryInput` 塞进 `Expected` 会让调用方失去"这次到底有没有决策"
- * 的判断能力，而那正是定容容器上要恢复的东西（`output-fields`）。
+ * @warning [en] That boundary has to hold: putting `RetryInput` inside `Expected` costs the caller the ability to tell whether a decision was made at all, which is exactly what a fixed-capacity container exists to keep (`output-fields`).
+ * @warning [zh] 这条边界必须守住：把 `RetryInput` 塞进 `Expected` 会让调用方失去「这次到底有没有决策」的判断能力，而那正是定容容器上要恢复的东西（`output-fields`）。
  *
- * ## 拒绝优先于截断
- *
- * `write_decision` 返回它**实际写入**的字段数；超过缓冲容量的部分不是"丢弃后照常返回"，
- * 而是失败。截断与拒绝在调用方看来都是"少了字段"，但只有拒绝能被察觉。
+ * @note [en] Refusal beats truncation: `write_decision` returns the number of fields it **actually wrote**, and anything past the buffer's capacity is a failure rather than a silent drop. Both look like "fewer fields" to the caller, but only a refusal can be noticed.
+ * @note [zh] 拒绝优先于截断：`write_decision` 返回它**实际写入**的字段数；超过缓冲容量的部分不是「丢弃后照常返回」，而是失败。截断与拒绝在调用方看来都是「少了字段」，但只有拒绝能被察觉。
  */
 template <typename RulePack> class RuleEngine {
   public:
     /**
-     * @brief 决策：解析 → 评估 → 写域级输出词表。
+     * @brief [en] Decide: parse, evaluate, then write the domain's output vocabulary.
+     * @brief [zh] 决策：解析 → 评估 → 写域级输出词表。
      *
-     * 三个失败点都返回错误码，都不伪装成"零字段的正常结果"：
-     *   - 观测解析失败 → 原样传回 `parse` 的错误码
-     *   - 域包写不下 → `XPERT_ERR_RANGE`（I-3：包自己先查容量，这里再核一次它上报的数量）
-     *   - 包上报的字段数超过缓冲 → `XPERT_ERR_RANGE`（I-1：拒绝优先于截断）
+     * @warning [en] All three failure points return an error code and none of them pretends to be a normal result with zero fields: an observation that does not parse returns `parse`'s own code unchanged; a pack that cannot write returns `XPERT_ERR_RANGE`, after checking the count it reports a second time; and a reported count larger than the buffer is also `XPERT_ERR_RANGE`, because refusal beats truncation.
+     * @warning [zh] 三个失败点都返回错误码，都不伪装成「零字段的正常结果」：观测解析失败原样传回 `parse` 的错误码；域包写不下返回 `XPERT_ERR_RANGE`，并在它上报的数量上再核一次；上报字段数超过缓冲同样是 `XPERT_ERR_RANGE`，因为拒绝优先于截断。
      */
     Expected<Decision> decide(const Observation& obs) {
         auto parsed = RulePack::parse(obs);
@@ -90,16 +91,20 @@ template <typename RulePack> class RuleEngine {
         return Decision{etl::span<const FieldValue>(buffer_.data(), n)};
     }
 
-    /** 确定性引擎：无学习，adapt 为 no-op。 */
+    /** @brief [en] The deterministic engine has nothing to learn, so adapt is a no-op. */
+    /** @brief [zh] 确定性引擎：无学习，adapt 为 no-op。 */
     void adapt(const Feedback& /*fb*/) const noexcept {}
 
-    /** 状态快照：确定性引擎无状态体。 */
+    /** @brief [en] The state snapshot: the deterministic engine has no state body. */
+    /** @brief [zh] 状态快照：确定性引擎无状态体。 */
     [[nodiscard]] StateBlob export_state() const noexcept { return StateBlob{kRuleStateSchemaVersion, {}}; }
 
-    /** 导入状态：确定性引擎无状态，本实现直接忽略 blob，也不校验版本。 */
+    /** @brief [en] Import state: the engine has none, so this ignores the blob and does not check its version. */
+    /** @brief [zh] 导入状态：确定性引擎无状态，本实现直接忽略 blob，也不校验版本。 */
     void import_state(const StateBlob& /*blob*/) const noexcept {}
 
-    /** 域包清单。 */
+    /** @brief [en] The domain pack's manifest. */
+    /** @brief [zh] 域包清单。 */
     static PackManifest manifest() { return RulePack::manifest(); }
 
   private:

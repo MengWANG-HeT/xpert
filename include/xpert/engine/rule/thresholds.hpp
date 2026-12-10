@@ -21,18 +21,26 @@
 
 namespace xpert::rule {
 
-/** 阈值角色：Safety（安全）/ Engineering（工程）/ Preference（偏好，唯一可学）。 */
+/**
+ * @brief [en] What a threshold is for: safety, engineering, or preference. Only a preference may be learned.
+ * @brief [zh] 阈值角色：Safety（安全）/ Engineering（工程）/ Preference（偏好，唯一可学）。
+ */
 enum class ThresholdRole : std::uint8_t { Safety, Engineering, Preference };
 
-/** 运行期学习通道门禁：非 Preference 一律拒绝（返回 XPERT_ERR_ROLE）。 */
+/**
+ * @brief [en] The runtime gate on the learning channel: anything that is not a preference is refused with `XPERT_ERR_ROLE`.
+ * @brief [zh] 运行期学习通道门禁：非 Preference 一律拒绝（返回 XPERT_ERR_ROLE）。
+ */
 inline xpert_err_t guard_learnable(ThresholdRole role) {
     return role == ThresholdRole::Preference ? XPERT_OK : XPERT_ERR_ROLE;
 }
 
 /**
- * @brief 冻结阈值（不可学习）：Safety / Engineering 用。
+ * @brief [en] A frozen threshold, which cannot be learned: what safety and engineering limits use.
+ * @brief [zh] 冻结阈值（不可学习）：Safety / Engineering 用。
  *
- * 退化值 == 冻结值（不变式 6）；不可实例化为可学习通道（编译期约束）。
+ * @note [en] Its degraded value is its frozen value, and it cannot be instantiated as the learnable channel -- the constraint is a `static_assert`, so a misuse does not compile.
+ * @note [zh] 退化值等于冻结值；它不可实例化为可学习通道——该约束是 `static_assert`，用错编译不过。
  */
 template <ThresholdRole Role, typename T> class FrozenThreshold {
   public:
@@ -49,16 +57,24 @@ template <ThresholdRole Role, typename T> class FrozenThreshold {
     T value_;
 };
 
-/** Safety 阈值（永不学习，D-09）。 */
+/**
+ * @brief [en] A safety threshold, which is never learned.
+ * @brief [zh] Safety 阈值（永不学习）。
+ */
 template <typename T> using SafetyThreshold = FrozenThreshold<ThresholdRole::Safety, T>;
 
-/** Engineering 阈值（永不学习）。 */
+/**
+ * @brief [en] An engineering threshold, which is never learned either.
+ * @brief [zh] Engineering 阈值（永不学习）。
+ */
 template <typename T> using EngineeringThreshold = FrozenThreshold<ThresholdRole::Engineering, T>;
 
 /**
- * @brief 可学习阈值（仅 Preference）：fallback + 当前值。
+ * @brief [en] A learnable threshold, available to preferences only, holding a fallback and a current value.
+ * @brief [zh] 可学习阈值（仅 Preference）：fallback + 当前值。
  *
- * 无反馈时 `expected() == fallback()`（不变式 6）。
+ * @note [en] With no feedback `expected()` equals `fallback()`, so a consumer that never receives any reads the value the pack declared.
+ * @note [zh] 无反馈时 `expected()` 等于 `fallback()`，于是从未收到反馈的调用方读到的就是包声明的那个值。
  */
 template <typename T> class ExternalThreshold {
   public:
@@ -68,10 +84,12 @@ template <typename T> class ExternalThreshold {
 
     [[nodiscard]] constexpr T expected() const noexcept { return current_; }
 
-    /** 更新当前值（Preference 通道）。 */
+    /** @brief [en] Move the current value: the preference channel. */
+    /** @brief [zh] 更新当前值（Preference 通道）。 */
     void update(T value) noexcept { current_ = value; }
 
-    /** 回滚到冻结值。 */
+    /** @brief [en] Roll back to the frozen value. */
+    /** @brief [zh] 回滚到冻结值。 */
     void reset() noexcept { current_ = fallback_; }
 
     static constexpr ThresholdRole role = ThresholdRole::Preference;

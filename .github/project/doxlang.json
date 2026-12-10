@@ -40,8 +40,6 @@
     "include/xpert/engine/bayes/infer.hpp": 28,
     "include/xpert/engine/bayes/model.hpp": 9,
     "include/xpert/engine/bayes/update.hpp": 5,
-    "include/xpert/engine/rule/rule.hpp": 8,
-    "include/xpert/engine/rule/thresholds.hpp": 8,
     "include/xpert/examples/dishwasher.hpp": 7,
     "include/xpert/examples/dryer.hpp": 9,
     "include/xpert/examples/ev_charging.hpp": 8,

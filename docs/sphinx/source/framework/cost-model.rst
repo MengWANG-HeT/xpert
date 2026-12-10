@@ -42,14 +42,14 @@ What the engine holds
 ---------------------
 
 The rule engine's whole state is one member: a fixed array of output slots
-(``rule.hpp:106``), sized by one constant (``rule.hpp:34``). A ``Decision`` is a
+(``rule.hpp:111``), sized by one constant (``rule.hpp:37``). A ``Decision`` is a
 view over it, not a copy (``decision.hpp:83``), and that is the design's real
 cost: the next ``decide`` overwrites what the previous one still points at
 (``rule.hpp:11``). Where the array lives is decided by where you declare the
 engine.
 
 Capacity is a contract: a pack that reports more fields than the buffer holds is
-refused (``rule.hpp:87``), and the containers that feed it refuse their own
+refused (``rule.hpp:88``), and the containers that feed it refuse their own
 overflow before writing (``observation.hpp:54``, ``vocabulary.hpp:81``,
 ``core/registry.hpp:60``).
 
@@ -112,7 +112,7 @@ Where a call spends memory
      - Measured by
    * - ``RuleEngine<RulePack>::decide``
      - nothing
-     - the engine's own slot array (``rule.hpp:106``)
+     - the engine's own slot array (``rule.hpp:111``)
      - ``nm -uC`` over the probe object (``heap_gate.py:11``)
    * - ``xpert_rule_decide`` (C entry)
      - a label string per call (``bridge.cpp:120``)

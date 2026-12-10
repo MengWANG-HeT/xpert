@@ -33,7 +33,7 @@ Names this library fixes
        ``manifest.hpp:66``, ``vocabulary.hpp:29``)
      - none -- ``.github/misc/.clang-tidy`` enables no identifier check
    * - functions and free calls
-     - lower_snake: ``guard_learnable`` (``thresholds.hpp:28``),
+     - lower_snake: ``guard_learnable`` (``thresholds.hpp:34``),
        ``apply_feedback`` (``update.hpp:132``)
      - none -- same reason
    * - constants
@@ -42,7 +42,7 @@ Names this library fixes
      - none -- same reason
    * - data members
      - lower_snake; a private member adds a trailing underscore: ``buffer_``
-       (``rule.hpp:106``)
+       (``rule.hpp:111``)
      - none -- same reason
    * - macros
      - ``XPERT_`` then upper snake: ``XPERT_ABI_VERSION``,
@@ -130,7 +130,7 @@ that have none: a condition this library cannot express is a finding, not a gap
 to smooth over.
 
 **The direction of "no answer".** Our rule path refuses rather than truncates
-(``rule.hpp:88``), and our C++ result distinguishes "no value" with a separate
+(``rule.hpp:89``), and our C++ result distinguishes "no value" with a separate
 flag (``types.hpp:281``) while our C surface encodes it in the value
 (``washing_api.h:54``). A reference that returns a default in either position
 will disagree with us on every missing input, and the disagreement is about the

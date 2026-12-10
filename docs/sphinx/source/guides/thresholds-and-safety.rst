@@ -44,15 +44,15 @@ number, and the type decides which operations exist.
    * - ``Safety``
      - a value whose violation is a hazard: a dry-weight ceiling, a scald limit
      - ``SafetyThreshold<T>``, an alias of ``FrozenThreshold<Safety, T>``
-       (``thresholds.hpp:53``); it has a value, a role and no update member
+       (``thresholds.hpp:64``); it has a value, a role and no update member
    * - ``Engineering``
      - a boundary the appliance must respect that is not itself a hazard:
        load tiers, cycle boundaries
      - ``EngineeringThreshold<T>``, the same type at another role
-       (``thresholds.hpp:56``)
+       (``thresholds.hpp:70``)
    * - ``Preference``
      - taste, or a default a user may overrule
-     - ``ExternalThreshold<T>`` (``thresholds.hpp:63``): fallback, current,
+     - ``ExternalThreshold<T>`` (``thresholds.hpp:79``): fallback, current,
        ``update``, ``reset``
    * - *any of them*
      - the role as a manifest string
@@ -71,14 +71,14 @@ run-time half is where the word "Safety" stops meaning anything.
      - Does it answer?
    * - the type
      - ``FrozenThreshold`` refuses ``Preference`` at instantiation
-       (``thresholds.hpp:39``)
+       (``thresholds.hpp:47``)
      - yes, at compile time: the illegal form will not build
    * - the missing member
      - the frozen types have no ``update``, so the call cannot be written
      - yes, at compile time: neither will that
    * - ``guard_learnable``
      - returns ``XPERT_ERR_ROLE`` for Safety and Engineering
-       (``thresholds.hpp:29``)
+       (``thresholds.hpp:35``)
      - only if you call it; nothing in the library does
    * - the manifest
      - the role string and the ``learnable`` flag per declaration
@@ -150,7 +150,7 @@ The numbers in the guard column are error codes: 0 for ``XPERT_OK``, 40 for
 enum's value.
 
 ``is_learnable`` is a constant each type declares about itself
-(``thresholds.hpp:46``, ``thresholds.hpp:78``), so the "update" column is not a
+(``thresholds.hpp:54``, ``thresholds.hpp:96``), so the "update" column is not a
 policy the engine consults but a probe for whether a member exists. That is why
 the column says "refused" while the borrowed-limit lines update a 9000-gram
 safety ceiling to 9500: the frozen type refuses, the learnable one refuses
@@ -173,13 +173,13 @@ How it goes wrong
      - Check
    * - a safety limit changes value at run time and nothing objects
      - ``ExternalThreshold::update`` assigns whatever it is given and never
-       consults ``role`` (``thresholds.hpp:72``); ``role`` is a constant the
-       type states about itself (``thresholds.hpp:77``)
+       consults ``role`` (``thresholds.hpp:89``); ``role`` is a constant the
+       type states about itself (``thresholds.hpp:95``)
      - keep the value in ``SafetyThreshold``. The program prints
        ``expected=9000``, then ``9500`` after one ``update``, from the type that
        was supposed to be the safe one
    * - ``guard_learnable`` returns 40 and the value still changed
-     - it is the only producer of ``XPERT_ERR_ROLE`` (``thresholds.hpp:29``)
+     - it is the only producer of ``XPERT_ERR_ROLE`` (``thresholds.hpp:35``)
        and no code in the library calls it (``thresholds.hpp:9``)
      - call it yourself before every update, as a check and not as a
        guarantee. The program prints 40 for both frozen roles
@@ -190,7 +190,7 @@ How it goes wrong
      - read ``manifest().thresholds`` yourself. The program's probe declares
        two wrong flags and prints ``failures=0``
    * - ``FrozenThreshold<ThresholdRole::Preference, T>`` will not compile
-     - the ``static_assert`` at ``thresholds.hpp:39``; this is the refusal
+     - the ``static_assert`` at ``thresholds.hpp:47``; this is the refusal
        working, not a defect
      - use ``ExternalThreshold`` for Preference. The program does not
        instantiate the illegal form, which is why the page says so instead of

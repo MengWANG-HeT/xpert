@@ -63,7 +63,7 @@ read or a single assignment.
 ``write_decision``. A failure in ``parse`` or ``write_decision`` comes back as an
 error; a domain conclusion such as "split this load" arrives in the decision's
 fields, not as an error, because the two channels answer different questions
-(``rule.hpp:72``).
+(``rule.hpp:73``).
 
 Data shapes
 -----------
@@ -90,7 +90,7 @@ Data shapes
      - ``Unsupported`` origin and ``Abstain`` certainty
    * - ``StateBlob``
      - a schema version and a byte span
-     - version 1 for this engine (``rule.hpp:37``)
+     - version 1 for this engine (``rule.hpp:43``)
      - version 0 and an empty span
    * - ``ThresholdRole``
      - one of ``Safety``, ``Engineering``, ``Preference``
@@ -106,7 +106,7 @@ Data shapes
      - the current value equals the fallback
 
 ``RuleEngine<RulePack>`` writes into a fixed buffer of 64 ``FieldValue`` slots
-(``rule.hpp:34``). The decision views that buffer, so it lives as long as the
+(``rule.hpp:37``). The decision views that buffer, so it lives as long as the
 engine and no longer.
 
 When it says no
@@ -120,10 +120,10 @@ When it says no
      - Condition
      - What to do
    * - ``XPERT_ERR_RANGE``
-     - the pack's ``write_decision`` reports more fields than the buffer holds (``rule.hpp:88``)
+     - the pack's ``write_decision`` reports more fields than the buffer holds (``rule.hpp:89``)
      - reduce the output vocabulary, or split the pack so one decision carries fewer fields
    * - ``XPERT_ERR_ROLE``
-     - ``guard_learnable`` is handed a role other than ``Preference`` (``thresholds.hpp:28``)
+     - ``guard_learnable`` is handed a role other than ``Preference`` (``thresholds.hpp:34``)
      - keep the value in a frozen threshold; only preference rows enter the learning channel
 
 A third failure reaches the caller without belonging to this group: whatever

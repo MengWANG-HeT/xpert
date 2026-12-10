@@ -58,10 +58,10 @@ The ledger
      - Pinned by
    * - **Rule evaluation**
      - ``Origin`` and ``Certainty`` on every ``FieldValue`` (``decision.hpp:75``);
-       a transport failure is a code (``rule.hpp:68``)
-     - a pack's own error is passed through unchanged (``rule.hpp:75``)
-     - "retry" and "split" are domain fields, not error codes (``rule.hpp:50``)
-     - a reported count past the buffer is refused, not capped (``rule.hpp:87``)
+       a transport failure is a code (``rule.hpp:70``)
+     - a pack's own error is passed through unchanged (``rule.hpp:76``)
+     - "retry" and "split" are domain fields, not error codes (``rule.hpp:53``)
+     - a reported count past the buffer is refused, not capped (``rule.hpp:88``)
      - ``Bounds.RuleEnginePassesThroughAPacksOwnRefusal``
    * - **Zero-allocation rule path**
      - todo -- the object file either holds an allocator symbol or it does not,
@@ -88,11 +88,11 @@ The ledger
      - one call increments each attribute exactly once (``update.hpp:13``)
      - ``BayesUpdate.JunkSelectionIsRejectedRatherThanSilentlyDropped``
    * - **Threshold roles**
-     - ``XPERT_ERR_ROLE`` (``thresholds.hpp:29``)
-     - ``Preference`` cannot instantiate the frozen template (``thresholds.hpp:39``)
+     - ``XPERT_ERR_ROLE`` (``thresholds.hpp:35``)
+     - ``Preference`` cannot instantiate the frozen template (``thresholds.hpp:47``)
      - todo -- the run-time guard has no caller (``thresholds.hpp:9``)
      - ``expected()`` equals ``fallback()`` until the first update
-       (``thresholds.hpp:65``)
+       (``thresholds.hpp:81``)
      - ``ThresholdRole.SafetyAndEngineeringRejectUpdate``
    * - **Fixed-capacity input**
      - ``XPERT_ERR_RANGE`` from the guard (``observation.hpp:54``)
@@ -134,7 +134,7 @@ The ledger
      - ``XPERT_ERR_STATE_CORRUPT`` for a malformed blob (``infer.hpp:127``)
      - todo -- the rule engine's import accepts any blob
      - the rule engine exports an empty range and compares no version
-       (``rule.hpp:97``)
+       (``rule.hpp:100``)
      - a state blob is a version and a byte view, and nothing else
        (``decision.hpp:96``)
      - ``AdaptiveRollback.BayesSerializeRoundTripPreservesAlpha``
@@ -171,7 +171,7 @@ one costs something specific:
   path that expects ``XPERT_ERR_ROLE`` at run time will not get one.
 - **A platform port can be missing and look present** (``clock.hpp:9``). A
   fallback that returns zero reads exactly like a clock that works.
-- **A rule-engine import reads nothing** (``rule.hpp:100``). ``void`` leaves no
+- **A rule-engine import reads nothing** (``rule.hpp:104``). ``void`` leaves no
   channel for a refusal even if the check were added.
 
 The E1–E4 view of these same capabilities is a separate artifact,

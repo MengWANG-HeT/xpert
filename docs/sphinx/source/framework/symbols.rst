@@ -171,7 +171,7 @@ nobody should attach one.
      - Where
    * - ``ThresholdRole``
      - who may change a value: Safety, Engineering, Preference
-     - ``thresholds.hpp:25``
+     - ``thresholds.hpp:28``
    * - ``role`` on a declaration
      - the same three words as free text, checked by nothing
      - ``manifest.hpp:36``, ``manifest.hpp:9``

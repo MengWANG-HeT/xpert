@@ -68,13 +68,13 @@ The limits
        reads a stale span afterwards
    * - **The rule path discards feedback.**
      - Handing it a feedback changes nothing and reports nothing.
-     - none -- ``adapt`` is an empty body (``rule.hpp:94``); nothing asserts that
+     - none -- ``adapt`` is an empty body (``rule.hpp:96``); nothing asserts that
        feedback arrived, and nothing asserts that it did not
    * - **Rule-engine state export carries nothing.**
      - You cannot checkpoint a rule engine, and importing a blob checks neither
        version nor length.
-     - none -- ``export_state`` returns an empty range (``rule.hpp:97``) and
-       ``import_state`` ignores its argument (``rule.hpp:100``); the ``void``
+     - none -- ``export_state`` returns an empty range (``rule.hpp:100``) and
+       ``import_state`` ignores its argument (``rule.hpp:104``); the ``void``
        return leaves no channel for a refusal
    * - **Three error codes are never produced.**
      - A branch on ``XPERT_ERR_STATE``, ``XPERT_ERR_MODEL_VERSION`` or
@@ -85,14 +85,14 @@ The limits
    * - **The run-time threshold guard is not wired in.**
      - The only refusal that runs is the compile-time one; a path expecting a
        run-time role violation will not get one from the library.
-     - none -- the guard is defined (``thresholds.hpp:29``) and has no caller in
+     - none -- the guard is defined (``thresholds.hpp:35``) and has no caller in
        the library (``thresholds.hpp:9``)
    * - **A failed feedback may already have changed the posterior.**
      - A call that returns an error can leave earlier attributes incremented. Do
        not retry blind.
      - none -- the missing rollback is documented (``update.hpp:11``); the one
        reset in the rule path restores a threshold object
-       (``thresholds.hpp:75``), not a posterior
+       (``thresholds.hpp:93``), not a posterior
    * - **A soft dimension is accepted without validation.**
      - An out-of-vocabulary value on a dimension declared as falling back is let
        through on purpose; the refusal, if any, happens later.

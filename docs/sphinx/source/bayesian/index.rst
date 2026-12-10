@@ -11,7 +11,7 @@ Why a second engine exists
 --------------------------
 
 A rule pack is a table somebody wrote down: the same observation follows the same
-branch, and the rule engine's adaptation step is an empty body (``rule.hpp:94``),
+branch, and the rule engine's adaptation step is an empty body (``rule.hpp:96``),
 so feedback changes nothing and reports nothing. That is right for a policy that
 can be stated; "glass and thin plastic never go above fifty degrees" is a
 sentence, and a table can hold it.
