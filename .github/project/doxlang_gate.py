@@ -101,15 +101,31 @@ def _untagged(blocks: list[list[str]]) -> int:
 
 
 def _plain_cjk(text: str) -> int:
-    """CJK on a line that is not a doc-comment continuation, so it is a `//` or `/* */` comment."""
+    """CJK on a line inside a `//` or `/* */` comment, which the filter cannot split at all.
+
+    A string literal is not counted. `"未推荐"` is the washing machine's answer vocabulary:
+    it reaches the English manual as data, translating it would break the parity reference,
+    and counting it here would invite exactly that. `docs/sphinx/examples/` was added to the
+    scan on 2026-12-10 and made the difference visible -- the count had been reporting it as
+    a comment.
+    """
     total = 0
+    in_block = False
     for line in text.splitlines():
+        opens = line.find("/*")
+        closes = line.find("*/")
+        starts_in_block = in_block
+        if opens != -1 and (closes == -1 or closes < opens):
+            in_block = True
+        if starts_in_block and closes != -1:
+            in_block = False
         if not CJK.search(line) or MARKER.search(line):
             continue
         stripped = line.lstrip()
         if stripped.startswith(("/**", "/*!", "*")):
             continue  # a doc block; L1/L2 own it
-        total += 1
+        if starts_in_block or "//" in line or opens != -1:
+            total += 1
     return total
 
 
@@ -188,7 +204,8 @@ def check(root: pathlib.Path) -> tuple[list[str], list[str]]:
         f"clean roots: {', '.join(clean_roots) or '(none)'}"
     )
     facts.append(
-        f"outside the clean roots, {plain_outside} CJK line(s) sit in plain comments -- counted, not gated "
+        f"outside the clean roots, {plain_outside} CJK line(s) sit in `//` and `/* */` comments "
+        f"-- counted, not gated "
         f"(they reach a reader only through Doxygen's source pages)"
     )
     return failures, facts

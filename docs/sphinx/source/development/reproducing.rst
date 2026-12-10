@@ -74,7 +74,7 @@ The document gates
      - ``docsexamples_gate.py:43``, ``docsexamples_gate.py:51``
    * - ``python3 .github/project/citation_gate.py``
      - every ``path:line`` in the site resolves to a statement
-     - ``citation_gate.py:252``
+     - ``citation_gate.py:331``, ``citation_gate.py:271``
    * - ``python3 .github/project/docsurface_gate.py``
      - the compliance mirror, and how much of each catalog is translated
      - ``docsurface_gate.py:1911``, ``docsurface_gate.py:1920``

@@ -19,7 +19,8 @@
     "roots": [
       "include",
       "src",
-      "docs/doxygen/dox"
+      "docs/doxygen/dox",
+      "docs/sphinx/examples"
     ],
     "suffixes": [
       "h",

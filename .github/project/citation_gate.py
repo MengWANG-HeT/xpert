@@ -32,9 +32,16 @@ Rules:
   C4  the cited file is tracked by git. A citation that resolves only because an untracked
       file happens to sit in somebody's working tree is the same shape as an untracked
       `literalinclude`, which X1 already refuses
+  C5  a shorthand ``:NNN`` borrows the file named by the last full citation before it in the
+      same paragraph, and that line obeys C1 and C2 as well. Pages write
+      `(``dryer.hpp:108``, which the branch assigns itself at ``:109``)`, and before this
+      rule nothing read the `:109` at all: a translation that moved the first number left
+      the second one pointing at a line nobody had looked at since. The shorthand must be
+      written with double backticks, so that `10:30` in prose is not a citation
 
 The count is printed whether or not it is zero, and so is the number of rows C3 could not
-check, because "0 of 0 checked" and "0 findings" must not look alike.
+check and the number of shorthands C5 validated, because "0 of 0 checked" and "0 findings"
+must not look alike.
 
 Exit: 0 clean, 1 findings, 2 cannot run.
 """
@@ -64,6 +71,10 @@ CITATION = re.compile(
 # *function* is decided later, against the cited file's own definitions — a row may name a
 # type or a constant, and demanding punctuation here would have guessed wrong.
 ROW_FIRST_CELL = re.compile(r"^\s+\*\s+-\s+``([A-Za-z_][A-Za-z0-9_]*)(?:\(\))?``\s*$")
+# A shorthand citation, ``:NNN``, which borrows its file from the last full citation before it in
+# the same paragraph. The double backticks are required on purpose: a looser `:(\d+)` would read
+# `10:30` in prose as a citation to line 30 of something.
+SHORTHAND = re.compile(r"``:(\d+)``")
 # A top-level definition: either `ret name(...)` or `extern "C" ret name(...)`.
 DEFINITION = re.compile(
     r"^(?:extern\s+\"C\"\s+)?[\w:<>,\s*&]+?\b([A-Za-z_][A-Za-z0-9_]*)\s*\("
@@ -191,8 +202,83 @@ def _row_function_above(lines: list[str], index: int, defined: set[str]) -> str 
     return None
 
 
-def _findings(root: pathlib.Path) -> tuple[list[str], int, int]:
-    """Return (findings, citations_checked, rows_without_a_function)."""
+def _pick(
+    files: dict[str, list[pathlib.Path]], name: str
+) -> tuple[pathlib.Path | None, str, list[pathlib.Path]]:
+    """The one file a citation name means, plus why not and the candidates when it is not one.
+
+    Shared by the full-citation pass and by C5, so a shorthand borrows exactly the file the
+    full citation before it would have resolved to, ambiguity included.
+    """
+    candidates = files.get(name.rpartition("/")[2], [])
+    if "/" in name:
+        # A qualified citation picks its file by suffix; a prefix that matches nothing is
+        # a name that is not in the tree, which is C1's finding rather than a fallback.
+        candidates = [p for p in candidates if p.as_posix().endswith("/" + name)]
+    if not candidates:
+        return None, "missing", []
+    if len(candidates) > 1:
+        return None, "ambiguous", candidates
+    return candidates[0], "", []
+
+
+def _shorthands(
+    root: pathlib.Path, files: dict[str, list[pathlib.Path]], rel: str, text: str
+) -> tuple[list[str], int]:
+    """C5: every ``:NNN`` borrows a file from the last full citation in its paragraph.
+
+    A paragraph is the run of non-blank lines the shorthand sits in, which is what a reader
+    sees as one block of prose: a table cell broken across three source lines is one
+    paragraph, and the shorthand on its third line belongs to the citation on its second.
+    """
+    findings: list[str] = []
+    count = 0
+    lines = text.splitlines(keepends=True)
+    starts = [0]
+    for line in lines:
+        starts.append(starts[-1] + len(line))
+    for m in SHORTHAND.finditer(text):
+        count += 1
+        number = int(m.group(1))
+        index = max(i for i, s in enumerate(starts) if s <= m.start())
+        index = min(index, len(lines) - 1)
+        first = index
+        while first > 0 and lines[first - 1].strip():
+            first -= 1
+        before = text[starts[first] : m.start()]
+        full = list(CITATION.finditer(before))
+        if not full:
+            findings.append(
+                f"{rel}: `:{number}` does not say which file it means; no full citation comes "
+                f"before it in its paragraph"
+            )
+            continue
+        name = full[-1].group(1)
+        path, why, _ = _pick(files, name)
+        if path is None:
+            findings.append(
+                f"{rel}: `:{number}` borrows `{name}` from the citation before it, and that "
+                f"name is {why}"
+            )
+            continue
+        body = path.read_text(encoding="utf-8", errors="replace").splitlines()
+        if not 0 < number <= len(body):
+            findings.append(
+                f"{rel}: `:{number}` borrows `{name}` from the citation before it, but that "
+                f"file has fewer lines"
+            )
+            continue
+        reason = _can_carry(body[number - 1])
+        if reason:
+            findings.append(
+                f"{rel}: `:{number}` (borrowing `{name}`) points at {reason}; the shorthand "
+                f"cannot be what the sentence is asking the reader to see"
+            )
+    return findings, count
+
+
+def _findings(root: pathlib.Path) -> tuple[list[str], int, int, int]:
+    """Return (findings, citations_checked, rows_without_a_function, shorthands_checked)."""
     files = _source_files(root)
     tracked: set[str] = set()
     try:
@@ -206,6 +292,7 @@ def _findings(root: pathlib.Path) -> tuple[list[str], int, int]:
     findings: list[str] = []
     checked = 0
     unnamed = 0
+    shorthands = 0
     for page in sorted((root / SOURCE).rglob("*.rst")):
         rel = page.relative_to(root).as_posix()
         text = page.read_text(encoding="utf-8")
@@ -213,29 +300,22 @@ def _findings(root: pathlib.Path) -> tuple[list[str], int, int]:
         for m in CITATION.finditer(text):
             name, number = m.group(1), int(m.group(2))
             checked += 1
-            candidates = files.get(name.rpartition("/")[2], [])
-            if "/" in name:
-                # A qualified citation picks its file by suffix; a prefix that matches nothing is
-                # a name that is not in the tree, which is C1's finding rather than a fallback.
-                candidates = [
-                    p for p in candidates if p.as_posix().endswith("/" + name)
-                ]
-            if not candidates:
+            path, why, shared = _pick(files, name)
+            if path is None and why == "missing":
                 findings.append(
                     f"{rel}: cites `{name}:{number}` but `{name}` is not in the tree"
                 )
                 continue
-            if len(candidates) > 1:
+            if path is None:
                 # Reported rather than guessed at, which is what the docstring always claimed: the
                 # first candidate used to win by glob order, so a page about `core/registry.hpp`
                 # was checked against `pack/registry.hpp` and passed on luck.
                 findings.append(
-                    f"{rel}: cites `{name}:{number}` and {len(candidates)} file(s) end with that name "
-                    f"({', '.join(p.relative_to(root).as_posix() for p in candidates)}); write the "
+                    f"{rel}: cites `{name}:{number}` and {len(shared)} file(s) end with that name "
+                    f"({', '.join(p.relative_to(root).as_posix() for p in shared)}); write the "
                     f"directory in front of the name so the citation says which one it means"
                 )
                 continue
-            path = candidates[0]
             span_lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
             if not 0 < number <= len(span_lines):
                 findings.append(
@@ -282,11 +362,16 @@ def _findings(root: pathlib.Path) -> tuple[list[str], int, int]:
                     f"{rel}: `{name}:{number}` sits in `{owner}`, but the row it appears in names "
                     f"`{wanted}`; a citation that slid into the neighbouring function still resolves"
                 )
-    return findings, checked, unnamed
+
+        # C5 runs per page, over the shorthands the citation pass above cannot see at all.
+        more, count = _shorthands(root, files, rel, text)
+        findings.extend(more)
+        shorthands += count
+    return findings, checked, unnamed, shorthands
 
 
 def check(root: pathlib.Path) -> int:
-    findings, checked, unnamed = _findings(root)
+    findings, checked, unnamed, shorthands = _findings(root)
     if findings:
         print(f"[citation] {len(findings)} finding(s) over {checked} citation(s)")
         for f in findings:
@@ -294,8 +379,12 @@ def check(root: pathlib.Path) -> int:
         return 1
     print(f"[citation] ok {checked} citation(s), all resolving to a statement")
     print(
+        f"[citation] {shorthands} shorthand(s) of the form ``:NNN`` borrowed a file from the "
+        f"citation before them and were checked by C5"
+    )
+    print(
         f"[citation] {unnamed} citation(s) name no function in their row, so C3 could not check "
-        f"them; they were checked by C1, C2 and C4 only"
+        f"them; they were checked by C1, C2, C4 and, where written as a shorthand, C5"
     )
     return 0
 
@@ -375,7 +464,7 @@ def _fixture(
 
 
 def _verdict(root: pathlib.Path, expect: str) -> tuple[bool, str]:
-    findings, _, _ = _findings(root)
+    findings, _, _, _ = _findings(root)
     if expect == "clean":
         return (not findings), "; ".join(findings)[:110]
     return (any(expect in f for f in findings)), "; ".join(findings)[:110]
@@ -527,6 +616,84 @@ def selftest() -> int:
         (
             "C1 a hyphenated filename still has to be a real file",
             lambda: _verdict(_fixture(page=_WORKFLOW_PAGE), "is not in the tree"),
+        )
+    )
+
+    # C5: the ``:NNN`` shorthand. `_PAGE` ends its cell with a full citation, so the base page
+    # gains a shorthand by rewriting that cell's tail. Nothing read these before 2026-12-10:
+    # a translation that moved `doc.cpp:5` left the shorthand beside it pointing at whatever
+    # line the new numbering put there.
+    cases.append(
+        (
+            "C5 a shorthand borrows the citation before it",
+            lambda: _verdict(
+                _fixture(
+                    page=_PAGE.replace(
+                        "(``doc.cpp:5``)", "(``doc.cpp:5``, and ``:1`` for the bound)"
+                    )
+                ),
+                "clean",
+            ),
+        )
+    )
+    cases.append(
+        (
+            "C5 a shorthand with no citation before it fails",
+            lambda: _verdict(
+                _fixture(page=_PAGE.replace("(``doc.cpp:5``)", "(``:5``)")),
+                "no full citation comes before it",
+            ),
+        )
+    )
+    cases.append(
+        (
+            "C5 a shorthand past the end of the borrowed file fails",
+            lambda: _verdict(
+                _fixture(
+                    page=_PAGE.replace("(``doc.cpp:5``)", "(``doc.cpp:5``, then ``:99``)")
+                ),
+                "that file has fewer lines",
+            ),
+        )
+    )
+    cases.append(
+        (
+            "C5 a shorthand on a line that cannot carry a claim fails",
+            lambda: _verdict(
+                _fixture(
+                    page=_PAGE.replace("(``doc.cpp:5``)", "(``doc.cpp:5``, then ``:2``)")
+                ),
+                "points at a blank line",
+            ),
+        )
+    )
+    # A paragraph is the run of non-blank lines, so a shorthand in the next one has no file to
+    # borrow: borrowing across the blank line would be guessing.
+    cases.append(
+        (
+            "C5 a shorthand does not borrow across a blank line",
+            lambda: _verdict(
+                _fixture(
+                    page=_PAGE.replace(
+                        "(``doc.cpp:5``)", "(``doc.cpp:5``)\n\nA second paragraph (``:1``)."
+                    )
+                ),
+                "no full citation comes before it",
+            ),
+        )
+    )
+    # The double backticks are load-bearing: without them a time in prose is a citation.
+    cases.append(
+        (
+            "C5 prose that looks like a line number is not a citation",
+            lambda: _verdict(
+                _fixture(
+                    page=_PAGE.replace(
+                        "(``doc.cpp:5``)", "(``doc.cpp:5``), at 10:30 by the clock"
+                    )
+                ),
+                "clean",
+            ),
         )
     )
 
