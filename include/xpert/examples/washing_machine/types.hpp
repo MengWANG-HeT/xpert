@@ -24,150 +24,192 @@
 namespace xpert::examples::washing_machine {
 
 /**
- * @brief 单次装载上限。
+ * @brief [en] The ceiling on one load.
+ * @brief [zh] 单次装载上限。
  *
- * 唯一来源是 C ABI 的 `XPERT_WASHING_MAX_ITEMS`：C 侧用它声明 `items[]` 与做入参范围检查，
- * C++ 侧必须用同一个值声明 `WashRequest::items[]`，否则「检查守宏、写入填字面量」会让
- * 一次看似良性的上限调整就能把越界写进冻结的 ABI。
+ * @warning [en] Its only source is `XPERT_WASHING_MAX_ITEMS` in the C ABI: the C side declares `items[]` with it and range-checks the input against it, so the C++ side must declare `WashRequest::items[]` with the same value. A literal here would let a limit change that looks harmless at the check write past the end of a frozen ABI.
+ * @warning [zh] 唯一来源是 C ABI 的 `XPERT_WASHING_MAX_ITEMS`：C 侧用它声明 `items[]` 与做入参范围检查，C++ 侧必须用同一个值声明 `WashRequest::items[]`，否则「检查守宏、写入填字面量」会让一次看似良性的上限调整就能把越界写进冻结的 ABI。
  */
 inline constexpr std::size_t kMaxLoadItems = XPERT_WASHING_MAX_ITEMS;
 
 // ---------------------------------------------------------------------------
-// 词表：位集 / 枚举（与 Python frozenset 一一对应）
+// The vocabulary: bitsets and enums, one to one with the Python frozensets
 // ---------------------------------------------------------------------------
 
-/** 18 种材质（位 0..17）。 */
+/**
+ * @brief [en] The eighteen materials, bits 0 to 17.
+ * @brief [zh] 十八种材质，位 0..17。
+ */
 enum MaterialBit : std::uint32_t {
-    kCotton = 1u << 0,             // 棉
-    kLinen = 1u << 1,              // 麻
-    kWool = 1u << 2,               // 羊毛
-    kCashmere = 1u << 3,           // 羊绒
-    kSilk = 1u << 4,               // 丝绸
-    kViscose = 1u << 5,            // 粘胶或人造丝
-    kModal = 1u << 6,              // 莫代尔
-    kLyocell = 1u << 7,            // 莱赛尔或天丝
-    kPolyester = 1u << 8,          // 聚酯纤维
-    kNylon = 1u << 9,              // 尼龙或聚酰胺
-    kAcrylic = 1u << 10,           // 腈纶
-    kStretch = 1u << 11,           // 弹力面料
-    kNaturalLeather = 1u << 12,    // 天然皮革
-    kArtificialLeather = 1u << 13, // 人工皮革
-    kNaturalFur = 1u << 14,        // 天然毛皮
-    kArtificialFur = 1u << 15,     // 人造毛皮
-    kOtherSpecial = 1u << 16,      // 其他特殊材料
-    kUnknownMaterial = 1u << 17    // 成分未知
+    kCotton = 1u << 0,             // cotton
+    kLinen = 1u << 1,              // linen
+    kWool = 1u << 2,               // wool
+    kCashmere = 1u << 3,           // cashmere
+    kSilk = 1u << 4,               // silk
+    kViscose = 1u << 5,            // viscose or rayon
+    kModal = 1u << 6,              // modal
+    kLyocell = 1u << 7,            // lyocell or Tencel
+    kPolyester = 1u << 8,          // polyester
+    kNylon = 1u << 9,              // nylon or polyamide
+    kAcrylic = 1u << 10,           // acrylic
+    kStretch = 1u << 11,           // stretch fabric
+    kNaturalLeather = 1u << 12,    // natural leather
+    kArtificialLeather = 1u << 13, // artificial leather
+    kNaturalFur = 1u << 14,        // natural fur
+    kArtificialFur = 1u << 15,     // artificial fur
+    kOtherSpecial = 1u << 16,      // another special material
+    kUnknownMaterial = 1u << 17    // the composition is unknown
 };
 
 using MaterialMask = std::uint32_t;
 
 inline constexpr MaterialMask kMaterialAll = (1u << 18) - 1;
 
-/** 12 种构造（位 0..11）。 */
+/**
+ * @brief [en] The twelve constructions, bits 0 to 11.
+ * @brief [zh] 十二种构造，位 0..11。
+ */
 enum ConstructionBit : std::uint16_t {
-    kOrdinary = 1u << 0,              // 普通无特殊外观
-    kKnit = 1u << 1,                  // 针织
-    kDenimConstruction = 1u << 2,     // 牛仔布
-    kTerry = 1u << 3,                 // 毛圈布或毛巾布
-    kFlannel = 1u << 4,               // 法兰绒
-    kLace = 1u << 5,                  // 蕾丝或易勾丝
-    kCorduroy = 1u << 6,              // 灯芯绒
-    kVelvet = 1u << 7,                // 天鹅绒
-    kDecorated = 1u << 8,             // 明显装饰
-    kCompressed = 1u << 9,            // 压缩或紧身结构
-    kOtherConstruction = 1u << 10,    // 其他特殊构造
-    kUncertainConstruction = 1u << 11 // 不确定
+    kOrdinary = 1u << 0,              // ordinary, nothing special about how it looks
+    kKnit = 1u << 1,                  // knit
+    kDenimConstruction = 1u << 2,     // denim
+    kTerry = 1u << 3,                 // terry or towelling
+    kFlannel = 1u << 4,               // flannel
+    kLace = 1u << 5,                  // lace, or anything that snags easily
+    kCorduroy = 1u << 6,              // corduroy
+    kVelvet = 1u << 7,                // velvet
+    kDecorated = 1u << 8,             // visibly decorated
+    kCompressed = 1u << 9,            // compressed or tightly fitted
+    kOtherConstruction = 1u << 10,    // another special construction
+    kUncertainConstruction = 1u << 11 // not certain
 };
 
 using ConstructionMask = std::uint32_t;
 
 inline constexpr ConstructionMask kConstructionAll = (1u << 12) - 1;
 
-/** 4 种特殊功能（位 0..3）。 */
+/**
+ * @brief [en] The four special finishes, bits 0 to 3.
+ * @brief [zh] 四种特殊功能，位 0..3。
+ */
 enum SpecialFinishBit : std::uint8_t {
-    kRainproof = 1u << 0,      // 防雨功能外套/冲锋衣
-    kEasyCare = 1u << 1,       // 免烫或易护理
-    kFlameRetardant = 1u << 2, // 阻燃
-    kOtherFinish = 1u << 3     // 其它
+    kRainproof = 1u << 0,      // a rain shell or a technical outer jacket
+    kEasyCare = 1u << 1,       // non-iron or easy care
+    kFlameRetardant = 1u << 2, // flame retardant
+    kOtherFinish = 1u << 3     // another finish
 };
 
 using SpecialFinishMask = std::uint32_t;
 
-/** 2 种污渍类别（位 0..1）。 */
+/**
+ * @brief [en] The two stain categories, bits 0 to 1.
+ * @brief [zh] 两种污渍类别，位 0..1。
+ */
 enum StainTypeBit : std::uint8_t {
-    kNoVisibleStain = 1u << 0,  // 无可见特殊污渍
-    kBioContamination = 1u << 1 // 呕吐物或排泄物污染
+    kNoVisibleStain = 1u << 0,  // no visible special stain
+    kBioContamination = 1u << 1 // vomit or excrement
 };
 
 using StainTypeMask = std::uint32_t;
 
 inline constexpr StainTypeMask kStainDefault = kNoVisibleStain;
 
-/** 4 种污渍程度。 */
+/**
+ * @brief [en] The four soil levels.
+ * @brief [zh] 四种污渍程度。
+ */
 enum class SoilLevel : std::uint8_t {
-    Light,  // 轻污
-    Medium, // 中污
-    Heavy,  // 重污
-    Unknown // 未知
+    Light,  // light soil
+    Medium, // medium soil
+    Heavy,  // heavy soil
+    Unknown // unknown
 };
 
-/** 三态：是 / 否 / 未知。 */
+/**
+ * @brief [en] Three states: yes, no, unknown.
+ * @brief [zh] 三态：是 / 否 / 未知。
+ */
 enum class TriState : std::uint8_t { Yes, No, Unknown };
 
-/** 颜色策略：分色洗 / 混色洗。 */
+/**
+ * @brief [en] The colour strategy: wash colours separately, or wash them together.
+ * @brief [zh] 颜色策略：分色洗 / 混色洗。
+ */
 enum class ColorStrategy : std::uint8_t {
-    Separate, // 分色洗
-    Mixed     // 混色洗
+    Separate, // wash the colours separately
+    Mixed     // wash them together
 };
 
-/** 颜色组：白 / 浅 / 深 / 鲜艳。 */
+/**
+ * @brief [en] The colour group: white, light, dark, vivid.
+ * @brief [zh] 颜色组：白 / 浅 / 深 / 鲜艳。
+ */
 enum class ColorGroup : std::uint8_t { White, Light, Dark, Vivid };
 
-/** 19 种衣物品类。 */
+/**
+ * @brief [en] The nineteen garment categories.
+ * @brief [zh] 十九种衣物品类。
+ */
 enum class GarmentCategory : std::uint8_t {
-    Top,         // 日常上衣
-    Pants,       // 裤装
-    Shirt,       // 衬衫
-    Knitwear,    // 针织衫
-    Underwear,   // 贴身衣物
-    Socks,       // 袜类
-    Pajamas,     // 睡衣
-    Children,    // 儿童衣物
-    Sportswear,  // 运动服
-    Coat,        // 外套
-    Denim,       // 牛仔衣物
-    WoolGarment, // 羊毛衣物
-    DownJacket,  // 羽绒服
-    Sheet,       // 床单枕套
-    DuvetCover,  // 被套
-    Quilt,       // 被子
-    Towel,       // 毛巾
-    LargeOther,  // 大件其他
-    OtherConfirm // 其他待确认
+    Top,         // an everyday top
+    Pants,       // trousers
+    Shirt,       // a shirt
+    Knitwear,    // knitwear
+    Underwear,   // next to the skin
+    Socks,       // socks
+    Pajamas,     // pyjamas
+    Children,    // childrenswear
+    Sportswear,  // sportswear
+    Coat,        // a coat
+    Denim,       // denim
+    WoolGarment, // a wool garment
+    DownJacket,  // a down jacket
+    Sheet,       // sheets and pillowcases
+    DuvetCover,  // a duvet cover
+    Quilt,       // a quilt
+    Towel,       // a towel
+    LargeOther,  // something else, and large
+    OtherConfirm // something else, to be confirmed
 };
 
-/** 7 种填充/厚重。 */
+/**
+ * @brief [en] The seven kinds of bulk and filling.
+ * @brief [zh] 七种填充与厚重程度。
+ */
 enum class BulkOrFill : std::uint8_t {
-    None,          // 无填充
-    Normal,        // 普通
-    Heavy,         // 厚重大件
-    DownFill,      // 羽绒填充
-    FeatherFill,   // 羽毛填充
-    PolyesterFill, // 聚酯纤维填充
-    OtherFill      // 其他填充
+    None,          // no filling
+    Normal,        // ordinary
+    Heavy,         // heavy and large
+    DownFill,      // filled with down
+    FeatherFill,   // filled with feathers
+    PolyesterFill, // filled with polyester
+    OtherFill      // another filling
 };
 
-/** 8 种程序。 */
+/**
+ * @brief [en] The eight programmes.
+ * @brief [zh] 八种程序。
+ */
 enum class ProgramId : std::uint8_t { None, Daily, Heavy, Wool, Denim, Gentle, ProtectLow, ProtectMedium, ProtectHigh };
 
-/** 4 种输出状态。 */
+/**
+ * @brief [en] The four answer states.
+ * @brief [zh] 四种输出状态。
+ *
+ * @note [en] The label each one answers is the domain's output vocabulary and stays Chinese: `可推荐`, `建议拆分`, `需要重新装载称重` and `需要重新输入`, in this order. `rule_pack.hpp` writes them with `Value::text` and the tests assert on them, so they are data rather than prose.
+ * @note [zh] 每一档应答的标签属于该域的输出词表，保持中文：依次为 `可推荐`、`建议拆分`、`需要重新装载称重`、`需要重新输入`。它们由 `rule_pack.hpp` 用 `Value::text` 写出，测试按字面量断言，因此是数据而不是散文。
+ */
 enum class Status : std::uint8_t {
-    Recommendable, // 可推荐
-    SuggestSplit,  // 建议拆分
-    ReloadReweigh, // 需要重新装载称重
-    RetryInput     // 需要重新输入
+    Recommendable, // answers the first label above
+    SuggestSplit,  // answers the second
+    ReloadReweigh, // answers the third
+    RetryInput     // answers the fourth
 };
 
-/** 拆分原因位（顺序固定：轻/重污 → 掉绒/吸绒 → 可见污染 → 温度不兼容）。 */
+/**
+ * @brief [en] The split-reason bits. The order is fixed: soil conflict, then lint conflict, then visible contamination, then temperature conflict.
+ * @brief [zh] 拆分原因位。顺序固定：轻/重污 → 掉绒/吸绒 → 可见污染 → 温度不兼容。
+ */
 enum SplitReasonBit : std::uint8_t {
     kSoilConflict = 1u << 0,
     kLintConflict = 1u << 1,
@@ -178,7 +220,7 @@ enum SplitReasonBit : std::uint8_t {
 using SplitReasonMask = std::uint8_t;
 
 // ---------------------------------------------------------------------------
-// 派生 frozenset（位集常量）
+// Derived frozensets, as bitset constants
 // ---------------------------------------------------------------------------
 
 inline constexpr MaterialMask kOrdinaryMaterials = kCotton | kLinen | kPolyester | kNylon | kAcrylic;
@@ -205,10 +247,13 @@ inline constexpr bool is_special_category(GarmentCategory c) {
 inline constexpr bool is_visible_contamination(StainTypeMask stains) { return (stains & kBioContamination) != 0; }
 
 // ---------------------------------------------------------------------------
-// 五阶段 / 程序目录
+// The five stages and the programme catalogue
 // ---------------------------------------------------------------------------
 
-/** 程序五阶段时长（total_min == wash_duration_min）。 */
+/**
+ * @brief [en] The five stage durations of a programme, whose sum is `total_min`, which equals the programme's `wash_duration_min`.
+ * @brief [zh] 程序五阶段的时长；各项之和即 total_min，等于该程序的 wash_duration_min。
+ */
 struct ProgramStages {
     bool has_steam_soak = false;
     std::int16_t steam_soak_min = 0;
@@ -223,11 +268,14 @@ struct ProgramStages {
     }
 };
 
-/** 程序目录项（8 程序冻结）。 */
+/**
+ * @brief [en] One entry in the programme catalogue, which holds eight programmes and is frozen.
+ * @brief [zh] 程序目录项；目录共八项，已冻结。
+ */
 struct Program {
-    Name name{}; // 中文名
+    Name name{}; // the Chinese name
     std::int16_t temperature_c = 0;
-    bool ambient_water = false; // true = 常温/冷水（牛仔）
+    bool ambient_water = false; // true means ambient or cold water, which is the denim case
     std::int16_t spin_rpm = 0;
     std::int16_t wash_duration_min = 0;
     std::int16_t rinse_count = 0;
@@ -235,14 +283,17 @@ struct Program {
 };
 
 // ---------------------------------------------------------------------------
-// 结构体
+// The structs
 // ---------------------------------------------------------------------------
 
-/** 一件衣物。 */
+/**
+ * @brief [en] One garment.
+ * @brief [zh] 一件衣物。
+ */
 struct Garment {
     MaterialMask materials = 0;
     GarmentCategory category = GarmentCategory::OtherConfirm;
-    float dry_weight_g = 0.0f; // NaN = 缺失（None）
+    float dry_weight_g = 0.0f; // NaN means missing, the reference's None
     SoilLevel soil_level = SoilLevel::Unknown;
     TriState lint_giver = TriState::Unknown;
     TriState lint_taker = TriState::Unknown;
@@ -252,7 +303,10 @@ struct Garment {
     StainTypeMask stain_type = kStainDefault;
 };
 
-/** 一次装载请求。 */
+/**
+ * @brief [en] One load request.
+ * @brief [zh] 一次装载请求。
+ */
 struct WashRequest {
     std::uint8_t item_count = 0;
     Garment items[kMaxLoadItems]{};
@@ -261,21 +315,30 @@ struct WashRequest {
     ColorGroup color_group = ColorGroup::White;
 };
 
-/** 派生衣物（每件护理字段）。 */
+/**
+ * @brief [en] The derived per-garment care fields.
+ * @brief [zh] 派生的每件衣物护理字段。
+ *
+ * @note [en] Three of them read a value the Python parity reference spells in Chinese: `water_wash_risk` is `未发现已知风险` when nothing was found, `无法判定` when the answer cannot be determined, and `care_mechanical_action` is `轻柔` for a gentle action. Those strings are that reference's vocabulary, so they are recorded here rather than translated.
+ * @note [zh] 其中三个字段读的是 Python parity 参考实现里的中文取值：`water_wash_risk` 在未发现风险时为 `未发现已知风险`，无法判定时为 `无法判定`；`care_mechanical_action` 在轻柔处理时为 `轻柔`。那些字符串是参考实现的词表，因此在此记录而不翻译。
+ */
 struct DerivedGarment {
-    bool risk_detected = false; // water_wash_risk != 未发现已知风险
-    bool indeterminate = false; // water_wash_risk == 无法判定
+    bool risk_detected = false; // water_wash_risk reports something; the clean value is above
+    bool indeterminate = false; // water_wash_risk reached the undecidable value above
     bool has_max_c = false;
     std::int16_t care_wash_max_c = 0;
-    bool gentle_action = true; // care_mechanical_action == 轻柔
+    bool gentle_action = true; // care_mechanical_action is the gentle value above
     bool visible_contamination = false;
 };
 
-/** 决策结果（域级输出偏赋值）。 */
+/**
+ * @brief [en] The decision, which is the domain's output and may leave a field unassigned.
+ * @brief [zh] 决策结果，即域级输出，允许某些字段偏赋值。
+ */
 struct WashResult {
     Status status = Status::RetryInput;
     ProgramId program = ProgramId::None;
-    Name program_name{}; // 中文名
+    Name program_name{}; // the Chinese name
     std::int16_t temperature_c = 0;
     bool ambient_water = false;
     bool has_temperature = false;

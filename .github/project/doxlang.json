@@ -39,8 +39,6 @@
     "include/xpert/core/observation.hpp": 5,
     "include/xpert/core/registry.hpp": 7,
     "include/xpert/engine/bayes/update.hpp": 5,
-    "include/xpert/examples/washing_machine/types.hpp": 20,
-    "include/xpert/examples/washing_machine/washing_api.h": 4,
     "include/xpert/pack/conformance.hpp": 6,
     "include/xpert/pack/domain_list.hpp": 4,
     "include/xpert/pack/uniform_model.hpp": 7,

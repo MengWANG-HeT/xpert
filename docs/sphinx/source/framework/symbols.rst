@@ -20,10 +20,10 @@ declare one at all; their schema is a different shape.
 That leaves two places a unit can live, and both are weaker than a field:
 
 * inside the identifier, when the author put it there — ``dry_weight_g``
-  (``types.hpp:245``), ``spin_rpm`` (``types.hpp:231``),
-  ``wash_duration_min`` (``types.hpp:232``);
+  (``types.hpp:296``), ``spin_rpm`` (``types.hpp:279``),
+  ``wash_duration_min`` (``types.hpp:280``);
 * in a trailing comment, when the author did not — ``ambient_water`` means
-  "cold or ambient water", scoped to denim (``types.hpp:230``), which is a
+  "cold or ambient water", scoped to denim (``types.hpp:278``), which is a
   temperature class and a fabric hint rather than a unit: the boolean name can
   say none of it.
 
@@ -49,7 +49,7 @@ The symbol table
      - mass of one garment
      - gram
      - one item; the pack sums the load
-     - ``types.hpp:245``
+     - ``types.hpp:296``
    * - ``kDryWeightLimitG``
      - ceiling on that sum
      - gram
@@ -64,37 +64,37 @@ The symbol table
      - the setpoint a program runs at
      - °C
      - the program
-     - ``types.hpp:229``
+     - ``types.hpp:277``
    * - ``care_wash_max_c``
      - the maximum wash temperature the garment tolerates
      - °C
      - the garment
-     - ``types.hpp:269``
+     - ``types.hpp:329``
    * - ``ambient_water``
      - "do not heat", as a boolean
      - none
      - the program
-     - ``types.hpp:230``
+     - ``types.hpp:278``
    * - ``spin_rpm``
      - drum speed
      - rpm
      - the program
-     - ``types.hpp:231``
+     - ``types.hpp:279``
    * - ``wash_duration_min``, stage ``_min``
      - elapsed time, per stage and per program
      - minute
      - program and stage
-     - ``types.hpp:232``, ``types.hpp:214``
+     - ``types.hpp:280``, ``types.hpp:259``
    * - ``rinse_count``
      - how many rinses the answer asks for
      - count
      - the recommendation
-     - ``types.hpp:286``
+     - ``types.hpp:349``
    * - ``temperature_c`` (C ABI)
      - the same setpoint through the C surface, widened to 32 bits
      - °C
      - the C result
-     - ``washing_api.h:54``
+     - ``washing_api.h:65``
    * - ``kTemp20`` … ``kMin97``
      - the same quantities with the unit dropped from the name
      - none in the name
@@ -104,7 +104,7 @@ The symbol table
      - how many garments a request carries
      - count
      - the load
-     - ``types.hpp:257``, ``types.hpp:33``
+     - ``types.hpp:311``, ``types.hpp:33``
    * - ``kMaxObservationFields``
      - how many fields one observation holds
      - count
@@ -129,7 +129,7 @@ The symbol table
      - "nothing recommended" / "ambient water"
      - none; packed into the value
      - the C ABI result
-     - ``washing_api.h:54``
+     - ``washing_api.h:65``
 
 Three frames that change the meaning
 ------------------------------------
@@ -140,19 +140,19 @@ load ceiling (``rule_pack.hpp:695``). The two are both grams and both named
 ``_g``; using one where the other belongs is off by the number of garments.
 
 **Setpoint, label ceiling, and "no heating".** A program runs at a temperature
-(``types.hpp:229``), a garment carries a maximum it will tolerate
-(``types.hpp:269``), and ambient water is a boolean that says the question does
-not apply (``types.hpp:230``). Three declarations, one physical quantity, three
+(``types.hpp:277``), a garment carries a maximum it will tolerate
+(``types.hpp:329``), and ambient water is a boolean that says the question does
+not apply (``types.hpp:278``). Three declarations, one physical quantity, three
 different frames.
 
 **Sentinel and flag.** The C++ result says "there is no temperature" with a
-separate field, ``has_temperature`` (``types.hpp:281``). The C ABI says it in the
+separate field, ``has_temperature`` (``types.hpp:344``). The C ABI says it in the
 value: ``-2`` when nothing was recommended and ``-1`` when the answer is ambient
-water (``washing_api.h:54``), which the header notes means a single test for
+water (``washing_api.h:65``), which the header notes means a single test for
 "less than zero" cannot tell the two apart (``washing_api.h:11``). Same
 quantity, two encodings, and a caller moving between the surfaces has to know
 which one it is reading. The width moves with it: the C++ member is a 16-bit
-integer (``types.hpp:229``) and the C field is 32 bits (``washing_api.h:54``), so
+integer (``types.hpp:277``) and the C field is 32 bits (``washing_api.h:65``), so
 a value copied across needs the range checked at the narrow end, not the wide
 one.
 

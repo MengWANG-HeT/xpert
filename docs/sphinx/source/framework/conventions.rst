@@ -131,8 +131,8 @@ to smooth over.
 
 **The direction of "no answer".** Our rule path refuses rather than truncates
 (``rule.hpp:89``), and our C++ result distinguishes "no value" with a separate
-flag (``types.hpp:281``) while our C surface encodes it in the value
-(``washing_api.h:54``). A reference that returns a default in either position
+flag (``types.hpp:344``) while our C surface encodes it in the value
+(``washing_api.h:65``). A reference that returns a default in either position
 will disagree with us on every missing input, and the disagreement is about the
 encoding, not the decision.
 

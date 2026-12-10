@@ -45,7 +45,7 @@ Entry points
    * - ``xpert_washing_evaluate``
      - a request struct and a result struct
      - a status code
-     - ``XPERT_ERR_NULL`` for a missing argument, ``XPERT_ERR_RANGE`` for more items than the array holds (``washing_api.h:64``)
+     - ``XPERT_ERR_NULL`` for a missing argument, ``XPERT_ERR_RANGE`` for more items than the array holds (``washing_api.h:78``)
 
 The table shows one representative call per shape rather than all of them. Each
 of the nine examples pairs a rule pack with a Bayesian pack, so each answers
@@ -89,7 +89,7 @@ Data shapes
      - the same units
      - sentinels as in the C++ shape
 
-The C array holds a fixed number of items (``washing_api.h:39``), and the C++
+The C array holds a fixed number of items (``washing_api.h:52``), and the C++
 side derives its own bound from that same macro rather than declaring a second
 one (``types.hpp:33``).
 
