@@ -122,11 +122,15 @@ Three checks in the pipeline need something a hosted runner does not have, so a 
 cloud run says nothing about them and a red local one may be the machine rather than the
 tree.
 
-**The example programs.** The examples gate compiles each program and abstains per file,
-naming where it looked (``docsexamples_gate.py:51``). The project-gates job installs no
-Conan package, so it reports the whole set unchecked. Populate the cache once with
-``conan create .``, or point ``ETL_INC`` at the ETL include directory, and the same command
-compiles every program and diffs its stdout and its CSV against the committed files.
+**The example programs.** Two gates compile the manual's programs and abstain per file,
+naming where they looked: the Sphinx pages' gate (``docsexamples_gate.py:51``) and the
+Doxygen manual's (``doxexamples_gate.py:281``). The project-gates job installs no Conan
+package, so both report their whole set unchecked. That is deliberate rather than a gap
+waiting to be closed: installing the ETL headers there would put a Conan dependency in the
+job that exists to run without one. Populate the cache once with ``conan create .``, or
+point ``ETL_INC`` at the ETL include directory, and the same commands compile every program
+and diff it against its committed transcript — 23 on the Sphinx side, 6 on the Doxygen side
+when this was written. The counts are not pinned here on purpose: each gate prints its own.
 
 **MegaLinter.** The SAST layer runs inside the pinned container image, so it needs a
 container engine. The native gates in the same workflow — format, tidy, the include guard,
