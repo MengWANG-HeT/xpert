@@ -74,7 +74,7 @@ Which three domains, and why these inputs
 
 The three were chosen because their output vocabularies differ in length and because each pair
 genuinely disagrees at round 0. A uniform prior's argmax is the first declared value — the
-conservative one (``infer.hpp:156``, compared with ``>`` so a tie keeps the lower index) — and
+conservative one (``infer.hpp:177``, compared with ``>`` so a tie keeps the lower index) — and
 no rule here returns that value for this input. That is not a defect in either method: the rule
 was written by somebody who knows the domain, and the model has counted nothing yet.
 

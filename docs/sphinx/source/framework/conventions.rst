@@ -93,7 +93,7 @@ One enum, five families, and the family is the decade.
    * - state
      - 20 version, 21 corrupt (``xpert_types.h:49``)
      - inference, when a stored distribution will not form
-       (``infer.hpp:127``)
+       (``infer.hpp:145``)
    * - feedback
      - 30 inconsistent, 31 out of range (``xpert_types.h:53``)
      - the adapt edge, on text it cannot parse (``bridge.cpp:321``)

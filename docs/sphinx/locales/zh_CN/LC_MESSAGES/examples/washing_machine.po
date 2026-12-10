@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 15:45+0800\n"
+"POT-Creation-Date: 2026-12-10 18:12+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,15 +19,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/examples/washing_machine.rst:2 12a7d9bb78864684a1e5569dcf6189e9
+#: ../../source/examples/washing_machine.rst:2 319457e4465446af8d0255d3391976c2
 msgid "Washing machine"
 msgstr "洗衣机"
 
-#: ../../source/examples/washing_machine.rst:5 084ad4b0460f42e3841df857ddc5f2bf
+#: ../../source/examples/washing_machine.rst:-1
+#: 63bded53b1274c28acb06b8578170235
 msgid "Status of this example"
 msgstr "这个示例的状态"
 
-#: ../../source/examples/washing_machine.rst:6 ab6d2dacc97f4174980c9d22214ce3dc
+#: ../../source/examples/washing_machine.rst:7 569766a0609a41a2b186ed47af2a1cb3
 msgid ""
 "The washing machine is the domain this library was built around: one rule"
 " pack, a frozen eight-program catalogue, and a Python reference the port "
@@ -39,13 +40,13 @@ msgstr ""
 "洗衣机是本库围绕其构建的域：一个规则包、一份冻结的八程序目录，以及一份 Python 参考实现，移植版本要逐例与它比对。上方的横幅描述的是 "
 ":strong:`规则那一半`，也就是清单登记的那一半。与参考实现一致不是洗涤结果：引擎复现的是一份规范，而这里没有任何东西知道一件衣物能否挺过它开出的循环。"
 
-#: ../../source/examples/washing_machine.rst:14
-#: 1c070288908640aead4bc98bc9ebe21b
+#: ../../source/examples/washing_machine.rst:15
+#: f738f05f8e934d9fb22d08d3f4c50954
 msgid "Dual-engine coexistence"
 msgstr "双引擎共存"
 
-#: ../../source/examples/washing_machine.rst:16
-#: 9ff0243463614f02bf1d68e2aa805526
+#: ../../source/examples/washing_machine.rst:17
+#: 25c40b18ed044e73ba609c1174c285e0
 msgid ""
 "This page does not print the shared dual-engine table: that table states "
 "a uniform prior over one enumerable product, true of the nine domains "
@@ -57,8 +58,8 @@ msgstr ""
 "的九个域成立，在这里则不成立，因为本域一个都没注册。``xpert_washing_evaluate`` 是它唯一的 C 入口，下面的程序会打印 "
 "``registry: rule=present bayes=absent``。"
 
-#: ../../source/examples/washing_machine.rst:22
-#: ebd643f5b3e7400cbb96f3782f73b309
+#: ../../source/examples/washing_machine.rst:23
+#: c73aa7509e3e4c1c982d3b40cf9df40b
 msgid ""
 "The adaptive half ships as a frozen known-answer asset — "
 "``test_package/resources/kat/bayes_kat/model.bin``, schema ``washing-"
@@ -67,244 +68,244 @@ msgstr ""
 "自适应的一半以冻结的已知答案资产交付——``test_package/resources/kat/bayes_kat/model.bin``，schema"
 " 为 ``washing-model-v1``——而不是一个包："
 
-#: ../../source/examples/washing_machine.rst:30
-#: 6d75ad6c79d34a469bb4e6d5d2324409
+#: ../../source/examples/washing_machine.rst:31
+#: 79a27c749a6448fd91d2d715c4559dd4
 msgid "Aspect"
 msgstr "维度"
 
-#: ../../source/examples/washing_machine.rst:31
-#: ../../source/examples/washing_machine.rst:57
-#: 01ba61c408ee441b832343406ebe59a8 cf8ed1efe9cc4a1989b356bafb8607ae
+#: ../../source/examples/washing_machine.rst:32
+#: ../../source/examples/washing_machine.rst:58
+#: 7ad249f2da874c0b82ca127fc0227255 97ebcedf32d94d12884fcecff30d15d8
 msgid "Rule engine"
 msgstr "规则引擎"
 
-#: ../../source/examples/washing_machine.rst:32
-#: 375572590fd8496a85a146bd9b39454d
+#: ../../source/examples/washing_machine.rst:33
+#: 7823ec2054e24420ace76111910f5855
 msgid "Adaptive half"
 msgstr "自适应部分"
 
-#: ../../source/examples/washing_machine.rst:33
-#: 7a2bcfc4933d4a07993f4fa484947a9b
+#: ../../source/examples/washing_machine.rst:34
+#: 205a70679fcc4e75897aa79c270f69e1
 msgid "Decision"
 msgstr "决策"
 
-#: ../../source/examples/washing_machine.rst:34
-#: 4099c2f28a9a4005b9489da6446d5851
+#: ../../source/examples/washing_machine.rst:35
+#: f904c103415d455781565dd2b2aca52b
 msgid "a deterministic cascade over garment care facts"
 msgstr "在衣物护理事实之上的确定性级联"
 
-#: ../../source/examples/washing_machine.rst:35
-#: 891b2ad9d64641d3aa6b38cde16b7992
+#: ../../source/examples/washing_machine.rst:36
+#: 0358cd4a13424352925d4720b25fd86f
 msgid "twelve execution-plan attributes from the reference's deployment model"
 msgstr "来自参考实现部署模型的 12 个执行计划属性"
 
-#: ../../source/examples/washing_machine.rst:36
-#: ec03bd05e79d4a14a42b9ebe11800c68
+#: ../../source/examples/washing_machine.rst:37
+#: 53602e20c3b84f048baa567fe268872b
 msgid "Certainty"
 msgstr "确定性"
 
-#: ../../source/examples/washing_machine.rst:37
-#: 876901cbd21f4b77b52f5c2f1e2d2228
+#: ../../source/examples/washing_machine.rst:38
+#: 4ae39c2458e24a9cb446f8d002e38b52
 msgid "a status, not a certainty"
 msgstr "是状态，不是确定性"
 
-#: ../../source/examples/washing_machine.rst:38
-#: ccebedcd558d4df0a7ce7933e1c6b079
+#: ../../source/examples/washing_machine.rst:39
+#: 493eb412613b43219616c9c53baf7df0
 msgid "out of reach: no pack runs it"
 msgstr "不可及：没有包运行它"
 
-#: ../../source/examples/washing_machine.rst:39
-#: 2f33685e21b045ddb8c6dfed332bf08c
+#: ../../source/examples/washing_machine.rst:40
+#: 73406029840a4a7482d775923fc7624d
 msgid "Learning"
 msgstr "学习"
 
-#: ../../source/examples/washing_machine.rst:40
-#: 4fe59b52d67a48c190f726aa3beee5e4
+#: ../../source/examples/washing_machine.rst:41
+#: 6667259f28f34f4088499decf812f3a3
 msgid "none: ``adapt`` is an empty body"
 msgstr "无：``adapt`` 是空函数体"
 
-#: ../../source/examples/washing_machine.rst:41
-#: f3589063588649f4a10b0901b5a7894c
+#: ../../source/examples/washing_machine.rst:42
+#: 14852f7eac214aae919788e6c7aad544
 msgid "the engine has a feedback path; no registered pack receives one"
 msgstr "引擎有反馈通路；但没有注册的包接收它"
 
-#: ../../source/examples/washing_machine.rst:42
-#: 0c80b26132724950ac8dadd71fec73e0
+#: ../../source/examples/washing_machine.rst:43
+#: dc698ee3ae764e258e5bd8f2ba298a91
 msgid "Evidence"
 msgstr "证据"
 
-#: ../../source/examples/washing_machine.rst:43
-#: ee1d7268450145e49c6f15c6d9d5a691
+#: ../../source/examples/washing_machine.rst:44
+#: f921e1597b7d4d899466d1a82e354707
 msgid "zero divergence over the committed cases"
 msgstr "在已提交的用例上零差异"
 
-#: ../../source/examples/washing_machine.rst:44
-#: 0832c3bbfc5445958ea32bb0d9eaf426
+#: ../../source/examples/washing_machine.rst:45
+#: 6a9c7d0be66640bb92bf88e0f4791292
 msgid "78 frozen answer vectors; no accuracy against a real load"
 msgstr "78 条冻结答案向量；对真实装载的准确度不作声明"
 
-#: ../../source/examples/washing_machine.rst:47
-#: 4822f9f3faf948aa9d27994a5d2f0cb7
+#: ../../source/examples/washing_machine.rst:48
+#: c9bc64f5f462428fa27d06263fb5557e
 msgid "Input vocabulary"
 msgstr "输入词表"
 
-#: ../../source/examples/washing_machine.rst:49
-#: 37f39adf06624c578c73c4948ed26b1d
+#: ../../source/examples/washing_machine.rst:50
+#: b2b502c38f064e32af9c93b366fc0fc0
 msgid ""
 "The rule C API takes garments and colour settings; the model takes four "
 "observed fields. The vocabularies differ in size:"
 msgstr "规则 C API 接收衣物与颜色设置；模型接收四个观测字段。两边的词表规模不同："
 
-#: ../../source/examples/washing_machine.rst:56
-#: 3956fd5f71fd42d792151d2682472d73
+#: ../../source/examples/washing_machine.rst:57
+#: d030492f7af744b1955d9e880b3f163d
 msgid "Field"
 msgstr "字段"
 
-#: ../../source/examples/washing_machine.rst:58
-#: 4fdf77b7aaf04ce2a435413f40233130
+#: ../../source/examples/washing_machine.rst:59
+#: f4107eea654c41fe9d6147abff86a462
 msgid "Model"
 msgstr "模型"
 
-#: ../../source/examples/washing_machine.rst:59
-#: ../../source/examples/washing_machine.rst:190
-#: 469aa719a7844602952624e770222c0c a974273b3e2949a4b28460e0efdd5aec
+#: ../../source/examples/washing_machine.rst:60
+#: ../../source/examples/washing_machine.rst:191
+#: a17cd265183d4a4ea54d7c7cb0814dc8 e9b65faa98934c49965ccdd6fd9f4933
 msgid "Note"
 msgstr "说明"
 
-#: ../../source/examples/washing_machine.rst:60
-#: ab956c13a1e046728e220daad601c8af
+#: ../../source/examples/washing_machine.rst:61
+#: 4938ff6920c24bd4a1c4519c3386c131
 msgid "``materials`` / ``material``"
 msgstr "``materials`` / ``material``"
 
-#: ../../source/examples/washing_machine.rst:61
-#: b159724d9556462581e00666a8bae661
+#: ../../source/examples/washing_machine.rst:62
+#: c0ed2c0aa623461d8eefce675995d1f5
 msgid "18-bit mask"
 msgstr "18 位掩码"
 
-#: ../../source/examples/washing_machine.rst:62
-#: ../../source/examples/washing_machine.rst:66
-#: 235ff8085a86411aae420a8ce361dbd3 4819394ce96a42ca9ad70ce3c6797e9a
+#: ../../source/examples/washing_machine.rst:63
+#: ../../source/examples/washing_machine.rst:67
+#: 7c87f0bba1e040519d5f07fe8b9c10ff a9396d2bf98e40b299be0b569ebfa82d
 msgid "one of 9"
 msgstr "9 个取值之一"
 
-#: ../../source/examples/washing_machine.rst:63
-#: 3acc7e87054f4cdba4c675e698a6e9a9
+#: ../../source/examples/washing_machine.rst:64
+#: a05b1c62b5e24cad818eb5fe8dafe046
 msgid "coarser than the header's bitset"
 msgstr "比头文件的位集更粗"
 
-#: ../../source/examples/washing_machine.rst:64
-#: 08e57d9ef9604305b0c7eb25fd99ce17
+#: ../../source/examples/washing_machine.rst:65
+#: ea91e682f3ae4f5c8d6c45a7b0fef396
 msgid "``category`` / ``garment_type``"
 msgstr "``category`` / ``garment_type``"
 
-#: ../../source/examples/washing_machine.rst:65
-#: 41a8165251c04770aaa2e2431591ae37
+#: ../../source/examples/washing_machine.rst:66
+#: 542523ce084a44eb91ffeaaaef929f9c
 msgid "19 categories"
 msgstr "19 个品类"
 
-#: ../../source/examples/washing_machine.rst:67
-#: aa350bbf92ac47d7941e2c17e7ea195f
+#: ../../source/examples/washing_machine.rst:68
+#: ce1a104d8c2042e5b5ab2d70f2789fdf
 msgid "same name, different depth"
 msgstr "同名，但粒度不同"
 
-#: ../../source/examples/washing_machine.rst:68
-#: 8e6c1055abff43f58a31f597333bebb8
+#: ../../source/examples/washing_machine.rst:69
+#: 1bc10a5f253e4a679dcd587e0ea1f6dc
 msgid "``dry_weight_g`` / ``weight_kg``"
 msgstr "``dry_weight_g`` / ``weight_kg``"
 
-#: ../../source/examples/washing_machine.rst:69
-#: 1d728c05c9af4557b8b3c7451d1b12fa
+#: ../../source/examples/washing_machine.rst:70
+#: 8930afb81dc54c5085e94840f668b5c9
 msgid "grams, NaN = missing"
 msgstr "克；NaN 表示缺失"
 
-#: ../../source/examples/washing_machine.rst:70
-#: 65d297f49fd049d6b77575438d34f739
+#: ../../source/examples/washing_machine.rst:71
+#: 758e4ebfb2384814bbd17adad66d6128
 msgid "kilograms"
 msgstr "千克"
 
-#: ../../source/examples/washing_machine.rst:71
-#: cc3a04f1642a464e80239671f392b28f
+#: ../../source/examples/washing_machine.rst:72
+#: 33091a0ebf524a90a7f9d4cac4af001a
 msgid "a non-finite weight is a retry"
 msgstr "非有限重量会返回重试"
 
-#: ../../source/examples/washing_machine.rst:72
-#: 58011f5a9f2949a9ac3476552a7dcba7
+#: ../../source/examples/washing_machine.rst:73
+#: 30462647e89647c9859deeaeca291a16
 msgid "``soil_level`` / ``stain``"
 msgstr ""
 
-#: ../../source/examples/washing_machine.rst:73
-#: f74c6370f5c84edf8e7d7dc8fbb6a147
+#: ../../source/examples/washing_machine.rst:74
+#: 89b65df7075b477aa5f2bfd7823a6bc4
 msgid "4 soil levels"
 msgstr "4 档污渍"
 
-#: ../../source/examples/washing_machine.rst:74
-#: db7f4ce774b645ba9c213b96bba75752
+#: ../../source/examples/washing_machine.rst:75
+#: 13dda7fec2d7435e93625140d07ed3f2
 msgid "one of 7 stains"
 msgstr "7 种污渍之一"
 
-#: ../../source/examples/washing_machine.rst:75
-#: 447a7d352a754ab48ed67ca4091c2b1d
+#: ../../source/examples/washing_machine.rst:76
+#: 8bdfe80bab4744f0afc4ef9bc6a22c1b
 msgid "two axes, not one under two names"
 msgstr "两条轴，不是同一轴的两个名字"
 
-#: ../../source/examples/washing_machine.rst:76
-#: c3b598d607324c32a74e6561d9648ba2
+#: ../../source/examples/washing_machine.rst:77
+#: d79d16c9defc43f5999d40a5a8ec0c2e
 msgid "``lint_giver`` / ``lint_taker``"
 msgstr "``lint_giver`` / ``lint_taker``"
 
-#: ../../source/examples/washing_machine.rst:77
-#: 1e22d88649b7402d94efac72c82463a9
+#: ../../source/examples/washing_machine.rst:78
+#: 445e1b135ab24087a707c07c58b982ab
 msgid "yes / no / unknown"
 msgstr "是 / 否 / 未知"
 
-#: ../../source/examples/washing_machine.rst:78
-#: ../../source/examples/washing_machine.rst:82
-#: 603ef792e9f744d28fe56d33ec969104 64e7bf5d84ca441eb4bd1610dc0018c6
+#: ../../source/examples/washing_machine.rst:79
+#: ../../source/examples/washing_machine.rst:83
+#: 4cb9e46b05054446816524cccaaff3fc df7327fe11ab4f1a964e5a6fcd1840c6
 msgid "not observed"
 msgstr "不观测"
 
-#: ../../source/examples/washing_machine.rst:79
-#: 03fcd90ad0d942b0a372924768eaf106
+#: ../../source/examples/washing_machine.rst:80
+#: ae0451f56dce44408be5468e03c5e384
 msgid "rule-only; a conflict is a split"
 msgstr "仅规则侧；冲突即拆分"
 
-#: ../../source/examples/washing_machine.rst:80
-#: 5e4cff9bfb9a4254a89e863281d67fbf
+#: ../../source/examples/washing_machine.rst:81
+#: ff83925238d44df7920ab47e6847f78c
 msgid "constructions, fill, finish, stain type, colour"
 msgstr "构造、填充、后整理、污渍类型、颜色"
 
-#: ../../source/examples/washing_machine.rst:81
-#: c226da3e39d64f969fc50aa84667c35c
+#: ../../source/examples/washing_machine.rst:82
+#: ee51adea40f7436385a08fd6acee9257
 msgid "masks and enums"
 msgstr "掩码与枚举"
 
-#: ../../source/examples/washing_machine.rst:83
-#: 25b8b92e87ef4770b380d7f1914dd537
+#: ../../source/examples/washing_machine.rst:84
+#: 86f51ac206df4569800d6240b50b5d40
 msgid "rule-only"
 msgstr "规则独有"
 
-#: ../../source/examples/washing_machine.rst:85
-#: aa904834c1894c57abd589878bf6435e
+#: ../../source/examples/washing_machine.rst:86
+#: a407e346fb4946e0bb000f06cea133a8
 msgid ""
 "The 9 and the 7 are the model's own vocabulary sizes, not a summary of "
 "the header's enums; every field is validated first, so an out-of-range "
 "mask is a retry rather than a clamp."
 msgstr "9 与 7 是模型自己的词表规模，不是对头文件枚举的概括；每个字段都会先校验，所以越界掩码会返回重试，而不是被夹紧。"
 
-#: ../../source/examples/washing_machine.rst:90
-#: 2e393d8fc7254f44a18ce26004a45d78
+#: ../../source/examples/washing_machine.rst:91
+#: e730c5494c764d3a8b83caa87d0a3a4f
 msgid "Derived facts and conditions"
 msgstr "派生事实与条件"
 
-#: ../../source/examples/washing_machine.rst:92
-#: e2d815cfb0d44e89bcdef72a26f85ae1
+#: ../../source/examples/washing_machine.rst:93
+#: 8237761198ba4b4aa6ec9e6f0b4aaa26
 msgid ""
 "The rule engine derives a care fact per garment before deciding; the "
 "derivation, not the catalogue, makes two similar loads differ:"
 msgstr "规则引擎在决策前为每件衣物派生一条护理事实；让两个相似负载不同的是推导过程，而不是程序目录："
 
-#: ../../source/examples/washing_machine.rst:95
-#: 35a57da6ee0847fdb56d81afa5262107
+#: ../../source/examples/washing_machine.rst:96
+#: de41f824205e4e189a6284fb94c2858c
 msgid ""
 "**Wash risk** — a 20 °C ceiling for leather, fur or viscose; "
 "``indeterminate`` for cashmere, silk, an unmasked \"other\", or unknown."
@@ -312,66 +313,66 @@ msgstr ""
 ":strong:`洗涤风险` —— 皮革、毛皮或粘胶的上限为 20 °C；羊绒、真丝、未掩码的“其他”或未知则为 "
 "``indeterminate``。"
 
-#: ../../source/examples/washing_machine.rst:97
-#: f2e0af78fcd64b98b66b22855613fe46
+#: ../../source/examples/washing_machine.rst:98
+#: e91150958dfc416d8167b7c77c4ee2a0
 msgid ""
 "**Mechanical action** — ``gentle_action`` is cleared only by an ordinary "
 "candidate, so lace, velvet, decoration and compression keep it."
 msgstr "**机械作用** —— 只有普通候选程序才会清掉 ``gentle_action``，所以蕾丝、天鹅绒、装饰和压缩填充都会保留它。"
 
-#: ../../source/examples/washing_machine.rst:99
-#: cbc38b4b1ebf4f1993d37f611141aa8c
+#: ../../source/examples/washing_machine.rst:100
+#: 18896394c9e148ddad4bf886cdbd08d7
 msgid "**Visible contamination** — a bio-stained garment cannot share a load."
 msgstr "**可见污染** —— 带有生物污渍的衣物不能与其他衣物同洗。"
 
-#: ../../source/examples/washing_machine.rst:100
-#: 04987e5017b545b5b710da66703db1c4
+#: ../../source/examples/washing_machine.rst:101
+#: a55cf40987034f33b0bbed0cf328cd42
 msgid ""
 "**Restrictive fill** — bulky, down, feather or polyester fill asks for "
 "the protective wash."
 msgstr "**限制性填充** —— 厚重、羽绒、羽毛或聚酯填充需要走保护洗。"
 
-#: ../../source/examples/washing_machine.rst:103
-#: e68c71a534b54495b7347ecf1a11e50e
+#: ../../source/examples/washing_machine.rst:104
+#: 0b51143927dd409ca9873de1d1ee2dd2
 msgid ""
 "A risky or indeterminate garment routes the whole load to ``protect20``, "
 "which is why the material slice below is dominated by that program."
 msgstr "任何有风险或不确定的衣物都会把整炉负载导向 ``protect20``，所以下面的材质切片被该程序占据多数。"
 
-#: ../../source/examples/washing_machine.rst:107
-#: ec13fdeeeaef483b8041c8b4968c82ec
+#: ../../source/examples/washing_machine.rst:108
+#: a196aae5c762475494dd4c366f9f384e
 msgid "Decision cascade (rule engine)"
 msgstr "决策级联"
 
-#: ../../source/examples/washing_machine.rst:109
-#: 8f76fbfcdbe8468d8e41d7e32e088457
+#: ../../source/examples/washing_machine.rst:110
+#: 53a52384a1f542c69099d93a431b7e9c
 msgid "``WashingRulePack::evaluate`` runs in a fixed order:"
 msgstr "``WashingRulePack::evaluate`` 按固定顺序运行："
 
-#: ../../source/examples/washing_machine.rst:111
-#: 70fba9ba501f4afe814263c0fd504488
+#: ../../source/examples/washing_machine.rst:112
+#: b222466a55594be0ac1e5380ec172f18
 msgid ""
 "More than 32 garments → ``RetryInput``; the bound is checked, not "
 "truncated."
 msgstr "超过 32 件衣物 → 返回 ``RetryInput``；这是检查边界，不是截断。"
 
-#: ../../source/examples/washing_machine.rst:112
-#: 7098e00b5a204f918e5680fabd8505c4
+#: ../../source/examples/washing_machine.rst:113
+#: 24b755600b9a44aea30f606b8f21da90
 msgid "No garments → ``RetryInput`` with the empty-load prompt."
 msgstr "没有衣物 → 返回 ``RetryInput`` 与空载提示。"
 
-#: ../../source/examples/washing_machine.rst:113
-#: ec711c8d401d4432b09c11638e559bee
+#: ../../source/examples/washing_machine.rst:114
+#: 92c46497b46a4e0a980b83c8fdc51e6a
 msgid "Any invalid field → ``RetryInput``."
 msgstr "任一字段无效 → 返回 ``RetryInput``。"
 
-#: ../../source/examples/washing_machine.rst:114
-#: 18fcc04d88db47ad999d0f5cac9adfbc
+#: ../../source/examples/washing_machine.rst:115
+#: f8a1c2a3d7414e8fa1f4f9dd1da89e06
 msgid "Dry weight above ``kDryWeightLimitG = 9000 g`` → ``ReloadReweigh``."
 msgstr "干重高于 ``kDryWeightLimitG = 9000 g`` → ``ReloadReweigh``。"
 
-#: ../../source/examples/washing_machine.rst:115
-#: d9074a038b10430183789b2b6316c848
+#: ../../source/examples/washing_machine.rst:116
+#: dab89a3240b548ea99e83946fd1f1918
 msgid ""
 "Any split reason → ``SuggestSplit``. The four reasons are a bitset "
 "computed in one pass, not a cascade; the transcript prints ``0x9`` for a "
@@ -380,8 +381,8 @@ msgstr ""
 "任一拆分原因 → ``SuggestSplit``。四个原因是一次遍历算出的位集，不是级联；对同时存在污渍与温度冲突的负载，记录会打印 "
 "``0x9``。"
 
-#: ../../source/examples/washing_machine.rst:118
-#: af5be0bb4a334480bb2ca911db157b3a
+#: ../../source/examples/washing_machine.rst:119
+#: ac6110a7765f4b5f94cd96d57fb9efd6
 msgid ""
 "Otherwise one of eight programs: ``protect20`` for any risky, "
 "indeterminate or restrictive garment, then wool, denim, gentle, general, "
@@ -390,31 +391,31 @@ msgstr ""
 "否则从八个程序中选一个：任何有风险、不确定或受限的衣物走 "
 "``protect20``，然后依次是羊毛、牛仔、轻柔、常规、``protect30``、``protect40``。"
 
-#: ../../source/examples/washing_machine.rst:122
-#: a51fbe99b86943bd8dfbdca0b49594de
+#: ../../source/examples/washing_machine.rst:123
+#: 4012f92024cc4ce3b58d3bc674dd99a1
 msgid ""
 "Every transcript line carries ``rc=0``; the recommendation is "
 "``out->status``, not the return value, because the two share the 0–3 "
 "range."
 msgstr "每行记录都带 ``rc=0``；推荐结论在 ``out->status`` 里，不在返回值里，因为二者共用 0–3 这段范围。"
 
-#: ../../source/examples/washing_machine.rst:125
-#: d7c1920f3aeb414f942c5840472f3ae8
+#: ../../source/examples/washing_machine.rst:126
+#: 84818041230e4a5fb319a131c2c5cf43
 msgid "examples/washing_machine.cxx — the decision table"
 msgstr "examples/washing_machine.cxx —— 决策表"
 
-#: ../../source/examples/washing_machine.rst:133
-#: 559cd46d1fef45dfb269d4619b45b8be
+#: ../../source/examples/washing_machine.rst:134
+#: 396d73c10d3f4c0e929a421aea0e6540
 msgid "examples/washing_machine.expected — this page's numbers"
 msgstr "examples/washing_machine.expected —— 本页的数字"
 
-#: ../../source/examples/washing_machine.rst:137
-#: aa68b29070aa4d53b266e9c15efcf1a9
+#: ../../source/examples/washing_machine.rst:138
+#: 242d7458109e44268f1749232f1878ae
 msgid "examples/washing_machine.csv — the 72 rows counted above"
 msgstr "examples/washing_machine.csv —— 上面数到的 72 行"
 
-#: ../../source/examples/washing_machine.rst:141
-#: f0bc31b3963a46679cb85d2663f7b054
+#: ../../source/examples/washing_machine.rst:142
+#: 40ddce5eb23f435681757c3857675864
 msgid ""
 "Ten fields per garment over 32 garments leave no enumerable product, so "
 "the table fixes every field but material and soil. "
@@ -424,15 +425,15 @@ msgstr ""
 "每件衣物十个字段、最多 32 件，其乘积无法枚举，所以这张表固定除材质与污渍外的每个字段。``washing_machine.csv`` 含 72"
 " 行；``gentle`` 与 ``denim`` 计数为零，因为没有一件普通上衣会走到它们。"
 
-#: ../../source/examples/washing_machine.rst:148
-#: 9c37d38cb99344cebc25c343d3933bd4
+#: ../../source/examples/washing_machine.rst:149
+#: 1b515b4fd37e4d69ba3ac56b786f457c
 msgid ""
 "The decision table: programme and settings for one plain top across every"
 " soil level"
 msgstr "决策表：一件普通上衣在每个污渍档下的程序与设置"
 
-#: ../../source/examples/washing_machine.rst:148
-#: 28a72737d1d448318d833d3b5e69cd36
+#: ../../source/examples/washing_machine.rst:149
+#: ca538f3daa5248759e334326867eb47e
 msgid ""
 "One plain top at 1000 g, material by soil level, every other field flat —"
 " drawn from ``washing_machine.csv`` and pinned in ``figures.json``."
@@ -440,29 +441,29 @@ msgstr ""
 "1000 g 的一件普通上衣，按材质与污渍档展开，其余字段保持不变——数据取自 ``washing_machine.csv``，并固定于 "
 "``figures.json``。"
 
-#: ../../source/examples/washing_machine.rst:152
-#: 68daa0ccd448447d94bc30ac9800e611
+#: ../../source/examples/washing_machine.rst:153
+#: 1b577df85d7f4ad59047debbc019602b
 msgid "Inference topology (Bayesian engine)"
 msgstr "推理拓扑（贝叶斯引擎）"
 
-#: ../../source/examples/washing_machine.rst:154
-#: d7a6fa7187e044dcbc112ae10e680ada
+#: ../../source/examples/washing_machine.rst:155
+#: 2b3bf611f4c048a08355f0dfcc0bc4f8
 msgid ""
 "The shipped model declares twelve attributes and a ``topology_order`` of "
 "twelve, so inference walks a dependency chain. Drying is gated by the "
 "drying switch: where ``execution_plan.dry_enabled`` is 0 the frozen "
 "vectors record ``dry_temperature_c`` and ``dry_minutes`` as "
 "``not_applicable``. Each attribute runs locate-cell → build and mask → "
-"gate → take the mode (``infer.hpp:98``, ``infer.hpp:800``, "
-"``infer.hpp:1052``)."
+"gate → take the mode (``infer.hpp:116``, ``infer.hpp:866``, "
+"``infer.hpp:1120``)."
 msgstr ""
 "交付的模型声明十二个属性、``topology_order`` 也是十二，所以推理沿一条依赖链走。烘干受烘干开关控制：当 "
 "``execution_plan.dry_enabled`` 为 0 时，冻结向量把 ``dry_temperature_c`` 与 "
 "``dry_minutes`` 记为 ``not_applicable``。每个属性走「定位 cell → 构建与掩码 → 门控 → "
-"取众数」（``infer.hpp:98``、``infer.hpp:800``、``infer.hpp:1052``）。"
+"取众数」（``infer.hpp:116``、``infer.hpp:866``、``infer.hpp:1120``）。"
 
-#: ../../source/examples/washing_machine.rst:161
-#: db4754509f854d4ab2d4b6b456ac337d
+#: ../../source/examples/washing_machine.rst:162
+#: 75654599e2d84e3f93f89de0fe305188
 msgid ""
 "No prior figure appears here: ``domain-prior`` reads a mirrored pack and "
 "no washing-machine Bayesian pack is registered. The model's first anchor,"
@@ -471,13 +472,13 @@ msgstr ""
 "这里不出现先验图：``domain-prior`` 读取镜像中的包，而本域没有注册任何洗衣机贝叶斯包。模型的第一个锚点——3.5 kg "
 "的一件干净棉质上衣——解出 20 °C、800 rpm 与 50 分钟。"
 
-#: ../../source/examples/washing_machine.rst:166
-#: dc4d39a8dda74ce5a23a577baab63fa2
+#: ../../source/examples/washing_machine.rst:167
+#: 8e2e6d8fbd8748ddb26cc78666d020e6
 msgid "Output vocabulary"
 msgstr "输出词表"
 
-#: ../../source/examples/washing_machine.rst:168
-#: 01a1e01234de4f8a87ff06fdd3a25c29
+#: ../../source/examples/washing_machine.rst:169
+#: b238727acf9547b9b8fb1a099809f9ed
 msgid ""
 "The C ABI returns one flat struct: a four-state ``status``, a ``program``"
 " and its borrowed ``program_name``, temperature, spin, duration and rinse"
@@ -491,8 +492,8 @@ msgstr ""
 "``temperature_c`` 为 ``-2``，常温用水为 ``-1``，所以两个哨兵值都不是温度，只有 ``program`` "
 "能区分“无推荐”与“冷水洗”。"
 
-#: ../../source/examples/washing_machine.rst:175
-#: 058f04d753994b58854100a07c5051cc
+#: ../../source/examples/washing_machine.rst:176
+#: 21bad3d362f84a0e8752e6b5f9c9144e
 msgid ""
 "The struct carries no ``origin`` and no ``certainty``; the C++ adapter "
 "writes one ``recommendation_status`` field, marked ``Deterministic``. The"
@@ -505,114 +506,114 @@ msgstr ""
 " 字段，标为 ``Deterministic``。模型的 12 "
 "个属性覆盖执行计划（预洗、浸泡、水温、脱水转速）、烘干开关及其两个门控值、脱水与洗涤分钟数、洗涤剂与柔顺剂用量，以及一次清洁事件。"
 
-#: ../../source/examples/washing_machine.rst:182
-#: 822b674dd498410687e0d68091b0ef55
+#: ../../source/examples/washing_machine.rst:183
+#: 65ca0883c7984cfbaf92ac78966faad4
 msgid "Thresholds and constraint roles"
 msgstr "阈值与约束角色"
 
-#: ../../source/examples/washing_machine.rst:184
-#: caed713b7748455fa2181fdc40bae079
+#: ../../source/examples/washing_machine.rst:185
+#: be6a9e69146243848aea15888f855158
 msgid "Rule-engine thresholds / constraints (role)"
 msgstr "规则引擎阈值/约束（角色）"
 
-#: ../../source/examples/washing_machine.rst:187
-#: 0695f730ceb142f4a6a876d5651bdce9
+#: ../../source/examples/washing_machine.rst:188
+#: 0e2e835b76ef475b9f87fa891232b38c
 msgid "Constant"
 msgstr "常量"
 
-#: ../../source/examples/washing_machine.rst:188
-#: a27edaa48d3f4f2a901aba24802ef6b7
+#: ../../source/examples/washing_machine.rst:189
+#: 2b8a6b00029e4aea822ced3884468852
 msgid "Value"
 msgstr "值"
 
-#: ../../source/examples/washing_machine.rst:189
-#: b21156a3a65846f1ac6b7fdcbed33ded
+#: ../../source/examples/washing_machine.rst:190
+#: 2c7d30b5ef484f7983c1496d8f7edafb
 msgid "Role"
 msgstr "角色"
 
-#: ../../source/examples/washing_machine.rst:191
-#: 1b393c8ee2de4274bd6f1bf2a5f69b24
+#: ../../source/examples/washing_machine.rst:192
+#: 86c361dac0f44b2dbfc232ecbd6f4a22
 msgid "``kDryWeightLimitG``"
 msgstr "``kDryWeightLimitG``"
 
-#: ../../source/examples/washing_machine.rst:192
-#: 12bb59bd62c746ae861055fe35b90832
+#: ../../source/examples/washing_machine.rst:193
+#: c0269ba9c5fa4b0a81548d1469bef744
 msgid "9000 g"
 msgstr "9000 g"
 
-#: ../../source/examples/washing_machine.rst:193
-#: 9d1590e0b0904caf805127b2f4bc2086
+#: ../../source/examples/washing_machine.rst:194
+#: e7f0fdcdf38b414f8d0193dde3e183f5
 msgid "Safety"
 msgstr "安全"
 
-#: ../../source/examples/washing_machine.rst:194
-#: 205a802d9f3d4902a5a37ca6f49d96d1
+#: ../../source/examples/washing_machine.rst:195
+#: baa757e23e2a4b78b056dc3cc994b837
 msgid "total dry weight; never learns"
 msgstr "总干重；永不学习"
 
-#: ../../source/examples/washing_machine.rst:195
-#: 1aee656bb7074d96b01af254dd919fd7
+#: ../../source/examples/washing_machine.rst:196
+#: e20f90ebec024d609de9838b39332eb9
 msgid "``kLoadTierLowG`` / ``kLoadTierHighG``"
 msgstr "``kLoadTierLowG`` / ``kLoadTierHighG``"
 
-#: ../../source/examples/washing_machine.rst:196
-#: ea5954fb5932460584ccc455aba443c0
+#: ../../source/examples/washing_machine.rst:197
+#: 547ad0f342ea4215b82cb5596316877e
 msgid "3000 / 6000 g"
 msgstr "3000 / 6000 g"
 
-#: ../../source/examples/washing_machine.rst:197
-#: ../../source/examples/washing_machine.rst:205
-#: d8cd30ecf7034f71a438d520e0335109 df085ea807834976921f1e48ee8aae83
+#: ../../source/examples/washing_machine.rst:198
+#: ../../source/examples/washing_machine.rst:206
+#: c66a10d6834841879685a78b3d4d297f f41fa53efcd64b43a6fe6bbdf3d660d3
 msgid "Engineering"
 msgstr "工程"
 
-#: ../../source/examples/washing_machine.rst:198
-#: 74304fd87c5445d494af61dc63ee20e8
+#: ../../source/examples/washing_machine.rst:199
+#: 17bd1803cabc40f7b38a20ca8e8a033d
 msgid "load tiers for program selection"
 msgstr "用于程序选择的负载档位"
 
-#: ../../source/examples/washing_machine.rst:199
-#: cd5dede9a8cd418b869981b0467a9a34
+#: ../../source/examples/washing_machine.rst:200
+#: 794646551f0746f997bb485291e1aaee
 msgid "``soil_index_boundary``"
 msgstr ""
 
-#: ../../source/examples/washing_machine.rst:200
-#: 984ac3a759fd4abb99e6dbc9c50cff3f
+#: ../../source/examples/washing_machine.rst:201
+#: 058a0ea21b3f490883542d35c3fe05f8
 msgid "30 / 70"
 msgstr "30 / 70"
 
-#: ../../source/examples/washing_machine.rst:201
-#: 2690aeb71d944e12ae2a310d28a4ea75
+#: ../../source/examples/washing_machine.rst:202
+#: 0f84e5136ab147bb9d29338e2f90c07a
 msgid "Preference"
 msgstr "偏好"
 
-#: ../../source/examples/washing_machine.rst:202
-#: 465385a4977a4b73aeba248ca4833453
+#: ../../source/examples/washing_machine.rst:203
+#: 76af61fee83e4f9ab4dcb03403fbce51
 msgid "the manifest marks it learnable; the rule pack cannot act on that"
 msgstr "清单把它标为可学习；规则包无法据此行动"
 
-#: ../../source/examples/washing_machine.rst:203
-#: 41b00fd8ae75464ba25a1a85b44ec2fa
+#: ../../source/examples/washing_machine.rst:204
+#: 7e6bc7eda9f84649bef2cab736d50a46
 msgid "per-program temperature/spin/duration"
 msgstr "各程序温度/转速/时长"
 
-#: ../../source/examples/washing_machine.rst:204
-#: 37e3824733f048f4ae2543bcbf311913
+#: ../../source/examples/washing_machine.rst:205
+#: 896b1eb89d7b4326acb2e36944705661
 msgid "catalogue"
 msgstr "程序目录"
 
-#: ../../source/examples/washing_machine.rst:206
-#: e477f408e2ce4159920e983dbd8e2a61
+#: ../../source/examples/washing_machine.rst:207
+#: d009420d02cb47d6bfb4a386989f0c03
 msgid "frozen parameters"
 msgstr "冻结参数"
 
-#: ../../source/examples/washing_machine.rst:209
-#: 031c8faedd8d478a95d8ad36578a9c2e
+#: ../../source/examples/washing_machine.rst:210
+#: c45b97a744ec4224afdc8b344b2a12a5
 msgid "Learning demonstration"
 msgstr "学习演示"
 
-#: ../../source/examples/washing_machine.rst:211
-#: 317fd3abceaa4574a1b59776c2a38d57
+#: ../../source/examples/washing_machine.rst:212
+#: d4510c25f515405aa6a5a8d2d5ee4330
 msgid ""
 "The rule pack cannot learn: ``RuleEngine::adapt`` is an empty body and "
 "the engine holds no state, so a repeated call returns the same program, "
@@ -624,8 +625,8 @@ msgstr ""
 "是空函数体，引擎也不持有状态，所以无论收到什么反馈，重复调用都返回同一个程序、同样的分钟数与转速。记录里最后两行决策把这句话当成实验——``same_input_1``"
 " 与 ``same_input_2`` 毫无差别。"
 
-#: ../../source/examples/washing_machine.rst:217
-#: 98399e3ea22e4b66989b70a7a3b7b0f6
+#: ../../source/examples/washing_machine.rst:218
+#: 8defb3e2e01d4990b5d57e829f295507
 msgid ""
 "The adaptive half has a feedback path in the engine, but nothing here "
 "feeds this domain's model through it: the model is a frozen asset, and "
@@ -633,13 +634,13 @@ msgid ""
 " a prior/posterior pair."
 msgstr "自适应这一半在引擎里有一条反馈通路，但这里没有任何程序把这个域的模型喂进去：模型是冻结的资产，向量行使的是推理，不是学习。本页没有任何程序能产出一对先验/后验。"
 
-#: ../../source/examples/washing_machine.rst:222
-#: 84332a120e46442b85f9e79dca93089d
+#: ../../source/examples/washing_machine.rst:223
+#: d341f2505cd944128c76384c93427961
 msgid "Behaviour comparison"
 msgstr "行为对比"
 
-#: ../../source/examples/washing_machine.rst:224
-#: 37c6b6959e40469b88db71eed4a1f070
+#: ../../source/examples/washing_machine.rst:225
+#: 3e70cfac8f0a43798309463884280a3b
 msgid ""
 "Every other page here puts two answers on one input side by side, because"
 " both engines are registered. Only one is here, so the comparison is a "
@@ -647,33 +648,33 @@ msgid ""
 "missing column:"
 msgstr "这里的其他每一页都把两个答案并排放在同一个输入旁，因为两边引擎都注册了。这里只有一个，所以对比是一次调用对另一次调用，再加上解释缺失列的那行注册信息："
 
-#: ../../source/examples/washing_machine.rst:228
-#: 6cdbc020119242c2966bf90d6e86cb12
+#: ../../source/examples/washing_machine.rst:229
+#: b1d3e9de59d74881849e463901cdab7a
 msgid "examples/washing_machine.cxx — one input, two calls, and the registry"
 msgstr "examples/washing_machine.cxx —— 一个输入、两次调用与注册行"
 
-#: ../../source/examples/washing_machine.rst:236
-#: 70e31a8830fd41a594b8243f61f7b7d5
+#: ../../source/examples/washing_machine.rst:237
+#: 02d1285ab01c424faea9311ede1cc2ea
 msgid ""
 "The two lines are identical because the cascade has no state: nothing "
 "lets this engine disagree with itself, and ``bayes=absent`` is printed, "
 "not assumed."
 msgstr "两行完全相同，因为级联没有状态：没有什么能让这个引擎与自己意见相左，而 ``bayes=absent`` 是被打印出来的，不是假定的。"
 
-#: ../../source/examples/washing_machine.rst:240
-#: 953bf9233edd496189ab17387154a67a
+#: ../../source/examples/washing_machine.rst:241
+#: 597bdf425a0648dfb54a3efed1134558
 msgid "Provenance and assumptions"
 msgstr "溯源与假设"
 
-#: ../../source/examples/washing_machine.rst:242
-#: a158be07c2284d108cfb03e4bf4ad6cd
+#: ../../source/examples/washing_machine.rst:243
+#: 7859e6f81dca43fab0be36bcc7c427af
 msgid ""
 "**Rule engine** — a line-for-line port of ``washing_machine_expert``, the"
 " frozen reference specification."
 msgstr "**规则引擎** —— ``washing_machine_expert`` 的逐行移植，那就是冻结的参考规格。"
 
-#: ../../source/examples/washing_machine.rst:244
-#: a4354d305d8d4aa880874f3d1f526a6b
+#: ../../source/examples/washing_machine.rst:245
+#: 088fe6b937b54956b62e6d03722331e9
 msgid ""
 "**Adaptive model** — the reference implementation's deployment artefact, "
 "schema ``washing-model-v1``, twelve attributes, reproduced as a test "
@@ -682,21 +683,21 @@ msgstr ""
 "**自适应模型** —— 参考实现的部署产物，schema 为 ``washing-model-v1``，十二个属性，以测试向量形式复现，其 "
 "sha256 由向量门禁钉住。"
 
-#: ../../source/examples/washing_machine.rst:249
-#: 8b8dd9b891f4481789f830ec31ef6f1c
+#: ../../source/examples/washing_machine.rst:250
+#: b2511fb9eafb4b6f8072661e27082295
 msgid "Disclaimer and \"may not say\""
 msgstr "免责声明与“不可宣称”"
 
-#: ../../source/examples/washing_machine.rst:251
-#: a42908b406d840b3888e11b80dd257a7
+#: ../../source/examples/washing_machine.rst:252
+#: eb8e42f81114407488d19f28effdf3f1
 msgid ""
 "This library promises no real washing, sterilising, shrinkage, "
 "deformation or no-damage outcome; its limits are suggestions that a "
 "control layer must enforce."
 msgstr "本库不承诺任何真实洗涤、杀菌、缩水、变形或无损结果；它的限额只是建议，必须由控制层强制执行。"
 
-#: ../../source/examples/washing_machine.rst:255
-#: 8dcd5bf74ab648bc8fc43da4a3510778
+#: ../../source/examples/washing_machine.rst:256
+#: e02aa8afed334330b5d3ad741aa840aa
 msgid ""
 "**May say** — the rule engine has zero divergence from its reference over"
 " the committed cases; the recommender is a Class A software item. **May "
@@ -706,311 +707,311 @@ msgstr ""
 ":strong:`可以说` —— 规则引擎在已提交的用例上相对其参考实现零差异；推荐器是一个 Class A 软件项。:strong:`不可说` "
 "—— “支持 Class B”“符合 IEC 60730”“AI 驱动”“自动学习用户习惯”。"
 
-#: ../../source/examples/washing_machine.rst:261
-#: ad5c139976af486a97379aa660b89e13
+#: ../../source/examples/washing_machine.rst:262
+#: f81173a39ce540feab850d4bd9dfe8df
 msgid "Stage timing"
 msgstr "阶段计时"
 
-#: ../../source/examples/washing_machine.rst:263
-#: e1d62f7c81d2469b93b952e90ad61612
+#: ../../source/examples/washing_machine.rst:264
+#: 01f21bfc33404c9f999a3f02a7f0286b
 msgid ""
 "Main wash and spin are recomputed for daily and heavy loads: a 1 kg heavy"
 " cotton load prints 90 minutes where the catalogue lists 97."
 msgstr "日常负载与重污负载的主洗和脱水会重新计算：1 kg 重污棉负载打印 90 分钟，而目录列的是 97。"
 
-#: ../../source/examples/washing_machine.rst:266
-#: 491409b63976455c884a68ba0945a237
+#: ../../source/examples/washing_machine.rst:267
+#: 7d0c1eed919f4b07add3be43315a8c7b
 msgid "8-program catalogue defaults (temperature/spin/total + five stage minutes)"
 msgstr "8 个程序的目录默认值（温度 / 转速 / 总时长及五阶段时长）"
 
-#: ../../source/examples/washing_machine.rst:269
-#: afb7c01a25b7459787220dc1e839cf1a
+#: ../../source/examples/washing_machine.rst:270
+#: 2cd9311a18b24a5181fb0fd861573f0d
 msgid "Program"
 msgstr "程序"
 
-#: ../../source/examples/washing_machine.rst:270
-#: 8ae8ca1e78c54926836aef259972e300
+#: ../../source/examples/washing_machine.rst:271
+#: 48f8bc163911499f8c0489be02d584f4
 msgid "Temp"
 msgstr "温度"
 
-#: ../../source/examples/washing_machine.rst:271
-#: 1a3675e0ca844d6e8c30bb029ac6711b
+#: ../../source/examples/washing_machine.rst:272
+#: c777f40337524570838f61fd087f2cb2
 msgid "Spin"
 msgstr "转速"
 
-#: ../../source/examples/washing_machine.rst:272
-#: 36e8da72fb964fe0992c2d5b5fb06982
+#: ../../source/examples/washing_machine.rst:273
+#: 6667110d11cd442e903545fc49b44eeb
 msgid "Total"
 msgstr "总时长"
 
-#: ../../source/examples/washing_machine.rst:273
-#: 78e3b782014847d3aba84ae354ae4d1e
+#: ../../source/examples/washing_machine.rst:274
+#: 7ab8d58e13794b048e29661b80cddf8a
 msgid "Steam soak"
 msgstr "蒸汽浸泡"
 
-#: ../../source/examples/washing_machine.rst:274
-#: d7f5864c4624458ab3d809f643e58283
+#: ../../source/examples/washing_machine.rst:275
+#: b12ba231f8ed4f21a2fa08a47bf507b8
 msgid "Main wash"
 msgstr "主洗"
 
-#: ../../source/examples/washing_machine.rst:275
-#: 22c4a87c4f4a4a3cb9c5c9459407bfc4
+#: ../../source/examples/washing_machine.rst:276
+#: ae8f4dfc05f443d2b6af2f9899b47129
 msgid "One rinse"
 msgstr "一次漂洗"
 
-#: ../../source/examples/washing_machine.rst:276
-#: ce2b73dd45144f709ff7d1e7dcbfd909
+#: ../../source/examples/washing_machine.rst:277
+#: 1ebc8eb98f2949488c99bd4b71c146c4
 msgid "Softener rinse"
 msgstr "柔顺漂洗"
 
-#: ../../source/examples/washing_machine.rst:277
-#: d8c647e664ec436bb094fee50b30967b
+#: ../../source/examples/washing_machine.rst:278
+#: ca63f5c6be5149ca82d20b659925730c
 msgid "Final spin"
 msgstr "终甩"
 
-#: ../../source/examples/washing_machine.rst:278
-#: 176e8dc06850428fb1adf50b6c6ed4b3
+#: ../../source/examples/washing_machine.rst:279
+#: 70a2c3acfe4d4941bbc2e6eb6191f6a1
 msgid "Daily wash"
 msgstr "日常洗"
 
-#: ../../source/examples/washing_machine.rst:279
-#: ../../source/examples/washing_machine.rst:297
-#: ../../source/examples/washing_machine.rst:315
-#: ../../source/examples/washing_machine.rst:333
-#: 83cb3e8f6cbd43bf8f917d3e0ee4d391 d851eb505f374bdc97e58d2048a65ccb
-#: ddf8304bbf5847a89e8e3355e7db3d13 dfc236380101486eaa638ec5611d7479
+#: ../../source/examples/washing_machine.rst:280
+#: ../../source/examples/washing_machine.rst:298
+#: ../../source/examples/washing_machine.rst:316
+#: ../../source/examples/washing_machine.rst:334
+#: 02e37135f03644489f86bdd66326274a 44884bbd099b4cfaa4b82cec16780ff0
+#: 5af259a50a414ceabb7db290353c80a1 c2a8ebf5159141b8b3f7c491290c141d
 msgid "30°C"
 msgstr "30°C"
 
-#: ../../source/examples/washing_machine.rst:280
-#: ../../source/examples/washing_machine.rst:289
-#: ../../source/examples/washing_machine.rst:307
-#: ../../source/examples/washing_machine.rst:316
-#: 10d1ead475844c7ca4f05e80fbc69ccb 970c53b9d33748b29ff9e612eebd918b
-#: a121000950b648aabc1d9f225195c239 f41321f3291f484e826495ac875707d1
+#: ../../source/examples/washing_machine.rst:281
+#: ../../source/examples/washing_machine.rst:290
+#: ../../source/examples/washing_machine.rst:308
+#: ../../source/examples/washing_machine.rst:317
+#: 743531b48edf4c9ea1fa0bc9236edccb 90dd079e1e3d428fb9c296e4f89a7691
+#: 9c43184e8b1245eebd6506835c8327d8 a672fcb7c2ae45d7b703974bd409ce45
 msgid "800"
 msgstr "800"
 
-#: ../../source/examples/washing_machine.rst:281
-#: 22ea97b20249408f9865dd2bf1a21479
+#: ../../source/examples/washing_machine.rst:282
+#: 740cfb91ff7a48f7898f8a32ae11cc7b
 msgid "58"
 msgstr "58"
 
-#: ../../source/examples/washing_machine.rst:282
-#: ../../source/examples/washing_machine.rst:300
-#: ../../source/examples/washing_machine.rst:309
-#: ../../source/examples/washing_machine.rst:327
-#: 365bcebdd209495ab1aab72fd894e3f4 a1a3f29af66b41dcb3310fe07ac8d0ef
-#: e94af4f0636c43ebb55fb5f4c36ec328 eac415c7226c45c79975450e3426bb92
+#: ../../source/examples/washing_machine.rst:283
+#: ../../source/examples/washing_machine.rst:301
+#: ../../source/examples/washing_machine.rst:310
+#: ../../source/examples/washing_machine.rst:328
+#: 55178c7b4e5a4b1c8133a1e34ba1dcb0 cd65b9b9557e49809551fab61cae938a
+#: d779adb3380a4a99bc101f663955a338 eeedc42a3e2541d4946ff35c743aa2f8
 msgid "—"
 msgstr "—"
 
-#: ../../source/examples/washing_machine.rst:283
-#: ../../source/examples/washing_machine.rst:301
-#: ae4f919665ee4bce984f6cb12e72f7bf de7aca13f00f4e0cb7eb28a89a83dd84
+#: ../../source/examples/washing_machine.rst:284
+#: ../../source/examples/washing_machine.rst:302
+#: 9085c251de754f3ca814183cff7275fb fafecc4bda3b4ba595ed875fa3280a54
 msgid "32"
 msgstr "32"
 
-#: ../../source/examples/washing_machine.rst:284
-#: 9e560a3c910243108036c8c8a6d8b840
+#: ../../source/examples/washing_machine.rst:285
+#: 97a6deec0918483299118c5f66914745
 msgid "10"
 msgstr "10"
 
-#: ../../source/examples/washing_machine.rst:285
+#: ../../source/examples/washing_machine.rst:286
+#: ../../source/examples/washing_machine.rst:304
+#: ../../source/examples/washing_machine.rst:313
+#: ../../source/examples/washing_machine.rst:322
+#: ../../source/examples/washing_machine.rst:331
+#: ../../source/examples/washing_machine.rst:340
+#: ../../source/examples/washing_machine.rst:349
+#: 01c99126fff946458d93e048d6527f0f 46e8b475b5454f4f8eed49fd9425182a
+#: 5c3f7d1514094316bbebb415304bec13 6319bcfd02bd4f46ba5328b327724dc1
+#: 9845d97b958240e1aa8b9538b8c08031 98f457b28c634b6f869e066190cf170a
+#: d0247f35f8fb4302a8cc6afb80e303fa
+msgid "5"
+msgstr "5"
+
+#: ../../source/examples/washing_machine.rst:287
+#: ../../source/examples/washing_machine.rst:296
+#: 4cd41b74b5204a6b97ba2c39625b467c bf925c5d01124b499a7169f245d1979e
+msgid "11"
+msgstr "11"
+
+#: ../../source/examples/washing_machine.rst:288
+#: 5dc8114fa0e64815a98fb3a582844559
+msgid "Heavy soil"
+msgstr "重污洗"
+
+#: ../../source/examples/washing_machine.rst:289
+#: ../../source/examples/washing_machine.rst:343
+#: 87c87b1311904d818934ca0dae3265af c0fa8989665444c88d73aa80d100aa91
+msgid "40°C"
+msgstr "40°C"
+
+#: ../../source/examples/washing_machine.rst:291
+#: a358aafc6b844353b76f7fda341e5b96
+msgid "97"
+msgstr "97"
+
+#: ../../source/examples/washing_machine.rst:292
+#: ../../source/examples/washing_machine.rst:319
+#: ../../source/examples/washing_machine.rst:337
+#: ../../source/examples/washing_machine.rst:346
+#: 037fd9937d5840f0b8cf21d31b840b9e 052b6d2fe97e4ad4aa84ca0ce812580d
+#: 5050516a7e164de8849c016d56ddc72d c30214ea6a244c2bb25010fdd2915c15
+msgid "30"
+msgstr "30"
+
+#: ../../source/examples/washing_machine.rst:293
+#: 250759114e704eaaa8621c61f0de5287
+msgid "37"
+msgstr "37"
+
+#: ../../source/examples/washing_machine.rst:294
+#: 0e2ec04cf44948eda0524323a22af696
+msgid "12"
+msgstr "12"
+
+#: ../../source/examples/washing_machine.rst:295
+#: ../../source/examples/washing_machine.rst:314
+#: ../../source/examples/washing_machine.rst:323
+#: ../../source/examples/washing_machine.rst:341
+#: ../../source/examples/washing_machine.rst:350
+#: 0a25ea19664f42499ce83198932414d4 390a63b6f2904fa0a8d559e34ab15061
+#: 4cee67d282ee4de588c42b1e3df12086 88aba6b34a10441d83c4c49b8f4eec58
+#: a85bd202085c49568e3526da7adcda12
+msgid "7"
+msgstr "7"
+
+#: ../../source/examples/washing_machine.rst:297
+#: c388554680744927b2520a7e99f32ff7
+msgid "Wool"
+msgstr "羊毛洗"
+
+#: ../../source/examples/washing_machine.rst:299
+#: ../../source/examples/washing_machine.rst:335
+#: ../../source/examples/washing_machine.rst:344
+#: 20af504b43f34486b9af290fb7c9aa84 85106f009f8c436293059f3fcb009793
+#: e87a313b1c2b49d7820a66b8861328e4
+msgid "600"
+msgstr "600"
+
+#: ../../source/examples/washing_machine.rst:300
+#: e63c97c313eb4eb193fc83b4ee140543
+msgid "52"
+msgstr "52"
+
 #: ../../source/examples/washing_machine.rst:303
 #: ../../source/examples/washing_machine.rst:312
 #: ../../source/examples/washing_machine.rst:321
 #: ../../source/examples/washing_machine.rst:330
 #: ../../source/examples/washing_machine.rst:339
 #: ../../source/examples/washing_machine.rst:348
-#: 0d32b3a5115a4b9ba8111159e2df1a1d 559032b745cf470f97135c51db4c7c5e
-#: 8cc0cb8af5b74ab4bcf5a1db82339110 ac5e0c8ae99c42b3b9fbb94f0f6c574b
-#: bce1a66040374d25936199b53b4936bb d253841c2f5b41f8808d31c956243b88
-#: fd32004254e845d0901e3c2515d10886
-msgid "5"
-msgstr "5"
-
-#: ../../source/examples/washing_machine.rst:286
-#: ../../source/examples/washing_machine.rst:295
-#: 77d660def7e5434d8a7cae7d9f87354e cad813325c534012a7fa71ad81e87387
-msgid "11"
-msgstr "11"
-
-#: ../../source/examples/washing_machine.rst:287
-#: ee68a61e966c4eb3bb9d96bef0df1b08
-msgid "Heavy soil"
-msgstr "重污洗"
-
-#: ../../source/examples/washing_machine.rst:288
-#: ../../source/examples/washing_machine.rst:342
-#: 48fb1a276bf14c1a8c195185b0125b9e b47b222d7ebb4f399f5514380c46e8d6
-msgid "40°C"
-msgstr "40°C"
-
-#: ../../source/examples/washing_machine.rst:290
-#: 2dd3cd9b1a0546e58c75c7e40cd2f15e
-msgid "97"
-msgstr "97"
-
-#: ../../source/examples/washing_machine.rst:291
-#: ../../source/examples/washing_machine.rst:318
-#: ../../source/examples/washing_machine.rst:336
-#: ../../source/examples/washing_machine.rst:345
-#: 051b4fc598914b53aa9cc7aaac4a15ba 161d5802fb2941baad2ae8e74f927604
-#: c5c2d304424c4d74bd2e7466ed4cd4df d1ac5aef693a4845a60c25a6de6f7c80
-msgid "30"
-msgstr "30"
-
-#: ../../source/examples/washing_machine.rst:292
-#: 8313ba72b48a4505bf572ea209e0416f
-msgid "37"
-msgstr "37"
-
-#: ../../source/examples/washing_machine.rst:293
-#: 30713d98712a4ed591a15f0016b7ac0f
-msgid "12"
-msgstr "12"
-
-#: ../../source/examples/washing_machine.rst:294
-#: ../../source/examples/washing_machine.rst:313
-#: ../../source/examples/washing_machine.rst:322
-#: ../../source/examples/washing_machine.rst:340
-#: ../../source/examples/washing_machine.rst:349
-#: 013607fc3f8244b7aae2d0e42725a748 26e0deef38f74fcf9a145df3d77058a4
-#: 4306926204764191998faa335e2fec8d 8267dce5977644f8b93958c075202bcc
-#: f68a1b3acb5c44808caee48a8e05f314
-msgid "7"
-msgstr "7"
-
-#: ../../source/examples/washing_machine.rst:296
-#: a72cefa668a547e08d6bdd00b57ed814
-msgid "Wool"
-msgstr "羊毛洗"
-
-#: ../../source/examples/washing_machine.rst:298
-#: ../../source/examples/washing_machine.rst:334
-#: ../../source/examples/washing_machine.rst:343
-#: 2f175aa017424d569b6fb728fce8eeb4 8f8ee87e3c4145909649ccfc79157180
-#: a6a83b0eee5a486f989c7ad9191205af
-msgid "600"
-msgstr "600"
-
-#: ../../source/examples/washing_machine.rst:299
-#: e6da8b40a96745799f23135e16b029d0
-msgid "52"
-msgstr "52"
-
-#: ../../source/examples/washing_machine.rst:302
-#: ../../source/examples/washing_machine.rst:311
-#: ../../source/examples/washing_machine.rst:320
-#: ../../source/examples/washing_machine.rst:329
-#: ../../source/examples/washing_machine.rst:338
-#: ../../source/examples/washing_machine.rst:347
-#: 2585e97755af4a49b2a8b782edc46424 64db3f9bcf3e47fc87e2c67e4a7fac13
-#: 9ad15b7e72a9483fa21ca24224aac6c6 9c83019887314d7c90581428a63e6280
-#: efc9d86b86ff4e539515d81597a3aad9 f436ce3334564817bf933c8db0dc127b
+#: 24059c3bda324ceaa4b539c52f6c69ee 3f77b19b94e142c0b01b713e3bb3ae19
+#: 6a0b28a8e6d24b5fb0ac425236ff14a8 7f01aca452fe45219a52eaa9b7458de0
+#: 8c28480a12b14d70bda010e04422a8ee baa0e22b6b1b43f8bf0236e73a978f91
 msgid "9"
 msgstr "9"
 
-#: ../../source/examples/washing_machine.rst:304
-#: ef6f6f757fbe4958beec990da17626b2
+#: ../../source/examples/washing_machine.rst:305
+#: 61530b6a071a47c3b0519d65cb7e21cc
 msgid "6"
 msgstr "6"
 
-#: ../../source/examples/washing_machine.rst:305
-#: f2816a3eff6c497ca71d2c0ae0afdc0b
+#: ../../source/examples/washing_machine.rst:306
+#: 21c7141f7bd4480ab828b3d0a45de521
 msgid "Dark denim"
 msgstr "深色牛仔洗"
 
-#: ../../source/examples/washing_machine.rst:306
-#: b499276bb9374e208be84d9187101aeb
+#: ../../source/examples/washing_machine.rst:307
+#: d90bd16e8bc449b2b479a53ad7d6e0b7
 msgid "cold"
 msgstr "常温"
 
-#: ../../source/examples/washing_machine.rst:308
-#: 16aa772ceacb4a40afad55e704f6a6ac
+#: ../../source/examples/washing_machine.rst:309
+#: 579ffc7c935c49649463e11e23e4b59a
 msgid "50"
 msgstr "50"
 
-#: ../../source/examples/washing_machine.rst:310
-#: 92b235466a8248ea9f053799b9e45be8
+#: ../../source/examples/washing_machine.rst:311
+#: 40854b06e00142eeab5a738d2930ce48
 msgid "29"
 msgstr "29"
 
-#: ../../source/examples/washing_machine.rst:314
-#: 0b128b26e3e047c39cab20c687a10bcc
+#: ../../source/examples/washing_machine.rst:315
+#: fb5e0d5f474c4e63863b1229c09fda3e
 msgid "Gentle"
 msgstr "轻柔洗"
 
-#: ../../source/examples/washing_machine.rst:317
-#: ../../source/examples/washing_machine.rst:335
-#: 161061ae558544858b50f4178f0243a4 e2e45f2f1a024070b19d788ea9c30acc
+#: ../../source/examples/washing_machine.rst:318
+#: ../../source/examples/washing_machine.rst:336
+#: 08d0ca182eec4ca1961944459bc980f4 ffc2305b9a1f419e87e81bbfa079f103
 msgid "75"
 msgstr "75"
 
-#: ../../source/examples/washing_machine.rst:319
-#: ../../source/examples/washing_machine.rst:337
-#: 61692dfc73aa4135b92b7a3832f7d76b cea2ad31567747c49355c003bcfc7ecb
+#: ../../source/examples/washing_machine.rst:320
+#: ../../source/examples/washing_machine.rst:338
+#: 9ba26e7224174d81a957727e9873e25d d5648ec8dc234b6fae355d400341e1fb
 msgid "24"
 msgstr "24"
 
-#: ../../source/examples/washing_machine.rst:323
-#: f9fbed32c95448588e10ad35e7d0c085
+#: ../../source/examples/washing_machine.rst:324
+#: 7326809ac0524131bdd5994ba02f81a5
 msgid "Protective 20°C"
 msgstr "保护洗（20°C）"
 
-#: ../../source/examples/washing_machine.rst:324
-#: ca557f9336984b44ad77e29efbcf3327
+#: ../../source/examples/washing_machine.rst:325
+#: b19d06293dda4a68a9064b647f45f591
 msgid "20°C"
 msgstr "20°C"
 
-#: ../../source/examples/washing_machine.rst:325
-#: 6ee402bce2da430a977ba78b12cfe9d0
+#: ../../source/examples/washing_machine.rst:326
+#: ac468dac28b945d9b8705bba1211cbe3
 msgid "400"
 msgstr "400"
 
-#: ../../source/examples/washing_machine.rst:326
-#: c06c3564d83e4412a1591125f3695e79
+#: ../../source/examples/washing_machine.rst:327
+#: d312c88ce73f49d9ae71cf9ebcd8213c
 msgid "53"
 msgstr "53"
 
-#: ../../source/examples/washing_machine.rst:328
-#: cb5a5a4aa25743c9ba66f694df312f10
+#: ../../source/examples/washing_machine.rst:329
+#: a3d22ea27dda4f54a04c2797399aa007
 msgid "31"
 msgstr "31"
 
-#: ../../source/examples/washing_machine.rst:331
-#: 0b0d0ed3f42044a1b77ea566a94e705f
+#: ../../source/examples/washing_machine.rst:332
+#: 1a7d5e0ae8784ba0bee966503e5a36d3
 msgid "8"
 msgstr "8"
 
-#: ../../source/examples/washing_machine.rst:332
-#: fea28891e4854b4c9c25750396a710c6
+#: ../../source/examples/washing_machine.rst:333
+#: bc861bad893a4433b549144ea8667acb
 msgid "Protective 30°C"
 msgstr "保护洗（30°C）"
 
-#: ../../source/examples/washing_machine.rst:341
-#: 272d467303c34075a079b26204264bc3
+#: ../../source/examples/washing_machine.rst:342
+#: 68e13f824c3641e59469741a6c757e73
 msgid "Protective 40°C"
 msgstr "保护洗（40°C）"
 
-#: ../../source/examples/washing_machine.rst:344
-#: 0fad7310ff994c56b847da2c533e347e
+#: ../../source/examples/washing_machine.rst:345
+#: ee1739c1dc41430f8f8c61c32dd5f9ea
 msgid "85"
 msgstr "85"
 
-#: ../../source/examples/washing_machine.rst:346
-#: faebda5cf5ed425a80985d5c8e0622df
+#: ../../source/examples/washing_machine.rst:347
+#: f2ba284bb964458dba6c8d0007e7291e
 msgid "34"
 msgstr "34"
 
-#: ../../source/examples/washing_machine.rst:352
-#: 41b497142b9845e8a2ce0dbc2fdfa9b2
+#: ../../source/examples/washing_machine.rst:353
+#: 0f314d9d55414f9c8e9058e4ec3ac194
 msgid "Parity evidence"
 msgstr "对等性证据"
 
-#: ../../source/examples/washing_machine.rst:354
-#: 183cc704ae394d458bc5d74de339cb5c
+#: ../../source/examples/washing_machine.rst:355
+#: 6d40e2a19d1a41a2aa5bccdcbe612123
 msgid ""
 "The rule engine matches the Python reference ``washing_machine_expert`` "
 "with zero divergence over the **5,000 committed sample cases** "
@@ -1025,8 +1026,8 @@ msgstr ""
 "上零差异（``test_package/resources/parity_cases.sample.csv``）。八个程序与四种状态码全部出现，仅牛仔分支就提供"
 " 640 行，所以样本不是一段短前缀。它覆盖了污渍、起球以及污渍加温度作为拆分原因；只以可见污染为唯一原因的用例在这里没有出现。"
 
-#: ../../source/examples/washing_machine.rst:362
-#: b7b9143b0feb4fa998bafac3a71bb9ba
+#: ../../source/examples/washing_machine.rst:363
+#: 2ffe1a715151464b935ce996f4c565c9
 msgid ""
 "A larger sweep run outside this repository is not evidence here: its logs"
 " are not shipped. On the adaptive half the evidence is the 78 frozen "

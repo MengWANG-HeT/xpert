@@ -11,11 +11,11 @@ The artefact in memory
 ----------------------
 
 A ``Model`` is two version strings, a shared object, an order and a map of
-attributes (``model.hpp:72``). The shared object holds the vocabularies, bin
-edges and constraints (``model.hpp:75``); the order is target names
-(``model.hpp:76``) and the map is keyed by them (``model.hpp:77``).
+attributes (``model.hpp:81``). The shared object holds the vocabularies, bin
+edges and constraints (``model.hpp:84``); the order is target names
+(``model.hpp:85``) and the map is keyed by them (``model.hpp:86``).
 
-One ``Attribute`` is one target (``model.hpp:57``). Four members carry what
+One ``Attribute`` is one target (``model.hpp:63``). Four members carry what
 inference reads, one flag decides whether the fallback row learns, and one member
 nothing reads:
 
@@ -28,16 +28,16 @@ nothing reads:
      - Read by
    * - ``support``
      - the target's own output vocabulary: category names or bin edges
-     - the returned value and the row width (``infer.hpp:55``)
+     - the returned value and the row width (``infer.hpp:67``)
    * - ``condition_schema``
      - the evidence dimensions, each with a name, a source and a value type
-     - locating a row and sizing it (``infer.hpp:230``)
+     - locating a row and sizing it (``infer.hpp:263``)
    * - ``arrays``
      - the arrays, keyed by name: counts and, optionally, a mask
-     - every read and every increment (``infer.hpp:98``)
+     - every read and every increment (``infer.hpp:116``)
    * - ``gate``
      - whether the field applies at all, and the sentinel when it does not
-     - the branch before inference (``infer.hpp:799``)
+     - the branch before inference (``infer.hpp:865``)
    * - ``m0_frozen``
      - whether feedback may move the fallback row
      - the update (``update.hpp:167``)
@@ -45,7 +45,7 @@ nothing reads:
      - a list the loader copies
      - nothing here: no inference or update code reads it (``model.cpp:118``)
 
-An array is a dtype tag, a shape and a payload (``model.hpp:29``). Its four
+An array is a dtype tag, a shape and a payload (``model.hpp:32``). Its four
 accessors check neither bound nor dtype (``model.hpp:9``), so a wrong accessor is
 a crash rather than an error.
 
@@ -54,9 +54,9 @@ Target values are not in ``shared``
 
 The two vocabularies are separate, and confusing them produces an index that
 means nothing. An observed categorical dimension's values live in
-``shared.vocabularies[domain]``, which sizes the dimension (``infer.hpp:241``); a
+``shared.vocabularies[domain]``, which sizes the dimension (``infer.hpp:274``); a
 target's values live in its own ``support``, which inference returns
-(``infer.hpp:55``). A name can appear in both at different positions, so compare
+(``infer.hpp:67``). A name can appear in both at different positions, so compare
 by text, not by index.
 
 Two arrays and one flag
@@ -69,16 +69,16 @@ of ``k`` entries (``uniform_model.hpp:165``), used when a cell holds no
 evidence.
 
 "Empty" is computed, not stored: a row counts as empty when all its entries are
-equal (``infer.hpp:82``). A row of ``[2, 2, 2]`` is therefore as empty as
+equal (``infer.hpp:97``). A row of ``[2, 2, 2]`` is therefore as empty as
 ``[1, 1, 1]``, and inference falls back to ``m0_alpha`` for both
-(``infer.hpp:110``). Nothing in the file records that a row was once different.
+(``infer.hpp:128``). Nothing in the file records that a row was once different.
 
 ``m0_frozen`` guards exactly one write. When it is true, feedback skips the
 ``m0_alpha`` increment (``update.hpp:167``) while ``alpha`` still learns
 (``update.hpp:216``). The builder sets it true on every attribute it emits
 (``uniform_model.hpp:171``), so a delivered uniform model keeps its fallback at
 the declared distribution while a located cell can still move. The flag is a
-boolean in the header, defaulting to false when absent (``model.hpp:67``).
+boolean in the header, defaulting to false when absent (``model.hpp:73``).
 
 What the loader accepts, and how it refuses
 -------------------------------------------
@@ -123,7 +123,7 @@ format from shape: a file that is not a whole model is
 
 Version is presence, not compatibility. The loader compares ``schema_version``
 with nothing (``model.cpp:94``); neither loader signature takes an expected
-version (``model.hpp:96``), and the code named for a version mismatch has no
+version (``model.hpp:114``), and the code named for a version mismatch has no
 producer here (``error.hpp:13``). A file that declares any non-empty version
 loads the same way; comparing it is the caller's job.
 
@@ -132,7 +132,7 @@ The same asymmetry runs through the rest of the header. A missing
 without a presence check and the string accessor answers empty for a missing
 value (``model.cpp:113``, ``json.hpp:70``). A missing ``arrays`` member leaves
 the attribute with no arrays (``model.cpp:121``), which inference later reports
-as a shape failure (``infer.hpp:101``). The loader validates addresses, not
+as a shape failure (``infer.hpp:119``). The loader validates addresses, not
 meaning.
 
 The uniform builder: a valid model, nothing learned
@@ -148,9 +148,9 @@ rather than being refused (``uniform_model.hpp:87``). ``finish()`` returns the
 model by value (``uniform_model.hpp:120``); nothing validates it on the way out.
 
 What it leaves unlearned is deliberate. Every cell is equal, so every cell is
-empty by the equality test (``infer.hpp:82``) and every answer comes from
-``m0_alpha`` (``infer.hpp:110``). With equal entries the mode is the lowest
-index (``infer.hpp:156``), which is why an untrained model answers the first
+empty by the equality test (``infer.hpp:97``) and every answer comes from
+``m0_alpha`` (``infer.hpp:128``). With equal entries the mode is the lowest
+index (``infer.hpp:177``), which is why an untrained model answers the first
 declared value in every row — and why the builder's comment requires that first
 value to be the conservative one (``uniform_model.hpp:94``). The builder also
 cannot report a failure: each declaration returns the builder itself, and the

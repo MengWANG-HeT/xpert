@@ -57,7 +57,7 @@ Entry points
 
 ``infer`` validates the request first and then walks ``topology_order``; a
 failure at either stage is returned as-is, so the code you see is the one the
-failing attribute produced (``infer.hpp:1034``).
+failing attribute produced (``infer.hpp:1102``).
 
 Data shapes
 -----------
@@ -72,7 +72,7 @@ Data shapes
      - Default meaning
    * - ``Array``
      - a dtype tag, a shape, and float or int32 payload
-     - float32 or int32, little-endian, row-major (``model.hpp:28``)
+     - float32 or int32, little-endian, row-major (``model.hpp:29``)
      - an empty shape with empty payload
    * - ``Model``
      - schema and model versions, shared vocabularies, an order, the attributes
@@ -126,17 +126,17 @@ changes the answer:
      - ``XPERT_ERR_FEEDBACK_RANGE``
      - enforced
 
-`validate_request` reads the rule at ``infer.hpp:964`` and turns exactly one
+`validate_request` reads the rule at ``infer.hpp:1029`` and turns exactly one
 string into permission — ``soft`` is ``rule == "m0_fallback"``
-(``infer.hpp:965``). An absent field on a dimension that is not soft is refused
-there (``infer.hpp:977``), and a dimension carrying `binarize_members` skips the
-same check for a different reason (``infer.hpp:979``). Where a check does run, a
+(``infer.hpp:1030``). An absent field on a dimension that is not soft is refused
+there (``infer.hpp:1042``), and a dimension carrying `binarize_members` skips the
+same check for a different reason (``infer.hpp:1044``). Where a check does run, a
 categorical has to be a member of ``shared.vocabularies[domain]``
-(``infer.hpp:1005``, ``infer.hpp:1016``), and a binned value has to satisfy
+(``infer.hpp:1070``, ``infer.hpp:1081``), and a binned value has to satisfy
 ``lo < v <= hi`` against the first and last edge: the lower edge itself is not a
-usable value, the upper one is (``infer.hpp:999``). Only a dimension whose
+usable value, the upper one is (``infer.hpp:1064``). Only a dimension whose
 `source` begins with `observed` is checked at all; an `upstream` dimension is
-not (``infer.hpp:957``).
+not (``infer.hpp:1022``).
 
 Two cases the schema's own comment describes as three
 -----------------------------------------------------
@@ -146,8 +146,8 @@ The comment above `validate_request` names three cases — `m0_fallback`,
 same case:
 
 - **`safe_abstain` and an absent `missing_rule` are refused identically.** The
-  fallback compares against the literal ``"safe_abstain"`` (``infer.hpp:644``)
-  and against the empty string (``infer.hpp:647``), and both return
+  fallback compares against the literal ``"safe_abstain"`` (``infer.hpp:701``)
+  and against the empty string (``infer.hpp:704``), and both return
   ``XPERT_ERR_FEEDBACK_RANGE`` — as `validate_request` does for both. A model
   that writes `safe_abstain` and one that writes nothing cannot be told apart
   by their behaviour.
@@ -156,8 +156,8 @@ same case:
   *value* reaches neither named branch: `validate_request` treats it as strict,
   because it is not `m0_fallback`, while `conditional_dist` treats it as soft,
   because it is not `safe_abstain` and not empty. `infer` and `apply_feedback`
-  validate first (``infer.hpp:1026``, ``update.hpp:133``) and refuse;
-  `infer_attribute` does not validate (``infer.hpp:730``) and falls back. The
+  validate first (``infer.hpp:1094``, ``update.hpp:133``) and refuse;
+  `infer_attribute` does not validate (``infer.hpp:796``) and falls back. The
   same model file answers differently depending on which entry point you call.
 
 Both statements were measured rather than read off the comment. With a
@@ -184,13 +184,13 @@ When it says no
      - the header parsed but a required member is missing or the wrong type, such as the attribute list (``model.cpp:98``)
      - regenerate the model with the tool that wrote it; do not hand-edit the header
    * - ``XPERT_ERR_FEEDBACK_RANGE``
-     - a required observation is absent or outside its vocabulary (``infer.hpp:977``), or a feedback value is not in the target's support
+     - a required observation is absent or outside its vocabulary (``infer.hpp:1042``), or a feedback value is not in the target's support
      - supply a value the vocabulary contains, or mark the dimension as one that may fall back
    * - ``XPERT_ERR_FEEDBACK_INCONSISTENT``
      - the selections contradict each other structurally (``update.hpp:139``)
      - drop or correct one selection; a whole feedback is refused, not repaired
    * - ``XPERT_ERR_STATE_CORRUPT``
-     - a stored distribution sums to zero or otherwise cannot be normalised (``infer.hpp:127``)
+     - a stored distribution sums to zero or otherwise cannot be normalised (``infer.hpp:145``)
      - reload the model, or rebuild the prior; the stored state, not the request, is the problem
 
 The enum declares more codes than this engine returns today.

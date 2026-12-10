@@ -156,8 +156,8 @@ The shipped model declares twelve attributes and a ``topology_order`` of
 twelve, so inference walks a dependency chain. Drying is gated by the drying
 switch: where ``execution_plan.dry_enabled`` is 0 the frozen vectors record
 ``dry_temperature_c`` and ``dry_minutes`` as ``not_applicable``. Each attribute
-runs locate-cell → build and mask → gate → take the mode (``infer.hpp:98``,
-``infer.hpp:800``, ``infer.hpp:1052``).
+runs locate-cell → build and mask → gate → take the mode (``infer.hpp:116``,
+``infer.hpp:866``, ``infer.hpp:1120``).
 
 No prior figure appears here: ``domain-prior`` reads a mirrored pack and no
 washing-machine Bayesian pack is registered. The model's first anchor, a clean

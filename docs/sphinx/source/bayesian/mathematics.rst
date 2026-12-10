@@ -29,7 +29,7 @@ draw:
 
 The likelihood is not written as a formula in the code; it is what the two
 operations add up to. Normalisation turns the concentration row into a
-categorical parameter vector (``infer.hpp:130``), and an update adds one
+categorical parameter vector (``infer.hpp:148``), and an update adds one
 realised value to it (``update.hpp:216``), which is the count a categorical
 observation contributes.
 
@@ -41,12 +41,12 @@ is why the entire learned state of a model is the array itself
 builder starts every entry at one (``uniform_model.hpp:160``) and the update
 only ever adds one, so positivity holds for anything this library builds; the
 only runtime check on it is the total, which must be positive before it is
-divided by (``infer.hpp:126``).
+divided by (``infer.hpp:144``).
 
 The entries of ``alpha`` are counts — concentrations, pseudo-counts — and not
 probabilities. A row ``[1, 5, 1, 1]`` and a row ``[2, 10, 2, 2]`` describe the
 same distribution; only the ratios matter, and the ratios are produced by
-division at inference time (``infer.hpp:130``). The array is two-dimensional,
+division at inference time (``infer.hpp:148``). The array is two-dimensional,
 ``[cells, K]``, exactly when conditioning dimensions exist: the update writes
 ``cell * k + bin`` (``update.hpp:216``), which is row-major indexing into such a
 table, and falls back to a flat ``[K]`` row when there are none
@@ -62,7 +62,7 @@ row index. The flattening is the usual row-major one:
 
 where :math:`i_d \in [0, D_d)` is the located index of dimension :math:`d` and
 :math:`D_d` its size. ``ravel`` computes exactly this product-accumulate form
-(``infer.hpp:33``).
+(``infer.hpp:36``).
 
 The update
 ----------
@@ -131,9 +131,9 @@ normalises:
 
    q_k \;=\; \frac{\alpha_{c,k}}{\sum_{j=1}^{K} \alpha_{c,j}} .
 
-The denominator is accumulated at ``infer.hpp:123`` and the division is
-``infer.hpp:130``; a non-positive total is refused as
-``XPERT_ERR_STATE_CORRUPT`` (``infer.hpp:126``), because the normalisation
+The denominator is accumulated at ``infer.hpp:141`` and the division is
+``infer.hpp:148``; a non-positive total is refused as
+``XPERT_ERR_STATE_CORRUPT`` (``infer.hpp:144``), because the normalisation
 that must follow would divide by zero.
 
 A cell may hold no evidence, in which case the fallback row is used instead:
@@ -147,12 +147,12 @@ A cell may hold no evidence, in which case the fallback row is used instead:
      \dfrac{\alpha_{c,k}}{\sum_{j} \alpha_{c,j}}, & \text{otherwise}.
    \end{cases}
 
-The branch is taken at ``infer.hpp:114``, the fallback copy is
-``infer.hpp:117``, and the ordinary branch is ``infer.hpp:122``.
+The branch is taken at ``infer.hpp:132``, the fallback copy is
+``infer.hpp:135``, and the ordinary branch is ``infer.hpp:140``.
 
 "Empty" has a precise meaning here that is not "all counts are zero": a cell is
-empty when all of its entries are equal (``infer.hpp:82``, comparison at
-``infer.hpp:90``). A row of ``[3, 3, 3]`` is as empty as a row of ``[1, 1, 1]``,
+empty when all of its entries are equal (``infer.hpp:97``, comparison at
+``infer.hpp:105``). A row of ``[3, 3, 3]`` is as empty as a row of ``[1, 1, 1]``,
 because in both the evidence is uniform. A single feedback to any bin makes the
 row non-uniform, and from that call onward the cell stops falling back.
 
@@ -164,9 +164,9 @@ Finally the legality mask is applied and the result renormalised:
    r_k \;=\; \frac{q^{(0)}_k \, M_{c,k}}{\sum_{j} q^{(0)}_j \, M_{c,j}},
    \qquad M_{c,k} \in \{0, 1\},
 
-with the multiplication at ``infer.hpp:139``, the zero-total refusal
-``XPERT_ERR_STATE_CORRUPT`` at ``infer.hpp:142``, and the second division at
-``infer.hpp:146``. The mask is applied after the posterior, not folded into it:
+with the multiplication at ``infer.hpp:157``, the zero-total refusal
+``XPERT_ERR_STATE_CORRUPT`` at ``infer.hpp:160``, and the second division at
+``infer.hpp:164``. The mask is applied after the posterior, not folded into it:
 a count can be added to a masked bin and the mask still removes it here.
 
 The decision
@@ -179,8 +179,8 @@ Inference returns the largest entry of the masked, normalised vector:
 
    \hat{y} \;=\; \mathrm{support}\!\left[\,\min\left\{k : r_k = \max_{j} r_j\right\}\,\right] .
 
-The call is ``infer.hpp:1052``; the comparison lives in ``argmax_index`` and is
-strict, so the scan keeps the first index of a tie (``infer.hpp:156``). The
+The call is ``infer.hpp:1120``; the comparison lives in ``argmax_index`` and is
+strict, so the scan keeps the first index of a tie (``infer.hpp:177``). The
 order of the values is therefore part of the decision, and
 ``support.conservative_index`` is the declaration that says so: the uniform
 builder writes it as zero (``uniform_model.hpp:146``), and the pack conformance
@@ -194,8 +194,8 @@ The gate is not part of the posterior
 -------------------------------------
 
 A gated attribute answers a different question, and the gate runs before any
-distribution exists. ``eval_deterministic_gate`` is called at ``infer.hpp:799``;
-``conditional_dist`` is called at ``infer.hpp:810``, after it. The composition
+distribution exists. ``eval_deterministic_gate`` is called at ``infer.hpp:865``;
+``conditional_dist`` is called at ``infer.hpp:876``, after it. The composition
 is piecewise, not a probability:
 
 .. math::
@@ -209,11 +209,11 @@ is piecewise, not a probability:
    \end{cases}
 
 where :math:`\arg\max_k r_k` is the rule of :eq:`eq-decision`, the predicate is
-the ``positive_when`` triple evaluated by ``infer.hpp:682``, a missing field and
-an unavailable wrapper both refuse at ``infer.hpp:692`` and ``infer.hpp:696``,
-and a closed gate returns the sentinel with probability one at ``infer.hpp:806``
+the ``positive_when`` triple evaluated by ``infer.hpp:742``, a missing field and
+an unavailable wrapper both refuse at ``infer.hpp:752`` and ``infer.hpp:756``,
+and a closed gate returns the sentinel with probability one at ``infer.hpp:872``
 without consulting ``alpha`` at all. An open gate prepends the same sentinel
-with probability zero (``infer.hpp:819``), so it cannot win. The uniform
+with probability zero (``infer.hpp:885``), so it cannot win. The uniform
 fallback cannot leak into a closed gate, and the predicate is schema rather than
 a count, so learning cannot open one.
 
@@ -236,20 +236,20 @@ all:
        & \text{some rule is } \mathtt{safe\_abstain} \text{ or empty}.
    \end{cases}
 
-The single-cell branch is ``infer.hpp:676``, taken when there is no upstream
-dimension (``infer.hpp:664``); the fallback branch is ``infer.hpp:652``; the two
-refusals are ``infer.hpp:644`` and ``infer.hpp:647``. The fallback branch does
+The single-cell branch is ``infer.hpp:733``, taken when there is no upstream
+dimension (``infer.hpp:721``); the fallback branch is ``infer.hpp:709``; the two
+refusals are ``infer.hpp:701`` and ``infer.hpp:704``. The fallback branch does
 not merely copy ``m0_alpha``: it takes the minimum of the mask over every value
 of the missing dimensions, so only bins legal under all of them survive
-(``infer.hpp:375``). A dimension declared without a rule is
+(``infer.hpp:417``). A dimension declared without a rule is
 not "probably fine"; it is an abstention, and the caller sees a null answer.
 
 Two qualifications keep the case analysis honest. A gated or conditioned
 attribute may hold an upstream dimension, in which case the present-observation
 branch is not one cell but an average of cells weighted by the upstream
-distribution (``infer.hpp:678``). And the request validator refuses a missing
+distribution (``infer.hpp:735``). And the request validator refuses a missing
 hard dimension before ``conditional_dist`` is reached at all
-(``infer.hpp:977``), so the three cases above are the cases that survive
+(``infer.hpp:1042``), so the three cases above are the cases that survive
 validation.
 
 How many observations move the argmax
@@ -274,7 +274,7 @@ is strict, the rival wins only when
    n_{\min} \;=\; \lfloor s \rfloor + 1 .
 
 The inequality is the increment of :eq:`eq-update-alpha` (``update.hpp:216``)
-read against the strict comparison of :eq:`eq-decision` (``infer.hpp:156``).
+read against the strict comparison of :eq:`eq-decision` (``infer.hpp:177``).
 Equality is a tie, and a tie goes to the lower index, so :math:`n = s` still
 answers the preferred value. The fixture in
 ``docs/sphinx/examples/apply_feedback.expected`` is the check: with
@@ -294,8 +294,8 @@ What one call costs
 The counts live in the model and are loaded once; a feedback rewrites them in
 place and copies nothing (``model.hpp:13``). Inference is where allocation
 happens: ``infer`` declares a ``std::map<std::string, AttrDist>`` for the
-per-attribute results (``infer.hpp:1031``), and each ``cell_dist`` call builds a
-``std::vector<float>`` for the distribution (``infer.hpp:109``). The header's
+per-attribute results (``infer.hpp:1099``), and each ``cell_dist`` call builds a
+``std::vector<float>`` for the distribution (``infer.hpp:145``). The header's
 own note says the same thing: no fixed-size array appears in it
 (``infer.hpp:13``). The Bayesian path is therefore not allocation-free, and this
 page does not claim it is; :doc:`../framework/cost-model` states which

@@ -186,7 +186,7 @@ per label (``uniform_model.hpp:160``), and ``m0_alpha`` is the same value in a
 one-dimensional array (``uniform_model.hpp:166``).
 
 The split into four populated and five empty cells is not a stored flag.
-``is_empty_cell`` answers "are all the counts equal" (``infer.hpp:87``), so a
+``is_empty_cell`` answers "are all the counts equal" (``infer.hpp:102``), so a
 row of ``[2 2 2]`` is as empty as ``[1 1 1]``; both fall back to ``m0_alpha``.
 Counts that grow in step are evidence of nothing, and nothing in the file
 records that a discarded row was ever there.
@@ -217,9 +217,9 @@ How it goes wrong
        ``load-demo-v9`` and prints 0, which is the whole finding
    * - ``infer`` returns success and a ``null`` value
      - an attribute with no ``arrays`` loads fine (``model.cpp:121``), the
-       distribution lookup then fails (``infer.hpp:101``), and the failure is
+       distribution lookup then fails (``infer.hpp:119``), and the failure is
        recorded as "this attribute abstains" rather than returned
-       (``infer.hpp:1047``)
+       (``infer.hpp:1115``)
      - check the value, not the code. The transcript prints ``load 0, infer 0,
        value is null: 1``, and a caller branching on the code reads that as an
        answer

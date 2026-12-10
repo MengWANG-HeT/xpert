@@ -37,8 +37,6 @@
     "include/xpert/core/feedback.hpp": 6,
     "include/xpert/core/observation.hpp": 5,
     "include/xpert/core/registry.hpp": 7,
-    "include/xpert/engine/bayes/infer.hpp": 28,
-    "include/xpert/engine/bayes/model.hpp": 9,
     "include/xpert/engine/bayes/update.hpp": 5,
     "include/xpert/examples/dishwasher.hpp": 7,
     "include/xpert/examples/dryer.hpp": 9,

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 09:13+0800\n"
+"POT-Creation-Date: 2026-12-10 18:12+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -20,12 +20,12 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/guides/load-a-bayes-model.rst:2
-#: a00c75ed31ae4aeab4e9da8bdb21b639
+#: ce7a6f6521e5472988b612ad27a47045
 msgid "Loading a Bayes model"
 msgstr "加载贝叶斯模型"
 
 #: ../../source/guides/load-a-bayes-model.rst:4
-#: 3b96283041504a14b23abdbd442d0e45
+#: 79a20549071f41de84aef2f63943ef2e
 msgid ""
 "A ``model.bin`` is a JSON header followed by a block of numbers the "
 "header points into. This page answers what the loader requires, what it "
@@ -36,87 +36,87 @@ msgstr ""
 "头部，后面跟着一块由头部指向的数字。本页说明加载器要求什么、只原样复制什么，以及它会接受哪些畸形文件。它不回答模型如何产生：本库不做任何训练。"
 
 #: ../../source/guides/load-a-bayes-model.rst:9
-#: c129d87decee4ca6b0490ed71b959a7e
+#: 3b07d71ccbe54e9483255d9a6691ca9b
 msgid "Page card"
 msgstr "页面卡片"
 
 #: ../../source/guides/load-a-bayes-model.rst:14
-#: ee20a00b26a244d5b63480c823c4f5c3
+#: 13d2b1832d62472fbc60f81eca83f94f
 msgid "**Audience**"
 msgstr "**读者**"
 
 #: ../../source/guides/load-a-bayes-model.rst:15
-#: 121200779a7b4968b6556598ed181b92
+#: 700bd2772bdd44be8e4da121fa4f850c
 msgid ""
 "an engineer who has been handed a ``model.bin`` and has to decide whether"
 " to trust it"
 msgstr "拿到一个 ``model.bin``、需要判断能否信任它的工程师"
 
 #: ../../source/guides/load-a-bayes-model.rst:17
-#: 61c78bc6f31747f98e64ca9d58379349
+#: 3b0d4150d2944cdeb326f545ecdc7aff
 msgid "**Question**"
 msgstr "**问题**"
 
 #: ../../source/guides/load-a-bayes-model.rst:18
-#: e329c771876a4849ad7878bf8e87a7f0
+#: 3283336c1622495990654227ef29d638
 msgid ""
 "what must the file contain, and what will the loader accept without "
 "telling me?"
 msgstr "文件里必须有什么，而加载器又会不声不响地接受什么？"
 
 #: ../../source/guides/load-a-bayes-model.rst:20
-#: a7ec2d71e7ed451fb5cc1c30d4d5df47
+#: b784e05c82e548158678c132e457e9d9
 msgid "**Before you start**"
 msgstr "**开始之前**"
 
 #: ../../source/guides/load-a-bayes-model.rst:21
-#: af4e65196aff450382fd437053b9cb85
+#: 7b57e7770fd841b5b2af71d9b7646c4c
 msgid ""
 "a model file or the builder that writes one, a C++17 compiler and the ETL"
 " headers"
 msgstr "一个模型文件或写出它的构建器、C++17 编译器，以及 ETL 头文件"
 
 #: ../../source/guides/load-a-bayes-model.rst:23
-#: 8f5b4dec87f348a68fd3ebda5edcf291
+#: 4b8f9a4241c9403591716a9c2e785877
 msgid "**After this page**"
 msgstr "**读完本页**"
 
 #: ../../source/guides/load-a-bayes-model.rst:24
-#: 76688de409e64c7e89117715db026016
+#: fd36703623094fd6a8beebf4c9bdef43
 msgid ""
 "you can say which header fields the loader validates, which it copies "
 "unchecked, and what each refusal code means"
 msgstr "你能说出加载器校验哪些头部字段、原样复制哪些而不校验，以及每个拒绝码的含义"
 
 #: ../../source/guides/load-a-bayes-model.rst:26
-#: d6cd0c0331fb4d63ac4a871f3a9742c2
+#: eedd12339e284cb689471823d1726d59
 msgid "**Evidence**"
 msgstr "**证据**"
 
 #: ../../source/guides/load-a-bayes-model.rst:27
-#: b77e517da77b410b94aba833068f73bb
+#: ce73c35bfe34470d8fb94b706963924d
 msgid "``bayes-golden-kat``, ``f2-bayes-observation-discriminates``"
 msgstr "``bayes-golden-kat``、``f2-bayes-observation-discriminates``"
 
 #: ../../source/guides/load-a-bayes-model.rst:28
-#: 395da351752c4559bfac8ff359599a46
+#: 09677997783e48dbb87bbc0c5442d4f3
 msgid "**Out of range**"
 msgstr "**不在本页范围**"
 
 #: ../../source/guides/load-a-bayes-model.rst:29
-#: a5a62a845f204968a1c39fb6b8b240c2
+#: 1a93b49838ba4a21986a73f556af9250
 msgid ""
 "fitting a model from data; there is no trainer here, and "
 ":doc:`../reference/bayes` lists the entry points without a format"
 msgstr "用数据拟合模型；这里没有训练器，:doc:`../reference/bayes` 只列入口，不给格式"
 
 #: ../../source/guides/load-a-bayes-model.rst:33
-#: b07e6a675ae24e1eb819ee5dd5577638
+#: fe1faa387e104903b3054d245c303db0
 msgid "The task"
 msgstr "任务"
 
 #: ../../source/guides/load-a-bayes-model.rst:35
-#: fae5353059c5429bb21c7eff9c13a93e
+#: 8cea331f859f441f8081a37b94290e1f
 msgid ""
 "You are going to load a file, ask it a question and act on the answer. "
 "Three things can go wrong first: the file is not what it claims, it is "
@@ -127,77 +127,77 @@ msgid ""
 msgstr "你要加载一个文件、向它提问、并按其答案行事。在此之前有三件事可能出错：文件并非它自称的东西，文件是它自称的东西却缺了一个成员，或者文件格式完好却说了你没料到的话。只有前两件是错误。格式要逐行看，因为加载器正是关于模型的每个承诺被兑现或被继承的地方："
 
 #: ../../source/guides/load-a-bayes-model.rst:41
-#: a7af60f7bb50496b80986dd839bed74e
+#: 55948598f6534740aaea9aca286c8d76
 msgid "Three layers, one file"
 msgstr "三层，一个文件"
 
 #: ../../source/guides/load-a-bayes-model.rst:45
-#: 0a8629ba69034377bba401bcaa9e3c17
+#: d2b99f85c9144d48873e89f3c1203534
 msgid "Layer"
 msgstr "层"
 
 #: ../../source/guides/load-a-bayes-model.rst:46
-#: 0d1932257167431f80c2fb738978d140
+#: a3c5a3fb07894eaea618eb34ab0fd2a6
 msgid "What it is"
 msgstr "它是什么"
 
 #: ../../source/guides/load-a-bayes-model.rst:47
 #: ../../source/guides/load-a-bayes-model.rst:70
-#: 7be796e4ef794d94adf7d08238dd3354 923c1dca3926433a862a824510c7abd6
+#: 1ead87dc769741db865ab6dc69651c17 4f50e112024e4a46b637777428843e0f
 msgid "What the loader does with it"
 msgstr "加载器拿它做什么"
 
 #: ../../source/guides/load-a-bayes-model.rst:48
-#: f9be0cd61cc045e6b203a989b233cf5d
+#: e021e1c28e2d4ee3be609d1c136b41e1
 msgid "length prefix"
 msgstr "长度前缀"
 
 #: ../../source/guides/load-a-bayes-model.rst:49
-#: c9b18350f7e94d5e96626acaa27aafa9
+#: e05e53de81954f4c8cc6f0f0065d295b
 msgid "four bytes, little-endian ``uint32``, the header's size"
 msgstr "四个字节，小端 ``uint32``，即头部的大小"
 
 #: ../../source/guides/load-a-bayes-model.rst:50
-#: 05a65bd82c9f4fecaeeccab455064979
+#: 39924e74408f43ed93c1cf8e216af8f6
 msgid ""
 "reads it first (``model.cpp:75``), refuses a header that would run past "
 "the end (``model.cpp:81``)"
 msgstr "最先读取（``model.cpp:75``），并拒绝头部会越过文件末尾的文件（``model.cpp:81``）"
 
 #: ../../source/guides/load-a-bayes-model.rst:52
-#: 11ecf3ca4edf4933b5b01887145e4bb3
+#: 18a5f9a33fd8409e817e82b4d76818cd
 msgid "header"
 msgstr "头部"
 
 #: ../../source/guides/load-a-bayes-model.rst:53
-#: 4d633f609ca1436aa00718306d341a00
+#: 7e0ee895f59c4c28ba74fc61029ed8ee
 msgid "JSON: a schema version, shared vocabularies, one entry per attribute"
 msgstr "JSON：一个 schema 版本、共享词表，以及每个属性一项"
 
 #: ../../source/guides/load-a-bayes-model.rst:54
-#: 2f9c0a855e2a49e38f13a89ae067d8b1
+#: ece8c3c222c0465598cc417e176aadd1
 msgid "parses it, then copies the members it knows; the rest is preserved"
 msgstr "解析后复制它认识的成员，其余原样保留"
 
 #: ../../source/guides/load-a-bayes-model.rst:55
-#: beb2289ede114255a96e5fc39e3ac3c1
+#: 34c9705d7237402b82b33f3f84958c21
 msgid "body"
 msgstr "正文"
 
 #: ../../source/guides/load-a-bayes-model.rst:56
-#: 28ee0a33c06d4d268d30f62a43ebb35e
+#: b1e496e48b0a45f19c8987109a4570e4
 msgid "raw ``float32`` or ``int32``, no padding, addressed by byte offset"
 msgstr "裸 ``float32`` 或 ``int32``，无填充，按字节偏移寻址"
 
 #: ../../source/guides/load-a-bayes-model.rst:57
-#: 18ffe95a5d6e4372a45f1017be334ef0
+#: 930281c38cc542bf9ad519c060c33f8e
 msgid ""
 "copies each array out by the named offset, one bounds check each "
 "(``model.cpp:136``)"
 msgstr "按头部给出的偏移逐个拷出数组，每个数组做一次越界检查（``model.cpp:136``）"
 
 #: ../../source/guides/load-a-bayes-model.rst:60
-#: a9daa586097542d8a3aba7ca3c5f3174
+#: 0831fd583fe1401d97f5c15203b91999
 msgid ""
 "There is no checksum, no compression and no alignment requirement, which "
 "is why a file can load successfully and still be wrong: the loader "
@@ -206,286 +206,286 @@ msgid ""
 msgstr "没有校验和、没有压缩、也没有对齐要求，所以一个文件可以加载成功却仍是错的：加载器校验的是地址，不是含义。头部每个字段都会被读取；下面第三列才是让人意外的地方。"
 
 #: ../../source/guides/load-a-bayes-model.rst:65
-#: 7e3f6ed50553494d857905b1a680985e
+#: 9dd1704c111c4231bfd0365dd3132ec6
 msgid "Header fields and what the loader does"
 msgstr "头部字段与加载器的处理"
 
 #: ../../source/guides/load-a-bayes-model.rst:69
-#: c23063c36e624e19b6bd2aac5e13d707
+#: 934338f6d4144ac48bfdcd0a00035016
 msgid "Field"
 msgstr "字段"
 
 #: ../../source/guides/load-a-bayes-model.rst:71
-#: 4c50cddc8cb348b19332e3fac08e9fbc
+#: 73ab9f3913534f028e66459c522471b6
 msgid "Refuses when"
 msgstr "何时拒绝"
 
 #: ../../source/guides/load-a-bayes-model.rst:72
-#: d31a9d4200e7463fb7bf5c3a73d85f74
+#: 03a16db1e1724292a27c5906f7a46641
 msgid "``schema_version``"
 msgstr "``schema_version``"
 
 #: ../../source/guides/load-a-bayes-model.rst:73
-#: 71fd1121065145ddbafc0f125fc6d8a7
+#: 94e61405824e46c7a73f5c8c53d9c4e4
 msgid "copied to the model"
 msgstr "复制到模型"
 
 #: ../../source/guides/load-a-bayes-model.rst:74
-#: 9b8cf322c56a4071a5eda834c33259a1
+#: 73ed1aa267bc480096f00995cc388667
 msgid "absent or empty (``model.cpp:94``)"
 msgstr "缺失或为空（``model.cpp:94``）"
 
 #: ../../source/guides/load-a-bayes-model.rst:75
-#: 99c5ae6298ed460c8b561911d3d5c07c
+#: 1d403dbe434a4ac397c619a2d449cd18
 msgid "``model_version``"
 msgstr "``model_version``"
 
 #: ../../source/guides/load-a-bayes-model.rst:76
-#: a00b87586c874be18e4400bd4ac4122c
+#: d6125a2119e7453fac117f43f4741dbb
 msgid "copied; empty when absent"
 msgstr "复制；缺失时为空串"
 
 #: ../../source/guides/load-a-bayes-model.rst:77
-#: 773ec1b2253a4bcf8d2cb0ec61815d57
+#: 1932ba3729f449a1a1a68e1e495e42b5
 msgid "never (``model.cpp:103``)"
 msgstr "从不（``model.cpp:103``）"
 
 #: ../../source/guides/load-a-bayes-model.rst:78
-#: 298c6269d36643f29caecc56a9029029
+#: ddb17749254d477e8b97f25dda742899
 msgid "``shared``"
 msgstr "``shared``"
 
 #: ../../source/guides/load-a-bayes-model.rst:79
-#: e948d578877041e6821e3ce70d79d6ef
+#: d4cf5839422f4546bf4abd43e6f1efdf
 msgid "copied whole; inference reads its vocabularies here"
 msgstr "整体复制；推理所需的词表在这里"
 
 #: ../../source/guides/load-a-bayes-model.rst:80
-#: 39a2cd73c2944478bcd14c506b519b6b
+#: be426026e5ca400e9e5a8528e5f79e9e
 msgid "never (``model.cpp:104``)"
 msgstr "从不（``model.cpp:104``）"
 
 #: ../../source/guides/load-a-bayes-model.rst:81
-#: fa6ac517cb574ef8a0f814faae439df1
+#: c89e3ab80718429ca5becf80f9fd9302
 msgid "``topology_order``"
 msgstr "``topology_order``"
 
 #: ../../source/guides/load-a-bayes-model.rst:82
-#: fbe5705e770a4fa48a4b45475d971cbe
+#: c877f9a43dc34195915f084a5ac127b5
 msgid "concatenated; ``infer`` walks it in order"
 msgstr "拼接；``infer`` 按此顺序遍历"
 
 #: ../../source/guides/load-a-bayes-model.rst:83
-#: 0b1b0ef4206c489f82f73b46a2401330
+#: b504548ae7fd478181d38f8e3409ed66
 msgid "never (``model.cpp:105``)"
 msgstr "从不（``model.cpp:105``）"
 
 #: ../../source/guides/load-a-bayes-model.rst:84
-#: 631d71d4e3464a269d9f397f017a6066
+#: 6bc7c0eddab844fa812b3cbaacd1ea01
 msgid "``attributes``"
 msgstr "``attributes``"
 
 #: ../../source/guides/load-a-bayes-model.rst:85
-#: 134fcd8898804595a3de16a65c036bc9
+#: e87cf28a42dd42efae586d73a33be7b3
 msgid "one ``Attribute`` per element"
 msgstr "每个元素一个 ``Attribute``"
 
 #: ../../source/guides/load-a-bayes-model.rst:86
-#: d6c3481dc9054ec1bee64fdef2afcfec
+#: 8538d3eaafa94af99063859b2797fdc2
 msgid "not an array (``model.cpp:97``)"
 msgstr "不是数组（``model.cpp:97``）"
 
 #: ../../source/guides/load-a-bayes-model.rst:87
-#: 64d57719752d4e50a146079ecb7445d7
+#: c71b1fa4f02b4b67b537c247ed24aa07
 msgid "``target_attribute``"
 msgstr "``target_attribute``"
 
 #: ../../source/guides/load-a-bayes-model.rst:88
-#: 20216ace2e5c4462a8d4f207780ea93c
+#: 2645745480234c20a685adf8d9be5b4e
 msgid "read unconditionally, used as the map key"
 msgstr "无条件读取，并用作映射的键"
 
 #: ../../source/guides/load-a-bayes-model.rst:89
-#: 6ba7c8f54c7049419addecdfcd1aeba3
+#: 21ec46acd20f4389b4686cc2b0ffd380
 msgid "never: a missing one becomes ``\"\"`` (``model.cpp:113``)"
 msgstr "从不：缺失时变成 ``\"\"`` （``model.cpp:113``）"
 
 #: ../../source/guides/load-a-bayes-model.rst:90
-#: 46aa14b196e84c358688f040bda26d78
+#: c8751b68d0a74a14b4ca97866ad25150
 msgid "``model_kind``"
 msgstr "``model_kind``"
 
 #: ../../source/guides/load-a-bayes-model.rst:91
-#: 3a100ccb60d44cae9cdc85bd4c80b1ba
+#: 070eccaa657f47e1a1c161552fcbebc6
 msgid "stored, never interpreted"
 msgstr "存储，从不解释"
 
 #: ../../source/guides/load-a-bayes-model.rst:92
-#: dfe9ede79cc449bcb3465a6980273e8f
+#: 6653e0012b9644a2b08084b9f5924222
 msgid "never (``model.cpp:114``)"
 msgstr "从不（``model.cpp:114``）"
 
 #: ../../source/guides/load-a-bayes-model.rst:93
-#: 071837342bec4e9f85b404302fe0f92e
+#: 6f07d109af684eb9b5344dc3ce7482fe
 msgid "``condition_schema``, ``support``, ``gate``, ``constraints``"
 msgstr "``condition_schema``、``support``、``gate``、``constraints``"
 
 #: ../../source/guides/load-a-bayes-model.rst:94
-#: 31e995b972724daea01fb7d7740eb53f
+#: ec03aea0dbf24bd2a62c500ade0d78e2
 msgid "copied if present, ``null`` otherwise"
 msgstr "存在则复制，否则为 ``null``"
 
 #: ../../source/guides/load-a-bayes-model.rst:95
-#: 9102ea504f6741d89c6531281a834016
+#: 37608999c44d4f628c64816e91fe9d82
 msgid "never (``model.cpp:115``)"
 msgstr "从不（``model.cpp:115``）"
 
 #: ../../source/guides/load-a-bayes-model.rst:96
-#: 026cd884e95f485d837ac525963183b1
+#: ae9fb0d1a21745ab87b39c30a0d9b9bb
 msgid "``m0_frozen``"
 msgstr "``m0_frozen``"
 
 #: ../../source/guides/load-a-bayes-model.rst:97
-#: 01125b237a744f938c7dd38a8c708888
+#: 79ea1da826d349c6956dedd138d7425e
 msgid "``true`` only for a present boolean"
 msgstr "只有存在且为布尔值时才为 ``true``"
 
 #: ../../source/guides/load-a-bayes-model.rst:98
-#: 4ae62585cabc4f0196c38d907fb5c4fd
+#: d80f8f1680b840bca42d0ea6cc91d444
 msgid "never: absent means ``false`` (``model.cpp:119``)"
 msgstr "从不：缺失即为 ``false`` （``model.cpp:119``）"
 
 #: ../../source/guides/load-a-bayes-model.rst:99
-#: 843296d122e144809a149305ad9a14d6
+#: 88404572b0ce4a598261918ac95376c5
 msgid "``arrays``"
 msgstr "``arrays``"
 
 #: ../../source/guides/load-a-bayes-model.rst:100
-#: 51a985a211a549bcb7c2eb9745497cb3
+#: 613f603c2d7f4e2cacb073a23ef2a6f9
 msgid "iterated; each name becomes a key inference looks up"
 msgstr "逐个遍历；每个名字成为推理查找的键"
 
 #: ../../source/guides/load-a-bayes-model.rst:101
-#: d2cf9433dc9f4e83b1466e14820856da
+#: cfd95b8e1af94fafa70bb35d609263ef
 msgid "never: absent means no arrays (``model.cpp:121``)"
 msgstr "从不：缺失即没有数组（``model.cpp:121``）"
 
 #: ../../source/guides/load-a-bayes-model.rst:102
-#: 0f0a4f43641346b09875138b5be03f19
+#: 74794e5ee98c4ce4b7921ee4c6a37ced
 msgid "``dtype``"
 msgstr "``dtype``"
 
 #: ../../source/guides/load-a-bayes-model.rst:103
-#: 4506a7e8eb6548ec9470890076d75c5e
+#: 23d123bc5f604c5da396e0e7481ed0e3
 msgid "selects the float or int payload"
 msgstr "选择浮点或整数载荷"
 
 #: ../../source/guides/load-a-bayes-model.rst:104
-#: bf77be2494a64cf0bc44d1a46af69095
+#: e81bfde077d04edea934aedcacba0cd8
 msgid "anything but ``float32`` / ``int32`` (``model.cpp:147``)"
 msgstr "除 ``float32`` / ``int32`` 之外（``model.cpp:147``）"
 
 #: ../../source/guides/load-a-bayes-model.rst:105
-#: 81e9bd6a3de545bf80e11208f817124b
+#: 202d98f6194744a190177da4885a2632
 msgid "``shape``"
 msgstr "``shape``"
 
 #: ../../source/guides/load-a-bayes-model.rst:106
-#: f99a68db19de4b22b61ac89bcd998cc5
+#: d4656cab824a49eb9c9dcc826d031a31
 msgid "multiplied for the byte count; row-major"
 msgstr "相乘得到字节数；行主序"
 
 #: ../../source/guides/load-a-bayes-model.rst:107
-#: 3f7b4706f2de499c968a87830750c8ee
+#: 5fef09b6d62642ef87ab41ba46848df4
 msgid "never; disagreement surfaces as the offset check"
 msgstr "从不；不一致会以偏移检查的形式出现"
 
 #: ../../source/guides/load-a-bayes-model.rst:108
-#: a212204a12f2462e9a1b4b6b56719499
+#: 59e690c791b74e91a86a6832115cfc42
 msgid "``offset_bytes``"
 msgstr "``offset_bytes``"
 
 #: ../../source/guides/load-a-bayes-model.rst:109
-#: bf432768beab4183ab13b491773deaa2
+#: e2db37f357464feca7da161b23b7b18c
 msgid "where this array starts in the body"
 msgstr "该数组在正文中的起点"
 
 #: ../../source/guides/load-a-bayes-model.rst:110
-#: 637425023d1a4d4fa969e2ad48cfbda0
+#: ec6ed1adc22a410cab956ab8ac6c1670
 msgid "negative, or past the body's end (``model.cpp:136``)"
 msgstr "为负，或越过正文末尾（``model.cpp:136``）"
 
 #: ../../source/guides/load-a-bayes-model.rst:113
-#: 69af6d16bc1847c2b949062175576d3e
+#: b76658915fa14aa584bca112d114c246
 msgid "What you need"
 msgstr "你需要什么"
 
 #: ../../source/guides/load-a-bayes-model.rst:119
-#: 5f37cbdcd7a24038b5bda645bc5297e8
+#: 4c54e730698141e298dd88724f9f410f
 msgid "Header"
 msgstr "头文件"
 
 #: ../../source/guides/load-a-bayes-model.rst:120
-#: 3070bad0c69943589da19b54b20bed0b
+#: 2731e2d55e274ad28ebc5fae9e5d62c1
 msgid "What it is responsible for"
 msgstr "它负责什么"
 
 #: ../../source/guides/load-a-bayes-model.rst:121
-#: f63ca2a199cc400ca1f83d800b48b2a2
+#: 13550953f0ea43bdab57dd0d5770e84c
 msgid "``xpert/engine/bayes/model.hpp``"
 msgstr "``xpert/engine/bayes/model.hpp``"
 
 #: ../../source/guides/load-a-bayes-model.rst:122
-#: 60ab4cdbd26c4de694eba971f9735b79
+#: 4e535e004bd1431d9aa0b89ae897195b
 msgid ""
 "``Model``, ``Attribute``, ``Array`` and the three entry points: "
 "``load_model``, ``load_model_bytes``, ``serialize_model``"
 msgstr "``Model``、``Attribute``、``Array``，以及三个入口：``load_model``、``load_model_bytes``、``serialize_model``"
 
 #: ../../source/guides/load-a-bayes-model.rst:124
-#: 953a5210924a43bf831cbe0543df4c9d
+#: 72ccbacc3a2548d28b26028fdf977fca
 msgid "``xpert/engine/bayes/json.hpp``"
 msgstr "``xpert/engine/bayes/json.hpp``"
 
 #: ../../source/guides/load-a-bayes-model.rst:125
-#: 09537befabc24a1596406f7fa358a0d3
+#: 6cf28801410746a5b8e03d373418d765
 msgid ""
 "the header's JSON, and the accessors whose silent coercion is half of "
 "what this page is about"
 msgstr "头部的 JSON，以及那些静默强转的访问函数——本页有一半在讲它们"
 
 #: ../../source/guides/load-a-bayes-model.rst:127
-#: e0d3b3c7d1074243839ddb48b58bded8
+#: 0746d4e1eaf34b0db7b50baf57c51631
 msgid "``xpert/pack/uniform_model.hpp``"
 msgstr "``xpert/pack/uniform_model.hpp``"
 
 #: ../../source/guides/load-a-bayes-model.rst:128
-#: f588a46ccd5b4743b0b2ba08d2e34f56
+#: ad14bee46d094aaa8bac2711d58dba2f
 msgid "``UniformModelBuilder``, a valid file without a trainer"
 msgstr "``UniformModelBuilder``，不用训练器也能得到一个合法文件"
 
 #: ../../source/guides/load-a-bayes-model.rst:129
-#: a96cf5ea5fac413f9ca1aac7c2eac614
+#: 52d4940721054ccabd324836e518dad2
 msgid "``xpert/engine/bayes/infer.hpp``"
 msgstr "``xpert/engine/bayes/infer.hpp``"
 
 #: ../../source/guides/load-a-bayes-model.rst:130
-#: a0d47e993f9e4be6befe59550b96f4f5
+#: 10cfca085ec9433ba44582895b92da2b
 msgid "``infer``, so the round trip can be shown answering rather than loading"
 msgstr "``infer``，让往返演示出它在作答，而不只是被加载"
 
 #: ../../source/guides/load-a-bayes-model.rst:131
-#: 9561ca9ee4c646b4867cdd77ce639ffb
+#: 185ceb7af12b497d88032238e97ca9c9
 msgid "``xpert/api/xpert_api.h``"
 msgstr "``xpert/api/xpert_api.h``"
 
 #: ../../source/guides/load-a-bayes-model.rst:132
-#: 5862b040c42747728e1b975b1f1d1eaa
+#: 1cbdb5c033d548e2ae2e2af4cb4a4136
 msgid "``xpert_bayes_load_model``, the C entry point that wraps the same parser"
 msgstr "``xpert_bayes_load_model``，包着同一个解析器的 C 入口"
 
 #: ../../source/guides/load-a-bayes-model.rst:134
-#: 7824eb4c1c51450f98957283e1d37221
+#: e7278c1918824431aa16734a4e8baf73
 msgid ""
 "Two rows deserve a sentence. ``model_kind`` is stored and never "
 "consulted, so a file claiming a kind this engine lacks loads and answers."
@@ -496,12 +496,12 @@ msgstr ""
 "``offset_bytes`` 只查边界、不查重叠：两个数组可以指向同一段字节，两个都会交给你。"
 
 #: ../../source/guides/load-a-bayes-model.rst:140
-#: 4d169933224d466daa95d3c1219d8759
+#: 8aa2a734572240679a00338db811c1d0
 msgid "A minimal program"
 msgstr "一个最小程序"
 
 #: ../../source/guides/load-a-bayes-model.rst:142
-#: 50dfa399fd2b44769bfae4c9a0d5fed4
+#: ce1a5fdba21544e9b328212473b4fbec
 msgid ""
 "The program builds a three-by-three model, writes four unequal rows into "
 "it, serialises it, loads the bytes back, and asks the *loaded* model "
@@ -513,40 +513,40 @@ msgstr ""
 " 与 ``load_model_bytes`` 都是随库交付的函数，由门禁负责链接。"
 
 #: ../../source/guides/load-a-bayes-model.rst:147
-#: d1519f8c27bb4efdbee54c1807dec359
+#: 2776aa21eeba4f09bf94b987db83a5c7
 msgid ""
 "docs/sphinx/examples/load_a_bayes_model.cxx — the model, its bytes, and "
 "the same model read back"
 msgstr "docs/sphinx/examples/load_a_bayes_model.cxx — 模型、它的字节，以及读回来的同一个模型"
 
 #: ../../source/guides/load-a-bayes-model.rst:155
-#: 7128c91f82ba4178beca4237d6d6a0d6
+#: 6b6b8348b42a489fa934e4836563ee02
 msgid ""
 "The refusals frame a header by hand, which is what a broken writer "
 "produces."
 msgstr "这些拒绝是手工拼出的头部，而畸形写入器产出的正是这种形状。"
 
 #: ../../source/guides/load-a-bayes-model.rst:157
-#: 9a4f2bb153cf45c2bcf2bebfa48361d3
+#: 69ef245b2968414798c724c898f423bc
 msgid ""
 "docs/sphinx/examples/load_a_bayes_model.cxx — eight shapes the loader "
 "refuses"
 msgstr "docs/sphinx/examples/load_a_bayes_model.cxx — 加载器拒绝的八种形状"
 
 #: ../../source/guides/load-a-bayes-model.rst:165
-#: 77b68ae358ad441d80996dac8d027ca8
+#: d3f12d5c41c3434abcee75b8f19e6c74
 msgid "It prints:"
 msgstr "它打印："
 
 #: ../../source/guides/load-a-bayes-model.rst:167
-#: 127613302e7c4a9b99935e9d1b579d61
+#: 9b181a3f038c47bb8df9aa35f78a4817
 msgid ""
 "docs/sphinx/examples/load_a_bayes_model.expected — one round trip, nine "
 "cells, eight refusals"
 msgstr "docs/sphinx/examples/load_a_bayes_model.expected — 一次往返、九格、八次拒绝"
 
 #: ../../source/guides/load-a-bayes-model.rst:171
-#: 4544adcde86049349e868a6c3f8470be
+#: 20886b6a4adf4bfcb6e73747b4c51738
 msgid ""
 "The first line is the file's own arithmetic: 994 bytes is four of length,"
 " 870 of header and 120 of body — thirty floats. Here the header outgrows "
@@ -556,12 +556,12 @@ msgstr ""
 "字节正文，也就是三十个浮点数。这里的头部比数据还大，所以文件大并不意味着模型大。"
 
 #: ../../source/guides/load-a-bayes-model.rst:176
-#: a4a4303f9f3940a3b3d5d4d4fb39c083
+#: 2c16bd7d6c644515bd9e95ebcce3a97b
 msgid "Where the numbers come from"
 msgstr "数字从哪来"
 
 #: ../../source/guides/load-a-bayes-model.rst:178
-#: 9f69581b8d1e4ca2af5f714a35820cf5
+#: 38ca408acfdc4e109b822ca03d76e46b
 msgid ""
 "Nine is not typed anywhere: it is the product of the two dimensions "
 "declared with ``add_condition``, and inference addresses the array with "
@@ -572,7 +572,7 @@ msgstr ""
 "声明的两个维度的乘积，推理用同一个行主序乘积去寻址，所以形状不一致会表现为偏移拒绝，而不是一个错误答案。"
 
 #: ../../source/guides/load-a-bayes-model.rst:183
-#: 97cdb895c9a842de90d876cafec0cc57
+#: a558df24b9db454c8030852db6a6c9f4
 msgid ""
 "The counts are the program's; the probabilities are those counts "
 "normalised: ``[6 1 1]`` is 6/8 = 0.750, and the five untouched rows are "
@@ -585,48 +585,48 @@ msgstr ""
 "是同样数值的一维数组（``uniform_model.hpp:166``）。"
 
 #: ../../source/guides/load-a-bayes-model.rst:188
-#: 507df8812bf24f23abbe3e50a993d074
+#: 57fc6556094a4b8c97a0a76cb51de0f9
 msgid ""
 "The split into four populated and five empty cells is not a stored flag. "
 "``is_empty_cell`` answers \"are all the counts equal\" "
-"(``infer.hpp:87``), so a row of ``[2 2 2]`` is as empty as ``[1 1 1]``; "
+"(``infer.hpp:102``), so a row of ``[2 2 2]`` is as empty as ``[1 1 1]``; "
 "both fall back to ``m0_alpha``. Counts that grow in step are evidence of "
 "nothing, and nothing in the file records that a discarded row was ever "
 "there."
 msgstr ""
 "四格有数据、五格为空，这个划分不是存储的标志位。``is_empty_cell`` "
-"回答的是计数是否全相等（``infer.hpp:87``），所以 ``[2 2 2]`` 和 ``[1 1 1]`` 一样空；两者都回退到 "
+"回答的是计数是否全相等（``infer.hpp:102``），所以 ``[2 2 2]`` 和 ``[1 1 1]`` 一样空；两者都回退到 "
 "``m0_alpha``。同步增长的计数不构成任何证据，而文件里没有任何东西记录过被丢弃的那一行。"
 
 #: ../../source/guides/load-a-bayes-model.rst:195
-#: b4d547ca24f44269913b6ea31a2a9649
+#: a5bccfedf7d6462785cee811bc269198
 msgid "How it goes wrong"
 msgstr "出错时是什么样"
 
 #: ../../source/guides/load-a-bayes-model.rst:201
-#: e93c5a2363654fcaafb3b4b1daee7018
+#: d3c61d58cd2143569dc0764ff691cfd7
 msgid "Symptom"
 msgstr "症状"
 
 #: ../../source/guides/load-a-bayes-model.rst:202
-#: 66c71aaa815a42fe8cec9f47e05b8b85
+#: d56ba9822a654bcca204d8999ed643b9
 msgid "Cause"
 msgstr "原因"
 
 #: ../../source/guides/load-a-bayes-model.rst:203
-#: 58d857acd3534b5384b13c4822000c7f
+#: c8284606ce0448d0abe8edf923aa444c
 msgid "Check"
 msgstr "检查"
 
 #: ../../source/guides/load-a-bayes-model.rst:204
-#: 1fe8567d30f14992a62b9b03845f2c75
+#: 1b184670b30947faa47938d026cced7c
 msgid ""
 "a header with no ``target_attribute`` loads, and the model holds one "
 "attribute whose name is the empty string"
 msgstr "没有 ``target_attribute`` 的头部照样加载，模型里有一个名字为空串的属性"
 
 #: ../../source/guides/load-a-bayes-model.rst:206
-#: 645c9501d40846ccbb33853cbdc84601
+#: 43013d35ea66438e8e4d33ee873cbfbc
 msgid ""
 "the key is read with no ``contains`` guard (``model.cpp:113``), and the "
 "accessors answer absence with a null that stringifies to ``\"\"`` "
@@ -636,19 +636,19 @@ msgstr ""
 "保护（``model.cpp:113``），而访问函数把缺失答成一个字符串化为空串的空值（``json.hpp:70``）"
 
 #: ../../source/guides/load-a-bayes-model.rst:209
-#: 9f15e28bf0b74d71a6129e1b1d4ec0f5
+#: 54b032a7f5584517aa971f731f01c76a
 msgid ""
 "print the attribute names after loading: the transcript shows the quoted "
 "empty name, and a map keyed by ``\"\"`` breaks every named lookup"
 msgstr "加载后打印属性名：转录里能看到带引号的空名，而以空串为键的映射会让每个具名查找失败"
 
 #: ../../source/guides/load-a-bayes-model.rst:211
-#: 8c1845ce5f8845d7a3f586f1d5a75efb
+#: 0c75e09315ea419ebb6634f00b7caebb
 msgid "a file that declares another schema version loads with code 0"
 msgstr "声明了另一个 schema 版本的文件以 0 加载成功"
 
 #: ../../source/guides/load-a-bayes-model.rst:212
-#: 878e62b564704889ab861f873a9c39cd
+#: e19f1c1bad2543279b096a6c2663657a
 msgid ""
 "only non-empty is checked (``model.cpp:94``). There is no expected-"
 "version argument anywhere in the loader, and ``XPERT_ERR_MODEL_VERSION`` "
@@ -658,30 +658,30 @@ msgstr ""
 "在本库中也没有产生者（``xpert_types.h:45``）"
 
 #: ../../source/guides/load-a-bayes-model.rst:216
-#: 5fd589006687416bb4d38a1d130b2242
+#: 8717a7a8d23f40799ce07e93df8557b6
 msgid ""
 "compare ``model.schema_version`` yourself. The program loads ``load-"
 "demo-v9`` and prints 0, which is the whole finding"
 msgstr "自己比较 ``model.schema_version``。程序加载 ``load-demo-v9`` 并打印 0，这就是全部发现"
 
 #: ../../source/guides/load-a-bayes-model.rst:218
-#: 7d761203078b400fb7380ce418b40c6b
+#: c84549f798f64c06b12fa7034071e7ae
 msgid "``infer`` returns success and a ``null`` value"
 msgstr "``infer`` 返回成功和一个 ``null`` 值"
 
 #: ../../source/guides/load-a-bayes-model.rst:219
-#: 404e713d1db844fc9c961ac924f4429c
+#: c41ac8d3b5f14fac90dfb3c8fb3d3329
 msgid ""
 "an attribute with no ``arrays`` loads fine (``model.cpp:121``), the "
-"distribution lookup then fails (``infer.hpp:101``), and the failure is "
+"distribution lookup then fails (``infer.hpp:119``), and the failure is "
 "recorded as \"this attribute abstains\" rather than returned "
-"(``infer.hpp:1047``)"
+"(``infer.hpp:1115``)"
 msgstr ""
 "没有 ``arrays`` "
-"的属性照样加载（``model.cpp:121``），随后分布查找失败（``infer.hpp:101``），而失败被记成「该属性弃权」而不是被返回（``infer.hpp:1047``）"
+"的属性照样加载（``model.cpp:121``），随后分布查找失败（``infer.hpp:119``），而失败被记成「该属性弃权」而不是被返回（``infer.hpp:1115``）"
 
 #: ../../source/guides/load-a-bayes-model.rst:223
-#: 1b24357952ce41bd93d2f6a8761661d3
+#: 34366d93620a4237bf8d65e43813e0a4
 msgid ""
 "check the value, not the code. The transcript prints ``load 0, infer 0, "
 "value is null: 1``, and a caller branching on the code reads that as an "
@@ -689,14 +689,14 @@ msgid ""
 msgstr "检查值，而不是错误码。转录打印 ``load 0, infer 0, value is null: 1``，只看错误码的调用方会把它读成一个答案"
 
 #: ../../source/guides/load-a-bayes-model.rst:226
-#: e4c8aea64f48486f995207c162bc2b04
+#: ba372d4ae2a242ff9c9d68282f3e623f
 msgid ""
 "a hostile file allocates its whole claimed length before a byte is "
 "validated"
 msgstr "恶意文件在验证任何一个字节之前就按自称的长度整份分配"
 
 #: ../../source/guides/load-a-bayes-model.rst:228
-#: ca61b45833884cd38294001849a517c4
+#: 49e838d5660a404a92b5f416ffa7e047
 msgid ""
 "``load_model`` sizes the buffer from ``tellg`` (``model.cpp:64``) and "
 "only then bounds the header (``model.cpp:81``)"
@@ -705,19 +705,19 @@ msgstr ""
 "决定缓冲区大小（``model.cpp:64``），之后才去限制头部（``model.cpp:81``）"
 
 #: ../../source/guides/load-a-bayes-model.rst:230
-#: 7f5d4c01d7fa486cb4304fcd6fbaa849
+#: 41680b5815b140a8b80018eab86f7b26
 msgid ""
 "bound the file yourself and hand ``load_model_bytes`` what you read; this"
 " is the file entry point's behaviour, not the parser's"
 msgstr "自己限制文件大小，把读到的字节交给 ``load_model_bytes``；这是文件入口的行为，不是解析器的行为"
 
 #: ../../source/guides/load-a-bayes-model.rst:234
-#: a46c8b696a3644f4ba28d6f65aef1cc7
+#: e1639ee3d39e45c8a3b9da7299c285fa
 msgid "Evidence"
 msgstr "证据"
 
 #: ../../source/guides/load-a-bayes-model.rst:236
-#: 439d25188a014906a98e1d90479e09f7
+#: 5eea0b3165c84be0a68696d11c6883b3
 msgid ""
 "Two claim ids cover part of this page. ``bayes-golden-kat`` covers the "
 "inference arithmetic that turns the loaded arrays into a distribution. "
@@ -728,7 +728,7 @@ msgstr ""
 "observation-discriminates`` 覆盖交付的包是条件模型而不是无量纲先验这一点。"
 
 #: ../../source/guides/load-a-bayes-model.rst:241
-#: a0759fce4ebe401985d349c09fae1f54
+#: 6ad07d3c3d824f2aa0f7b67292f6e07c
 msgid ""
 "No claim in the ledger covers the container: there is no id for \"the "
 "loader refuses a truncated file\", for \"``serialize_model`` round-"
@@ -747,19 +747,19 @@ msgstr ""
 "写入器（``model.hpp:11``）；它也不主张这里的任何模型经过标定：本例里没有任何东西被训练过。"
 
 #: ../../source/guides/load-a-bayes-model.rst:251
-#: 2a9784b7a3ca41d2a90c736cafa5bab3
+#: 5588a10405614fdebc8554e6d24704f5
 msgid "Figure"
 msgstr "图"
 
 #: ../../source/guides/load-a-bayes-model.rst:258
-#: d4052ddcf1fa488cab0bb69d427ae142
+#: 1fda0f17d04c40a0be317e8ad31a41d5
 msgid ""
 "the nine source-by-demand cells, coloured by the mode the loaded model "
 "returns"
 msgstr "按来源与需求排布的九个格子，按读回来的模型给出的档位着色"
 
 #: ../../source/guides/load-a-bayes-model.rst:258
-#: d17cf354b61e491e89b805595ace5d1f
+#: d1c5de9a1aaf4e1e8e637a0b98c72918
 msgid ""
 "Each cell is one ``infer`` call on the *loaded* model, coloured by the "
 "value it returned. Four cells answer from their own row; five are empty "
@@ -774,7 +774,7 @@ msgstr ""
 "作答，所以它们都返回第一个声明的取值。这幅图是一张「文件在哪儿有证据」的地图，不是「正确答案是什么」。**它不显示为正确的概率、准确率或训练过的模型：计数是本页程序手写的，四行手写数据无法支撑关于真实供水系统的任何主张。**"
 
 #: ../../source/guides/load-a-bayes-model.rst:266
-#: cf075fe0c37d4bfe8801f102a432de4e
+#: 12e3f932d9fc4a6aa575dc3742c155c0
 msgid ""
 "docs/sphinx/examples/load_a_bayes_model.csv — the nine rows behind the "
 "figure"

@@ -45,17 +45,17 @@ per-call multiplier in the function (``update.hpp:13``). A feedback is one
 imaginary observation, credited to the chosen value.
 
 The result is a probability because inference divides the row by its sum before
-it does anything else (``infer.hpp:130``). Only the ratios matter: a row of
+it does anything else (``infer.hpp:148``). Only the ratios matter: a row of
 ``[1, 2, 1, 1]`` and a row of ``[2, 4, 2, 2]`` describe the same distribution,
-and ``argmax`` is taken on the normalised vector (``infer.hpp:1052``). A count is
+and ``argmax`` is taken on the normalised vector (``infer.hpp:1120``). A count is
 therefore not a score, a confidence or a margin. It is a concentration, and its
 meaning is relative to the other entries in the same row.
 
 The increment ignores the mask: a selection can add a count to a masked
 value, and inference applies the mask during normalisation
-(``infer.hpp:134``). Once the row is in use, that hidden count cancels out of the
+(``infer.hpp:152``). Once the row is in use, that hidden count cancels out of the
 visible distribution. It can still change which row is used: the empty-cell test
-reads the raw row (``infer.hpp:82``), so a count on a hidden value can move the
+reads the raw row (``infer.hpp:97``), so a count on a hidden value can move the
 attribute from its fallback row to this one, and that can change the visible
 answer.
 
@@ -75,7 +75,7 @@ That is what makes it dimension-free: the same strength means the same number
 of real counts before a rival takes the lead. With the preferred entry at
 ``base_prior + prior_strength``, a rival at a higher index needs
 ``prior_strength + 1`` increments to pass it, because the comparison is strict
-(``infer.hpp:156``); a rival at a lower index needs only ``prior_strength``,
+(``infer.hpp:177``); a rival at a lower index needs only ``prior_strength``,
 because at equal counts the tie already decides for the lower index. The
 strength is a dial on how many corrections the expert's choice is worth.
 
@@ -90,31 +90,31 @@ Abstention and missing observations
 -----------------------------------
 
 One function locates a dimension, and it answers the same ``-1`` for four
-different facts: the field is absent (``infer.hpp:260``), the wrapper says it is
-unavailable (``infer.hpp:297``), a binned value falls below the first edge
-(``infer.hpp:293``, which returns the ``-1`` of ``infer.hpp:48``), or a category
-is not in the vocabulary (``infer.hpp:310``). Every caller folds the four
+different facts: the field is absent (``infer.hpp:299``), the wrapper says it is
+unavailable (``infer.hpp:336``), a binned value falls below the first edge
+(``infer.hpp:332``, which returns the ``-1`` of ``infer.hpp:54``), or a category
+is not in the vocabulary (``infer.hpp:349``). Every caller folds the four
 together. Inference adds the dimension name to one ``missing`` list
-(``infer.hpp:621``); feedback sets ``skip_cell`` and stops locating
+(``infer.hpp:678``); feedback sets ``skip_cell`` and stops locating
 (``update.hpp:188``). "Was not sent" and "was sent but cannot be
 placed" are one state, and neither the model nor the caller can tell which
 happened from the answer alone.
 
 The cost is paid at the answer, not at the call. When a dimension is missing and
 its declared rule permits a fallback, the attribute answers from ``m0_alpha``
-(``infer.hpp:652``), intersected with a conservative mask taken over every value
-the missing dimension could have had (``infer.hpp:415``). That distribution does
+(``infer.hpp:709``), intersected with a conservative mask taken over every value
+the missing dimension could have had (``infer.hpp:460``). That distribution does
 not depend on the value that was sent. If the attribute is frozen, feedback
 cannot move that fallback either (``update.hpp:167``), so an input the engine
 cannot read stays at the declared answer however often it is corrected.
 
 A binned value above the last edge is clamped into the last bin
-(``infer.hpp:45``), while one below the first edge is unplaceable
-(``infer.hpp:48``). And a dimension declared ``m0_fallback`` skips
-the vocabulary check in the request validator entirely (``infer.hpp:979``), so a
+(``infer.hpp:51``), while one below the first edge is unplaceable
+(``infer.hpp:54``). And a dimension declared ``m0_fallback`` skips
+the vocabulary check in the request validator entirely (``infer.hpp:1044``), so a
 soft value the model cannot place is accepted rather than refused. The validator
 is strict for a dimension that declares neither a fallback nor a binarisation
-rule, and only for a source that begins with ``observed`` (``infer.hpp:957``).
+rule, and only for a source that begins with ``observed`` (``infer.hpp:1022``).
 
 Structural conflicts, and the domain they were written for
 ----------------------------------------------------------
@@ -129,7 +129,7 @@ Those are one domain's field names, hard-coded in the engine (``update.hpp:9``).
 A selection set that uses other keys produces an empty list, so the same
 contradiction expressed in different keys is accepted and counted. The
 attribute header has a ``constraints`` member for exactly this kind of statement
-(``model.hpp:63``); the loader copies it (``model.cpp:118``) and no update or
+(``model.hpp:69``); the loader copies it (``model.cpp:118``) and no update or
 inference code reads it. The check is also typed optimistically: it calls
 ``get_int`` on the selections (``update.hpp:107``), and that accessor answers
 zero for a string (``json.hpp:11``), so a selection of the wrong type can
@@ -158,7 +158,7 @@ A successful call proves the loop ran: the observation passed validation
 (``update.hpp:142``), and each selection that was not a gate sentinel was mapped
 against its target's support (``update.hpp:158``). It returns success only after
 the loop reaches its end (``update.hpp:221``), and the next inference reads
-whatever the loop wrote (``infer.hpp:98``).
+whatever the loop wrote (``infer.hpp:116``).
 
 It does not prove that any count moved. A selection equal to the gate's sentinel
 value is dropped before counting (``update.hpp:155``); a frozen attribute skips

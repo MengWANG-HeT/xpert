@@ -40,35 +40,35 @@ names the code uses; :doc:`../framework/glossary` defines each in one sentence.
      - Where it is written
    * - target attribute
      - one predicted field, with its own output vocabulary
-     - ``model.hpp:57``, ``model.hpp:61``
+     - ``model.hpp:63``, ``model.hpp:67``
    * - dimension
      - one conditioning field: a name, a source, a value type and a domain
-     - ``model.hpp:60``
+     - ``model.hpp:66``
    * - cell
      - one combination of dimension values, flattened into a row index
-     - ``infer.hpp:30``
+     - ``infer.hpp:33``
    * - ``alpha``
      - the dense table: one row per cell, one entry per output value
-     - ``infer.hpp:98``
+     - ``infer.hpp:116``
    * - ``m0_alpha``
      - the row used when a cell is empty or a dimension may fall back
-     - ``infer.hpp:110``
+     - ``infer.hpp:128``
    * - ``mask``
      - a 0/1 legality table, multiplied into the row and renormalised
-     - ``infer.hpp:134``
+     - ``infer.hpp:152``
    * - feedback
      - one increment per selected attribute, in one row
      - ``update.hpp:216``
 
 The row is a prior in the technical sense: a vector of positive concentrations,
-one per output value (``model.hpp:61``, ``infer.hpp:98``). In a freshly built
+one per output value (``model.hpp:67``, ``infer.hpp:116``). In a freshly built
 model every entry is one (``uniform_model.hpp:160``). Inference normalises the
 row — or the fallback row, when the row is empty — multiplies by the legality
-mask, and normalises again (``infer.hpp:134``). A feedback adds one to one entry
+mask, and normalises again (``infer.hpp:152``). A feedback adds one to one entry
 when the cell can be located (``update.hpp:216``): the conjugate update for a
 categorical likelihood, where the concentration vector is the parameter. The
-decision is the largest entry (``infer.hpp:153``), compared strictly, so a tie
-keeps the lower index (``infer.hpp:156``).
+decision is the largest entry (``infer.hpp:174``), compared strictly, so a tie
+keeps the lower index (``infer.hpp:177``).
 
 One decision, step by step
 --------------------------
@@ -77,29 +77,29 @@ The pipeline is the same for every target. :doc:`../reference/bayes` lists the
 entry points and their failure codes; this is the order of the work.
 
 #. The request is validated against each attribute's schema, not a domain name
-   (``infer.hpp:946``); only sources beginning ``observed`` are checked
-   (``infer.hpp:957``), and a ``m0_fallback`` dimension may be absent or out of
-   vocabulary (``infer.hpp:965``).
+   (``infer.hpp:1011``); only sources beginning ``observed`` are checked
+   (``infer.hpp:1022``), and a ``m0_fallback`` dimension may be absent or out of
+   vocabulary (``infer.hpp:1030``).
 #. Targets run in ``topology_order``, so one may condition on an earlier one
-   (``infer.hpp:1032``).
+   (``infer.hpp:1100``).
 #. The gate is evaluated **before** any distribution is built
-   (``infer.hpp:799``). A closed deterministic gate returns only its sentinel
+   (``infer.hpp:865``). A closed deterministic gate returns only its sentinel
    value, with probability one, and a gate whose observation is missing marks
    the field invalid — both without modelling the attribute at all
-   (``infer.hpp:805``). A probabilistic gate reads the upstream attribute's
+   (``infer.hpp:871``). A probabilistic gate reads the upstream attribute's
    distribution instead, and an upstream that abstained makes this one abstain
-   (``infer.hpp:759``).
+   (``infer.hpp:825``).
 #. Only a field that applies is modelled. Each observed dimension is located
-   (``infer.hpp:618``); one that cannot be located either continues on its
-   stored fallback prior or aborts, per its declared rule (``infer.hpp:644``).
-#. With no upstream dimension the single row is read (``infer.hpp:676``); with
+   (``infer.hpp:675``); one that cannot be located either continues on its
+   stored fallback prior or aborts, per its declared rule (``infer.hpp:701``).
+#. With no upstream dimension the single row is read (``infer.hpp:733``); with
    upstream dimensions the answer is mixed over their distributions
-   (``infer.hpp:678``).
+   (``infer.hpp:735``).
 #. The distribution is normalised and the mask removes the values the physics
-   forbids (``infer.hpp:130``, ``infer.hpp:134``).
-#. The value is the largest entry of the final distribution (``infer.hpp:1052``);
+   forbids (``infer.hpp:148``, ``infer.hpp:152``).
+#. The value is the largest entry of the final distribution (``infer.hpp:1120``);
    an abstaining attribute is returned as null, not as an error
-   (``infer.hpp:1046``).
+   (``infer.hpp:1114``).
 
 When this engine is the right choice
 ------------------------------------
@@ -110,8 +110,8 @@ the two engines disagree.
 
 The sentence to keep is this: a uniform prior is not a trained model. Every cell
 of a freshly built model holds the same count (``uniform_model.hpp:160``), so
-every prediction comes from the fallback row (``infer.hpp:110``) and the mode
-cannot leave the first declared value (``infer.hpp:156``). The model is valid,
+every prediction comes from the fallback row (``infer.hpp:128``) and the mode
+cannot leave the first declared value (``infer.hpp:177``). The model is valid,
 loadable and answerable; it has learned nothing.
 :doc:`../guides/load-a-bayes-model` shows how to load one, and
 :doc:`../guides/apply-feedback` the first call that changes it.

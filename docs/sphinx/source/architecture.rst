@@ -36,7 +36,7 @@ The loop in one table
      - the Bayesian path produces one distribution per target, in the model's
        declared order, and takes each mode
      - ``bayes::infer``
-     - ``infer.hpp:1025``
+     - ``infer.hpp:1093``
    * - Act
      - the caller reads the fields, or one label string through the C ABI, and
        decides what to do; nothing here acts
@@ -70,9 +70,9 @@ Three surfaces into the same loop
      - Does not reach
    * - C++ templates
      - every stage on one rule pack: decide, the no-op adapt, state out and in,
-       manifest (``rule.hpp:73``, ``rule.hpp:100``, ``rule.hpp:108``)
+       manifest (``rule.hpp:74``, ``rule.hpp:104``, ``rule.hpp:108``)
      - the Bayesian model through this class; inference is a free function
-       (``infer.hpp:1025``)
+       (``infer.hpp:1093``)
    * - C ABI
      - decide by index for any pack that declares a shape
        (``bridge.cpp:387``); one domain entry for the washing machine
@@ -96,7 +96,7 @@ The rule path
 -------------
 
 The rule engine is one template over a pack, and its decide is three calls
-(``rule.hpp:73``). Three things about the result are worth knowing before you
+(``rule.hpp:74``). Three things about the result are worth knowing before you
 build on it.
 
 The decision borrows the engine's own buffer, so a second ``decide`` on the same
@@ -109,17 +109,17 @@ complete (``rule.hpp:89``).
 
 State is nominal on this path. ``export_state`` reports schema version 1 with an
 empty byte range, and ``import_state`` ignores what it is given
-(``rule.hpp:100``, ``rule.hpp:104``).
+(``rule.hpp:104``, ``rule.hpp:104``).
 
 The Bayesian path
 -----------------
 
 Inference validates the request once, then walks the model's declared target
 order and asks for one conditional distribution per target
-(``infer.hpp:1026``, ``infer.hpp:1032``). An empty cell falls back to the stored
-missing-observation prior (``infer.hpp:115``); a target whose distribution cannot
+(``infer.hpp:1094``, ``infer.hpp:1100``). An empty cell falls back to the stored
+missing-observation prior (``infer.hpp:133``); a target whose distribution cannot
 be formed becomes null in the output instead of failing the whole call
-(``infer.hpp:1047``), which is the shape of an abstention on this path.
+(``infer.hpp:1115``), which is the shape of an abstention on this path.
 
 Of these six stages, the feedback edge is the only one that writes to the
 model. ``apply_feedback`` edits it as it iterates and has no rollback, so a call
@@ -133,7 +133,7 @@ What the loop does not do
 - It does not act. The library returns a recommendation, and the control layer
   outside it decides whether the appliance moves.
 - It does not enforce a safety limit. A role is a type plus a manifest string,
-  and the manifest's copy is not read by any check (``thresholds.hpp:28``,
+  and the manifest's copy is not read by any check (``thresholds.hpp:34``,
   ``manifest.hpp:9``).
 - It does not make the rule path learn. The edge is a no-op there
   (``rule.hpp:96``).

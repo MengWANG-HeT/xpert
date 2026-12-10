@@ -73,23 +73,23 @@ one comparison rather than a table walk.
   all; a drying temperature is ``not_applicable`` when drying is off. A missing
   gate observation marks the field invalid, and a closed gate returns its
   sentinel with probability one — both inside ``infer_attribute``, before
-  ``conditional_dist`` is called (``infer.hpp:799``, ``infer.hpp:805``). A
+  ``conditional_dist`` is called (``infer.hpp:865``, ``infer.hpp:871``). A
   *probabilistic* gate instead reads the upstream attribute's distribution and
   mixes over it, and an upstream that abstained makes this one abstain too
-  (``infer.hpp:759``).
+  (``infer.hpp:825``).
 * **Build the conditional distribution** — only reached for a field that
-  applies. Observed dimensions are located (``infer.hpp:618``); what happens to
+  applies. Observed dimensions are located (``infer.hpp:675``); what happens to
   one that cannot be placed is decided by the model, not by the caller: a
   dimension declared ``m0_fallback`` continues on its stored prior, while one
   declared ``safe_abstain`` — or with no rule at all — aborts with
-  ``XPERT_ERR_FEEDBACK_RANGE`` (``infer.hpp:645``). Then the single row is read
-  or the answer is mixed over upstream distributions (``infer.hpp:676``,
-  ``infer.hpp:678``), normalised, and masked so the physically impossible values
-  carry zero (``infer.hpp:130``, ``infer.hpp:134``).
+  ``XPERT_ERR_FEEDBACK_RANGE`` (``infer.hpp:702``). Then the single row is read
+  or the answer is mixed over upstream distributions (``infer.hpp:733``,
+  ``infer.hpp:735``), normalised, and masked so the physically impossible values
+  carry zero (``infer.hpp:148``, ``infer.hpp:152``).
 * **Take the mode** — ``argmax`` over the result, tie-broken by the lowest index
-  (``infer.hpp:1052``). An attribute that abstained is returned as null rather
+  (``infer.hpp:1120``). An attribute that abstained is returned as null rather
   than as an error, so one unusable attribute does not fail the call
-  (``infer.hpp:1046``).
+  (``infer.hpp:1114``).
 * **Posterior update** (``update.hpp``) — ``alpha[cell, bin] += 1`` for the
   observed cell, plus ``m0_alpha`` for the fallback row when it is learnable
   (``update.hpp:216``, ``update.hpp:170``).

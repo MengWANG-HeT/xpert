@@ -63,7 +63,7 @@ read or a single assignment.
 ``write_decision``. A failure in ``parse`` or ``write_decision`` comes back as an
 error; a domain conclusion such as "split this load" arrives in the decision's
 fields, not as an error, because the two channels answer different questions
-(``rule.hpp:73``).
+(``rule.hpp:74``).
 
 Data shapes
 -----------
@@ -106,7 +106,7 @@ Data shapes
      - the current value equals the fallback
 
 ``RuleEngine<RulePack>`` writes into a fixed buffer of 64 ``FieldValue`` slots
-(``rule.hpp:37``). The decision views that buffer, so it lives as long as the
+(``rule.hpp:43``). The decision views that buffer, so it lives as long as the
 engine and no longer.
 
 When it says no

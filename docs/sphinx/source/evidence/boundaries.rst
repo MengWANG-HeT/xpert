@@ -73,7 +73,7 @@ The limits
    * - **Rule-engine state export carries nothing.**
      - You cannot checkpoint a rule engine, and importing a blob checks neither
        version nor length.
-     - none -- ``export_state`` returns an empty range (``rule.hpp:100``) and
+     - none -- ``export_state`` returns an empty range (``rule.hpp:104``) and
        ``import_state`` ignores its argument (``rule.hpp:104``); the ``void``
        return leaves no channel for a refusal
    * - **Three error codes are never produced.**

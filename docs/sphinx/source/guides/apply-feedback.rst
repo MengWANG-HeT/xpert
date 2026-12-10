@@ -136,13 +136,13 @@ not a different mechanism. The rival label needs six counts to overtake five,
 so it takes five calls, and the fifth is the one that matters:
 
 - at four calls the row is ``[1 5 1 5]``, a tie, and a tie goes to the lower
-  index (``infer.hpp:156``), which is why ``eco50`` still answers;
+  index (``infer.hpp:177``), which is why ``eco50`` still answers;
 - at five calls it is ``[1 5 1 6]`` and ``intensive70`` wins.
 
 Scenario C is frozen because ``UniformModelBuilder`` sets ``m0_frozen`` on
 every attribute it emits (``uniform_model.hpp:171``). The flag is not a
 property of the role or the label; it is a boolean in the header, defaulting to
-false when absent (``model.hpp:67``), and D shows that clearing it makes an
+false when absent (``model.hpp:73``), and D shows that clearing it makes an
 unreadable input learnable in one call. That is the mechanism the threshold
 page calls "Safety does not learn", and it is worth being precise: the flag is
 not derived from a safety class and nothing prevents a writer from clearing it.
@@ -175,7 +175,7 @@ How it goes wrong
      - compare counts, not the return code. A return of 0 is not a promise that
        anything was incremented
    * - a rival overtakes one call earlier or later than you predicted
-     - the tie-break is strict greater-than (``infer.hpp:156``), so a row at
+     - the tie-break is strict greater-than (``infer.hpp:177``), so a row at
        equal counts keeps the lower index, and the number of calls depends on
        where the rival's index sits relative to the leader's
      - predict with the tie-break in mind, or pick a rival with a higher index

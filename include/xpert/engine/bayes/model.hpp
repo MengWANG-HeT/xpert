@@ -25,7 +25,10 @@
 
 namespace xpert::bayes {
 
-/** model.bin 二进制体切片（float32 / int32，little-endian，行主序）。 */
+/**
+ * @brief [en] A slice of the model.bin body: float32 or int32, little-endian, row-major.
+ * @brief [zh] model.bin 二进制体切片（float32 / int32，little-endian，行主序）。
+ */
 struct Array {
     std::string dtype;               // "float32" | "int32"
     std::vector<std::int64_t> shape; // 行主序 C-order
@@ -53,7 +56,10 @@ struct Array {
     }
 };
 
-/** 单个目标属性的先验（元信息 + 数值数组）。 */
+/**
+ * @brief [en] One target attribute's prior: its metadata, and the arrays the numbers live in.
+ * @brief [zh] 单个目标属性的先验（元信息 + 数值数组）。
+ */
 struct Attribute {
     std::string target_attribute;
     std::string model_kind;
@@ -68,7 +74,10 @@ struct Attribute {
     std::map<std::string, Array> arrays;
 };
 
-/** 先验模型（读 model.bin 得到；arrays 可原地更新，供 apply_feedback）。 */
+/**
+ * @brief [en] A prior model, as read from model.bin; its arrays are updated in place by `apply_feedback`.
+ * @brief [zh] 先验模型（读 model.bin 得到；arrays 可原地更新，供 apply_feedback）。
+ */
 struct Model {
     std::string schema_version;
     std::string model_version;
@@ -77,36 +86,48 @@ struct Model {
     std::map<std::string, Attribute> attributes;
 };
 
-/** 推理请求：观测字段（records-contract §3 observed_attributes 同构）。 */
+/**
+ * @brief [en] An inference request: the observed fields, keyed by the names the model's condition schema uses.
+ * @brief [zh] 推理请求：观测字段，按模型条件 schema 使用的名字取键。
+ */
 using InferenceRequest = Json;
 
-/** 推荐：values（12 属性推荐值）+ options（每属性可选值列表）+ dists（完整输出域分布）。 */
+/**
+ * @brief [en] A recommendation: `values` (the chosen value per attribute), `options` (the values each attribute could have taken), and `dists` (the full output distribution).
+ * @brief [zh] 推荐：values（每属性的推荐值）+ options（每属性可选值列表）+ dists（完整输出域分布）。
+ */
 struct Recommendation {
     Json values;
     Json options;
-    /** 每属性的完整输出域分布：target -> {"values": [...], "probs": [...]}。 */
+    /** @brief [en] The full output distribution per attribute: `target -> {"values": [...], "probs": [...]}`. */
+    /** @brief [zh] 每属性的完整输出域分布：target -> {"values": [...], "probs": [...]}。 */
     Json dists;
 };
 
 /**
- * @brief 读 model.bin（header_len LE uint32 + JSON 头 + 二进制体）→ Model。
+ * @brief [en] Read model.bin into a `Model`: a little-endian `uint32` header length, the JSON header, then the binary body.
+ * @brief [zh] 读 model.bin（header_len LE uint32 + JSON 头 + 二进制体）→ Model。
  *
- * 按关键字定位：attributes[].target_attribute / arrays[].name + offset_bytes。
+ * @note [en] The layout is located by keyword rather than by position: `attributes[].target_attribute` and `arrays[].name` with `offset_bytes`.
+ * @note [zh] 按关键字而非按位置定位：attributes[].target_attribute，以及 arrays[].name 加 offset_bytes。
  */
 Expected<Model> load_model(const std::string& path);
 
 /**
- * @brief 从字节流解析 model.bin 格式 → Model（掉电恢复 import 用）。
+ * @brief [en] Parse the model.bin format out of a byte stream, which is what a power-cut recovery imports.
+ * @brief [zh] 从字节流解析 model.bin 格式 → Model（掉电恢复 import 用）。
  *
- * 与 load_model 同格式，只是输入为内存字节而非文件路径。
+ * @note [en] Same format as `load_model`; the input is bytes in memory rather than a path.
+ * @note [zh] 与 load_model 同格式，只是输入为内存字节而非文件路径。
  */
 Expected<Model> load_model_bytes(const std::string& data);
 
 /**
- * @brief 当前后验 Model → model.bin 格式字节流（掉电保持 export 用）。
+ * @brief [en] The current posterior as a model.bin-format byte stream, which is what a power-cut export keeps.
+ * @brief [zh] 当前后验 Model → model.bin 格式字节流（掉电保持 export 用）。
  *
- * 序列化全部 attributes[].arrays（alpha/m0_alpha/mask 等，含 adapt 后的更新），
- * 输出与 load_model 兼容但非逐位精确：头部经 serialize_json，浮点走 std::to_string，只保留六位小数；数组 offset 按 attributes/arrays 顺序重算。
+ * @warning [en] Every `attributes[].arrays` entry is written -- `alpha`, `m0_alpha`, `mask` and the rest, including what `apply_feedback` changed -- but the result is compatible with `load_model` rather than bit-identical: the header goes through `serialize_json`, floats go through `std::to_string` and keep six decimals, and the array offsets are recomputed in attribute/array order.
+ * @warning [zh] 全部 attributes[].arrays 都会被写出（alpha、m0_alpha、mask 等，含 adapt 之后的更新），但结果与 load_model 兼容而非逐位精确：头部经 serialize_json，浮点走 std::to_string 只保留六位小数，数组 offset 按 attributes/arrays 顺序重算。
  */
 std::string serialize_model(const Model& model);
 

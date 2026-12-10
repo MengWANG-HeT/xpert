@@ -61,7 +61,7 @@ The ledger
        a transport failure is a code (``rule.hpp:70``)
      - a pack's own error is passed through unchanged (``rule.hpp:76``)
      - "retry" and "split" are domain fields, not error codes (``rule.hpp:53``)
-     - a reported count past the buffer is refused, not capped (``rule.hpp:88``)
+     - a reported count past the buffer is refused, not capped (``rule.hpp:89``)
      - ``Bounds.RuleEnginePassesThroughAPacksOwnRefusal``
    * - **Zero-allocation rule path**
      - todo -- the object file either holds an allocator symbol or it does not,
@@ -72,7 +72,7 @@ The ledger
      - ``rule-engine-zero-heap``
    * - **Bayesian inference**
      - ``Certainty::Fallback`` and ``Abstain``, plus a refusal on abstention
-       (``infer.hpp:455``)
+       (``infer.hpp:506``)
      - a hard dimension that is absent or outside its vocabulary is refused
        (``infer.hpp:9``)
      - the same warning: a ``m0_fallback`` dimension is not checked at all
@@ -131,10 +131,10 @@ The ledger
        like-seeded objects stay repeatable (``pacing.hpp:11``)
      - ``ResponsePacing.SeedReproducesSequence``
    * - **State export and import**
-     - ``XPERT_ERR_STATE_CORRUPT`` for a malformed blob (``infer.hpp:127``)
+     - ``XPERT_ERR_STATE_CORRUPT`` for a malformed blob (``infer.hpp:145``)
      - todo -- the rule engine's import accepts any blob
      - the rule engine exports an empty range and compares no version
-       (``rule.hpp:100``)
+       (``rule.hpp:104``)
      - a state blob is a version and a byte view, and nothing else
        (``decision.hpp:96``)
      - ``AdaptiveRollback.BayesSerializeRoundTripPreservesAlpha``

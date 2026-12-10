@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 13:14+0800\n"
+"POT-Creation-Date: 2026-12-10 18:12+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/framework/cost-model.rst:2 74a60b43c6994c6fb73bffbda582e2e6
+#: ../../source/framework/cost-model.rst:2 a2342796582f480a83de08c9048a0aa1
 msgid "What the zero-heap design costs"
 msgstr "零堆设计要付出什么代价"
 
-#: ../../source/framework/cost-model.rst:3 1afd677dc80545bfb172d2cd349f8ab3
+#: ../../source/framework/cost-model.rst:3 c2f7b3a727124aa9801495e365a00262
 msgid ""
 "This page answers what \"zero heap, bounded heap\" commits a caller to: "
 "which engine holds how much, which call spends memory, and which of those"
@@ -34,63 +34,63 @@ msgstr ""
 "本页回答「零堆、有界堆」让调用方承诺了什么：哪个引擎占多少、哪次调用花内存，以及这些开销里哪些曾经被测量过。它不回答这个库是否装得进你的芯片；那笔算术属于你，要用你的链接器来算，一种做法见"
 " :doc:`/guides/mcu-and-zero-heap`。"
 
-#: ../../source/framework/cost-model.rst:9 97a06a5ecece4d2da5a6ffa2b1aee89c
+#: ../../source/framework/cost-model.rst:9 51b8ebaa93f543489d517e7aeda96b2b
 msgid "Page card"
 msgstr "页面卡片"
 
-#: ../../source/framework/cost-model.rst:14 81f64b50c61f4bbc9ad3f3aa8af5cc52
+#: ../../source/framework/cost-model.rst:14 48c510bc26d8499faa948a0c17faca44
 msgid "**Audience**"
 msgstr "**读者**"
 
-#: ../../source/framework/cost-model.rst:15 e5ee4380e8d245b88e8aaee12ac4d8f9
+#: ../../source/framework/cost-model.rst:15 2cdcbd653bce47f1a797f66a7a9baece
 msgid "an engineer sizing a firmware image, or auditing an allocation claim"
 msgstr "正在估算固件镜像大小、或审计一条分配主张的工程师"
 
-#: ../../source/framework/cost-model.rst:16 4dbdf1adde5a43b7ad2b9e13e0182047
+#: ../../source/framework/cost-model.rst:16 2336dcbe83b54d9faf54af676eeac012
 msgid "**Question**"
 msgstr "**问题**"
 
-#: ../../source/framework/cost-model.rst:17 ad102c4dd72845d8b83ac0b1e650f2e1
+#: ../../source/framework/cost-model.rst:17 d118a8dfb71348fcb8362e26adb1ed60
 msgid "what does one call cost, and which of those costs is a measurement?"
 msgstr "一次调用花多少，而这些开销里哪一个才是测量值？"
 
-#: ../../source/framework/cost-model.rst:18 84ddbf1c2046445f994daba3189734aa
+#: ../../source/framework/cost-model.rst:18 393dc82347bc4e5f89fa64e5bf71d136
 msgid "**Before you start**"
 msgstr "**开始之前**"
 
-#: ../../source/framework/cost-model.rst:19 5071ffd8909e410b95429db933b6096b
+#: ../../source/framework/cost-model.rst:19 a6135678d9d8433db1a14c9f7fdc9aff
 msgid "``include/xpert/engine/rule/rule.hpp`` and ``.github/project/budget.json``"
 msgstr "``include/xpert/engine/rule/rule.hpp`` 与 ``.github/project/budget.json``"
 
-#: ../../source/framework/cost-model.rst:20 0cbe241666d44247985ff87fc4e758c5
+#: ../../source/framework/cost-model.rst:20 21bb00578ebd42fb89e7126ae957143d
 msgid "**After this page**"
 msgstr "**读完本页**"
 
-#: ../../source/framework/cost-model.rst:21 026419fe170c4f5283ed17ff4673590a
+#: ../../source/framework/cost-model.rst:21 0c063b25e3794459a2fb7497587aceb5
 msgid "you can separate the structural costs from the ones still a target"
 msgstr "你能把结构性的开销与仍只是目标的开销分开"
 
-#: ../../source/framework/cost-model.rst:22 0655db4f32d54dbdbf71a52975648247
+#: ../../source/framework/cost-model.rst:22 b2580f40eda942b6ad0a49664151745f
 msgid "**Evidence**"
 msgstr "**证据**"
 
-#: ../../source/framework/cost-model.rst:23 e8a99767121a4ef18d6515cbdb4fa527
+#: ../../source/framework/cost-model.rst:23 ece4ab534ebb4e318fa20363c98eae82
 msgid "``rule-engine-zero-heap``, ``bounded-containers-refuse``"
 msgstr "``rule-engine-zero-heap``、``bounded-containers-refuse``"
 
-#: ../../source/framework/cost-model.rst:24 d842f05f937e4890aa12f444b081a05d
+#: ../../source/framework/cost-model.rst:24 bc9b5d617b984a1eb43f234f6f6eab23
 msgid "**Out of range**"
 msgstr "**不在本页范围**"
 
-#: ../../source/framework/cost-model.rst:25 2a9f9e91d4c94c15aa67a6a812d4ca2b
+#: ../../source/framework/cost-model.rst:25 cbd35e1b2a1348e1b18907d1a699c389
 msgid "sizes on your part, and stack depth"
 msgstr "你自己芯片上的尺寸，以及栈深度"
 
-#: ../../source/framework/cost-model.rst:28 b520a73102a044fea5f32f144c74c12e
+#: ../../source/framework/cost-model.rst:28 adf0c2f48f6a4d5d9c8a1908e6056d50
 msgid "What \"zero heap\" names here"
 msgstr "这里的「零堆」指的是什么"
 
-#: ../../source/framework/cost-model.rst:30 5d93121bc7b44fae976c53b7d33f519b
+#: ../../source/framework/cost-model.rst:30 29197b5127124655901d1610c0f83cc0
 msgid ""
 "The phrase is about one class, not the library. ``RuleEngine<RulePack>`` "
 "allocates nothing on any path (``rule.hpp:15``), and a probe holds that "
@@ -105,7 +105,7 @@ msgstr ""
 "（``heap_gate.py:11``），且在相同输入上跑两次产生完全相同的字节，同进程内如此，跨两个进程也如此 "
 "（``heap_gate.py:17``）。静态那一半能抓到一条没人会走的错误路径上的分配。"
 
-#: ../../source/framework/cost-model.rst:37 54d73c62e8514592914903ef47687e49
+#: ../../source/framework/cost-model.rst:37 c3d019daa9eb4d168f374e0f134dd42a
 msgid ""
 "Downstream of that sentence is a different claim. The C ABI is not the "
 "engine: loading a model allocates (``bridge.cpp:267``), and inference "
@@ -114,39 +114,39 @@ msgstr ""
 "这句话的下游是另一条主张。C ABI 不是那个引擎：加载一个模型会分配 "
 "（``bridge.cpp:267``），而推理每次调用都会解析它的请求文本 （``bridge.cpp:276``）。"
 
-#: ../../source/framework/cost-model.rst:42 e2d088e8760f4c44a0b1397002ac1cb1
+#: ../../source/framework/cost-model.rst:42 eb3f5ad0bfe441c9a057bd286a16b559
 msgid "What the engine holds"
 msgstr "引擎持有什么"
 
-#: ../../source/framework/cost-model.rst:44 f4857a3237a44ef581a9a8d6b54b5ba8
+#: ../../source/framework/cost-model.rst:44 aa853bcca1914286be58bfb052c05e3d
 msgid ""
 "The rule engine's whole state is one member: a fixed array of output "
-"slots (``rule.hpp:111``), sized by one constant (``rule.hpp:37``). A "
+"slots (``rule.hpp:111``), sized by one constant (``rule.hpp:43``). A "
 "``Decision`` is a view over it, not a copy (``decision.hpp:83``), and "
 "that is the design's real cost: the next ``decide`` overwrites what the "
 "previous one still points at (``rule.hpp:11``). Where the array lives is "
 "decided by where you declare the engine."
 msgstr ""
 "规则引擎的全部状态就是一个成员：一个固定大小的输出槽数组 （``rule.hpp:111``），大小由一个常量决定 "
-"（``rule.hpp:37``）。``Decision`` 是它的一个视图，不是副本 "
+"（``rule.hpp:43``）。``Decision`` 是它的一个视图，不是副本 "
 "（``decision.hpp:83``），而这正是这套设计真正的代价：下一次 ``decide`` 会覆盖上一次仍指向的内容 "
 "（``rule.hpp:11``）。数组住在哪里，由你在哪里声明引擎决定。"
 
-#: ../../source/framework/cost-model.rst:51 b72a85bf6f754aa29d6efd12e2fe7dce
+#: ../../source/framework/cost-model.rst:51 38ac7c385f0d4399b0af625c8fca21e4
 msgid ""
 "Capacity is a contract: a pack that reports more fields than the buffer "
-"holds is refused (``rule.hpp:88``), and the containers that feed it "
+"holds is refused (``rule.hpp:89``), and the containers that feed it "
 "refuse their own overflow before writing (``observation.hpp:54``, "
 "``vocabulary.hpp:81``, ``core/registry.hpp:60``)."
 msgstr ""
-"容量是一份契约：报告的字段数超过缓冲区容量的包会被拒绝 （``rule.hpp:88``），而给它供数的容器在写入之前就拒绝自身的溢出 "
+"容量是一份契约：报告的字段数超过缓冲区容量的包会被拒绝 （``rule.hpp:89``），而给它供数的容器在写入之前就拒绝自身的溢出 "
 "（``observation.hpp:54``、``vocabulary.hpp:81``、``core/registry.hpp:60``）。"
 
-#: ../../source/framework/cost-model.rst:57 88de5bf4f7734223b77a2e5de504acda
+#: ../../source/framework/cost-model.rst:57 5d09e49a2ae74734aae329f2840f3214
 msgid "The budget ledger"
 msgstr "预算账本"
 
-#: ../../source/framework/cost-model.rst:59 9e7219e5604d451bb61a0b95ac9da122
+#: ../../source/framework/cost-model.rst:59 3d63b33df13744ce9bbb172b72689633
 msgid ""
 "One row per entry in ``budget.json``. Every row is a declared limit and "
 "none is a reading: the file records no measured value and no enforcing "
@@ -161,130 +161,130 @@ msgstr ""
 "（``budget_gate.py:34``），并拒绝这样的页面：它把这种数字说成好像真的读出来过 "
 "（``budget_gate.py:31``）。"
 
-#: ../../source/framework/cost-model.rst:66 e1041d804a5e40aca07c8c3a27a4e8e0
+#: ../../source/framework/cost-model.rst:66 623e741f405644a2a5d7dc2c393898f3
 msgid "The budget ledger — every row is a limit, no row is a reading"
 msgstr "预算账本——每一行都是限制，没有一行是读数"
 
-#: ../../source/framework/cost-model.rst:70 50131717500e4c03b3230f962323f09e
+#: ../../source/framework/cost-model.rst:70 6cb38182b4494ba182e3bef657b95e88
 msgid "Kind"
 msgstr "类别"
 
-#: ../../source/framework/cost-model.rst:71 9e385c2d1e1e4508843a6e9b425203c3
+#: ../../source/framework/cost-model.rst:71 35fc9bbddfee47b59445e575b4a22b57
 msgid "What is being budgeted"
 msgstr "被预算的是什么"
 
-#: ../../source/framework/cost-model.rst:72 8e4d4cac565c45adba85c6fcf0814979
+#: ../../source/framework/cost-model.rst:72 4ac802f5e9fa47d6b1aec105d5fcf7bc
 msgid "Target (a limit)"
 msgstr "目标（一条限制）"
 
-#: ../../source/framework/cost-model.rst:73 377a2ceaadb24c588aba1e22d646ee34
+#: ../../source/framework/cost-model.rst:73 62f3d8e2520444769a7da1e049d39f58
 msgid "Measured"
 msgstr "实测"
 
-#: ../../source/framework/cost-model.rst:74 540d905b433e495f9c2633f3360ee3ae
+#: ../../source/framework/cost-model.rst:74 a9b7d75b5bae4e149b84becf4308aaa1
 msgid "Enforced by"
 msgstr "靠什么强制"
 
-#: ../../source/framework/cost-model.rst:75 6a71d3cff03c4d9291d513b6f92a93d4
+#: ../../source/framework/cost-model.rst:75 48d062978dee4b36b72dfa1fbb0b267b
 msgid "Evidence"
 msgstr "证据"
 
-#: ../../source/framework/cost-model.rst:76 01f0523daf3244f5aa7d100c34a58b98
+#: ../../source/framework/cost-model.rst:76 18c5852350e441938de69d0181cc97cd
 msgid "time (``rule-decide-latency``)"
 msgstr "时间 （``rule-decide-latency``）"
 
-#: ../../source/framework/cost-model.rst:78 c75d6e9ee7484e288fbb3b8960a33322
+#: ../../source/framework/cost-model.rst:78 073ce980444e4be3bca253cf7f9dbfc5
 msgid "one ``decide()`` call on the target part"
 msgstr "在目标芯片上的一次 ``decide()`` 调用"
 
-#: ../../source/framework/cost-model.rst:79 3f929762392344bf9617d151d10e16c4
+#: ../../source/framework/cost-model.rst:79 37414646b90d427f819eeb77b1fef178
 msgid "100 µs per call"
 msgstr "每次调用 100 µs"
 
 #: ../../source/framework/cost-model.rst:80
 #: ../../source/framework/cost-model.rst:87
-#: ../../source/framework/cost-model.rst:94 0a0355104c05424eaebd394dd8c00271
-#: a6dc3231b6fe4975a6eb259e4f210eab d011c1b31f7c45d19aec76c7a590e486
+#: ../../source/framework/cost-model.rst:94 3b62b259fa1e44708a0036aa05604854
+#: 5c3e6fc2e83e4ebdb7c67466ad34a853 d7038a679ec64f858afe919b45443ce9
 msgid "none recorded"
 msgstr "未记录"
 
-#: ../../source/framework/cost-model.rst:81 658843c2cf4a4ff190a33de791a018b9
+#: ../../source/framework/cost-model.rst:81 fca16235bcc24c6aa73cac3b8d1abe9d
 msgid "none -- no board has produced a per-call figure"
 msgstr "无——没有任何板子产出过每次调用的数字"
 
 #: ../../source/framework/cost-model.rst:82
 #: ../../source/framework/cost-model.rst:89
-#: ../../source/framework/cost-model.rst:97 12c4144a50b24933828a625f252a84f7
-#: 824030ff02c14d28a1413872d9be07b5 8331fec7f7d84cbdbdb2aaff72693077
+#: ../../source/framework/cost-model.rst:97 34fada8924f94dcb8038984dc6351a02
+#: 41c7eb60713a4af4a534ee56eb24dae5 d30efc93fb68482c829098e46a11c858
 msgid "``none``"
 msgstr ""
 
-#: ../../source/framework/cost-model.rst:83 92ec9364f457494b953a822fd01133d2
+#: ../../source/framework/cost-model.rst:83 a7a3979769464ee88ccd5274479d8c82
 msgid "ram (``rule-static-ram``)"
 msgstr "ram （``rule-static-ram``）"
 
-#: ../../source/framework/cost-model.rst:85 88ec59b1371c4b12bc5545455c2b99cc
+#: ../../source/framework/cost-model.rst:85 c3223001900244eab6ae73512275662c
 msgid "static RAM (``.data`` and ``.bss``) of a rule-engine image"
 msgstr "规则引擎镜像的静态 RAM（``.data`` 与 ``.bss``）"
 
-#: ../../source/framework/cost-model.rst:86 9c779e20aed24504a8bfebc818406842
+#: ../../source/framework/cost-model.rst:86 a88a76b398c94be8867d3a27b7769626
 msgid "16 KiB"
 msgstr ""
 
-#: ../../source/framework/cost-model.rst:88 96b85031468d4d498dcdabe82dfe0627
+#: ../../source/framework/cost-model.rst:88 d2035c950f354421a60410c9bc989abb
 msgid "none -- no target link has captured a section report"
 msgstr "无——没有任何目标链接产出过分段报告"
 
-#: ../../source/framework/cost-model.rst:90 ae75e04d8e3a4dbaada234b709b978e2
+#: ../../source/framework/cost-model.rst:90 ab5ec8881e5041b89618672b8e157eb1
 msgid "heap (``rule-path-heap``)"
 msgstr "堆 （``rule-path-heap``）"
 
-#: ../../source/framework/cost-model.rst:92 8a773c492456492b99f5145e6abec987
+#: ../../source/framework/cost-model.rst:92 666bab35920e467d8202f449517c8e6a
 msgid "bytes allocated by the rule path in one ``decide()``"
 msgstr "规则路径在一次 ``decide()`` 中分配的字节数"
 
-#: ../../source/framework/cost-model.rst:93 8fe6318068654a7cbbf9b27040396d1a
+#: ../../source/framework/cost-model.rst:93 b5ed5fc471bf42f1a1d30a68ccd423a4
 msgid "0 bytes"
 msgstr "0 字节"
 
-#: ../../source/framework/cost-model.rst:95 64c8078554424a609245af0798ebeb65
+#: ../../source/framework/cost-model.rst:95 719b95dd14284f84bd46f3847ebdffe4
 msgid ""
 "none -- zero is asserted at the symbol level on the host, not observed on"
 " a part"
 msgstr "无——零是在宿主的符号层面断言的，不是在芯片上观测到的"
 
-#: ../../source/framework/cost-model.rst:99 06df6fbdb0474f1d8d625512596ee244
+#: ../../source/framework/cost-model.rst:99 4346872d890a4a9f9ce4c4c82f193a19
 msgid ""
 "``evidence/mcu-soc.rst`` states those limits; this page repeats them only"
 " beside the column that file cannot hold, which is whether a reading "
 "exists."
 msgstr "``evidence/mcu-soc.rst`` 陈述那些限制；本页只在那一文件装不下的那一列旁复述它们，那一列就是「是否存在读数」。"
 
-#: ../../source/framework/cost-model.rst:103 f17818dfdcd148288144ada9f77ee422
+#: ../../source/framework/cost-model.rst:103 2038e6811b824c5aa016d05c668eb155
 msgid "Where a call spends memory"
 msgstr "一次调用在哪里花内存"
 
-#: ../../source/framework/cost-model.rst:105 f0382b5312654fff80b315d6b62d8780
+#: ../../source/framework/cost-model.rst:105 b5278e2c9af844979535555f7d81fcf0
 msgid "Every entry point, and what bounds it"
 msgstr "每个入口，以及是什么给它定界"
 
-#: ../../source/framework/cost-model.rst:109 b255a04a775043bb86d8ef2c714eb71f
+#: ../../source/framework/cost-model.rst:109 5e9e3591c54141d7bc30a2cec3c94042
 msgid "Call"
 msgstr "调用"
 
-#: ../../source/framework/cost-model.rst:110 3196670b44554b60bac5a53a9e717197
+#: ../../source/framework/cost-model.rst:110 7df80d53e82d477b85cac8966f9fa9b9
 msgid "Allocates"
 msgstr "分配"
 
-#: ../../source/framework/cost-model.rst:111 f3dc1bd39ad446d4949515a2706578d6
+#: ../../source/framework/cost-model.rst:111 7fdc6c85b76541e69b9ec937f9b3f99b
 msgid "Bounded by"
 msgstr "受限于"
 
-#: ../../source/framework/cost-model.rst:112 5046d88834a94948953af8cae3e23605
+#: ../../source/framework/cost-model.rst:112 9689eba2439d46bb9ca6f986c8ef47d0
 msgid "Measured by"
 msgstr "靠什么测量"
 
-#: ../../source/framework/cost-model.rst:113 844777ba8d3a4d749591d02311ef695b
+#: ../../source/framework/cost-model.rst:113 0ee5dce91f7646a994bc3cc1277e8f10
 msgid "``RuleEngine<RulePack>::decide``"
 msgstr ""
 
@@ -293,100 +293,100 @@ msgstr ""
 #: ../../source/framework/cost-model.rst:128
 #: ../../source/framework/cost-model.rst:132
 #: ../../source/framework/cost-model.rst:136
-#: ../../source/framework/cost-model.rst:141 5f6b3504af084898828ebbbdf925d509
-#: 79d4ca68fb1d4d469042c509559bf171 9739d636949f495ea24c973732e7e070
-#: c89ed8504c2c4622825fe838d049db48 dbfe746620504336b77c4e484fe31fe8
-#: f0c278fdd88349da99bc1b1b80b1f159
+#: ../../source/framework/cost-model.rst:141 0968470f7cfc4770be397cc9f6b6bf42
+#: 3f914b0dad3347a59109fd7c7c2c1664 4986ab79dda5440392d9ace7889a9e49
+#: b1485f4a0970408aa277f31c8d7ec22c dda139fff331413aa22c0e4485095bce
+#: df499ab0c998444b964d7844c26c2c89
 msgid "nothing"
 msgstr "无"
 
-#: ../../source/framework/cost-model.rst:115 541b85be3c4a44888da80a42eae640f0
+#: ../../source/framework/cost-model.rst:115 bed084724f254b819c154e8fc49f1dd4
 msgid "the engine's own slot array (``rule.hpp:111``)"
 msgstr "引擎自己的槽数组 （``rule.hpp:111``）"
 
-#: ../../source/framework/cost-model.rst:116 83fae9b9de474ee3938b49bc5d8c934f
+#: ../../source/framework/cost-model.rst:116 be378c68dff1468d94ee4cbfb0544fed
 msgid "``nm -uC`` over the probe object (``heap_gate.py:11``)"
 msgstr "对探针目标文件跑 ``nm -uC`` （``heap_gate.py:11``）"
 
-#: ../../source/framework/cost-model.rst:117 35e0467399f14731a0434975110623b0
+#: ../../source/framework/cost-model.rst:117 fe5c6adfa94e4050b3c5bf95d529857a
 msgid "``xpert_rule_decide`` (C entry)"
 msgstr "``xpert_rule_decide`` （C 入口）"
 
-#: ../../source/framework/cost-model.rst:118 ccdb4975dfac47389196fd5433ba4419
+#: ../../source/framework/cost-model.rst:118 081caec198a14a859f1306addd1ab6fd
 msgid "a label string per call (``bridge.cpp:120``)"
 msgstr "每次调用一个标签字符串 （``bridge.cpp:120``）"
 
-#: ../../source/framework/cost-model.rst:119 76f7822e28f84aeea3a264020a63a364
+#: ../../source/framework/cost-model.rst:119 5c9e3b4c5e154f5bac44aea82acceb1b
 msgid "the label buffer the caller passes"
 msgstr "调用方传入的标签缓冲区"
 
-#: ../../source/framework/cost-model.rst:120 e491777dcc134a848da6a7ec8bbb689c
+#: ../../source/framework/cost-model.rst:120 a7267ab6576c44d3a965e5d016b1e669
 msgid "nothing — the probe covers the class, not the entry"
 msgstr "无——探针覆盖的是类，不是入口"
 
-#: ../../source/framework/cost-model.rst:121 6c9cdba71c06462e85595b4c70b54b6e
+#: ../../source/framework/cost-model.rst:121 0b5aed0c2b6246c9ad45dfa33cf6ce87
 msgid "``xpert_bayes_load_model``"
 msgstr ""
 
-#: ../../source/framework/cost-model.rst:122 580e43ab09074b9cacbd76ca27522fae
+#: ../../source/framework/cost-model.rst:122 fdf346d7de5b474394d04a3add62d6f9
 msgid "one model object (``bridge.cpp:267``)"
 msgstr "一个模型对象 （``bridge.cpp:267``）"
 
-#: ../../source/framework/cost-model.rst:123 edf6f82a4674451c9cc0d1d9dbb66d63
+#: ../../source/framework/cost-model.rst:123 30b7999c1f974effa38b5d3184d0be62
 msgid "the matching ``xpert_bayes_free`` call"
 msgstr "与之配对的 ``xpert_bayes_free`` 调用"
 
-#: ../../source/framework/cost-model.rst:125 6e444626d2ec4d6da61502fcf1da4060
+#: ../../source/framework/cost-model.rst:125 1bf7cef1bb7a4fa98323900ee47d57db
 msgid "``xpert_bayes_infer``"
 msgstr ""
 
-#: ../../source/framework/cost-model.rst:126 40a878be95474ab09cca6877c7d127b8
+#: ../../source/framework/cost-model.rst:126 2b6cedee5c7e4a0583504a6a719958ba
 msgid "the parsed request, then its distributions (``bridge.cpp:276``)"
 msgstr "解析后的请求，随后是它的各个分布 （``bridge.cpp:276``）"
 
-#: ../../source/framework/cost-model.rst:127 b8ae0ec54f3a4c22be15a11fe2d950ed
+#: ../../source/framework/cost-model.rst:127 d405c4b38c6a4526b6f867a5905e6276
 msgid "the output buffer and its capacity"
 msgstr "输出缓冲区及其容量"
 
-#: ../../source/framework/cost-model.rst:129 28d1cf4a61fb405ebcdb97739a0238d5
+#: ../../source/framework/cost-model.rst:129 addc4bb05e4047c8b40fcb63e071b03b
 msgid "``bayes::infer`` on a parsed request"
 msgstr "``bayes::infer`` 作用于解析后的请求"
 
-#: ../../source/framework/cost-model.rst:130 b8bd682e507e4d988cda0c4559786ef5
+#: ../../source/framework/cost-model.rst:130 abdc9521d347472099b8843531c51be2
 msgid "distributions and candidate lists (``infer.hpp:13``)"
 msgstr "分布与候选列表 （``infer.hpp:13``）"
 
-#: ../../source/framework/cost-model.rst:131 e464c4f326cd44aab5e7a8a9b1b6e17a
+#: ../../source/framework/cost-model.rst:131 1ccea21ddd3844498f2502ce7844d8bd
 msgid "the model's declared dimensions"
 msgstr "模型声明的各维度"
 
-#: ../../source/framework/cost-model.rst:133 7386e3049142440980e991b758b1cdfc
+#: ../../source/framework/cost-model.rst:133 235b5109619b488fa0341e070792f950
 msgid "``xpert_bayes_export``"
 msgstr ""
 
-#: ../../source/framework/cost-model.rst:134 8e50f1d7cf974667a1dc70ccf6742bb8
-msgid "the serialised text (``model.hpp:111``)"
-msgstr "序列化后的文本 （``model.hpp:111``）"
+#: ../../source/framework/cost-model.rst:134 536805cc01714bbfadcc73c43df5c0ea
+msgid "the serialised text (``model.hpp:132``)"
+msgstr "序列化后的文本 （``model.hpp:132``）"
 
-#: ../../source/framework/cost-model.rst:135 0ab9e469202e4476b3a1ee2643d8fbb9
+#: ../../source/framework/cost-model.rst:135 1e4f3fab47fe40be9eaaffb5a1976862
 msgid "the caller's output buffer"
 msgstr "调用方的输出缓冲区"
 
-#: ../../source/framework/cost-model.rst:137 014feeb6a91245aea261e4f70d6af467
+#: ../../source/framework/cost-model.rst:137 926cf492206e448a8393a0831d69dce0
 msgid "``BayesModel.infer`` (Python)"
 msgstr "``BayesModel.infer`` （Python）"
 
-#: ../../source/framework/cost-model.rst:138 c4c635e665ca47d8992810a3b50f71cb
+#: ../../source/framework/cost-model.rst:138 524d25bc99db4d238c7fa03197b27b76
 msgid ""
 "a fixed buffer the binding owns, then a Python string "
 "(``api/python_bindings.cpp``)"
 msgstr "绑定自己持有的一个固定缓冲区，随后是一个 Python 字符串 （``api/python_bindings.cpp``）"
 
-#: ../../source/framework/cost-model.rst:140 772b2d009e924d6b9cf4caaebe8c176a
+#: ../../source/framework/cost-model.rst:140 21bf2054f6e54192b41dcf9976f78bb0
 msgid "the binding's own constant"
 msgstr "绑定自己的常量"
 
-#: ../../source/framework/cost-model.rst:143 04646067c3d8499cbfafd4ff1ca78d0f
+#: ../../source/framework/cost-model.rst:143 458f8803f96644aba80b92ecc73506be
 msgid ""
 "The C entry's label string is where \"the engine allocates nothing\" and "
 "\"the entry point allocates nothing\" part ways; small-buffer form is "
@@ -397,15 +397,15 @@ msgstr ""
 "C 入口的标签字符串，正是「引擎不分配」与「入口不分配」分道扬镳之处；而小缓冲区形式是你所用标准库的性质。Python "
 "那一行是唯一没有行号的单元格：``api/python_bindings.cpp`` 在引用可以指名的文件集之外。"
 
-#: ../../source/framework/cost-model.rst:149 7f56d3a699f54398aafcb60998f54692
+#: ../../source/framework/cost-model.rst:149 e364a569192644d5813245ea504d3d80
 msgid "What nothing here measures"
 msgstr "这里无人测量的东西"
 
-#: ../../source/framework/cost-model.rst:151 760f0f2d858645248b2930e65607f25a
+#: ../../source/framework/cost-model.rst:151 39ef84d32b6f41d5b161332d66ff3379
 msgid "Some costs are missing because nothing in the repository reads them:"
 msgstr "有些开销缺席，是因为仓库里没有任何东西读取它们："
 
-#: ../../source/framework/cost-model.rst:153 afbe58a8b0a74cccac847f413e3bdeb9
+#: ../../source/framework/cost-model.rst:153 bb3345a7fe4541a393f8df89d8d214af
 msgid ""
 "**stack depth.** The parser has no depth limit, so the stack one "
 "``infer`` call needs is bounded by the bytes handed to it rather than by "
@@ -414,45 +414,45 @@ msgstr ""
 "**栈深度。** 解析器没有深度限制，所以一次 ``infer`` 调用所需的栈由交给它的字节数决定，而不是由模型决定 "
 "（``json.cpp:7``）。"
 
-#: ../../source/framework/cost-model.rst:156 54ec383d75184cc088c84dcc949d2cda
+#: ../../source/framework/cost-model.rst:156 4060958dfb274301aedfcd3c490a3de5
 msgid ""
 "**flash.** ``rom`` is a legal kind in the budget file "
 "(``budget_gate.py:21``) and no entry uses it."
 msgstr "**flash。** ``rom`` 是预算文件里合法的类别 （``budget_gate.py:21``），而没有条目使用它。"
 
-#: ../../source/framework/cost-model.rst:158 188a2ebaed40480cb33f06541549f399
+#: ../../source/framework/cost-model.rst:158 3c3dd49e793c42fc97fa4af69da32652
 msgid ""
 "**the Bayesian path's total allocation.** The probe is written for the "
 "rule engine; nothing counts allocations across one inference call."
 msgstr "**贝叶斯路径的总分配量。** 探针是为规则引擎写的；没有任何东西统计一次推理调用跨度的分配。"
 
-#: ../../source/framework/cost-model.rst:160 52bc67e6e70a4e799df448215be4d904
+#: ../../source/framework/cost-model.rst:160 69392912f4a3488f889cb731f0364bd7
 msgid "**anything on a part.** No figure here was taken on hardware."
 msgstr "**任何取自芯片的东西。** 这里的任何数字都不是在硬件上取到的。"
 
-#: ../../source/framework/cost-model.rst:163 9ad23ffe828a40fca8e72854bc5fc257
+#: ../../source/framework/cost-model.rst:163 d4ad5a145d2e4a299e683721d98168f6
 msgid "Related"
 msgstr "相关页面"
 
-#: ../../source/framework/cost-model.rst:165 b0be9695bdd444c5b2dd84ac00a4e4fc
+#: ../../source/framework/cost-model.rst:165 f6d99be83a224fd78a2ac1d4cfe8336c
 msgid ""
 "the task page that turns these limits into a decision: :doc:`/guides/mcu-"
 "and-zero-heap`"
 msgstr "把这些限制变成决策的任务页：:doc:`/guides/mcu-and-zero-heap`"
 
-#: ../../source/framework/cost-model.rst:167 2432d485a0f6453d8a9b2e6710db1277
+#: ../../source/framework/cost-model.rst:167 e242d66ae2194dd48f0fa8d9aaa6338f
 msgid "the page that states them: :doc:`/evidence/mcu-soc`"
 msgstr "陈述它们的页面：:doc:`/evidence/mcu-soc`"
 
-#: ../../source/framework/cost-model.rst:168 654157269118493383e398ec3cb17e86
+#: ../../source/framework/cost-model.rst:168 ea26848a0c3647d08f3475f54fe04fc6
 msgid "which containers refuse, and at what capacity: :doc:`/evidence/boundaries`"
 msgstr "哪些容器会拒绝，以及在多大容量上拒绝：:doc:`/evidence/boundaries`"
 
-#: ../../source/framework/cost-model.rst:171 280644b531fd4e3d92105ac2a8de9f33
+#: ../../source/framework/cost-model.rst:171 f152fe4e3c7546e8931eb1ced17c7f45
 msgid "What this page does not claim"
 msgstr "本页不主张什么"
 
-#: ../../source/framework/cost-model.rst:173 fe0ff037903d4943b1f387e3e9acb1f5
+#: ../../source/framework/cost-model.rst:173 552ddd33a47c4a71b0c5ad5ce002ca57
 msgid ""
 "This page does not claim that any budget has been met, nor that the "
 "library fits a part: every ``Measured`` cell above is empty, and the only"
