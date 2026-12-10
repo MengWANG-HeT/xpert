@@ -14,7 +14,7 @@
  * @warning [zh] `same_name` 比较的是字节上的 `operator==`：没有大小写折叠，也没有 Unicode 归一化，所以同一个名字的两种写法是两个不同的名字。
  * @note [en] `same_name` and `kNoName` are `constexpr` and this header allocates nothing, so a comparison is usable in a constant expression and costs one string compare at run time.
  * @note [zh] `same_name` 与 `kNoName` 都是 `constexpr`，本头文件不分配内存，于是比较可用于常量表达式，运行期只花一次字符串比较。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstddef>

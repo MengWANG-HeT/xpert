@@ -12,7 +12,7 @@
  * @warning [zh] `serialize_model` 不是逐位精确的：头部经过 `serialize_json`，而它只用六位小数写一个 double，于是 `1.2345678901234` 回来变成 `1.234568`，`shared` 里的浮点值经历一次导出导入就被改变了。
  * @note [en] A `Model` is loaded once and then updated in place: `apply_feedback` takes a `Model&` and rewrites the stored arrays, and nothing here copies a model before editing it.
  * @note [zh] `Model` 只加载一次，之后原地更新：`apply_feedback` 接受 `Model&` 并改写已存下的数组，本头文件里没有任何地方在修改前复制模型。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstdint>

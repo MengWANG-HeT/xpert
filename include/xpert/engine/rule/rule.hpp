@@ -14,7 +14,7 @@
  * @warning [zh] `export_state` 报告 schema 版本 1 并给出空的字节区间，而 `import_state` 忽略传入的 blob，所以版本从不比较，别的版本的 blob 被静默接受，而接口的 `void` 返回也没有留下拒绝的途径。
  * @note [en] `RuleEngine` holds exactly one member, the fixed 64-slot `buffer_`, and allocates nothing on any path; two runs on identical input produce identical output (`rule-engine-zero-heap`, level 2, artifact .github/project/probes/rule_zero_heap.cpp).
  * @note [zh] `RuleEngine` 只有一个成员，即固定 64 槽的 `buffer_`，任何路径都不分配内存；相同输入两次运行得到相同输出（`rule-engine-zero-heap`，level 2，证据文件 .github/project/probes/rule_zero_heap.cpp）。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <array>

@@ -10,7 +10,7 @@
  * @warning [zh] 淋浴分支在读取 `inlet` 之前就返回，于是三个进水温度取值在 `Use::Shower` 下给出同一个答案：三种用途里有一种把三个输入格并成一格，进水读数被丢掉且输出里没有任何痕迹。
  * @note [en] Nine cells is the smallest table in this group, and these are the only labels that name a temperature: `safe49`, `warm55` and `store60` are the setpoint in degrees.
  * @note [zh] 九格是本组最小的决策表，这里的标签也是唯一直接写着温度的：`safe49`、`warm55`、`store60` 就是设定温度的度数。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstddef>

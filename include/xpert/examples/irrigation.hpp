@@ -10,7 +10,7 @@
  * @warning [zh] `Adequate` 与 `Wet` 是同一个答案：任何天气下二者都返回 `Plan::Skip`，于是三个确定土壤值里有两个无法从输出上区分，调用方也复原不出输入带的是哪一个。
  * @note [en] Once the soil reads dry, the weather alone sets the duration: clear gets `kLongMin` and cloudy gets `kMediumMin`, while rain has already been absorbed by the skip branch.
  * @note [zh] 土壤一旦判为干，时长就只由天气决定：晴走 `kLongMin`，阴走 `kMediumMin`，而雨天已经被不灌溉分支接走了。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstddef>

@@ -12,7 +12,7 @@
  * @warning [zh] `set` 在插入路径与覆盖路径上返回同一个空的 `Expected`，只有 `size()` 能区分二者；它唯一的拒绝 `XPERT_ERR_RANGE` 只在 64 个槽位已满且名字是新的时触发，而已有的名字在满载时仍然可以覆盖。
  * @note [en] `ObservedField::name` is a `Name`, a view and not a copy: a caller that passes a temporary's name leaves a dangling view, the entry still counts in `size()`, and every later comparison reads freed memory, so what `get` answers is undefined.
  * @note [zh] `ObservedField::name` 是 `Name`，是视图而不是副本：调用方若传入临时对象的名字，就留下一个悬空视图，这条记录仍计入 `size()`，此后每次比较都读已释放的内存，因此 `get` 的答案是未定义的。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstddef>

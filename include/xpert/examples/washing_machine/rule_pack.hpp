@@ -10,7 +10,7 @@
  * @warning [zh] `WashingRulePack` 没有声明任何一个 `HasRuleSurface` 成员，于是 `xpert_rule_shape` 与 `xpert_rule_decide` 对任何请求都返回 `XPERT_ERR_RANGE`；它唯一的入口是 `xpert_washing_evaluate`。
  * @note [en] The only `RulePackList` entry with no `BayesPackList` counterpart, and the only manifest id without the _rule suffix.
  * @note [zh] `RulePackList` 里唯一没有 `BayesPackList` 对应项的条目，也是唯一不带 _rule 后缀的 manifest id。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstdint>

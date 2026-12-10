@@ -10,7 +10,7 @@
  * @warning [zh] `DryResult::dry_enabled` 只由初始化器决定：没有任何分支给它赋值，于是 16 个例全为 true（含未知回退），把它当作「这一轮会烘干」来读，读到的其实是个常量。
  * @note [en] The only enum in this group whose enumerators carry a physical value: `Low` 50, `Medium` 60 and `High` 70 are the temperature, so the output label and the setpoint are the same number.
  * @note [zh] 本组唯一把物理量写进枚举的包：`Low` 50、`Medium` 60、`High` 70 就是温度，输出标签与设定值因此是同一个数。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstddef>

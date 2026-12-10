@@ -12,7 +12,7 @@
  * @warning [zh] `temperature_c` 在未推荐时是 `-2`，推荐常温/冷水时是 `-1`，因此一个 `< 0` 的判断分不开「没推荐」与「冷水洗」；只有 `program` 与 `program_name` 能区分这两种情况。
  * @note [en] Every `const char *` member is borrowed: `program_name` is `std::string_view::data()` of a static literal, so it must not be freed, and no struct here carries a size field for a later revision.
  * @note [zh] 每个 `const char *` 成员都是借用：`program_name` 是静态字面量的 `std::string_view::data()`，不可释放；头文件里也没有任何结构体带 size 字段供后续版本扩展。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <stdint.h>

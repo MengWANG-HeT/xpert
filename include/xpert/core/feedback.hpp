@@ -12,7 +12,7 @@
  * @warning [zh] `FeedbackKind` 只给记录打标签：两个通道携带的五个成员完全相同，所以记录本身说不出一条传感器读数有多可信。
  * @note [en] `Feedback` is a plain aggregate: five public members, no user-declared constructor and no member functions, so every field is set by whoever builds the record.
  * @note [zh] `Feedback` 是纯聚合体：五个公开成员，没有用户声明的构造函数，也没有成员函数，每个字段都由构造记录的一方填写。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstdint>

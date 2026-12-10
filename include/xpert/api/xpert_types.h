@@ -12,7 +12,7 @@
  * @warning [zh] `XPERT_ABI_VERSION` 只与 `xpert_abi_version()` 比较，而后者返回的就是这个宏，于是仓库里的两处检查都不可能失败，破坏性变更忘改这个数字也照样过关：调用方靠它做判断，却没有别的东西读它。
  * @note [en] The agreement between caller and library is the twelve enumerator values, and exactly one of them is pinned by a test; the other eleven can be renumbered and every check stays green, because `xpert_err_str` branches on the enumerator rather than on the number.
  * @note [zh] 调用方与库之间的约定就是这十二个枚举数的取值，而其中只有一个被测试钉住；另外十一个可以随意改号而所有检查照旧通过，因为 `xpert_err_str` 是按枚举名分支，而不是按数值。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <stdint.h>

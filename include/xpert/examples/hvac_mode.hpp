@@ -12,7 +12,7 @@
  * @warning [zh] `mode` 条件声明了包含 `unknown` 的五个取值，而 categorical 只有四个，于是这里的推断永远返回不了 `unknown`，观测到它时只能去推动另外四个。
  * @note [en] `HvacOut` defaults to `fan` at `Low` speed with no setpoint, which is exactly what `is_conservative` asks for, so a default-constructed result is already the conservative answer.
  * @note [zh] `HvacOut` 默认就是 `fan` + `Low` + 无设定温度，正好是 `is_conservative` 要的组合，因此默认构造的结果已经是保守答案。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstddef>

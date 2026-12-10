@@ -10,7 +10,7 @@
  * @warning [zh] `ThresholdDecl` 把角色与可学习标志重新写成了自由数据，而没有任何东西把它们与 `ThresholdRole` 或阈值类型对照：符合性检查从不读阈值，也没有任何东西校验 `learnable`，于是 manifest 可以把一个 `Preference` 阈值标成不可学习，而所有检查照旧通过。
  * @note [en] Every list here is a non-owning `etl::span`, so what it points at has to outlive the manifest and the delivered packs build them over `static constexpr` arrays; `ClaimDecl::artifact` is the one field checked outside this header, by provenance_gate.py, which requires the path to resolve.
  * @note [zh] 这里的每个清单都是非拥有的 `etl::span`，它指向的东西必须比 manifest 活得更久，已交付的包都把清单建在 `static constexpr` 数组上；`ClaimDecl::artifact` 是唯一在本头文件之外被检查的字段，由 provenance_gate.py 要求该路径真实存在。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstdint>

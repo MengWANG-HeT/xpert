@@ -6,7 +6,7 @@
  * @brief [zh] 引擎的文本边界：递归下降的 `Json` 解析，以及只写六位小数的序列化。
  * @warning [en] The parser has no depth limit: `parse_value` recurses once per `{` or `[` and the only bound is the input length, so deeply nested text exhausts the stack instead of returning `XPERT_ERR_MODEL_SCHEMA` -- and that text need not come from a model file, since `xpert_bayes_infer` hands caller bytes to `parse_json`.
  * @warning [zh] 解析器没有深度上限：`parse_value` 每遇到一个 `{` 或 `[` 就递归一层，唯一的界限是输入长度，所以深度嵌套的文本会耗尽栈，而不是返回 `XPERT_ERR_MODEL_SCHEMA`——而这段文本未必来自模型文件，`xpert_bayes_infer` 就把调用方的字节直接交给 `parse_json`。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include "xpert/engine/bayes/json.hpp"

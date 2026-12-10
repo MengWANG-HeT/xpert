@@ -10,7 +10,7 @@
  * @warning [zh] 两个调用都不返回状态，于是"没提供"与"提供了"在调用方看来一样：裸机兜底让 `now_ms()` 返回 0、让 `sleep_for_ms()` 什么也不做，跨它测出的间隔是 0 而不是一个错误。
  * @note [en] Both names are declarations only; the definitions live in `src/platform/clock.cpp`, where the POSIX branch reads the steady clock and re-issues a sleep that a signal interrupted.
  * @note [zh] 两个名字都只是声明；定义在 `src/platform/clock.cpp`，其中 POSIX 分支读稳定时钟，并在睡眠被信号打断后续睡。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstdint>

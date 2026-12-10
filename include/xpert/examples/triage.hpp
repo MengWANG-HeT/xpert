@@ -10,7 +10,7 @@
  * @warning [zh] `Impact::Department` 与 `Impact::Single` 在三个确定的阻塞行里给出同一个优先级，于是这个三值的影响面轴实际只有两档：只有 `Widespread` 会改变答案，三个取值里有一个相对另一个不携带任何信息。
  * @note [en] `TriageOut` defaults to `Priority::Immediate`, which is what `is_conservative` asks for, so a default-constructed result is already the conservative answer and `certainty` is the only field that reports the fallback.
  * @note [zh] `TriageOut` 默认就是 `Priority::Immediate`，正是 `is_conservative` 要的值，因此默认构造的结果已经是保守答案，报告回退的只有 `certainty` 一个字段。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstddef>

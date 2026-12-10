@@ -10,7 +10,7 @@
  * @warning [zh] `cell_count()` 在 `std::int64_t` 里累乘所声明的维度尺寸，没有溢出检查，所以 `add_condition` 列得足够长时，那个乘积在 `alpha` 分配之前就已经是未定义行为；而构建器返回 `*this`，没有任何状态可用来报告它。
  * @note [en] Every attribute it emits carries `m0_frozen = true`, `conservative_index = 0` and `alpha` starting at `1.0f` in every cell, so the uniform prior's frozen invariants are set by this builder rather than declared by the domain.
  * @note [zh] 它产出的每个属性都带 `m0_frozen = true`、`conservative_index = 0`，且 `alpha` 每个 cell 都从 `1.0f` 起算，所以均匀先验的冻结不变量由这个构建器落定，而不是由域自己声明。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <initializer_list>

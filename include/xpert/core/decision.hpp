@@ -12,7 +12,7 @@
  * @warning [zh] `Decision` 与 `StateBlob` 持有的是 `etl::span` 视图而不是存储，所以它们指向的东西必须比持有视图的那个值活得更久。
  * @note [en] Origin and certainty are two independent fields with independent defaults, so nothing in the type stops any combination; an aggregate-initialised `FieldValue` starts at `Unsupported` with `Abstain`.
  * @note [zh] 来源与置信度是两个各自带默认值的独立字段，类型本身不阻止任何组合；聚合初始化的 `FieldValue` 从 `Unsupported` 与 `Abstain` 开始。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstdint>

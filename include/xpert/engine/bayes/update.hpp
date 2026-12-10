@@ -12,7 +12,7 @@
  * @warning [zh] `apply_feedback` 边遍历边修改模型，而且没有回滚：后面的属性报错时，前面的属性已经被加过，所以一次返回 `XPERT_ERR_FEEDBACK_RANGE` 的调用照样可能改变了后验。
  * @note [en] An `m0_frozen` attribute skips the `m0_alpha` increment while `alpha` still learns, and every increment is exactly `1.0f` per attribute per call.
  * @note [zh] 声明了 `m0_frozen` 的属性跳过 `m0_alpha` 的加一，而 `alpha` 照常学习；每次调用每个属性的增量都恰好是 `1.0f`。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstdint>

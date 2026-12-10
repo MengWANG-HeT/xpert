@@ -10,7 +10,7 @@
  * @warning [zh] `k_star` 从不校验：超出 `[0, k)` 时没有任何下标命中，于是每个 cell 只拿到 `base_prior`，偏好档位完全没有被编码，而且没有返回值可供察觉；空的 `shape` 出于同样的原因什么也不写。
  * @note [en] The write address is `cell * k + i` when `shape` has two dimensions and plain `i` otherwise, where `k` is `shape.back()`, and nothing checks that `f32` is that long.
  * @note [zh] 当 `shape` 是两维时写入地址是 `cell * k + i`，否则就是 `i`；其中 `k` 是 `shape.back()`，而没有任何地方检查 `f32` 有这么长。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstdint>

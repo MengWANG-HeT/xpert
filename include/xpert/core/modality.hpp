@@ -12,7 +12,7 @@
  * @warning [zh] `value()` 返回的是指向对象内部的引用而非副本：它只在该 `Modal` 存活期间有效，类型本身没有把两个生命周期绑在一起。
  * @note [en] There is no public constructor and no default one: every instance comes from `observed`, `unknown` or `not_applicable`, so a field is never left uninitialised.
  * @note [zh] 没有公开构造函数，也没有默认构造函数：每个实例都来自 `observed`、`unknown` 或 `not_applicable`，字段不会停留在未初始化状态。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstdint>

@@ -10,7 +10,7 @@
  * @warning [zh] `Condition::Nominal` 在读取 `criticality` 之前就返回 `Action::Monitor`，于是一个状态正常但停线代价极高的设备与一个无关紧要的设备得到同样的监视结论，衡量失效后果的那条轴对整行都不起作用。
  * @note [en] Of the sixteen cells, seven carry an unknown on one axis or both, so nine determinate cells are what the three actions are actually chosen from.
  * @note [zh] 十六个格子里有七格在某一轴或两轴上是未知，真正用来在三个动作之间做选择的只有九格。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstddef>

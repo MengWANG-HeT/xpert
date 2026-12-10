@@ -10,7 +10,7 @@
  * @warning [zh] 这里不知道什么是包：`TypeList` 照单计数，`for_each_type` 逐个访问，所以同一个包被列两次就访问两次、计数两次，没有任何提示。
  * @note [en] Both are header-only and hold no data: `TypeList` is an empty struct whose only member is a `static constexpr size`, and `for_each_type` expands the list into one `initializer_list` statement rather than recursing.
  * @note [zh] 两者都是 header-only 且不存数据：`TypeList` 是空结构体，唯一成员是 `static constexpr` 的尺寸；`for_each_type` 用一条 `initializer_list` 语句展开整张清单，不做递归。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstddef>

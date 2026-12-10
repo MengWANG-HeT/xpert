@@ -6,7 +6,7 @@
  * @brief [zh] `xpert_api.h` 背后那三个查询调用：ABI 编号、版本字符串，以及错误码对应的描述。
  * @see [en] `test_package/test/python/test_python_bindings.py` (CTest python_bindings) is the only test pinning this to `0.1.0`.
  * @see [zh] 唯一把该字符串钉在 `0.1.0` 上的测试是 `test_package/test/python/test_python_bindings.py`（CTest python_bindings）。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include "xpert/api/xpert_api.h"

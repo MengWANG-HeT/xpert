@@ -10,7 +10,7 @@
  * @warning [zh] 只有输出侧能解析别名：类里唯一解析别名的成员是 `resolve_output`，`find_input` 只比较 `canonical`，输入清单也没有遍历器，所以存在输入上的 `rule_alias` 永远无法换回它所属的规范名。
  * @note [en] `kMaxVocabularyFields` bounds each list separately: `add_input` and `add_output` write different containers, so one vocabulary holds up to 64 inputs and 64 outputs, and a new canonical past 64 on either side is refused with `XPERT_ERR_RANGE` while an existing one is overwritten.
  * @note [zh] `kMaxVocabularyFields` 对两张清单各自设限：`add_input` 与 `add_output` 写不同的容器，所以一个词表可容纳 64 个输入加 64 个输出；任一侧超过 64 且是新规范名时以 `XPERT_ERR_RANGE` 拒绝，而已有的规范名则被覆盖。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstddef>

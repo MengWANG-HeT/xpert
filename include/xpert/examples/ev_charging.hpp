@@ -10,7 +10,7 @@
  * @warning [zh] `kDailyCeiling` 只是声明，从未被读取；`ChargeOut::target_soc` 也只由初始化器决定。于是没有任何东西在执行日常上限，每个结果都报 80，包括注释里写着「慢充 / 80%」的那条回退。
  * @note [en] `Soc::High` defers before the short-window branch is reached, so a battery already inside the daily band is never fast-charged even when the window is short; only the two lower charge levels reach `Plan::Fast`.
  * @note [zh] `Soc::High` 在时间窗分支之前就延后，于是已经落在日常区间内的电池即使窗口很短也不会快充；只有较低的两档电量才会走到 `Plan::Fast`。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstddef>

@@ -12,7 +12,7 @@
  * @warning [zh] 取值函数做强制转换而不报告类型不符：`get_int` 对字符串返回 0、把布尔变成 0 或 1，`get_string` 对任何非字符串返回空串，于是一个拼错的键读出来就像合法的 0。
  * @note [en] The type has no error channel of its own: `parse_json` is the only thing here that can fail, and every accessor returns a value rather than an `Expected`.
  * @note [zh] 这个类型自身没有错误通道：本头文件里唯一会失败的是 `parse_json`，其余访问函数都返回值而不是 `Expected`。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstdint>

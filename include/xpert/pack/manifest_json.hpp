@@ -10,7 +10,7 @@
  * @warning [zh] 转义只处理五个字符——引号、反斜杠、换行、回车、制表——其余字节原样拷贝，于是 manifest 字符串里若含别的控制字符，写出的文本任何 JSON 解析器都不接受。
  * @note [en] There is no parser and no error channel on this side: `manifest_to_json` returns a `std::string`, builds it with literal concatenation in a fixed field order, and cannot report that a value was unrepresentable.
  * @note [zh] 这一侧既没有解析器也没有错误通道：`manifest_to_json` 返回 `std::string`，按固定字段顺序用字面量拼接而成，无法报告某个值表示不出来。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <string>

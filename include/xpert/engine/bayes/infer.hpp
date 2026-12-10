@@ -12,7 +12,7 @@
  * @warning [zh] `locate_observed_dim` 对四种不同的事实都回答 `-1`：字段缺失、包装对象说自己不可用、分箱值低于第一个边界、类别不在词表里；而每个调用方都把它们并进同一个 `missing` 列表，于是「没有送」与「送了但放不进去」是同一个状态。
  * @note [en] Every function here is `inline`, and each call builds its distributions and candidate lists in `std::vector` and `std::map` -- no fixed-size array appears in the file.
  * @note [zh] 本头文件的函数全是 `inline`，每次调用都用 `std::vector` 与 `std::map` 构造分布与候选集；文件里没有任何固定尺寸数组。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstdint>

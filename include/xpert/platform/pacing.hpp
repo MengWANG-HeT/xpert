@@ -10,7 +10,7 @@
  * @warning [zh] 这个名字读起来像等待，而它不是：`next_delay_ms` 只返回一个时长，除非调用方自己去等，否则什么都不会被延迟；统计记的是它返回过的值，而不是真实流逝的时间。
  * @note [en] The object starts disabled, and the generator's only entropy input is `seed`, which turns 0 into 1 so that two objects seeded alike stay repeatable.
  * @note [zh] 这个对象初始为关闭；发生器的唯一熵输入是 `seed`，它把 0 换成 1，于是同种子的两个对象保持可复现。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstdint>

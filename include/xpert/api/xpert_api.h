@@ -12,7 +12,7 @@
  * @warning [zh] `xpert_version_string` 返回的是写死在源码里的字面量，而不是从发布元数据推导出来的值，也没有任何门禁比对两者，所以只改一边的发布会让库报告一个它并不是的版本。
  * @note [en] The declarations are C but the library behind them is C++, so a C caller still links the C++ runtime; `xpert_bayes_model_t` is an incomplete type here, and only `xpert_bayes_free` releases one.
  * @note [zh] 这些声明是 C，但它们背后的库是 C++，所以 C 调用方仍需链接 C++ 运行期；`xpert_bayes_model_t` 在本头文件里是不完整类型，只有 `xpert_bayes_free` 能释放它。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include "xpert/api/xpert_types.h"

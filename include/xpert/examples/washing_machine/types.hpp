@@ -10,7 +10,7 @@
  * @warning [zh] `Garment::dry_weight_g` 把 NaN 记作「缺失」，而 `weight_valid` 是 `is_finite(g) && g > 0.0f`，于是 NaN、`0.0f` 与所有负值都算缺失：默认构造的 `Garment` 永远给不出重量，任何由它拼出的请求都会落到重填。
  * @note [en] Only two axes have a whole-set mask, `kMaterialAll` and `kConstructionAll`; both are `uint32_t` although `ConstructionBit` is `uint16_t` and the finish and stain enums are `uint8_t`.
  * @note [zh] 只有两条轴有全集掩码：`kMaterialAll` 与 `kConstructionAll`；二者都是 `uint32_t`，而 `ConstructionBit` 是 `uint16_t`，后处理与污渍枚举是 `uint8_t`。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstddef>

@@ -10,7 +10,7 @@
  * @warning [zh] `is_conservative` 判的是 `program == Glass40 && !heat_dry`，但 `Glass40` 只在两条提前返回上停留在初始化值，而 `heat_dry` 只在那条程序绝不会是 `Glass40` 的 switch 路径上被赋值；第二个合取项永远起不到作用，把它当护栏就是读出了代码没有的保护。
  * @note [en] Both halves list the four programs in the same order, starting at `glass40`, so a uniform prior's argmax and `output_labels()` name the same program; `hvac_mode` is the one pack here where those orders differ.
  * @note [zh] 两半的四道程序同序排列，都以 `glass40` 打头，于是均匀先验的 argmax 与 `output_labels()` 指向同一个程序；`hvac_mode` 是本组里唯一顺序不一致的包。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstddef>

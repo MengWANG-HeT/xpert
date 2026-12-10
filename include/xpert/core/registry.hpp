@@ -12,7 +12,7 @@
  * @warning [zh] `kNoName` 是 `""`，而 `""` 是合法的规范名，所以默认构造的 `FieldDecl` 可以被注册，`find("")` 会返回一条真实记录：表示「缺失」的值同时也是一个可用的键。
  * @note [en] `FieldDecl::resolve` returns the stored `canonical` view itself, never a copy and never a normalised form, so a successful lookup hands back the same bytes the declaration was built from.
  * @note [zh] `FieldDecl::resolve` 返回的就是存下来的 `canonical` 视图本身，既不是副本也不做规范化，所以查找成功时交回的就是构造该声明时的那串字节。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstddef>

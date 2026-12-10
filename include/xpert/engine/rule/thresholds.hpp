@@ -12,7 +12,7 @@
  * @warning [zh] `ExternalThreshold::update` 接受任意值并返回 `void`，从不查 `role`；而 `role` 是该类型对自身的 `static constexpr` 声明，所以运行期没有任何东西阻止把 `Safety` 阈值放进这个类型并更新它。
  * @note [en] `FrozenThreshold` refuses `Preference` at instantiation, and `ExternalThreshold` copies `fallback_` into `current_`, so `expected()` equals `fallback()` until the first `update`.
  * @note [zh] `FrozenThreshold` 在实例化时拒绝 `Preference`；`ExternalThreshold` 把 `fallback_` 复制进 `current_`，所以在第一次 `update` 之前 `expected()` 等于 `fallback()`。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstdint>

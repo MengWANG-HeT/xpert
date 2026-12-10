@@ -8,7 +8,7 @@
  * @warning [zh] 最后一个分支靠"没匹配上"进入，且它无法报错：没有任何移植宏命中的构建会链接到返回 0 的 `now_ms()` 与什么都不做的 `sleep_for_ms()`，跨它测出的间隔是 0 而不是一个错误。
  * @warning [en] Windows is built but never tested: `ci-build-test.yml` builds `windows-latest` with the suite switched off, the full suite runs on Ubuntu and macOS only, and the sole caller of these two functions is `test_package/test/unit/clock_test.cpp` -- so the `_WIN32` branch is compiled and never executed.
  * @warning [zh] Windows 只构建、不受测：`ci-build-test.yml` 构建 `windows-latest` 时关掉了测试套件，完整套件只在 Ubuntu 与 macOS 上跑，而这两个函数的唯一调用方是 `test_package/test/unit/clock_test.cpp`——于是 `_WIN32` 分支被编译却从未被执行。
- * @since 0.1
+ * @since 0.1.0
  */
 
 // 在所有系统头之前声明 POSIX 特性级，解锁 macOS/Linux 的 usleep/nanosleep。

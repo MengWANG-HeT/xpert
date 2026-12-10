@@ -10,7 +10,7 @@
  * @warning [zh] 查询返回第一个 `id` 匹配的已注册包，然后就不再往下看，所以两个包共用同一个 `id` 时，得到的是清单里先声明的那个：交换两行就换了答案，而没有任何地方报告这次冲突。
  * @note [en] The answer is a copy: `find_rule_manifest` and `find_bayes_manifest` each search one list and return the manifest by value, and the `etl::span` members of that copy still point at the pack's own `static constexpr` arrays.
  * @note [zh] 返回的是副本：`find_rule_manifest` 与 `find_bayes_manifest` 各查一张清单并按值返回 manifest，副本里的 `etl::span` 成员仍指向该包自己的 `static constexpr` 数组。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <initializer_list>

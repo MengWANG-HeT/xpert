@@ -12,7 +12,7 @@
  * @warning [zh] `check_rule_pack` 在保真度闸门处就返回，还没有记录任何跳过项，所以参考对齐的规则包 `skipped` 也是空的：一份完整检查过的报告，和一份用例计数、保守回退、穷尽性都没跑的报告，只在 `failures` 上不同。`check_bayes_pack` 没有这道闸门。
  * @note [en] Every capability here is a `void_t` probe on a pack's members and both entry points are header-only templates, so nothing in this file allocates per call beyond the `std::string` and `std::vector` sentences it builds in the report.
  * @note [zh] 这里每项能力都是对包成员做 `void_t` 探测，两个入口都是 header-only 模板；除了报告里拼出的 `std::string` 与 `std::vector` 句子，本文件每次调用不再额外分配。
- * @since 0.1
+ * @since 0.1.0
  */
 
 #include <cstddef>
