@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 15:35+0800\n"
+"POT-Creation-Date: 2026-12-10 11:20+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,11 +16,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/guides/verify-a-pack.rst:2 0c99d635d05643f79b2a353097b3ba86
+#: ../../source/guides/verify-a-pack.rst:2 0186c8432cfc42e7a4ea7359b81d0b5f
 msgid "Proving a pack is correct"
 msgstr "证明一个域包是正确的"
 
-#: ../../source/guides/verify-a-pack.rst:4 220991ee000d4c6fa63762c922bf079a
+#: ../../source/guides/verify-a-pack.rst:4 c432d8152830450a80e57b33babc1445
 msgid ""
 "\"Correct\" is four questions, not one, and this library answers them "
 "with four different machines: the pack's own declaration, a reference "
@@ -36,51 +36,51 @@ msgstr ""
 "实现的参照语料、一张目标板也会编译的冻结向量表，以及一组在前三者任一漂移时变红的门禁。本页对十个已注册规则包与九个已注册贝叶斯包逐个提问，打印答案，并说清每一条由哪个"
 " claim id 承担。它不回答如何写一个包（那是 :doc:`write-a-rule-pack`），也不回答一个包对真实家电是否判断正确。"
 
-#: ../../source/guides/verify-a-pack.rst:13 720d5e3e69764cdeb960a06481c0ad78
+#: ../../source/guides/verify-a-pack.rst:13 37c4daa48a38459695e5760318df3ea4
 msgid "Page card"
 msgstr "页面卡片"
 
-#: ../../source/guides/verify-a-pack.rst:18 b76538d452144744b0947a399d2e0a9c
+#: ../../source/guides/verify-a-pack.rst:18 1f185ff9a2764e548463e834bef12a74
 msgid "**Audience**"
 msgstr "**读者**"
 
-#: ../../source/guides/verify-a-pack.rst:19 3e1c6228ffd745f39a32c076c93f9be3
+#: ../../source/guides/verify-a-pack.rst:19 3ef9dda8d7384947a32dd256f44bb1a3
 msgid "an engineer who has to sign off on a pack, or debug a red check"
 msgstr "要给一个包签字放行、或排查一条红色检查的工程师"
 
-#: ../../source/guides/verify-a-pack.rst:20 25bb2553ee71425eb7c43f7762b6e2d4
+#: ../../source/guides/verify-a-pack.rst:20 95795d1c733b44d5bcfc32cab75c410a
 msgid "**Question**"
 msgstr "**问题**"
 
-#: ../../source/guides/verify-a-pack.rst:21 ca267a0c853044d0a0e16336ae6340c7
+#: ../../source/guides/verify-a-pack.rst:21 167698fe2118448a9495a0610f464371
 msgid "which artefact proves which sentence, and what does each one leave out?"
 msgstr "哪一件产物证明哪一句话，每一件又各自漏掉了什么？"
 
-#: ../../source/guides/verify-a-pack.rst:22 ba92ab08b36b46c9b2c3c24031019961
+#: ../../source/guides/verify-a-pack.rst:22 ede352216e554feabb88853ee9968a82
 msgid "**Before you start**"
 msgstr "**开始之前**"
 
-#: ../../source/guides/verify-a-pack.rst:23 ce7546269a9b4c1ca1aac3e27cb4ed9e
+#: ../../source/guides/verify-a-pack.rst:23 0d5806af3b1947a2809fb889f4691bd4
 msgid ""
 "the ``include/`` tree, ``test_package/resources/``, a C++17 compiler and "
 "the ETL headers"
 msgstr "``include/`` 目录树、``test_package/resources/``、C++17 编译器与 ETL 头文件"
 
-#: ../../source/guides/verify-a-pack.rst:25 ca339b0af933419a8a9a67837cf0ed16
+#: ../../source/guides/verify-a-pack.rst:25 36a2f74d37954572ad8e2ad629958547
 msgid "**After this page**"
 msgstr "**读完本页**"
 
-#: ../../source/guides/verify-a-pack.rst:26 5eade431170e4a588163f868f89d4089
+#: ../../source/guides/verify-a-pack.rst:26 0ce8e6cdf02349bd90b3342de02d6758
 msgid ""
 "you can name the check behind each sentence about a pack, and the "
 "sentence no check carries"
 msgstr "你能说出关于一个包的每句话由哪项检查支撑，以及哪一句话没有任何检查支撑"
 
-#: ../../source/guides/verify-a-pack.rst:28 35af42800d5341439a4df609dd63e41c
+#: ../../source/guides/verify-a-pack.rst:28 3a0f6aa4bfa44f1e852c9eaa024f9707
 msgid "**Evidence**"
 msgstr "**证据**"
 
-#: ../../source/guides/verify-a-pack.rst:29 4084f81f99174ec2bade362dc364545b
+#: ../../source/guides/verify-a-pack.rst:29 081325ba556a4dd8a84a3d3b3d1cd339
 msgid ""
 "``rule-parity-5000``, ``bayes-golden-kat``, ``f2-rule-decidable-from-c``,"
 " ``domain-list-derived``"
@@ -88,21 +88,21 @@ msgstr ""
 "``rule-parity-5000``、``bayes-golden-kat``、``f2-rule-decidable-from-c"
 "``、``domain-list-derived``"
 
-#: ../../source/guides/verify-a-pack.rst:31 3a1d2bd7159140c5882de623af1b73eb
+#: ../../source/guides/verify-a-pack.rst:31 381c0ebb7c1a49168373c5b1f8fd00a9
 msgid "**Out of range**"
 msgstr "**超出范围**"
 
-#: ../../source/guides/verify-a-pack.rst:32 b113006786a94a1e82f5e118edf485ee
+#: ../../source/guides/verify-a-pack.rst:32 842b0c97a2f54c41bba5ae9c8d5314db
 msgid ""
 "statistical adequacy of the corpus, and any statement about a real "
 "machine; see :doc:`../evidence/verification`"
 msgstr "语料的统计充分性，以及任何关于真实机器的陈述；见 :doc:`../evidence/verification`"
 
-#: ../../source/guides/verify-a-pack.rst:36 4f5b419377a54694bb0f62585ccd3284
+#: ../../source/guides/verify-a-pack.rst:36 c5b577b8ebe74cda872e0a9c1d2f4476
 msgid "The task"
 msgstr "任务"
 
-#: ../../source/guides/verify-a-pack.rst:38 cda5e99671904a598e6700a86f76d986
+#: ../../source/guides/verify-a-pack.rst:38 dbcaaa96c01d4a22a98d72e50865414b
 msgid ""
 "Four questions get conflated into \"the tests pass\", and they have "
 "different answers. *Does the pack conform?* — it enumerates its own "
@@ -119,37 +119,37 @@ msgstr ""
 "的驱动与宿主单测都从同一个头文件编译出来。*我读到的这份产物，就是被检查过的那一份吗？*——对头文件与图做 sha256 "
 "钉值，外加一个重算它们的门禁。"
 
-#: ../../source/guides/verify-a-pack.rst:48 865feecb76fc440484f8d91febfc9833
+#: ../../source/guides/verify-a-pack.rst:48 c4f405e348564d5d9468ad06e10c229c
 msgid ""
 "None of the four is a measurement of the world, and they are not "
 "interchangeable: a pack can pass all four and be wrong about every "
 "appliance."
 msgstr "四者没有一个是关于世界的测量，也不能互相替代：一个包可以四项全过，却对每一台家电都判断错误。"
 
-#: ../../source/guides/verify-a-pack.rst:51 aa29126d25274a81986b61166147f88c
+#: ../../source/guides/verify-a-pack.rst:51 d8fb7a4cddf9465cae871564b1b47469
 msgid ""
 "You are done with this page when you can point at the check behind a "
 "sentence, and say which sentence in this repository has no check behind "
 "it at all."
 msgstr "当你能指出一句话背后的检查，并说出本仓库里哪一句话背后根本没有检查时，本页就读完了。"
 
-#: ../../source/guides/verify-a-pack.rst:55 55999889eba341d19689e77977125d09
+#: ../../source/guides/verify-a-pack.rst:55 37206c17f54b419eae75147e130e974f
 msgid "What you need"
 msgstr "你需要什么"
 
-#: ../../source/guides/verify-a-pack.rst:61 d72daeccb8a14a758e398b0242eed202
+#: ../../source/guides/verify-a-pack.rst:61 e1a8e9510fe34c08b0e0636e2ab1231c
 msgid "Header or artefact"
 msgstr "头文件或产物"
 
-#: ../../source/guides/verify-a-pack.rst:62 933100a04e0d44c982411ba3868fa15f
+#: ../../source/guides/verify-a-pack.rst:62 8d7d25f0eb00448b9b46b00922baea5a
 msgid "What it is responsible for"
 msgstr "它负责什么"
 
-#: ../../source/guides/verify-a-pack.rst:63 75bf0364835844f5a0d692a176623fb0
+#: ../../source/guides/verify-a-pack.rst:63 cc893174fb5e4cd4ba9f84392725f518
 msgid "``xpert/pack/conformance.hpp``"
 msgstr "``xpert/pack/conformance.hpp``"
 
-#: ../../source/guides/verify-a-pack.rst:64 9628386a40014da7871eca04b4085b23
+#: ../../source/guides/verify-a-pack.rst:64 42aac7bf72524a68bbbec9101c009b23
 msgid ""
 "the two report entry points. ``check_rule_pack`` reads the manifest, then"
 " — only for a ``Skeleton`` pack (``conformance.hpp:154``) — enumerates "
@@ -158,22 +158,22 @@ msgstr ""
 "两个报告入口。``check_rule_pack`` 先读 manifest，然后——仅当包是 ``Skeleton`` "
 "时（``conformance.hpp:154``）——枚举决策表"
 
-#: ../../source/guides/verify-a-pack.rst:67 370de7b8417245f3b226e1f1a93d60cb
+#: ../../source/guides/verify-a-pack.rst:67 2444ce1c84974407abb162d4064d85d1
 msgid "``xpert/pack/pack.hpp``"
 msgstr "``xpert/pack/pack.hpp``"
 
-#: ../../source/guides/verify-a-pack.rst:68 a07657fd5a4945998a2cbd56bc93af50
+#: ../../source/guides/verify-a-pack.rst:68 014dd8503db84c2dbac1b25f3864ae75
 msgid ""
 "the two traits. ``is_rule_pack_v`` is a ``void_t`` over five member type "
 "names, so it says what a pack *declares*, never what it can be called "
 "with"
 msgstr "两个特征。``is_rule_pack_v`` 是对五个成员类型名的 ``void_t``，所以它说的是一个包声明了什么，从不是它能否被这样调用"
 
-#: ../../source/guides/verify-a-pack.rst:70 9fe016c47e174224bd68328c321230a8
+#: ../../source/guides/verify-a-pack.rst:70 ab071300aec54859afb8e2021a9a9317
 msgid "``xpert/api/xpert_api.h``"
 msgstr "``xpert/api/xpert_api.h``"
 
-#: ../../source/guides/verify-a-pack.rst:71 fcd73a9668b84a0ca8488731318ef297
+#: ../../source/guides/verify-a-pack.rst:71 111faa7f7cec4f46b39a238a3fc8ef3a
 msgid ""
 "``xpert_rule_shape`` and ``xpert_rule_decide``, the by-id dispatch. A "
 "``XPERT_OK`` from these is a stronger statement than a true trait: the "
@@ -182,64 +182,64 @@ msgstr ""
 "``xpert_rule_shape`` 与 ``xpert_rule_decide``，按 id 分派。它们返回 ``XPERT_OK`` "
 "比一个为真的特征更强：已发布的调用路径真的到达了这个包"
 
-#: ../../source/guides/verify-a-pack.rst:74 dd30aa040036442c9511f9991ec7f592
+#: ../../source/guides/verify-a-pack.rst:74 8528cf5007a24f8b910ac8f124296e90
 msgid "``test_package/resources/parity_cases.sample.csv``"
 msgstr "``test_package/resources/parity_cases.sample.csv``"
 
-#: ../../source/guides/verify-a-pack.rst:75 ec0aa3cbb72b4ea9b0920de0afc445ed
+#: ../../source/guides/verify-a-pack.rst:75 8e2a112ddd714d43926130da866c84e1
 msgid ""
 "5,000 rows produced by the separate Python implementation, 32 columns: 22"
 " inputs, 10 outputs"
 msgstr "5,000 行由那套独立的 Python 实现产出，32 列：22 个输入、10 个输出"
 
-#: ../../source/guides/verify-a-pack.rst:77 b3934d3db6b84562b0b47795cda59204
+#: ../../source/guides/verify-a-pack.rst:77 07ed45178683450ab2b587a5e28a3fdc
 msgid "``test_package/resources/kat/rule_kat/rule_kat_check.hpp``"
 msgstr "``test_package/resources/kat/rule_kat/rule_kat_check.hpp``"
 
-#: ../../source/guides/verify-a-pack.rst:78 eedf9b4dcf744831aec242c8a35f94ad
+#: ../../source/guides/verify-a-pack.rst:78 b2178a20e2d44478af32f1981b454709
 msgid ""
 "the comparison loop the board drivers compile. Including it is what makes"
 " \"board equals host\" a corollary instead of a second implementation"
 msgstr "目标板 driver 编译的那个比对循环。包含它，才使「板级等于宿主」成为推论而不是第二份实现"
 
-#: ../../source/guides/verify-a-pack.rst:80 faca2e68683b419a881ac5e5da266019
+#: ../../source/guides/verify-a-pack.rst:80 03dcb7b14b45439daf893b1e89ef43f5
 msgid "``.github/project/kat_gate.py``"
 msgstr "``.github/project/kat_gate.py``"
 
-#: ../../source/guides/verify-a-pack.rst:81 0e9f08a298554a169c6ef95a3dd555fe
+#: ../../source/guides/verify-a-pack.rst:81 9180c423182c4b0daed376381bda56f8
 msgid ""
 "the five rules that hold the vectors to the corpus: every frozen vector's"
 " input appears in the corpus, its expected outputs equal that row's "
 "outputs, and the host test really reads the table"
 msgstr "把向量钉在语料上的那五条规则：每条冻结向量的输入都出现在语料里，它的期望输出等于该行的输出，并且宿主测试确实读了这张表"
 
-#: ../../source/guides/verify-a-pack.rst:86 87924715ea474cfc93bab61a428697de
+#: ../../source/guides/verify-a-pack.rst:86 79b7dc74cc3c491c8ef5d7630ad43092
 msgid "A minimal program"
 msgstr "一个最小程序"
 
-#: ../../source/guides/verify-a-pack.rst:88 a5e7077cf69848949bab0fec5c16e0c0
+#: ../../source/guides/verify-a-pack.rst:88 a3a0031902a24b1c882639aebc90c99c
 msgid ""
 "Ten rule packs and nine Bayesian packs, three questions each, asked "
 "through the library rather than re-derived here:"
 msgstr "十个规则包、九个贝叶斯包，每个问三个问题，全部通过库来问，而不是在本页重新推一遍："
 
-#: ../../source/guides/verify-a-pack.rst:91 0be552bfe94546ef9920f497e163ca72
+#: ../../source/guides/verify-a-pack.rst:91 f7fdb751b3cb4eb883e056ffb2cf100d
 msgid ""
 "docs/sphinx/examples/verify_pack.cxx — the three questions, asked of "
 "every registered pack"
 msgstr "docs/sphinx/examples/verify_pack.cxx — 三个问题，逐个问已注册的包"
 
-#: ../../source/guides/verify-a-pack.rst:99 b94e2d94e4e24a94aef542710ce4c5a6
+#: ../../source/guides/verify-a-pack.rst:99 b9bfbe677c61484fb0d15bfc1e46f71b
 msgid "It prints:"
 msgstr "它打印："
 
-#: ../../source/guides/verify-a-pack.rst:101 6daf276f9fe7480badff54b8942f8ed6
+#: ../../source/guides/verify-a-pack.rst:101 2a6a6b4b4a6a42378718d946b3d70451
 msgid ""
 "docs/sphinx/examples/verify_pack.expected — ten rule packs, nine Bayesian"
 " packs, 256 vectors"
 msgstr "docs/sphinx/examples/verify_pack.expected — 十个规则包、九个贝叶斯包、256 条向量"
 
-#: ../../source/guides/verify-a-pack.rst:105 a6bf3bd445a94ab38bd3805914e8b50d
+#: ../../source/guides/verify-a-pack.rst:105 81e5db216fce498abceda12362f4a054
 msgid ""
 "The washing-machine row is the one to read twice. It is the only "
 "``Frozen`` pack, it reports zero failures and zero skipped, and its "
@@ -254,11 +254,11 @@ msgstr ""
 "列说明那份报告的决策表一节根本没有跑。其余九行是 ``table=1 c-abi=1``：表被枚举过，id 也能由 C "
 "分派解析。末行把差别写成两个计数，因为「十个全过」与「九个的枚举过」都成立，只有并排才诚实。"
 
-#: ../../source/guides/verify-a-pack.rst:114 3742ed0c9ab14324b3c840f335785fa2
+#: ../../source/guides/verify-a-pack.rst:114 ac67e653ec3f4b04a9b1ae53dc428ac7
 msgid "Where the numbers come from"
 msgstr "这些数字从哪来"
 
-#: ../../source/guides/verify-a-pack.rst:116 084401c06208443eb0d8cf3d0bde2fac
+#: ../../source/guides/verify-a-pack.rst:116 c533711d48194e77957b236470ad94ff
 msgid ""
 "Ten and nine are ``RulePackList::size`` and ``BayesPackList::size``, read"
 " through ``xpert::TypeList`` rather than counted by hand: a pack added to"
@@ -270,7 +270,7 @@ msgstr ""
 "``xpert::TypeList`` 读出而不是手数：在 ``include/xpert/pack/domain_list.hpp`` "
 "里加一个包，转录就会变，本页一个字都不用改。图的横轴就是那张清单。"
 
-#: ../../source/guides/verify-a-pack.rst:121 f2c8749f6ed9466d8fec69cd4933de3b
+#: ../../source/guides/verify-a-pack.rst:121 38b463954f2e48968ad0535326d95927
 msgid ""
 "256 is ``kRuleKatCount``, which is ``sizeof(kRuleKatCases) / "
 "sizeof(kRuleKatCases[0])`` in the vector header — a count of the table, "
@@ -282,7 +282,7 @@ msgstr ""
 "sizeof(kRuleKatCases[0])``——它是表的计数，不是写在旁边的字面量。宿主测试先断言这个数，再断言逐条相符，因为空表上的 "
 "``check_cases()`` 返回 0，而空循环永远正确。"
 
-#: ../../source/guides/verify-a-pack.rst:126 986b47ea82bc4e9ca5f9c54aa19d26b8
+#: ../../source/guides/verify-a-pack.rst:126 1bc6c4ae33264c59ab7924729ee36311
 msgid ""
 "5,000 and not 61,172. The larger corpus was never committed, so a clean "
 "clone cannot replay it; what CI runs is the 5,000-row sample, stratified "
@@ -297,7 +297,7 @@ msgstr ""
 "Python。:doc:`../evidence/verification` 说明了这条边界；``docs/evidence-"
 "matrix.md`` 里的那一行指明了路径。"
 
-#: ../../source/guides/verify-a-pack.rst:134 4a4b8a51a1624d0a8340c62e17597a21
+#: ../../source/guides/verify-a-pack.rst:134 9f999fd62363417e9fa41e53afefe187
 msgid ""
 "Three is the number of questions because ``HasRuleDecisionTable`` and "
 "``HasRuleConservative`` are two independent capability probes. A pack "
@@ -307,27 +307,27 @@ msgstr ""
 "问题数是三，因为 ``HasRuleDecisionTable`` 与 ``HasRuleConservative`` "
 "是两个独立的能力探测。只声明其中一个的包会跳过整节，而报告不会说出来。"
 
-#: ../../source/guides/verify-a-pack.rst:140 10a2d847ead94de1bd8928e866124f90
+#: ../../source/guides/verify-a-pack.rst:140 5a266cb936d749a8be3b98366193b790
 msgid "How it goes wrong"
 msgstr "它会怎么出错"
 
-#: ../../source/guides/verify-a-pack.rst:146 7bf9f29d64de48cc94e8f871b2b0fda6
+#: ../../source/guides/verify-a-pack.rst:146 9289df0e4d7e4b6b9a9ad794308313b8
 msgid "Symptom"
 msgstr "症状"
 
-#: ../../source/guides/verify-a-pack.rst:147 81590ab3deaa457e8e9f9d7f07e41861
+#: ../../source/guides/verify-a-pack.rst:147 47a9b1e5e0bf46748c438e8ea89c5079
 msgid "Cause"
 msgstr "原因"
 
-#: ../../source/guides/verify-a-pack.rst:148 c8d656cde6074ea68cbd47eeef583065
+#: ../../source/guides/verify-a-pack.rst:148 0d9d17a64b554cc59d1967c9f4004fcd
 msgid "Check"
 msgstr "检查"
 
-#: ../../source/guides/verify-a-pack.rst:149 0fa383a5b21142ca8705bda6288ebd87
+#: ../../source/guides/verify-a-pack.rst:149 5fc348fda53940328f6022d4edf6b276
 msgid "the report is green and the decision table was never looked at"
 msgstr "报告是绿的，而决策表从未被看过"
 
-#: ../../source/guides/verify-a-pack.rst:150 b2ae997be76240419308dfc955a5a253
+#: ../../source/guides/verify-a-pack.rst:150 299767ada82345faa520a697629c727a
 msgid ""
 "``check_rule_pack`` returns at the fidelity gate before it records "
 "anything, so an ``Frozen`` pack's report has an empty ``failures`` *and* "
@@ -336,28 +336,28 @@ msgstr ""
 "``check_rule_pack`` 在保真度闸门处就返回，还没有记录任何东西，所以 ``Frozen`` 包的报告 ``failures`` "
 "为空、``skipped`` 也为空——与一份完整检查过的报告无从区分"
 
-#: ../../source/guides/verify-a-pack.rst:153 aa5dcc80a9474d968ec973a5af583d8c
+#: ../../source/guides/verify-a-pack.rst:153 1a751da3f7ae4f46aa42ad877a07656c
 msgid ""
 "print the fidelity beside the counts, as this program does. ``ok()`` is "
 "``failures.empty()`` and cannot answer this question"
 msgstr "像本程序那样把保真度与计数并排打印。``ok()`` 就是 ``failures.empty()``，回答不了这个问题"
 
-#: ../../source/guides/verify-a-pack.rst:155 ec117413d19b40f8b19576ed7d857bb3
+#: ../../source/guides/verify-a-pack.rst:155 a651248f188e4af48eb41deff54ec006
 msgid ""
 "``static_assert(is_rule_pack_v<Pack>)`` passes and the C entry point "
 "refuses the pack"
 msgstr "``static_assert(is_rule_pack_v<Pack>)`` 通过，而 C 入口拒绝这个包"
 
-#: ../../source/guides/verify-a-pack.rst:157 ff1fe53ac0544784bb42e7a4a1ada34f
+#: ../../source/guides/verify-a-pack.rst:157 c5bc2ea39a4641f6a770ece44d461ad7
 msgid ""
-"the trait asks about five member *type names* (``pack.hpp:27``). "
+"the trait asks about five member *type names* (``pack.hpp:30``). "
 "``DishwasherRulePack`` declares all five and has no ``parse``, which is "
 "why an engine cannot drive it"
 msgstr ""
-"该特征只问五个成员类型名（``pack.hpp:27``）。``DishwasherRulePack`` 五个都声明了，却没有 "
+"该特征只问五个成员类型名（``pack.hpp:30``）。``DishwasherRulePack`` 五个都声明了，却没有 "
 "``parse``，所以引擎驱动不了它"
 
-#: ../../source/guides/verify-a-pack.rst:160 13d2b2ce84c24349877f1982341081de
+#: ../../source/guides/verify-a-pack.rst:160 dd8a33e95dc64548bc0d61f75aae599b
 msgid ""
 "call ``xpert_rule_shape`` and read the code. Its probe is four members "
 "(``bridge.cpp:80``), and ``XPERT_ERR_RANGE`` for a pack the trait accepts"
@@ -366,27 +366,27 @@ msgstr ""
 "调用 ``xpert_rule_shape`` 并读返回码。它探测的是四个成员（``bridge.cpp:80``），而特征接受的包却得到 "
 "``XPERT_ERR_RANGE``，是十个包里九个的常态"
 
-#: ../../source/guides/verify-a-pack.rst:163 b8a8bbff034648078b4d929690faa2e4
+#: ../../source/guides/verify-a-pack.rst:163 323c86d9646e40189fd9ef8d2be21309
 msgid "the vector test passes and the board is testing nothing"
 msgstr "向量测试通过，而目标板什么也没测"
 
-#: ../../source/guides/verify-a-pack.rst:164 59e19f9bf6d241df89b063b7a478e5e4
+#: ../../source/guides/verify-a-pack.rst:164 38dd38be2a05429fafb34aea08ef8bcc
 msgid ""
 "``check_cases()`` is a loop over ``kRuleKatCount``; an empty table "
 "returns 0 immediately and the loop body never runs"
 msgstr "``check_cases()`` 是对 ``kRuleKatCount`` 的循环；空表会立刻返回 0，循环体一次都不执行"
 
-#: ../../source/guides/verify-a-pack.rst:166 55b493b51a2d42e79c9f3e640319a22a
+#: ../../source/guides/verify-a-pack.rst:166 eb72abef38ec4c9698edacbb933b2782
 msgid ""
 "assert the count first. The vector gate also refuses two vectors with the"
 " same input, because a duplicate inflates the count and hides a branch"
 msgstr "先断言计数。向量门禁还拒绝两条输入相同的向量，因为重复会把计数抬高，同时把一个分支藏起来"
 
-#: ../../source/guides/verify-a-pack.rst:168 a1ae67bcb3a6423094b2fd625609c04f
+#: ../../source/guides/verify-a-pack.rst:168 65e58af709094a629d24ff541311b8af
 msgid "the vectors pass, the corpus passes, and the two disagree"
 msgstr "向量过了、语料过了，而两者互相矛盾"
 
-#: ../../source/guides/verify-a-pack.rst:169 10ee1f94146842398c53515b45cae744
+#: ../../source/guides/verify-a-pack.rst:169 6b0106af70e245498038ab2b325903b0
 msgid ""
 "a vector table generated from its own implementation instead of from the "
 "corpus row. Both sides can be individually correct while ``board == PC`` "
@@ -396,7 +396,7 @@ msgstr ""
 "向量表由它自己的实现生成，而不是取自语料那一行。两边各自都可能正确，而 ``board == PC`` "
 "却是假的——这正是向量门禁头两条规则存在的理由"
 
-#: ../../source/guides/verify-a-pack.rst:173 31859bb431a54a96b883f0d05c17d5ba
+#: ../../source/guides/verify-a-pack.rst:173 57f884b2af704e55919bea79625db8fe
 msgid ""
 "re-derive containment: every vector's input must appear in the CSV and "
 "its expected outputs must equal that row's. The gate does this without a "
@@ -405,11 +405,11 @@ msgstr ""
 "重新推出包含关系：每条向量的输入必须出现在那张 CSV 里，它的期望输出必须等于该行的。门禁不需要编译器就能做这件事，这也是它能在 Python "
 "参考跑不了的地方跑起来的原因"
 
-#: ../../source/guides/verify-a-pack.rst:178 85477e0cc81f43b2850e765e5fb2cfd8
+#: ../../source/guides/verify-a-pack.rst:178 0dbfeed3d54347d1833ad34a51427322
 msgid "Evidence"
 msgstr "证据"
 
-#: ../../source/guides/verify-a-pack.rst:180 8d85e577f00f403ab78867905cb062c9
+#: ../../source/guides/verify-a-pack.rst:180 4768f57a1f864b699900ed1f434d3d3b
 msgid ""
 "Four claim ids cover part of this page. ``rule-parity-5000`` covers the "
 "parity sentence and the 5,000-row artefact, and the mirror rule inside "
@@ -424,7 +424,7 @@ msgstr ""
 "覆盖贝叶斯向量，级别就是 QEMU 给的那一级——模拟器，不是芯片。``f2-rule-decidable-from-c`` 覆盖本页程序调用的按"
 " id 分发。``domain-list-derived`` 覆盖那两个计数，因为两者都是从注册表读出来而非手写的。"
 
-#: ../../source/guides/verify-a-pack.rst:187 4a219428adab48bab07b8aeeaf3cd007
+#: ../../source/guides/verify-a-pack.rst:187 e593735f40024448b59e2a4c58c0b7d0
 msgid ""
 "Three things this page shows and no claim id covers: ``check_rule_pack`` "
 "itself, the number 256, and the sha256 of ``model.bin``. The first is a "
@@ -444,7 +444,7 @@ msgstr ""
 "的一条规则来钉住模型的哈希，而那条规则并不存在——规则列表少了一条，当时唯一钉住这个文件的只是一个字节数，而另一个候选模型同样满足它。写这一页才把它找出来；那条规则现在存在了，从"
 " ``kat.json`` 读钉值，并把哈希、长度与溯源文档三者互相对照。"
 
-#: ../../source/guides/verify-a-pack.rst:197 20a987ff874c4a10aacdc72aa5fcd619
+#: ../../source/guides/verify-a-pack.rst:197 2eaf1985131b4ad9b98264815241e41c
 msgid ""
 "So this page does not claim that a green report means a pack decides "
 "correctly, and it does not claim that the 256 vectors sample the input "
@@ -458,17 +458,17 @@ msgstr ""
 "``not_proven_here`` "
 "里说它们按状态与程序分层，约束的是分支覆盖，别的一概不论。它同样不声称目标板执行过这些向量：那是软仿运行给出的答案，需要交叉工具链与模拟器。"
 
-#: ../../source/guides/verify-a-pack.rst:205 dea63463ddee48d58992a832ad2f8e07
+#: ../../source/guides/verify-a-pack.rst:205 a7945afa8c5d495eb5d40fadf037b684
 msgid "Figure"
 msgstr "图"
 
-#: ../../source/guides/verify-a-pack.rst:212 dd3dcab37aa74d408d1ef113728fa60c
+#: ../../source/guides/verify-a-pack.rst:212 5c4cb2617e664279964dc9e856534ad6
 msgid ""
 "ten rule packs against three questions, coloured by whether the answer is"
 " yes"
 msgstr "十个规则包对三个问题，按答案是否为是着色"
 
-#: ../../source/guides/verify-a-pack.rst:212 9c5c2edc907e40d7a1f690620c7e28d7
+#: ../../source/guides/verify-a-pack.rst:212 6c188bd025854e2d9eb3b1c54b112997
 msgid ""
 "One row per question, one column per registered rule pack, read from the "
 "same dispatch the program calls. The ``conform`` row is uniform because "
@@ -483,7 +483,7 @@ msgstr ""
 "列上两个黄色格就是本页的全部论点。它不展示概率、置信度或测量值。``table`` "
 "行里的「否」表示检查没有运行，这与检查失败不是一回事，而图上分不出这两者。"
 
-#: ../../source/guides/verify-a-pack.rst:220 b95ec0bff6f84970b2dca0232a2018cb
+#: ../../source/guides/verify-a-pack.rst:220 b001caec3a764a59973ec92992567160
 msgid ""
 "docs/sphinx/examples/verify_pack.csv — thirty cells, one per question and"
 " pack"

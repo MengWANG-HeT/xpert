@@ -93,10 +93,16 @@ class Json {
     }
 };
 
-/** JSON 文本 → Json；解析失败返回错误。 */
+/**
+ * @brief [en] JSON text into a `Json`; a text that does not parse comes back as an error.
+ * @brief [zh] JSON 文本 → Json；解析失败返回错误。
+ */
 Expected<Json> parse_json(const std::string& text);
 
-/** Json → JSON 文本（紧凑序列化）。 */
+/**
+ * @brief [en] A `Json` as text: compact, no spaces added between tokens.
+ * @brief [zh] Json → JSON 文本（紧凑序列化）。
+ */
 std::string serialize_json(const Json& j);
 
 } // namespace xpert::bayes

@@ -68,7 +68,10 @@ inline const char* validity_str(ModelValidity v) { return v == ModelValidity::Re
 
 } // namespace detail
 
-/** PackManifest → 紧凑 JSON 字符串（字段顺序稳定，供测试与工具消费）。 */
+/**
+ * @brief [en] A `PackManifest` as one compact JSON string, with a stable field order so tests and tools can read it.
+ * @brief [zh] PackManifest → 紧凑 JSON 字符串（字段顺序稳定，供测试与工具消费）。
+ */
 inline std::string manifest_to_json(const PackManifest& m) {
     using detail::fidelity_str;
     using detail::manifest_escape;

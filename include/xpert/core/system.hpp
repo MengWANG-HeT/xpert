@@ -35,7 +35,10 @@ struct IsExpertSystem<Pack, std::void_t<decltype(std::declval<Pack&>().decide(st
 
 } // namespace detail
 
-/** 编译期断言：Pack 实现 ExpertSystem 接口。 */
+/**
+ * @brief [en] A compile-time assertion that `Pack` satisfies the `ExpertSystem` interface.
+ * @brief [zh] 编译期断言：Pack 实现 ExpertSystem 接口。
+ */
 template <typename Pack> constexpr bool is_expert_system_v = detail::IsExpertSystem<Pack>::value;
 
 } // namespace xpert

@@ -68,7 +68,7 @@ Names this library fixes
 The last row has a mechanical consequence rather than a stylistic one: a header
 with the wrong suffix is not compiled, not reported, and not in the package.
 ``CMakeLists.txt`` holds the four patterns and sits outside the citation gate's
-file set (``citation_gate.py:71``).
+file set (``citation_gate.py:74``).
 
 The error-code family
 ---------------------

@@ -259,7 +259,7 @@ The update and the decision together give a crossover that can be computed
 exactly. Take a cell whose row is uniform at one, inject an expert prior of
 strength :math:`s` on bin :math:`k^\star` — ``inject_direct_prior`` writes
 ``base_prior + prior_strength`` at the preferred index and ``base_prior``
-everywhere else (``prior.hpp:27``) — and then feed the rival bin :math:`b`
+everywhere else (``prior.hpp:30``) — and then feed the rival bin :math:`b`
 repeatedly. After :math:`n` calls the rival holds :math:`1 + n` and the
 preferred bin holds :math:`1 + s`. Because the comparison of :eq:`eq-decision`
 is strict, the rival wins only when

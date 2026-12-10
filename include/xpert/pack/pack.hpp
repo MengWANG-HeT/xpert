@@ -20,14 +20,20 @@ namespace xpert {
 
 namespace detail {
 
-/** RulePack 五件套检测：Vocabulary / Derivation / Policy / ThresholdRoles / Messages。 */
+/**
+ * @brief [en] The five-piece test for a rule pack: Vocabulary, Derivation, Policy, ThresholdRoles, Messages.
+ * @brief [zh] RulePack 五件套检测：Vocabulary / Derivation / Policy / ThresholdRoles / Messages。
+ */
 template <typename Pack, typename = void> struct IsRulePack : std::false_type {};
 
 template <typename Pack>
 struct IsRulePack<Pack, std::void_t<typename Pack::Vocabulary, typename Pack::Derivation, typename Pack::Policy,
                                     typename Pack::ThresholdRoles, typename Pack::Messages>> : std::true_type {};
 
-/** BayesPack schema 检测：attributes / condition_schema / support / gate / constraints / topology_order / shared。 */
+/**
+ * @brief [en] The schema test for a Bayesian pack: attributes, condition_schema, support, gate, constraints, topology_order, shared.
+ * @brief [zh] BayesPack schema 检测：attributes / condition_schema / support / gate / constraints / topology_order / shared。
+ */
 template <typename Pack, typename = void> struct IsBayesPack : std::false_type {};
 
 template <typename Pack>

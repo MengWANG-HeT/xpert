@@ -23,13 +23,22 @@
 
 namespace xpert {
 
-/** 错误码别名（五类：通用 / 模型 / 状态 / 反馈 / 角色）。 */
+/**
+ * @brief [en] An alias for the error code: five families -- general, model, state, feedback, role.
+ * @brief [zh] 错误码别名（五类：通用 / 模型 / 状态 / 反馈 / 角色）。
+ */
 using Err = xpert_err_t;
 
-/** 可失败函数返回类型：值或错误码，无异常。 */
+/**
+ * @brief [en] The return type of a function that can fail: a value or an error code, never an exception.
+ * @brief [zh] 可失败函数返回类型：值或错误码，无异常。
+ */
 template <typename T> using Expected = etl::expected<T, Err>;
 
-/** 构造错误值。 */
+/**
+ * @brief [en] Builds the error side of that return type.
+ * @brief [zh] 构造错误值。
+ */
 inline etl::unexpected<Err> fail(Err e) { return etl::unexpected<Err>(e); }
 
 } // namespace xpert

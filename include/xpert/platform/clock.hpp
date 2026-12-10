@@ -17,10 +17,16 @@
 
 namespace xpert::platform {
 
-/** 单调时钟（毫秒，不可回拨）。SoC：clock_gettime(CLOCK_MONOTONIC)；MCU：宿主注入 tick。 */
+/**
+ * @brief [en] A monotonic clock in milliseconds that never goes backwards. A SoC reads `clock_gettime(CLOCK_MONOTONIC)`; an MCU supplies its own tick.
+ * @brief [zh] 单调时钟（毫秒，不可回拨）。SoC：clock_gettime(CLOCK_MONOTONIC)；MCU：宿主注入 tick。
+ */
 std::uint64_t now_ms();
 
-/** 非忙等睡眠。SoC：nanosleep；MCU：宿主定时器实现（库不提供忙等）。 */
+/**
+ * @brief [en] A sleep that does not busy-wait. A SoC uses `nanosleep`; an MCU implements it with a timer, because the library never spins.
+ * @brief [zh] 非忙等睡眠。SoC：nanosleep；MCU：宿主定时器实现（库不提供忙等）。
+ */
 void sleep_for_ms(std::uint32_t ms);
 
 } // namespace xpert::platform

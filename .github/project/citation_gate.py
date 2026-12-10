@@ -52,25 +52,48 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SOURCE = "docs/sphinx/source"
 # A citation is `name.ext:NNN` inside backticks or bare. The extension list is closed on
 # purpose: a gate that matches any `word:123` would fire on `Step:3` and on prose.
-CITATION = re.compile(r"`{0,2}([A-Za-z0-9_][A-Za-z0-9_-]*\.(?:cpp|c|hpp|h|py|yml)):(\d+)`{0,2}")
+# The directory prefix is optional and exists for one reason: `registry.hpp` names two files in
+# this tree, and a page that means `core/registry.hpp` had no way to say so. Before this was
+# accepted, every such citation was quietly checked against whichever candidate the glob listed
+# first -- the docstring below promised "a name that exists twice is reported rather than guessed
+# at" while the code guessed, and a citation into the wrong file passed C1 and C2 on luck.
+CITATION = re.compile(
+    r"`{0,2}((?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_][A-Za-z0-9_-]*\.(?:cpp|c|hpp|h|py|yml)):(\d+)`{0,2}"
+)
 # A row cell that is one backticked identifier: `xpert_bayes_adapt`. Whether it names a
 # *function* is decided later, against the cited file's own definitions — a row may name a
 # type or a constant, and demanding punctuation here would have guessed wrong.
 ROW_FIRST_CELL = re.compile(r"^\s+\*\s+-\s+``([A-Za-z_][A-Za-z0-9_]*)(?:\(\))?``\s*$")
 # A top-level definition: either `ret name(...)` or `extern "C" ret name(...)`.
-DEFINITION = re.compile(r"^(?:extern\s+\"C\"\s+)?[\w:<>,\s*&]+?\b([A-Za-z_][A-Za-z0-9_]*)\s*\(")
+DEFINITION = re.compile(
+    r"^(?:extern\s+\"C\"\s+)?[\w:<>,\s*&]+?\b([A-Za-z_][A-Za-z0-9_]*)\s*\("
+)
 
 
 def _source_files(root: pathlib.Path) -> dict[str, list[pathlib.Path]]:
     """Every file a citation may name, keyed by basename.
 
     Keyed by name rather than by path because pages cite `bridge.cpp`, not
-    `src/api/bridge.cpp` — and a name that exists twice is reported rather than guessed at.
+    `src/api/bridge.cpp`. A name that exists twice is reported rather than guessed at, and a page
+    that means one of them writes the directory in front of the name (`core/registry.hpp`).
     """
     found: dict[str, list[pathlib.Path]] = {}
-    for pattern in ("src/**/*", "include/**/*", ".github/**/*.py", ".github/**/*.yml", "docs/*.py"):
+    for pattern in (
+        "src/**/*",
+        "include/**/*",
+        ".github/**/*.py",
+        ".github/**/*.yml",
+        "docs/*.py",
+    ):
         for path in root.glob(pattern):
-            if path.is_file() and path.suffix in {".c", ".cpp", ".h", ".hpp", ".py", ".yml"}:
+            if path.is_file() and path.suffix in {
+                ".c",
+                ".cpp",
+                ".h",
+                ".hpp",
+                ".py",
+                ".yml",
+            }:
                 found.setdefault(path.name, []).append(path)
     return found
 
@@ -173,7 +196,9 @@ def _findings(root: pathlib.Path) -> tuple[list[str], int, int]:
     files = _source_files(root)
     tracked: set[str] = set()
     try:
-        out = subprocess.run(["git", "ls-files"], cwd=root, capture_output=True, text=True, check=False)
+        out = subprocess.run(
+            ["git", "ls-files"], cwd=root, capture_output=True, text=True, check=False
+        )
         tracked = {line for line in out.stdout.splitlines() if line}
     except OSError:
         pass
@@ -188,20 +213,35 @@ def _findings(root: pathlib.Path) -> tuple[list[str], int, int]:
         for m in CITATION.finditer(text):
             name, number = m.group(1), int(m.group(2))
             checked += 1
-            candidates = files.get(name)
+            candidates = files.get(name.rpartition("/")[2], [])
+            if "/" in name:
+                # A qualified citation picks its file by suffix; a prefix that matches nothing is
+                # a name that is not in the tree, which is C1's finding rather than a fallback.
+                candidates = [
+                    p for p in candidates if p.as_posix().endswith("/" + name)
+                ]
             if not candidates:
-                findings.append(f"{rel}: cites `{name}:{number}` but `{name}` is not in the tree")
+                findings.append(
+                    f"{rel}: cites `{name}:{number}` but `{name}` is not in the tree"
+                )
                 continue
-            hit = None
-            for path in candidates:
-                span_lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
-                if 0 < number <= len(span_lines):
-                    hit = (path, span_lines)
-                    break
-            if hit is None:
-                findings.append(f"{rel}: cites `{name}:{number}` but that file has fewer lines")
+            if len(candidates) > 1:
+                # Reported rather than guessed at, which is what the docstring always claimed: the
+                # first candidate used to win by glob order, so a page about `core/registry.hpp`
+                # was checked against `pack/registry.hpp` and passed on luck.
+                findings.append(
+                    f"{rel}: cites `{name}:{number}` and {len(candidates)} file(s) end with that name "
+                    f"({', '.join(p.relative_to(root).as_posix() for p in candidates)}); write the "
+                    f"directory in front of the name so the citation says which one it means"
+                )
                 continue
-            path, span_lines = hit
+            path = candidates[0]
+            span_lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+            if not 0 < number <= len(span_lines):
+                findings.append(
+                    f"{rel}: cites `{name}:{number}` but that file has fewer lines"
+                )
+                continue
             rel_path = path.relative_to(root).as_posix()
             if tracked and rel_path not in tracked:
                 findings.append(
@@ -234,7 +274,10 @@ def _findings(root: pathlib.Path) -> tuple[list[str], int, int]:
                     if any(s[0] == callee and s[1] <= number <= s[2] for s in spans):
                         delegated = True
             if not delegated:
-                owner = next((s[0] for s in spans if s[1] <= number <= s[2]), "no top-level function")
+                owner = next(
+                    (s[0] for s in spans if s[1] <= number <= s[2]),
+                    "no top-level function",
+                )
                 findings.append(
                     f"{rel}: `{name}:{number}` sits in `{owner}`, but the row it appears in names "
                     f"`{wanted}`; a citation that slid into the neighbouring function still resolves"
@@ -307,8 +350,9 @@ covers two.
 """
 
 
-def _fixture(page: str = _PAGE, cxx: str = _CXX, staged: bool = True,
-             workflow: str | None = None) -> pathlib.Path:
+def _fixture(
+    page: str = _PAGE, cxx: str = _CXX, staged: bool = True, workflow: str | None = None
+) -> pathlib.Path:
     root = pathlib.Path(tempfile.mkdtemp())
     src = root / SOURCE / "ref"
     src.mkdir(parents=True, exist_ok=True)
@@ -324,7 +368,9 @@ def _fixture(page: str = _PAGE, cxx: str = _CXX, staged: bool = True,
         subprocess.run(["git", "add", "-A"], cwd=root, capture_output=True, check=False)
     else:
         # The page must stay tracked, or C4's `if tracked` guard disables the whole rule.
-        subprocess.run(["git", "add", "docs"], cwd=root, capture_output=True, check=False)
+        subprocess.run(
+            ["git", "add", "docs"], cwd=root, capture_output=True, check=False
+        )
     return root
 
 
@@ -339,40 +385,86 @@ def selftest() -> int:
     cases: list[tuple[str, callable]] = []
 
     # The unbroken fixture must pass, or every red below proves nothing.
-    cases.append(("C0 the well-formed page passes", lambda: _verdict(_fixture(), "clean")))
+    cases.append(
+        ("C0 the well-formed page passes", lambda: _verdict(_fixture(), "clean"))
+    )
 
     cases.append(
         (
             "C1 a citation to a file that is gone fails",
-            lambda: _verdict(_fixture(page=_PAGE.replace("doc.cpp:5", "missing.cpp:6")), "is not in the tree"),
+            lambda: _verdict(
+                _fixture(page=_PAGE.replace("doc.cpp:5", "missing.cpp:6")),
+                "is not in the tree",
+            ),
         )
     )
     cases.append(
         (
             "C1 a line past the end of the file fails",
-            lambda: _verdict(_fixture(page=_PAGE.replace("doc.cpp:5", "doc.cpp:900")), "fewer lines"),
+            lambda: _verdict(
+                _fixture(page=_PAGE.replace("doc.cpp:5", "doc.cpp:900")), "fewer lines"
+            ),
         )
     )
     cases.append(
         (
             "C2 a blank line fails",
             lambda: _verdict(
-                _fixture(cxx=_CXX.replace("    return helper(1);", ""), page=_PAGE.replace("doc.cpp:5", "doc.cpp:5")),
+                _fixture(
+                    cxx=_CXX.replace("    return helper(1);", ""),
+                    page=_PAGE.replace("doc.cpp:5", "doc.cpp:5"),
+                ),
                 "a blank line",
             ),
+        )
+    )
+
+    def _ambiguous(root: pathlib.Path) -> None:
+        """Two files share a basename: a bare citation to it must be reported, not guessed at."""
+        (root / "include" / "a").mkdir(parents=True, exist_ok=True)
+        (root / "include" / "b").mkdir(parents=True, exist_ok=True)
+        (root / "include" / "a" / "same.hpp").write_text("int a();\n", encoding="utf-8")
+        (root / "include" / "b" / "same.hpp").write_text("int b();\n", encoding="utf-8")
+        subprocess.run(["git", "add", "-A"], cwd=root, capture_output=True, check=False)
+
+    cases.append(
+        (
+            "C1 a bare name shared by two files is reported instead of guessed at",
+            lambda: (
+                lambda root: (
+                    _ambiguous(root),
+                    _verdict(root, "2 file(s) end with that name"),
+                )[1]
+            )(_fixture(page=_PAGE.replace("doc.cpp:5", "same.hpp:1"))),
+        )
+    )
+    cases.append(
+        (
+            "C1 a qualified name resolves to the file the page means",
+            lambda: (
+                lambda root: (
+                    _ambiguous(root),
+                    _verdict(root, "clean"),
+                )[1]
+            )(_fixture(page=_PAGE.replace("doc.cpp:5", "a/same.hpp:1"))),
         )
     )
     cases.append(
         (
             "C2 a lone closing brace fails",
-            lambda: _verdict(_fixture(page=_PAGE.replace("doc.cpp:5", "doc.cpp:6")), "a lone brace"),
+            lambda: _verdict(
+                _fixture(page=_PAGE.replace("doc.cpp:5", "doc.cpp:6")), "a lone brace"
+            ),
         )
     )
     cases.append(
         (
             "C2 a `//` comment fails",
             lambda: _verdict(
-                _fixture(page=_PAGE.replace("doc.cpp:5", "doc.cpp:8"), cxx=_CXX.replace("int other() {", "// a note\nint other() {")),
+                _fixture(
+                    page=_PAGE.replace("doc.cpp:5", "doc.cpp:8"),
+                    cxx=_CXX.replace("int other() {", "// a note\nint other() {"),
+                ),
                 "a `//` comment",
             ),
         )
@@ -393,7 +485,9 @@ def selftest() -> int:
         (
             "C4 a citation to an untracked file fails",
             lambda: _verdict(
-                _fixture(cxx=_CXX.replace("int other()", "int untracked()"), staged=False),
+                _fixture(
+                    cxx=_CXX.replace("int other()", "int untracked()"), staged=False
+                ),
                 "is not tracked by git",
             ),
         )
@@ -403,13 +497,18 @@ def selftest() -> int:
     cases.append(
         (
             "C3 a citation that slid into the neighbouring function fails",
-            lambda: _verdict(_fixture(page=_PAGE.replace("doc.cpp:5", "doc.cpp:9")), "sits in `other`"),
+            lambda: _verdict(
+                _fixture(page=_PAGE.replace("doc.cpp:5", "doc.cpp:9")),
+                "sits in `other`",
+            ),
         )
     )
     cases.append(
         (
             "C3 one hop of delegation is allowed",
-            lambda: _verdict(_fixture(page=_PAGE.replace("doc.cpp:5", "doc.cpp:1")), "clean"),
+            lambda: _verdict(
+                _fixture(page=_PAGE.replace("doc.cpp:5", "doc.cpp:1")), "clean"
+            ),
         )
     )
     # A hyphenated filename could not be named at all until 2026-12-08: the pattern took
@@ -419,7 +518,9 @@ def selftest() -> int:
     cases.append(
         (
             "C1 a hyphenated filename resolves",
-            lambda: _verdict(_fixture(page=_WORKFLOW_PAGE, workflow=_WORKFLOW), "clean"),
+            lambda: _verdict(
+                _fixture(page=_WORKFLOW_PAGE, workflow=_WORKFLOW), "clean"
+            ),
         )
     )
     cases.append(
@@ -433,10 +534,15 @@ def selftest() -> int:
     for label, run in cases:
         try:
             good, detail = run()
-        except Exception as exc:  # a fixture that cannot run is a fixture that proved nothing
+        except (
+            Exception
+        ) as exc:  # a fixture that cannot run is a fixture that proved nothing
             good, detail = False, f"{type(exc).__name__}: {exc}"
         behaved += 1 if good else 0
-        print(f"  [{'ok' if good else 'FAIL'}] {label}" + ("" if good else f"  -> {detail}"))
+        print(
+            f"  [{'ok' if good else 'FAIL'}] {label}"
+            + ("" if good else f"  -> {detail}")
+        )
     print(f"{behaved}/{len(cases)} fixtures behaved")
     return 0 if behaved == len(cases) else 1
 

@@ -119,7 +119,7 @@ The symbol table
      - extra prior weight for one expert answer
      - a pseudo-count, no unit
      - the prior table
-     - ``prior.hpp:27``
+     - ``prior.hpp:30``
    * - ``alpha``, ``m0_alpha``
      - the stored counts a distribution is formed from
      - pseudo-counts, no unit

@@ -19,7 +19,10 @@
 
 namespace xpert::bayes {
 
-/** 直接先验注入：把专家在条件 cell 下推荐的档位 k_star 编码为浓度。 */
+/**
+ * @brief [en] Direct-prior injection: the bin an expert prefers in one condition cell becomes a concentration.
+ * @brief [zh] 直接先验注入：把专家在条件 cell 下推荐的档位 k_star 编码为浓度。
+ */
 inline void inject_direct_prior(Array& alpha, std::int64_t cell, std::int64_t k_star, float base_prior,
                                 float prior_strength) {
     const std::int64_t k = alpha.shape.empty() ? 0 : alpha.shape.back();

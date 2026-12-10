@@ -51,7 +51,7 @@ engine.
 Capacity is a contract: a pack that reports more fields than the buffer holds is
 refused (``rule.hpp:87``), and the containers that feed it refuse their own
 overflow before writing (``observation.hpp:54``, ``vocabulary.hpp:81``,
-``registry.hpp:60``).
+``core/registry.hpp:60``).
 
 The budget ledger
 -----------------

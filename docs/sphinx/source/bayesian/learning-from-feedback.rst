@@ -63,12 +63,12 @@ The prior-strength continuum
 ----------------------------
 
 ``prior_strength`` is not part of the update. It appears in one function,
-``inject_direct_prior`` (``prior.hpp:23``), which writes a row from two numbers:
+``inject_direct_prior`` (``prior.hpp:26``), which writes a row from two numbers:
 ``base_prior`` in every entry, and ``base_prior + prior_strength`` in the entry
-at ``k_star`` (``prior.hpp:27``). The result is a concentration vector, so the
+at ``k_star`` (``prior.hpp:30``). The result is a concentration vector, so the
 strength is measured in the same unit as a count — a number of
 pseudo-observations on one value, not a percentage or a per-domain weight.
-The write is an assignment, not an accumulation (``prior.hpp:29``), so counts
+The write is an assignment, not an accumulation (``prior.hpp:32``), so counts
 already in that row are replaced rather than kept.
 
 That is what makes it dimension-free: the same strength means the same number

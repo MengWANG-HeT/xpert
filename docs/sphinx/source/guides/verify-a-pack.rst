@@ -154,7 +154,7 @@ How it goes wrong
        ``failures.empty()`` and cannot answer this question
    * - ``static_assert(is_rule_pack_v<Pack>)`` passes and the C entry point
        refuses the pack
-     - the trait asks about five member *type names* (``pack.hpp:27``).
+     - the trait asks about five member *type names* (``pack.hpp:30``).
        ``DishwasherRulePack`` declares all five and has no ``parse``, which is
        why an engine cannot drive it
      - call ``xpert_rule_shape`` and read the code. Its probe is four members

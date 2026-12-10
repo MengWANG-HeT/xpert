@@ -128,9 +128,9 @@ position (``update.hpp:216``). That is why one call is one count: there is no
 weight, no learning rate and no decay anywhere in the path.
 
 ``prior_strength`` is not part of the update. It belongs to
-``inject_direct_prior`` (``prior.hpp:23``), which writes one cell's row as
+``inject_direct_prior`` (``prior.hpp:26``), which writes one cell's row as
 ``base_prior`` everywhere plus ``prior_strength`` on the preferred label
-(``prior.hpp:27``). With the base at 1 and a strength of 4, the row is
+(``prior.hpp:30``). With the base at 1 and a strength of 4, the row is
 ``[1 5 1 1]``, which sums to 8 — the arithmetic of four imaginary observations,
 not a different mechanism. The rival label needs six counts to overtake five,
 so it takes five calls, and the fifth is the one that matters:

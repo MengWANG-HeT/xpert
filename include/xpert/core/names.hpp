@@ -22,13 +22,22 @@
 
 namespace xpert {
 
-/** 字段 / 域 / 属性的规范名（零拷贝字符串视图）。 */
+/**
+ * @brief [en] The canonical name of a field, domain or attribute, as a string view with no copy.
+ * @brief [zh] 字段 / 域 / 属性的规范名（零拷贝字符串视图）。
+ */
 using Name = std::string_view;
 
-/** 规范名相等比较。 */
+/**
+ * @brief [en] Compares two canonical names for equality.
+ * @brief [zh] 规范名相等比较。
+ */
 constexpr bool same_name(Name a, Name b) { return a == b; }
 
-/** 未知名占位（注册表缺失时返回）。 */
+/**
+ * @brief [en] The placeholder for a name that is not known, returned when a registry has no entry.
+ * @brief [zh] 未知名占位（注册表缺失时返回）。
+ */
 constexpr Name kNoName = "";
 
 } // namespace xpert

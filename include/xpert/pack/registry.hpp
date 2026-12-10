@@ -19,16 +19,20 @@
 
 namespace xpert {
 
-/** 编译期类型清单。 */
+/**
+ * @brief [en] A list of types, held at compile time.
+ * @brief [zh] 编译期类型清单。
+ */
 template <typename... Ts> struct TypeList {
     static constexpr std::size_t size = sizeof...(Ts);
 };
 
 /**
- * 遍历 TypeList：对每个类型调用 `f(static_cast<T*>(nullptr))`。
+ * @brief [en] Walk a `TypeList`, calling `f(static_cast<T*>(nullptr))` once per type.
+ * @brief [zh] 遍历 TypeList：对每个类型调用 `f(static_cast<T*>(nullptr))`。
  *
- * 消费者在泛型 lambda 内用 `std::remove_pointer_t<decltype(tag)>` 取回类型，
- * 避免 C++17 无法对泛型 lambda 显式传模板实参的限制。
+ * @note [en] A consumer recovers the type inside a generic lambda with `std::remove_pointer_t<decltype(tag)>`, which is how C++17 is worked around: a generic lambda cannot be given explicit template arguments.
+ * @note [zh] 消费者在泛型 lambda 内用 `std::remove_pointer_t<decltype(tag)>` 取回类型，避免 C++17 无法对泛型 lambda 显式传模板实参的限制。
  */
 template <typename... Ts, typename F> void for_each_type(TypeList<Ts...>, F&& f) {
     (void)std::initializer_list<int>{(f(static_cast<Ts*>(nullptr)), 0)...};

@@ -141,7 +141,7 @@ they agree with the ask, not because a rule is correct: another input would put 
 
 Nor does a curve say when the answer became *good*. The argmax flip is arithmetic: with four
 values at ``1.0`` each, one correction makes the asked-for value ``2/5`` and the argmax moves at
-once; with an expert prior of weight four on a rival (``prior.hpp:23``) that rival holds until
+once; with an expert prior of weight four on a rival (``prior.hpp:26``) that rival holds until
 the fifth correction. The vertical line marks that round, not a moment of understanding.
 
 Finally, the flat rule lane is a property of a pure function and nothing more. ``evaluate()``

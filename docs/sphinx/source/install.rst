@@ -37,7 +37,7 @@ What you need
 
 Three of the files below — ``metadata.json``, ``conanfile.py`` and
 ``CMakeLists.txt`` — are outside the citation gate's file set
-(``citation_gate.py:71``): a pointer to one of them is a path, not a checked
+(``citation_gate.py:74``): a pointer to one of them is a path, not a checked
 line.
 
 .. list-table::
