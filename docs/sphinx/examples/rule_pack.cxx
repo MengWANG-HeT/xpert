@@ -30,22 +30,22 @@
 namespace xpert::docs {
 
     // [pack]
-    /** 织物。`Unknown` 必须排在最后：`read_enum` 用它的值当上界。 */
+    /** Fabric. `Unknown` must come last: `read_enum` uses its value as the upper bound. */
     enum class Fabric : std::uint8_t { Cotton, Wool, Unknown };
 
-    /** 装载量。 */
+    /** Load size. */
     enum class Load : std::uint8_t { Light, Heavy, Unknown };
 
-    /** 程序。名字与温度是同一个决定，见 `kWashNames`。 */
+    /** Programme. The name and the temperature are one decision; see `kWashNames`. */
     enum class Program : std::uint8_t { Quick30, Normal40, Wool30 };
 
-    /** 规则输出：一个程序，以及它是不是确定性结论。 */
+    /** The rule output: a programme, and whether the answer is a deterministic one. */
     struct WashOut {
         Program program = Program::Quick30;
         Certainty certainty = Certainty::Fallback;
     };
 
-    /** 最小规则包：两个维度各三值，九个格。 */
+    /** A minimal rule pack: two dimensions of three values each, so nine cells. */
     struct MinimalRulePack {
         struct Vocabulary {};
         struct Derivation {};
@@ -63,26 +63,28 @@ namespace xpert::docs {
         static constexpr std::size_t kFabricCount = 3;
         static constexpr std::size_t kLoadCount = 3;
 
-        /// 词表：唯一一份「枚举 → 名字」的数组。CSV 的轴标签与 `output_label` 都从这里读，
-        /// 但没有任何东西把数组与枚举连起来，只有 `kFabricCount` 能对不上时红。
+        /// The vocabulary: the only array that maps an enum to a name. The CSV axis labels and
+        /// `output_label` both read it, but nothing ties the array to the enum, and only
+        /// `kFabricCount` can be caught disagreeing.
         static constexpr Name kFabricNames[] = {"cotton", "wool", "unknown"};
         static constexpr Name kLoadNames[] = {"light", "heavy", "unknown"};
         static constexpr Name kWashNames[] = {"quick30", "normal40", "wool30"};
     // [/pack]
 
     // [hooks]
-        /// 把一个观测字段读进枚举：缺席与 `Unknown` 同一处理，越界是拒绝而不是截断。
+        /// Read one observed field into the enum: an absent field and `Unknown` are the same thing,
+        /// and out of range is a refusal rather than a truncation.
         template <typename E> static bool read_enum(const Observation& obs, Name field, E& out) {
             const Modal<Value>* m = obs.get(field);
             if (m == nullptr || !m->is_observed()) {
-                return true; // 没给 = Unknown，引擎按保守分支走
+                return true; // not given means Unknown, so the engine takes the conservative branch
             }
             if (m->value().kind != Value::Kind::Int) {
                 return false;
             }
             const std::int64_t raw = m->value().as_int;
             if (raw < 0 || raw >= static_cast<std::int64_t>(E::Unknown)) {
-                return false; // 越界字段是传输失败，不是域结论
+                return false; // an out-of-range field is a transport failure, not a domain verdict
             }
             out = static_cast<E>(raw);
             return true;
@@ -99,7 +101,7 @@ namespace xpert::docs {
         static Output evaluate(const Input& in) {
             Output o;
             if (in.fabric == Fabric::Unknown || in.load == Load::Unknown) {
-                return o; // quick30 / Fallback：这条包还愿意叫它一次洗涤的最温和选择
+                return o; // quick30 and Fallback: the gentlest step this pack will still call a wash
             }
             o.certainty = Certainty::Deterministic;
             if (in.fabric == Fabric::Wool) {
@@ -113,7 +115,8 @@ namespace xpert::docs {
         static Expected<std::size_t> write_decision(const Output& o, const etl::span<FieldValue>& out) {
             constexpr std::size_t kNeeded = 2;
             if (out.size() < kNeeded) {
-                return fail(XPERT_ERR_RANGE); // 先查后写：装不下是失败，不是少写一个字段
+                return fail(XPERT_ERR_RANGE); // check before writing: not fitting is a failure, not
+                                              // one field fewer
             }
             out[0] = FieldValue{"program", Value::text(output_label(o)), Origin::Supported, o.certainty};
             out[1] = FieldValue{"certainty",
@@ -124,7 +127,8 @@ namespace xpert::docs {
 
         static PackManifest manifest() {
             static constexpr ClaimDecl kClaims[] = {
-                {"conservative fallback", "docs/sphinx/examples/rule_pack.cxx", "任一维度 Unknown 时必须回退 quick30"},
+                {"conservative fallback", "docs/sphinx/examples/rule_pack.cxx",
+                     "any dimension that is Unknown must fall back to quick30"},
             };
             static constexpr SourceRef kSources[] = {
                 {"docs-assumption", "model_knowledge", "minimal pack for the guide page", "", "", "",
@@ -142,7 +146,8 @@ namespace xpert::docs {
         }
     // [/hooks]
 
-        // --- 决策表：`check_rule_pack` 读的七个成员（不是引擎钩子） ---
+        // --- the decision table: the seven members `check_rule_pack` reads, which are not engine
+        // hooks ---
         static std::size_t input_case_count() { return kFabricCount * kLoadCount; }
 
         static Input input_case(std::size_t i) {
@@ -163,18 +168,18 @@ namespace xpert::docs {
 
         static bool input_is_unknown(const Input& in) { return in.fabric == Fabric::Unknown || in.load == Load::Unknown; }
 
-        /// 保守 = 最温和的程序。注意它同时为真于 `cotton + light`，所以它回答不了
-        /// 「输入是不是未知」；能回答那个问题的只有 `input_is_unknown`。
+        /// Conservative means the gentlest programme. Note that it is also true of `cotton` with
+        /// `light`, so it cannot answer whether the input was unknown; only `input_is_unknown` does.
         static bool is_conservative(const Output& o) { return o.program == Program::Quick30; }
     };
 
     // [broken]
-    /// 只改一件事：把格的个数写成字面量。其余全部继承。
+    /// One thing changed: the cell count is written as a literal. Everything else is inherited.
     struct CountIsALiteral : MinimalRulePack {
         static std::size_t input_case_count() { return 5; }
     };
 
-    /// 只改一件事：多声明一个永远产不出的标签。
+    /// One thing changed: one label is declared that no case can ever produce.
     struct DanglingLabel : MinimalRulePack {
         static etl::span<const Name> output_labels() {
             static constexpr Name labels[] = {"quick30", "normal40", "wool30", "delicate30"};
@@ -188,8 +193,8 @@ namespace xpert::docs {
 namespace doc = xpert::docs;
 using Pack = doc::MinimalRulePack;
 
-/// 五个成员类型名都写成 `using ... = int`：编译期特征依然为真。局部类型即可，
-/// 因为它只用来回答一个编译期问题。
+/// All five member type names are written as `using ... = int`, and the compile-time traits still
+/// hold. A local type is enough, because it only has to answer one compile-time question.
 static bool trait_accepts_a_shell() {
     struct Shell {
         using Vocabulary = int;

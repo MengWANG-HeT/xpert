@@ -162,7 +162,7 @@ Failure modes
      - What happens here
    * - Unknown input
      - either dimension at its last value returns the default
-       ``IrrigationOut``: ``skip``, ``Fallback`` (``irrigation.hpp:87``). Cases
+       ``IrrigationOut``: ``skip``, ``Fallback`` (``irrigation.hpp:111``). Cases
        12 to 15 are that answer.
    * - Conflicting input
      - dry soil wants water while rain says it is coming. The ``Rain || Wet ||

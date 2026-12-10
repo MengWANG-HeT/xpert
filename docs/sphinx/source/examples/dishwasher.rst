@@ -173,7 +173,7 @@ Failure modes
    * - Unknown input
      - either dimension at its last value returns the default ``WashOut`` —
        ``glass40``, 40 °C, no heat drying, ``Fallback`` (``evaluate()``,
-       ``dishwasher.hpp:82``). Cases 4, 9 and 14 to 19 are that answer.
+       ``dishwasher.hpp:103``). Cases 4, 9 and 14 to 19 are that answer.
    * - Conflicting input
      - glass caps at 50 °C while heavy soil asks for 70 °C. The ``Plastic ||
        Glass`` branch runs before the soil switch, so case ``1,2`` is ``eco50``

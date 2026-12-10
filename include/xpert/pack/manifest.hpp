@@ -21,36 +21,57 @@
 
 namespace xpert {
 
-/** IEC 60730-1 软件分类。 */
+/**
+ * @brief [en] The IEC 60730-1 software classification.
+ * @brief [zh] IEC 60730-1 软件分类。
+ */
 enum class SafetyClass : std::uint8_t { ClassA, ClassB, NotApplicable };
 
-/** 保真度：Frozen（定稿）/ Skeleton（贯通）。 */
+/**
+ * @brief [en] Fidelity: Frozen once the design is settled, Skeleton while it is a way through the chain.
+ * @brief [zh] 保真度。Frozen 表示定稿，Skeleton 表示贯通。
+ */
 enum class Fidelity : std::uint8_t { Frozen, Skeleton };
 
-/** 模型有效性：Reference（有基准）/ Unverified（未标定）。 */
+/**
+ * @brief [en] How valid the model is: Reference when a baseline exists, Unverified when nothing has been calibrated.
+ * @brief [zh] 模型有效性。Reference 表示有基准，Unverified 表示未标定。
+ */
 enum class ModelValidity : std::uint8_t { Reference, Unverified };
 
-/** 一条阈值声明（角色 + 冻结值 + 可学习）。 */
+/**
+ * @brief [en] One threshold declaration: a role, the frozen value it chooses and whether it may be learned.
+ * @brief [zh] 一条阈值声明。角色 + 冻结值 + 可学习。
+ */
 struct ThresholdDecl {
     Name name{};
     Name role{}; // Safety / Engineering / Preference
     bool learnable = false;
 };
 
-/** 一条能力声明（artifact 必须指向仓库内真实路径）。 */
+/**
+ * @brief [en] One claim: what is asserted, the artifact that shows it, and what would falsify it. The artifact must be a real path in this repository.
+ * @brief [zh] 一条能力声明。断言什么、由哪个产物佐证、以及什么能推翻它；artifact 必须指向仓库内真实路径。
+ */
 struct ClaimDecl {
     Name claim{};
     Name artifact{};
     Name falsifier{};
 };
 
-/** 一条标准引用。 */
+/**
+ * @brief [en] One standard the pack claims to follow.
+ * @brief [zh] 一条标准引用。
+ */
 struct StandardRef {
     Name id{};
     Name title{};
 };
 
-/** 一条溯源引用。 */
+/**
+ * @brief [en] One source the pack's numbers came from.
+ * @brief [zh] 一条溯源引用。
+ */
 struct SourceRef {
     Name id{};
     Name type{}; // vendor_manual / standard_summary / paper / dataset / model_knowledge
@@ -62,7 +83,10 @@ struct SourceRef {
     Name confidence{}; // high / medium / low
 };
 
-/** 域包清单（唯一事实源）。 */
+/**
+ * @brief [en] The manifest of a domain pack, and the single source of truth for what it claims.
+ * @brief [zh] 域包清单，也是它所有声明的唯一事实源。
+ */
 struct PackManifest {
     Name id{};
     Name version{};

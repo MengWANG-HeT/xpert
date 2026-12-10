@@ -173,7 +173,7 @@ Failure modes
      - What happens here
    * - Unknown input
      - either dimension at its last value returns the default ``TriageOut``:
-       ``immediate``, ``Fallback`` (``triage.hpp:84``). Cases 3, 7 and 11 to 15
+       ``immediate``, ``Fallback`` (``triage.hpp:107``). Cases 3, 7 and 11 to 15
        are that answer.
    * - Conflicting input
      - a cosmetic fault that affects everyone. The last rung tests impact

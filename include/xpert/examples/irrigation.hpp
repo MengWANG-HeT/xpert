@@ -27,42 +27,66 @@ inline constexpr StandardRef kStandards[] = {
     {"iec60335-2-98", "IEC 60335-2-98 (humidifiers and irrigation appliances)"},
 };
 inline constexpr ClaimDecl kRuleClaims[] = {
-    {"conservative fallback", "test_package/test/unit/f2_batch2_test.cpp", "任一维度 Unknown 时必须不灌溉"},
-    {"skip when water is not needed", "test_package/test/unit/f2_batch2_test.cpp", "土壤够湿或有雨时必须不灌溉"},
+    {"conservative fallback", "test_package/test/unit/f2_batch2_test.cpp",
+     "any dimension that is Unknown must not irrigate"},
+    {"skip when water is not needed", "test_package/test/unit/f2_batch2_test.cpp",
+     "wet soil or rain must not irrigate"},
 };
 inline constexpr ClaimDecl kBayesClaims[] = {
-    {"uniform prior fallback", "test_package/test/unit/f2_batch2_test.cpp", "均匀先验下 argmax 必须取不灌溉"},
+    {"uniform prior fallback", "test_package/test/unit/f2_batch2_test.cpp",
+     "under a uniform prior the argmax must land on not irrigating"},
 };
 inline constexpr SourceRef kSources[] = {
     {"irr-doe", "standard_summary",
      "Water-efficient technology opportunity: advanced irrigation controls (US DOE FEMP)",
      "https://www.energy.gov/cmei/femp/water-efficient-technology-opportunity-advanced-irrigation-controls",
-     "2026-12-04", "美国政府公开出版物摘要；只存链接与 ≤2 句摘要，不存档正文",
-     "「土壤够湿即暂停/推迟灌溉」是高级控制器的核心能力", "high"},
+     "2026-12-04",
+     "a summary of a US government public document; only the link and at most two sentences are kept, "
+     "no body text archived",
+     "that pausing or postponing watering on wet soil is the core capability of an advanced controller", "high"},
     {"irr-epa", "standard_summary", "Soil moisture-based irrigation controllers (US EPA WaterSense)",
      "https://www.epa.gov/watersense/soil-moisture-based-irrigation-controllers", "2026-12-04",
-     "美国政府公开出版物摘要；只存链接与 ≤2 句摘要，不存档正文", "SMS 控制器在达到湿度阈值时取消计划灌溉", "high"},
+     "a summary of a US government public document; only the link and at most two sentences are kept, "
+     "no body text archived",
+     "that a soil-moisture controller cancels a scheduled run once the threshold is reached", "high"},
     {"irr-assumption", "model_knowledge", "conservative-fallback schema (uncalibrated)", "", "", "",
-     "assumption: Unknown → 不灌溉；10/25 分钟两档为示例时长，非作物模型输出", "low"},
+     "assumption: Unknown means no irrigation; the 10 and 25 minute steps are example durations, not the "
+     "output of a crop model",
+     "low"},
 };
 
-/** 土壤湿度。 */
+/**
+ * @brief [en] The soil moisture.
+ * @brief [zh] 土壤湿度。
+ */
 enum class Soil : std::uint8_t { Dry, Adequate, Wet, Unknown };
 
-/** 天气。 */
+/**
+ * @brief [en] The weather.
+ * @brief [zh] 天气。
+ */
 enum class Weather : std::uint8_t { Clear, Cloudy, Rain, Unknown };
 
-/** 灌溉决定。 */
+/**
+ * @brief [en] The irrigation decision.
+ * @brief [zh] 灌溉决定。
+ */
 enum class Plan : std::uint8_t { Skip, Medium, Long };
 
-/** 规则输出。 */
+/**
+ * @brief [en] The rule's output.
+ * @brief [zh] 规则输出。
+ */
 struct IrrigationOut {
     Plan plan = Plan::Skip;
     std::int16_t minutes = 0;
     Certainty certainty = Certainty::Fallback;
 };
 
-/** 灌溉规则包（示例，未标定）。 */
+/**
+ * @brief [en] The irrigation rule pack, an uncalibrated example.
+ * @brief [zh] 灌溉规则包，示例，未标定。
+ */
 struct IrrigationRulePack {
     struct Vocabulary {};
     struct Derivation {};
@@ -85,11 +109,11 @@ struct IrrigationRulePack {
     static Output evaluate(const Input& in) {
         IrrigationOut o;
         if (in.soil == Soil::Unknown || in.weather == Weather::Unknown) {
-            return o; // 不灌溉 / Fallback
+            return o; // no irrigation, a fallback answer
         }
         o.certainty = Certainty::Deterministic;
         if (in.weather == Weather::Rain || in.soil == Soil::Wet || in.soil == Soil::Adequate) {
-            return o; // 不需要水
+            return o; // no water is needed
         }
         if (in.weather == Weather::Clear) {
             o.plan = Plan::Long;
@@ -133,7 +157,10 @@ struct IrrigationRulePack {
 
     static bool input_is_unknown(const Input& in) { return in.soil == Soil::Unknown || in.weather == Weather::Unknown; }
 
-    /** 保守 = 不灌溉：多浇的水收不回来，漏一次可以补。 */
+    /**
+     * @brief [en] Conservative means no irrigation: water given cannot be taken back, whereas one skipped run can be made up.
+     * @brief [zh] 保守 = 不灌溉：多浇的水收不回来，漏一次可以补。
+     */
     static bool is_conservative(const Output& o) { return o.plan == Plan::Skip; }
 
     static PackManifest manifest() {
@@ -150,7 +177,10 @@ struct IrrigationRulePack {
     }
 };
 
-/** 灌溉贝叶斯包（示例，未标定）：均匀先验，「不灌溉」排第 0。 */
+/**
+ * @brief [en] The irrigation Bayesian pack, an uncalibrated example: a uniform prior with no irrigation at index 0, which is what makes it the conservative answer.
+ * @brief [zh] 灌溉贝叶斯包，示例，未标定；均匀先验，「不灌溉」排第 0，这就是它保守的原因。
+ */
 struct IrrigationBayesPack {
     struct Attributes {};
     struct ConditionSchema {};

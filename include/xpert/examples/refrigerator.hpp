@@ -27,37 +27,58 @@ inline constexpr StandardRef kStandards[] = {
     {"iec60335-2-24", "IEC 60335-2-24 (refrigerating appliances)"},
 };
 inline constexpr ClaimDecl kRuleClaims[] = {
-    {"conservative fallback", "test_package/test/unit/f2_batch1_test.cpp", "任一维度 Unknown 时必须回退最冷档 2 °C"},
-    {"cold chain ceiling", "include/xpert/examples/refrigerator.hpp", "任一档位设定温度不得高于 4 °C"},
+    {"conservative fallback", "test_package/test/unit/f2_batch1_test.cpp",
+     "any dimension that is Unknown must fall back to the coldest step, 2 °C"},
+    {"cold chain ceiling", "include/xpert/examples/refrigerator.hpp", "no step may set a temperature above 4 °C"},
 };
 inline constexpr ClaimDecl kBayesClaims[] = {
-    {"uniform prior fallback", "test_package/test/unit/f2_batch1_test.cpp", "均匀先验下 argmax 必须取最冷档"},
+    {"uniform prior fallback", "test_package/test/unit/f2_batch1_test.cpp",
+     "under a uniform prior the argmax must land on the coldest step"},
 };
 inline constexpr SourceRef kSources[] = {
     {"fridge-foodsafety", "standard_summary", "Cold food storage chart (FoodSafety.gov, USDA/FDA)",
      "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts", "2026-12-04",
-     "美国政府公开出版物摘要；只存链接与 ≤2 句摘要，不存档正文", "冷藏上限 40 °F (4 °C)，冷冻 0 °F (-18 °C)", "high"},
+     "a summary of a US government public document; only the link and at most two sentences are kept, "
+     "no body text archived",
+     "the refrigerator ceiling of 40 °F (4 °C) and the freezer at 0 °F (-18 °C)", "high"},
     {"fridge-assumption", "model_knowledge", "conservative-fallback schema (uncalibrated)", "", "", "",
-     "assumption: Unknown → 2 °C；2/3/4 °C 三档为示例设定值，非整机标定", "low"},
+     "assumption: Unknown means 2 °C; the 2/3/4 °C steps are example setpoints, not a calibration of any "
+     "particular appliance",
+     "low"},
 };
 
-/** 食材类别。 */
+/**
+ * @brief [en] What food is being stored.
+ * @brief [zh] 食材类别。
+ */
 enum class Food : std::uint8_t { RawMeat, ReadyToEat, Produce, Dairy, Unknown };
 
-/** 环境温度。 */
+/**
+ * @brief [en] The ambient temperature.
+ * @brief [zh] 环境温度。
+ */
 enum class Ambient : std::uint8_t { Hot, Normal, Cold, Unknown };
 
-/** 制冷档（设定温度越低越冷）。 */
+/**
+ * @brief [en] A cooling step; the lower the setpoint, the colder the compartment.
+ * @brief [zh] 制冷档。设定温度越低越冷。
+ */
 enum class CoolLevel : std::uint8_t { Coldest, Cold, Normal };
 
-/** 规则输出。 */
+/**
+ * @brief [en] The rule's output.
+ * @brief [zh] 规则输出。
+ */
 struct CoolOut {
     CoolLevel level = CoolLevel::Coldest;
     std::int16_t setpoint_c = 2;
     Certainty certainty = Certainty::Fallback;
 };
 
-/** 冰箱规则包（示例，未标定）。 */
+/**
+ * @brief [en] The refrigerator rule pack, an uncalibrated example.
+ * @brief [zh] 冰箱规则包，示例，未标定。
+ */
 struct RefrigeratorRulePack {
     struct Vocabulary {};
     struct Derivation {};
@@ -76,7 +97,7 @@ struct RefrigeratorRulePack {
 
     static constexpr std::int16_t kColdestC = 2;
     static constexpr std::int16_t kColdC = 3;
-    static constexpr std::int16_t kNormalC = 4; // FDA/USDA 冷藏上限
+    static constexpr std::int16_t kNormalC = 4; // the FDA/USDA refrigerator ceiling
 
     static Output evaluate(const Input& in) {
         CoolOut o;
@@ -89,7 +110,7 @@ struct RefrigeratorRulePack {
             o.level = CoolLevel::Coldest;
             break;
         case Food::Produce:
-            // 蔬果不怕凉但怕冻；环境热时压一档。
+            // produce takes the cold but not the freeze, so a hot room moves it one step colder
             o.level = in.ambient == Ambient::Hot ? CoolLevel::Cold : CoolLevel::Normal;
             break;
         default: // ReadyToEat / Dairy
@@ -132,7 +153,10 @@ struct RefrigeratorRulePack {
 
     static bool input_is_unknown(const Input& in) { return in.food == Food::Unknown || in.ambient == Ambient::Unknown; }
 
-    /** 保守 = 最冷档（冷链安全优先于口感）。 */
+    /**
+     * @brief [en] Conservative means the coldest step: cold-chain safety comes before how the food tastes.
+     * @brief [zh] 保守 = 最冷档：冷链安全优先于口感。
+     */
     static bool is_conservative(const Output& o) { return o.level == CoolLevel::Coldest; }
 
     static PackManifest manifest() {
@@ -149,7 +173,10 @@ struct RefrigeratorRulePack {
     }
 };
 
-/** 冰箱贝叶斯包（示例，未标定）：均匀先验，「最冷」排第 0。 */
+/**
+ * @brief [en] The refrigerator Bayesian pack, an uncalibrated example: a uniform prior with the coldest step at index 0, which is what makes it the conservative answer.
+ * @brief [zh] 冰箱贝叶斯包，示例，未标定；均匀先验，「最冷」排第 0，这就是它保守的原因。
+ */
 struct RefrigeratorBayesPack {
     struct Attributes {};
     struct ConditionSchema {};

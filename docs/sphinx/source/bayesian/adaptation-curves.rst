@@ -5,7 +5,7 @@ A table can state that the rule engine never changes and the model does; it cann
 The difference between the two methods is a shape, and this page draws it: eight rounds of
 the same correction, applied to one fixed input, in three domains. The rule lane is a
 horizontal line because ``evaluate()`` is a pure function of its input — it is re-asked every
-round and returns the same value every time (``dishwasher.hpp:80``, ``dryer.hpp:82``). The
+round and returns the same value every time (``dishwasher.hpp:101``, ``dryer.hpp:106``). The
 Bayesian lane climbs because each round adds one count to the cell the observation locates
 (``update.hpp:216``), and the mass on the value the human keeps asking for rises with it. One
 lane is flat for a different reason, and it is the most important line on the first figure:
@@ -82,8 +82,8 @@ The measurement itself
 ----------------------
 
 The program is a page-sized version of the loop every domain page describes. It builds each
-model with the pack's own ``make_uniform_model()`` (``dishwasher.hpp:173``, ``dryer.hpp:176``,
-``ev_charging.hpp:169``), re-asks the rule pack's ``evaluate()`` once per round, and between
+model with the pack's own ``make_uniform_model()`` (``dishwasher.hpp:200``, ``dryer.hpp:209``,
+``ev_charging.hpp:201``), re-asks the rule pack's ``evaluate()`` once per round, and between
 rounds calls ``apply_feedback`` with the same observation and the same selection.
 
 .. literalinclude:: ../../examples/adaptation.cxx
@@ -145,6 +145,6 @@ once; with an expert prior of weight four on a rival (``prior.hpp:26``) that riv
 the fifth correction. The vertical line marks that round, not a moment of understanding.
 
 Finally, the flat rule lane is a property of a pure function and nothing more. ``evaluate()``
-reads its ``Input`` and returns a value (``dryer.hpp:82``); it has no state and no parameter. A
+reads its ``Input`` and returns a value (``dryer.hpp:106``); it has no state and no parameter. A
 method that cannot be corrected is not thereby safe, and one that can be is not thereby right —
 which is why the safety lane is drawn separately from the rule lane.

@@ -56,7 +56,7 @@ number, and the type decides which operations exist.
        ``update``, ``reset``
    * - *any of them*
      - the role as a manifest string
-     - ``ThresholdDecl``, three free fields (``manifest.hpp:34``)
+     - ``ThresholdDecl``, three free fields (``manifest.hpp:46``)
 
 The two frozen types and the updatable one are different shapes, not different
 permissions on one shape. That is the compile-time half, and it is real. The
@@ -157,7 +157,7 @@ safety ceiling to 9500: the frozen type refuses, the learnable one refuses
 nothing.
 
 The washing machine's are the only threshold roles declared in the tree. They
-come from that pack's own manifest (``rule_pack.hpp:763``): one Safety at
+come from that pack's own manifest (``rule_pack.hpp:774``): one Safety at
 9000 g, an Engineering pair at 3000 and 6000 g, one Preference — and the last
 is the only ``learnable = true`` in the repository.
 
@@ -185,7 +185,7 @@ How it goes wrong
        guarantee. The program prints 40 for both frozen roles
    * - a manifest marks a Safety threshold learnable and every check is green
      - ``ThresholdDecl`` restates the role and the flag as free data
-       (``manifest.hpp:34``), and the conformance pass never reads the list
+       (``manifest.hpp:46``), and the conformance pass never reads the list
        (``conformance.hpp:92``)
      - read ``manifest().thresholds`` yourself. The program's probe declares
        two wrong flags and prints ``failures=0``

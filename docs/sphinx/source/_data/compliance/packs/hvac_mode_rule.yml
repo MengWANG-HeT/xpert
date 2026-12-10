@@ -15,23 +15,23 @@ thresholds:
 claims:
   - claim: conservative fallback
     artifact: test_package/test/unit/f2_batch2_test.cpp
-    falsifier: 任一维度 Unknown 时必须回退送风且不给设定温度
+    falsifier: any dimension that is Unknown must fall back to fan-only with no setpoint
 sources:
   - id: hvac-efficiency-guide
     type: vendor_manual
     title: Air conditioner modes explained (industry retailer guide)
     url: "https://www.ozaironline.com.au/blogs/guides/air-conditioner-modes-explained"
     accessed_on: 2026-12-04
-    license_note: 公开网页；只摘录模式语义与推荐温度区间，不复制正文
-    used_for: 五种模式的语义（cool/heat/fan/dry/auto）与 24–26 °C 制冷区间
+    license_note: a vendor web page; only the meaning of each mode and the recommended temperature bands are excerpted, no body text copied
+    used_for: what cool/heat/fan/dry/auto each mean, and the 24-26 °C cooling band
     confidence: medium
   - id: hvac-energy-settings
     type: vendor_manual
     title: How do I set my air conditioner to use less energy (installer guide)
     url: "https://australianenergyupgrades.com.au/support-centre/hvac/ac-energy-efficiency-settings/"
     accessed_on: 2026-12-04
-    license_note: 公开网页；只摘录温度区间
-    used_for: 制冷 24–26 °C、制热 18–20 °C 的区间依据
+    license_note: a vendor web page; only the temperature bands are excerpted
+    used_for: the basis for cooling at 24-26 °C and heating at 18-20 °C
     confidence: medium
   - id: hvac-assumption
     type: model_knowledge
@@ -39,5 +39,5 @@ sources:
     url: 
     accessed_on: 
     license_note: 
-    used_for: "assumption: Unknown → 送风 + 低风速 + 无设定温度；风速分档与除湿档位为示例常量，非标定"
+    used_for: "assumption: Unknown means fan-only at low speed with no setpoint; the fan speeds and the dry step are example constants, not calibrated"
     confidence: low

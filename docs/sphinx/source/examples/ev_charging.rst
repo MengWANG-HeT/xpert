@@ -170,7 +170,7 @@ Failure modes
      - What happens here
    * - Unknown input
      - either dimension at its last value returns the default ``ChargeOut``:
-       ``trickle``, an 80 % target, ``Fallback`` (``ev_charging.hpp:88``).
+       ``trickle``, an 80 % target, ``Fallback`` (``ev_charging.hpp:114``).
        Cases 12 to 15 are that answer.
    * - Conflicting input
      - a high state of charge says there is nothing to do, a short window says

@@ -15,23 +15,23 @@ thresholds:
 claims:
   - claim: uniform prior fallback
     artifact: test_package/test/unit/f2_batch2_test.cpp
-    falsifier: 均匀先验下 argmax 必须取不灌溉
+    falsifier: under a uniform prior the argmax must land on not irrigating
 sources:
   - id: irr-doe
     type: standard_summary
     title: "Water-efficient technology opportunity: advanced irrigation controls (US DOE FEMP)"
     url: "https://www.energy.gov/cmei/femp/water-efficient-technology-opportunity-advanced-irrigation-controls"
     accessed_on: 2026-12-04
-    license_note: 美国政府公开出版物摘要；只存链接与 ≤2 句摘要，不存档正文
-    used_for: 「土壤够湿即暂停/推迟灌溉」是高级控制器的核心能力
+    license_note: a summary of a US government public document; only the link and at most two sentences are kept, no body text archived
+    used_for: that pausing or postponing watering on wet soil is the core capability of an advanced controller
     confidence: high
   - id: irr-epa
     type: standard_summary
     title: Soil moisture-based irrigation controllers (US EPA WaterSense)
     url: "https://www.epa.gov/watersense/soil-moisture-based-irrigation-controllers"
     accessed_on: 2026-12-04
-    license_note: 美国政府公开出版物摘要；只存链接与 ≤2 句摘要，不存档正文
-    used_for: SMS 控制器在达到湿度阈值时取消计划灌溉
+    license_note: a summary of a US government public document; only the link and at most two sentences are kept, no body text archived
+    used_for: that a soil-moisture controller cancels a scheduled run once the threshold is reached
     confidence: high
   - id: irr-assumption
     type: model_knowledge
@@ -39,5 +39,5 @@ sources:
     url: 
     accessed_on: 
     license_note: 
-    used_for: "assumption: Unknown → 不灌溉；10/25 分钟两档为示例时长，非作物模型输出"
+    used_for: "assumption: Unknown means no irrigation; the 10 and 25 minute steps are example durations, not the output of a crop model"
     confidence: low

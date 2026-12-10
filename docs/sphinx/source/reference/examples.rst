@@ -25,23 +25,23 @@ Entry points
    * - ``DishwasherRulePack::manifest``
      - nothing
      - a ``PackManifest``
-     - cannot fail; it fills a struct from constants and returns it (``dishwasher.hpp:149``)
+     - cannot fail; it fills a struct from constants and returns it (``dishwasher.hpp:173``)
    * - ``DishwasherBayesPack::make_uniform_model``
      - nothing
      - a ``bayes::Model``
-     - cannot fail; it builds from declared dimensions and a fixed prior (``dishwasher.hpp:173``)
+     - cannot fail; it builds from declared dimensions and a fixed prior (``dishwasher.hpp:200``)
    * - ``DryerBayesPack::make_uniform_model``
      - nothing
      - a ``bayes::Model``
-     - cannot fail; same construction as the other eight (``dryer.hpp:176``)
+     - cannot fail; same construction as the other eight (``dryer.hpp:209``)
    * - ``TriageRulePack::manifest``
      - nothing
      - a ``PackManifest``
-     - cannot fail; constants into a struct (``triage.hpp:139``)
+     - cannot fail; constants into a struct (``triage.hpp:165``)
    * - ``WashingRulePack::manifest``
      - nothing
      - a ``PackManifest``
-     - cannot fail; the frozen manifest is a constant set (``rule_pack.hpp:777``)
+     - cannot fail; the frozen manifest is a constant set (``rule_pack.hpp:788``)
    * - ``xpert_washing_evaluate``
      - a request struct and a result struct
      - a status code

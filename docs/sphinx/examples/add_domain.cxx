@@ -102,7 +102,8 @@ struct KettleRulePack {
 
     static xpert::PackManifest manifest() {
         static constexpr xpert::ClaimDecl kClaims[] = {
-            {"conservative fallback", "docs/sphinx/examples/add_domain.cxx", "任一维度 Unknown 时必须回退 normal"},
+            {"conservative fallback", "docs/sphinx/examples/add_domain.cxx",
+                     "any dimension that is Unknown must fall back to normal"},
         };
         static constexpr xpert::SourceRef kSources[] = {
             {"docs-assumption", "model_knowledge", "kettle scale/water stand-in", "", "", "",

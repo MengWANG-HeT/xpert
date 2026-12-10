@@ -174,7 +174,7 @@ Failure modes
    * - Unknown input
      - either dimension at its last value returns the default ``HvacOut``:
        ``fan``, low speed, ``has_setpoint`` false, ``Fallback``
-       (``hvac_mode.hpp:92`` and the struct at ``:62``). Cases 15 to 19 are
+       (``hvac_mode.hpp:115`` and the struct at ``:79``). Cases 15 to 19 are
        that answer.
    * - Conflicting input
      - ``cool`` on a room that is already cold. The cool branch sees

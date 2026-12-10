@@ -176,7 +176,7 @@ Failure modes
    * - Unknown input
      - either dimension at its last value returns the default
        ``MaintenanceOut``: ``immediate``, ``Fallback``
-       (``maintenance.hpp:84``). Cases 3, 7 and 11 to 15 are that answer.
+       (``maintenance.hpp:109``). Cases 3, 7 and 11 to 15 are that answer.
    * - Conflicting input
      - a nominal machine whose failure would stop a line. The
        ``Condition::Nominal`` return happens before criticality is read at all,

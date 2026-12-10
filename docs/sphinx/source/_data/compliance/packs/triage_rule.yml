@@ -15,29 +15,29 @@ thresholds:
 claims:
   - claim: conservative fallback
     artifact: test_package/test/unit/f2_batch3_test.cpp
-    falsifier: 任一维度 Unknown 时必须立即升级
+    falsifier: any dimension that is Unknown must escalate immediately
   - claim: blocked work outranks degraded work
     artifact: test_package/test/unit/f2_batch3_test.cpp
-    falsifier: 同一影响面下，阻塞的优先级必须不低于降级
+    falsifier: at the same impact, blocked work must rank no lower than degraded work
   - claim: fallback is the strongest priority
     artifact: test_package/test/unit/f2_batch3_test.cpp
-    falsifier: 回退优先级必须是词表中最高的档，而不是最轻的档
+    falsifier: the fallback priority must be the strongest step in the vocabulary, not the mildest
 sources:
   - id: tr-ibm-matrix
     type: vendor_manual
     title: Priority matrix application (IBM Maximo IT documentation)
     url: "https://www.ibm.com/docs/en/max-it/cd.0.0_cd?topic=matrix-priority-application"
     accessed_on: 2026-12-04
-    license_note: 厂商公开文档；只摘录「优先级由影响面与紧急度查表得出」一句
-    used_for: 内部优先级是影响面 × 紧急度的查表结果
+    license_note: vendor documentation; only the single sentence saying priority is looked up from impact and urgency is excerpted
+    used_for: the internal priority is a table lookup over impact and urgency
     confidence: high
   - id: tr-itsm-matrix
     type: vendor_manual
     title: Incident priority matrix guide (service desk template)
     url: "https://kcitsmtoolkit.com/guides/priority-matrix"
     accessed_on: 2026-12-04
-    license_note: 商业网页；只摘录 4×4 影响面/紧急度网格的形状，不复制表格内容
-    used_for: 影响面与紧急度是刻意独立的两个维度
+    license_note: a vendor web page; only the shape of the 4x4 impact/urgency grid is excerpted, no table contents copied
+    used_for: impact and urgency are deliberately two independent dimensions
     confidence: medium
   - id: tr-assumption
     type: model_knowledge
@@ -45,5 +45,5 @@ sources:
     url: 
     accessed_on: 
     license_note: 
-    used_for: "assumption: 用「阻塞度」代替「紧急度」以只剩可观测的两态；三档影响面为示例分级，非任何 SLA 标定"
+    used_for: "assumption: blockingness stands in for urgency, so that only the two states anyone can observe are left; the three impact steps are an example grading, not calibrated against any SLA"
     confidence: low

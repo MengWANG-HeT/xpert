@@ -27,42 +27,65 @@ inline constexpr StandardRef kStandards[] = {
     {"isoiec25010:2023", "ISO/IEC 25010:2023 (product quality model, prioritised requirements)"},
 };
 inline constexpr ClaimDecl kRuleClaims[] = {
-    {"conservative fallback", "test_package/test/unit/f2_batch3_test.cpp", "任一维度 Unknown 时必须立即升级"},
+    {"conservative fallback", "test_package/test/unit/f2_batch3_test.cpp",
+     "any dimension that is Unknown must escalate immediately"},
     {"blocked work outranks degraded work", "test_package/test/unit/f2_batch3_test.cpp",
-     "同一影响面下，阻塞的优先级必须不低于降级"},
+     "at the same impact, blocked work must rank no lower than degraded work"},
     {"fallback is the strongest priority", "test_package/test/unit/f2_batch3_test.cpp",
-     "回退优先级必须是词表中最高的档，而不是最轻的档"},
+     "the fallback priority must be the strongest step in the vocabulary, not the mildest"},
 };
 inline constexpr ClaimDecl kBayesClaims[] = {
-    {"uniform prior fallback", "test_package/test/unit/f2_batch3_test.cpp", "均匀先验下 argmax 必须取立即升级"},
+    {"uniform prior fallback", "test_package/test/unit/f2_batch3_test.cpp",
+     "under a uniform prior the argmax must land on escalating immediately"},
 };
 inline constexpr SourceRef kSources[] = {
     {"tr-ibm-matrix", "vendor_manual", "Priority matrix application (IBM Maximo IT documentation)",
      "https://www.ibm.com/docs/en/max-it/cd.0.0_cd?topic=matrix-priority-application", "2026-12-04",
-     "厂商公开文档；只摘录「优先级由影响面与紧急度查表得出」一句", "内部优先级是影响面 × 紧急度的查表结果", "high"},
+     "vendor documentation; only the single sentence saying priority is looked up from impact and "
+     "urgency is excerpted",
+     "the internal priority is a table lookup over impact and urgency", "high"},
     {"tr-itsm-matrix", "vendor_manual", "Incident priority matrix guide (service desk template)",
      "https://kcitsmtoolkit.com/guides/priority-matrix", "2026-12-04",
-     "商业网页；只摘录 4×4 影响面/紧急度网格的形状，不复制表格内容", "影响面与紧急度是刻意独立的两个维度", "medium"},
+     "a vendor web page; only the shape of the 4x4 impact/urgency grid is excerpted, no table contents "
+     "copied",
+     "impact and urgency are deliberately two independent dimensions", "medium"},
     {"tr-assumption", "model_knowledge", "conservative-fallback schema (uncalibrated)", "", "", "",
-     "assumption: 用「阻塞度」代替「紧急度」以只剩可观测的两态；三档影响面为示例分级，非任何 SLA 标定", "low"},
+     "assumption: blockingness stands in for urgency, so that only the two states anyone can observe are "
+     "left; the three impact steps are an example grading, not calibrated against any SLA",
+     "low"},
 };
 
-/** 影响面：这一项影响了多少人。 */
+/**
+ * @brief [en] Impact: how many people this item affects.
+ * @brief [zh] 影响面。这一项影响了多少人。
+ */
 enum class Impact : std::uint8_t { Widespread, Department, Single, Unknown };
 
-/** 阻塞度：受影响的人还能不能干活。 */
+/**
+ * @brief [en] Blockingness: whether the people affected can still work.
+ * @brief [zh] 阻塞度。受影响的人还能不能干活。
+ */
 enum class Blocking : std::uint8_t { Blocked, Degraded, Cosmetic, Unknown };
 
-/** 处理优先级。 */
+/**
+ * @brief [en] The priority to handle it at.
+ * @brief [zh] 处理优先级。
+ */
 enum class Priority : std::uint8_t { Immediate, High, Normal, Deferred };
 
-/** 规则输出。 */
+/**
+ * @brief [en] The rule's output.
+ * @brief [zh] 规则输出。
+ */
 struct TriageOut {
     Priority priority = Priority::Immediate;
     Certainty certainty = Certainty::Fallback;
 };
 
-/** 工作项分诊规则包（示例，未标定）。 */
+/**
+ * @brief [en] The work-item triage rule pack, an uncalibrated example.
+ * @brief [zh] 工作项分诊规则包，示例，未标定。
+ */
 struct TriageRulePack {
     struct Vocabulary {};
     struct Derivation {};
@@ -82,7 +105,7 @@ struct TriageRulePack {
     static Output evaluate(const Input& in) {
         TriageOut o;
         if (in.impact == Impact::Unknown || in.blocking == Blocking::Unknown) {
-            return o; // 立即升级 / Fallback
+            return o; // escalate immediately, a fallback answer
         }
         o.certainty = Certainty::Deterministic;
         if (in.blocking == Blocking::Blocked) {
@@ -133,7 +156,10 @@ struct TriageRulePack {
         return in.impact == Impact::Unknown || in.blocking == Blocking::Unknown;
     }
 
-    /** 保守 = 立即升级给人：多叫醒一个人可以补救，漏判一次全局中断不行。 */
+    /**
+     * @brief [en] Conservative means waking someone now: an unnecessary call can be made up, an outage that was waved through cannot.
+     * @brief [zh] 保守 = 立即叫醒人：多叫醒一次可以补救，漏判一次全局中断不行。
+     */
     static bool is_conservative(const Output& o) { return o.priority == Priority::Immediate; }
 
     static PackManifest manifest() {
@@ -150,7 +176,10 @@ struct TriageRulePack {
     }
 };
 
-/** 工作项分诊贝叶斯包（示例，未标定）：均匀先验，「立即升级」排第 0（保守索引）。 */
+/**
+ * @brief [en] The triage Bayesian pack, an uncalibrated example: a uniform prior with escalating immediately at index 0, which is what makes it the conservative answer.
+ * @brief [zh] 工作项分诊贝叶斯包，示例，未标定；均匀先验，「立即升级」排第 0，这就是它保守的原因。
+ */
 struct TriageBayesPack {
     struct Attributes {};
     struct ConditionSchema {};

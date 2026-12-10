@@ -27,43 +27,68 @@ inline constexpr StandardRef kStandards[] = {
     {"iec60335-2-21", "IEC 60335-2-21 (storage water heaters)"},
 };
 inline constexpr ClaimDecl kRuleClaims[] = {
-    {"conservative fallback", "test_package/test/unit/f2_batch2_test.cpp", "任一维度 Unknown 时必须回退 49 °C"},
-    {"scald ceiling for showers", "test_package/test/unit/f2_batch2_test.cpp", "用途为淋浴时设定温度不得高于 49 °C"},
+    {"conservative fallback", "test_package/test/unit/f2_batch2_test.cpp",
+     "any dimension that is Unknown must fall back to 49 °C"},
+    {"scald ceiling for showers", "test_package/test/unit/f2_batch2_test.cpp", "a shower must not be set above 49 °C"},
 };
 inline constexpr ClaimDecl kBayesClaims[] = {
-    {"uniform prior fallback", "test_package/test/unit/f2_batch2_test.cpp", "均匀先验下 argmax 必须取 49 °C 档"},
+    {"uniform prior fallback", "test_package/test/unit/f2_batch2_test.cpp",
+     "under a uniform prior the argmax must land on the 49 °C step"},
 };
 inline constexpr SourceRef kSources[] = {
     {"wh-cdc-legionella", "standard_summary", "Monitoring building water to control Legionella (US CDC)",
      "https://www.cdc.gov/control-legionella/php/guidance/monitor-water-guidance.html", "2026-12-04",
-     "美国政府公开出版物摘要；只存链接与 ≤2 句摘要，不存档正文", "军团菌生长区间 25–45 °C；储存 ≥60 °C、循环 ≥49 °C",
+     "a summary of a US government public document; only the link and at most two sentences are kept, "
+     "no body text archived",
+     "the 25-45 °C band Legionella grows in, storage at 60 °C or above and circulation at 49 °C or "
+     "above",
      "high"},
     {"wh-cpsc-scald", "standard_summary",
      "What temperature should a water heater be set to (summary of CPSC/CDC guidance)",
      "https://plumbinginformationsite.com/guides/water-heater-temperature/", "2026-12-04",
-     "公开网页摘要；只摘录 49 °C 防烫上限与 60 °C 储存建议的前提", "CPSC 防烫 49 °C（120 °F）；60 °C 需末端恒温混合阀",
+     "a summary of public web pages; only the 49 °C scald ceiling and what the 60 °C storage advice "
+     "assumes are excerpted",
+     "the CPSC scald limit of 49 °C (120 °F), and that 60 °C needs a thermostatic mixing valve at the "
+     "outlet",
      "medium"},
     {"wh-assumption", "model_knowledge", "conservative-fallback schema (uncalibrated)", "", "", "",
-     "assumption: Unknown → 49 °C；55/60 °C 两档为示例设定值，非整机标定", "low"},
+     "assumption: Unknown means 49 °C; the 55 and 60 °C steps are example setpoints, not a "
+     "calibration of any particular appliance",
+     "low"},
 };
 
-/** 用途。 */
+/**
+ * @brief [en] What the hot water is used for.
+ * @brief [zh] 用途。
+ */
 enum class Use : std::uint8_t { Shower, Dishwashing, Unknown };
 
-/** 进水温度。 */
+/**
+ * @brief [en] The inlet temperature.
+ * @brief [zh] 进水温度。
+ */
 enum class Inlet : std::uint8_t { Cold, Normal, Unknown };
 
-/** 加热档（防烫优先：49 °C 在首位）。 */
+/**
+ * @brief [en] A heating step, with scald safety first, which is why 49 °C sits at index 0.
+ * @brief [zh] 加热档。防烫优先，49 °C 在首位。
+ */
 enum class HeatLevel : std::uint8_t { ScaldSafe49, Warm55, Store60 };
 
-/** 规则输出。 */
+/**
+ * @brief [en] The rule's output.
+ * @brief [zh] 规则输出。
+ */
 struct HeatOut {
     HeatLevel level = HeatLevel::ScaldSafe49;
     std::int16_t setpoint_c = 49;
     Certainty certainty = Certainty::Fallback;
 };
 
-/** 热水器规则包（示例，未标定）。 */
+/**
+ * @brief [en] The water heater rule pack, an uncalibrated example.
+ * @brief [zh] 热水器规则包，示例，未标定。
+ */
 struct WaterHeaterRulePack {
     struct Vocabulary {};
     struct Derivation {};
@@ -87,11 +112,11 @@ struct WaterHeaterRulePack {
     static Output evaluate(const Input& in) {
         HeatOut o;
         if (in.use == Use::Unknown || in.inlet == Inlet::Unknown) {
-            return o; // 49 °C / Fallback
+            return o; // 49 °C, a fallback answer
         }
         o.certainty = Certainty::Deterministic;
         if (in.use == Use::Shower) {
-            // 淋浴侧没有末端混合阀，所以封顶在防烫上限。
+            // a shower has no mixing valve at the outlet, so the setpoint stops at the scald ceiling
             return o;
         }
         if (in.inlet == Inlet::Cold) {
@@ -136,7 +161,10 @@ struct WaterHeaterRulePack {
 
     static bool input_is_unknown(const Input& in) { return in.use == Use::Unknown || in.inlet == Inlet::Unknown; }
 
-    /** 保守 = 防烫档 49 °C：既低于烫伤阈值，又高于军团菌最佳生长区间。 */
+    /**
+     * @brief [en] Conservative means the scald-safe 49 °C step, which is below the burn threshold and above the band Legionella grows in best.
+     * @brief [zh] 保守 = 防烫档 49 °C：既低于烫伤阈值，又高于军团菌最佳生长区间。
+     */
     static bool is_conservative(const Output& o) { return o.level == HeatLevel::ScaldSafe49; }
 
     static PackManifest manifest() {
@@ -153,7 +181,10 @@ struct WaterHeaterRulePack {
     }
 };
 
-/** 热水器贝叶斯包（示例，未标定）：均匀先验，「防烫档」排第 0。 */
+/**
+ * @brief [en] The water heater Bayesian pack, an uncalibrated example: a uniform prior with the scald-safe step at index 0, which is what makes it the conservative answer.
+ * @brief [zh] 热水器贝叶斯包，示例，未标定；均匀先验，「防烫档」排第 0，这就是它保守的原因。
+ */
 struct WaterHeaterBayesPack {
     struct Attributes {};
     struct ConditionSchema {};

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 18:12+0800\n"
+"POT-Creation-Date: 2026-12-10 18:44+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/framework/conventions.rst:2 3fb7550c50644127a2bea0574da40b50
+#: ../../source/framework/conventions.rst:2 0fec0f7477a940a8a5912376185e98fb
 msgid "Conventions and error codes"
 msgstr "约定与错误码"
 
-#: ../../source/framework/conventions.rst:4 b21a9e6425f74045b945210adc1217a1
+#: ../../source/framework/conventions.rst:4 14037aafe4a647688d999395b06a58a4
 msgid ""
 "This page answers what this library expects of a name and an error code, "
 "and which of those expectations a check actually holds. It does not "
@@ -33,11 +33,11 @@ msgstr ""
 "本页回答这个库对名称和错误码有什么要求，以及这些要求中哪些真的由某道检查维持。它不回答角色是什么意思——那是 :doc:`../guides"
 "/thresholds-and-safety`。"
 
-#: ../../source/framework/conventions.rst:9 d40486b500a44add97affb81726e5c87
+#: ../../source/framework/conventions.rst:9 5b6420b40f1f4b368832a5d3c7033ac9
 msgid "Align first, then compare"
 msgstr "先对齐，再比较"
 
-#: ../../source/framework/conventions.rst:11 92ce937802d349a99e76554a922e1c2c
+#: ../../source/framework/conventions.rst:11 0bb08169ee97418e826e514aec773eca
 msgid ""
 "Nothing in this library can be compared against an outside implementation"
 " until the two agree on names, on the direction of \"no answer\", and on "
@@ -47,53 +47,54 @@ msgstr ""
 "在名称、「没有答案」的方向和单位上达成一致之前，库里的任何东西都无法与外部实现对比。在此之前做的比较量的是约定，不是行为；单位这一半的问题在 "
 ":doc:`symbols`。"
 
-#: ../../source/framework/conventions.rst:16 9a76400c489746e5aefbbfcba0b52b3e
+#: ../../source/framework/conventions.rst:16 6a77967ef31e440c9a0bc5b7549d5da0
 msgid ""
 "The conventions below are not a preference: they are what the tree "
 "already does. The code is the specification, and where a header and this "
 "page disagree, the header is correct and the page is the defect."
 msgstr "下面的约定不是偏好：它们就是这个代码树已经在做的事。代码才是规格，当头文件与本页冲突时，正确的一方是头文件，本页是缺陷。"
 
-#: ../../source/framework/conventions.rst:21 853e71f52ac44c40bb34f91884e440d5
+#: ../../source/framework/conventions.rst:21 d77f1fbabf7a4a7cb9271209c46ee2e5
 msgid "Names this library fixes"
 msgstr "本库固定的名称"
 
-#: ../../source/framework/conventions.rst:27 b119de6d1a104860b7c687f4d3a60bc6
+#: ../../source/framework/conventions.rst:27 9b1e2811ede54f3789062d8510382fca
 msgid "Item"
 msgstr "条目"
 
-#: ../../source/framework/conventions.rst:28 4914980bad8241478b4f91b9371477b8
+#: ../../source/framework/conventions.rst:28 9120fe664dce42e886ba9ea742d12db4
 msgid "Convention"
 msgstr "约定"
 
 #: ../../source/framework/conventions.rst:29
-#: ../../source/framework/conventions.rst:84 a458a41cf4da48799d18c0b5b5fc68f9
-#: ce19ab8f28a84b9faafc4506239a4e0f
+#: ../../source/framework/conventions.rst:84 2b7aa69b3d3e4d8fbd88f54b4b11d888
+#: 30458e91fc794ddc9a8baed9bc5ddaba
 msgid "Enforced by"
 msgstr "靠什么强制"
 
-#: ../../source/framework/conventions.rst:30 6f98e2c1931e4a8cb69eacdfe900811c
+#: ../../source/framework/conventions.rst:30 436748790e8545c4ada0f14a84401ad7
 msgid "type names"
 msgstr "类型名"
 
-#: ../../source/framework/conventions.rst:31 35897c861dfe4b9f8bb6daaf0c938c14
+#: ../../source/framework/conventions.rst:31 7d3b8dabb1694f6d9e43d7a92b71ec52
 msgid ""
 "UpperCamel, and the name states the role rather than the storage: "
-"``ThresholdDecl``, ``PackManifest``, ``FieldSpec`` (``manifest.hpp:34``, "
-"``manifest.hpp:66``, ``vocabulary.hpp:29``)"
+"``ThresholdDecl``, ``PackManifest``, ``FieldSpec`` (``manifest.hpp:46``, "
+"``manifest.hpp:90``, ``vocabulary.hpp:29``)"
 msgstr ""
-"UpperCamel，且名称说的是角色而不是存储：``ThresholdDecl``、``PackManifest``、``FieldSpec``"
-" （``manifest.hpp:34``、``manifest.hpp:66``、``vocabulary.hpp:29``）"
+" "
+"UpperCamel，且名称说的是角色而不是存储：``ThresholdDecl``、``PackManifest``、``FieldSpec`` "
+"（``manifest.hpp:46``、``manifest.hpp:90``、``vocabulary.hpp:29``）"
 
-#: ../../source/framework/conventions.rst:34 4a35432a64fb42068c261406c528a289
+#: ../../source/framework/conventions.rst:34 d930a63eee7f458483bd47e5fe15f4d8
 msgid "none -- ``.github/misc/.clang-tidy`` enables no identifier check"
 msgstr "无——``.github/misc/.clang-tidy`` 没有启用任何标识符检查"
 
-#: ../../source/framework/conventions.rst:35 3753d2d3e1c74760b5b3db64d0d425b3
+#: ../../source/framework/conventions.rst:35 02fe9cbe0794435d8367e19f567967ce
 msgid "functions and free calls"
 msgstr "函数与自由调用"
 
-#: ../../source/framework/conventions.rst:36 f4cdd5454d9c4e6289438a4cc61ee49a
+#: ../../source/framework/conventions.rst:36 d241f1b940a84ea49bd4ec2e2b58e3ab
 msgid ""
 "lower_snake: ``guard_learnable`` (``thresholds.hpp:34``), "
 "``apply_feedback`` (``update.hpp:132``)"
@@ -104,17 +105,17 @@ msgstr ""
 #: ../../source/framework/conventions.rst:38
 #: ../../source/framework/conventions.rst:42
 #: ../../source/framework/conventions.rst:46
-#: ../../source/framework/conventions.rst:50 5ca4175a26d046e2b695a6dc04ac1dd4
-#: 96a651ca25db4cee9b554954da0c0096 b7e1e5772682414f98d202d4714cba5c
-#: f2ed95c8ef264ab09e3d0463ed01b22a
+#: ../../source/framework/conventions.rst:50 0a758863f24d4cc78186c92467f23dff
+#: 4a22fe7e6d05467485771970a26f4483 78b5ce98cf814a0f9e26d7a4e41aef6f
+#: a9ef3722a0834d559cd9a196b7fdaea6
 msgid "none -- same reason"
 msgstr "无——同样的原因"
 
-#: ../../source/framework/conventions.rst:39 93655ca3e29f4274b2d372abefe24360
+#: ../../source/framework/conventions.rst:39 e2878ec62eae4875becd4e5937028b03
 msgid "constants"
 msgstr "常量"
 
-#: ../../source/framework/conventions.rst:40 a208eb1bbb82454a949790431104334e
+#: ../../source/framework/conventions.rst:40 ef17680ea5704fa3886b803b8e74b7ae
 msgid ""
 "``k`` then UpperCamel: ``kMaxObservationFields`` "
 "(``observation.hpp:30``), ``kDryWeightLimitG``"
@@ -122,21 +123,21 @@ msgstr ""
 "``k`` 后接 UpperCamel：``kMaxObservationFields`` "
 "（``observation.hpp:30``）、``kDryWeightLimitG``"
 
-#: ../../source/framework/conventions.rst:43 8991741a23ee4e3d8c51faec4d21fec5
+#: ../../source/framework/conventions.rst:43 e8b6d142c8ae4e1190f075c9b86febee
 msgid "data members"
 msgstr "数据成员"
 
-#: ../../source/framework/conventions.rst:44 122407f367be4670bcc8298a4821bd78
+#: ../../source/framework/conventions.rst:44 e104fa9caa2d4dbb92606f7c9eca9219
 msgid ""
 "lower_snake; a private member adds a trailing underscore: ``buffer_`` "
 "(``rule.hpp:111``)"
 msgstr "lower_snake；私有成员在末尾加下划线：``buffer_`` （``rule.hpp:111``）"
 
-#: ../../source/framework/conventions.rst:47 ac4c712ddd994ed19a2d37d33cd63bfa
+#: ../../source/framework/conventions.rst:47 5c9f914319a8487a995c038ee0584c7f
 msgid "macros"
 msgstr "宏"
 
-#: ../../source/framework/conventions.rst:48 1c6a5b3a679e4bf5bd5a919ff5947633
+#: ../../source/framework/conventions.rst:48 cf1f705fe45e40fb873dfa0bc0872d31
 msgid ""
 "``XPERT_`` then upper snake: ``XPERT_ABI_VERSION``, ``XPERT_ERR_ROLE`` "
 "(``xpert_types.h:29``)"
@@ -144,11 +145,11 @@ msgstr ""
 "``XPERT_`` 后接大写 snake：``XPERT_ABI_VERSION``、``XPERT_ERR_ROLE`` "
 "（``xpert_types.h:29``）"
 
-#: ../../source/framework/conventions.rst:51 adb40db0b2494530b020f0a9207beba0
+#: ../../source/framework/conventions.rst:51 e539201204644a9ab0fbcfb8182317f9
 msgid "exported C functions"
 msgstr "导出的 C 函数"
 
-#: ../../source/framework/conventions.rst:52 01e07618bacc45688d6de4a41217c06a
+#: ../../source/framework/conventions.rst:52 c60906c3df234fc68c8a5e267cd43fe9
 msgid ""
 "``xpert_`` then the family: ``xpert_rule_decide`` for the rule side, "
 "``xpert_bayes_adapt`` for the Bayesian side (``bridge.cpp:387``, "
@@ -157,15 +158,15 @@ msgstr ""
 "``xpert_`` 后接族名：规则侧是 ``xpert_rule_decide``，贝叶斯侧是 ``xpert_bayes_adapt`` "
 "（``bridge.cpp:387``、``bridge.cpp:315``）"
 
-#: ../../source/framework/conventions.rst:55 f40d1def131c4c93a7c998b7dbffe5df
+#: ../../source/framework/conventions.rst:55 49a59df76c1448f8b1ca9497c54ddebf
 msgid "none -- the prefix is a convention, not a rule"
 msgstr "无——前缀是约定，不是规则"
 
-#: ../../source/framework/conventions.rst:56 7d0996a031c04e8cb75fa3f2e5ecba94
+#: ../../source/framework/conventions.rst:56 97f165e8823d4be3a8f0a3f84f49c765
 msgid "internal helpers"
 msgstr "内部辅助函数"
 
-#: ../../source/framework/conventions.rst:57 3ddd509a02744df1a87231b3c7188a59
+#: ../../source/framework/conventions.rst:57 bf98b0a500cb4feebf51f152eb576ff9
 msgid ""
 "the prefix is dropped inside the anonymous namespace: ``rule_decide`` "
 "beside the exported ``xpert_rule_decide`` (``bridge.cpp:101``)"
@@ -173,37 +174,37 @@ msgstr ""
 "在匿名命名空间内去掉前缀：``rule_decide`` 与导出的 ``xpert_rule_decide`` 并列 "
 "（``bridge.cpp:101``）"
 
-#: ../../source/framework/conventions.rst:59 540838fb153340bc92c6453489f13ebe
+#: ../../source/framework/conventions.rst:59 3f0b7a43420446758858f75995006007
 msgid "none -- and this is the row where dropping it is correct"
 msgstr "无——而这一行恰恰是去掉前缀才对的那一行"
 
-#: ../../source/framework/conventions.rst:60 5fa104d79fe34d8a99d8d187299cc69f
+#: ../../source/framework/conventions.rst:60 0fc005b1f3d1420884f1211b17a711da
 msgid "header guard"
 msgstr "头文件保护"
 
-#: ../../source/framework/conventions.rst:61 ba46ac0c015f47c1b8b2594846789c15
+#: ../../source/framework/conventions.rst:61 f5174a5e984844269465577f6c75f983
 msgid "``#pragma once``, never a named guard macro (``rule.hpp:1``)"
 msgstr "``#pragma once``，从不使用具名保护宏 （``rule.hpp:1``）"
 
-#: ../../source/framework/conventions.rst:62 6609e308d38d4572a4317f2c6c219383
+#: ../../source/framework/conventions.rst:62 8b13fe60552948da9b2a427aab153d44
 msgid "none -- every public header follows it and nothing checks the next one"
 msgstr "无——每个公开头文件都照做，而没有任何东西检查下一个"
 
-#: ../../source/framework/conventions.rst:63 0db890d79b67461887f737ac08a55b91
+#: ../../source/framework/conventions.rst:63 84168d4887a64ecfb02bafb56356fcbd
 msgid "file suffix"
 msgstr "文件后缀"
 
-#: ../../source/framework/conventions.rst:64 c41f9611d37f4a0580cd4e4a49c55562
+#: ../../source/framework/conventions.rst:64 19458eef125d40028ede73728e60f80f
 msgid "``.h`` and ``.c`` for C, ``.hpp`` and ``.cpp`` for C++"
 msgstr "C 用 ``.h`` 与 ``.c``，C++ 用 ``.hpp`` 与 ``.cpp``"
 
-#: ../../source/framework/conventions.rst:65 38e13ab79460458193ded5a815995e0a
+#: ../../source/framework/conventions.rst:65 8408b0232e2e415baf7cb1d1148863f8
 msgid ""
 "the build's file patterns, which is why a file with another suffix is "
 "silently not built"
 msgstr "构建的文件匹配模式，所以后缀不符的文件会被静默地不构建"
 
-#: ../../source/framework/conventions.rst:68 a4baa572a8af4bb2adc708e1c7a94056
+#: ../../source/framework/conventions.rst:68 4bffd1c7989a4ca298767402678ba1d7
 msgid ""
 "The last row has a mechanical consequence rather than a stylistic one: a "
 "header with the wrong suffix is not compiled, not reported, and not in "
@@ -213,96 +214,96 @@ msgstr ""
 "最后一行的后果是机械性的，不是风格性的：后缀写错的头文件不会被编译、不会被报告，也不会进包。``CMakeLists.txt`` "
 "持有这四个模式，而它本身在引用门禁的文件集之外 （``citation_gate.py:71``）。"
 
-#: ../../source/framework/conventions.rst:74 60b2b17ea15e49b8a8b4c388ac492a4d
+#: ../../source/framework/conventions.rst:74 66567f0f4c664a299ce403a1f89cfd00
 msgid "The error-code family"
 msgstr "错误码家族"
 
-#: ../../source/framework/conventions.rst:76 2d81788dcd35439bb17788e20fc477a2
+#: ../../source/framework/conventions.rst:76 d9f44d1521fc4b6f8c31827565a69866
 msgid "One enum, five families, and the family is the decade."
 msgstr "一个枚举，五个家族，家族就是十位段。"
 
-#: ../../source/framework/conventions.rst:82 504af841460642528d837b4b56199bee
+#: ../../source/framework/conventions.rst:82 feed3239b0a74bc48bf27f914c1b06e5
 msgid "Family"
 msgstr "家族"
 
-#: ../../source/framework/conventions.rst:83 b43bb27cf5044dc3b9464594a43395b0
+#: ../../source/framework/conventions.rst:83 88d9cf958c2c46328acfd581f5734991
 msgid "Values and what they mean"
 msgstr "取值及其含义"
 
-#: ../../source/framework/conventions.rst:85 b7ce57a345e34a51b30deae778af4631
+#: ../../source/framework/conventions.rst:85 3a6ab7f3fd0b4eca9aba3871a5c56743
 msgid "general"
 msgstr "通用"
 
-#: ../../source/framework/conventions.rst:86 613975828d5a476fbb833aeb0010a961
+#: ../../source/framework/conventions.rst:86 3c888ad774a148d7b92f8e7c856f85ed
 msgid ""
 "0 OK, 1 null argument, 2 out of range, 3 wrong state "
 "(``xpert_types.h:44``)"
 msgstr "0 OK，1 空参数，2 超范围，3 状态错误 （``xpert_types.h:44``）"
 
-#: ../../source/framework/conventions.rst:88 d4e2e68f4b7b4da98a7354bae4c2d684
+#: ../../source/framework/conventions.rst:88 7ae416965dda4497b988174ccbfbc552
 msgid ""
 "the indexed rule entry checks its pointers and returns 1 before "
 "dispatching (``bridge.cpp:389``)"
 msgstr "按下标取用的规则入口先检查指针，返回 1 之后才分派 （``bridge.cpp:389``）"
 
-#: ../../source/framework/conventions.rst:90 aae3a0dbdae94784b0eafc7c54a45766
+#: ../../source/framework/conventions.rst:90 02c8f06cb6f845d981f516638cbd27b3
 msgid "model"
 msgstr "模型"
 
-#: ../../source/framework/conventions.rst:91 a017d4fa4d2f47a18a569c4fbf9c5051
+#: ../../source/framework/conventions.rst:91 dc3bc5646d51460d8ff20c5b66a6f157
 msgid "10 schema, 11 version, 12 shape (``xpert_types.h:44``)"
 msgstr "10 schema，11 版本，12 shape （``xpert_types.h:44``）"
 
-#: ../../source/framework/conventions.rst:92 267a168322274e339f1e90008ad883cd
+#: ../../source/framework/conventions.rst:92 54db003470a64e3893e3733c05d2bcd1
 msgid "the loader, through its out-parameter (``bridge.cpp:250``)"
 msgstr "加载器，经由它的出参 （``bridge.cpp:250``）"
 
-#: ../../source/framework/conventions.rst:93 e9b0fe139ae84272bed590ee6eed40b0
+#: ../../source/framework/conventions.rst:93 a510cb44b2a24d72890752405a007f29
 msgid "state"
 msgstr "状态"
 
-#: ../../source/framework/conventions.rst:94 8ed78b73629041239983b0b5349f2c9b
+#: ../../source/framework/conventions.rst:94 f404b06e221c40fba93b1f99daf9f13c
 msgid "20 version, 21 corrupt (``xpert_types.h:49``)"
 msgstr "20 版本，21 损坏 （``xpert_types.h:49``）"
 
-#: ../../source/framework/conventions.rst:95 9b77fa7f2e054770960d1edfb361a028
+#: ../../source/framework/conventions.rst:95 4e6acfff486543e783bf3c35ff804ffb
 msgid "inference, when a stored distribution will not form (``infer.hpp:145``)"
 msgstr "推理层，当存储的分布无法成形时 （``infer.hpp:145``）"
 
-#: ../../source/framework/conventions.rst:97 45467365b3f14ee2ba16a1af69ee3756
+#: ../../source/framework/conventions.rst:97 7f9f290aeaea45b4b7d381efdc79c128
 msgid "feedback"
 msgstr "反馈"
 
-#: ../../source/framework/conventions.rst:98 36f7a336ad5946d19afe8e998ec0d850
+#: ../../source/framework/conventions.rst:98 65dbc776b23042059070570bd4639c60
 msgid "30 inconsistent, 31 out of range (``xpert_types.h:53``)"
 msgstr "30 不一致，31 超范围 （``xpert_types.h:53``）"
 
-#: ../../source/framework/conventions.rst:99 6350e9bfc3cc4ad595f72093970092e1
+#: ../../source/framework/conventions.rst:99 89d542478f6d45819cbe6a85267a6e2d
 msgid "the adapt edge, on text it cannot parse (``bridge.cpp:321``)"
 msgstr "adapt 边界，在它无法解析的文本上 （``bridge.cpp:321``）"
 
-#: ../../source/framework/conventions.rst:100 4e68f431d5d14c39ba217b5859b74a51
+#: ../../source/framework/conventions.rst:100 c19d1b09ef76424fabb0f138745961ed
 msgid "role"
 msgstr "角色"
 
-#: ../../source/framework/conventions.rst:101 758f1a9f31f94c3f802e6f89a8ae08ee
+#: ../../source/framework/conventions.rst:101 eeea2966ab2540a7811e3352f2da6344
 msgid "40, a frozen role reached the updatable channel (``xpert_types.h:57``)"
 msgstr "40，一个冻结角色进入了可更新通道 （``xpert_types.h:57``）"
 
-#: ../../source/framework/conventions.rst:103 572d00acf1c04124ba0c13c8b50af429
+#: ../../source/framework/conventions.rst:103 2e9f88dc45b6434daebb962d06ecff13
 msgid ""
 "``guard_learnable`` produces it, and nothing in the library calls it "
 "(``thresholds.hpp:9``)"
 msgstr "``guard_learnable`` 产出它，而库里没有任何代码调用它 （``thresholds.hpp:9``）"
 
-#: ../../source/framework/conventions.rst:106 bbf77850eb1b45ab91f9450b54c8ff57
+#: ../../source/framework/conventions.rst:106 08171ab8b9034ed780cc106346087ff7
 msgid ""
 "Each code has exactly one message, and an unrecognised number gets a "
 "fallback string instead of silence (``version.c:45``). That much is "
 "mechanical."
 msgstr "每个码恰好对应一条消息，无法识别的数字会得到一条回退字符串而不是沉默 （``version.c:45``）。这一点是机械保证的。"
 
-#: ../../source/framework/conventions.rst:109 8dc56348b73745d78c7d92452530f09c
+#: ../../source/framework/conventions.rst:109 1a4bc065f7fb4335b201926fad35762f
 msgid ""
 "The numbering is not. Three of the twelve values are produced by nothing "
 "in the library — the state code, the model-version code and the state-"
@@ -317,7 +318,7 @@ msgstr ""
 "（``error.hpp:13``）。十二个取值中，恰好一个被测试钉住；其余的重编号之后，所有检查依然全绿 "
 "（``xpert_types.h:13``）。这对调用方有两个后果：按枚举量分支，永远不要按数字分支；也不要把某个码不出现当作该情形不会发生的证据。"
 
-#: ../../source/framework/conventions.rst:117 d48b371eab0c41f19aa761e798bb1178
+#: ../../source/framework/conventions.rst:117 cda263d9c4e44883be2c25e17c6fd60d
 msgid ""
 "The width is also not yours to assume. It is chosen by the compiler — "
 "four bytes by default, one under short enums — and a loader writes "
@@ -328,15 +329,15 @@ msgstr ""
 "时一字节——而加载器会通过调用方提供的指针写入它，所以按另一种方式构建的调用方交出的是一个库会越界写入的对象 "
 "（``xpert_types.h:9``）。"
 
-#: ../../source/framework/conventions.rst:123 68544946c03f4b26a0d7b8cf5c9caa43
+#: ../../source/framework/conventions.rst:123 2ae45ab6716549b2acd5e3d84353b14d
 msgid "Comparing against an external reference"
 msgstr "与外部参照实现对比"
 
-#: ../../source/framework/conventions.rst:125 6d1ccdd82eb94de7a69989038f72621e
+#: ../../source/framework/conventions.rst:125 5229cf470f5647dabd2d13f9a7194c07
 msgid "Three alignments turn a comparison into a measurement."
 msgstr "三次对齐，才把一次比较变成一次测量。"
 
-#: ../../source/framework/conventions.rst:127 0544903df2a849aba9721ae522983470
+#: ../../source/framework/conventions.rst:127 ea254f4f052d453383a3681cf98a1256
 msgid ""
 "**The error table.** A vendor's code set is usually flat and theirs; ours"
 " is five decades. Map each external condition to a family first, and "
@@ -346,7 +347,7 @@ msgstr ""
 "**错误表。** "
 "厂商的错误码集通常是平铺的、由他们自己定义的；我们的是五个十位段。先为每个外部情形映射到一个家族，并把没有家族可映射的那些记下来：这个库表达不了的情形是一条发现，不是一个该被抹平的缺口。"
 
-#: ../../source/framework/conventions.rst:132 791e99cd396948a39589e2337a1e94ee
+#: ../../source/framework/conventions.rst:132 e2f4044e22644599bf5ec7fe309a529c
 msgid ""
 "**The direction of \"no answer\".** Our rule path refuses rather than "
 "truncates (``rule.hpp:89``), and our C++ result distinguishes \"no "
@@ -359,17 +360,17 @@ msgstr ""
 "结果用一个单独的标志区分「没有取值」 （``types.hpp:281``），而 C 接口把它编码进取值本身 "
 "（``washing_api.h:54``）。在任一位置上返回默认值的参照实现，会在每一个缺失输入上与我们不一致，而这一分歧关乎编码，不关乎决策。"
 
-#: ../../source/framework/conventions.rst:139 e6a84fc863bb4de89da5ca16f0dc64bf
+#: ../../source/framework/conventions.rst:139 9f521d6f108d460ea98e9c3615d1d1c0
 msgid ""
 "**The units.** Two numbers in different frames compare the frames; "
 ":doc:`symbols` is where each is written down."
 msgstr "**单位。** 处于不同参考系的数字，比较的其实是参考系；每个参考系写在哪里，见 :doc:`symbols`。"
 
-#: ../../source/framework/conventions.rst:143 4fb2db7b04c746809206df312cbd6e9c
+#: ../../source/framework/conventions.rst:143 53ecb59520b74e0c838f3a564a355c92
 msgid "What this page does not claim"
 msgstr "本页不主张什么"
 
-#: ../../source/framework/conventions.rst:145 d61650a5cfe844e3b6883d6aa457e113
+#: ../../source/framework/conventions.rst:145 94c309465c194a14b99ddd2268a7af3f
 msgid ""
 "One claim id covers part of this page: ``bounded-containers-refuse``, for"
 " the refusal rule cited above. No claim in the ledger covers naming, the "
@@ -380,7 +381,7 @@ msgstr ""
 "refuse``，对应上面引用的拒绝规则。命名、十位段布局、错误类型的宽度，以及 ``xpert_`` / ``xpert_bayes_`` "
 "的前缀划分，账本里没有任何 claim 覆盖——那些是直接从头文件里读来的。"
 
-#: ../../source/framework/conventions.rst:150 14bc66123f6f440396863e7e10be6b4e
+#: ../../source/framework/conventions.rst:150 56112f4c179f40a290f64a077365cfa6
 msgid ""
 "This page does not claim to be a coding standard. It records what the "
 "tree already does and names the check that holds each row; where the last"

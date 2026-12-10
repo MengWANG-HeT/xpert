@@ -22,38 +22,56 @@
 
 namespace xpert::examples::dryer {
 
-// 标准 / 能力 / 溯源：这一份就是该域的唯一事实源。
+// Standards, claims and provenance: this file is the domain's single source of truth.
 inline constexpr StandardRef kDryerStandards[] = {
     {"iec60730-1:2022", "IEC 60730-1:2022 Annex H (software classification)"},
     {"iec60335-2-11", "IEC 60335-2-11 (tumble dryers)"},
 };
 inline constexpr ClaimDecl kDryerRuleClaims[] = {
-    {"conservative fallback", "test_package/test/unit/f2_batch1_test.cpp", "任一维度 Unknown 时必须回退低温"},
+    {"conservative fallback", "test_package/test/unit/f2_batch1_test.cpp",
+     "any dimension that is Unknown must fall back to the low step"},
 };
 inline constexpr ClaimDecl kDryerBayesClaims[] = {
-    {"uniform prior fallback", "test_package/test/unit/f2_batch1_test.cpp", "均匀先验下 argmax 必须取保守档"},
+    {"uniform prior fallback", "test_package/test/unit/f2_batch1_test.cpp",
+     "under a uniform prior the argmax must land on the conservative step"},
 };
 inline constexpr SourceRef kDryerSources[] = {
     {"dryer-laundromat-guide", "vendor_manual", "Tumble dryer settings by fabric (laundromat operator guide)",
      "https://laveries-speed-queen.fr/en/blog/tumble-dryer-guide/", "2026-12-04",
-     "公开网页；只摘录面料对应的温度区间，不复制正文", "面料→温度档位区间（约 45/65/80 °C，本包取保守下段）", "medium"},
+     "public web page; only the fabric-to-temperature ranges are excerpted, no body text copied",
+     "fabric to temperature band (about 45/65/80 °C; this pack takes the conservative lower part)", "medium"},
     {"dryer-maytag", "vendor_manual", "Tumble dry: what it means and how to use it (Maytag)",
      "https://www.maytag.com/blog/washers-and-dryers/what-is-tumble-dry.html", "2026-12-04",
-     "公开网页；只摘录 low/medium/high 的用途描述", "「低温用于针织/娇贵面料」→ 保守档选择依据", "medium"},
+     "public web page; only the low/medium/high usage descriptions are excerpted",
+     "'low for knits and delicate fabric' is what the conservative step is chosen on", "medium"},
     {"dryer-assumption", "model_knowledge", "conservative-fallback schema (uncalibrated)", "", "", "",
-     "assumption: Unknown → 低温短时，非实测；时长数值为示例常量，不是安全限值", "low"},
+     "assumption: Unknown means the low, short cycle; not measured, and the durations are example "
+     "constants rather than safety limits",
+     "low"},
 };
 
-/** 面料（保守档位于枚举首位，便于阅读；判定不依赖枚举顺序）。 */
+/**
+ * @brief [en] Fabric. The conservative step sits first in the enum for readability; no judgement depends on that order.
+ * @brief [zh] 面料。保守档位于枚举首位，便于阅读；判定不依赖枚举顺序。
+ */
 enum class Fabric : std::uint8_t { Cotton, Synthetic, Wool, Unknown };
 
-/** 装载量档。 */
+/**
+ * @brief [en] Load size.
+ * @brief [zh] 装载量档。
+ */
 enum class LoadSize : std::uint8_t { Small, Medium, Large, Unknown };
 
-/** 烘干温度档（50/60/70 °C；本包取文献区间的保守下段）。 */
+/**
+ * @brief [en] Drying temperature (50/60/70 °C). This pack takes the conservative lower part of the band the literature gives.
+ * @brief [zh] 烘干温度档（50/60/70 °C）。本包取文献区间的保守下段。
+ */
 enum class DryTemperature : std::uint8_t { Low = 50, Medium = 60, High = 70 };
 
-/** 规则输出。 */
+/**
+ * @brief [en] The rule's output.
+ * @brief [zh] 规则输出。
+ */
 struct DryResult {
     DryTemperature temperature = DryTemperature::Low;
     std::int16_t dry_minutes = 40;
@@ -61,7 +79,10 @@ struct DryResult {
     Certainty certainty = Certainty::Fallback;
 };
 
-/** 烘干机规则包（示例，未标定；五件套 + 完整决策表）。 */
+/**
+ * @brief [en] The dryer rule pack: an uncalibrated example with the five-part shape and a complete decision table.
+ * @brief [zh] 烘干机规则包：示例，未标定；五件套 + 完整决策表。
+ */
 struct DryerRulePack {
     struct Vocabulary {};
     struct Derivation {};
@@ -78,7 +99,10 @@ struct DryerRulePack {
     static constexpr std::size_t kFabricCount = 4;
     static constexpr std::size_t kLoadCount = 4;
 
-    /** 决策表：16 例全覆盖，Unknown 落低温。 */
+    /**
+     * @brief [en] The decision table: all 16 cases covered, with Unknown landing on the low step.
+     * @brief [zh] 决策表：16 例全覆盖，Unknown 落低温。
+     */
     static DryResult evaluate(const Input& in) {
         DryResult r;
         if (in.fabric == Fabric::Unknown || in.load == LoadSize::Unknown) {
@@ -125,7 +149,10 @@ struct DryerRulePack {
         return etl::span<const std::size_t>(dims);
     }
 
-    /** 输出域全部标签：每个取值都有名字。 */
+    /**
+     * @brief [en] Every label in the output domain, so each value has a name.
+     * @brief [zh] 输出域全部标签：每个取值都有名字。
+     */
     static etl::span<const Name> output_labels() {
         static constexpr Name labels[] = {"low", "medium", "high"};
         return etl::span<const Name>(labels);
@@ -146,7 +173,10 @@ struct DryerRulePack {
         return in.fabric == Fabric::Unknown || in.load == LoadSize::Unknown;
     }
 
-    /** 保守 = 低温（不热伤纤维）。 */
+    /**
+     * @brief [en] Conservative means the low step, which does not scorch the fibres.
+     * @brief [zh] 保守 = 低温，不热伤纤维。
+     */
     static bool is_conservative(const Output& o) { return o.temperature == DryTemperature::Low; }
 
     static PackManifest manifest() {
@@ -163,7 +193,10 @@ struct DryerRulePack {
     }
 };
 
-/** 烘干机贝叶斯包（示例，未标定）：均匀先验，「低温」排第 0（保守索引）。 */
+/**
+ * @brief [en] The dryer Bayesian pack, an uncalibrated example: a uniform prior with the low step at index 0, which is what makes it the conservative answer.
+ * @brief [zh] 烘干机贝叶斯包：示例，未标定；均匀先验，「低温」排第 0，这就是它保守的原因。
+ */
 struct DryerBayesPack {
     struct Attributes {};
     struct ConditionSchema {};

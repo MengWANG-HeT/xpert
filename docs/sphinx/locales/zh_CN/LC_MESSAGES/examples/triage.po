@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 15:45+0800\n"
+"POT-Creation-Date: 2026-12-10 18:48+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -18,15 +18,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/examples/triage.rst:2 4b2667cd223c40569569e1ff1a155e35
+#: ../../source/examples/triage.rst:2 a826b39483214f31bbb6c98b934a15cc
 msgid "Work-item triage"
 msgstr "工作项分诊"
 
-#: ../../source/examples/triage.rst:5 61973d32536b4fd685c95b3d65f9e388
+#: ../../source/examples/triage.rst:-1 c1dc8bc1c52741beac314bc09d05f214
 msgid "Status of this example"
 msgstr "这个示例的状态"
 
-#: ../../source/examples/triage.rst:6 01535bfeace3462dba677797bc64b5e4
+#: ../../source/examples/triage.rst:7 b88774494bfd4bdcaec22b4de53db555
 msgid ""
 "**This is not a medical device, and it does not triage patients.** It "
 "triages service-desk and field-service work items. The inputs are how "
@@ -36,32 +36,32 @@ msgstr ""
 ":strong:`这既不是医疗器械，也不对病人分诊。` "
 "它分诊的是服务台与现场服务的工作项。输入是「影响了多少人」与「他们的工作是否被卡住」；词表里根本没有任何临床信息。"
 
-#: ../../source/examples/triage.rst:10 7ee9d1ebf00548ea83848bcaea1d9a51
+#: ../../source/examples/triage.rst:11 6f6ba019731f4f20afc2e7ad64ca6ebf
 msgid ""
 "A service desk receives work items faster than it can serve them, so "
 "every item is given a rung on a ladder before anyone knows whether the "
 "rung was deserved."
 msgstr "服务台的工单来得比它能处理得快，所以每一单都会先被放到梯子上的某一级，而那时没人知道这一级是否公道。"
 
-#: ../../source/examples/triage.rst:14 cc059dd8d16e4888beb47baeff6a568e
+#: ../../source/examples/triage.rst:15 eaddf24c2d6e4659a762e0f9b30511f5
 msgid ""
 "The reader brings how many people are affected and whether their work has"
 " stopped. The decision is one of four priorities, and the reach of a "
 "fault counts for more than the loudness of its reporter."
 msgstr "读者带来受影响的人数，以及他们的工作是否已经停摆。决策是四个优先级之一，而故障的波及面比报告人的嗓门更有分量。"
 
-#: ../../source/examples/triage.rst:18 7069de61fe1245a4b3d85a8c8caab5f6
+#: ../../source/examples/triage.rst:19 137ca5f235fa4233bd7097bf43478708
 msgid ""
 "This page is the washing-machine loop with a different vocabulary and a "
 "different conservative answer: ``immediate``, the one domain here where "
 "the safe answer and the urgent answer are the same thing."
 msgstr "本页就是洗衣机那条闭环，换了一套词表，也换了一个保守答案：``immediate``，这是九个域里唯一一个安全答案与紧急答案相同的地方。"
 
-#: ../../source/examples/triage.rst:23 b12ad623754a4cb096b84ab03ec216b3
+#: ../../source/examples/triage.rst:24 7b40be822d66446fb1d2034001a407a1
 msgid "Dual-engine coexistence"
 msgstr "双引擎共存"
 
-#: ../../source/examples/triage.rst:27 7df5ee86b41e4047b8ea6740ef0708ac
+#: ../../source/examples/triage.rst:28 95e9b829ce1c4aa88a51b4af7bbf686d
 msgid ""
 "This example is **uncalibrated**. It shows how a work-item triage domain "
 "is wired into both engines; it does not establish service levels, "
@@ -70,47 +70,47 @@ msgstr ""
 "本示例属于 :strong:`未标定` "
 "结构。它演示工作项分诊这一域如何同时接入两个引擎；它不为任何组织确立服务等级、响应时间，也不确立与其优先级体系的吻合度。"
 
-#: ../../source/examples/triage.rst:32 39417687023c4a2c91df33c935388a27
+#: ../../source/examples/triage.rst:33 9fc600bf09bc49d4aff2bcaf3861c0fe
 msgid "Input vocabulary"
 msgstr "输入词表"
 
-#: ../../source/examples/triage.rst:38 4547e117d8b34bd3b6bdf213b558bbcb
+#: ../../source/examples/triage.rst:39 b769503451aa4431a596695e6ffcd6cf
 msgid "Dimension"
 msgstr "维度"
 
-#: ../../source/examples/triage.rst:39 0018954883f84b19af4794b63f5917d2
+#: ../../source/examples/triage.rst:40 97b24a671aa940efb3e22845c8cb55a7
 msgid "Values"
 msgstr "取值"
 
-#: ../../source/examples/triage.rst:40 3d9e087b1a6e47769d4ad830392ee380
+#: ../../source/examples/triage.rst:41 7ca1b9636ab145318ca5b8a68b453403
 msgid "Unknown means"
 msgstr "Unknown 的含义"
 
-#: ../../source/examples/triage.rst:41 8d27bb0f3d5448e696f0a08e3c754953
+#: ../../source/examples/triage.rst:42 187f12aefae64b649bc118cc891cd565
 msgid "Impact"
 msgstr "影响面"
 
-#: ../../source/examples/triage.rst:42 741922da6abc48f19dc28b1f878cbd51
+#: ../../source/examples/triage.rst:43 73ee0506b2ca44ad8cdec9bc18ab0db5
 msgid "widespread, department, single"
 msgstr "大范围、单部门、单人"
 
-#: ../../source/examples/triage.rst:43 140c2e08741e4dd6be9e3d664ba3e9e2
+#: ../../source/examples/triage.rst:44 cfb513a363224593826d9de3cd378da0
 msgid "the reach of the fault was not established"
 msgstr "没有确定故障波及的范围"
 
-#: ../../source/examples/triage.rst:44 9a18239b206e48b88d3ac934d4bd2fdd
+#: ../../source/examples/triage.rst:45 684a9f6fb4dc4e4a9219e07823062091
 msgid "Blocking"
 msgstr "阻塞度"
 
-#: ../../source/examples/triage.rst:45 923b77bb32ed4462b121ef3743a7070c
+#: ../../source/examples/triage.rst:46 751cfb98b455450ba8adef4a5652af7b
 msgid "blocked, degraded, cosmetic"
 msgstr "完全阻塞、降级、仅影响观感"
 
-#: ../../source/examples/triage.rst:46 484d7780f87d4d56bb1b9f763e7b7fbe
+#: ../../source/examples/triage.rst:47 badc51ad4adf404e93c074d5122b8468
 msgid "the reporter could not say whether work had stopped"
 msgstr "报障人无法说明工作是否已经停下"
 
-#: ../../source/examples/triage.rst:48 e4dec732e522455d9a805e6b3e8a4946
+#: ../../source/examples/triage.rst:49 686bba7bd1bd465cabf9ee4acb513c53
 msgid ""
 "Both dimensions are ordinary service-desk facts. There is no severity-of-"
 "illness field, no symptom field and no patient field: the non-medical "
@@ -121,7 +121,7 @@ msgstr ""
 "两个维度都是普通服务台事实。这里没有病情严重度字段、没有症状字段、没有病人字段：本页开头那句非医疗声明对词表本身成立，而不只是一句免责。贝叶斯包声明一个有类别目标"
 " ``priority``，覆盖规则引擎可能返回的四种优先级。"
 
-#: ../../source/examples/triage.rst:53 b00ca3281f2d4b87824206f7d2c05763
+#: ../../source/examples/triage.rst:54 2cfa7b432b924bee906b7b11d94d7321
 msgid ""
 "Two dimensions, four impacts by four blocking degrees. The header a "
 "reader would open is ``include/xpert/examples/triage.hpp``; the "
@@ -131,21 +131,21 @@ msgstr ""
 "两个维度：4 种影响面 × 4 档阻塞度。读者会打开的头文件是 ``include/xpert/examples/triage.hpp``，下表的"
 " ``Values`` 列逐字取自 ``Impact`` 与 ``Blocking`` 的枚举值，同一份列表也正是图的坐标轴刻度。"
 
-#: ../../source/examples/triage.rst:59 954690d0a7b140bd8d56578fab7c162d
+#: ../../source/examples/triage.rst:60 a587dc872a1145e7a43a274e997f9780
 msgid "Derived facts and conditions"
 msgstr "派生事实与条件"
 
-#: ../../source/examples/triage.rst:61 39f4e4506c4e4be787c7caac9e87c691
+#: ../../source/examples/triage.rst:62 2c10b1a528dd406aaceaf0c06682921b
 msgid ""
 "No derived facts. The priority is a function of impact and blocking, so "
 "it is the only thing the decision produces."
 msgstr "没有派生事实。优先级是影响面与阻塞度的函数，所以决策真正产出的只有优先级。"
 
-#: ../../source/examples/triage.rst:65 f32ec935415f4b16bca38a2599f4bdbf
+#: ../../source/examples/triage.rst:66 15faeb7ffcb34c1580b355a9c6af721b
 msgid "Decision cascade (rule engine)"
 msgstr "决策级联（规则引擎）"
 
-#: ../../source/examples/triage.rst:67 df9acc5089404eda86bc6ac0fcee93c2
+#: ../../source/examples/triage.rst:68 2f739ad842164ee2a719478a3e52c0c4
 msgid ""
 "Four impact values by four blocking values is 16 cases, and the "
 "conformance suite asserts the declared product equals the declared case "
@@ -157,7 +157,7 @@ msgstr ""
 "四种影响面 × 四种阻塞度是 16 "
 "个用例，一致性套件会断言声明的乘积等于声明的用例数。大范围影响下的完全阻塞是立即处理；其他范围的完全阻塞是高。降级在大范围时是高，否则是常规。仅影响观感的问题在大范围时仍算常规（很多人注意到同一处观感问题，本身就是一个信号），否则延后。"
 
-#: ../../source/examples/triage.rst:73 b5df96ff7ac64f3ea549234371d7e303
+#: ../../source/examples/triage.rst:74 8e3858f29490429fbc28ac6455165012
 msgid ""
 "Either unknown value returns ``immediate``. This is the one domain in "
 "this library where the conservative answer is also the most urgent one: "
@@ -170,7 +170,7 @@ msgstr ""
 "任一维为 Unknown 都返回立即处理档 ``immediate`` "
 "。这是本库中唯一「保守答案同时也是最紧急答案」的域：为一张本可以等的工单叫醒一个人，代价是几分钟；而把一次全局中断排在观感问题后面，代价是那次中断本身。若照抄「保守即温和」这个印象，本域会正好做反，所以回退值是写明的，而不是继承来的。"
 
-#: ../../source/examples/triage.rst:80 483fe35342314248a772d0f18899b2bf
+#: ../../source/examples/triage.rst:81 90f9b488bf4849e3895a99a4819a67df
 msgid ""
 "Sixteen cases. The program walks ``input_case()`` from 0 to 15, counts "
 "the priorities and names cases 0 and 15; the enumeration writes "
@@ -182,15 +182,15 @@ msgstr ""
 "维变化最快，所以第 ``i`` 例在第 ``i % 4`` 列、第 ``i / 4`` 行——这也是 ``xpert_rule_decide`` "
 "采用的约定，正是 CSV 可以只写 ``d0`` 与 ``d1`` 而不写用例号的原因。"
 
-#: ../../source/examples/triage.rst:85 ef250c891ecb446da2b7e69541692b71
+#: ../../source/examples/triage.rst:86 3a72d4924bd947f59d248e275e2223ca
 msgid "examples/triage.cxx — the decision table"
 msgstr "examples/triage.cxx —— 决策表"
 
-#: ../../source/examples/triage.rst:98 906da01b8565420887cf94e322fdd3fc
+#: ../../source/examples/triage.rst:99 301cbbe4f43c4ab098d9749296dac760
 msgid "the sixteen triage cases, coloured by the priority the rule engine returns"
 msgstr "16 个工单分级用例，按规则引擎返回的优先级着色"
 
-#: ../../source/examples/triage.rst:98 ea7fd31bce634e88859c6d0547a53e2a
+#: ../../source/examples/triage.rst:99 9b8818fffc8f4570a5fb58be374a7507
 msgid ""
 "Every cell is one call to ``evaluate()``. Eight of the sixteen return "
 "``immediate``: the whole ``unknown`` impact column, the whole ``unknown``"
@@ -203,15 +203,15 @@ msgstr ""
 "影响面、整行 ``unknown`` "
 "阻塞度，以及阻塞工单影响所有人的那一格。**它不显示响应时间、服务级目标或置信度；这架梯子只是示例，而一级值多少代价不在这张图里。**"
 
-#: ../../source/examples/triage.rst:105 4c133fe4dfbd48ea868af612ea25e52c
+#: ../../source/examples/triage.rst:106 6579b8ee9ca5471eb9ea73d45f42110d
 msgid "examples/triage.csv — the sixteen rows behind the figure"
 msgstr "examples/triage.csv —— 图背后的 16 行"
 
-#: ../../source/examples/triage.rst:110 be1bc485b1944a65a20f1a8b5c3076e1
+#: ../../source/examples/triage.rst:111 43e532f805af4c86ba016fd7f6e79d7b
 msgid "Inference topology (Bayesian engine)"
 msgstr "推理拓扑（贝叶斯引擎）"
 
-#: ../../source/examples/triage.rst:112 607ac11104314598961cda9873efb8eb
+#: ../../source/examples/triage.rst:113 0daabbaaf4a14f768a24ac5b290a3bc9
 msgid ""
 "``TriageBayesPack`` declares two conditioning dimensions — impact and "
 "blocking degree — and one categorical target, so the model holds sixteen "
@@ -227,25 +227,25 @@ msgstr ""
 "``immediate`` 列在首位，并在同一顺序旁声明 ``support.conservative_index: "
 "0``，于是回退取的是保守值，而不是碰巧先写下的那个值。"
 
-#: ../../source/examples/triage.rst:120 c399fa39dd5043dcbe9707eee98ae65e
+#: ../../source/examples/triage.rst:121 5eef87f8c2574f8ea407da7a4525be48
 msgid "The bars below are that distribution, not an illustration of one:"
 msgstr "下面的柱状图就是那个分布，不是对某个分布的示意图："
 
-#: ../../source/examples/triage.rst:124 e3b5cc89d7f540b59254173a3fb46f0d
+#: ../../source/examples/triage.rst:125 94a3693b08ad48dc807ac1e38bc75ced
 msgid ""
 "``make_uniform_model()`` returns that model in memory, and the transcript"
 " below runs against the pack itself."
 msgstr "``make_uniform_model()`` 在内存里返回那个模型，下面的记录直接跑在包上。"
 
-#: ../../source/examples/triage.rst:127 d0802f528e4b44048acdfd540a351241
+#: ../../source/examples/triage.rst:128 9c88aefc02f845c9aaa7a5464512e87e
 msgid "examples/triage.cxx — the inference loop"
 msgstr "examples/triage.cxx —— 推理闭环"
 
-#: ../../source/examples/triage.rst:136 fd4f5ae7ee6b4eee84c6e28c32264a69
+#: ../../source/examples/triage.rst:137 47e40f15096f4f91b0540c3e805f5ab8
 msgid "Output vocabulary"
 msgstr "输出词表"
 
-#: ../../source/examples/triage.rst:138 e8ae479bc6824a7a8a7e8d878e708fa8
+#: ../../source/examples/triage.rst:139 5f837f59b7544bd8a5552e566729cd89
 msgid ""
 "The rule engine returns a priority and a certainty. The Bayesian engine "
 "returns the priority as JSON, with ``values`` for the argmax and "
@@ -258,79 +258,79 @@ msgstr ""
 "argmax）、``options`` （还有哪些可选）与 ``dists`` （上面的图所画的完整分布）。不返回逐字段 "
 "``origin``；未知输入由 ``Fallback`` 置信度表达，而图的颜色是标签，不是置信水平。"
 
-#: ../../source/examples/triage.rst:145 8d10708337864a449b756193612e5757
+#: ../../source/examples/triage.rst:146 0b73c9f2f2804318951a82a89ec0ea78
 msgid "Thresholds and constraint roles"
 msgstr "阈值与约束角色"
 
-#: ../../source/examples/triage.rst:151 e6089235cc0e4b0b98282c4c645f892f
+#: ../../source/examples/triage.rst:152 0ea93fec35e441b0a995596c5a011661
 msgid "blocked work on a widespread impact"
 msgstr "大范围影响下的完全阻塞"
 
-#: ../../source/examples/triage.rst:152 ../../source/examples/triage.rst:156
-#: 387aa55f3bf645e0b851d9f28ed00640 8e99c5aee2b5473f8fb0deaee6f65859
+#: ../../source/examples/triage.rst:153 ../../source/examples/triage.rst:157
+#: 4f047ab2adaa4f6e80a14b8021dfc14e c5946f514cad4ab3aab254a542a83db2
 msgid "Safety"
 msgstr "安全"
 
-#: ../../source/examples/triage.rst:153 91290204065d41ebb2ffd403fb92f7bd
+#: ../../source/examples/triage.rst:154 8478da115bd441a8ab96eced8180b2c8
 msgid ""
 "never learnable: no preference may let a global outage be queued as "
 "routine"
 msgstr "永不可学习：不允许偏好把一次全局中断当成例行排队"
 
-#: ../../source/examples/triage.rst:155 08eba00bb4924b189e6857864065b989
+#: ../../source/examples/triage.rst:156 d04cbe191ace44ac99eed61061d7c89d
 msgid "unknown input returns immediate"
 msgstr "未知输入回退立即处理"
 
-#: ../../source/examples/triage.rst:157 7652c5a46bdc41d4ab0d91f0215283bf
+#: ../../source/examples/triage.rst:158 4814f01210ed4b0ea261988590b3311b
 msgid ""
 "never learnable: a preference cannot turn a missing field into \"it can "
 "wait\""
 msgstr "永不可学习：偏好不能把缺失的字段变成「可以等」"
 
-#: ../../source/examples/triage.rst:159 feda75d19de54417a30074dd6bd4f39d
+#: ../../source/examples/triage.rst:160 fbd1d8db33d24fb6baa24467caa3ca49
 msgid "high / normal / deferred boundaries"
 msgstr "高／常规／延后的分界"
 
-#: ../../source/examples/triage.rst:160 331d6cf3e03c471a99038c726ff0b572
+#: ../../source/examples/triage.rst:161 685def8b7fba430abcea1095047fe98e
 msgid "Engineering"
 msgstr "工程"
 
-#: ../../source/examples/triage.rst:161 c1683b4c79cb4b428eabfce25e56e592
+#: ../../source/examples/triage.rst:162 58304a6475224c4c944bccf1b2361b9c
 msgid ""
 "the ladder is an example; it is not calibrated to any service-level "
 "objective"
 msgstr "这条阶梯是示例，没有对任何服务等级目标做标定"
 
-#: ../../source/examples/triage.rst:165 0001493e6d404e5e96f21c8b7fb250f2
+#: ../../source/examples/triage.rst:166 47a71041fbdd46dcbbe431f4af7ae254
 msgid "Failure modes"
 msgstr "失效模式"
 
-#: ../../source/examples/triage.rst:171 3103b334e5d14c399a26e7346a593bb1
+#: ../../source/examples/triage.rst:172 fe8c550b5cdd4b9899014f1bf07a5501
 msgid "Mode"
 msgstr "情形"
 
-#: ../../source/examples/triage.rst:172 6498c51823b24476aaf95b9e40b49368
+#: ../../source/examples/triage.rst:173 63d7f5ff09e64be29cc580e643500e8e
 msgid "What happens here"
 msgstr "本域的结果"
 
-#: ../../source/examples/triage.rst:173 ed0cc46333564410b864830379ff3bce
+#: ../../source/examples/triage.rst:174 76031f824a2c4df7a829e8a2ebf2f884
 msgid "Unknown input"
 msgstr "未知输入"
 
-#: ../../source/examples/triage.rst:174 70c6bdddd91040059c90640608cfed06
+#: ../../source/examples/triage.rst:175 36458c84f6244654858796fc93be76a5
 msgid ""
 "either dimension at its last value returns the default ``TriageOut``: "
-"``immediate``, ``Fallback`` (``triage.hpp:84``). Cases 3, 7 and 11 to 15 "
-"are that answer."
+"``immediate``, ``Fallback`` (``triage.hpp:107``). Cases 3, 7 and 11 to 15"
+" are that answer."
 msgstr ""
 "任一维取到最后一个值即返回默认的 ``TriageOut``：``immediate``、``Fallback`` "
-"（``triage.hpp:84``）。第 3、7 与 11 至 15 例都是这个答案。"
+"（``triage.hpp:107``）。第 3、7 与 11 至 15 例都是这个答案。"
 
-#: ../../source/examples/triage.rst:177 d8b74915438c4e018de92886c7bfbab1
+#: ../../source/examples/triage.rst:178 39a79a7f4c6b4af0ba95060348cb30ef
 msgid "Conflicting input"
 msgstr "冲突输入"
 
-#: ../../source/examples/triage.rst:178 7a38b7491f304f6c89a73f549c73feda
+#: ../../source/examples/triage.rst:179 7eced6efadb44b4db240b1d373f5601b
 msgid ""
 "a cosmetic fault that affects everyone. The last rung tests impact rather"
 " than blocking, so case ``0,2`` is ``normal``: many people noticing the "
@@ -340,11 +340,11 @@ msgstr ""
 "一个影响所有人的外观类故障。最后一级判的是影响面而不是阻塞度，所以 ``0,2`` 例是 "
 "``normal``：很多人同时注意到同一个外观问题，压过一个人注意到工作停摆，这个顺序是有意的。"
 
-#: ../../source/examples/triage.rst:182 b482529feb4f400abd860af8077114db
+#: ../../source/examples/triage.rst:183 7e8d7f50d11041aabc01eaa1d78e87e5
 msgid "Out-of-range input"
 msgstr "越界输入"
 
-#: ../../source/examples/triage.rst:183 cf40c511d5cd47b5a4e5df29df0f1b08
+#: ../../source/examples/triage.rst:184 fb57b2c88faa45fe96f8bf76009c8acb
 msgid ""
 "``input_case(16)`` wraps to case 0 and answers ``immediate``; "
 "``xpert_rule_decide`` refuses the index with ``XPERT_ERR_RANGE``."
@@ -352,11 +352,11 @@ msgstr ""
 "``input_case(16)`` 绕回第 0 例，答 ``immediate``；``xpert_rule_decide`` 以 "
 "``XPERT_ERR_RANGE`` 拒绝该下标。"
 
-#: ../../source/examples/triage.rst:187 2cddfab1a6b447c0a9e0689f7ecea243
+#: ../../source/examples/triage.rst:188 b86b97909a9b4223b39244f4aa2e433d
 msgid "Learning demonstration"
 msgstr "学习演示"
 
-#: ../../source/examples/triage.rst:189 fecdd4035e4447cabdfb2749f84cb2cc
+#: ../../source/examples/triage.rst:190 a8d8a941e41e47cb9ad3a1234ddf74f6
 msgid ""
 "The rule pack does not learn. The Bayesian pack is a two-dimensional "
 "conditional model (impact x blocking degree) with a uniform prior, so "
@@ -370,7 +370,7 @@ msgstr ""
 "cell "
 "回退保持冻结。要紧的是被冻结的那部分：一个从自身延后记录里学习的队列只会把积压数字化，而不是清掉它，所以读不出来的工作项会继续拿到紧急答案。"
 
-#: ../../source/examples/triage.rst:197 b20290c06bd64c4f9c465cf0386370c8
+#: ../../source/examples/triage.rst:198 898bab3231da4376a9727f53fb85295f
 msgid ""
 "``immediate``, ``high``, ``normal`` and ``deferred`` start at ``0.2500``."
 " A feedback selecting ``immediate`` for blocked work that affects "
@@ -382,15 +382,15 @@ msgstr ""
 "起步。一条为影响面上的阻塞工单选择 ``immediate`` 的反馈把那一格抬到 ``0.4000``，其余三个留在 "
 "``0.2000``。没有观测时四者又回到 ``0.2500``，argmax 是 ``immediate``。"
 
-#: ../../source/examples/triage.rst:202 0c2e68a70fb84997981b6af089e30cbb
+#: ../../source/examples/triage.rst:203 947ea376791a45a89c3bcb55149e39bb
 msgid "examples/triage.expected — this page's numbers"
 msgstr "examples/triage.expected —— 本页的数字"
 
-#: ../../source/examples/triage.rst:207 df15ca3f534446e1b36ad7989d099290
+#: ../../source/examples/triage.rst:208 0dae2705d0644e019afc247953c43c71
 msgid "Behaviour comparison"
 msgstr "行为对比"
 
-#: ../../source/examples/triage.rst:209 96e3990d0c4f4b6783e4d7e9f032a7ac
+#: ../../source/examples/triage.rst:210 6535a054f3c94f9596cf21df69a427b1
 msgid ""
 "Both engines were asked the same question: ``widespread`` and "
 "``blocked``. The rule engine reads that cell of the decision table and "
@@ -400,58 +400,58 @@ msgstr ""
 "两个引擎被问了同一个问题：``widespread`` 与 ``blocked``。规则引擎读决策表的这一格，返回 "
 "``immediate``——``triage.csv`` 的第 0 例。同样的两个取值作为观测交给贝叶斯引擎："
 
-#: ../../source/examples/triage.rst:218 df2515b7d05e48469419fabfd7b886ef
+#: ../../source/examples/triage.rst:219 ee839131d2894931918d0063efbd9309
 msgid "Call"
 msgstr "调用"
 
-#: ../../source/examples/triage.rst:219 f5069d7aa1bb4e7bb52f7b4def37ef39
+#: ../../source/examples/triage.rst:220 773bfb404b1c4562965ff781cbde70d1
 msgid "Answer"
 msgstr "答案"
 
-#: ../../source/examples/triage.rst:220 b3053fbf10bf455a8413fb5a83eb3cc5
+#: ../../source/examples/triage.rst:221 98640deba5f24d5582325d7231e3f258
 msgid "What produced it"
 msgstr "由什么产生"
 
-#: ../../source/examples/triage.rst:221 fc84e4a7007e4f679ac338e09ad66c4a
+#: ../../source/examples/triage.rst:222 68eae3c248994cc99f347625c6ab7540
 msgid "Rule engine, ``widespread``/``blocked``"
 msgstr "规则引擎，``widespread``/``blocked``"
 
-#: ../../source/examples/triage.rst:222 ../../source/examples/triage.rst:225
-#: ../../source/examples/triage.rst:228 ../../source/examples/triage.rst:231
-#: 458abcb952084d5a88ac5a60ce356e56 7441cc156777425593661ee97038c604
-#: a75d369634144e6cb879bd25625f0151 d7252dd5939a4e388167113326436b31
+#: ../../source/examples/triage.rst:223 ../../source/examples/triage.rst:226
+#: ../../source/examples/triage.rst:229 ../../source/examples/triage.rst:232
+#: 0d9da741a9dd4b209cf5e220f59038b2 3e91ede924c84f5296c7975d462d1e68
+#: 55472e36d09f4bcfac77beeafbbfbd2c c304ef2c1b27462b985980295eae2673
 msgid "``immediate``"
 msgstr ""
 
-#: ../../source/examples/triage.rst:223 69df999e91c74d958152a9b14b232e43
+#: ../../source/examples/triage.rst:224 9d8b6d8203274bf58352bc78a98d69b9
 msgid "blocked work affecting everyone is the top rung"
 msgstr "影响所有人的阻塞工单在最上一级"
 
-#: ../../source/examples/triage.rst:224 b67d91db3674408d833d72bf9dec1bcc
+#: ../../source/examples/triage.rst:225 56fcb6e84ea84d7e8dcb512d3d9a2374
 msgid "Bayesian, prior"
 msgstr "贝叶斯，先验"
 
-#: ../../source/examples/triage.rst:226 2c2b3d6f6e054eddadc34ee413f6f506
+#: ../../source/examples/triage.rst:227 cdf9500e03f3458daee3f9bae2273d16
 msgid "uniform, so the argmax is index 0 and says nothing yet about this input"
 msgstr "均匀，所以 argmax 为下标 0，对这个输入还什么都没说"
 
-#: ../../source/examples/triage.rst:227 e67461f27d6e4627b291118b61e5efb6
+#: ../../source/examples/triage.rst:228 b429cae0ec22466595e72bcc023d67c6
 msgid "Bayesian, after one feedback"
 msgstr "贝叶斯，一次反馈后"
 
-#: ../../source/examples/triage.rst:229 81d43106d2c241fa8521a0a8b5451371
+#: ../../source/examples/triage.rst:230 5ced62c6ed9d46e183e410e6b00286e0
 msgid "the feedback named ``immediate``, which is the rule engine's own answer"
 msgstr "反馈点名的是 ``immediate``，正是规则引擎自己的答案"
 
-#: ../../source/examples/triage.rst:230 8556563bea714021907e0c2ed2846b53
+#: ../../source/examples/triage.rst:231 a1c91bb566f64c548fe3b934300af731
 msgid "Bayesian, no observation"
 msgstr "贝叶斯，无观测"
 
-#: ../../source/examples/triage.rst:232 a1712e9f9af14f349ca9d3a2694c5685
+#: ../../source/examples/triage.rst:233 7837407260da40488647e86eefb6bd87
 msgid "the frozen fallback, unchanged by that feedback"
 msgstr "冻结的回退值，不受那条反馈影响"
 
-#: ../../source/examples/triage.rst:234 ac1a13e0f3ae4bd5ad2d0ba9a896a461
+#: ../../source/examples/triage.rst:235 41b50d453b0a40e791d33380de0f01dc
 msgid ""
 "``blocked`` on ``widespread`` is the single cell the ladder puts at the "
 "top, and all four lines say ``immediate``. That agreement is cheap here: "
@@ -464,11 +464,11 @@ msgstr ""
 "``immediate``。这种一致在这里很廉价：``immediate`` 既是下标 0，又是回退值，均匀先验几乎报不出别的。反馈把 "
 "``0.2500`` 磨尖到 ``0.4000``，而答案不动，这说明的只是接线通了，不是验证通过。"
 
-#: ../../source/examples/triage.rst:241 0e5a003d63b54155a2adf7c2dd0cf375
+#: ../../source/examples/triage.rst:242 2c24214e736c43f09c92772f7579b772
 msgid "Provenance and assumptions"
 msgstr "溯源与假设"
 
-#: ../../source/examples/triage.rst:243 50a2f1ef33f74a13b49858cfbd957814
+#: ../../source/examples/triage.rst:244 ae4654ef22f04cdcb5db91c1aa396c8c
 msgid ""
 "The priority-matrix idea, that an internal priority is looked up from "
 "impact and urgency rather than reported by the requester, comes from a "
@@ -480,11 +480,11 @@ msgstr ""
 "「内部优先级由影响面与紧急度查表得出、而不是由报障人自报」这一优先级矩阵思路，取自一份厂商服务管理文档和一份服务台指南，两者都在 manifest"
 " 中带访问日期链接。用阻塞度替代紧急度、三档影响面以及四档阶梯，属于假设，并已如此标注。"
 
-#: ../../source/examples/triage.rst:251 cef97535b7c34445b0894fa9341d5853
+#: ../../source/examples/triage.rst:252 754e362676304c0e908d97ba90a9d7e2
 msgid "Disclaimer and \"may not say\""
 msgstr "免责声明与“不可宣称”"
 
-#: ../../source/examples/triage.rst:253 f8a0a990363a40839a6d7d88278c2f8a
+#: ../../source/examples/triage.rst:254 71e1e8a0e9894fd6899718415570e4cc
 msgid ""
 "**This is not a medical device.** It does not triage patients, does not "
 "assess the severity of any condition, and must not be deployed in any "

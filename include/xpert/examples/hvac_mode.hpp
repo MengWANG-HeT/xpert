@@ -30,33 +30,50 @@ inline constexpr StandardRef kStandards[] = {
 };
 inline constexpr ClaimDecl kRuleClaims[] = {
     {"conservative fallback", "test_package/test/unit/f2_batch2_test.cpp",
-     "任一维度 Unknown 时必须回退送风且不给设定温度"},
+     "any dimension that is Unknown must fall back to fan-only with no setpoint"},
 };
 inline constexpr ClaimDecl kBayesClaims[] = {
-    {"uniform prior fallback", "test_package/test/unit/f2_batch2_test.cpp", "均匀先验下 argmax 必须取送风"},
+    {"uniform prior fallback", "test_package/test/unit/f2_batch2_test.cpp",
+     "under a uniform prior the argmax must land on fan-only"},
 };
 inline constexpr SourceRef kSources[] = {
     {"hvac-efficiency-guide", "vendor_manual", "Air conditioner modes explained (industry retailer guide)",
      "https://www.ozaironline.com.au/blogs/guides/air-conditioner-modes-explained", "2026-12-04",
-     "公开网页；只摘录模式语义与推荐温度区间，不复制正文",
-     "五种模式的语义（cool/heat/fan/dry/auto）与 24–26 °C 制冷区间", "medium"},
+     "a vendor web page; only the meaning of each mode and the recommended temperature bands are "
+     "excerpted, no body text copied",
+     "what cool/heat/fan/dry/auto each mean, and the 24-26 °C cooling band", "medium"},
     {"hvac-energy-settings", "vendor_manual", "How do I set my air conditioner to use less energy (installer guide)",
      "https://australianenergyupgrades.com.au/support-centre/hvac/ac-energy-efficiency-settings/", "2026-12-04",
-     "公开网页；只摘录温度区间", "制冷 24–26 °C、制热 18–20 °C 的区间依据", "medium"},
+     "a vendor web page; only the temperature bands are excerpted",
+     "the basis for cooling at 24-26 °C and heating at 18-20 °C", "medium"},
     {"hvac-assumption", "model_knowledge", "conservative-fallback schema (uncalibrated)", "", "", "",
-     "assumption: Unknown → 送风 + 低风速 + 无设定温度；风速分档与除湿档位为示例常量，非标定", "low"},
+     "assumption: Unknown means fan-only at low speed with no setpoint; the fan speeds and the dry step "
+     "are example constants, not calibrated",
+     "low"},
 };
 
-/** 模式。Unknown 在末位，便于阅读；判定不依赖枚举顺序。 */
+/**
+ * @brief [en] The mode. Unknown sits last for readability; no judgement depends on that order.
+ * @brief [zh] 模式。Unknown 在末位，便于阅读；判定不依赖枚举顺序。
+ */
 enum class Mode : std::uint8_t { Cool, Heat, Dry, Fan, Unknown };
 
-/** 室温（相对舒适，不是绝对温标）。 */
+/**
+ * @brief [en] The room temperature, relative to comfort rather than on an absolute scale.
+ * @brief [zh] 室温。相对舒适，不是绝对温标。
+ */
 enum class RoomTemp : std::uint8_t { Hot, Comfortable, Cold, Unknown };
 
-/** 风速。 */
+/**
+ * @brief [en] The fan speed.
+ * @brief [zh] 风速。
+ */
 enum class FanSpeed : std::uint8_t { Low, Medium, High };
 
-/** 规则输出。 */
+/**
+ * @brief [en] The rule's output.
+ * @brief [zh] 规则输出。
+ */
 struct HvacOut {
     Mode mode = Mode::Fan;
     FanSpeed fan = FanSpeed::Low;
@@ -65,7 +82,10 @@ struct HvacOut {
     Certainty certainty = Certainty::Fallback;
 };
 
-/** 空调规则包（示例，未标定）。 */
+/**
+ * @brief [en] The air conditioner rule pack, an uncalibrated example.
+ * @brief [zh] 空调规则包，示例，未标定。
+ */
 struct HvacRulePack {
     struct Vocabulary {};
     struct Derivation {};
@@ -82,7 +102,10 @@ struct HvacRulePack {
     static constexpr std::size_t kModeCount = 5;
     static constexpr std::size_t kRoomCount = 4;
 
-    /** 制冷设定 24–26 °C、制热 20 °C：取自所引区间，且不做下限以外的激进设置。 */
+    /**
+     * @brief [en] Cooling is set to 24-26 °C and heating to 20 °C: both come from the cited bands, and nothing is set beyond the lower edge.
+     * @brief [zh] 制冷设定 24–26 °C、制热 20 °C：取自所引区间，且不做下限以外的激进设置。
+     */
     static constexpr std::int16_t kCoolHot = 24;
     static constexpr std::int16_t kCoolMild = 26;
     static constexpr std::int16_t kHeat = 20;
@@ -90,13 +113,13 @@ struct HvacRulePack {
     static Output evaluate(const Input& in) {
         HvacOut o;
         if (in.mode == Mode::Unknown || in.room == RoomTemp::Unknown) {
-            return o; // 送风 + 低风速 + 无设定温度 + Fallback
+            return o; // fan-only, low speed, no setpoint, a fallback answer
         }
         o.certainty = Certainty::Deterministic;
         switch (in.mode) {
         case Mode::Cool:
             if (in.room == RoomTemp::Cold) {
-                o.mode = Mode::Fan; // 已经够凉，不再降温
+                o.mode = Mode::Fan; // already cool enough, so nothing more is taken out
                 break;
             }
             o.mode = Mode::Cool;
@@ -106,7 +129,7 @@ struct HvacRulePack {
             break;
         case Mode::Heat:
             if (in.room == RoomTemp::Hot) {
-                o.mode = Mode::Fan; // 已经够暖，不再加热
+                o.mode = Mode::Fan; // already warm enough, so no more heat is put in
                 break;
             }
             o.mode = Mode::Heat;
@@ -116,7 +139,7 @@ struct HvacRulePack {
             break;
         case Mode::Dry:
             if (in.room == RoomTemp::Cold) {
-                o.mode = Mode::Fan; // 除湿会继续降温，冷房间里不用
+                o.mode = Mode::Fan; // drying would cool the room further, which a cold room does not need
                 break;
             }
             o.mode = Mode::Dry;
@@ -165,7 +188,10 @@ struct HvacRulePack {
 
     static bool input_is_unknown(const Input& in) { return in.mode == Mode::Unknown || in.room == RoomTemp::Unknown; }
 
-    /** 保守 = 只送风、低风速、不给设定温度：不主动改变房间状态。 */
+    /**
+     * @brief [en] Conservative means fan-only at low speed with no setpoint: the engine does not move the room on its own.
+     * @brief [zh] 保守 = 只送风、低风速、不给设定温度：不主动改变房间状态。
+     */
     static bool is_conservative(const Output& o) {
         return o.mode == Mode::Fan && o.fan == FanSpeed::Low && !o.has_setpoint;
     }
@@ -184,7 +210,10 @@ struct HvacRulePack {
     }
 };
 
-/** 空调贝叶斯包（示例，未标定）：均匀先验，「送风」排第 0（保守索引）。 */
+/**
+ * @brief [en] The air conditioner Bayesian pack, an uncalibrated example: a uniform prior with fan-only at index 0, which is what makes it the conservative answer.
+ * @brief [zh] 空调贝叶斯包，示例，未标定；均匀先验，「送风」排第 0，这就是它保守的原因。
+ */
 struct HvacBayesPack {
     struct Attributes {};
     struct ConditionSchema {};

@@ -27,43 +27,66 @@ inline constexpr StandardRef kStandards[] = {
     {"iso15118-1:2019", "ISO 15118-1:2019 (vehicle to grid communication interface)"},
 };
 inline constexpr ClaimDecl kRuleClaims[] = {
-    {"conservative fallback", "test_package/test/unit/f2_batch3_test.cpp", "任一维度 Unknown 时必须慢充"},
+    {"conservative fallback", "test_package/test/unit/f2_batch3_test.cpp",
+     "any dimension that is Unknown must trickle charge"},
     {"no fast charging above the daily band", "test_package/test/unit/f2_batch3_test.cpp",
-     "剩余电量处于高位时不得快充"},
+     "a high state of charge must not fast charge"},
 };
 inline constexpr ClaimDecl kBayesClaims[] = {
-    {"uniform prior fallback", "test_package/test/unit/f2_batch3_test.cpp", "均匀先验下 argmax 必须取慢充"},
+    {"uniform prior fallback", "test_package/test/unit/f2_batch3_test.cpp",
+     "under a uniform prior the argmax must land on trickle charging"},
 };
 inline constexpr SourceRef kSources[] = {
     {"ev-dot-speeds", "standard_summary", "Charger types and speeds (US Department of Transportation)",
      "https://www.transportation.gov/rural/ev/toolkit/ev-basics/charging-speeds", "2026-12-04",
-     "美国政府公开网页；只存链接与 ≤2 句摘要，不存档正文",
-     "AC Level 1/2 与 DCFC 的功率与时长；「接近满电时充电变慢以保护电池」；快充到 80% 后继续行程更省时", "high"},
+     "a US government public web page; only the link and a summary of at most two sentences are kept, "
+     "no body text archived",
+     "the power and duration of AC Level 1/2 and DCFC; that charging slows near full to protect the "
+     "battery; that fast charging to 80% then continuing the trip saves time",
+     "high"},
     {"ev-daily-band", "vendor_manual", "EV battery charging best practices (consumer charging guide)",
      "https://www.energysage.com/ev-charging/ev-charging-best-practices/", "2026-12-04",
-     "商业网页；只摘录 20–80% 日常区间与「减少频繁直流快充」两句，不复制正文",
-     "日常使用宜把电量保持在约 20–80%，并把直流快充留给出行日", "medium"},
+     "a vendor web page; only the 20-80% daily band and the advice to cut frequent DC fast charging are "
+     "excerpted, no body text copied",
+     "keep the charge between about 20% and 80% day to day and save DC fast charging for travel days", "medium"},
     {"ev-assumption", "model_knowledge", "conservative-fallback schema (uncalibrated)", "", "", "",
-     "assumption: Unknown → 慢充；80% 上限、三档电量与三种窗口为示例常量，非整车或充电桩标定", "low"},
+     "assumption: Unknown means trickle charging; the 80% ceiling, the charge steps and the three windows "
+     "are example constants, calibrated against neither a vehicle nor a charger",
+     "low"},
 };
 
-/** 到达时的剩余电量（档，不是精确百分比）。 */
+/**
+ * @brief [en] The state of charge on arrival, as a step rather than an exact percentage.
+ * @brief [zh] 到达时的剩余电量，档，不是精确百分比。
+ */
 enum class Soc : std::uint8_t { Low, Medium, High, Unknown };
 
-/** 可用充电窗口。Unavailable 是「确实没有时间」，不是 Unknown。 */
+/**
+ * @brief [en] The charging window available. Unavailable means there genuinely is no time, which is not the same as Unknown.
+ * @brief [zh] 可用充电窗口。Unavailable 是「确实没有时间」，不是 Unknown。
+ */
 enum class Window : std::uint8_t { Overnight, Short, Unavailable, Unknown };
 
-/** 充电方案。 */
+/**
+ * @brief [en] The charging plan.
+ * @brief [zh] 充电方案。
+ */
 enum class Plan : std::uint8_t { Trickle, Standard, Fast, Defer };
 
-/** 规则输出。 */
+/**
+ * @brief [en] The rule's output.
+ * @brief [zh] 规则输出。
+ */
 struct ChargeOut {
     Plan plan = Plan::Trickle;
     std::uint8_t target_soc = 80;
     Certainty certainty = Certainty::Fallback;
 };
 
-/** EV 充电规则包（示例，未标定）。 */
+/**
+ * @brief [en] The EV charging rule pack, an uncalibrated example.
+ * @brief [zh] EV 充电规则包，示例，未标定。
+ */
 struct EvChargingRulePack {
     struct Vocabulary {};
     struct Derivation {};
@@ -80,13 +103,16 @@ struct EvChargingRulePack {
     static constexpr std::size_t kSocCount = 4;
     static constexpr std::size_t kWindowCount = 4;
 
-    /** 日常区间的上沿：来源建议把 100% 留给出行日。 */
+    /**
+     * @brief [en] The top of the daily band; the sources keep a full charge for travel days.
+     * @brief [zh] 日常区间的上沿；来源建议把满电留给出行日。
+     */
     static constexpr std::uint8_t kDailyCeiling = 80;
 
     static Output evaluate(const Input& in) {
         ChargeOut o;
         if (in.soc == Soc::Unknown || in.window == Window::Unknown) {
-            return o; // 慢充 / 80% / Fallback
+            return o; // trickle charging, 80%, a fallback answer
         }
         o.certainty = Certainty::Deterministic;
         if (in.window == Window::Unavailable) {
@@ -94,11 +120,11 @@ struct EvChargingRulePack {
             return o;
         }
         if (in.soc == Soc::High) {
-            o.plan = Plan::Defer; // 已在日常区间上沿，没有理由再充
+            o.plan = Plan::Defer; // already at the top of the daily band, so there is nothing to charge for
             return o;
         }
         if (in.window == Window::Short) {
-            o.plan = Plan::Fast; // 时间不够，才用大电流
+            o.plan = Plan::Fast; // a high current is used only because the time is not there
             return o;
         }
         o.plan = Plan::Standard;
@@ -139,7 +165,10 @@ struct EvChargingRulePack {
 
     static bool input_is_unknown(const Input& in) { return in.soc == Soc::Unknown || in.window == Window::Unknown; }
 
-    /** 保守 = 慢充到日常上沿：不会把人丢在路上，也不会用大电流伤电池。 */
+    /**
+     * @brief [en] Conservative means trickling to the daily ceiling: it does not strand anyone, and it does not wear the battery with a high current.
+     * @brief [zh] 保守 = 慢充到日常上沿：既不会把人丢在路上，也不会用大电流伤电池。
+     */
     static bool is_conservative(const Output& o) { return o.plan == Plan::Trickle; }
 
     static PackManifest manifest() {
@@ -156,7 +185,10 @@ struct EvChargingRulePack {
     }
 };
 
-/** EV 充电贝叶斯包（示例，未标定）：均匀先验，「慢充」排第 0（保守索引）。 */
+/**
+ * @brief [en] The EV charging Bayesian pack, an uncalibrated example: a uniform prior with trickle charging at index 0, which is what makes it the conservative answer.
+ * @brief [zh] EV 充电贝叶斯包，示例，未标定；均匀先验，「慢充」排第 0，这就是它保守的原因。
+ */
 struct EvChargingBayesPack {
     struct Attributes {};
     struct ConditionSchema {};

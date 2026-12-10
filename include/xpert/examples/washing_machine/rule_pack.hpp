@@ -28,13 +28,13 @@
 namespace xpert::examples::washing_machine {
 
 // ---------------------------------------------------------------------------
-// 阈值 / 数值常量（S-5：所有阈值具名）
+// Thresholds and numeric constants (S-5: every threshold is named)
 // ---------------------------------------------------------------------------
 
 namespace limits {
-inline constexpr float kDryWeightLimitG = 9000.0f; // 总干重门禁
-inline constexpr float kLoadTierLowG = 3000.0f;    // 负载档边界
-inline constexpr float kLoadTierHighG = 6000.0f;   // 负载档边界
+inline constexpr float kDryWeightLimitG = 9000.0f; // the total dry-weight gate
+inline constexpr float kLoadTierLowG = 3000.0f;    // a load-tier boundary
+inline constexpr float kLoadTierHighG = 6000.0f;   // a load-tier boundary
 
 inline constexpr std::int16_t kTemp20 = 20;
 inline constexpr std::int16_t kTemp30 = 30;
@@ -48,7 +48,7 @@ inline constexpr std::int16_t kSpin1200 = 1200;
 
 inline constexpr std::int16_t kRinseCount = 2;
 
-// 程序阶段时长（分钟）
+// Stage durations, in minutes
 inline constexpr std::int16_t kMin5 = 5;
 inline constexpr std::int16_t kMin6 = 6;
 inline constexpr std::int16_t kMin7 = 7;
@@ -66,7 +66,7 @@ inline constexpr std::int16_t kMin32 = 32;
 inline constexpr std::int16_t kMin34 = 34;
 inline constexpr std::int16_t kMin37 = 37;
 
-// 程序总时长（分钟）
+// Total programme durations, in minutes
 inline constexpr std::int16_t kMin50 = 50;
 inline constexpr std::int16_t kMin52 = 52;
 inline constexpr std::int16_t kMin53 = 53;
@@ -75,18 +75,24 @@ inline constexpr std::int16_t kMin75 = 75;
 inline constexpr std::int16_t kMin85 = 85;
 inline constexpr std::int16_t kMin97 = 97;
 
-// FLT_MAX（freestanding 安全，避免 <cfloat>/<limits> 托管头）。仅用于有限性判断。
+// FLT_MAX, safe in a freestanding build because it avoids the hosted <cfloat> and <limits>
+// headers. It is used only to decide finiteness.
 inline constexpr float kFloatMax = 3.402823466e38F;
 } // namespace limits
 
-/** 有限性判断（freestanding 安全，等价 std::isfinite）：拒绝 NaN 与 ±Inf。 */
+/**
+ * @brief [en] Decide finiteness, safe in a freestanding build and equivalent to `std::isfinite`: NaN and ±Inf are refused.
+ * @brief [zh] 有限性判断，freestanding 安全，等价 std::isfinite：拒绝 NaN 与 ±Inf。
+ */
 inline bool is_finite(float x) noexcept {
-    // NaN 与任意值比较均为 false；±Inf 超出闭区间被拒绝；±FLT_MAX 在区间内被接受。
+    // NaN compares false against everything, ±Inf falls outside the closed interval and is refused,
+    // and ±FLT_MAX sits inside it and is accepted.
     return x >= -limits::kFloatMax && x <= limits::kFloatMax;
 }
 
 // ---------------------------------------------------------------------------
-// 消息（五件套之一，静态字面量）
+// Messages, one of the five parts, as static literals. Their Chinese text is the vocabulary the
+// domain answers in, so it is data rather than prose.
 // ---------------------------------------------------------------------------
 
 namespace messages {
@@ -110,7 +116,7 @@ inline constexpr Name kAmbientWater = "常温/冷水";
 } // namespace messages
 
 // ---------------------------------------------------------------------------
-// 程序目录（8 程序冻结）
+// The programme catalogue: eight programmes, frozen
 // ---------------------------------------------------------------------------
 
 namespace {
@@ -175,11 +181,12 @@ constexpr Program program_entry(ProgramId id) {
 }
 
 // ---------------------------------------------------------------------------
-// 规则包（五件套 + evaluate）
+// The rule pack: the five parts plus `evaluate`
 // ---------------------------------------------------------------------------
 
 struct WashingRulePack {
-    // 五件套（编译期标记类型；实际数据见 limits/messages 命名空间）
+    // The five parts, as compile-time marker types; the data itself lives in the limits and
+    // messages namespaces
     struct Vocabulary {};
     struct Derivation {};
     struct Policy {};
@@ -189,7 +196,7 @@ struct WashingRulePack {
     using Request = WashRequest;
     using Result = WashResult;
 
-    // --- 派生 ---
+    // --- derivation ---
 
     static DerivedGarment derive(const Garment& item) {
         DerivedGarment d;
@@ -251,7 +258,7 @@ struct WashingRulePack {
         return item.category == GarmentCategory::Denim || (item.constructions & kDenimConstruction) != 0;
     }
 
-    // --- 拆分 ---
+    // --- splitting ---
 
     static SplitReasonMask find_split(const WashRequest& req, const DerivedGarment* derived) {
         SplitReasonMask reasons = 0;
@@ -273,7 +280,8 @@ struct WashingRulePack {
             has_taker = has_taker || (req.items[i].lint_taker == TriState::Yes);
         }
         if (has_giver && has_taker) {
-            // Python 语义：掉绒与吸绒须是不同的衣物（giver_item is not taker_item）
+            // the Python semantics: the shedding item and the absorbing one must be different items
+            // (giver_item is not taker_item)
             bool distinct = false;
             for (std::uint8_t i = 0; i < req.item_count && !distinct; ++i) {
                 if (req.items[i].lint_giver != TriState::Yes) {
@@ -332,7 +340,7 @@ struct WashingRulePack {
         return n;
     }
 
-    // --- 负载档 ---
+    // --- load tiers ---
 
     enum class LoadTier : std::uint8_t { Low, Medium, High };
 
@@ -346,7 +354,7 @@ struct WashingRulePack {
         return LoadTier::High;
     }
 
-    // --- 路由 ---
+    // --- routing ---
 
     static bool has_critical_unknown(const WashRequest& req) {
         if (req.item_count < 2) {
@@ -530,7 +538,7 @@ struct WashingRulePack {
         return ProgramId::ProtectLow;
     }
 
-    // --- 解析（转速 / 主洗时长） ---
+    // --- parsing the spin speed and the main-wash duration ---
 
     static std::int16_t spin_for_general_load(const WashRequest& req) {
         if (is_spin_1200_eligible(req)) {
@@ -586,7 +594,7 @@ struct WashingRulePack {
         return p;
     }
 
-    // --- 校验 ---
+    // --- validation ---
 
     static bool weight_valid(float g) { return is_finite(g) && g > 0.0f; }
 
@@ -606,20 +614,21 @@ struct WashingRulePack {
 
     static constexpr StainTypeMask kAllStains = kNoVisibleStain | kBioContamination;
 
-    // --- 主入口 ---
+    // --- the entry point ---
 
     static WashResult evaluate(const WashRequest& req) {
         WashResult out;
 
-        // item_count 是可写字段（C ABI / 手搭请求都能越过 parse），这里按数组真实容量钳一次：
-        // 越界的请求只能得到保守回退，不能读越界。
+        // item_count is a writable field, so both the C ABI and a hand-built request can get past
+        // parse. It is clamped once here to the array's real capacity: an out-of-range request gets
+        // the conservative fallback and never reads past the end.
         if (req.item_count > kMaxLoadItems) {
             out.status = Status::RetryInput;
             out.retry_prompt = messages::kRetryFields;
             return out;
         }
 
-        // 校验先于 9kg 门禁（§5.6）
+        // validation runs before the 9 kg gate
         bool invalid = false;
         bool invalid_weight = false;
         if (req.item_count == 0) {
@@ -723,15 +732,16 @@ struct WashingRulePack {
         return out;
     }
 
-    // --- ExpertSystem 适配（供 RuleEngine<WashingRulePack> 使用） ---
+    // --- the ExpertSystem adapter, which is what RuleEngine<WashingRulePack> uses ---
 
     static Expected<WashRequest> parse(const Observation& obs) {
         WashRequest req;
         const Modal<Value>* m = obs.get("item_count");
         if (m != nullptr && m->is_observed() && m->value().kind == Value::Kind::Int) {
             const std::int64_t raw = m->value().as_int;
-            // items[] 只有 kMaxLoadItems 个槽位；item_count 是 uint8_t，直接截断会让
-            // 40 通过检查再读越界。越界是拒绝，不是截断。
+            // items[] has only kMaxLoadItems slots while item_count is a uint8_t, so truncating
+            // would let 40 pass the check and then read past the end. Out of range is a refusal,
+            // not a truncation.
             if (raw < 0 || raw > static_cast<std::int64_t>(kMaxLoadItems)) {
                 return fail(XPERT_ERR_RANGE);
             }
@@ -741,13 +751,14 @@ struct WashingRulePack {
     }
 
     /**
-     * @brief 把域结果写成输出词表字段；装不下时返回 `XPERT_ERR_RANGE`。
+     * @brief [en] Write the domain's result into the output vocabulary fields; return `XPERT_ERR_RANGE` when they do not fit.
+     * @brief [zh] 把域结果写成输出词表字段；装不下时返回 `XPERT_ERR_RANGE`。
      *
-     * 先查后写（I-3）：第 `out.size() + 1` 个字段不是"丢弃后照常返回"，而是失败——
-     * 越界写在检查之前发生的话，检查就只是事后记账。
+     * @note [en] Check before writing: the `out.size() + 1`-th field is a failure rather than "drop it and return as usual". A write that happens before the check makes the check an after-the-fact account of what already went wrong.
+     * @note [zh] 先查后写：第 `out.size() + 1` 个字段是失败，而不是「丢弃后照常返回」。越界写在检查之前发生的话，检查就只是事后记账。
      */
     static Expected<std::size_t> write_decision(const WashResult& r, const etl::span<FieldValue>& out) {
-        const std::size_t needed = 1; // status 字段
+        const std::size_t needed = 1; // the status field
         if (out.size() < needed) {
             return fail(XPERT_ERR_RANGE);
         }
@@ -755,7 +766,7 @@ struct WashingRulePack {
         return needed;
     }
 
-    // 标准 / 阈值 / 能力 / 溯源（唯一事实源）；均为静态字面量。
+    // Standards, thresholds, claims and provenance, the single source of truth; all static literals.
     static constexpr StandardRef kStandards[] = {
         {"iec60730-1:2022", "IEC 60730-1:2022 Annex H (software classification)"},
         {"iec60335-1", "IEC 60335-1 (household appliance safety)"},
@@ -763,12 +774,12 @@ struct WashingRulePack {
     static constexpr ThresholdDecl kThresholds[] = {
         {"total_dry_weight_limit_g", "Safety", false},  // 9000 g
         {"load_tier_boundary_g", "Engineering", false}, // 3000 / 6000
-        {"soil_index_boundary", "Preference", true},    // 30 / 70（可学）
+        {"soil_index_boundary", "Preference", true},    // 30 and 70, learnable
     };
     static constexpr ClaimDecl kClaims[] = {
         {"rule parity 5000 committed cases, 0 mismatches", "test_package/resources/parity_cases.sample.csv",
-         "反向规则变异必须被 parity 捕获"},
-        {"bayes golden KAT", "test_package/resources/kat/bayes_kat/", "黄金样例逐值一致"},
+         "a reversed rule mutation must be caught by parity"},
+        {"bayes golden KAT", "test_package/resources/kat/bayes_kat/", "every value matches the golden sample"},
     };
     static constexpr SourceRef kSources[] = {
         {"washing_machine_expert", "model_knowledge", "washing rule reference (Python)", "", "", "", "", "high"},

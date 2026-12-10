@@ -13,7 +13,7 @@ The vocabulary has a field for it. ``FieldSpec`` carries a ``unit`` beside the
 canonical name and the two engine aliases, and its comment names the spellings
 in use (``vocabulary.hpp:33``). The field is never filled: every rule pack
 declares ``Vocabulary`` as an empty marker type — the washing pack at
-``rule_pack.hpp:183``, and the other nine rule packs the same way — so no symbol
+``rule_pack.hpp:190``, and the other nine rule packs the same way — so no symbol
 in the tree arrives with a declared unit attached. The Bayesian packs do not
 declare one at all; their schema is a different shape.
 
@@ -135,8 +135,8 @@ Three frames that change the meaning
 ------------------------------------
 
 **Per item and per load.** ``dry_weight_g`` is one garment. The pack sums the
-finite ones into a total (``rule_pack.hpp:683``) and compares that total with the
-load ceiling (``rule_pack.hpp:686``). The two are both grams and both named
+finite ones into a total (``rule_pack.hpp:692``) and compares that total with the
+load ceiling (``rule_pack.hpp:695``). The two are both grams and both named
 ``_g``; using one where the other belongs is off by the number of garments.
 
 **Setpoint, label ceiling, and "no heating".** A program runs at a temperature
@@ -174,7 +174,7 @@ nobody should attach one.
      - ``thresholds.hpp:34``
    * - ``role`` on a declaration
      - the same three words as free text, checked by nothing
-     - ``manifest.hpp:36``, ``manifest.hpp:9``
+     - ``manifest.hpp:48``, ``manifest.hpp:9``
    * - ``Origin``
      - where a value came from: computed here, a domain default, or outside
        this engine's vocabulary
@@ -184,7 +184,7 @@ nobody should attach one.
      - ``decision.hpp:34``
    * - ``SafetyClass``
      - the context a pack is intended for
-     - ``manifest.hpp:25``
+     - ``manifest.hpp:28``
    * - ``XPERT_ABI_VERSION``
      - a protocol counter, not a version
      - ``xpert_types.h:29``

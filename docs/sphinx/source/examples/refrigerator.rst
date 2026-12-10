@@ -161,8 +161,8 @@ Failure modes
      - What happens here
    * - Unknown input
      - either dimension at its last value returns the default ``CoolOut``:
-       ``coldest``, a 2 °C setpoint, ``Fallback`` (``refrigerator.hpp:83`` and
-       the struct at ``:56``). Cases 15 to 19 are that answer.
+       ``coldest``, a 2 °C setpoint, ``Fallback`` (``refrigerator.hpp:104`` and
+       the struct at ``:74``). Cases 15 to 19 are that answer.
    * - Conflicting input
      - produce must not freeze while a hot kitchen argues for colder. The
        ``Produce`` branch steps one level colder and no further, so case

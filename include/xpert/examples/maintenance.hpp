@@ -27,42 +27,67 @@ inline constexpr StandardRef kStandards[] = {
     {"iec60079-17:2020", "IEC 60079-17:2020 (inspection and maintenance of Ex installations)"},
 };
 inline constexpr ClaimDecl kRuleClaims[] = {
-    {"conservative fallback", "test_package/test/unit/f2_batch3_test.cpp", "任一维度 Unknown 时必须立即介入"},
+    {"conservative fallback", "test_package/test/unit/f2_batch3_test.cpp",
+     "any dimension that is Unknown must act immediately"},
     {"same condition, different consequence", "test_package/test/unit/f2_batch3_test.cpp",
-     "同一设备状态下，关键设备的动作必须不弱于非关键设备"},
+     "on the same condition, a critical asset's action must be no weaker than a non-critical one's"},
 };
 inline constexpr ClaimDecl kBayesClaims[] = {
-    {"uniform prior fallback", "test_package/test/unit/f2_batch3_test.cpp", "均匀先验下 argmax 必须取立即介入"},
+    {"uniform prior fallback", "test_package/test/unit/f2_batch3_test.cpp",
+     "under a uniform prior the argmax must land on acting immediately"},
 };
 inline constexpr SourceRef kSources[] = {
     {"mt-doe-om", "standard_summary", "Operations & Maintenance Best Practices Guide, Release 3.0 (US DOE FEMP)",
      "https://www1.eere.energy.gov/femp/pdfs/OM_3.pdf", "2026-12-04",
-     "美国政府公开出版物摘要；只存链接与 ≤2 句摘要，不存档正文",
-     "第 5 章把维护程序分为 reactive / preventive / predictive / reliability-centred 四类", "high"},
+     "a summary of a US government public document; only the link and at most two sentences are kept, "
+     "no body text archived",
+     "chapter 5 sorts maintenance programmes into reactive, preventive, predictive and "
+     "reliability-centred",
+     "high"},
     {"mt-nasa-rcm", "standard_summary", "Reliability-Centered Maintenance Guide (NASA)",
      "https://www.nasa.gov/wp-content/uploads/2023/02/nasa_rcmguide.pdf", "2026-12-04",
-     "美国政府公开出版物摘要；只存链接与 ≤2 句摘要，不存档正文",
-     "RCM 依据失效后果选择维护方式：同样的风机，支撑卫生间与用作排烟系统的维护方式不同", "high"},
+     "a summary of a US government public document; only the link and at most two sentences are kept, "
+     "no body text archived",
+     "reliability-centred maintenance chooses by the consequence of failure: the same fan is maintained "
+     "differently when it holds up a restroom than when it is part of a smoke extraction system",
+     "high"},
     {"mt-assumption", "model_knowledge", "conservative-fallback schema (uncalibrated)", "", "", "",
-     "assumption: Unknown → 立即介入；三档状态与三档关键度为示例分级，非任何设备的失效模型", "low"},
+     "assumption: Unknown means act immediately; the three condition steps and the three criticality "
+     "steps are example gradings, not a failure model of any device",
+     "low"},
 };
 
-/** 设备状态（来自状态监测，不是精确测量值）。 */
+/**
+ * @brief [en] The asset's condition, as condition monitoring reports it rather than as a precise measurement.
+ * @brief [zh] 设备状态。来自状态监测，不是精确测量值。
+ */
 enum class Condition : std::uint8_t { Critical, Degraded, Nominal, Unknown };
 
-/** 设备关键度：失效后果的等级。 */
+/**
+ * @brief [en] The asset's criticality: how bad its failure would be.
+ * @brief [zh] 设备关键度。失效后果的等级。
+ */
 enum class Criticality : std::uint8_t { LineStopping, Supporting, NonEssential, Unknown };
 
-/** 维护动作。 */
+/**
+ * @brief [en] The maintenance action.
+ * @brief [zh] 维护动作。
+ */
 enum class Action : std::uint8_t { Immediate, Scheduled, Monitor };
 
-/** 规则输出。 */
+/**
+ * @brief [en] The rule's output.
+ * @brief [zh] 规则输出。
+ */
 struct MaintenanceOut {
     Action action = Action::Immediate;
     Certainty certainty = Certainty::Fallback;
 };
 
-/** 维护决策规则包（示例，未标定）。 */
+/**
+ * @brief [en] The maintenance decision rule pack, an uncalibrated example.
+ * @brief [zh] 维护决策规则包，示例，未标定。
+ */
 struct MaintenanceRulePack {
     struct Vocabulary {};
     struct Derivation {};
@@ -82,7 +107,7 @@ struct MaintenanceRulePack {
     static Output evaluate(const Input& in) {
         MaintenanceOut o;
         if (in.condition == Condition::Unknown || in.criticality == Criticality::Unknown) {
-            return o; // 立即介入 / Fallback
+            return o; // act immediately, a fallback answer
         }
         o.certainty = Certainty::Deterministic;
         if (in.condition == Condition::Nominal) {
@@ -90,7 +115,8 @@ struct MaintenanceRulePack {
             return o;
         }
         if (in.condition == Condition::Critical) {
-            // 关键设备带病运行，停机的代价小于失效的代价；非关键设备可以排期。
+            // a critical asset running while degraded costs less to stop than to lose, whereas a
+            // non-essential one can wait for a scheduled slot
             o.action = in.criticality == Criticality::NonEssential ? Action::Scheduled : Action::Immediate;
             return o;
         }
@@ -132,7 +158,10 @@ struct MaintenanceRulePack {
         return in.condition == Condition::Unknown || in.criticality == Criticality::Unknown;
     }
 
-    /** 保守 = 立即派人看：多跑一趟可以补救，该停没停不行。 */
+    /**
+     * @brief [en] Conservative means sending someone now: a wasted trip can be made up, a stop that was due and did not happen cannot.
+     * @brief [zh] 保守 = 立即派人看：多跑一趟可以补救，该停没停不行。
+     */
     static bool is_conservative(const Output& o) { return o.action == Action::Immediate; }
 
     static PackManifest manifest() {
@@ -149,7 +178,10 @@ struct MaintenanceRulePack {
     }
 };
 
-/** 维护决策贝叶斯包（示例，未标定）：均匀先验，「立即介入」排第 0（保守索引）。 */
+/**
+ * @brief [en] The maintenance decision Bayesian pack, an uncalibrated example: a uniform prior with acting immediately at index 0, which is what makes it the conservative answer.
+ * @brief [zh] 维护决策贝叶斯包，示例，未标定；均匀先验，「立即介入」排第 0，这就是它保守的原因。
+ */
 struct MaintenanceBayesPack {
     struct Attributes {};
     struct ConditionSchema {};

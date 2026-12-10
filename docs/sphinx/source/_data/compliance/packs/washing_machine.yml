@@ -24,10 +24,10 @@ thresholds:
 claims:
   - claim: rule parity 5000 committed cases, 0 mismatches
     artifact: test_package/resources/parity_cases.sample.csv
-    falsifier: 反向规则变异必须被 parity 捕获
+    falsifier: a reversed rule mutation must be caught by parity
   - claim: bayes golden KAT
     artifact: test_package/resources/kat/bayes_kat/
-    falsifier: 黄金样例逐值一致
+    falsifier: every value matches the golden sample
 sources:
   - id: washing_machine_expert
     type: model_knowledge

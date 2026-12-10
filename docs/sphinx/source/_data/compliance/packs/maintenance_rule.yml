@@ -15,26 +15,26 @@ thresholds:
 claims:
   - claim: conservative fallback
     artifact: test_package/test/unit/f2_batch3_test.cpp
-    falsifier: 任一维度 Unknown 时必须立即介入
+    falsifier: any dimension that is Unknown must act immediately
   - claim: same condition, different consequence
     artifact: test_package/test/unit/f2_batch3_test.cpp
-    falsifier: 同一设备状态下，关键设备的动作必须不弱于非关键设备
+    falsifier: on the same condition, a critical asset's action must be no weaker than a non-critical one's
 sources:
   - id: mt-doe-om
     type: standard_summary
     title: Operations & Maintenance Best Practices Guide, Release 3.0 (US DOE FEMP)
     url: "https://www1.eere.energy.gov/femp/pdfs/OM_3.pdf"
     accessed_on: 2026-12-04
-    license_note: 美国政府公开出版物摘要；只存链接与 ≤2 句摘要，不存档正文
-    used_for: 第 5 章把维护程序分为 reactive / preventive / predictive / reliability-centred 四类
+    license_note: a summary of a US government public document; only the link and at most two sentences are kept, no body text archived
+    used_for: chapter 5 sorts maintenance programmes into reactive, preventive, predictive and reliability-centred
     confidence: high
   - id: mt-nasa-rcm
     type: standard_summary
     title: Reliability-Centered Maintenance Guide (NASA)
     url: "https://www.nasa.gov/wp-content/uploads/2023/02/nasa_rcmguide.pdf"
     accessed_on: 2026-12-04
-    license_note: 美国政府公开出版物摘要；只存链接与 ≤2 句摘要，不存档正文
-    used_for: RCM 依据失效后果选择维护方式：同样的风机，支撑卫生间与用作排烟系统的维护方式不同
+    license_note: a summary of a US government public document; only the link and at most two sentences are kept, no body text archived
+    used_for: "reliability-centred maintenance chooses by the consequence of failure: the same fan is maintained differently when it holds up a restroom than when it is part of a smoke extraction system"
     confidence: high
   - id: mt-assumption
     type: model_knowledge
@@ -42,5 +42,5 @@ sources:
     url: 
     accessed_on: 
     license_note: 
-    used_for: "assumption: Unknown → 立即介入；三档状态与三档关键度为示例分级，非任何设备的失效模型"
+    used_for: "assumption: Unknown means act immediately; the three condition steps and the three criticality steps are example gradings, not a failure model of any device"
     confidence: low

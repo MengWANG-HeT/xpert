@@ -5,16 +5,16 @@ sources:
     title: Charger types and speeds (US Department of Transportation)
     url: "https://www.transportation.gov/rural/ev/toolkit/ev-basics/charging-speeds"
     accessed_on: 2026-12-04
-    license_note: 美国政府公开网页；只存链接与 ≤2 句摘要，不存档正文
-    used_for: AC Level 1/2 与 DCFC 的功率与时长；「接近满电时充电变慢以保护电池」；快充到 80% 后继续行程更省时
+    license_note: a US government public web page; only the link and a summary of at most two sentences are kept, no body text archived
+    used_for: the power and duration of AC Level 1/2 and DCFC; that charging slows near full to protect the battery; that fast charging to 80% then continuing the trip saves time
     confidence: high
   - id: ev-daily-band
     type: vendor_manual
     title: EV battery charging best practices (consumer charging guide)
     url: "https://www.energysage.com/ev-charging/ev-charging-best-practices/"
     accessed_on: 2026-12-04
-    license_note: 商业网页；只摘录 20–80% 日常区间与「减少频繁直流快充」两句，不复制正文
-    used_for: 日常使用宜把电量保持在约 20–80%，并把直流快充留给出行日
+    license_note: a vendor web page; only the 20-80% daily band and the advice to cut frequent DC fast charging are excerpted, no body text copied
+    used_for: keep the charge between about 20% and 80% day to day and save DC fast charging for travel days
     confidence: medium
   - id: ev-assumption
     type: model_knowledge
@@ -22,5 +22,5 @@ sources:
     url: 
     accessed_on: 
     license_note: 
-    used_for: "assumption: Unknown → 慢充；80% 上限、三档电量与三种窗口为示例常量，非整车或充电桩标定"
+    used_for: "assumption: Unknown means trickle charging; the 80% ceiling, the charge steps and the three windows are example constants, calibrated against neither a vehicle nor a charger"
     confidence: low

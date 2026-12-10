@@ -168,7 +168,7 @@ Failure modes
      - What happens here
    * - Unknown input
      - either dimension at its last value returns the default ``HeatOut``:
-       ``safe49``, ``Fallback`` (``water_heater.hpp:89``). Cases 6 to 8 are
+       ``safe49``, ``Fallback`` (``water_heater.hpp:114``). Cases 6 to 8 are
        that answer.
    * - Conflicting input
      - a cold inlet argues for 60 °C of storage while a shower draw caps at 49

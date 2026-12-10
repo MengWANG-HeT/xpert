@@ -27,32 +27,50 @@ inline constexpr StandardRef kStandards[] = {
     {"iec60335-2-5", "IEC 60335-2-5 (dishwashers)"},
 };
 inline constexpr ClaimDecl kRuleClaims[] = {
-    {"conservative fallback", "test_package/test/unit/f2_batch1_test.cpp", "任一维度 Unknown 时必须回退玻璃 40 °C"},
+    {"conservative fallback", "test_package/test/unit/f2_batch1_test.cpp",
+     "any dimension that is Unknown must fall back to glass at 40 °C"},
 };
 inline constexpr ClaimDecl kBayesClaims[] = {
-    {"uniform prior fallback", "test_package/test/unit/f2_batch1_test.cpp", "均匀先验下 argmax 必须取最温和程序"},
+    {"uniform prior fallback", "test_package/test/unit/f2_batch1_test.cpp",
+     "under a uniform prior the argmax must land on the gentlest programme"},
 };
 inline constexpr SourceRef kSources[] = {
     {"dw-neff", "vendor_manual", "Dishwasher symbols and settings guide (NEFF UK)",
      "https://www.neff-home.com/uk/en/c/spotlight/blt0b075ff839ee0c8c/discover/symbols-guides/dishwasher-symbols-guide",
-     "2026-12-04", "公开网页；只摘录程序名与温度档", "程序→温度（玻璃 40 / 节能 50 / 强效 70）", "medium"},
+     "2026-12-04", "public web page; only the programme names and their temperature steps are excerpted",
+     "programme to temperature (glass 40 / eco 50 / intensive 70)", "medium"},
     {"dw-beko", "vendor_manual", "Beko dishwasher programmes explained",
      "https://www.beko.com/bn-en/support/dishwasher--using--article/beko-dishwasher-programmes-explained", "2026-12-04",
-     "公开网页；只摘录程序温度区间", "常规 60~65 °C 档的存在与用途", "medium"},
+     "public web page; only the programme temperature bands are excerpted",
+     "the existence and purpose of the normal 60-65 °C step", "medium"},
     {"dw-assumption", "model_knowledge", "conservative-fallback schema (uncalibrated)", "", "", "",
-     "assumption: Unknown → 玻璃 40 °C 不热烘；判据为「最低温 + 无热烘」，非实测", "low"},
+     "assumption: Unknown means glass at 40 °C without heat drying, on the criterion of lowest temperature "
+     "plus no heat drying; not a measurement",
+     "low"},
 };
 
-/** 器皿材质。 */
+/**
+ * @brief [en] The ware the load is made of.
+ * @brief [zh] 器皿材质。
+ */
 enum class Ware : std::uint8_t { Ceramic, Glass, Plastic, Steel, Unknown };
 
-/** 污渍程度。 */
+/**
+ * @brief [en] How soiled the load is.
+ * @brief [zh] 污渍程度。
+ */
 enum class Soil : std::uint8_t { Light, Medium, Heavy, Unknown };
 
-/** 程序（温度固定，见词表）。 */
+/**
+ * @brief [en] A programme. Its temperature is fixed and listed in the vocabulary.
+ * @brief [zh] 程序。温度固定，见词表。
+ */
 enum class Program : std::uint8_t { Glass40, Eco50, Normal65, Intensive70 };
 
-/** 规则输出。 */
+/**
+ * @brief [en] The rule's output.
+ * @brief [zh] 规则输出。
+ */
 struct WashOut {
     Program program = Program::Glass40;
     std::int16_t temperature_c = 40;
@@ -60,7 +78,10 @@ struct WashOut {
     Certainty certainty = Certainty::Fallback;
 };
 
-/** 洗碗机规则包（示例，未标定）。 */
+/**
+ * @brief [en] The dishwasher rule pack, an uncalibrated example.
+ * @brief [zh] 洗碗机规则包，示例，未标定。
+ */
 struct DishwasherRulePack {
     struct Vocabulary {};
     struct Derivation {};
@@ -80,11 +101,11 @@ struct DishwasherRulePack {
     static Output evaluate(const Input& in) {
         Output o;
         if (in.ware == Ware::Unknown || in.soil == Soil::Unknown) {
-            return o; // 玻璃 40 °C / 不热烘 / Fallback
+            return o; // glass at 40 °C, no heat drying, a fallback answer
         }
         o.certainty = Certainty::Deterministic;
         if (in.ware == Ware::Plastic || in.ware == Ware::Glass) {
-            // 塑料与玻璃不上高温；重污也只能到 50 °C。
+            // plastic and glass never go to a hot step, and even heavy soil only reaches 50 °C
             if (in.soil == Soil::Heavy) {
                 o.program = Program::Eco50;
                 o.temperature_c = 50;
@@ -143,7 +164,10 @@ struct DishwasherRulePack {
 
     static bool input_is_unknown(const Input& in) { return in.ware == Ware::Unknown || in.soil == Soil::Unknown; }
 
-    /** 保守 = 最温和程序（玻璃 40 °C）且不热烘。 */
+    /**
+     * @brief [en] Conservative means the gentlest programme -- glass at 40 °C -- with no heat drying.
+     * @brief [zh] 保守 = 最温和程序，即玻璃 40 °C，且不热烘。
+     */
     static bool is_conservative(const Output& o) { return o.program == Program::Glass40 && !o.heat_dry; }
 
     static PackManifest manifest() {
@@ -160,7 +184,10 @@ struct DishwasherRulePack {
     }
 };
 
-/** 洗碗机贝叶斯包（示例，未标定）：均匀先验，「最温和」排第 0。 */
+/**
+ * @brief [en] The dishwasher Bayesian pack, an uncalibrated example: a uniform prior with the gentlest programme at index 0.
+ * @brief [zh] 洗碗机贝叶斯包，示例，未标定；均匀先验，「最温和」排第 0。
+ */
 struct DishwasherBayesPack {
     struct Attributes {};
     struct ConditionSchema {};

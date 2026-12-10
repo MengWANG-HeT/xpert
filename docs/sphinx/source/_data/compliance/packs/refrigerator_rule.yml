@@ -15,18 +15,18 @@ thresholds:
 claims:
   - claim: conservative fallback
     artifact: test_package/test/unit/f2_batch1_test.cpp
-    falsifier: 任一维度 Unknown 时必须回退最冷档 2 °C
+    falsifier: any dimension that is Unknown must fall back to the coldest step, 2 °C
   - claim: cold chain ceiling
     artifact: include/xpert/examples/refrigerator.hpp
-    falsifier: 任一档位设定温度不得高于 4 °C
+    falsifier: no step may set a temperature above 4 °C
 sources:
   - id: fridge-foodsafety
     type: standard_summary
     title: Cold food storage chart (FoodSafety.gov, USDA/FDA)
     url: "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts"
     accessed_on: 2026-12-04
-    license_note: 美国政府公开出版物摘要；只存链接与 ≤2 句摘要，不存档正文
-    used_for: 冷藏上限 40 °F (4 °C)，冷冻 0 °F (-18 °C)
+    license_note: a summary of a US government public document; only the link and at most two sentences are kept, no body text archived
+    used_for: the refrigerator ceiling of 40 °F (4 °C) and the freezer at 0 °F (-18 °C)
     confidence: high
   - id: fridge-assumption
     type: model_knowledge
@@ -34,5 +34,5 @@ sources:
     url: 
     accessed_on: 
     license_note: 
-    used_for: "assumption: Unknown → 2 °C；2/3/4 °C 三档为示例设定值，非整机标定"
+    used_for: "assumption: Unknown means 2 °C; the 2/3/4 °C steps are example setpoints, not a calibration of any particular appliance"
     confidence: low
