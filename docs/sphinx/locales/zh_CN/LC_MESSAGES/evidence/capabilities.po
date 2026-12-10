@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 20:23+0800\n"
+"POT-Creation-Date: 2026-12-10 09:13+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/evidence/capabilities.rst:2 4f18e6f0a8784f419c5cb49b021b9585
+#: ../../source/evidence/capabilities.rst:2 6e523607ba97425398e386838567adae
 msgid "What each capability owes"
 msgstr "每项能力欠着什么"
 
-#: ../../source/evidence/capabilities.rst:4 b6501152463c4153b4dab0fe582c0eb5
+#: ../../source/evidence/capabilities.rst:4 32d62f3ab7dc49c79662888a77495802
 msgid ""
 "This page answers one question per capability: what it says when it "
 "fails, what it refuses before it starts, what it does not cover, which "
@@ -33,31 +33,31 @@ msgid ""
 "that is a property this page can check while \"strong\" is not."
 msgstr "本页为每项能力回答同一个问题：失败时它说什么、开始前它拒绝什么、它不覆盖什么、它必须守住哪条不变量，以及其中任何一项变了会有什么变红。它不问一项能力是否强大。没有诊断通道的能力，就是失败无法从外部看见的能力；这是本页能检查的性质，而「强大」不是。"
 
-#: ../../source/evidence/capabilities.rst:11 45e67597b1154479b19ea0e60f61cfaf
+#: ../../source/evidence/capabilities.rst:11 bcb2eb917ea8424889a67898126441d7
 msgid "Page card"
 msgstr "页面卡片"
 
-#: ../../source/evidence/capabilities.rst:16 114a9740d5284e4db46444e3f2e4a660
+#: ../../source/evidence/capabilities.rst:16 bc578cbd34934aed892bc1e26e6ecc74
 msgid "**Audience**"
 msgstr "**读者**"
 
-#: ../../source/evidence/capabilities.rst:17 12e1574578294656bf7ff6033d671395
+#: ../../source/evidence/capabilities.rst:17 00810cc4cf274d85b75d7e3720835d36
 msgid "an engineer adding a capability, or a reviewer asking what one still owes"
 msgstr "正在添加一项能力的工程师，或一个在问某项能力还欠着什么的评审者"
 
-#: ../../source/evidence/capabilities.rst:18 24581cdc9c254243bce6cd42ad20228a
+#: ../../source/evidence/capabilities.rst:18 8d0cbeb9a58d41c3b578fcfc6f283279
 msgid "**Question**"
 msgstr "**问题**"
 
-#: ../../source/evidence/capabilities.rst:19 3f19a7dd68bf4816b319ac10167178d1
+#: ../../source/evidence/capabilities.rst:19 7481e653911e46039e3e715551360b19
 msgid "what must a capability carry before it may be written down?"
 msgstr "一项能力在可以被写下来之前，必须携带什么？"
 
-#: ../../source/evidence/capabilities.rst:20 663115f2b0514031a4c138cb56d32a16
+#: ../../source/evidence/capabilities.rst:20 f694ac5194a14bc5b5bf01026b8520e3
 msgid "**Before you start**"
 msgstr "**开始之前**"
 
-#: ../../source/evidence/capabilities.rst:21 f0b9e61ce12840d49bb9f7deb8f3cc21
+#: ../../source/evidence/capabilities.rst:21 84d55e63ad9d46fdae76acbda31556b7
 msgid ""
 "``include/xpert/core/decision.hpp``, ``include/xpert/core/error.hpp``, "
 "and the gate docstrings under ``.github/project/``"
@@ -65,41 +65,41 @@ msgstr ""
 "``include/xpert/core/decision.hpp``、``include/xpert/core/error.hpp``，以及 "
 "``.github/project/`` 下的门禁 docstring"
 
-#: ../../source/evidence/capabilities.rst:23 a03bc04d467842339825ecae9d283af2
+#: ../../source/evidence/capabilities.rst:23 2af9e0ab09934e4182e6e3be9af6132e
 msgid "**After this page**"
 msgstr "**读完本页**"
 
-#: ../../source/evidence/capabilities.rst:24 3878514115ea4af2b8f0130bc31c78d6
+#: ../../source/evidence/capabilities.rst:24 b35b7fed7e25422d9c4d4b2a7ac8ee65
 msgid ""
 "you can name the cell a new capability has not filled, and say whether it"
 " is a gap or a non-applicability"
 msgstr "你能说出新能力还没填的那个单元格，并说明它是缺口还是不适用"
 
-#: ../../source/evidence/capabilities.rst:26 9628cf3544574bc7bf73cabda7fd2fb6
+#: ../../source/evidence/capabilities.rst:26 9c3eb75903574213bd75175dad85c3cf
 msgid "**Evidence**"
 msgstr "**证据**"
 
-#: ../../source/evidence/capabilities.rst:27 14f78c29fc7c49b9bcc32a6b75248c3e
+#: ../../source/evidence/capabilities.rst:27 4ed68a6a93134257840d878efff8c3d9
 msgid ""
 "``rule-engine-zero-heap``, ``bounded-containers-refuse``, ``bayes-golden-"
 "kat``, ``interface-split-is-declared``, ``f2-rule-decidable-from-c``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:30 3187b21147fb4cd7ad518042061b9fae
+#: ../../source/evidence/capabilities.rst:30 47db55ab83544a3ca91bde1c71a35ab7
 msgid "**Out of range**"
 msgstr "**超出范围**"
 
-#: ../../source/evidence/capabilities.rst:31 42c11e1fdd29408794b3b51417632155
+#: ../../source/evidence/capabilities.rst:31 a09001c8ca404ab4964ee8d0b8e49bf5
 msgid ""
 "whether the answers are right; that is :doc:`/compliance/evidence` and "
 ":doc:`/evidence/verification`"
 msgstr "答案是否正确；那是 :doc:`/compliance/evidence` 与 :doc:`/evidence/verification`"
 
-#: ../../source/evidence/capabilities.rst:35 f1c429ce6fae4e2b86f3603c6aa34ee9
+#: ../../source/evidence/capabilities.rst:35 75320631ecb24ae5a465b8035a8d4249
 msgid "Why a capability has to pay"
 msgstr "为什么一项能力得先付账"
 
-#: ../../source/evidence/capabilities.rst:37 21528b2d616a4d1791638e4e6221450c
+#: ../../source/evidence/capabilities.rst:37 90893b2825d5422d94d7508efe296f10
 msgid ""
 "Two defects are invisible to prose. A capability that cannot say \"I did "
 "not converge\" returns the same value for zero and for unknown. A "
@@ -109,49 +109,49 @@ msgid ""
 "do."
 msgstr "有两种缺陷对文字是隐形的。一项说不出「我没有收敛」的能力，对零和对未知返回同一个值。一项无法拒绝自相矛盾配置的能力，回退到一个默认值，看上去像成功了。两者都能编译、都能通过冒烟测试，而在一张罗列库能做什么的页面上，两者都看不见。"
 
-#: ../../source/evidence/capabilities.rst:43 61f678e16ff44f899879df6029af42ed
+#: ../../source/evidence/capabilities.rst:43 5070f68a4abf4578836def58987825b6
 msgid ""
 "A capability is described by what it will not accept, which is why the "
 "table below has no column for outcomes."
 msgstr "一项能力由它不接受什么来描述，这就是下表没有结果列的原因。"
 
-#: ../../source/evidence/capabilities.rst:47 5747187aacf44812b2daa1fa309b7298
+#: ../../source/evidence/capabilities.rst:47 8b91f3fb062e494fa5f8a103a5dcb9a3
 msgid "The ledger"
 msgstr "账本"
 
-#: ../../source/evidence/capabilities.rst:49 f324d0288a5e40f1a7fb981d698bb170
+#: ../../source/evidence/capabilities.rst:49 2e08d1fc122f44128891ab84d6c8483b
 msgid "One row per capability; a cell is a pointer, never a rating"
 msgstr "每项能力一行；一个单元格是指针，从不是评分"
 
-#: ../../source/evidence/capabilities.rst:53 76fb20ab8239423a8c75a9f197cf7c74
+#: ../../source/evidence/capabilities.rst:53 fda3bb8ec48649f19aad7df9738060e9
 msgid "Capability"
 msgstr "能力"
 
-#: ../../source/evidence/capabilities.rst:54 1d998e742c9647b7b1b8c89710e0d5ac
+#: ../../source/evidence/capabilities.rst:54 3d424672854049d9b9eac236f36d9910
 msgid "Diagnostic channel"
 msgstr "诊断通道"
 
-#: ../../source/evidence/capabilities.rst:55 e7d65a0c5f37416a94b5067083499e2c
+#: ../../source/evidence/capabilities.rst:55 8006f799f6b94f319c68af8bfffa4243
 msgid "Admission"
 msgstr "准入"
 
-#: ../../source/evidence/capabilities.rst:56 1490c903e5c047dbbde5ffda8c57a5ef
+#: ../../source/evidence/capabilities.rst:56 d7a479d698514cb2b17a592a8a990edb
 msgid "Boundary"
 msgstr "边界"
 
-#: ../../source/evidence/capabilities.rst:57 37bfe30ce9ed4bc980b2a2a4f806316e
+#: ../../source/evidence/capabilities.rst:57 3c424e677d254b2eb783e9e8fa010ec6
 msgid "Invariant"
 msgstr "不变量"
 
-#: ../../source/evidence/capabilities.rst:58 e0010b43a26f4172aaeead75a7d56526
+#: ../../source/evidence/capabilities.rst:58 7772e67bb5d344a48e241991f44d26e9
 msgid "Pinned by"
 msgstr "由什么钉住"
 
-#: ../../source/evidence/capabilities.rst:59 2fd7a19ff83348f3945c18876eb72098
+#: ../../source/evidence/capabilities.rst:59 e0ad4bad2aa94e25b9268258b27c421c
 msgid "**Rule evaluation**"
 msgstr "**规则求值**"
 
-#: ../../source/evidence/capabilities.rst:60 84a4d6b784a446c9a4dd57209ef9a1e3
+#: ../../source/evidence/capabilities.rst:60 0fe7cb445bc84001b7e33eecd5cd510a
 msgid ""
 "``Origin`` and ``Certainty`` on every ``FieldValue`` "
 "(``decision.hpp:75``); a transport failure is a code (``rule.hpp:68``)"
@@ -159,292 +159,294 @@ msgstr ""
 "每个 ``FieldValue`` 上的 ``Origin`` 与 ``Certainty`` "
 "（``decision.hpp:75``）；传输失败是一个错误码（``rule.hpp:68``）"
 
-#: ../../source/evidence/capabilities.rst:62 e5cbbe0a533542dd8bc2edb1e1c82c7f
+#: ../../source/evidence/capabilities.rst:62 68f7cd5783184145b460e48ee8a69ff1
 msgid "a pack's own error is passed through unchanged (``rule.hpp:75``)"
 msgstr "包自己的错误原样传出（``rule.hpp:75``）"
 
-#: ../../source/evidence/capabilities.rst:63 0c681b1f261944b48a80791260ac7200
+#: ../../source/evidence/capabilities.rst:63 79cf649285a64b2bad1657529ffb9f01
 msgid ""
 "\"retry\" and \"split\" are domain fields, not error codes "
 "(``rule.hpp:50``)"
 msgstr "「retry」与「split」是领域字段，不是错误码（``rule.hpp:50``）"
 
-#: ../../source/evidence/capabilities.rst:64 0ef7a185c1ee4a12939c0efb269191e0
+#: ../../source/evidence/capabilities.rst:64 dc75be3ce2c24e54b8ff7629610682f7
 msgid "a reported count past the buffer is refused, not capped (``rule.hpp:87``)"
 msgstr "报告的计数超出缓冲区时被拒绝，而不是被截断（``rule.hpp:87``）"
 
-#: ../../source/evidence/capabilities.rst:65 34b50ad4f61c44c8a76daac1a7b8d972
+#: ../../source/evidence/capabilities.rst:65 daac556990a24e1d99cca3b981748048
 msgid "``Bounds.RuleEnginePassesThroughAPacksOwnRefusal``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:66 4460e00586144656b86d04d1bb7a6806
+#: ../../source/evidence/capabilities.rst:66 c9fb4caabfdf417a83999cc3ea083c68
 msgid "**Zero-allocation rule path**"
 msgstr "**零分配的规则路径**"
 
-#: ../../source/evidence/capabilities.rst:67 4a03910a8481451e93858a823f920740
+#: ../../source/evidence/capabilities.rst:67 45981e43f66d401887c43080ae1211cb
 msgid ""
 "todo -- the object file either holds an allocator symbol or it does not, "
 "and no run-time channel reports one"
 msgstr "todo —— 目标文件要么带着分配器符号，要么不带，而没有任何运行期通道报告它"
 
-#: ../../source/evidence/capabilities.rst:69 095095850a424c1cba4925816dcc48fc
+#: ../../source/evidence/capabilities.rst:69 94af6de227d84207bf3196e8e86c240d
 msgid "na -- nothing is admitted or refused at run time"
 msgstr "na —— 运行期没有任何东西被准入或拒绝"
 
-#: ../../source/evidence/capabilities.rst:70 90b3db9635bc47eb9f2607ebd7b9dd03
+#: ../../source/evidence/capabilities.rst:70 a684a9225d084f57b0b54bd48e92a08e
 msgid "the probe covers the engine object, not the archive (``heap_gate.py:11``)"
 msgstr "探针覆盖的是引擎目标文件，不是整个归档（``heap_gate.py:11``）"
 
-#: ../../source/evidence/capabilities.rst:71 f21214250f414677a437111c8a70383b
+#: ../../source/evidence/capabilities.rst:71 abad8a74d4dc48bd83759e363fa65e95
 msgid "no allocator symbol, and identical bytes twice (``heap_gate.py:17``)"
 msgstr "没有分配器符号，且两次字节相同（``heap_gate.py:17``）"
 
-#: ../../source/evidence/capabilities.rst:72 96ae96d857854f2a94c7dbf7ea22ded0
+#: ../../source/evidence/capabilities.rst:72 78db5022d0cb4f33bdfe4f91f88e3a87
 msgid "``rule-engine-zero-heap``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:73 9a68f6a2c9714bc9a46a3a8b7aa47f4c
+#: ../../source/evidence/capabilities.rst:73 61ce6e3394f4447bb0a628d89c7e9137
 msgid "**Bayesian inference**"
 msgstr "**贝叶斯推理**"
 
-#: ../../source/evidence/capabilities.rst:74 05d382f3ca7642808e2b8d36e0851666
+#: ../../source/evidence/capabilities.rst:74 2af25eb461b9421e9d1bec7c69891e0d
 msgid ""
 "``Certainty::Fallback`` and ``Abstain``, plus a refusal on abstention "
 "(``infer.hpp:455``)"
 msgstr "``Certainty::Fallback`` 与 ``Abstain``，外加在弃权时的拒绝（``infer.hpp:455``）"
 
-#: ../../source/evidence/capabilities.rst:76 437f0535802c4cc1ba5d944600646ffd
+#: ../../source/evidence/capabilities.rst:76 6cf8114ce8274c25a9d6f7f71d55ef06
 msgid ""
 "a hard dimension that is absent or outside its vocabulary is refused "
 "(``infer.hpp:9``)"
 msgstr "一个缺失或其值在词表之外的硬维度会被拒绝（``infer.hpp:9``）"
 
-#: ../../source/evidence/capabilities.rst:78 34ea24af7799416daa6e2f0363a0ef2f
+#: ../../source/evidence/capabilities.rst:78 c2a4e5dd0eb24d7888247eed93ae8ca1
 msgid ""
 "the same warning: a ``m0_fallback`` dimension is not checked at all "
 "(``infer.hpp:9``)"
 msgstr "同一条警告：``m0_fallback`` 维度根本不被检查（``infer.hpp:9``）"
 
-#: ../../source/evidence/capabilities.rst:80 83391f7181ad439c9a602fc688aa3c71
+#: ../../source/evidence/capabilities.rst:80 a750696652e540bbac81a697beccf224
 msgid "a frozen fallback does not learn while the cell does (``update.hpp:13``)"
 msgstr "冻结的回退不学习，而 cell 会（``update.hpp:13``）"
 
-#: ../../source/evidence/capabilities.rst:81 8645232936f644bdb12f6fba61d44513
+#: ../../source/evidence/capabilities.rst:81 25af95b0ef824e81992d1c979757074d
 msgid "``bayes-golden-kat``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:82 53ba20e6defa4e00ae5bbbb1951fe36f
+#: ../../source/evidence/capabilities.rst:82 04fe2ddbebe24495a4285ece89974463
 msgid "**Feedback update**"
 msgstr "**反馈更新**"
 
-#: ../../source/evidence/capabilities.rst:83 014ff753629343deaf08a6930ce0d6be
+#: ../../source/evidence/capabilities.rst:83 2ec47fbec113403ead32d748853bdcec
 msgid ""
 "``XPERT_ERR_FEEDBACK_INCONSISTENT`` for a contradictory selection "
 "(``update.hpp:139``)"
 msgstr "自相矛盾的选择会得到 ``XPERT_ERR_FEEDBACK_INCONSISTENT`` （``update.hpp:139``）"
 
-#: ../../source/evidence/capabilities.rst:85 361247d7133740659cb0f1500d0204d9
+#: ../../source/evidence/capabilities.rst:85 319a0f21f84441d8b533dc3c7f22298d
 msgid "a selection outside the vocabulary is refused (``update.hpp:160``)"
 msgstr "词表之外的选择会被拒绝（``update.hpp:160``）"
 
-#: ../../source/evidence/capabilities.rst:86 65d50be8569b489181e2f860ca606aa1
+#: ../../source/evidence/capabilities.rst:86 dfc1b68c30ea44dabcd4fa9762c9e00a
 msgid ""
 "a later error leaves earlier attributes already incremented "
 "(``update.hpp:11``)"
 msgstr "后面的错误会让前面那些属性已经加过了（``update.hpp:11``）"
 
-#: ../../source/evidence/capabilities.rst:88 be838496458949cdbed28af20589e369
+#: ../../source/evidence/capabilities.rst:88 4f53c4b799c246b6b8be9af4dcb3048e
 msgid "one call increments each attribute exactly once (``update.hpp:13``)"
 msgstr "一次调用让每个属性恰好加一次（``update.hpp:13``）"
 
-#: ../../source/evidence/capabilities.rst:89 f476f9cf34da444ca5ed51be21775784
+#: ../../source/evidence/capabilities.rst:89 cdee6b0d051349dba0e0c1791cef9fe2
 msgid "``BayesUpdate.JunkSelectionIsRejectedRatherThanSilentlyDropped``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:90 92c8da49e7aa43198176dc06120b1397
+#: ../../source/evidence/capabilities.rst:90 f6507900d7c743c0aa9f7d9243e5d6cd
 msgid "**Threshold roles**"
 msgstr "**阈值角色**"
 
-#: ../../source/evidence/capabilities.rst:91 406ab8785d954c02a093609cff22e72e
+#: ../../source/evidence/capabilities.rst:91 2524bd39f1c24e3aa729703f0ef4c8bf
 msgid "``XPERT_ERR_ROLE`` (``thresholds.hpp:29``)"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:92 5a15d04d4b404e8ba8d4c8503a6f2486
+#: ../../source/evidence/capabilities.rst:92 e512a20265084a2da8c3660897823dc9
 msgid ""
 "``Preference`` cannot instantiate the frozen template "
 "(``thresholds.hpp:39``)"
 msgstr "``Preference`` 无法实例化冻结模板（``thresholds.hpp:39``）"
 
-#: ../../source/evidence/capabilities.rst:93 40c80d173c1c4b50be1481cba752e13e
+#: ../../source/evidence/capabilities.rst:93 bc1fbdbf0a5f4dc98602bd5271875dd8
 msgid "todo -- the run-time guard has no caller (``thresholds.hpp:9``)"
 msgstr "todo —— 运行期门禁没有调用者（``thresholds.hpp:9``）"
 
-#: ../../source/evidence/capabilities.rst:94 6d9330bfa396483786fe7014854bd1dc
+#: ../../source/evidence/capabilities.rst:94 f8777d2ea9c7445fa5c8da5e1e8e81c3
 msgid ""
 "``expected()`` equals ``fallback()`` until the first update "
 "(``thresholds.hpp:65``)"
 msgstr "在第一次更新之前，``expected()`` 等于 ``fallback()`` （``thresholds.hpp:65``）"
 
-#: ../../source/evidence/capabilities.rst:96 6d87eedefde6451fa8503db270c95026
+#: ../../source/evidence/capabilities.rst:96 c7ed3d0a630c42a09ab8ad056564ada6
 msgid "``ThresholdRole.SafetyAndEngineeringRejectUpdate``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:97 03694db2b59b49109f1b3d37084bc3f6
+#: ../../source/evidence/capabilities.rst:97 d15d1c58c70642b5a0361d33754e9a95
 msgid "**Fixed-capacity input**"
 msgstr "**定容输入**"
 
-#: ../../source/evidence/capabilities.rst:98 94bdad0e6b504bd0b46965be5973702d
+#: ../../source/evidence/capabilities.rst:98 40af7573f09a40aca214060607dc48f4
 msgid "``XPERT_ERR_RANGE`` from the guard (``observation.hpp:54``)"
 msgstr "门禁给出的 ``XPERT_ERR_RANGE`` （``observation.hpp:54``）"
 
-#: ../../source/evidence/capabilities.rst:99 9ffe38d2dd7f4d61905f949160e4c89f
+#: ../../source/evidence/capabilities.rst:99 80dbfbde16ba49158b074dbb6760932d
 msgid ""
 "the guard runs before the append, so the overflow never reaches the "
 "container (``observation.hpp:54``)"
 msgstr "门禁在追加之前运行，所以溢出从不到达容器（``observation.hpp:54``）"
 
-#: ../../source/evidence/capabilities.rst:101 66f1920337ee4a05a2e67735387b9928
+#: ../../source/evidence/capabilities.rst:101 ca0b838f961844d0962167b9e6a3c13a
 msgid ""
 "capacity is fixed at compile time; there is no grow path "
 "(``bounds_gate.py:29``)"
 msgstr "容量在编译期固定；没有扩容路径（``bounds_gate.py:29``）"
 
-#: ../../source/evidence/capabilities.rst:103 edbf0a648dbd41879e24262d4727e1b5
+#: ../../source/evidence/capabilities.rst:103 2ee5d0168a4f44eaa21c7b60e721157c
 msgid "the proving test names the capacity symbol (``bounds_gate.py:39``)"
 msgstr "证明用的测试点名了容量符号（``bounds_gate.py:39``）"
 
-#: ../../source/evidence/capabilities.rst:104 0beb7bcca0124f19869ba0eb65de5f4c
+#: ../../source/evidence/capabilities.rst:104 5d97568d9f6d47b0a6b8f0137e37e4c3
 msgid "``Bounds.ObservationRefusesTheFieldPastItsCapacity``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:105 08678759075b431eb2278b66a6e4f6d3
+#: ../../source/evidence/capabilities.rst:105 839aa926ae19462e859e3566ed33fcd6
 msgid "**Pack conformance**"
 msgstr "**包符合性**"
 
-#: ../../source/evidence/capabilities.rst:106 2fb5289c8fb8468782e5fb41832e4f59
+#: ../../source/evidence/capabilities.rst:106 259c3e82e5e14a1eb0dc3705c8f5834f
 msgid ""
 "todo -- findings go to ``skipped`` and ``ok()`` ignores it "
 "(``conformance.hpp:9``)"
 msgstr "todo —— 发现结果进了 ``skipped``，而 ``ok()`` 忽略它（``conformance.hpp:9``）"
 
-#: ../../source/evidence/capabilities.rst:108 c408d0506cd1417086e6803d9abfe4a8
+#: ../../source/evidence/capabilities.rst:108 56036f1c0ffb44a08bdc0481680b0aea
 msgid ""
 "a member a pack does not implement is reported, not failed "
 "(``conformance.hpp:191``)"
 msgstr "包没有实现的成员会被报告，而不是判失败（``conformance.hpp:191``）"
 
-#: ../../source/evidence/capabilities.rst:110 e2ad80cb330442889a4e306d275d4fe4
+#: ../../source/evidence/capabilities.rst:110 5492a1831b144216b3e9e59d6dec850a
 msgid ""
 "a reference-aligned pack returns before the detailed checks record "
 "anything, so a checked report and an unchecked one differ only in "
 "``failures`` (``conformance.hpp:11``)"
-msgstr "参考对齐的包在详细检查记录任何东西之前就返回，所以一份检查过的报告和一份没检查过的报告只在 ``failures`` 上不同（``conformance.hpp:11``）"
+msgstr ""
+"参考对齐的包在详细检查记录任何东西之前就返回，所以一份检查过的报告和一份没检查过的报告只在 ``failures`` "
+"上不同（``conformance.hpp:11``）"
 
-#: ../../source/evidence/capabilities.rst:113 085c067641aa439480aa30989252bf53
+#: ../../source/evidence/capabilities.rst:113 9f30e8e5cc1f4a03aab2aa82b67b7a5a
 msgid ""
 "a declared dimension product that disagrees with the case count fails "
 "(``conformance.hpp:186``)"
 msgstr "声明的维度乘积与用例数不一致即失败（``conformance.hpp:186``）"
 
-#: ../../source/evidence/capabilities.rst:115 cff6a70c2c9147f5afd5df5705825cdd
+#: ../../source/evidence/capabilities.rst:115 68862dd7c7484434a3837bf007c27275
 msgid "``Conformance.IncompletePacksAreNamedNotSilent``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:116 3a16b012eb794cb5899b48012491f859
+#: ../../source/evidence/capabilities.rst:116 396b64c82eb94646bb772cd2acc26525
 msgid "**C ABI**"
 msgstr "**C ABI 接口**"
 
-#: ../../source/evidence/capabilities.rst:117 4197860d9519411f97ff8a2701934d4f
+#: ../../source/evidence/capabilities.rst:117 dddb47b21398438ea007f1b2e0b8c910
 msgid ""
 "an ``xpert_err_t`` return, and ``xpert_err_str`` for its name "
-"(``xpert_api.h:31``)"
-msgstr "返回一个 ``xpert_err_t``，并用 ``xpert_err_str`` 取它的名字（``xpert_api.h:31``）"
+"(``xpert_api.h:40``)"
+msgstr "返回一个 ``xpert_err_t``，并用 ``xpert_err_str`` 取它的名字（``xpert_api.h:40``）"
 
-#: ../../source/evidence/capabilities.rst:119 aed211aee0f642838a49fd77ae61faf0
+#: ../../source/evidence/capabilities.rst:119 722fed926914474b803d2f109b558797
 msgid "a null argument is refused before any work (``bridge.cpp:389``)"
 msgstr "空参数在任何工作之前就被拒绝（``bridge.cpp:389``）"
 
-#: ../../source/evidence/capabilities.rst:120 8ae92e8432f14e2bae8cc0121cb7e126
+#: ../../source/evidence/capabilities.rst:120 f49a7c766bbd4af8a730f8bcdbdea113
 msgid ""
 "an unregistered pack id falls through to ``XPERT_ERR_RANGE`` "
 "(``bridge.cpp:152``)"
 msgstr "未注册的包 id 落进 ``XPERT_ERR_RANGE`` （``bridge.cpp:152``）"
 
-#: ../../source/evidence/capabilities.rst:122 8b4597ff33fe4820a9e9cb3f43e8fa34
+#: ../../source/evidence/capabilities.rst:122 c62dfdb96da54b44a23815a53fce7f96
 msgid "a wrong dimension count is refused, not clamped (``bridge.cpp:104``)"
 msgstr "错误的维度数被拒绝，而不是被夹紧（``bridge.cpp:104``）"
 
-#: ../../source/evidence/capabilities.rst:123 46bd03471176427dba6eba10626c733f
+#: ../../source/evidence/capabilities.rst:123 66b8242150794369bd2a8af5f37d951d
 msgid "``F2Abi.WrongDimensionCountAndUnknownPackAreRefused``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:124 ed0c6fdf21cc46a0b99ddff33600de56
+#: ../../source/evidence/capabilities.rst:124 0736b068e07b4b32bf4dd47011e636f8
 msgid "**Platform primitives**"
 msgstr "**平台原语**"
 
-#: ../../source/evidence/capabilities.rst:125 606f82261d4548499e01f8ea22810bcd
+#: ../../source/evidence/capabilities.rst:125 eda24c267ed84975bcd504da74981780
 msgid ""
 "todo -- neither call returns a status, so a port that never supplied them"
 " reads like one that did (``clock.hpp:9``)"
 msgstr "todo —— 两个调用都不返回状态，所以一个从未提供它们的移植读起来和一个提供了的一样（``clock.hpp:9``）"
 
-#: ../../source/evidence/capabilities.rst:127 8821f33a75044c3abfeb718e3dc3445b
+#: ../../source/evidence/capabilities.rst:127 abf8cdeeb3104e4c8d9468ce64282670
 msgid "na -- nothing is validated; both functions take their arguments and return"
 msgstr "na —— 什么都不校验；两个函数收下参数就返回"
 
-#: ../../source/evidence/capabilities.rst:128 cbb346dad1cc4589aa981f6819859fa5
+#: ../../source/evidence/capabilities.rst:128 3b9be574b2b24f088e23336032283b8f
 msgid ""
 "the pacing call returns a duration, so nothing is delayed unless the "
 "caller waits (``pacing.hpp:9``)"
 msgstr "节拍调用返回一个时长，所以除非调用方等，什么都不会被推迟（``pacing.hpp:9``）"
 
-#: ../../source/evidence/capabilities.rst:130 a0f0cf63923e4fde988fa903cdf29eb3
+#: ../../source/evidence/capabilities.rst:130 25e3f6c5f8cf4b378b359c0d29b59ba8
 msgid ""
 "the object starts disabled, and a seed of zero becomes one so two like-"
 "seeded objects stay repeatable (``pacing.hpp:11``)"
 msgstr "对象启动时是禁用的，而种子为零会变成一，好让两个同种子的对象保持可重复（``pacing.hpp:11``）"
 
-#: ../../source/evidence/capabilities.rst:132 2eb6f7bb5d7142dab6f7c747c3d286db
+#: ../../source/evidence/capabilities.rst:132 6a02a674bd1442c19b3516e8b62c05c1
 msgid "``ResponsePacing.SeedReproducesSequence``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:133 d71f553d01184cdb94cff804b807f148
+#: ../../source/evidence/capabilities.rst:133 e873c7ddf2cb4765a6a6647aecf0d325
 msgid "**State export and import**"
 msgstr "**状态导出与导入**"
 
-#: ../../source/evidence/capabilities.rst:134 acfdd64546fb44a5becf3d66d0f938b4
+#: ../../source/evidence/capabilities.rst:134 bec2654b4bb846099485ab8399a48564
 msgid "``XPERT_ERR_STATE_CORRUPT`` for a malformed blob (``infer.hpp:127``)"
 msgstr "畸形的 blob 得到 ``XPERT_ERR_STATE_CORRUPT`` （``infer.hpp:127``）"
 
-#: ../../source/evidence/capabilities.rst:135 8c52367e2d4a426593abe83f5152ba7e
+#: ../../source/evidence/capabilities.rst:135 73edafaa7bed4b889fa7a29f6f9f9f19
 msgid "todo -- the rule engine's import accepts any blob"
 msgstr "todo —— 规则引擎的导入接受任何 blob"
 
-#: ../../source/evidence/capabilities.rst:136 083101368d7e497c86db7380893ea2a0
+#: ../../source/evidence/capabilities.rst:136 a80267f5ed234eab85f9721d2038fba9
 msgid ""
 "the rule engine exports an empty range and compares no version "
 "(``rule.hpp:97``)"
 msgstr "规则引擎导出空的范围，也不比较版本（``rule.hpp:97``）"
 
-#: ../../source/evidence/capabilities.rst:138 eae7c038bbb341c3b4ba123a9b558bcd
+#: ../../source/evidence/capabilities.rst:138 1301760d5baf486a82ffb4d0a91131ab
 msgid ""
 "a state blob is a version and a byte view, and nothing else "
 "(``decision.hpp:96``)"
 msgstr "一个 state blob 就是一个版本加一个字节视图，没有别的（``decision.hpp:96``）"
 
-#: ../../source/evidence/capabilities.rst:140 74ad6aa35ebe4198bc009a357b2e82b9
+#: ../../source/evidence/capabilities.rst:140 2775700120904af3a2701b733994531c
 msgid "``AdaptiveRollback.BayesSerializeRoundTripPreservesAlpha``"
 msgstr ""
 
-#: ../../source/evidence/capabilities.rst:143 6c5e955c3fd2458987559a6f98ac3e17
+#: ../../source/evidence/capabilities.rst:143 1443f309c9b140ed819ac80a4e92aeb6
 msgid "How to read a cell"
 msgstr "怎么读一个单元格"
 
-#: ../../source/evidence/capabilities.rst:145 cc4d87dad4134444b93ce60a52f688cd
+#: ../../source/evidence/capabilities.rst:145 2d6f466e616f4d12b5062bd1e3a51fd2
 msgid "Four forms appear, with four meanings:"
 msgstr "出现四种形式，四种含义："
 
-#: ../../source/evidence/capabilities.rst:147 34e59212bf02429ea2fd96cdd156f6ef
+#: ../../source/evidence/capabilities.rst:147 780e4bd85b594430b86c915f4829bddd
 msgid ""
 "**A test id.** An assertion exists under that name and a reviewer can "
 "open it. A claim id in the last column is the same idea with one extra "
@@ -453,7 +455,7 @@ msgstr ""
 "**一个测试 id** —— 那个名字下确实存在一条断言，评审者可以打开它。最后一列里的 claim id 是同一个想法多了一跳：claim "
 "指名那道会重读代码的门禁。"
 
-#: ../../source/evidence/capabilities.rst:150 0e794c83a9b34c7eaeec5e5f5ab5ddb7
+#: ../../source/evidence/capabilities.rst:150 772f384b10bb4456a6e24bb6558b5d3b
 msgid ""
 "``none -- reason``. **Nothing is known to be missing on that axis**, and "
 "the reason has to stand alone. It needs a claim at level 3 or above "
@@ -462,29 +464,29 @@ msgstr ""
 "``none -- reason`` —— 那条轴上没有已知的缺失，而理由必须能独立站住。它需要一条 3 级或以上的 "
 "claim（``claim_gate.py:15``），而今天表里没有任何一行够得着。"
 
-#: ../../source/evidence/capabilities.rst:153 9dbcbdb2526c49fbaca7936afcdeebd2
+#: ../../source/evidence/capabilities.rst:153 26c5d05ed5eb4543994e71241caf67ca
 msgid ""
 "``na -- reason``. **The axis does not apply**; a structural property has "
 "no run-time refusal to show."
 msgstr "``na -- reason`` —— 这条轴不适用；一条结构性性质没有可展示的运行期拒绝。"
 
-#: ../../source/evidence/capabilities.rst:155 c6b0e4a37fca40afbb41d9bc43e7bf0c
+#: ../../source/evidence/capabilities.rst:155 b0c5f65fbbb04decbbc50eeeb379a822
 msgid ""
 "``todo -- reason``. **A known hole, written down.** It is a defect with a"
 " name, and the cells below are the page's findings."
 msgstr "``todo -- reason`` —— 一个已知的洞，被写了下来。它是有名字的缺陷，下面那些单元格就是本页的发现。"
 
-#: ../../source/evidence/capabilities.rst:159 857fbfeda2bf45a89c91942973b82bba
+#: ../../source/evidence/capabilities.rst:159 d0560c009ddb4af690a3bea79464a024
 msgid "The cells that read todo"
 msgstr "读作 todo 的单元格"
 
-#: ../../source/evidence/capabilities.rst:161 74c9ca49d9a045479c4397fe5aa96298
+#: ../../source/evidence/capabilities.rst:161 ea6655664735467dba37ee7debe0e13e
 msgid ""
 "Each of these is a capability whose failure a caller cannot observe, and "
 "each one costs something specific:"
 msgstr "下面每一项都是一项失败无法被调用方观察到的能力，而每一项都有具体的代价："
 
-#: ../../source/evidence/capabilities.rst:164 3e9da6ec27a94a158a55cce59c3e9688
+#: ../../source/evidence/capabilities.rst:164 18ea521bd65746c8823704f465323233
 msgid ""
 "**A rule-path allocation has no run-time channel** (``heap_gate.py:11``)."
 " The answer exists at build time and nowhere else; on a running part an "
@@ -493,7 +495,7 @@ msgstr ""
 "**规则路径上的分配没有运行期通道** "
 "（``heap_gate.py:11``）。答案只在构建期存在，别处没有；在运行中的器件上，一次分配是无声的。"
 
-#: ../../source/evidence/capabilities.rst:167 723552b768814bd5b96440059e9d5199
+#: ../../source/evidence/capabilities.rst:167 cb414f1e99084895bc3a72c44ec73a1c
 msgid ""
 "**The conformance report can be green and empty** "
 "(``conformance.hpp:9``). ``ok()`` ignores ``skipped``, so a pack "
@@ -503,7 +505,7 @@ msgstr ""
 "**符合性报告可以全绿而空** （``conformance.hpp:9``）。``ok()`` 忽略 "
 "``skipped``，所以一个没有实现任何可选成员的包会报告正常，而那些从未跑过的检查什么也不算。"
 
-#: ../../source/evidence/capabilities.rst:170 cbce0bf01bb645f7be78b3004d7fdea7
+#: ../../source/evidence/capabilities.rst:170 c50253e7a49244088682d2ca9dcea41a
 msgid ""
 "**The run-time threshold guard has no caller** (``thresholds.hpp:9``). A "
 "code path that expects ``XPERT_ERR_ROLE`` at run time will not get one."
@@ -511,19 +513,19 @@ msgstr ""
 "**运行期的阈值门禁没有调用者** （``thresholds.hpp:9``）。指望在运行期拿到 ``XPERT_ERR_ROLE`` "
 "的代码路径，拿不到。"
 
-#: ../../source/evidence/capabilities.rst:172 5a8eeda13aea4b4fa962ef9e3a4bb1d4
+#: ../../source/evidence/capabilities.rst:172 8001d1f6e8c7424ab6c8eef730fe7657
 msgid ""
 "**A platform port can be missing and look present** (``clock.hpp:9``). A "
 "fallback that returns zero reads exactly like a clock that works."
 msgstr "**平台移植可以缺失，却看起来在场** （``clock.hpp:9``）。返回零的回退读起来和一个能走的时钟一模一样。"
 
-#: ../../source/evidence/capabilities.rst:174 9bc2512b191e424daa198193419a7a03
+#: ../../source/evidence/capabilities.rst:174 cf11fc7b34eb415d9040624a8c689832
 msgid ""
 "**A rule-engine import reads nothing** (``rule.hpp:100``). ``void`` "
 "leaves no channel for a refusal even if the check were added."
 msgstr "**规则引擎的导入什么都不读** （``rule.hpp:100``）。即使把检查加上，``void`` 也没有给拒绝留下通道。"
 
-#: ../../source/evidence/capabilities.rst:177 448f7b021bd54364b5142af2735af766
+#: ../../source/evidence/capabilities.rst:177 67740be323744ad385550bd57dc8cc42
 msgid ""
 "The E1–E4 view of these same capabilities is a separate artifact, ``docs"
 "/evidence-matrix.md``; this page asks what each one owes, not how hard "
@@ -534,29 +536,29 @@ msgstr ""
 "matrix.md``；本页问的是每项欠着什么，而不是它的证据有多硬。任何工具都弥合不了的那四个缺口不在此重复——它们在 "
 ":doc:`/compliance/evidence` 上。"
 
-#: ../../source/evidence/capabilities.rst:183 09bdf7896c284c328bf36ed193748e99
+#: ../../source/evidence/capabilities.rst:183 b879b07dcc2f46379ec52a91bd415659
 msgid "Related"
 msgstr "相关页面"
 
-#: ../../source/evidence/capabilities.rst:185 bac6d68f073749b18d1d9abd084562ba
+#: ../../source/evidence/capabilities.rst:185 c221a7f3ecaf4d04968ebdcf0ba7a6a1
 msgid ""
 "the entry points themselves: :doc:`/reference/core`, "
 ":doc:`/reference/rule`, :doc:`/reference/bayes`, :doc:`/reference/api`"
 msgstr "入口本身：:doc:`/reference/core`、:doc:`/reference/rule`、:doc:`/reference/bayes`、:doc:`/reference/api`"
 
-#: ../../source/evidence/capabilities.rst:187 a2652459744f42cf84147f74a7bd5677
+#: ../../source/evidence/capabilities.rst:187 f8aaa9a0e3224f9c976dc86900eb2535
 msgid "the limits with their pins: :doc:`/evidence/boundaries`"
 msgstr "带钉子的各条限制：:doc:`/evidence/boundaries`"
 
-#: ../../source/evidence/capabilities.rst:188 fa756c3aecef478aa67d26e8ee5799df
+#: ../../source/evidence/capabilities.rst:188 2469fa46ab9b4b9283b12a0022f6f6d5
 msgid "where a claim's level comes from: :doc:`/evidence/usage`"
 msgstr "一条 claim 的等级从哪来：:doc:`/evidence/usage`"
 
-#: ../../source/evidence/capabilities.rst:191 fc8c587440c144e6b83ff9b64dc83dca
+#: ../../source/evidence/capabilities.rst:191 45f2fcfc19d14fccb0c21f0830c3cede
 msgid "What this page does not claim"
 msgstr "本页不声明什么"
 
-#: ../../source/evidence/capabilities.rst:193 9ed6effd90e24a51b22e1a31a7bae8f4
+#: ../../source/evidence/capabilities.rst:193 9dd0fa03e5144163aab6e5e97c5387f8
 msgid ""
 "This page does not claim that any capability is sufficient, complete or "
 "safe: it records what each one emits when it fails, what it refuses, what"

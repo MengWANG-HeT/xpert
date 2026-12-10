@@ -187,7 +187,7 @@ nobody should attach one.
      - ``manifest.hpp:25``
    * - ``XPERT_ABI_VERSION``
      - a protocol counter, not a version
-     - ``xpert_types.h:26``
+     - ``xpert_types.h:29``
 
 ``Origin`` and ``Certainty`` are independent: a value the engine computed can
 still be the fallback one, because the two fields have separate defaults and

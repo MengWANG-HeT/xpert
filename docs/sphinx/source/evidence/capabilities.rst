@@ -115,7 +115,7 @@ The ledger
      - ``Conformance.IncompletePacksAreNamedNotSilent``
    * - **C ABI**
      - an ``xpert_err_t`` return, and ``xpert_err_str`` for its name
-       (``xpert_api.h:31``)
+       (``xpert_api.h:40``)
      - a null argument is refused before any work (``bridge.cpp:389``)
      - an unregistered pack id falls through to ``XPERT_ERR_RANGE``
        (``bridge.cpp:152``)

@@ -146,7 +146,7 @@ Where the numbers come from
 ---------------------------
 
 The numbers in the guard column are error codes: 0 for ``XPERT_OK``, 40 for
-``XPERT_ERR_ROLE`` (``xpert_types.h:51``). The page never types 40; it is the
+``XPERT_ERR_ROLE`` (``xpert_types.h:57``). The page never types 40; it is the
 enum's value.
 
 ``is_learnable`` is a constant each type declares about itself

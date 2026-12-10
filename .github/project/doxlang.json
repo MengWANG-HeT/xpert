@@ -1,0 +1,75 @@
+{
+  "_comment": [
+    "The English manual is built from these headers, and a doc block with no `[en]`/`[zh]` marker",
+    "reaches both builds unchanged: `docs/build.py` assigns a paragraph by its marker, so untagged",
+    "prose is invisible to the language filter. `include/xpert/api/` is clean (L1) because its briefs",
+    "render on the manual's Examples page; the rest is carried here with a count per file (L2).",
+    "",
+    "`carried` is a pin, in both directions: a file that grows another untagged block is red, and a",
+    "file that becomes clean is red until its entry is deleted. That is bounds.json's B1 idiom -- a",
+    "number loosened without editing the declaration is exactly the quiet drift this file exists to",
+    "stop. Progress is visible as the sum going down; it was 237 blocks in 38 files when this ledger",
+    "was written, measured, not estimated."
+  ],
+  "schema": 1,
+  "clean_roots": [
+    "include/xpert/api/"
+  ],
+  "scan": {
+    "roots": [
+      "include",
+      "src",
+      "docs/doxygen/dox"
+    ],
+    "suffixes": [
+      "h",
+      "c",
+      "hpp",
+      "cpp",
+      "dox",
+      "cxx"
+    ]
+  },
+  "why": "These headers are written Chinese-first, so every doc block carries a brief a reader of the English manual cannot read. They are not the surface an example page renders, and translating 237 blocks is its own review: doing it inside a change about something else is how a diff stops being reviewable. The count is pinned so the number can only go down on purpose.",
+  "exit": "translate one file's blocks to the `@brief [en]` / `@brief [zh]` form and delete its entry, exactly as `include/xpert/api/` was emptied; the gate prints the remaining total on every run, so the number that is left is a fact the reader sees rather than a claim this file makes",
+  "carried": {
+    "include/xpert/core/decision.hpp": 7,
+    "include/xpert/core/error.hpp": 3,
+    "include/xpert/core/feedback.hpp": 6,
+    "include/xpert/core/modality.hpp": 4,
+    "include/xpert/core/names.hpp": 3,
+    "include/xpert/core/observation.hpp": 5,
+    "include/xpert/core/registry.hpp": 7,
+    "include/xpert/core/system.hpp": 1,
+    "include/xpert/engine/bayes/infer.hpp": 28,
+    "include/xpert/engine/bayes/json.hpp": 2,
+    "include/xpert/engine/bayes/model.hpp": 9,
+    "include/xpert/engine/bayes/prior.hpp": 1,
+    "include/xpert/engine/bayes/update.hpp": 5,
+    "include/xpert/engine/rule/rule.hpp": 8,
+    "include/xpert/engine/rule/thresholds.hpp": 8,
+    "include/xpert/examples/dishwasher.hpp": 7,
+    "include/xpert/examples/dryer.hpp": 9,
+    "include/xpert/examples/ev_charging.hpp": 8,
+    "include/xpert/examples/hvac_mode.hpp": 8,
+    "include/xpert/examples/irrigation.hpp": 7,
+    "include/xpert/examples/maintenance.hpp": 7,
+    "include/xpert/examples/refrigerator.hpp": 7,
+    "include/xpert/examples/triage.hpp": 7,
+    "include/xpert/examples/washing_machine/rule_pack.hpp": 2,
+    "include/xpert/examples/washing_machine/types.hpp": 20,
+    "include/xpert/examples/washing_machine/washing_api.h": 4,
+    "include/xpert/examples/water_heater.hpp": 7,
+    "include/xpert/pack/conformance.hpp": 6,
+    "include/xpert/pack/domain_list.hpp": 4,
+    "include/xpert/pack/manifest.hpp": 8,
+    "include/xpert/pack/manifest_json.hpp": 1,
+    "include/xpert/pack/pack.hpp": 2,
+    "include/xpert/pack/registry.hpp": 2,
+    "include/xpert/pack/uniform_model.hpp": 7,
+    "include/xpert/pack/vocabulary.hpp": 6,
+    "include/xpert/platform/clock.hpp": 2,
+    "include/xpert/platform/pacing.hpp": 5,
+    "src/api/bridge.cpp": 4
+  }
+}

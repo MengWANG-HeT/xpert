@@ -84,7 +84,7 @@ Three surfaces into the same loop
    * - Python
      - what the C ABI reaches; the indexed entry exists so that callers other
        than C++ can decide packs other than the washing machine
-       (``xpert_api.h:66``)
+       (``xpert_api.h:105``)
      - anything the C ABI cannot reach
 
 The three surfaces are not three implementations. The C ABI's entry points

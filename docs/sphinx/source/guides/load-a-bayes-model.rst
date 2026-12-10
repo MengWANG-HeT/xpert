@@ -212,7 +212,7 @@ How it goes wrong
      - only non-empty is checked (``model.cpp:94``). There is no
        expected-version argument anywhere in the loader, and
        ``XPERT_ERR_MODEL_VERSION`` has no producer in this library
-       (``xpert_types.h:39``)
+       (``xpert_types.h:45``)
      - compare ``model.schema_version`` yourself. The program loads
        ``load-demo-v9`` and prints 0, which is the whole finding
    * - ``infer`` returns success and a ``null`` value

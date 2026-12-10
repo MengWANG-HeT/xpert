@@ -46,7 +46,7 @@ Names this library fixes
      - none -- same reason
    * - macros
      - ``XPERT_`` then upper snake: ``XPERT_ABI_VERSION``,
-       ``XPERT_ERR_ROLE`` (``xpert_types.h:26``)
+       ``XPERT_ERR_ROLE`` (``xpert_types.h:29``)
      - none -- same reason
    * - exported C functions
      - ``xpert_`` then the family: ``xpert_rule_decide`` for the rule side,
@@ -84,22 +84,22 @@ One enum, five families, and the family is the decade.
      - Enforced by
    * - general
      - 0 OK, 1 null argument, 2 out of range, 3 wrong state
-       (``xpert_types.h:32``)
+       (``xpert_types.h:44``)
      - the indexed rule entry checks its pointers and returns 1 before
        dispatching (``bridge.cpp:389``)
    * - model
-     - 10 schema, 11 version, 12 shape (``xpert_types.h:38``)
+     - 10 schema, 11 version, 12 shape (``xpert_types.h:44``)
      - the loader, through its out-parameter (``bridge.cpp:250``)
    * - state
-     - 20 version, 21 corrupt (``xpert_types.h:43``)
+     - 20 version, 21 corrupt (``xpert_types.h:49``)
      - inference, when a stored distribution will not form
        (``infer.hpp:127``)
    * - feedback
-     - 30 inconsistent, 31 out of range (``xpert_types.h:47``)
+     - 30 inconsistent, 31 out of range (``xpert_types.h:53``)
      - the adapt edge, on text it cannot parse (``bridge.cpp:321``)
    * - role
      - 40, a frozen role reached the updatable channel
-       (``xpert_types.h:51``)
+       (``xpert_types.h:57``)
      - ``guard_learnable`` produces it, and nothing in the library calls it
        (``thresholds.hpp:9``)
 

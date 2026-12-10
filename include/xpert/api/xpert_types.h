@@ -21,33 +21,39 @@
 extern "C" {
 #endif
 
-/** ABI 兼容号，不是库版本号；破坏性变更时递增。 */
-// NOLINTNEXTLINE(cppcoreguidelines-macro-usage): C ABI 无 constexpr，版本宏是 C 惯例
+/**
+ * @brief [en] The ABI compatibility number: not the library version, and incremented on a breaking change.
+ * @brief [zh] ABI 兼容号，不是库版本号；破坏性变更时递增。
+ */
+// NOLINTNEXTLINE(cppcoreguidelines-macro-usage): a C ABI has no constexpr, so a version macro is the C convention
 #define XPERT_ABI_VERSION 100
 
-/** 统一错误码：通用 / 模型 / 状态 / 反馈 / 角色 五类。 */
-// NOLINTNEXTLINE(performance-enum-size): C 枚举无基类型语法，sizeof 由编译器决定
+/**
+ * @brief [en] The one error type: five families -- general, model, state, feedback and role.
+ * @brief [zh] 统一错误码：通用 / 模型 / 状态 / 反馈 / 角色 五类。
+ */
+// NOLINTNEXTLINE(performance-enum-size): C has no enum base-type syntax, so the compiler decides sizeof
 typedef enum xpert_err {
-    /* 通用 */
+    /* general */
     XPERT_OK = 0,
     XPERT_ERR_NULL = 1,
     XPERT_ERR_RANGE = 2,
     XPERT_ERR_STATE = 3,
 
-    /* 模型 */
+    /* model */
     XPERT_ERR_MODEL_SCHEMA = 10,
     XPERT_ERR_MODEL_VERSION = 11,
     XPERT_ERR_MODEL_SHAPE = 12,
 
-    /* 状态 */
+    /* state */
     XPERT_ERR_STATE_VERSION = 20,
     XPERT_ERR_STATE_CORRUPT = 21,
 
-    /* 反馈 */
+    /* feedback */
     XPERT_ERR_FEEDBACK_INCONSISTENT = 30,
     XPERT_ERR_FEEDBACK_RANGE = 31,
 
-    /* 角色 */
+    /* role */
     XPERT_ERR_ROLE = 40
 } xpert_err_t;
 

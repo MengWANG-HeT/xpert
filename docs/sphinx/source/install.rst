@@ -134,7 +134,7 @@ one and not the other ships a library reporting a version it is not
 
 ``XPERT_ABI_VERSION`` is a protocol counter, not a version: the header calls it
 a compatibility marker that increments on a breaking change
-(``xpert_types.h:24``), and its value is 100 (``xpert_types.h:26``). It is
+(``xpert_types.h:25``), and its value is 100 (``xpert_types.h:29``). It is
 compared only against the function that returns the same macro, so the
 comparison cannot fail (``xpert_types.h:11``). Treat it as a value to record,
 not a test to run.

@@ -1,0 +1,321 @@
+#!/usr/bin/env python3
+"""xpert docs-language gate — a doc block the language filter cannot see.
+
+`docs/build.py` writes one mirror per language by reading an `[en]` or `[zh]` marker on a doc
+comment. A block with no marker matches neither language, so the filter keeps it verbatim and
+it lands in the English build unchanged. That is how a Chinese manual page reached a reader of
+the English one, and nothing was red about it: the build exited 0 and every gate passed.
+
+Measured on 2026-12-10, before any of this existed: 131 of the manual's English pages carried
+CJK, and the manual's own Examples page for the C surface carried 46 characters -- the briefs of
+`xpert_rule_shape` and `xpert_version_string`, quoted from `xpert_api.h`, whose doc comments
+were Chinese-only. Making the two API headers bilingual took that page to zero and the tree to
+125 pages; the 9699 characters left come from the 38 headers listed in `doxlang.json`.
+
+  L1  nothing under a `clean_roots` path carries CJK unless the line says `[zh]`. This is the
+      rule the C surface meets: its briefs are what an example page renders, so a reader
+      pointed at the API cannot be handed a language they did not ask for. Plain `//` and
+      `/* */` comments count as well as doc blocks, because the filter cannot split those at
+      all -- a marker inside them would be printed literally
+  L2  everywhere else, the number of untagged-CJK doc blocks per file equals what
+      `doxlang.json` records. More is red (a new leak), and fewer is red too: the file became
+      readable and the ledger still says otherwise, which is a stale declaration and reads as
+      coverage (bounds.json's B1 idiom)
+  L3  a file with an untagged block that is neither under `clean_roots` nor carried is red, so
+      a new header cannot join the debt without being named
+
+What is printed whether the run is green or red: the carried total, and the number of CJK lines
+inside plain comments outside `clean_roots`. Those comment lines are not gated -- they reach the
+reader only through Doxygen's source pages, and pinning 367 of them in the same change that
+pins the doc blocks would make two declarations look like one. The count is printed so the
+number is a fact the reader sees rather than a claim this file makes.
+
+`--selftest` builds one tree per rule that must go red.
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+import shutil
+import sys
+import tempfile
+
+PROJECT = pathlib.Path(".github") / "project"
+CONFIG = "doxlang.json"
+CJK = re.compile(r"[\u3000-\u303f\u4e00-\u9fff\uff01-\uff60]")
+MARKER = re.compile(r"\[(?:en|zh)\]")
+
+
+def _load(root: pathlib.Path):
+    path = root / PROJECT / CONFIG
+    try:
+        return json.loads(path.read_text(encoding="utf-8")), None
+    except FileNotFoundError:
+        return None, f"{PROJECT / CONFIG} is missing"
+    except json.JSONDecodeError as exc:
+        return None, f"{PROJECT / CONFIG} does not parse: {exc}"
+
+
+def _sources(root: pathlib.Path, scan: dict) -> list[pathlib.Path]:
+    suffixes = {"." + str(s).lstrip(".") for s in scan.get("suffixes") or []}
+    found = []
+    for rel in scan.get("roots") or []:
+        base = root / str(rel)
+        if not base.is_dir():
+            continue
+        for path in sorted(base.rglob("*")):
+            if path.is_file() and path.suffix in suffixes:
+                found.append(path)
+    return found
+
+
+def _doc_blocks(text: str) -> list[list[str]]:
+    """Every `/** ... */` and `/*! ... */` block, as lists of lines."""
+    blocks, current = [], None
+    for line in text.splitlines():
+        stripped = line.lstrip()
+        if current is None and (
+            stripped.startswith("/**") or stripped.startswith("/*!")
+        ):
+            current = [line]
+            if "*/" in stripped[2:]:
+                blocks.append(current)
+                current = None
+            continue
+        if current is not None:
+            current.append(line)
+            if "*/" in line:
+                blocks.append(current)
+                current = None
+    return blocks
+
+
+def _untagged(blocks: list[list[str]]) -> int:
+    return sum(
+        1
+        for block in blocks
+        if CJK.search("\n".join(block)) and not MARKER.search("\n".join(block))
+    )
+
+
+def _plain_cjk(text: str) -> int:
+    """CJK on a line that is not a doc-comment continuation, so it is a `//` or `/* */` comment."""
+    total = 0
+    for line in text.splitlines():
+        if not CJK.search(line) or MARKER.search(line):
+            continue
+        stripped = line.lstrip()
+        if stripped.startswith(("/**", "/*!", "*")):
+            continue  # a doc block; L1/L2 own it
+        total += 1
+    return total
+
+
+def check(root: pathlib.Path) -> tuple[list[str], list[str]]:
+    doc, err = _load(root)
+    if err:
+        return [err], []
+    failures: list[str] = []
+    facts: list[str] = []
+    clean_roots = [str(p) for p in doc.get("clean_roots") or []]
+    carried = {str(k): int(v) for k, v in (doc.get("carried") or {}).items()}
+    sources = _sources(root, doc.get("scan") or {})
+    if not sources:
+        return [
+            "the scan found no source file: roots/suffixes in doxlang.json match nothing"
+        ], facts
+
+    plain_outside = 0
+    seen: set[str] = set()
+    for path in sources:
+        rel = path.relative_to(root).as_posix()
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        in_clean = any(rel.startswith(prefix) for prefix in clean_roots)
+
+        # L1 is line-based and stricter than L2: inside a clean root, a language marker is the
+        # only way CJK may appear at all.
+        if in_clean:
+            for number, line in enumerate(text.splitlines(), 1):
+                if CJK.search(line) and not MARKER.search(line):
+                    failures.append(
+                        f"L1 {rel}:{number} carries CJK with no [zh] marker; the English manual renders "
+                        f"this file's prose, and a plain comment cannot be split at all"
+                    )
+            continue
+
+        blocks = _untagged(_doc_blocks(text))
+        plain_outside += _plain_cjk(text)
+
+        # L3 runs before L2 so a new file is named as new rather than as a mismatch against 0.
+        if blocks and rel not in carried:
+            failures.append(
+                f"L3 {rel} has {blocks} untagged doc block(s) and is not carried in {PROJECT / CONFIG}; "
+                f"give them [en]/[zh] markers, or declare the file with a count"
+            )
+            continue
+        if rel in carried:
+            seen.add(rel)
+            if blocks != carried[rel]:
+                direction = "grew" if blocks > carried[rel] else "shrank"
+                failures.append(
+                    f"L2 {rel} has {blocks} untagged doc block(s), {PROJECT / CONFIG} records {carried[rel]} "
+                    f"and the count {direction}; a declaration that no longer matches is either a new leak "
+                    f"or a stale entry -- edit one of the two"
+                )
+
+    for rel, recorded in carried.items():
+        if rel not in seen:
+            if not (root / rel).is_file():
+                failures.append(
+                    f"L2 {rel} is carried in {PROJECT / CONFIG} but the file is gone"
+                )
+            elif any(rel.startswith(prefix) for prefix in clean_roots):
+                failures.append(
+                    f"L2 {rel} is carried and also under a clean root; the ledger contradicts L1"
+                )
+            else:
+                failures.append(
+                    f"L2 {rel} is carried with {recorded} untagged block(s) but none was found; delete the "
+                    f"entry, because a green run against a ledger that still lists the file reads as debt "
+                    f"that is really paid"
+                )
+
+    total = sum(carried.values())
+    facts.append(
+        f"L2 {total} untagged doc block(s) carried in {len(carried)} file(s); "
+        f"clean roots: {', '.join(clean_roots) or '(none)'}"
+    )
+    facts.append(
+        f"outside the clean roots, {plain_outside} CJK line(s) sit in plain comments -- counted, not gated "
+        f"(they reach a reader only through Doxygen's source pages)"
+    )
+    return failures, facts
+
+
+# ---------------------------------------------------------------------------
+# --selftest
+# ---------------------------------------------------------------------------
+
+GOOD_DOC = """/**
+ * @brief [en] What it does.
+ * @brief [zh] 它做什么。
+ */
+int f();
+"""
+
+BAD_DOC = """/** 中文说明。 */
+int f();
+"""
+
+CONFIG_TEMPLATE = {
+    "schema": 1,
+    "clean_roots": ["include/xpert/api/"],
+    "scan": {"roots": ["include"], "suffixes": ["h"]},
+    "why": "fixture",
+    "exit": "fixture",
+    "carried": {},
+}
+
+
+def _tree(
+    root: pathlib.Path, files: dict[str, str], carried: dict[str, int] | None = None
+) -> None:
+    for rel, text in files.items():
+        path = root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+    doc = json.loads(json.dumps(CONFIG_TEMPLATE))
+    doc["carried"] = carried or {}
+    (root / PROJECT).mkdir(parents=True, exist_ok=True)
+    (root / PROJECT / CONFIG).write_text(json.dumps(doc, indent=2), encoding="utf-8")
+
+
+def _expect(name: str, marker: str | None, builder) -> bool:
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="doxlang-"))
+    try:
+        builder(tmp)
+        failures, _ = check(tmp)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    hit = any(marker in f for f in failures) if marker else not failures
+    print(f"  [{'ok' if hit else 'MISSED'}] {name}")
+    if not hit:
+        print(f"        expected {'no failure' if marker is None else repr(marker)}")
+        for failure in failures:
+            print(f"        got: {failure}")
+    return hit
+
+
+def selftest() -> int:
+    def bilingual_api(root: pathlib.Path) -> None:
+        _tree(root, {"include/xpert/api/a.h": GOOD_DOC})
+
+    def untagged_api(root: pathlib.Path) -> None:
+        _tree(root, {"include/xpert/api/a.h": BAD_DOC})
+
+    def plain_comment_in_api(root: pathlib.Path) -> None:
+        _tree(root, {"include/xpert/api/a.h": "// 中文行内注释\nint f();\n"})
+
+    def carried_match(root: pathlib.Path) -> None:
+        _tree(root, {"include/xpert/pack/p.h": BAD_DOC}, {"include/xpert/pack/p.h": 1})
+
+    def carried_grew(root: pathlib.Path) -> None:
+        _tree(
+            root,
+            {"include/xpert/pack/p.h": BAD_DOC + BAD_DOC},
+            {"include/xpert/pack/p.h": 1},
+        )
+
+    def carried_shrank(root: pathlib.Path) -> None:
+        _tree(root, {"include/xpert/pack/p.h": GOOD_DOC}, {"include/xpert/pack/p.h": 1})
+
+    def undeclared_file(root: pathlib.Path) -> None:
+        _tree(root, {"include/xpert/pack/p.h": BAD_DOC})
+
+    def declared_file_removed(root: pathlib.Path) -> None:
+        _tree(
+            root,
+            {"include/xpert/pack/other.h": GOOD_DOC},
+            {"include/xpert/pack/p.h": 3},
+        )
+
+    cases = [
+        ("a bilingual file under a clean root passes", None, bilingual_api),
+        ("untagged CJK under a clean root fails", "L1", untagged_api),
+        (
+            "a plain comment with CJK under a clean root fails",
+            "L1",
+            plain_comment_in_api,
+        ),
+        ("a carried file at its recorded count passes", None, carried_match),
+        ("a carried file that grew a block fails", "L2", carried_grew),
+        ("a carried file that became clean fails", "L2", carried_shrank),
+        ("an undeclared file with untagged blocks fails", "L3", undeclared_file),
+        ("a carried file that no longer exists fails", "L2", declared_file_removed),
+    ]
+    passed = sum(1 for name, marker, builder in cases if _expect(name, marker, builder))
+    print(f"  {passed}/{len(cases)} fixtures behaved")
+    return 0 if passed == len(cases) else 1
+
+
+def main() -> int:
+    if "--selftest" in sys.argv:
+        return selftest()
+
+    root = pathlib.Path(".").resolve()
+    failures, facts = check(root)
+    for fact in facts:
+        print(f"[doxlang] {fact}")
+    if failures:
+        print(f"[doxlang] FAIL {len(failures)} problem(s)")
+        for failure in failures:
+            print(f"  - {failure}")
+        return 1
+    print("[doxlang] ok")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

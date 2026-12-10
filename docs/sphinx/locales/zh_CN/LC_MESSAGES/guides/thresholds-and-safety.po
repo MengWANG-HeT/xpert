@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 15:35+0800\n"
+"POT-Creation-Date: 2026-12-10 09:13+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,12 +19,12 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/guides/thresholds-and-safety.rst:2
-#: fd78cce359504198961337f0effa0259
+#: aba6abfffb78435d9ace9fd31c72e342
 msgid "Thresholds and safety roles"
 msgstr "阈值与安全角色"
 
 #: ../../source/guides/thresholds-and-safety.rst:4
-#: 0d943a3c550b4d0dbcc2d04b3108aa05
+#: 41b30a992ba84a7f9f6642de4a11907e
 msgid ""
 "A threshold is a number with a consequence, and its role says who may "
 "change it. This page answers what the roles mean, which of four "
@@ -34,83 +34,83 @@ msgid ""
 msgstr "阈值是一个带后果的数字，它的角色说明谁可以改它。本页回答三个角色各是什么意思、四个把关者里哪一个真的会作答，以及安全限值在哪里仍然可以被覆盖。它不主张任何包经过认证，也不主张角色在运行期被强制执行。"
 
 #: ../../source/guides/thresholds-and-safety.rst:9
-#: 29178b93525844e18cd48ce141c33811
+#: 4265714b83254f7c8a96ddfda2dfb60f
 msgid "Page card"
 msgstr "页面卡片"
 
 #: ../../source/guides/thresholds-and-safety.rst:14
-#: b23e1449f5074b63902477e00af8497f
+#: 2dc0691cbc814553a7b51560fe5ff7b9
 msgid "**Audience**"
 msgstr "**读者**"
 
 #: ../../source/guides/thresholds-and-safety.rst:15
-#: 84bf333cfa394dab8b15ce9ba967b3ac
+#: 214f8e1542574841a57043c3c7999652
 msgid ""
 "an engineer deciding which numbers in a pack may be tuned by feedback and"
 " which may not"
 msgstr "正在决定包里哪些数字可被反馈调整、哪些不可以的工程师"
 
 #: ../../source/guides/thresholds-and-safety.rst:17
-#: e4b2af72fe58437c83e1f7925d051887
+#: fe307a0655954f9e8fa234ceaed38307
 msgid "**Question**"
 msgstr "**问题**"
 
 #: ../../source/guides/thresholds-and-safety.rst:18
-#: c7a0e9f1ea2442648165a88a19f4aae0
+#: df3c17dda5a9421a9b77e81ee336d764
 msgid "what does each role guarantee, and which check enforces it?"
 msgstr "每个角色保证什么，又由哪道检查执行？"
 
 #: ../../source/guides/thresholds-and-safety.rst:19
-#: 3b9bc357ee584c2baad75ca702ce070a
+#: 4cfcc4a7dcd742cab2a65b302daa15bf
 msgid "**Before you start**"
 msgstr "**开始之前**"
 
 #: ../../source/guides/thresholds-and-safety.rst:20
-#: 558ffa99656441f3b1d8f23281d3623f
+#: 911a747ddd0b40d5929d89317b707247
 msgid "a pack with thresholds, a C++17 compiler and the ETL headers"
 msgstr "一个带阈值的包、C++17 编译器和 ETL 头文件"
 
 #: ../../source/guides/thresholds-and-safety.rst:21
-#: fac6dd221e91450c803e60cc49dee70c
+#: b18b1d38b9e64e8bba21ce6c77c27716
 msgid "**After this page**"
 msgstr "**读完本页**"
 
 #: ../../source/guides/thresholds-and-safety.rst:22
-#: 9f7c330838fa4300bcd86c742572c225
+#: c8c3ea3215f84e98b9d434c0dee20fd9
 msgid ""
 "you can place a value in the right role and say which gate would catch a "
 "mistake — and which would not"
 msgstr "你能把一个数值放对角色，并说出哪道门会抓到错误——哪道不会"
 
 #: ../../source/guides/thresholds-and-safety.rst:24
-#: 94b24c94a8174a0584f92bec371c20c4
+#: 8b1d4bccd4d74ef693de6afb430c3993
 msgid "**Evidence**"
 msgstr "**证据**"
 
 #: ../../source/guides/thresholds-and-safety.rst:25
-#: 881b345b62a84e0fb9e323f31eacb5cb
+#: d193d410d6414a9a8d3ece16853260e0
 msgid "``safety-class-a``, ``washing-frozen``"
 msgstr "``safety-class-a``、``washing-frozen``"
 
 #: ../../source/guides/thresholds-and-safety.rst:26
-#: 633898440a554e56a16f74f98db1a250
+#: 02d7f4682e0c47acb37b52ff024ea344
 msgid "**Out of range**"
 msgstr "**不在本页范围**"
 
 #: ../../source/guides/thresholds-and-safety.rst:27
-#: 9268f100ac234c43972d42e16e33c23e
+#: ca45330d8b434019bf75c3f037bec6c4
 msgid ""
 "certifying a pack for IEC 60730; see :doc:`../framework/engines` for the "
 "engine split this chapter assumes"
 msgstr "为 IEC 60730 认证一个包；本章假设的引擎拆分见 :doc:`../framework/engines`"
 
 #: ../../source/guides/thresholds-and-safety.rst:31
-#: e1e81543dfdd49c593ef640c59dbea1e
+#: e31f2dd500044313a91501da5aa85665
 msgid "The task"
 msgstr "任务"
 
 #: ../../source/guides/thresholds-and-safety.rst:33
-#: f6632ff51e8744eaa3acc28d6785ecd0
+#: acf6f097b5504263802ba61c26514b0d
 msgid ""
 "One question per role: is getting this wrong a hazard, a constraint the "
 "appliance must respect, or taste? The answer picks the type that holds "
@@ -118,37 +118,37 @@ msgid ""
 msgstr "每个角色一个问题：弄错这个是危害、是家电必须遵守的约束，还是口味？答案决定用哪个类型来装这个数字，而类型决定存在哪些操作。"
 
 #: ../../source/guides/thresholds-and-safety.rst:37
-#: 391f560c56fd4819adf33951dce386f2
+#: eba2e069772b4f12ace76aa3004485f7
 msgid "The three roles"
 msgstr "三个角色"
 
 #: ../../source/guides/thresholds-and-safety.rst:41
-#: acc5f5f69b0b45818ead1e184e2eff22
+#: 0e2cb6537dcb45919307ecaa4ba6dd66
 msgid "Role"
 msgstr "角色"
 
 #: ../../source/guides/thresholds-and-safety.rst:42
-#: b57015efae624d27887ff5afe08f11df
+#: 15c35acf143d469ea3ee1f6ad27c861d
 msgid "What it is for"
 msgstr "用途"
 
 #: ../../source/guides/thresholds-and-safety.rst:43
-#: 67d8ca11c3794e398385f9afc70ad564
+#: 934fe5a876e34b59a1183913e3c0e661
 msgid "What the library gives you"
 msgstr "库给你什么"
 
 #: ../../source/guides/thresholds-and-safety.rst:44
-#: 4551471a93fd4205ae1dcc32f6d34405
+#: d43e80db315a40c5891fd07157c9830f
 msgid "``Safety``"
 msgstr "``Safety``"
 
 #: ../../source/guides/thresholds-and-safety.rst:45
-#: 22c97087981c43b18ec2dd760a4a735c
+#: 0089edb852a64751a34917e5df6be080
 msgid "a value whose violation is a hazard: a dry-weight ceiling, a scald limit"
 msgstr "违反即为危害的数值：总干重上限、烫伤上限"
 
 #: ../../source/guides/thresholds-and-safety.rst:46
-#: 5c40e5bb1317489b87f53d059c4f6d42
+#: 370768e9fcb24e8a8d03a0dc38ca67d0
 msgid ""
 "``SafetyThreshold<T>``, an alias of ``FrozenThreshold<Safety, T>`` "
 "(``thresholds.hpp:53``); it has a value, a role and no update member"
@@ -157,36 +157,36 @@ msgstr ""
 "的别名（``thresholds.hpp:53``）；它有一个值、一个角色，没有 update 成员"
 
 #: ../../source/guides/thresholds-and-safety.rst:48
-#: 9cc39e1579c44ab89accc3173ff5bc89
+#: c86f9db3a3dd46df96910376f900c7d7
 msgid "``Engineering``"
 msgstr "``Engineering``"
 
 #: ../../source/guides/thresholds-and-safety.rst:49
-#: 4f0d6fe5a8ca4f929845820b2d1ddf7e
+#: 1be038ca3a704134bc655ed6e6242f4c
 msgid ""
 "a boundary the appliance must respect that is not itself a hazard: load "
 "tiers, cycle boundaries"
 msgstr "家电必须遵守、但本身不是危害的边界：负载档、周期边界"
 
 #: ../../source/guides/thresholds-and-safety.rst:51
-#: cf5e75e333c04fd0a17a5c99cc498664
+#: c8e1b4f0cf944346afa551425b39c8ff
 msgid ""
 "``EngineeringThreshold<T>``, the same type at another role "
 "(``thresholds.hpp:56``)"
 msgstr "``EngineeringThreshold<T>``，同一个类型换个角色（``thresholds.hpp:56``）"
 
 #: ../../source/guides/thresholds-and-safety.rst:53
-#: 98454a48c79d49e393984421bd9144fe
+#: 19e8ea40f5bc4b0bb8eae630b43fad1b
 msgid "``Preference``"
 msgstr "``Preference``"
 
 #: ../../source/guides/thresholds-and-safety.rst:54
-#: 56eb242633fc446c94fc1604b21e922e
+#: cd6ec838c96347a7b89578df09e34aea
 msgid "taste, or a default a user may overrule"
 msgstr "口味，或用户可以推翻的默认值"
 
 #: ../../source/guides/thresholds-and-safety.rst:55
-#: aeb98962244c43079729966d7567e2cf
+#: a9d86c1011d44e8fadd191426cc35eba
 msgid ""
 "``ExternalThreshold<T>`` (``thresholds.hpp:63``): fallback, current, "
 "``update``, ``reset``"
@@ -195,22 +195,22 @@ msgstr ""
 "（``thresholds.hpp:63``）：fallback、current、``update``、``reset``"
 
 #: ../../source/guides/thresholds-and-safety.rst:57
-#: 1fc1c432e9a44c048d40951cf285e090
+#: 89282269cfb0482992e50c4b4b3d488a
 msgid "*any of them*"
 msgstr "*其中任何一个*"
 
 #: ../../source/guides/thresholds-and-safety.rst:58
-#: f2bcb2db0e064689bba6164fa17e41a7
+#: a8f3547533574bdc810c4a3ca4ca33d0
 msgid "the role as a manifest string"
 msgstr "作为 manifest 字符串的角色"
 
 #: ../../source/guides/thresholds-and-safety.rst:59
-#: aac94c27166c4639a26117fe3bd3bb93
+#: 2614469845874e5e9db207ea68f9e38a
 msgid "``ThresholdDecl``, three free fields (``manifest.hpp:34``)"
 msgstr "``ThresholdDecl``，三个自由字段（``manifest.hpp:34``）"
 
 #: ../../source/guides/thresholds-and-safety.rst:61
-#: c04e2d141e8e41d7be6d68a15f23adb8
+#: 9e05a81d46294f5c8f52ca0864a21929
 msgid ""
 "The two frozen types and the updatable one are different shapes, not "
 "different permissions on one shape. That is the compile-time half, and it"
@@ -221,91 +221,91 @@ msgstr ""
 "这个词不再意味着任何东西的地方。"
 
 #: ../../source/guides/thresholds-and-safety.rst:65
-#: c92741b3bffc4c0787d450fba9905f67
+#: 29fb03547e91459a8f599329a133f6b8
 msgid "Four gates, and which of them answers"
 msgstr "四道门，以及哪道会作答"
 
 #: ../../source/guides/thresholds-and-safety.rst:69
-#: 9663d36c4c894090b7903451b01814d2
+#: 038a1f74ab3e4ff6aea1ecde82d00fe2
 msgid "Gate"
 msgstr "门"
 
 #: ../../source/guides/thresholds-and-safety.rst:70
-#: b3e4615b0753498fb090d9e0b39aec03
+#: b4a3e02d994f4a6eafbcd293b95a3dbc
 msgid "What it is"
 msgstr "它是什么"
 
 #: ../../source/guides/thresholds-and-safety.rst:71
-#: 77e0797c912e47d893d25993503773bb
+#: 087f39d4f2dd4d6a92a8d2f7519077fc
 msgid "Does it answer?"
 msgstr "会作答吗？"
 
 #: ../../source/guides/thresholds-and-safety.rst:72
-#: fddaab1120cb42c9826fd6952417cdff
+#: d6f8238b4f1b40238b3bbaf98cbe44db
 msgid "the type"
 msgstr "类型本身"
 
 #: ../../source/guides/thresholds-and-safety.rst:73
-#: 08b770c63114437babe193c812c6a5d7
+#: 4578a12993614c878bd5daaf15a2d059
 msgid ""
 "``FrozenThreshold`` refuses ``Preference`` at instantiation "
 "(``thresholds.hpp:39``)"
 msgstr "``FrozenThreshold`` 在实例化时拒绝 ``Preference`` （``thresholds.hpp:39``）"
 
 #: ../../source/guides/thresholds-and-safety.rst:75
-#: fc49d8cd77d24453842ba9f083b56f50
+#: 60d7a7cfb4014ac1acf82b799d1587d5
 msgid "yes, at compile time: the illegal form will not build"
 msgstr "会，编译期：非法形式无法构建"
 
 #: ../../source/guides/thresholds-and-safety.rst:76
-#: 88a31a2073504babbae6aaf1b67c836c
+#: 38b8189186c54b5ca4840960262dc1b9
 msgid "the missing member"
 msgstr "缺失的成员"
 
 #: ../../source/guides/thresholds-and-safety.rst:77
-#: 6ccbfe4c1728496faaac349891e80e7a
+#: e17763e2183c4539a45ba170756fa1c6
 msgid "the frozen types have no ``update``, so the call cannot be written"
 msgstr "冻结类型根本没有 ``update``，所以调用写不出来"
 
 #: ../../source/guides/thresholds-and-safety.rst:78
-#: b6df575bc8644d7c97cd633096519375
+#: cc8b5f6ba11b465d9127c7875ad85907
 msgid "yes, at compile time: neither will that"
 msgstr "会，编译期：那个调用也构建不了"
 
 #: ../../source/guides/thresholds-and-safety.rst:79
-#: d5a14f99396e430585c04ddd3bba87f2
+#: 08d307b1a0c74ba1b4db0477f11102fa
 msgid "``guard_learnable``"
 msgstr "``guard_learnable``"
 
 #: ../../source/guides/thresholds-and-safety.rst:80
-#: 66f491f75b08424ea3b92101c797a9b4
+#: 76e4aee7d61943c19e326d56e174efea
 msgid ""
 "returns ``XPERT_ERR_ROLE`` for Safety and Engineering "
 "(``thresholds.hpp:29``)"
 msgstr "对 Safety 和 Engineering 返回 ``XPERT_ERR_ROLE`` （``thresholds.hpp:29``）"
 
 #: ../../source/guides/thresholds-and-safety.rst:82
-#: cdc46153f23a471c90aa455b5842801c
+#: c36eb390e6474d26980d323db2beb0d2
 msgid "only if you call it; nothing in the library does"
 msgstr "只在你调用它时；库内没有任何代码调用"
 
 #: ../../source/guides/thresholds-and-safety.rst:83
-#: f603de3439f84204971f00f7ff6b79bc
+#: 756db14f220844de9cccf18876769c5b
 msgid "the manifest"
 msgstr "manifest"
 
 #: ../../source/guides/thresholds-and-safety.rst:84
-#: fce6c1881c4e432a95103a0745c6ed6a
+#: d4b02232e1a742c29e89717da5bce41b
 msgid "the role string and the ``learnable`` flag per declaration"
 msgstr "每条声明里的角色字符串与 ``learnable`` 标志"
 
 #: ../../source/guides/thresholds-and-safety.rst:85
-#: b6713f792cd34578ac1760941e97118a
+#: baab4fdab3304c96bd233a6641c6628b
 msgid "no: the conformance pass never reads the list (``conformance.hpp:92``)"
 msgstr "不会：符合性检查从不读这张清单（``conformance.hpp:92``）"
 
 #: ../../source/guides/thresholds-and-safety.rst:88
-#: 96438d22af814404856f457874f15f43
+#: 04cb6dd227204de4943e2c0046fb6ee6
 msgid ""
 "The header says so about itself at ``thresholds.hpp:9``: nothing in the "
 "library calls the guard. And a pack can declare a Safety threshold "
@@ -316,27 +316,27 @@ msgstr ""
 "``learnable = true``，所有检查仍然全绿，因为 manifest 是声明，不是任何检查的对象。"
 
 #: ../../source/guides/thresholds-and-safety.rst:94
-#: 1ea1c038738c46dfb7c2817a83d07135
+#: ff15ec509fab4d99800b5f84f98c8d7b
 msgid "What you need"
 msgstr "你需要什么"
 
 #: ../../source/guides/thresholds-and-safety.rst:100
-#: 38ec674e864f4392bcc295d0e0a797c8
+#: 5674d5902105461a99d5fc3ad05be0c5
 msgid "Header"
 msgstr "头文件"
 
 #: ../../source/guides/thresholds-and-safety.rst:101
-#: 2ee96ac5aab44ee491ad77eda314aa4b
+#: b2492c4ebdf84d06af5c805bd2a5a1c4
 msgid "What it is responsible for"
 msgstr "它负责什么"
 
 #: ../../source/guides/thresholds-and-safety.rst:102
-#: 9e99a7fb482c466c8074fb93e0941eb9
+#: 3c71b904a74f4770ae81b5055aeb8346
 msgid "``xpert/engine/rule/thresholds.hpp``"
 msgstr "``xpert/engine/rule/thresholds.hpp``"
 
 #: ../../source/guides/thresholds-and-safety.rst:103
-#: fe959edebe3b4a60b00da6c9a169fbd5
+#: df921807d0064caca8b8a1da0bc6c55c
 msgid ""
 "``ThresholdRole``, the two frozen aliases, ``ExternalThreshold`` and "
 "``guard_learnable`` — every gate on this page except the manifest"
@@ -345,42 +345,42 @@ msgstr ""
 " manifest 外的每一道门"
 
 #: ../../source/guides/thresholds-and-safety.rst:105
-#: 1921fd4167d845a9ac1c9df67fd48f1d
+#: f16fbec89ad74a95b9d5ea5eaec5d474
 msgid "``xpert/pack/manifest.hpp``"
 msgstr "``xpert/pack/manifest.hpp``"
 
 #: ../../source/guides/thresholds-and-safety.rst:106
-#: cc2f29ac3b07453287bcfc1e6b720024
+#: 83f58eeb630d4d41b4e070f2a030a5f7
 msgid "``ThresholdDecl`` and ``SafetyClass``: the declaration that no check reads"
 msgstr "``ThresholdDecl`` 与 ``SafetyClass``：没有任何检查去读的那份声明"
 
 #: ../../source/guides/thresholds-and-safety.rst:108
-#: 7a9cef7321564332986eb8ff0754b00b
+#: bfd2b7a5ed884525b56152cf823aebfb
 msgid "``xpert/pack/conformance.hpp``"
 msgstr "``xpert/pack/conformance.hpp``"
 
 #: ../../source/guides/thresholds-and-safety.rst:109
-#: d7207fb35f814329808fe5973033dfe2
+#: a0973224233f4e4f899ddfade53192fa
 msgid "``check_rule_pack``, so the probe can be asked whether it noticed"
 msgstr "``check_rule_pack``，这样探针才能被问它有没有注意到"
 
 #: ../../source/guides/thresholds-and-safety.rst:110
-#: af56b431516448c19564a095aaf2d337
+#: e4b50d8276e74f27a8dd4c9f2b061dbc
 msgid "``xpert/examples/washing_machine/rule_pack.hpp``"
 msgstr "``xpert/examples/washing_machine/rule_pack.hpp``"
 
 #: ../../source/guides/thresholds-and-safety.rst:111
-#: 982038b3704440ffb252143239536633
+#: 6ccfd7dc49484ac0a5e247feb24fdba0
 msgid "the only manifest in the tree that declares threshold roles"
 msgstr "树里唯一声明了阈值角色的 manifest"
 
 #: ../../source/guides/thresholds-and-safety.rst:114
-#: 3c9d371dce7d4fa39bc57eddb209e9be
+#: 95dc2bd5f77f43f58c5642eedbdc73d3
 msgid "A minimal program"
 msgstr "一个最小程序"
 
 #: ../../source/guides/thresholds-and-safety.rst:116
-#: 202c4a77680e4145a25066825b6eed9b
+#: 009e0db5415e44168b6126d26235d7a1
 msgid ""
 "The program builds the table above and prints it, then tries the three "
 "ways a value can be held and updated. The declaration of a pack with the "
@@ -389,33 +389,33 @@ msgid ""
 msgstr "程序构建上面的表并打印它，然后试三种持有并更新一个数值的方式。把标志故意写错的那个包声明，就是用来问符合性检查有没有注意到的。"
 
 #: ../../source/guides/thresholds-and-safety.rst:120
-#: 2b30427090fd4f2db35997c7c6e4fb4c
+#: ae10618d761d48caad6982a14b22990e
 msgid ""
 "docs/sphinx/examples/thresholds_and_safety.cxx — three roles, four gates,"
 " computed"
 msgstr "docs/sphinx/examples/thresholds_and_safety.cxx — 三个角色、四道门，全部算出来"
 
 #: ../../source/guides/thresholds-and-safety.rst:128
-#: 501029c248dd48439b5d085fef4183cc
+#: e86df86d6b8f4b6eaecacf4cb38d093a
 msgid ""
 "And the part that is easy to miss: the learnable type is not "
 "parameterised by role, so it will happily hold a safety limit."
 msgstr "还有一处容易漏掉：可学习类型并不按角色参数化，所以它会欣然持有一个安全限值。"
 
 #: ../../source/guides/thresholds-and-safety.rst:131
-#: 9be2fd5a14d84f349cb73bd56551e4a9
+#: 0a845469fac844c1b390572c60221e09
 msgid ""
 "docs/sphinx/examples/thresholds_and_safety.cxx — a safety limit in the "
 "learnable type"
 msgstr "docs/sphinx/examples/thresholds_and_safety.cxx — 可学习类型里的一个安全限值"
 
 #: ../../source/guides/thresholds-and-safety.rst:139
-#: c1fbff66e2c04672b610a95bd772b6e8
+#: b9555adb0df947c285c80a3d15cc05f2
 msgid "It prints:"
 msgstr "它打印："
 
 #: ../../source/guides/thresholds-and-safety.rst:141
-#: cca778c912cb4bb59b6e25ddc585fa52
+#: 5c2bfe34968a4636ab1c3100c732accb
 msgid ""
 "docs/sphinx/examples/thresholds_and_safety.expected — the matrix, the "
 "borrowed limit and a green conformance report"
@@ -424,22 +424,22 @@ msgstr ""
 "矩阵、借用的限值，以及一份全绿的符合性报告"
 
 #: ../../source/guides/thresholds-and-safety.rst:146
-#: e3215b9838f24b1caa87dc3f1f6ac04b
+#: 775d2625bdd643a28fa8083f41cbba7e
 msgid "Where the numbers come from"
 msgstr "数字从哪来"
 
 #: ../../source/guides/thresholds-and-safety.rst:148
-#: baf14763adca4337956ef3d8e0dbf29b
+#: 0ec96379ce9b48a18e6ed3dfa180d229
 msgid ""
 "The numbers in the guard column are error codes: 0 for ``XPERT_OK``, 40 "
-"for ``XPERT_ERR_ROLE`` (``xpert_types.h:51``). The page never types 40; "
+"for ``XPERT_ERR_ROLE`` (``xpert_types.h:57``). The page never types 40; "
 "it is the enum's value."
 msgstr ""
 "门禁列里的数字是错误码：0 是 ``XPERT_OK``，40 是 ``XPERT_ERR_ROLE`` "
-"（``xpert_types.h:51``）。本页从不手写 40；那是枚举的值。"
+"（``xpert_types.h:57``）。本页从不手写 40；那是枚举的值。"
 
 #: ../../source/guides/thresholds-and-safety.rst:152
-#: 65a05259db1746cf94297b877c03c718
+#: 9d592d1540404545a35ea6baa2677435
 msgid ""
 "``is_learnable`` is a constant each type declares about itself "
 "(``thresholds.hpp:46``, ``thresholds.hpp:78``), so the \"update\" column "
@@ -454,7 +454,7 @@ msgstr ""
 "9500：冻结类型拒绝，可学习类型什么都不拒绝。"
 
 #: ../../source/guides/thresholds-and-safety.rst:159
-#: 0ffe4ef2e991452495e44b8ea1d15544
+#: e7729612ae8944e9b33e09f508dbdaba
 msgid ""
 "The washing machine's are the only threshold roles declared in the tree. "
 "They come from that pack's own manifest (``rule_pack.hpp:763``): one "
@@ -466,32 +466,32 @@ msgstr ""
 "``learnable = true``。"
 
 #: ../../source/guides/thresholds-and-safety.rst:165
-#: 3f50cf16b865422f8224bfaf8bf06dbf
+#: c4d074f90c7745d387b9364bdee2e25c
 msgid "How it goes wrong"
 msgstr "出错时是什么样"
 
 #: ../../source/guides/thresholds-and-safety.rst:171
-#: a9adeee39ffd42edbb0c681f362d66dd
+#: 61b42ed0214341d093d402b5a4505198
 msgid "Symptom"
 msgstr "症状"
 
 #: ../../source/guides/thresholds-and-safety.rst:172
-#: 61f7473e114e449785d891eeddd6ffcf
+#: c2f95888d66945b09abc6efafa4ea3a2
 msgid "Cause"
 msgstr "原因"
 
 #: ../../source/guides/thresholds-and-safety.rst:173
-#: 32b0ceee36804076a9bc5be5a8303dea
+#: b814d83217f248d7b153c9d84bdceda8
 msgid "Check"
 msgstr "检查"
 
 #: ../../source/guides/thresholds-and-safety.rst:174
-#: 9aaec68482e24edcbcda497cf52603ca
+#: 8139052e5553448db6dbc2f4e360c2ba
 msgid "a safety limit changes value at run time and nothing objects"
 msgstr "安全限值在运行期被改，却没有任何东西反对"
 
 #: ../../source/guides/thresholds-and-safety.rst:175
-#: 640a43a01da84d1a81358bd38a2dc5be
+#: f2ff24000b5843729ed1ec401d826776
 msgid ""
 "``ExternalThreshold::update`` assigns whatever it is given and never "
 "consults ``role`` (``thresholds.hpp:72``); ``role`` is a constant the "
@@ -501,7 +501,7 @@ msgstr ""
 "（``thresholds.hpp:72``）；``role`` 是类型对自己声明的常量（``thresholds.hpp:77``）"
 
 #: ../../source/guides/thresholds-and-safety.rst:178
-#: 16bd6997e7b848f795dcd938be155708
+#: e178f7c27e5f4ca2869ff5a67d605244
 msgid ""
 "keep the value in ``SafetyThreshold``. The program prints "
 "``expected=9000``, then ``9500`` after one ``update``, from the type that"
@@ -511,12 +511,12 @@ msgstr ""
 "``9500``，而它来自本该是安全的那一个类型"
 
 #: ../../source/guides/thresholds-and-safety.rst:181
-#: e988171e0a8c4ec782262ad4a2478e65
+#: 1bd74e9090b249d19e828258abb78be8
 msgid "``guard_learnable`` returns 40 and the value still changed"
 msgstr "``guard_learnable`` 返回 40，值却仍然变了"
 
 #: ../../source/guides/thresholds-and-safety.rst:182
-#: c3f518739db94192b2093c2b1e0213f5
+#: ed79491be92b4ec5aab6e95827f788c1
 msgid ""
 "it is the only producer of ``XPERT_ERR_ROLE`` (``thresholds.hpp:29``) and"
 " no code in the library calls it (``thresholds.hpp:9``)"
@@ -525,19 +525,19 @@ msgstr ""
 "的唯一产生者（``thresholds.hpp:29``），而库里没有代码调用它（``thresholds.hpp:9``）"
 
 #: ../../source/guides/thresholds-and-safety.rst:184
-#: e51550e65054475fad33249b2a03b581
+#: a7854e8402fb49529c75691b5455cdff
 msgid ""
 "call it yourself before every update, as a check and not as a guarantee. "
 "The program prints 40 for both frozen roles"
 msgstr "每次更新前自己调用它，把它当检查而不是当保证。程序为两个冻结角色都打印 40"
 
 #: ../../source/guides/thresholds-and-safety.rst:186
-#: f8ca6cb1c02a40c7af310b71883b8edc
+#: 2aa8514c03d54a4eb56c655493951c97
 msgid "a manifest marks a Safety threshold learnable and every check is green"
 msgstr "manifest 把 Safety 阈值标成可学习，所有检查仍然全绿"
 
 #: ../../source/guides/thresholds-and-safety.rst:187
-#: 3d56c9ca307d49c3a01635f74781d215
+#: e1cc245f419b45d988f19c7a490ee7b3
 msgid ""
 "``ThresholdDecl`` restates the role and the flag as free data "
 "(``manifest.hpp:34``), and the conformance pass never reads the list "
@@ -547,26 +547,26 @@ msgstr ""
 "把角色与标志重新写成自由数据（``manifest.hpp:34``），而符合性检查从不读这张清单（``conformance.hpp:92``）"
 
 #: ../../source/guides/thresholds-and-safety.rst:190
-#: 94b88cb7307a4e068eb63bfc05a4beb5
+#: 445877f5fef543ed890985d6d477f426
 msgid ""
 "read ``manifest().thresholds`` yourself. The program's probe declares two"
 " wrong flags and prints ``failures=0``"
 msgstr "自己读 ``manifest().thresholds``。程序的探针声明了两个错误标志，并打印 ``failures=0``"
 
 #: ../../source/guides/thresholds-and-safety.rst:192
-#: 490006af14b24f29bec68dd2292c4415
+#: 0a4371ecb1c0462ab092a0ceaf372182
 msgid "``FrozenThreshold<ThresholdRole::Preference, T>`` will not compile"
 msgstr "``FrozenThreshold<ThresholdRole::Preference, T>`` 无法编译"
 
 #: ../../source/guides/thresholds-and-safety.rst:193
-#: 769404c318e14580a35012a4c06a90a1
+#: f3913ada382340da8548f737c15f7236
 msgid ""
 "the ``static_assert`` at ``thresholds.hpp:39``; this is the refusal "
 "working, not a defect"
 msgstr "就是 ``thresholds.hpp:39`` 处的 ``static_assert``；这是拒绝在起作用，不是缺陷"
 
 #: ../../source/guides/thresholds-and-safety.rst:195
-#: 5bf06455dc674068acdb7128f021c786
+#: de54004a337b4b94ae5dbb05133c715e
 msgid ""
 "use ``ExternalThreshold`` for Preference. The program does not "
 "instantiate the illegal form, which is why the page says so instead of "
@@ -574,12 +574,12 @@ msgid ""
 msgstr "Preference 请用 ``ExternalThreshold``。程序没有实例化那个非法形式，所以本页只说明它，而不展示一个构建错误"
 
 #: ../../source/guides/thresholds-and-safety.rst:200
-#: 0747d1280ab34316b22cc0181f6882cb
+#: dcc3f0c9e1d642efa5ea3baac1e90da0
 msgid "Evidence"
 msgstr "证据"
 
 #: ../../source/guides/thresholds-and-safety.rst:202
-#: cc591a1edd244a098dfbd83cdb1e9e4b
+#: dfac060bd4344b7c9f66747486a0927c
 msgid ""
 "Two claim ids cover part of this page. ``safety-class-a`` records that "
 "the washing-machine pack is *intended* for a Class A appliance context, "
@@ -593,7 +593,7 @@ msgstr ""
 "覆盖角色强制执行、编译期约束，或 manifest 未被检查这件事。"
 
 #: ../../source/guides/thresholds-and-safety.rst:209
-#: 50cc9e8f5f0146bfa464d70e9e771044
+#: d37560d476e64edeb1e09d5047b72b5f
 msgid ""
 "This page does not claim that any pack holds a safety approval, that a "
 "Safety threshold is immutable at run time, or that the conformance report"
@@ -605,19 +605,19 @@ msgstr ""
 "update 成员，门禁返回那个错误码，而 manifest 不被读取。"
 
 #: ../../source/guides/thresholds-and-safety.rst:215
-#: 054d9d024dd44c259037d7325ff891ad
+#: 407e10ad8803441c95595dfefb0f48a8
 msgid "Figure"
 msgstr "图"
 
 #: ../../source/guides/thresholds-and-safety.rst:222
-#: 7b327f88a788484db221166a1eafab05
+#: 5163551a702942d78f8d6a61f1e44ff7
 msgid ""
 "three roles against four gates, coloured by whether the gate refuses, "
 "allows or says nothing"
 msgstr "三个角色对四道门，按门是拒绝、放行还是什么都不说着色"
 
 #: ../../source/guides/thresholds-and-safety.rst:222
-#: 4901f246579c4017956342b8c2c27f17
+#: 6ee040f43f014e68948ea1edf7399122
 msgid ""
 "The type column refuses Preference and the update column is its mirror; "
 "the guard column refuses the two frozen roles; the manifest column is "
@@ -630,7 +630,7 @@ msgstr ""
 "``unchecked``，那正是发现本身，而不是图里的空缺。**它不显示认证、标准批准或运行期保证：它显示存在哪些检查，而第四列显示哪里一道也没有。**"
 
 #: ../../source/guides/thresholds-and-safety.rst:229
-#: 97f9d6d16f404360afd08eb6797b0cd2
+#: 6f5d14b8e4b94798b6984400cad64ab1
 msgid ""
 "docs/sphinx/examples/thresholds_and_safety.csv — the twelve rows behind "
 "the figure"
