@@ -41,7 +41,7 @@
   "doc_languages": ["en", "zh"],
   "doc_versions": ["0.1.0"],
   "doc_doxygen_folders": ["include", "src", "docs/doxygen/dox"],
-  "doc_doxygen_suffix": ["h", "c", "hpp", "cpp", "dox", "cxx"],
+  "doc_doxygen_suffix": ["h", "c", "hpp", "cpp", "dox", "cxx", "expected"],
   "trigger_tests": true,
   "saving_tests_log": true,
   "enable_python_bindings": true,

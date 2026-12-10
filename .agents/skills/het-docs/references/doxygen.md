@@ -48,11 +48,13 @@ void test_c_compiler();
   |------|------|------|
   | `docs/doxygen/dox/mainpage.dox` | Landing page, via `@mainpage` | **hard** |
   | `docs/doxygen/dox/demos/` | Example catalogue directory | **hard** |
-  | `docs/doxygen/dox/demos/tutorial.dox` | Tutorial page, via `@example` | **hard** |
-  | `docs/doxygen/dox/demos/*.cxx` | Example code, pulled in by a tutorial's `@include` | **soft**, 0..N |
+  | `docs/doxygen/dox/demos/*.dox` | Tutorial page, via `@example` | **hard**, at least one |
+  | `docs/doxygen/dox/demos/*.cxx` / `*.c` | Example code, named by a tutorial's `@example` | **soft**, 0..N |
+  | `docs/doxygen/dox/demos/*.expected` | The example's recorded stdout, `@include`d by its page | **hard** once the program is named |
 
 - **What "complete" means in fcpp**: a landing page **and** a tutorial that teaches how to use the library. A tutorial without example code is complete — example code is optional. 完备 = 主页 + 教程；示例代码可有可无。
 - **One `.dox` may pull in many `.cxx`** (several `@include` lines in one tutorial). No 1:1 pairing is required. 一个 dox 可对应多个 cxx，不必配对。
+- **Every named program is held to its transcript**: `@example <stem>.cxx` requires `<stem>.expected` beside it, `@include`d by the same page; `doxexamples_gate.py` D1-D4 is what refuses a page whose code does not compile or whose recorded output the program no longer prints. 被 `@example` 命名的程序必须有同名 `.expected` 并在同页 `@include`；D1-D4 拒绝编译不过或输出对不上的页面。
 - `.cxx` is soft only until a tutorial references it: after `@include`/`@example` it is that tutorial's hard dependency. 一旦被引用即转为硬依赖。
 - Wiring: `.dox` files must be reachable by Doxygen's `INPUT`; `@example X` only matches a file sitting **directly** under a listed `EXAMPLE_PATH` (unlike `@include` it ignores `EXAMPLE_RECURSIVE`), which is why `docs/build.py` derives `EXAMPLE_PATH` from where tutorials actually are. `.dox` 进 INPUT；`@example` 只认 EXAMPLE_PATH 的直属目录。
 - `include/` and `src/` carry `.h/.c/.hpp/.cpp` only. include/src 不得出现 .dox/.cxx。

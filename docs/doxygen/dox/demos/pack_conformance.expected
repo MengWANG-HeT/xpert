@@ -1,0 +1,20 @@
+rule pack: dryer_rule
+  pack       dryer_rule
+  ok()       true
+  failures   0
+  skipped    0
+
+rule pack with one defect: off_by_one_rule
+  pack       off_by_one_rule
+  ok()       false
+  failures   1
+    [0] input_case_count() = 15 but the declared dimensions give 16 combinations -- the table is not exhaustive
+  skipped    0
+
+Bayesian pack: dryer_bayes
+  pack       dryer_bayes
+  ok()       true
+  failures   0
+  skipped    0
+
+ok() is failures.empty(): a report with skipped checks can still be ok

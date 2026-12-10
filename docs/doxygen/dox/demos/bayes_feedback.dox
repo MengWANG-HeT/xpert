@@ -1,0 +1,33 @@
+/**
+ * @example bayes_feedback.cxx
+ *
+ * @par [en] What one piece of feedback changes, and what it leaves alone
+ * `apply_feedback()` counts a correction into the cell the observation names. The program prints the posterior before and after four corrections on the same condition, and prints a second condition that nobody corrected. The second keeps its flat posterior, which is the property worth checking: feedback teaches a condition, not a rule that generalises to every cell.
+ *
+ * @par [zh] 一次反馈改变了什么、又没有动什么
+ * `apply_feedback()` 把一次纠正记进观测所指的那个 cell。程序打印同一条件下四次纠正前与纠正后的后验，以及另一条没有人纠正过的条件——后者保持平坦，这正是值得核对的性质：反馈教会的是一个条件，而不是一条能推广到所有 cell 的规则。
+ *
+ * @par [en] One correction is already enough
+ * A flat three-value cell starts at one third each, and a single count puts the taught value at one half, so the answer changes on the first correction. The later rows show the mass concentrating rather than a new behaviour appearing: four corrections leave 1/7, 1/7 and 5/7.
+ *
+ * @par [zh] 一次纠正就够了
+ * 三值 cell 一开始各占三分之一，记入一次之后被教会的那一值就到了一半，所以第一次纠正就改变了答案。后面几行展示的是质量继续集中，而不是出现了新行为：四次之后是 1/7、1/7、5/7。
+ *
+ * @par [en] The same correction with no observation
+ * It is accepted, and it does not move any cell: the library counts it into the model's fallback distribution instead, so the program prints the taught cell again at the end to show it still reads what it read after the fourth correction. A caller that wants a cell to learn has to send the condition with the correction.
+ *
+ * @par [zh] 同一次纠正，但没有观测
+ * 它会被接受，却不移动任何 cell：库改为把它记进模型的回退分布，所以程序在最后再打印一次被教会的 cell，显示它读数与第四次纠正后完全一样。想让某个 cell 学习，就必须连条件一起送。
+ *
+ *
+ * @par [en] Its output
+ * The transcript below is this program's stdout, generated from the program rather than typed, and the manual's build compares the two on every change.
+ *
+ * @par [zh] 它的输出
+ * 下面这份转录是本程序的 stdout，由程序生成而不是手打的；手册构建时会把两者逐字节比对。
+ *
+ * @include bayes_feedback.expected
+ *
+ * @note [en] What this does not claim: that the model has become accurate. It has moved four counts in one cell of an otherwise flat prior; the manual's evidence pages state what would be needed before any accuracy claim is legitimate.
+ * @note [zh] 本页不声称什么：不声称模型因此变准了。它只是在一个其余仍然平坦的先验里，于某一个 cell 中移动了四次计数；要等什么样的证据才谈得上准确率，写在本手册的证据页面上。
+ */

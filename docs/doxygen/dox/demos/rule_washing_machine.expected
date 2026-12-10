@@ -1,0 +1,7 @@
+request                 status  program        temp  spin  minutes
+-------                 ------  -------------  ----  ----  -------
+cotton, light soil           0  Daily            30  1000       51
+wool, light soil             0  Wool             30   600       52
+cotton, soil unknown         0  ProtectMedium    30   600       75
+
+status: 0 Recommendable, 1 SuggestSplit, 2 ReloadReweigh, 3 RetryInput

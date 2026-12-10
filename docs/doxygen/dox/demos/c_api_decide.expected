@@ -1,0 +1,13 @@
+pack triage_rule, version 0.1.0
+dimensions: 2
+  dim 0: 4 value(s)
+  dim 1: 4 value(s)
+
+indices                 label
+-------                 -----
+widespread + blocked    immediate
+single + blocked        high
+widespread + cosmetic   normal
+single + cosmetic       deferred
+
+index 9 past dim 0: refused by xpert_rule_decide

@@ -1,0 +1,23 @@
+the pack declares 16 inputs
+
+fabric     load    temperature_c  minutes  certainty
+---------  ------  -------------  -------  -----------
+cotton     small              70       40  deterministic
+synthetic  small              50       50  deterministic
+wool       small              50       40  deterministic
+unknown    small              50       40  fallback
+cotton     medium             70       60  deterministic
+synthetic  medium             50       50  deterministic
+wool       medium             50       40  deterministic
+unknown    medium             50       40  fallback
+cotton     large              60       80  deterministic
+synthetic  large              50       50  deterministic
+wool       large              50       40  deterministic
+unknown    large              50       40  fallback
+cotton     unknown             50       40  fallback
+synthetic  unknown             50       40  fallback
+wool       unknown             50       40  fallback
+unknown    unknown             50       40  fallback
+
+output_label(wool, large) = low
+is_conservative(wool, large) = true

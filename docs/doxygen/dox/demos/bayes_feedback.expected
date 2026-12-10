@@ -1,0 +1,14 @@
+state               posterior over low/medium/high
+-----               -----------------------------
+before              low=0.3333  medium=0.3333  high=0.3333  -> low
+before, other cell  low=0.3333  medium=0.3333  high=0.3333  -> low
+
+applying feedback "temperature=high" on cotton + large
+after 1             low=0.2500  medium=0.2500  high=0.5000  -> high
+after 2             low=0.2000  medium=0.2000  high=0.6000  -> high
+after 3             low=0.1667  medium=0.1667  high=0.6667  -> high
+after 4             low=0.1429  medium=0.1429  high=0.7143  -> high
+other cell, now     low=0.3333  medium=0.3333  high=0.3333  -> low
+
+no observation: feedback returned 0
+taught cell still   low=0.1429  medium=0.1429  high=0.7143  -> high

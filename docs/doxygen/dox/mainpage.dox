@@ -23,6 +23,11 @@
  *     #include "xpert/examples/washing_machine/rule_pack.hpp"
  *     @endcode
  *
+ * @section examples [en] Examples
+ *     The Examples tab holds one page per call path: the rule engine on the washing machine and on the dryer, the Bayesian engine before and after a piece of feedback, the C surface called from a C program, and the conformance check run on a pack with one deliberate defect. Every page shows its program and that program's recorded output, and the manual's build compares the two on each change, so a page cannot show an output its program does not print.
+ * @section examples [zh] 示例
+ *     示例页按调用路径各有一页：规则引擎在洗衣机与烘干机上、贝叶斯引擎在一次反馈前后、从 C 程序调用 C 表面，以及对一个故意留了一处缺陷的包跑符合性检查。每页都给出程序与该程序记录下来的输出；手册构建时会把两者逐字节比对，所以页面不可能显示一个程序并不打印的输出。
+ *
  * @author HeT-FTI
  * @since 0.1.0
  */

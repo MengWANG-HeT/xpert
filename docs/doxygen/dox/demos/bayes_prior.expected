@@ -1,0 +1,9 @@
+model dryer-uniform-v1, 1 target attribute
+
+condition               posterior over low/medium/high
+---------               -----------------------------
+cotton + large          low=0.3333  medium=0.3333  high=0.3333  -> low
+wool + small            low=0.3333  medium=0.3333  high=0.3333  -> low
+unknown + unknown       low=0.3333  medium=0.3333  high=0.3333  -> low
+nonsense + large        low=0.3333  medium=0.3333  high=0.3333  -> low
+nothing sent            low=0.3333  medium=0.3333  high=0.3333  -> low

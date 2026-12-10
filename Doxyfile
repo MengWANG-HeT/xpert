@@ -52,6 +52,8 @@ ALIASES += "attacher="
 ALIASES += "context=@note"
 
 # support examples source
+# A C caller's page has to be a C file: compiling it as C++ would accept conversions the
+# language it claims does not, so `*.c` is listed beside `*.cxx`.
 EXAMPLE_PATH = %EXAMPLE_DIRS%
-EXAMPLE_PATTERNS = *.cxx
+EXAMPLE_PATTERNS = *.cxx *.c
 EXAMPLE_RECURSIVE = YES

@@ -1,0 +1,33 @@
+/**
+ * @example pack_conformance.cxx
+ *
+ * @par [en] Asking a pack whether it keeps the contract it declares about itself
+ * `check_rule_pack()` and `check_bayes_pack()` are header-only templates: they probe the members a pack supplies and report what they could not verify. The program runs the check on a delivered rule pack, on a second rule pack written inside the file with one defect, and on a delivered Bayesian pack.
+ *
+ * @par [zh] 追问一个包是否守住了它对自身声明的契约
+ * `check_rule_pack()` 与 `check_bayes_pack()` 都是 header-only 模板：它们探测包提供了哪些成员，并报告哪些项没能验证。程序对一个已交付的规则包、一个写在本文件里、只带一处缺陷的规则包，以及一个已交付的贝叶斯包各跑一次。
+ *
+ * @par [en] Why the middle report is the interesting one
+ * A conforming pack reports nothing, which on its own teaches a reader almost nothing. The middle pack declares sixteen inputs and walks fifteen, and the check answers with one sentence naming both numbers. That sentence is the check's own text, not a message this example wrote, so it is the same sentence a caller would get.
+ *
+ * @par [zh] 为什么中间那份报告最值得看
+ * 一个守约的包什么都不报，单看这一点读者几乎学不到东西。中间那个包声明了十六个输入却只走十五个，检查给出的一句话同时点出这两个数。这句话是检查自己的文本，不是本示例写的，所以调用方拿到的也会是同一句。
+ *
+ * @par [en] What the last line warns about
+ * `ok()` is `failures.empty()` and does not look at `skipped`, so a report whose checks could not run still reads as ok. A caller that only asks for the boolean is asking a weaker question than the report can answer, and the printed count is what keeps the two apart.
+ *
+ * @par [zh] 最后一行提醒的是什么
+ * `ok()` 就是 `failures.empty()`，不看 `skipped`，所以一份检查根本没跑起来的报告也会读作 ok。只问布尔的调用方，问的问题比报告能回答的要弱；把计数一起打印出来，才能把两者分开。
+ *
+ *
+ * @par [en] Its output
+ * The transcript below is this program's stdout, generated from the program rather than typed, and the manual's build compares the two on every change.
+ *
+ * @par [zh] 它的输出
+ * 下面这份转录是本程序的 stdout，由程序生成而不是手打的；手册构建时会把两者逐字节比对。
+ *
+ * @include pack_conformance.expected
+ *
+ * @note [en] What this does not claim: that passing means the domain is correct. The check compares a pack with what the pack says about itself; it has no opinion about whether the declared contract is the right one for the clothes, the machine or the standard.
+ * @note [zh] 本页不声称什么：不声称通过就等于这个域是对的。检查比对的是包与包对自身的声明，对「声明的契约本身是否适合这些衣物、这台机器或这项标准」没有意见。
+ */

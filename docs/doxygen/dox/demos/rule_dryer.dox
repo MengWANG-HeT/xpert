@@ -1,0 +1,33 @@
+/**
+ * @example rule_dryer.cxx
+ *
+ * @par [en] The same template on a domain small enough to read whole
+ * The dryer pack declares two dimensions of four values, so its entire decision table is sixteen rows and the program prints all of them. Where the washing machine's table is sampled because its input space is large, this one is exhaustive because it is not: a reader can check every row against the pack header in one sitting.
+ *
+ * @par [zh] 同一个模板，用一个小到能整篇读完的域
+ * 烘干机包声明两个维度、各四个取值，整张决策表就是十六行，程序把它们全打印出来。洗衣机的表因为输入空间大只能取样，这张表因为不大而可以穷尽：读者坐下来就能逐行对着包头文件核对。
+ *
+ * @par [en] What the last four rows show
+ * A fabric or a load size the pack does not know falls to the lowest step with `Certainty::Fallback`, and the other three rows of that block do the same. The fallback is a decision the pack makes and reports, not an error it hands back, so a caller that treats every non-zero status as a failure would misread it.
+ *
+ * @par [zh] 最后四行说明了什么
+ * 包不认识的面料或装载量会落到最低档，`Certainty::Fallback` 标出这一点，同一块里的其余三行同理。回退是包自己做出并报告的一个决策，而不是交回的错误，所以把「非零状态」一律当失败的调用方会读错。
+ *
+ * @par [en] Why the pack also answers a label and a boolean
+ * `output_label()` returns the same decision as a name, and `is_conservative()` says whether that decision is the cautious one. Both are declared by the pack, which is what lets the conformance check enumerate the table and ask whether the fallback is really conservative -- the check in the next pages does exactly that.
+ *
+ * @par [zh] 包为什么还回答一个标签和一个布尔值
+ * `output_label()` 把同一个决策返回成名字，`is_conservative()` 说明该决策是不是保守那一档。两者都由包自己声明，正因如此符合性检查才能枚举整张表并追问「回退是否真的保守」——后面几页的检查做的就是这件事。
+ *
+ *
+ * @par [en] Its output
+ * The transcript below is this program's stdout, generated from the program rather than typed, and the manual's build compares the two on every change.
+ *
+ * @par [zh] 它的输出
+ * 下面这份转录是本程序的 stdout，由程序生成而不是手打的；手册构建时会把两者逐字节比对。
+ *
+ * @include rule_dryer.expected
+ *
+ * @note [en] What this does not claim: the temperatures and durations are example constants taken from the conservative lower bound of published guides, not a safety limit and not a measurement of any machine.
+ * @note [zh] 本页不声称什么：温度与时长是取自公开指南保守下段的示例常量，既不是安全限值，也不是对任何机器的实测。
+ */

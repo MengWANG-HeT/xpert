@@ -1,0 +1,33 @@
+/**
+ * @example bayes_prior.cxx
+ *
+ * @par [en] What an uncalibrated Bayesian pack answers before it has been taught anything
+ * `DryerBayesPack::make_uniform_model()` writes the same concentration into every cell of a sixteen-cell model. The posterior is therefore flat in every cell and `argmax` returns the conservative value only because that value is declared first. The program prints that posterior for five conditions, and all five rows are the same number, which is the point rather than a bug: an even prior has nothing to say about the clothes in the drum.
+ *
+ * @par [zh] 未标定的贝叶斯包在学到任何东西之前会回答什么
+ * `DryerBayesPack::make_uniform_model()` 往十六个 cell 里写入相同的浓度，于是每个 cell 的后验都是平的，`argmax` 之所以返回保守值，只是因为这个值被声明在第一位。程序打印五种条件下该后验，五行是同一个数——这与「保守值恰好排第一」一样，都是这个模型此刻的真实状态。
+ *
+ * @par [en] Why the fifth row is there
+ * A value outside the vocabulary is not quietly placed in a nearby cell. This pack declares no hard condition, so the request is accepted and the unplaceable dimension counts as absent; because every cell of this model is equal, the answer does not change and the table cannot show which cell was chosen. The reader should leave with the rule, not with an impression that the table proves it: a cell is located by the observation, and `infer.hpp` states which dimension kinds are actually validated.
+ *
+ * @par [zh] 最后一行为什么在
+ * 词表之外的取值不会被悄悄放进邻近的 cell。这个包没有声明硬约束维，所以请求被接受、放不进去的那一维按缺失处理；又因为本模型每个 cell 都相等，答案不变，表也显示不出到底选了哪个 cell。读者应该带走的是规则而不是「这张表证明了它」的印象：cell 由观测定位，而哪些维度种类真的被校验，写在 `infer.hpp` 里。
+ *
+ * @par [en] What to do next with a model like this
+ * Nothing in this repository ships trained weights, so every Bayesian pack here is a shell with the right shape and no evidence. The next page shows the only operation that changes that shell: one piece of feedback, counted into one cell.
+ *
+ * @par [zh] 拿到这样的模型之后能做什么
+ * 本仓库没有附带任何训练好的权重，所以这里的每个贝叶斯包都只有正确的形状而没有证据。下一页展示唯一能改变这个壳的操作：一次反馈，记进一个 cell。
+ *
+ *
+ * @par [en] Its output
+ * The transcript below is this program's stdout, generated from the program rather than typed, and the manual's build compares the two on every change.
+ *
+ * @par [zh] 它的输出
+ * 下面这份转录是本程序的 stdout，由程序生成而不是手打的；手册构建时会把两者逐字节比对。
+ *
+ * @include bayes_prior.expected
+ *
+ * @note [en] What this does not claim: these numbers are not a prediction about drying clothes. They describe a prior, and a prior is an assumption the builder wrote down, not a measurement.
+ * @note [zh] 本页不声称什么：这些数字不是对烘干衣物的预测。它们描述一个先验，而先验是构建者写下的假设，不是测量结果。
+ */

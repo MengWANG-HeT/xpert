@@ -1,0 +1,33 @@
+/**
+ * @example c_api_decide.c
+ *
+ * @par [en] The only call path a caller outside C++ has
+ * A C program cannot include the C++ templates, so the library exposes two entry points that take a pack id and indices: `xpert_rule_shape()` for the dimensions, `xpert_rule_decide()` for the decision. The program asks the triage pack for its shape, prints it, and then decides four index pairs. This file is compiled as C, because that is the language it claims to be.
+ *
+ * @par [zh] C++ 之外的调用方唯一可用的调用路径
+ * C 程序无法包含 C++ 模板，所以库给出两条按包 id 与下标工作的入口：`xpert_rule_shape()` 取维度，`xpert_rule_decide()` 取决策。程序向 triage 包问形状、打印出来，再按四组下标做决策。本文件按 C 编译，因为它声称自己就是 C。
+ *
+ * @par [en] Two things the table makes checkable
+ * Dimension 0 changes fastest, which is the same order `input_case()` walks the pack in, so the index pairs in the table can be read against the pack header without a conversion in the head. And an index past the declared range is refused rather than clamped: a clamped index would answer a question the caller never asked, and the last line of the transcript shows the refusal.
+ *
+ * @par [zh] 表里有两点可以直接核对
+ * 第 0 维变化最快，与包的 `input_case()` 遍历顺序相同，所以表里的下标对可以不经换算直接对着包头文件读。越界下标会被拒绝而不是夹紧：夹紧的下标会回答调用方从未问过的问题，转录的最后一行就是这种拒绝。
+ *
+ * @par [en] What the declarations are, and what they are not
+ * The declarations are C, but the library behind them is C++, so the final executable still links the C++ runtime. That is a build instruction rather than a property of this file, and it is the one thing a C caller has to know before the first line compiles.
+ *
+ * @par [zh] 这些声明的性质
+ * 声明是 C，但背后的库是 C++，所以最终可执行文件仍需链接 C++ 运行期。这是编译指令而不是本文件的性质，也是 C 调用方在第一行编译通过之前必须知道的一件事。
+ *
+ *
+ * @par [en] Its output
+ * The transcript below is this program's stdout, generated from the program rather than typed, and the manual's build compares the two on every change.
+ *
+ * @par [zh] 它的输出
+ * 下面这份转录是本程序的 stdout，由程序生成而不是手打的；手册构建时会把两者逐字节比对。
+ *
+ * @include c_api_decide.expected
+ *
+ * @note [en] What this does not claim: that a C caller gets every pack. `xpert_rule_shape()` and `xpert_rule_decide()` cover the rule packs; the Bayesian side has its own entry points, and `xpert_api.h` names the ones that cannot report the buffer size they need.
+ * @note [zh] 本页不声称什么：不声称 C 调用方能用上每个包。`xpert_rule_shape()` 与 `xpert_rule_decide()` 覆盖规则包；贝叶斯一侧有自己的入口，而那些无法报告所需缓冲区大小的入口，`xpert_api.h` 里点了名。
+ */

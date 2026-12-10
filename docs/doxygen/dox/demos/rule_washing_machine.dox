@@ -1,0 +1,35 @@
+/**
+ * @example rule_washing_machine.cxx
+ *
+ * @par [en] The rule engine on the domain that ships with a frozen reference
+ * One request in, one decision out: `WashingRulePack::evaluate()` reads ten fields of each garment and returns a programme, a temperature, a spin speed and a duration. Nothing on this path allocates, and there is no error to handle -- every input the pack accepts produces a decision.
+ *
+ * @par [zh] 带冻结参考的域上的规则引擎
+ * 一个请求进、一个决策出：`WashingRulePack::evaluate()` 读取每件衣物的十个字段，返回程序、温度、转速与时长。这条路径上不分配内存，也没有需要处理的错误——包接受的每个输入都会产生一个决策。
+ *
+ * @par [en] What the table shows
+ * The first two rows differ only in the fabric and land on different programmes, so a reader can see that the output is a decision and not a constant. The third names a soil level the pack does not have; it is neither an error nor a guess, and it reaches the protection programme at the lowest temperature in the table. That is the pack's rule for an input it cannot place, and it is visible in the table rather than described in prose.
+ *
+ * @par [zh] 表格说明了什么
+ * 前两行只有面料不同，落到了不同程序，因此可以看输出是决策而不是常量。第三行给了一个包没有的污渍等级；它既不是错误也不是猜测，而是落到保护程序、取表内最低温度。这是包对「放不进去的输入」的规则，写在表里而不是只写在散文里。
+ *
+ * @par [en] Running it
+ * Compile with the library headers on the include path and run it; the transcript below is this program's own stdout, and the manual's build checks it against the program on every change.
+ *
+ * @par [zh] 运行方式
+ * 把头文件目录放进 include 路径后编译运行；下面的输出就是本程序的 stdout，「文档构建」每次都会拿程序和它逐字节比对。
+ *
+ *
+ * @par [en] Its output
+ * The transcript below is this program's stdout, generated from the program rather than typed, and the manual's build compares the two on every change.
+ *
+ * @par [zh] 它的输出
+ * 下面这份转录是本程序的 stdout，由程序生成而不是手打的；手册构建时会把两者逐字节比对。
+ *
+ * @include rule_washing_machine.expected
+ *
+ * @note [en] The pack also carries a Chinese display name beside each programme identifier. What is printed here is the identifier, so the page reads the same in both languages of the manual; the display name belongs on an operator's screen.
+ * @note [zh] 包在每个程序标识符旁边还带一个中文显示名。这里打印的是标识符，好让本页在手册的两种语言下读起来一样；显示名是给操作员屏幕用的。
+ * @note [en] What this does not claim: that the decision is calibrated for real laundry. The pack is the worked example of a reference-aligned domain, and the manual's domain pages state which parts have a reference and which do not.
+ * @note [zh] 本页不声称什么：不声称该决策对真实衣物已标定。这个包是「参考对齐」域的成品示例，哪些部分有参考、哪些没有，写在各域页面上。
+ */
