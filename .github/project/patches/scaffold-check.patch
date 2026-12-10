@@ -1,3 +1,4 @@
+diff --git a/.github/workflows/ci-orchestrator.yml b/.github/workflows/ci-orchestrator.yml
 --- a/.github/workflows/ci-orchestrator.yml
 +++ b/.github/workflows/ci-orchestrator.yml
 @@ -34,7 +34,7 @@
@@ -9,7 +10,7 @@
  
    # Step 1: Call the metadata controller to analyze metadata.json
    controller:
-@@ -213,8 +213,16 @@
+@@ -213,8 +213,44 @@
      permissions:
        contents: read
      steps:
@@ -23,10 +24,38 @@
          uses: actions/checkout@v7
 +        with:
 +          fetch-depth: 0
++
++      # Two gates compile the manual's example programs and diff each against its recorded
++      # transcript: `docsexamples_gate.py` X7 (23 programs) and `doxexamples_gate.py` D3 (6).
++      # Both abstain per file when the ETL headers are absent, and this job installed nothing,
++      # so every run reported the whole set unchecked while the job stayed green -- a green
++      # that read as "the pages' programs compile" when nothing had compiled them (I57). ETL
++      # is header-only: this downloads 7.8 MB and compiles nothing, and both gates find it in
++      # the Conan cache with no environment variable. The reference comes from
++      # `conandata.yml` rather than a second literal, so a dependency bump moves one line.
++      # Cost measured before adding it: ~6 s cold for the install, 96 s for X7, 23 s for D3 --
++      # inside this job's slot, and the pipeline's critical path stays MegaLinter at 215 s.
++      - name: Install the pinned ETL headers
++        run: |
++          pip install --only-binary :all: conan==2.31.2
++          conan profile detect --force
++          ETL_REF=$(grep -oE '"etl/[0-9][0-9.]*"' conandata.yml | head -1 | tr -d '"')
++          if [ -z "$ETL_REF" ]; then
++            echo "::error::conandata.yml declares no etl requirement, so the examples gates cannot be given headers"
++            exit 1
++          fi
++          conan install --requires="$ETL_REF" --build=never -of "$RUNNER_TEMP/etl"
++          # Assert the same path the gates search (`$HOME/.conan2/p/etl*/p/include`), not merely
++          # that conan exited 0: an install into a different home would leave both gates
++          # abstaining and this job green for the reason it exists to remove.
++          if ! find "$HOME/.conan2/p" -path '*/include/etl/limits.h' | grep -q .; then
++            echo "::error::$ETL_REF did not land in the cache; the examples gates would abstain and this job would be green without compiling the pages' programs"
++            exit 1
++          fi
  
        - name: Run project-owned gates
          run: |
-@@ -266,6 +274,57 @@
+@@ -266,6 +302,57 @@
      uses: ./.github/workflows/semver-release.yml
      secrets: inherit
  

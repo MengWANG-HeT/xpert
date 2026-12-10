@@ -118,19 +118,9 @@ sentence until somebody compiles it.
 What only a local machine can check
 -----------------------------------
 
-Three checks in the pipeline need something a hosted runner does not have, so a green
+Two checks in the pipeline need something a hosted runner does not have, so a green
 cloud run says nothing about them and a red local one may be the machine rather than the
 tree.
-
-**The example programs.** Two gates compile the manual's programs and abstain per file,
-naming where they looked: the Sphinx pages' gate (``docsexamples_gate.py:51``) and the
-Doxygen manual's (``doxexamples_gate.py:281``). The project-gates job installs no Conan
-package, so both report their whole set unchecked. That is deliberate rather than a gap
-waiting to be closed: installing the ETL headers there would put a Conan dependency in the
-job that exists to run without one. Populate the cache once with ``conan create .``, or
-point ``ETL_INC`` at the ETL include directory, and the same commands compile every program
-and diff it against its committed transcript — 23 on the Sphinx side, 6 on the Doxygen side
-when this was written. The counts are not pinned here on purpose: each gate prints its own.
 
 **MegaLinter.** The SAST layer runs inside the pinned container image, so it needs a
 container engine. The native gates in the same workflow — format, tidy, the include guard,
@@ -142,6 +132,16 @@ the first one it lists (``cross_compile_check.py:127``), so two targets sharing 
 can inspect the archive the *other* target built; give each target a cache of its own.
 And ``readelf`` prints in the machine's locale (``cross_compile_check.py:206``) while the
 parse expects the English field names, so a localised machine needs ``LC_ALL=C``.
+
+The example programs used to be a third entry in this list, on the argument that the
+project-gates job should keep installing nothing. It installs the ETL headers now, because
+that argument priced the wrong thing: the headers are 7.8 MB and one ``conan install`` that
+compiles nothing, while the checks it enables — 23 programs on the Sphinx side, 6 on the
+Doxygen side — add about two minutes to a job that finishes ahead of the slowest one anyway.
+Both gates still abstain per file with the paths they looked at, so a machine without Conan
+reports what it did not check instead of failing (``docsexamples_gate.py:51``,
+``doxexamples_gate.py:281``); the difference is that a cloud run no longer lands in that
+state.
 
 One machine's full run, 2026-12-09
 ----------------------------------

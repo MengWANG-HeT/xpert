@@ -104,6 +104,10 @@
         {
           "file": ".github/workflows/ci-build-test.yml",
           "must_contain": "conan==2.31.2"
+        },
+        {
+          "file": ".github/workflows/ci-orchestrator.yml",
+          "must_contain": "conan==2.31.2"
         }
       ],
       "provision": "pip",
