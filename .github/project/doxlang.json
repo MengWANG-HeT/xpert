@@ -34,10 +34,6 @@
   "why": "These headers are written Chinese-first, so every doc block carries a brief a reader of the English manual cannot read. They are not the surface an example page renders, and translating 237 blocks is its own review: doing it inside a change about something else is how a diff stops being reviewable. The count is pinned so the number can only go down on purpose.",
   "exit": "translate one file's blocks to the `@brief [en]` / `@brief [zh]` form and delete its entry, exactly as `include/xpert/api/` was emptied; the gate prints the remaining total on every run, so the number that is left is a fact the reader sees rather than a claim this file makes",
   "carried": {
-    "include/xpert/core/decision.hpp": 7,
-    "include/xpert/core/feedback.hpp": 6,
-    "include/xpert/core/observation.hpp": 5,
-    "include/xpert/core/registry.hpp": 7,
     "include/xpert/engine/bayes/update.hpp": 5,
     "include/xpert/pack/conformance.hpp": 6,
     "include/xpert/pack/domain_list.hpp": 4,

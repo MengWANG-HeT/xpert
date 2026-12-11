@@ -26,23 +26,33 @@
 
 namespace xpert {
 
-/** 观测字段上限（域级输入词表 + 引擎子集并集）。 */
+/**
+ * @brief [en] The ceiling on observed fields: the union of a domain's input vocabulary and the engine's subset of it.
+ * @brief [zh] 观测字段上限：域级输入词表与引擎所用子集的并集。
+ */
 inline constexpr std::size_t kMaxObservationFields = 64;
 
-/** 一条观测：规范名 → 模态值。 */
+/**
+ * @brief [en] One observation: a canonical name mapped to a modal value.
+ * @brief [zh] 一条观测：规范名映射到模态值。
+ */
 struct ObservedField {
     Name name{};
     Modal<Value> value{Modal<Value>::unknown()};
 };
 
-/** 域级输入观测（固定容量，零堆）。 */
+/**
+ * @brief [en] One domain's input observations, at a fixed capacity and allocating nothing.
+ * @brief [zh] 域级输入观测：定容，零堆。
+ */
 class Observation {
   public:
     /**
-     * @brief 写入一条字段（重复名覆盖）。
+     * @brief [en] Write one field, replacing any entry with the same name.
+     * @brief [zh] 写入一条字段；同名字段被覆盖。
      *
-     * 满载且是新字段时返回 `XPERT_ERR_RANGE`：定容容器必须有上界拒绝路径，否则第
-     * `kMaxObservationFields + 1` 条会写越界。
+     * @note [en] A full container and a new name is `XPERT_ERR_RANGE`, because a fixed-capacity container needs a refusal at the bound: without it the `kMaxObservationFields + 1`-th entry writes past the end.
+     * @note [zh] 容器已满且字段名是新的，返回 `XPERT_ERR_RANGE`：定容容器必须有上界拒绝路径，否则第 `kMaxObservationFields + 1` 条会写越界。
      */
     [[nodiscard]] Expected<void> set(Name name, Modal<Value> value) {
         for (auto& f : fields_) {
@@ -58,7 +68,10 @@ class Observation {
         return {};
     }
 
-    /** 按规范名查询；缺失返回 nullptr。 */
+    /**
+     * @brief [en] Look a field up by its canonical name; nullptr when it was never set.
+     * @brief [zh] 按规范名查询；从未写过则返回 nullptr。
+     */
     [[nodiscard]] const Modal<Value>* get(Name name) const {
         for (const auto& f : fields_) {
             if (same_name(f.name, name)) {

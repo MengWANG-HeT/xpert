@@ -21,7 +21,7 @@ The loop in one table
      - the host supplies named fields with a modally attached value; the
        container refuses a new name past its capacity
      - ``Observation::set``
-     - ``observation.hpp:54``
+     - ``observation.hpp:64``
    * - Parse
      - the rule path turns an observation into the domain's own request; a
        refusal is returned, never repaired
@@ -41,7 +41,7 @@ The loop in one table
      - the caller reads the fields, or one label string through the C ABI, and
        decides what to do; nothing here acts
      - ``Decision``; ``xpert_rule_decide``
-     - ``decision.hpp:83``, ``bridge.cpp:387``
+     - ``decision.hpp:98``, ``bridge.cpp:387``
    * - Feedback
      - what happened goes back as evidence and edits the model in place; the
        next decide sees it

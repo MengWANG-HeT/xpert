@@ -23,22 +23,31 @@
 
 namespace xpert {
 
-/** 值来源（值从哪来）。 */
+/**
+ * @brief [en] Where a value came from.
+ * @brief [zh] 值来源，即值从哪来。
+ */
 enum class Origin : std::uint8_t {
-    Supported,  // 本引擎算出的值
-    Prior,      // 本域语义但不计算，填域默认
-    Unsupported // 本引擎语义空间外（没这个概念）
+    Supported,  // this engine computed it
+    Prior,      // the domain has a meaning for it but computes nothing, so the domain default is filled in
+    Unsupported // outside this engine's semantic space, which has no such concept
 };
 
-/** 置信度（值多可信）。 */
+/**
+ * @brief [en] How far the value can be trusted.
+ * @brief [zh] 置信度，即值多可信。
+ */
 enum class Certainty : std::uint8_t {
-    Deterministic, // 规则引擎确定性输出
-    Confident,     // 贝叶斯有证据且众数显著高于均匀
-    Fallback,      // 回退（维度缺失 / 空 cell 回退 m0_alpha）
-    Abstain        // 弃权（硬约束维缺失，拒绝推荐）
+    Deterministic, // the rule engine answered, so the value is decided
+    Confident,     // the Bayesian engine has evidence and its mode stands clear of uniform
+    Fallback,      // a fallback: a dimension was missing, or an empty cell fell back to m0_alpha
+    Abstain        // abstained: a hard dimension was missing, so nothing is recommended
 };
 
-/** 标量值（零堆 tagged struct：`kind` 标签 + int / double / 字符串三个载荷并存）。 */
+/**
+ * @brief [en] A scalar: a tagged struct that allocates nothing, carrying a `kind` tag with the int, double and string payloads all present at once.
+ * @brief [zh] 标量值。零堆的 tagged struct：kind 标签与 int / double / 字符串三个载荷并存。
+ */
 struct Value {
     enum class Kind : std::uint8_t { None, Int, Float, Str };
 
@@ -71,28 +80,40 @@ struct Value {
     static Value none() noexcept { return Value{}; }
 };
 
-/** 域级输出词表上的一条偏赋值。 */
+/**
+ * @brief [en] One field the domain's output vocabulary leaves partly assigned.
+ * @brief [zh] 域级输出词表上的一条偏赋值。
+ */
 struct FieldValue {
-    Name field; // canonical name（权威标识）
+    Name field; // the canonical name, which says what this field is
     Value value;
     Origin origin = Origin::Unsupported;
     Certainty certainty = Certainty::Abstain;
 };
 
-/** 一次决策：域级输出词表上的偏赋值（非拥有视图）。 */
+/**
+ * @brief [en] One decision: partial assignments over the domain's output vocabulary, held as a view that owns nothing.
+ * @brief [zh] 一次决策：域级输出词表上的偏赋值，以非拥有视图持有。
+ */
 struct Decision {
     etl::span<const FieldValue> fields;
 };
 
-/** 审计记录：命中路径 + 快照 + 摘要（C4）。 */
+/**
+ * @brief [en] The audit record kept with a decision: the cell that was hit, its snapshot, and two digests.
+ * @brief [zh] 审计记录：命中的条件格、快照与两份摘要。
+ */
 struct DecisionRecord {
-    Name cell_id{};                        // 条件格 id（规则引擎为空）
-    std::uint64_t alpha_digest = 0;        // 后验浓度摘要
-    std::uint64_t dist_digest = 0;         // 归一化分布摘要
-    std::uint32_t constraints_applied = 0; // 应用过的物理约束位集
+    Name cell_id{};                        // the condition-cell id, empty for the rule engine
+    std::uint64_t alpha_digest = 0;        // a digest of the posterior concentrations
+    std::uint64_t dist_digest = 0;         // a digest of the normalised distribution
+    std::uint32_t constraints_applied = 0; // the physical constraints applied, as a bitset
 };
 
-/** 状态快照：只存数据 + schema_version 头（E7）；bytes 非拥有视图。 */
+/**
+ * @brief [en] A state snapshot: the data plus a `schema_version` header, with `bytes` as a view that owns nothing.
+ * @brief [zh] 状态快照：数据加 schema_version 头；bytes 是非拥有视图。
+ */
 struct StateBlob {
     std::uint32_t schema_version = 0;
     etl::span<const std::uint8_t> bytes{};

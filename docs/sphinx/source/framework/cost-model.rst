@@ -43,15 +43,15 @@ What the engine holds
 
 The rule engine's whole state is one member: a fixed array of output slots
 (``rule.hpp:111``), sized by one constant (``rule.hpp:43``). A ``Decision`` is a
-view over it, not a copy (``decision.hpp:83``), and that is the design's real
+view over it, not a copy (``decision.hpp:98``), and that is the design's real
 cost: the next ``decide`` overwrites what the previous one still points at
 (``rule.hpp:11``). Where the array lives is decided by where you declare the
 engine.
 
 Capacity is a contract: a pack that reports more fields than the buffer holds is
 refused (``rule.hpp:89``), and the containers that feed it refuse their own
-overflow before writing (``observation.hpp:54``, ``vocabulary.hpp:81``,
-``core/registry.hpp:60``).
+overflow before writing (``observation.hpp:64``, ``vocabulary.hpp:81``,
+``core/registry.hpp:74``).
 
 The budget ledger
 -----------------

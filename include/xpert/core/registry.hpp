@@ -24,16 +24,25 @@
 
 namespace xpert {
 
-/** 注册表条目上限。 */
+/**
+ * @brief [en] The ceiling on registry entries.
+ * @brief [zh] 注册表条目上限。
+ */
 inline constexpr std::size_t kMaxRegistryEntries = 128;
 
-/** 一个字段声明：规范名 + 各引擎别名（H2）。 */
+/**
+ * @brief [en] One field declaration: a canonical name plus each engine's alias for it.
+ * @brief [zh] 一个字段声明：规范名加各引擎的别名。
+ */
 struct FieldDecl {
     Name canonical{};
     Name rule_alias{};
     Name bayes_alias{};
 
-    /** 别名解析（无匹配时回退规范名）。 */
+    /**
+     * @brief [en] Resolve an alias to its canonical name, returning an empty name when nothing matches.
+     * @brief [zh] 把别名解析成规范名；没有匹配时返回空名。
+     */
     [[nodiscard]] Name resolve(Name alias) const {
         if (same_name(alias, canonical) || same_name(alias, rule_alias) || same_name(alias, bayes_alias)) {
             return canonical;
@@ -42,13 +51,18 @@ struct FieldDecl {
     }
 };
 
-/** 运行期字段注册表（固定容量，零堆）。 */
+/**
+ * @brief [en] The runtime field registry: a fixed capacity that allocates nothing.
+ * @brief [zh] 运行期字段注册表：定容，零堆。
+ */
 class FieldRegistry {
   public:
     /**
-     * @brief 追加一条声明；重复 canonical 覆盖。
+     * @brief [en] Append a declaration, replacing any entry with the same canonical name.
+     * @brief [zh] 追加一条声明；规范名相同的条目被替换。
      *
-     * 满载且是新 canonical 时返回 `XPERT_ERR_RANGE`。
+     * @note [en] A registry that is full and a canonical name that is new is `XPERT_ERR_RANGE`: a re-registration of an existing field still succeeds, because it replaces rather than grows.
+     * @note [zh] 注册表已满且规范名是新的，返回 `XPERT_ERR_RANGE`；重新注册已有字段仍然成功，因为它替换而不是增长。
      */
     [[nodiscard]] Expected<void> add(FieldDecl decl) {
         for (auto& e : entries_) {
@@ -64,7 +78,10 @@ class FieldRegistry {
         return {};
     }
 
-    /** 按规范名查询；缺失返回 nullptr。 */
+    /**
+     * @brief [en] Look a field up by its canonical name; nullptr when it is not there.
+     * @brief [zh] 按规范名查询；没有则返回 nullptr。
+     */
     [[nodiscard]] const FieldDecl* find(Name canonical) const {
         for (const auto& e : entries_) {
             if (same_name(e.canonical, canonical)) {
@@ -74,7 +91,10 @@ class FieldRegistry {
         return nullptr;
     }
 
-    /** 按任意别名查询；缺失返回 nullptr。 */
+    /**
+     * @brief [en] Look a field up by any of its aliases; nullptr when none of them matches.
+     * @brief [zh] 按任一别名查询；都不匹配则返回 nullptr。
+     */
     [[nodiscard]] const FieldDecl* find_by_alias(Name alias) const {
         for (const auto& e : entries_) {
             if (same_name(e.resolve(alias), e.canonical) && !same_name(e.resolve(alias), kNoName)) {

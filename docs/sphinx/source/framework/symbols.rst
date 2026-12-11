@@ -109,7 +109,7 @@ The symbol table
      - how many fields one observation holds
      - count
      - the container
-     - ``observation.hpp:30``
+     - ``observation.hpp:33``
    * - ``kMaxVocabularyFields``
      - the same bound, counted per list
      - count
@@ -178,10 +178,10 @@ nobody should attach one.
    * - ``Origin``
      - where a value came from: computed here, a domain default, or outside
        this engine's vocabulary
-     - ``decision.hpp:27``
+     - ``decision.hpp:30``
    * - ``Certainty``
      - how much the engine trusts it
-     - ``decision.hpp:34``
+     - ``decision.hpp:40``
    * - ``SafetyClass``
      - the context a pack is intended for
      - ``manifest.hpp:28``
@@ -191,7 +191,7 @@ nobody should attach one.
 
 ``Origin`` and ``Certainty`` are independent: a value the engine computed can
 still be the fallback one, because the two fields have separate defaults and
-were never combined into one scale (``decision.hpp:78``, ``decision.hpp:79``).
+were never combined into one scale (``decision.hpp:90``, ``decision.hpp:91``).
 
 What this page does not claim
 -----------------------------

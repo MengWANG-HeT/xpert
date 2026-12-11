@@ -38,7 +38,7 @@ Names this library fixes
      - none -- same reason
    * - constants
      - ``k`` then UpperCamel: ``kMaxObservationFields``
-       (``observation.hpp:30``), ``kDryWeightLimitG``
+       (``observation.hpp:33``), ``kDryWeightLimitG``
      - none -- same reason
    * - data members
      - lower_snake; a private member adds a trailing underscore: ``buffer_``

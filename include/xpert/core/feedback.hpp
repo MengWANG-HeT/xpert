@@ -22,26 +22,44 @@
 
 namespace xpert {
 
-/** 反馈通道（形式开放）。 */
+/**
+ * @brief [en] The feedback channel. Which forms a channel may take is deliberately left open.
+ * @brief [zh] 反馈通道。它可以是哪些形式，刻意保持开放。
+ */
 enum class FeedbackKind : std::uint8_t {
-    HumanSelection, // 用户选值（user_value / recommended_value / was_modified）
-    SensorReading   // 传感器读数（带不确定性，依似然族更新）
+    HumanSelection, // a person chose the value, which is what fills user_value, recommended_value and was_modified
+    SensorReading   // an instrument read it: the reading carries an uncertainty and updates through a likelihood family
 };
 
-/** 一条反馈证据。 */
+/**
+ * @brief [en] One piece of feedback evidence.
+ * @brief [zh] 一条反馈证据。
+ */
 struct Feedback {
     FeedbackKind kind = FeedbackKind::HumanSelection;
 
-    /** 目标字段（attribute_id / canonical name）。 */
+    /**
+     * @brief [en] The field this feedback is about, by attribute id or canonical name.
+     * @brief [zh] 这条反馈针对的字段，按 attribute id 或规范名给出。
+     */
     Name field{};
 
-    /** 用户选值或传感器读数。 */
+    /**
+     * @brief [en] What was chosen or read: a person's choice on one channel, an instrument's reading on the other.
+     * @brief [zh] 用户选值或传感器读数：一个通道是人选的，另一个是仪器读的。
+     */
     Value user_value{};
 
-    /** 本次推荐值（HumanSelection 追溯 + 差分对齐）。 */
+    /**
+     * @brief [en] What this run recommended, kept so a human choice can be traced back and so the two can be aligned by difference.
+     * @brief [zh] 本次推荐值；留着它，人选的记录才能被追溯，两者也才能按差分对齐。
+     */
     Value recommended_value{};
 
-    /** user_value != recommended_value 时为 true（确认偏置可观测钩子）。 */
+    /**
+     * @brief [en] True when `user_value` differs from `recommended_value`, which is what makes confirmation bias observable.
+     * @brief [zh] user_value 与 recommended_value 不同时为 true，确认偏置因此可被观测。
+     */
     bool was_modified = false;
 };
 

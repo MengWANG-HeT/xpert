@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 11:20+0800\n"
+"POT-Creation-Date: 2026-12-11 08:50+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,373 +19,373 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/reference/core.rst:2 d73cc1a4378e4901a193de0d92a76556
+#: ../../source/reference/core.rst:2 19a6f7ed37794edb9b579c1b15b52500
 msgid "Core types"
 msgstr "核心类型"
 
-#: ../../source/reference/core.rst:4 560c874927514eaaa766282f7479ef8c
+#: ../../source/reference/core.rst:4 bb6f57b449dd45f4a85a260159ed3dc3
 msgid ""
 "The values the two engines exchange, and the check a pack has to pass. "
 "Nothing here computes: the group is value types and two fixed-capacity "
 "containers."
 msgstr "两个引擎交换的值，以及一个域包必须通过的检查。这里没有任何计算：本组是值类型和两个定容容器。"
 
-#: ../../source/reference/core.rst:8 f58ade8f175347c994acb2c45cd7a8b7
+#: ../../source/reference/core.rst:8 c5de641df741477d8ca9771a3cfdee77
 msgid "This group serves"
 msgstr "本组服务于什么"
 
-#: ../../source/reference/core.rst:10 38313bbb6aee4b35b92aafa1128f052b
+#: ../../source/reference/core.rst:10 539cf64fb8734eed85f8161cab4c1a39
 msgid ""
 "Read this page when you are writing a pack and need to know what the "
 "engine hands back, when you are filling an observation before a decision,"
 " or when you are reading a decision and have to act on it."
 msgstr "当你在写一个域包、需要知道引擎交还什么时，当你为一次决策填写观测时，或者当你在读一次决策、必须据此行动时，读这一页。"
 
-#: ../../source/reference/core.rst:15 daa1ad7d5dce444f89ffb720b9021224
+#: ../../source/reference/core.rst:15 1ab31410ee66410498faf7e9b8fdb806
 msgid "Entry points"
 msgstr "入口"
 
-#: ../../source/reference/core.rst:17 c7ef65a790a545b1a464f692801a172b
+#: ../../source/reference/core.rst:17 a99bf0f8c86f474bbd49e6649e90c692
 msgid ""
 "Eight calls cover the group. The Failure column is never blank: where an "
 "operation is total, the cell says so."
 msgstr "八个调用覆盖本组。失败情形一列从不留空：某个操作是全函数时，单元格会这么写。"
 
-#: ../../source/reference/core.rst:24 ce6a87201bfc4f9eb8c7523da5065632
+#: ../../source/reference/core.rst:24 8513b807b03041f59ad0c8d1a209389a
 msgid "Entry"
 msgstr "入口"
 
-#: ../../source/reference/core.rst:25 961be7383c4149ef978b120986b6d8c8
+#: ../../source/reference/core.rst:25 2673924fba9c4ae9a5c31727e14c0615
 msgid "Input"
 msgstr "输入"
 
-#: ../../source/reference/core.rst:26 591b657d5bc44aca8fc6320d86933540
+#: ../../source/reference/core.rst:26 b80e6af340d1406c9945f414d2ca07f7
 msgid "Returns"
 msgstr "返回"
 
-#: ../../source/reference/core.rst:27 020404c27281479280b961a336a8dec4
+#: ../../source/reference/core.rst:27 ecdd97c06b9d4e489990e067dec0b0c3
 msgid "Failure"
 msgstr "失败情形"
 
-#: ../../source/reference/core.rst:28 fcfdb1bea39a4913ab93eca26d60929d
+#: ../../source/reference/core.rst:28 76d264177263463480cdd54f7635391c
 msgid "``Observation::set``"
 msgstr "``Observation::set``"
 
 #: ../../source/reference/core.rst:29 ../../source/reference/core.rst:104
-#: 0d8a6297367848cc9866182d2e4dc1da d306b4a6259f4eb79914158a8064f948
+#: 1be55756caee47be90baea8e24938907 b39281f0cbdc4678940aa41094c689b8
 msgid "a name and a ``Modal<Value>``"
 msgstr "一个名称和一个 ``Modal<Value>``"
 
 #: ../../source/reference/core.rst:30 ../../source/reference/core.rst:38
-#: 1a6a42c90ad5403f86aa488735afc2c1 95db47d0e0124c128606694c46c83550
+#: 68a9229fdddc4243a885084291536c01 6e1f5511a1fd4f8a97fcacd6d235ad71
 msgid "``Expected<void>``"
 msgstr "``Expected<void>``"
 
-#: ../../source/reference/core.rst:31 26705fe6bd704359934998c6fa5ab261
+#: ../../source/reference/core.rst:31 d47eec1337a84d7c9bcbd16d22c73625
 msgid "``XPERT_ERR_RANGE`` when the container is full and the name is new"
 msgstr "容器已满且该名称是新的时返回 ``XPERT_ERR_RANGE``"
 
-#: ../../source/reference/core.rst:32 46eb3b6f141d48a5a3541858860f8564
+#: ../../source/reference/core.rst:32 99ad0347dbc54119a56322d5c7a0c995
 msgid "``Observation::get``"
 msgstr "``Observation::get``"
 
-#: ../../source/reference/core.rst:33 612525cce95a4fb7bb144949745a7454
+#: ../../source/reference/core.rst:33 b523944f230e4b7483bec1e49249cc11
 msgid "a name"
 msgstr "一个名称"
 
-#: ../../source/reference/core.rst:34 c7448c60236e4a1b88773c17c35516db
+#: ../../source/reference/core.rst:34 87fa47f2898a4d95b0570c3c05c050e8
 msgid "``const Modal<Value>*``"
 msgstr "``const Modal<Value>*``"
 
-#: ../../source/reference/core.rst:35 ab58fb8927ae4a2aa1baca78b6ad6220
+#: ../../source/reference/core.rst:35 9e101064837242b1ad308cfd04656e33
 msgid "cannot fail; ``nullptr`` when the name is absent"
 msgstr "不会失败；名称不存在时返回 ``nullptr``"
 
-#: ../../source/reference/core.rst:36 dce456ac05de4a5db2e7dafd18a46fbd
+#: ../../source/reference/core.rst:36 be2aae89367b486cba98b195042ea9c6
 msgid "``FieldRegistry::add``"
 msgstr "``FieldRegistry::add``"
 
-#: ../../source/reference/core.rst:37 f49ef5f8eaa142ea8c944625e9b74166
+#: ../../source/reference/core.rst:37 aa946d0923e94eb98b205c1108c53ad4
 msgid "a ``FieldDecl``"
 msgstr "一个 ``FieldDecl``"
 
-#: ../../source/reference/core.rst:39 f95d27891cc34b29937b288fff4e8c94
+#: ../../source/reference/core.rst:39 c0534fddb0ac4416a564373273be3449
 msgid "``XPERT_ERR_RANGE`` when full and the canonical name is new"
 msgstr "已满且规范名是新的时返回 ``XPERT_ERR_RANGE``"
 
-#: ../../source/reference/core.rst:40 c999e1ba26f642f5a2fcb6835afb4536
+#: ../../source/reference/core.rst:40 9321fe5f34494422bde8268144f20d70
 msgid "``FieldRegistry::find``"
 msgstr "``FieldRegistry::find``"
 
-#: ../../source/reference/core.rst:41 01ef0f2c2b4742b9add885f90c71ecd9
+#: ../../source/reference/core.rst:41 9976e1f2cda84bdeb35ccf0f16cba858
 msgid "a canonical name"
 msgstr "一个规范名"
 
 #: ../../source/reference/core.rst:42 ../../source/reference/core.rst:46
-#: 0f9eb83f27744649ab4919df761957e2 10255000da584b94983a41280b33a599
+#: a59b3ea739f74f5db03b36684efec719 bf97fe385a0c4d62b550c473f705b2dd
 msgid "``const FieldDecl*``"
 msgstr "``const FieldDecl*``"
 
-#: ../../source/reference/core.rst:43 4bd8a16978fc44fbacb737c851a73c1c
+#: ../../source/reference/core.rst:43 9ee1ee6a5e564bfb9e554fdd376e476f
 msgid "cannot fail; ``nullptr`` when absent"
 msgstr "不会失败；不存在时返回 ``nullptr``"
 
-#: ../../source/reference/core.rst:44 9bf879eacfc14b0fbe00890b04268f06
+#: ../../source/reference/core.rst:44 fd127311461c4fadbb13833245b5e315
 msgid "``FieldRegistry::find_by_alias``"
 msgstr "``FieldRegistry::find_by_alias``"
 
 #: ../../source/reference/core.rst:45 ../../source/reference/core.rst:49
-#: d1dd2b3645c74373b60208853552e239 f8c58569fd8d408fa47571c5dd3372f8
+#: 0f8bb563210245088eaf40172c0132f5 9b54ceafe7c248ef90a90413cda2caf6
 msgid "an alias"
 msgstr "一个别名"
 
-#: ../../source/reference/core.rst:47 867809f7055b4103917ea320b2cbfb72
+#: ../../source/reference/core.rst:47 840c6e88a64a4df2b17f54d429b7ac8f
 msgid "cannot fail; ``nullptr`` when no entry matches"
 msgstr "不会失败；没有条目匹配时返回 ``nullptr``"
 
-#: ../../source/reference/core.rst:48 de5421da18a240ffa656f73adef09d7c
+#: ../../source/reference/core.rst:48 9a2e30a4a0eb42f88edb0b322ba8a1ba
 msgid "``FieldDecl::resolve``"
 msgstr "``FieldDecl::resolve``"
 
-#: ../../source/reference/core.rst:50 84bd63c2cf6148fa9c492d0ff0f6c170
+#: ../../source/reference/core.rst:50 3992524d1a4c4a80a0753e563a48f401
 msgid "``Name``"
 msgstr "``Name``"
 
-#: ../../source/reference/core.rst:51 4022a5e5dd6a43c4a57669ab1de7e248
+#: ../../source/reference/core.rst:51 a0d58754c1454a2f850ad1034c2e621e
 msgid "cannot fail; ``kNoName`` when nothing matches"
 msgstr "不会失败；没有匹配时返回 ``kNoName``"
 
-#: ../../source/reference/core.rst:52 7655bc80c3cb4b2193c90b07f37c8571
+#: ../../source/reference/core.rst:52 de86eb8ff0f948409ad0dbaccea0c6f1
 msgid "``Value::integer``"
 msgstr "``Value::integer``"
 
-#: ../../source/reference/core.rst:53 3c53ad509d904428b4bbe6b1a40457b0
+#: ../../source/reference/core.rst:53 8f095da13e0d4ef0b365586c68704ebf
 msgid "a ``std::int64_t``"
 msgstr "一个 ``std::int64_t``"
 
-#: ../../source/reference/core.rst:54 80b0c214a3da4b208684a57afb2e1dc5
+#: ../../source/reference/core.rst:54 f77163fbddc44264b2b4e31608b61372
 msgid "a ``Value`` tagged ``Kind::Int``"
 msgstr "一个标记为 ``Kind::Int`` 的 ``Value``"
 
-#: ../../source/reference/core.rst:55 19aae48494a947c88c5718cee2db3a11
+#: ../../source/reference/core.rst:55 69f009b9fba54fcfbeb79564793bc58a
 msgid "cannot fail; sets a field and returns"
 msgstr "不会失败；设置一个字段后返回"
 
-#: ../../source/reference/core.rst:56 10117a89bf054a048fb747769fd1aa05
+#: ../../source/reference/core.rst:56 691c61d263d94a9da1649337a8c9bf35
 msgid "``is_expert_system_v<Pack>``"
 msgstr "``is_expert_system_v<Pack>``"
 
-#: ../../source/reference/core.rst:57 2c5381a4b5384b90a862614b9993781f
+#: ../../source/reference/core.rst:57 4a2bc002b8424b85804dcb098d5e9fb4
 msgid "a pack type"
 msgstr "一个域包类型"
 
-#: ../../source/reference/core.rst:58 2ae0df982bf84a76978443cdaa51d43e
+#: ../../source/reference/core.rst:58 1cea4cb9692d4e93b0a392d1a707e797
 msgid "a ``bool`` constant"
 msgstr "一个 ``bool`` 常量"
 
-#: ../../source/reference/core.rst:59 9b3551ec66594cb4bb0ac376c627680e
+#: ../../source/reference/core.rst:59 318bbb4640f347e5a26f73e6b16ad4ff
 msgid "cannot fail; a missing member yields ``false``"
 msgstr "不会失败；缺少成员时得到 ``false``"
 
-#: ../../source/reference/core.rst:61 932143b7b4c04a5eb1cb8bd66e4ce310
+#: ../../source/reference/core.rst:61 cade443d185b4cdfad164fecfc6138a2
 msgid ""
 "\"Cannot fail\" above means the body has no error path: no allocation and"
 " no refusal branch. The two accessors answer with ``nullptr`` instead of "
-"an error (``observation.hpp:62``, ``core/registry.hpp:68``, "
-"``core/registry.hpp:78``), and ``FieldDecl::resolve`` answers with "
-"``kNoName`` (``core/registry.hpp:41``). The two calls that can refuse are"
-" ``Observation::set`` (``observation.hpp:54``) and ``FieldRegistry::add``"
-" (``core/registry.hpp:60``)."
+"an error (``observation.hpp:75``, ``core/registry.hpp:85``, "
+"``core/registry.hpp:98``), and ``FieldDecl::resolve`` answers with "
+"``kNoName`` (``core/registry.hpp:50``). The two calls that can refuse are"
+" ``Observation::set`` (``observation.hpp:64``) and ``FieldRegistry::add``"
+" (``core/registry.hpp:74``)."
 msgstr ""
 "上文的「不会失败」指函数体没有错误路径：不分配，也没有拒绝分支。两个访问器用 ``nullptr`` "
-"代替错误作答（``observation.hpp:62``、``core/registry.hpp:68``、``core/registry.hpp:78``），``FieldDecl::resolve`` "
-"用 ``kNoName`` 作答（``core/registry.hpp:41``）。会拒绝的两个调用是 "
-"``Observation::set`` （``observation.hpp:54``）和 ``FieldRegistry::add`` "
-"（``core/registry.hpp:60``）。"
+"代替错误作答（``observation.hpp:75``、``core/registry.hpp:85``、``core/registry.hpp:98``），``FieldDecl::resolve`` "
+"用 ``kNoName`` 作答（``core/registry.hpp:50``）。会拒绝的两个调用是 "
+"``Observation::set`` （``observation.hpp:64``）和 ``FieldRegistry::add`` "
+"（``core/registry.hpp:74``）。"
 
-#: ../../source/reference/core.rst:69 0d4f27e34fe54afa89dffe8f6d89887d
+#: ../../source/reference/core.rst:69 5d76b35c6b4f4e678040caccbf04ceb1
 msgid "Data shapes"
 msgstr "数据形态"
 
-#: ../../source/reference/core.rst:75 90b67671b0b9461ba9e1c7fd031a8e93
+#: ../../source/reference/core.rst:75 95a87ce2a3844edd9c77b4be6f75d4a1
 msgid "Shape"
 msgstr "形态"
 
-#: ../../source/reference/core.rst:76 e6122a671b504df3954e5282f14581f9
+#: ../../source/reference/core.rst:76 7d36f414ecf14ae1827d55f5388060e2
 msgid "What it holds"
 msgstr "承载什么"
 
-#: ../../source/reference/core.rst:77 760dbefc87ff4679a1f600b82239ff5c
+#: ../../source/reference/core.rst:77 fcd77745a021403f8150dd43bfd0bc9f
 msgid "Units and frame"
 msgstr "单位与基准"
 
-#: ../../source/reference/core.rst:78 2482e3ad9dde455cb2ec7135c321b0f9
+#: ../../source/reference/core.rst:78 0e78856b1cc64a0094954124883bfc08
 msgid "Default meaning"
 msgstr "默认含义"
 
-#: ../../source/reference/core.rst:79 e2227493bdcd42c2a2658cf51cf71444
+#: ../../source/reference/core.rst:79 41dc2a4d84ed42a6b2185a8920f6db66
 msgid "``Value``"
 msgstr "``Value``"
 
-#: ../../source/reference/core.rst:80 0983e7bcaecc422d89fb9403bdaa72ef
+#: ../../source/reference/core.rst:80 20315608d8be4f89ba33e90e19b6ae73
 msgid "a kind tag plus one of int, float, string"
 msgstr "一个种类标记，加上 int、float、string 之一"
 
-#: ../../source/reference/core.rst:81 2dda514c0f2c4533a1ba342190bffc36
+#: ../../source/reference/core.rst:81 5591427eb7344f109bd7ce3a5d725687
 msgid "no unit; the domain field defines the quantity"
 msgstr "无单位；量由域字段定义"
 
-#: ../../source/reference/core.rst:82 cad7b45b119f41879268ba3938c1410d
+#: ../../source/reference/core.rst:82 e46569ccc2544816a8b6c739c377bc6e
 msgid "``Kind::None`` and an empty name — no value"
 msgstr "``Kind::None`` 与空名称——没有值"
 
-#: ../../source/reference/core.rst:83 11ef5709e7fa40f6a59afdf78dba8bc9
+#: ../../source/reference/core.rst:83 edc0ce6d9cc240d19a8db8c1220c3982
 msgid "``FieldValue``"
 msgstr "``FieldValue``"
 
-#: ../../source/reference/core.rst:84 c9c02f858e874d72917c07254ab3b775
+#: ../../source/reference/core.rst:84 fc2e33fbe1de4932a942ffe253a931c7
 msgid "a canonical name, a ``Value``, an ``Origin``, a ``Certainty``"
 msgstr "一个规范名、一个 ``Value``、一个 ``Origin``、一个 ``Certainty``"
 
 #: ../../source/reference/core.rst:85 ../../source/reference/core.rst:101
 #: ../../source/reference/core.rst:105 ../../source/reference/core.rst:113
-#: 019724243d7f44ad89a58fe2befee127 59f2ed64c3244315a71214d0a8c9d5d3
-#: f7eca62da5a44aa6ba080432a479f7a4 ff9e409f7d0f49e9a63604744879b714
+#: 4dd081de25e247c6981360d7e6a46ae5 5eb120e4b77f4fd38eb8497d1174c501
+#: 9edf607667da452886db688977ddfa0f b4d41145921047f29596be4b7fa9b324
 msgid "no unit"
 msgstr "无单位"
 
-#: ../../source/reference/core.rst:86 85cfdfe889ef406e9ba83d8a4a7c60f1
+#: ../../source/reference/core.rst:86 595a88cd5a944ba8941ac1b2e8737e23
 msgid ""
 "``Unsupported`` origin, ``Abstain`` certainty — outside the engine's "
 "vocabulary"
 msgstr "``Unsupported`` 来源、``Abstain`` 置信度——在引擎词表之外"
 
-#: ../../source/reference/core.rst:87 6aca771fea25496f92a91b8e01015a14
+#: ../../source/reference/core.rst:87 bc38bdd1de7f4724b1dca10a0c5b803e
 msgid "``Decision``"
 msgstr "``Decision``"
 
-#: ../../source/reference/core.rst:88 65ab5ceb6e7a46feada226bb22ec145f
+#: ../../source/reference/core.rst:88 e8044091344b4f629ace173823507450
 msgid "a non-owning span of ``FieldValue``"
 msgstr "一段不拥有所有权的 ``FieldValue`` 视图"
 
-#: ../../source/reference/core.rst:89 e4cb6f017ed84f36b5111966ae86920c
+#: ../../source/reference/core.rst:89 fbda3d1da8eb4960b06a680167ecb5e9
 msgid "no unit; the span must outlive the decision"
 msgstr "无单位；这段视图的生命周期必须长于决策"
 
-#: ../../source/reference/core.rst:90 1140ee08837145b2a38f21e2aaf0644c
+#: ../../source/reference/core.rst:90 326a828e50054795b25eda01d02e63b4
 msgid "an empty span — a decision with no fields"
 msgstr "空视图——没有任何字段的决策"
 
-#: ../../source/reference/core.rst:91 556be534ff1a4cf28e4bb57d5a0881d9
+#: ../../source/reference/core.rst:91 b366d47e99064873ba196916d79406c1
 msgid "``DecisionRecord``"
 msgstr "``DecisionRecord``"
 
-#: ../../source/reference/core.rst:92 f51d198d89044f5c8b93f8b571aefbd5
+#: ../../source/reference/core.rst:92 d795c3f328c444448baf144ad0d27f0c
 msgid "a cell id, two 64-bit digests, a constraint bitmask"
 msgstr "一个条件格 id、两个 64 位摘要、一个约束位掩码"
 
-#: ../../source/reference/core.rst:93 db12b6c40b014927bb18e1714ef6b2dc
+#: ../../source/reference/core.rst:93 e43fd9f3a0634e2c82d1e1acb0845747
 msgid "the digests summarise a posterior; they are not measurements"
 msgstr "摘要概括一个后验；它们不是测量值"
 
-#: ../../source/reference/core.rst:94 ebee744b4e93413d8f383dad32cb9123
+#: ../../source/reference/core.rst:94 0d99df819c474baab0770c07b816d3d7
 msgid "zero id, zero digests, no constraints — an empty record"
 msgstr "id 为零、摘要为零、无约束——一条空记录"
 
-#: ../../source/reference/core.rst:95 b27b234b6c9f4cffa30cf712b3ad9ea0
+#: ../../source/reference/core.rst:95 9953502773034cd89cc9a665f6b4acc0
 msgid "``StateBlob``"
 msgstr "``StateBlob``"
 
-#: ../../source/reference/core.rst:96 35a4834eb7f04781b47033756bf5a079
+#: ../../source/reference/core.rst:96 758915eedd994ad382dc9c55b40374ea
 msgid "a schema version and a byte span"
 msgstr "一个 schema 版本和一段字节视图"
 
-#: ../../source/reference/core.rst:97 4b0d67a4cf2743f7b7bcad3acbc0c50b
+#: ../../source/reference/core.rst:97 67e6bcbeeece42ae94171c5ad13d0acd
 msgid "the version is the state format, not the library version"
 msgstr "该版本是状态格式的版本，不是库的版本"
 
-#: ../../source/reference/core.rst:98 46eeac203f02458eaa951b07078a8263
+#: ../../source/reference/core.rst:98 8b10d226eb3349adbcadaed8ebfd6eb4
 msgid "version 0, empty span — no state"
 msgstr "版本 0、空视图——没有状态"
 
-#: ../../source/reference/core.rst:99 d7b815b6dce6489d811f1b547d958413
+#: ../../source/reference/core.rst:99 db2e26a8f2fb4b10a061cb0e24a1ed54
 msgid "``Feedback``"
 msgstr "``Feedback``"
 
-#: ../../source/reference/core.rst:100 2837228189f248de86ea24c14c3b6aae
+#: ../../source/reference/core.rst:100 b005d29bab0644c7bafdbf12fc92a3f7
 msgid "kind, field, user value, recommended value, modified flag"
 msgstr "种类、字段、用户值、建议值、修改标记"
 
-#: ../../source/reference/core.rst:102 56f8af3619c6488d83bcfb4fd4ba26e7
+#: ../../source/reference/core.rst:102 f6b3dcf8d5394771a7e6fe2f6e615015
 msgid "``HumanSelection``, empty field, ``None`` values, ``false`` flag"
 msgstr "``HumanSelection``、空字段、``None`` 值、``false`` 标记"
 
-#: ../../source/reference/core.rst:103 29881280281e4a43bb9225001ed19334
+#: ../../source/reference/core.rst:103 9c23524a420d4e1e94a9f76d3a18ddfd
 msgid "``ObservedField``"
 msgstr "``ObservedField``"
 
-#: ../../source/reference/core.rst:106 5bd26c1099d0405a85a9ea68a1f440aa
+#: ../../source/reference/core.rst:106 3ed972453e8a4ad297bf77cbcb3b3d03
 msgid "empty name, ``Unknown`` modal"
 msgstr "空名称、``Unknown`` 模态值"
 
-#: ../../source/reference/core.rst:107 f823f6a1d50a43a2a92f3d832b827451
+#: ../../source/reference/core.rst:107 8721d129af4e49d985a0bf33bf4309a8
 msgid "``Observation``"
 msgstr "``Observation``"
 
-#: ../../source/reference/core.rst:108 91a09dc073f54a94b37324bcef65f929
+#: ../../source/reference/core.rst:108 a1c23d383d894162a0c473243dda5c34
 msgid "a fixed-capacity vector of ``ObservedField``"
 msgstr "一个定容的 ``ObservedField`` 向量"
 
-#: ../../source/reference/core.rst:109 93889ccdd71b428791277ad2f9954bf4
-msgid "capacity 64 fields (``observation.hpp:30``)"
-msgstr "容量 64 个字段（``observation.hpp:30``）"
+#: ../../source/reference/core.rst:109 ff58a3139b2546bda4d79fd1e1c6f866
+msgid "capacity 64 fields (``observation.hpp:33``)"
+msgstr "容量 64 个字段（``observation.hpp:33``）"
 
 #: ../../source/reference/core.rst:110 ../../source/reference/core.rst:118
-#: 102162e21d2f4ca1835034ff4922e7c7 8946b0281ee34544acb05315cf8eff7a
+#: 07742da005b74dc483abfadb8ee16236 2415e39cc6a349ca85378e6688e03a63
 msgid "empty"
 msgstr "空"
 
-#: ../../source/reference/core.rst:111 4207a9b0032c4c8d8e0cab954f861302
+#: ../../source/reference/core.rst:111 97342d4ae50b48628ec51349977ac9e5
 msgid "``FieldDecl``"
 msgstr "``FieldDecl``"
 
-#: ../../source/reference/core.rst:112 d945e4e68e5a4393b16d86ea7a13748f
+#: ../../source/reference/core.rst:112 ba360e3da34b43248d229f6f9213d054
 msgid "a canonical name and two engine aliases"
 msgstr "一个规范名和两个引擎别名"
 
-#: ../../source/reference/core.rst:114 d8229c6e58384d538be23ae53b5e8fa4
+#: ../../source/reference/core.rst:114 8f47872b131f4730a286be7aedf250f8
 msgid "all three empty, so ``resolve`` returns ``kNoName``"
 msgstr "三者皆空，因此 ``resolve`` 返回 ``kNoName``"
 
-#: ../../source/reference/core.rst:115 8f51b0cdf2c24f1785b06ae2c77f1971
+#: ../../source/reference/core.rst:115 fb8e0df01a6240579e7ed77ea5921e85
 msgid "``FieldRegistry``"
 msgstr "``FieldRegistry``"
 
-#: ../../source/reference/core.rst:116 94ee867b7bd34344933655e400757db4
+#: ../../source/reference/core.rst:116 7690c5c4333d4e6ca3c266815f91a5ea
 msgid "a fixed-capacity vector of ``FieldDecl``"
 msgstr "一个定容的 ``FieldDecl`` 向量"
 
-#: ../../source/reference/core.rst:117 27673083a97d4b6db10f4af1997bfc79
-msgid "capacity 128 entries (``core/registry.hpp:28``)"
-msgstr "容量 128 个条目（``core/registry.hpp:28``）"
+#: ../../source/reference/core.rst:117 c14ba5f142fc4158b0be159bfa017e05
+msgid "capacity 128 entries (``core/registry.hpp:31``)"
+msgstr "容量 128 个条目（``core/registry.hpp:31``）"
 
-#: ../../source/reference/core.rst:119 21eac1c100d141bdaa0600092c206543
+#: ../../source/reference/core.rst:119 de70b5c1bc954239b88275e6574c94c5
 msgid "``Modal<T>``"
 msgstr "``Modal<T>``"
 
-#: ../../source/reference/core.rst:120 87f152e1b36c4ae9920978abd4ff0965
+#: ../../source/reference/core.rst:120 116c74016df04928bfab72bf015d9099
 msgid "a state and a value of type ``T``"
 msgstr "一个状态和一个 ``T`` 类型的值"
 
-#: ../../source/reference/core.rst:121 513df7c44691497f9a6daab2e1722a93
+#: ../../source/reference/core.rst:121 9989ec4303a5439d8440e75309f14b19
 msgid "depends on ``T``; the wrapper carries no unit of its own"
 msgstr "取决于 ``T``；包装本身不带单位"
 
-#: ../../source/reference/core.rst:122 64a4779fce0442d99df48d81dfe01949
+#: ../../source/reference/core.rst:122 20ba931071d044e6a3f1ed017c6b77ca
 msgid "there is no public default constructor; ``unknown()`` is the unset value"
 msgstr "没有公开的默认构造函数；``unknown()`` 就是未设置的值"
 
-#: ../../source/reference/core.rst:124 9db22a2fd3ab4f938d5ce5b2956b161c
+#: ../../source/reference/core.rst:124 c08d5ef9b5154c5b9f6f0835dbd9a588
 msgid ""
 "``Modal<T>`` is the unset value's home: ``ObservedField`` default-"
 "initialises to ``unknown()``, and the three states keep \"not supplied\" "
@@ -395,46 +395,46 @@ msgstr ""
 "``Modal<T>`` 是「未设置」的归宿：``ObservedField`` 默认初始化为 "
 "``unknown()``，三种状态把「没有提供」与「在此不适用」区分开来，因此保守分支与弃权不会被混为一谈。"
 
-#: ../../source/reference/core.rst:129 f71a739e86fe4252bad7226b8c6807ec
+#: ../../source/reference/core.rst:129 50bdb6957b654b96a6e3d668658db52f
 msgid "When it says no"
 msgstr "拒绝的情形"
 
-#: ../../source/reference/core.rst:131 8cba2cbd187b463db7b4d06b8797d0de
+#: ../../source/reference/core.rst:131 a0646e218bd44c73ba306739252ad5b5
 msgid "``XPERT_ERR_RANGE`` is the only error code this group returns."
 msgstr "``XPERT_ERR_RANGE`` 是本组唯一返回的错误码。"
 
-#: ../../source/reference/core.rst:137 5bb2a28b2f9048d9acc5636719ba233b
+#: ../../source/reference/core.rst:137 d3393cef0ef94271a12797cacb6d37df
 msgid "Code"
 msgstr "错误码"
 
-#: ../../source/reference/core.rst:138 8e4b514cac85449abd1faae50e0f4ede
+#: ../../source/reference/core.rst:138 f25540235492445bbb0275dd295e545f
 msgid "Condition"
 msgstr "条件"
 
-#: ../../source/reference/core.rst:139 180a278b95424b7294abbc3e25c3977f
+#: ../../source/reference/core.rst:139 461999fd23a54cdb9e99115191c752d3
 msgid "What to do"
 msgstr "怎么办"
 
-#: ../../source/reference/core.rst:140 05d96d3686c04feeb79af9eb343abe55
+#: ../../source/reference/core.rst:140 a298b174658f49baadb82fb171b9e1a5
 msgid "``XPERT_ERR_RANGE``"
 msgstr "``XPERT_ERR_RANGE``"
 
-#: ../../source/reference/core.rst:141 dd78fcf2921a4ab4bd861eecbabca85a
+#: ../../source/reference/core.rst:141 a0e36f49438c4f74bf99767db7dfdb59
 msgid ""
 "``Observation::set`` on a full container with a name that is not already "
 "present, or ``FieldRegistry::add`` on a full registry with a new "
-"canonical name (``observation.hpp:54``, ``core/registry.hpp:60``)"
+"canonical name (``observation.hpp:64``, ``core/registry.hpp:74``)"
 msgstr ""
 "在已满的容器上用一个尚不存在的名称调用 ``Observation::set``，或在已满的注册表上用新的规范名调用 "
-"``FieldRegistry::add`` （``observation.hpp:54``、``core/registry.hpp:60``）"
+"``FieldRegistry::add`` （``observation.hpp:64``、``core/registry.hpp:74``）"
 
-#: ../../source/reference/core.rst:142 160697c55ba74be7960c8e33c13047e5
+#: ../../source/reference/core.rst:142 9f9a5c3852aa4f068d19d764b3155b77
 msgid ""
 "reuse a name that is already present, which overwrites in place; "
 "otherwise raise the capacity constant and rebuild"
 msgstr "复用一个已存在的名称，就地覆盖；否则提高容量常量并重新构建"
 
-#: ../../source/reference/core.rst:144 2c4ca586d0474b62b7fe26c146645832
+#: ../../source/reference/core.rst:144 43b5a7a2c32f49bab46e68fd55ebf794
 msgid ""
 "The rest of the group returns a value, a pointer or a compile-time "
 "constant, and has no refusal path. ``fail()`` in ``error.hpp`` constructs"
@@ -444,51 +444,51 @@ msgstr ""
 "本组其余调用返回值、指针或编译期常量，没有拒绝路径。``error.hpp`` 里的 ``fail()`` "
 "为需要拒绝的组构造一次拒绝；它本身不是会拒绝的调用。"
 
-#: ../../source/reference/core.rst:149 1b67df1378c04dd3bf818c20ef39d064
+#: ../../source/reference/core.rst:149 f745085851cc4808b7d53e1394e9a9c6
 msgid "What this group does not do"
 msgstr "本组不做什么"
 
-#: ../../source/reference/core.rst:151 be19414efe8344d499d9c22168af93ef
+#: ../../source/reference/core.rst:151 a5b2e3a891d442d1af074e182d5626c3
 msgid ""
 "It does not list internals: the ``detail`` namespace, helper headers and "
 "file layout are outside the contract."
 msgstr "它不列出内部实现：``detail`` 命名空间、辅助头文件与文件布局都在契约之外。"
 
-#: ../../source/reference/core.rst:153 cb6ff8ea58bb43bb9a0fa40f0331d69d
+#: ../../source/reference/core.rst:153 2de9530c2d6041b0810206217c8201cd
 msgid ""
 "It does not promise execution cost. Nothing on this page is a "
 "measurement, and the group has no measured cost claim."
 msgstr "它不承诺执行开销。本页没有任何测量，本组也没有被测量过的开销断言。"
 
-#: ../../source/reference/core.rst:155 6c943a86cc6a42b5abb28bdd758d65b8
+#: ../../source/reference/core.rst:155 435da7e9633c474995a020a845fdc43f
 msgid ""
 "It does not promise accuracy. The types carry a value and say where it "
 "came from; they do not assert that the value is correct."
 msgstr "它不承诺精度。这些类型携带一个值，并说明它从何而来；它们不断言该值正确。"
 
-#: ../../source/reference/core.rst:157 11cf2f3dd6e6487a9d280d63cf49e6d7
+#: ../../source/reference/core.rst:157 5bb51d784ad746199126967abfc85cdd
 msgid ""
 "It does not replace the task page, which gives the order of calls and the"
 " way a first attempt goes wrong."
 msgstr "它不取代任务页，后者给出调用顺序，以及第一次尝试会怎样出错。"
 
-#: ../../source/reference/core.rst:161 2a63cdfdaead4a5bb059d516daeee512
+#: ../../source/reference/core.rst:161 d0b4350c42004d27b8f85e06f35eef16
 msgid "Related"
 msgstr "相关页面"
 
-#: ../../source/reference/core.rst:163 c8d9fe6119424385b933303459fa6f36
+#: ../../source/reference/core.rst:163 81a3f56c57494454b0aeccb7e17f9a14
 msgid "first build and first decision: :doc:`../getting-started`"
 msgstr "首次构建与首次决策：:doc:`../getting-started`"
 
-#: ../../source/reference/core.rst:164 27af9eb8a3a64062abd9469edf1b7670
+#: ../../source/reference/core.rst:164 ed873e1782054049999df6bd83ed8e14
 msgid "the loop these values belong to: :doc:`../framework/core-abstractions`"
 msgstr "这些值所属的闭环：:doc:`../framework/core-abstractions`"
 
-#: ../../source/reference/core.rst:165 84b5b0dff2834ac59e8d10956a966e82
+#: ../../source/reference/core.rst:165 0611c8f3c1a24becb72beabb91cf9598
 msgid "the terms used above: :doc:`../framework/glossary`"
 msgstr "上文用到的术语：:doc:`../framework/glossary`"
 
-#: ../../source/reference/core.rst:167 baff7b7547f2463cbbbea4f4ab5c5232
+#: ../../source/reference/core.rst:167 ff71ded1e64247189e972fff50b8e718
 msgid ""
 "Two claim ids cover part of this page. ``bounded-containers-refuse`` "
 "covers the refusal path of the two containers: an overflow is refused "

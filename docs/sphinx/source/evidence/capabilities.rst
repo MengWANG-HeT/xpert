@@ -57,7 +57,7 @@ The ledger
      - Invariant
      - Pinned by
    * - **Rule evaluation**
-     - ``Origin`` and ``Certainty`` on every ``FieldValue`` (``decision.hpp:75``);
+     - ``Origin`` and ``Certainty`` on every ``FieldValue`` (``decision.hpp:87``);
        a transport failure is a code (``rule.hpp:70``)
      - a pack's own error is passed through unchanged (``rule.hpp:76``)
      - "retry" and "split" are domain fields, not error codes (``rule.hpp:53``)
@@ -95,9 +95,9 @@ The ledger
        (``thresholds.hpp:81``)
      - ``ThresholdRole.SafetyAndEngineeringRejectUpdate``
    * - **Fixed-capacity input**
-     - ``XPERT_ERR_RANGE`` from the guard (``observation.hpp:54``)
+     - ``XPERT_ERR_RANGE`` from the guard (``observation.hpp:64``)
      - the guard runs before the append, so the overflow never reaches the
-       container (``observation.hpp:54``)
+       container (``observation.hpp:64``)
      - capacity is fixed at compile time; there is no grow path
        (``bounds_gate.py:29``)
      - the proving test names the capacity symbol (``bounds_gate.py:39``)
@@ -136,7 +136,7 @@ The ledger
      - the rule engine exports an empty range and compares no version
        (``rule.hpp:104``)
      - a state blob is a version and a byte view, and nothing else
-       (``decision.hpp:96``)
+       (``decision.hpp:117``)
      - ``AdaptiveRollback.BayesSerializeRoundTripPreservesAlpha``
 
 How to read a cell
