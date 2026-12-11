@@ -25,23 +25,27 @@ ledger held nothing.
       coverage (bounds.json's B1 idiom)
   L3  a file with an untagged block that is neither under `clean_roots` nor carried is red, so
       a new header cannot join the debt without being named
-  L5  an `[en]` line and the `[zh]` line that follows it carry the same set of labelled
-      cross-references (`G12`, `D-09`, `Q-09`, `§5.6`, ...). A translation that drops one is
-      not a translation, it is a deletion: on 2026-12-11 three of them went missing this way
-      -- `G12` from `pacing.hpp`, `D-09` from `update.hpp`, `Q-09` from `pacing.hpp` -- and
-      nothing noticed. `gaps_gate` happened to count one of the three, which is how the first
-      was found; the other two were found by looking, which is not a rule
   L4  a line of CJK inside a plain `//` or `/* */` comment is red. This was a printed count
       until 2026-12-11, when the last one was translated and the number reached zero: a comment
       cannot carry a marker, so its language is the language of both builds, and a count nobody
       refuses is how 57 of them had been sitting in five files that every other rule called
       finished. A string literal is not counted, so a domain's answer vocabulary -- "未推荐",
       "可推荐" -- stays data rather than prose that a translator would break parity on
+  L5  a register id (`G12`, `D-09`, `Q-09`, `I14`, `§5.6`) inside a doc block is red. Those
+      blocks are the manual: Doxygen prints them on the public class and file pages, while the
+      registers they name live in `workspace/`, which this project does not publish -- so the
+      reader is handed a number that resolves for nobody. On 2026-12-11 three ids were lost
+      from comments while translating and nothing noticed; the first fix put them back in both
+      languages, which was the wrong invariant, because `Q-09` put back into a `@brief`
+      reached `classxpert_1_1platform_1_1ResponsePacing.html` and every other rule stayed
+      green. The rule is zero, and a `//` comment on the same line keeps the trace for whoever
+      reads `*_source.html`
 
-What is printed whether the run is green or red: the carried total, and the number of CJK lines
-inside plain comments outside `clean_roots`, both of which are zero today. The two are printed
-even at zero because "0 carried, 0 in comments" is the fact that this work is done, and a
-silent run would make it look like a rule that never fired.
+What is printed whether the run is green or red: the carried total, the number of CJK lines
+inside plain comments outside `clean_roots`, and the number of register ids inside doc blocks.
+All three are zero today. They are printed even at zero because "0 carried, 0 in comments, 0 in
+the manual" is the fact that this work is done, and a silent run would make it look like a rule
+that never fired.
 
 `--selftest` builds one tree per rule that must go red.
 """
@@ -58,10 +62,8 @@ import tempfile
 PROJECT = pathlib.Path(".github") / "project"
 CONFIG = "doxlang.json"
 CJK = re.compile(r"[\u3000-\u303f\u4e00-\u9fff\uff01-\uff60]")
-# L5's labels: the design and gap registers this repository cites by name.
+# L5's ids: the design and gap registers this repository cites by name.
 LABEL = re.compile(r"\b(?:G\d{1,2}|D-\d{2}|I-\d|E\d|H\d|Q-\d{2}|S-\d|§[\d.]+)")
-EN_LINE = re.compile(r"\[en\]")
-ZH_LINE = re.compile(r"\[zh\]")
 MARKER = re.compile(r"\[(?:en|zh)\]")
 
 
@@ -146,22 +148,24 @@ def _plain_cjk(text: str) -> int:
     return total
 
 
-def _label_gaps(text: str) -> list[tuple[int, list[str], list[str]]]:
-    """Every [en]/[zh] pair whose labelled cross-references disagree, with the line they start on."""
+def _doc_ids(text: str) -> list[tuple[int, list[str]]]:
+    """Register ids on a line inside a doc block, which Doxygen prints on a public page."""
     out = []
-    lines = text.splitlines()
-    for i, line in enumerate(lines):
-        if not EN_LINE.search(line):
+    inside = False
+    for number, line in enumerate(text.splitlines(), 1):
+        stripped = line.lstrip()
+        if not inside and stripped.startswith(("/**", "/*!")):
+            inside = "*/" not in stripped[2:]
+            found = LABEL.findall(line)
+            if found:
+                out.append((number, found))
             continue
-        for j in range(i + 1, min(i + 4, len(lines))):
-            if EN_LINE.search(lines[j]):
-                break
-            if ZH_LINE.search(lines[j]):
-                en = sorted(set(LABEL.findall(line)))
-                zh = sorted(set(LABEL.findall(lines[j])))
-                if en != zh:
-                    out.append((i + 1, en, zh))
-                break
+        if inside:
+            found = LABEL.findall(line)
+            if found:
+                out.append((number, found))
+            if "*/" in line:
+                inside = False
     return out
 
 
@@ -180,18 +184,22 @@ def check(root: pathlib.Path) -> tuple[list[str], list[str]]:
         ], facts
 
     plain_outside = 0
+    rendered = 0
     seen: set[str] = set()
     for path in sources:
         rel = path.relative_to(root).as_posix()
         text = path.read_text(encoding="utf-8", errors="ignore")
         in_clean = any(rel.startswith(prefix) for prefix in clean_roots)
 
-        # L5 runs for every file, clean root or not: a bilingual block is bilingual everywhere.
-        for number, en, zh in _label_gaps(text):
+        # L5 runs for every file, clean root or not, and before the split: a block Doxygen prints
+        # is printed whatever directory the header lives in.
+        for number, found in _doc_ids(text):
+            rendered += 1
             failures.append(
-                f"L5 {rel}:{number} carries {en} in its English line and {zh} in its Chinese one; a "
-                f"translation that drops a cross-reference deletes it from one language, so the reader "
-                f"of that language can no longer follow it"
+                f"L5 {rel}:{number} puts {found} inside a doc block, which Doxygen prints on a public "
+                f"page; the register it names is in workspace/, which this project does not publish, so "
+                f"the reader is given a number that resolves for nobody -- write the referent, or keep "
+                f"the id in a `//` comment, where it reaches the source page and no reader of the manual"
             )
 
         # L1 is line-based and stricter than L2: inside a clean root, a language marker is the
@@ -255,6 +263,10 @@ def check(root: pathlib.Path) -> tuple[list[str], list[str]]:
     facts.append(
         f"L2 {total} untagged doc block(s) carried in {len(carried)} file(s); "
         f"clean roots: {', '.join(clean_roots) or '(none)'}"
+    )
+    facts.append(
+        f"{rendered} register id(s) sit inside a doc block -- gated at zero by L5 "
+        f"(a doc block is the manual, and the registers are not published)"
     )
     facts.append(
         f"outside the clean roots, {plain_outside} CJK line(s) sit in `//` and `/* */` comments "
@@ -336,9 +348,8 @@ def selftest() -> int:
         # breaking the parity reference, so L4 has to look past the quotes.
         _tree(root, {"include/xpert/pack/p.h": 'inline constexpr Name k = "未推荐";\n'})
 
-    def label_dropped(root: pathlib.Path) -> None:
-        # The exact shape of the 2026-12-11 loss: the English line keeps `Q-09`, the Chinese one
-        # does not, and every other rule in this file is happy.
+    def id_in_doc_block(root: pathlib.Path) -> None:
+        # The 2026-12-11 leak itself: `Q-09` in a `@brief` reached the rendered class page.
         _tree(
             root,
             {
@@ -349,13 +360,14 @@ def selftest() -> int:
             },
         )
 
-    def label_kept(root: pathlib.Path) -> None:
+    def id_in_line_comment(root: pathlib.Path) -> None:
         _tree(
             root,
             {
                 "include/xpert/pack/p.h": (
-                    "/**\n * @brief [en] The frozen defaults (Q-09).\n"
-                    " * @brief [zh] 冻结的默认值（Q-09）。\n */\nint f();\n"
+                    "/**\n * @brief [en] The frozen defaults.\n"
+                    " * @brief [zh] 冻结的默认值。\n */\n"
+                    "int f(); // frozen by Q-09\n"
                 )
             },
         )
@@ -397,8 +409,8 @@ def selftest() -> int:
         ("an undeclared file with untagged blocks fails", "L3", undeclared_file),
         ("a plain comment outside the clean roots fails", "L4", plain_comment_outside_api),
         ("a Chinese string literal is data, not prose", None, string_literal),
-        ("a label dropped from one language fails", "L5", label_dropped),
-        ("the same label in both languages passes", None, label_kept),
+        ("a register id in a doc block fails", "L5", id_in_doc_block),
+        ("the same id in a line comment passes", None, id_in_line_comment),
         ("a carried file that no longer exists fails", "L2", declared_file_removed),
     ]
     passed = sum(1 for name, marker, builder in cases if _expect(name, marker, builder))
