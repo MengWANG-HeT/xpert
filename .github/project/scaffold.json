@@ -19,7 +19,7 @@
   ],
   "schema": 1,
   "scaffold": "0.3.11",
-  "tolerance_budget": 9,
+  "tolerance_budget": 10,
   "owned_dirs": [
     "include/",
     "src/",
@@ -165,6 +165,12 @@
       "patch": ".github/project/patches/conanfile-consumer-headers.patch",
       "why": "two defects, both invisible from inside this repository, both hitting whoever first tries to use the library. (1) A C++ consumer could not compile at all: `package_info()` writes the component edge as `etl::etl`, Conan splits that into package+component and checks only the package half -- its own comment in `conan/internal/model/cpp_info.py:825` says \"It doesn't check that external components do exist\" -- so etl, a header-only package that declares no components, contributed nothing and the edge vanished silently; and `requirements()` passed no `transitive_headers`, so the includes were not propagated either. Measured before the fix with a minimal consumer that links only `xpert::xpert_cpp`: `fatal error: etl/span.h: no such file or directory`, no `etl-config.cmake` in the consumer's generators. Nothing here noticed because test_package re-declares the same dependency in `conandata.yml` and the cross-compile job builds the library, not a consumer. (2) `_coverage_enabled()` ignored the build type, so `conan install --requires=xpert --build=missing` in Release produced a library full of `__gcov_init`/`__gcov_exit` and the consumer's link failed on undefined gcov symbols -- a configuration nobody chose. The floors are measured in the build type metadata declares, so instrumentation now follows it.",
       "exit": "when the template builds its component `requires` from the package name for dependencies that declare no components, and confines coverage instrumentation to the measured build type; at that point the patch reverses to the pin and S2 refuses the stale entry"
+    },
+    {
+      "path": ".github/misc/.releaserc.json",
+      "patch": ".github/project/patches/releaserc-version-sync.patch",
+      "why": "Not a template defect but a project policy the template's release step cannot express: a release has to move five claims, not one. `prepareCmd` rewrote `metadata.json`'s `version` and left `doc_versions`, `src/version.c`, the install command in `getting-started.rst` and the asserted string in the binding test stating the old number -- measured on 2026-12-11 by bumping `version` alone, which turned V1, V2 and two V4 claims red in four files, after the `[skip ci]` release commit had already been tagged. A project that releases regularly meets that every time, and a CI that is red after every release stops meaning anything. `prepareCmd` now calls `.github/project/release_sync.py`, which moves all five and refuses when a pattern does not match the number of claims it accounts for; `@semantic-release/git` commits the five files, because a correction left out of the release commit is a correction the next push has to make. The `fcpp` branch of the old command is dropped with it: that name is the template's, so in this repository the branch could never fire",
+      "exit": "when the template's `prepareCmd` covers more than `version` -- a generated version header, or a release step that reads the claims from one place -- at which point this patch reverses to the pin and S2 refuses the stale entry"
     }
   ]
 }

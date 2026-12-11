@@ -7,8 +7,10 @@ this gate exists for is not a typo; it is the shape of the release:
 * `src/version.c` returns a literal, so the library reports a version derived from nothing.
   `xpert_api.h:11` carries a `@warning` saying exactly that, which is the documentation
   admitting the defect rather than a mechanism preventing it.
-* `.github/misc/.releaserc.json` rewrites `metadata.json`'s `version` **and nothing else**, so
-  the first `feat`/`fix` release moves one number and leaves the other three behind.
+* `.github/misc/.releaserc.json` rewrote `metadata.json`'s `version` **and nothing else**, so
+  the first `feat`/`fix` release moved one number and left the other four claims behind. That
+  is closed now -- the file is a declared fork whose `prepareCmd` calls
+  `.github/project/release_sync.py` -- and V6 is what keeps it closed.
 * `doc_versions` decides which directory the Doxygen manual is built into and which version
   `docs/sphinx/source/conf.py` names in the page title. With `version` ahead of it,
   `_allocate_doc_version` picks the nearest published entry at or below, so the site keeps
@@ -42,10 +44,16 @@ in the output, not gated. `XPERT_ABI_VERSION` is a third axis with no stated der
 `100` reads as both `minor*100+patch` and `major*10000+minor*100+patch` -- so it is printed,
 not guessed at.
 
-The release automation is printed on every run, because it is the one hole this gate cannot
-close without forking template surface: `prepareCmd` syncs `version` only, and the release
-commit carries `[skip ci]`, so this gate sees the drift on the next push rather than in the
-commit that caused it. `exit` for that print is written where it is printed.
+Until 2026-12-11 the release automation was only *printed*: `prepareCmd` rewrote `version`
+alone, so a release left four other claims stating the old number and this gate reported them
+on the next push -- after the `[skip ci]` release commit had been tagged. Printing the hole
+kept it visible for as long as nothing closed it, which is not a rule. That fork is now taken
+(`scaffold.json` records it, with the patch that reverses to the pin) and this gate checks the
+result instead:
+
+  V6  the release step can move what V4 compares. `prepareCmd` must name a file in this
+      repository, and every file V4 found a claim in must be committed by the release -- a
+      correction the release commit does not contain is a correction the next push has to make
 """
 
 from __future__ import annotations
@@ -130,6 +138,87 @@ def _tag_state(root: pathlib.Path) -> tuple[set[str] | None, str]:
     if done.returncode != 0:
         return None, f"git tag --list failed: {(done.stderr or '').strip()[:160]}"
     return {line.strip() for line in done.stdout.splitlines() if line.strip()}, ""
+
+
+def _claim_files(root: pathlib.Path, tracked: list[str]) -> set[str]:
+    """Every tracked file V4 compares a claim in -- the set a release has to rewrite."""
+    found: set[str] = set()
+    for rel in tracked:
+        try:
+            text = (root / rel).read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        if any(pattern.search(text) for _label, pattern in CLAIMS):
+            found.add(rel)
+    return found
+
+
+def _release_step(root: pathlib.Path, tracked: list[str]) -> list[str]:
+    """V6: the release step can move every claim V4 compares, in the commit that makes it.
+
+    Two things make a release leave a claim behind, and the gate saw both. The step rewrote one
+    number and nothing else, so `doc_versions`, `src/version.c`, the install command and the
+    asserted string kept saying the previous version until somebody read a red CI; and even a
+    step that writes the right bytes changes nothing if `@semantic-release/git` does not commit
+    the file, because the write lives in the runner's checkout.
+    """
+    failures: list[str] = []
+    conf = RELEASERC
+    path = root / conf
+    if not path.is_file():
+        return [f"V6 {conf.as_posix()} is missing; the release has no step that moves a claim"]
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"V6 {conf.as_posix()} does not parse: {exc}"]
+
+    command, assets = "", []
+    for plugin in doc.get("plugins") or []:
+        if not (isinstance(plugin, list) and len(plugin) > 1 and isinstance(plugin[1], dict)):
+            continue
+        if plugin[0] == "@semantic-release/exec":
+            command = str(plugin[1].get("prepareCmd") or "")
+        elif plugin[0] == "@semantic-release/git":
+            assets = [str(a) for a in plugin[1].get("assets") or []]
+
+    # A command that names no file in the checkout cannot rewrite anything in it. The check is
+    # by existence rather than by name, so the release step can move to another script without
+    # this rule following it by hand.
+    named = [
+        token.strip("'\"")
+        for token in command.split()
+        if token.strip("'\"") and (root / token.strip("'\"")).is_file()
+    ]
+    if not named:
+        failures.append(
+            f"V6 {conf.as_posix()} runs {command!r} as its prepare step, and that names no file in "
+            f"this repository, so the claims V4 compares are left as they were; point it at a "
+            f"script that moves them"
+        )
+
+    # A named script that never mentions the file cannot move the claim in it. Without this the
+    # rule would accept an empty script: the name would resolve, the assets would be listed, and
+    # a release would still publish a number four files disagree with.
+    bodies = "\n".join(
+        (root / token).read_text(encoding="utf-8", errors="ignore") for token in named
+    )
+    for rel in sorted(_claim_files(root, tracked)):
+        if rel not in bodies:
+            failures.append(
+                f"V6 {rel} states a version claim and the release step never names it: the script "
+                f"prepareCmd runs has no line that moves {rel}, so the write cannot happen"
+            )
+        covered = any(
+            rel == asset or (asset.endswith("/**") and rel.startswith(asset[:-2]))
+            for asset in assets
+        )
+        if not covered:
+            failures.append(
+                f"V6 {rel} states a version claim and the release does not commit it: the write "
+                f"would live in the runner's checkout and the tagged commit would still carry the "
+                f"old number -- add it to @semantic-release/git's assets"
+            )
+    return failures
 
 
 def check(root: pathlib.Path) -> tuple[list[str], list[str]]:
@@ -261,6 +350,16 @@ def check(root: pathlib.Path) -> tuple[list[str], list[str]]:
         else:
             facts.append(f"V5 baseline tag v{version} exists")
 
+    # --- V6 -----------------------------------------------------------------
+    release_failures = _release_step(root, tracked or [])
+    failures.extend(release_failures)
+    if not release_failures:
+        claims = sorted(_claim_files(root, tracked or []))
+        facts.append(
+            f"V6 the release step names a file in this repository and commits all {len(claims)} "
+            f"claim-bearing file(s) V4 compares: {', '.join(claims)}"
+        )
+
     facts.extend(_not_gated(root, meta))
     return failures, facts
 
@@ -293,19 +392,6 @@ def _not_gated(root: pathlib.Path, meta: dict) -> list[str]:
             f"not gated: {packed} pack manifest(s) set their own version to {version}; a pack's version is "
             f"its own axis and is not made to move with the library"
         )
-    conf = RELEASERC
-    if (root / conf).is_file():
-        try:
-            text = json.dumps(json.loads((root / conf).read_text(encoding="utf-8")))
-        except (OSError, json.JSONDecodeError):
-            text = ""
-        if text and "doc_versions" not in text:
-            facts.append(
-                "not gated: the release automation rewrites metadata.json's version only -- doc_versions and "
-                f"{VERSION_C} are synced by hand, and the release commit carries [skip ci], so this gate sees "
-                "the drift on the next push rather than in the commit that caused it. exit: fork "
-                f"{conf.as_posix()} so prepareCmd writes all three, which spends a tolerated budget slot"
-            )
     return facts
 
 
@@ -328,6 +414,13 @@ def _fixture(
     tags=("v0.1.0",),
     release=True,
     shallow=False,
+    prepare=None,
+    assets=None,
+    script=(
+        "# fixture: the release step, naming every claim file it moves\n"
+        "# metadata.json\n# src/version.c\n"
+        "# docs/sphinx/source/install.rst\n# test_package/binding_test.py\n"
+    ),
 ):
     meta = {
         "version": version,
@@ -342,11 +435,32 @@ def _fixture(
     (root / "include").mkdir(parents=True, exist_ok=True)
     (root / "docs" / "sphinx" / "source").mkdir(parents=True, exist_ok=True)
     (root / "metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    # V6 reads the release step, so the fixture has to declare one that works: a script in the
+    # checkout, and every claim-bearing file committed by the release.
+    (root / ".github" / "project" / "release_sync.py").write_text(script, encoding="utf-8")
     (root / ".github" / "misc" / ".releaserc.json").write_text(
         json.dumps(
             {
                 "plugins": [
-                    ["@semantic-release/exec", {"prepareCmd": 'node -e "version"'}]
+                    [
+                        "@semantic-release/exec",
+                        {
+                            "prepareCmd": prepare
+                            or "python3 .github/project/release_sync.py ${nextRelease.version}"
+                        },
+                    ],
+                    [
+                        "@semantic-release/git",
+                        {
+                            "assets": list(assets)
+                            if assets is not None
+                            else [
+                                "metadata.json",
+                                "docs/sphinx/source/install.rst",
+                                "test_package/binding_test.py",
+                            ]
+                        },
+                    ],
                 ]
             }
         ),
@@ -456,6 +570,21 @@ def selftest() -> int:
                     "", encoding="utf-8"
                 ),
             ),
+        ),
+        (
+            "V6 a claim the release does not commit fails",
+            "V6",
+            lambda r: _fixture(r, assets=["metadata.json", "test_package/binding_test.py"]),
+        ),
+        (
+            "V6 the release step that named nothing in the repo fails",
+            "V6",
+            lambda r: _fixture(r, prepare='node -e "version"'),
+        ),
+        (
+            "V6 a script that never names the claim file fails",
+            "V6",
+            lambda r: _fixture(r, script="# moves nothing\n"),
         ),
         ("a missing baseline tag fails", "V5", lambda r: _fixture(r, tags=())),
         (

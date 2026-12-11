@@ -104,6 +104,12 @@ done
 # into a script nobody has run since it was written.
 run_check "local runner --selftest" python3 .github/project/local.py --selftest
 
+# The release step is not a gate either -- it writes, it does not judge -- but `version_gate` V6
+# only proves that it is named and that it names every claim file. Whether it actually moves them
+# is a question only its own fixtures answer, and a script whose fixtures nothing runs is the
+# same silence this file exists to refuse.
+run_check "release step --selftest" python3 .github/project/release_sync.py --selftest
+
 # Summary. The counts are printed on every run, green or red: "0 selftest(s)" is a
 # fact the reader must see, not something to infer from silence.
 # The template's gates live in `.github/misc/gates.py` and are wired into security-linters.yml,
@@ -175,7 +181,7 @@ echo "--- summary"
 # Two selftest counts, not one: the gates prove themselves, and the local runner has its own
 # fixtures. Reporting the gate count as "selftests" was right while those were the same
 # number and became a small lie the moment a fourth kind of check joined.
-echo "[ci] ${#gates[@]} gate file(s), $((${#gates[@]} + 1)) selftest(s) (${#gates[@]} gate + 1 local runner), ${skipped} skipped check(s)"
+echo "[ci] ${#gates[@]} gate file(s), $((${#gates[@]} + 2)) selftest(s) (${#gates[@]} gate + 1 local runner + 1 release step), ${skipped} skipped check(s)"
 if [ -n "${skips}" ]; then
     echo "[ci] skipped, with reason:"
     printf '%s' "${skips}"
