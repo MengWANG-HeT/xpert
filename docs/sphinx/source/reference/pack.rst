@@ -137,7 +137,7 @@ Data shapes
      - empty names and unit
    * - ``Vocabulary``
      - two fixed-capacity field lists, one for input and one for output
-     - capacity 64 fields per list (``vocabulary.hpp:26``)
+     - capacity 64 fields per list (``vocabulary.hpp:29``)
      - both lists empty
    * - ``ConformanceReport``
      - the pack id and two string lists: failures and skipped
@@ -150,8 +150,8 @@ Data shapes
 
 ``PackManifest`` is the single source for what a pack says about itself, and the
 count of delivered domains is derived from the two lists rather than written by
-hand (claim ``domain-list-derived``; ``domain_list.hpp:36`` and
-``domain_list.hpp:43`` are the lists).
+hand (claim ``domain-list-derived``; ``domain_list.hpp:39`` and
+``domain_list.hpp:49`` are the lists).
 
 The uniform prior and its three invariants
 ------------------------------------------
@@ -208,7 +208,7 @@ When it says no
      - Condition
      - What to do
    * - ``XPERT_ERR_RANGE``
-     - ``Vocabulary::add_input`` or ``add_output`` on a full list with a new canonical name (``vocabulary.hpp:47``)
+     - ``Vocabulary::add_input`` or ``add_output`` on a full list with a new canonical name (``vocabulary.hpp:59``)
      - reuse a name already in the list, which overwrites in place; otherwise raise the capacity constant and rebuild
 
 The conformance checks do not return codes. A finding is a sentence in

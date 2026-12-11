@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 18:12+0800\n"
+"POT-Creation-Date: 2026-12-11 09:09+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,22 +19,22 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/reference/bayes.rst:2 b2a60128d4374e0e935faa6166d328df
+#: ../../source/reference/bayes.rst:2 d81f09ff95cb483e98e8bbd189bf9f1b
 msgid "Bayesian engine"
 msgstr "贝叶斯引擎"
 
-#: ../../source/reference/bayes.rst:4 3626ebeb2b244bd4a44429003af5acde
+#: ../../source/reference/bayes.rst:4 7efb5397326940cfb6fb895a56aea5a6
 msgid ""
 "The adaptive engine: a model and an observation go in, a distribution "
 "comes out. Explicit feedback updates the posterior, or is refused with an"
 " error."
 msgstr "自适应引擎：一个模型和一次观测进去，一个分布出来。显式反馈更新后验，或者被拒绝并返回错误。"
 
-#: ../../source/reference/bayes.rst:8 0d48a88940a54c378e637f2770d60e84
+#: ../../source/reference/bayes.rst:8 2b88ccd07ba2454187dc2df0883ece30
 msgid "This group serves"
 msgstr "本组服务于什么"
 
-#: ../../source/reference/bayes.rst:10 b63959a0214b4832b7532e39df0b3963
+#: ../../source/reference/bayes.rst:10 0aaef42aeebc4d4b952c05db0c9815a0
 msgid ""
 "Read this page when you load a model file, ask it for a recommendation, "
 "or apply feedback to it. The nine Bayesian packs shipped with the library"
@@ -42,40 +42,40 @@ msgid ""
 "not a trained one."
 msgstr "当你加载模型文件、向它请求建议，或者对它施加反馈时，读这一页。库随附的九个贝叶斯包都按这个形状声明；它们产出的模型是均匀先验，不是训练出来的。"
 
-#: ../../source/reference/bayes.rst:15 9d8e1effc3eb4f61b0e1598fe1d4ad87
+#: ../../source/reference/bayes.rst:15 a8a6594e747c4cbe994aeb4721eeb439
 msgid "Entry points"
 msgstr "入口"
 
-#: ../../source/reference/bayes.rst:21 bae07d4393344f9180b32493b175f2e3
+#: ../../source/reference/bayes.rst:21 bcde44ac6c564aa7b85a698055f1bf9d
 msgid "Entry"
 msgstr "入口"
 
-#: ../../source/reference/bayes.rst:22 cd5a8e76a2fb44158f9702bef8ca97d8
+#: ../../source/reference/bayes.rst:22 9305bd91dd0e43ec9d5f1af8013c456c
 msgid "Input"
 msgstr "输入"
 
-#: ../../source/reference/bayes.rst:23 5d1d8f7177e94c4ead64c199048ce046
+#: ../../source/reference/bayes.rst:23 bbdf6189b175421797a56460fdac1257
 msgid "Returns"
 msgstr "返回"
 
-#: ../../source/reference/bayes.rst:24 6490ce5d9b8f49ec8a0ec072c42b445e
+#: ../../source/reference/bayes.rst:24 984f4b2deb534e568b7c9b2cb66a03cd
 msgid "Failure"
 msgstr "失败情形"
 
-#: ../../source/reference/bayes.rst:25 927f0aefb7324b868b928b7e7bf4f417
+#: ../../source/reference/bayes.rst:25 8a94f9cf6f6544ef973fc61e96e642d1
 msgid "``load_model``"
 msgstr "``load_model``"
 
-#: ../../source/reference/bayes.rst:26 7ddca0796b5d4616b8f7b8e5e8f59f6f
+#: ../../source/reference/bayes.rst:26 a7f2713dfd9543e3865d73f587164a7f
 msgid "a file path"
 msgstr "一个文件路径"
 
 #: ../../source/reference/bayes.rst:27 ../../source/reference/bayes.rst:31
-#: 41f597e465d34f4f9785264d6dd9b9c4 c6a642ea9444491ba385ffd6cbe490f6
+#: 129dfe819e01430fa31c3c2e8572f76d e0474e5d0479466cbbaaf206c9058131
 msgid "``Expected<Model>``"
 msgstr "``Expected<Model>``"
 
-#: ../../source/reference/bayes.rst:28 7ab2f7422130498ab0d3aef896667563
+#: ../../source/reference/bayes.rst:28 89411dd7a2964fd6abeebaddce2b8ce6
 msgid ""
 "``XPERT_ERR_MODEL_SCHEMA`` when the file cannot be read or its header is "
 "malformed; ``XPERT_ERR_MODEL_SHAPE`` when the parsed header lacks a field"
@@ -84,83 +84,83 @@ msgstr ""
 "文件读不到或它的头损坏时返回 ``XPERT_ERR_MODEL_SCHEMA``；解析出的头缺少加载器需要的字段时返回 "
 "``XPERT_ERR_MODEL_SHAPE``"
 
-#: ../../source/reference/bayes.rst:29 f8ce6fba75cc40bf8dcf81c67d74f6e6
+#: ../../source/reference/bayes.rst:29 2d9a5a33de4e427aaf4bd7d1cb94e3d5
 msgid "``load_model_bytes``"
 msgstr "``load_model_bytes``"
 
-#: ../../source/reference/bayes.rst:30 e0ab9d4358f840149c90d2d73571a970
+#: ../../source/reference/bayes.rst:30 f35cd3c885e34b118d3e9a4c86d1acac
 msgid "the same bytes in memory"
 msgstr "内存中的同一批字节"
 
-#: ../../source/reference/bayes.rst:32 dc79106435ae4055a3b3e612afb492db
+#: ../../source/reference/bayes.rst:32 eeb9ef7356bc4f2fbd4a7f602774951d
 msgid "the same two codes, for the same reasons"
 msgstr "同样两个错误码，理由相同"
 
-#: ../../source/reference/bayes.rst:33 2dc0f1120aca4fcaa0ef651e97f7d1ab
+#: ../../source/reference/bayes.rst:33 2cf84e239d854ef7a14aee7ed0fee9e8
 msgid "``serialize_model``"
 msgstr "``serialize_model``"
 
-#: ../../source/reference/bayes.rst:34 2bc02d5d44cc4f759274bb495d5696c7
+#: ../../source/reference/bayes.rst:34 9057a8f73324496fb692ab3decccca42
 msgid "a ``Model``"
 msgstr "一个 ``Model``"
 
-#: ../../source/reference/bayes.rst:35 a2d29a1ce69c43c5a16a703580fd93cc
+#: ../../source/reference/bayes.rst:35 c4caa25d3f6a493e974436dfa1d2cf1e
 msgid "the model bytes"
 msgstr "模型字节"
 
-#: ../../source/reference/bayes.rst:36 4216224b0a8d421b9ddaf7a5bf26777a
+#: ../../source/reference/bayes.rst:36 0d1e86db2f384152b0c0d445227ec07c
 msgid "cannot fail; it walks the parsed structure and writes it out"
 msgstr "不会失败；它遍历已解析的结构并写出"
 
-#: ../../source/reference/bayes.rst:37 3e1875248416402fa2b14d7933025c3f
+#: ../../source/reference/bayes.rst:37 2a109bb870a444e58245ad185956abd2
 msgid "``infer``"
 msgstr "``infer``"
 
-#: ../../source/reference/bayes.rst:38 828bdb4af8ce4698b12570b3ff466903
+#: ../../source/reference/bayes.rst:38 28e008b5ca7e4e6cb910dd57c436f132
 msgid "a ``Model`` and an ``InferenceRequest``"
 msgstr "一个 ``Model`` 和一个 ``InferenceRequest``"
 
-#: ../../source/reference/bayes.rst:39 8cb12bb339fc40ee937020fc1322eb88
+#: ../../source/reference/bayes.rst:39 417461b5728b4f3c8b81dbcdbbc2b5ef
 msgid "``Expected<Recommendation>``"
 msgstr "``Expected<Recommendation>``"
 
-#: ../../source/reference/bayes.rst:40 148236047e7346e0b62bb002fc80438b
+#: ../../source/reference/bayes.rst:40 9a60a9f255e34efca9cfc6bfe2e18423
 msgid ""
 "``XPERT_ERR_FEEDBACK_RANGE`` when a required observation is missing or "
 "outside its vocabulary; the per-attribute error otherwise"
 msgstr "必需的观测缺失或不在词表之内时返回 ``XPERT_ERR_FEEDBACK_RANGE``；否则返回逐个属性自己的错误"
 
-#: ../../source/reference/bayes.rst:41 0ba5f6245e12497b86ea23b007a6c007
+#: ../../source/reference/bayes.rst:41 bdd561ef73f64b5ea119d2a9d9507962
 msgid "``infer_attribute``"
 msgstr "``infer_attribute``"
 
-#: ../../source/reference/bayes.rst:42 c0ff64c489634b99952f9e3bf51d5471
+#: ../../source/reference/bayes.rst:42 7d7392fe4a3c44c59931c3d76a4ad2c8
 msgid "a ``Model``, the observation, and one target name"
 msgstr "一个 ``Model``、这次观测，以及一个目标名"
 
-#: ../../source/reference/bayes.rst:43 f39d330f40994d38a16dd1614de243ff
+#: ../../source/reference/bayes.rst:43 b77e5e492abb4624a1838fd61dcd1b1e
 msgid "``Expected<AttrDist>``"
 msgstr "``Expected<AttrDist>``"
 
-#: ../../source/reference/bayes.rst:44 3b26c8e2804d437f96bb5eba2a12a1ac
+#: ../../source/reference/bayes.rst:44 5de46791c7224e56876c016063bb4539
 msgid ""
 "``XPERT_ERR_STATE_CORRUPT`` when the stored distribution cannot be "
 "normalised"
 msgstr "存储的分布无法归一化时返回 ``XPERT_ERR_STATE_CORRUPT``"
 
-#: ../../source/reference/bayes.rst:45 c6e96975b86c4cd98617f4ea8c296883
+#: ../../source/reference/bayes.rst:45 9e9d701d127847b78f0730976f0f6eb0
 msgid "``apply_feedback``"
 msgstr "``apply_feedback``"
 
-#: ../../source/reference/bayes.rst:46 4a33765bfc88407592dacf8279f97a3f
+#: ../../source/reference/bayes.rst:46 9394bda60ac64aef828e5a3adcd68562
 msgid "a mutable ``Model`` and a ``BayesFeedback``"
 msgstr "一个可变的 ``Model`` 和一个 ``BayesFeedback``"
 
-#: ../../source/reference/bayes.rst:47 3e07e08e7e2d4b808d1c7027b7be3bfb
+#: ../../source/reference/bayes.rst:47 2855bc540f7c4108ae3f980a5e6b910d
 msgid "``xpert_err_t``"
 msgstr "``xpert_err_t``"
 
-#: ../../source/reference/bayes.rst:48 5066f79f4b184984827be240a22c73fb
+#: ../../source/reference/bayes.rst:48 b51ca30da34d438ab176b9c7c6bdcb53
 msgid ""
 "``XPERT_ERR_FEEDBACK_INCONSISTENT`` for a contradictory selection, "
 "``XPERT_ERR_FEEDBACK_RANGE`` for a value outside the support, "
@@ -169,39 +169,39 @@ msgstr ""
 "选择自相矛盾时返回 ``XPERT_ERR_FEEDBACK_INCONSISTENT``，值不在支撑集内时返回 "
 "``XPERT_ERR_FEEDBACK_RANGE``，目标未知时返回 ``XPERT_ERR_MODEL_SHAPE``"
 
-#: ../../source/reference/bayes.rst:49 6300eca85c724ce0ac562365bc7db630
+#: ../../source/reference/bayes.rst:49 2665715ea9184e3489d7d57f44b20176
 msgid "``inject_direct_prior``"
 msgstr "``inject_direct_prior``"
 
-#: ../../source/reference/bayes.rst:50 c4fc57326e3d49e0b8bd8629f3abbd3a
+#: ../../source/reference/bayes.rst:50 3855f4d6856543c297280c67f8999620
 msgid "an ``Array``, a cell, a preferred index and two weights"
 msgstr "一个 ``Array``、一个条件格、一个首选下标和两个权重"
 
-#: ../../source/reference/bayes.rst:51 fcabebb8ab4149948040954ce6336681
+#: ../../source/reference/bayes.rst:51 a5f89c6c877f4a08b92cbd6058978796
 msgid "nothing"
 msgstr "无"
 
-#: ../../source/reference/bayes.rst:52 55a0abb7a39f428d8015a832b9aeb9f7
+#: ../../source/reference/bayes.rst:52 d7e0afb8f89f42af9af877b3537add54
 msgid "cannot fail; a loop of writes into an array the caller owns"
 msgstr "不会失败；对调用方自有的数组做一轮写入"
 
-#: ../../source/reference/bayes.rst:53 16d9091feee14cf59a84f259651f7b9d
+#: ../../source/reference/bayes.rst:53 dc9ee5f21e8a4c48925fb93f0eb6d643
 msgid "``parse_json``"
 msgstr "``parse_json``"
 
-#: ../../source/reference/bayes.rst:54 2079f04d825a4828ae5a4b75d5cf724f
+#: ../../source/reference/bayes.rst:54 09706b16cf054a0a9f2952b4962278c4
 msgid "JSON text"
 msgstr "JSON 文本"
 
-#: ../../source/reference/bayes.rst:55 ab5afa869f2c41feb25cd612cec1509d
+#: ../../source/reference/bayes.rst:55 a27286dd6841404aa0f788ae97cffc58
 msgid "``Expected<Json>``"
 msgstr "``Expected<Json>``"
 
-#: ../../source/reference/bayes.rst:56 cf170e8362a74d04b6c7b37e0de43943
+#: ../../source/reference/bayes.rst:56 46212ff419c548f8903e7bd03d521281
 msgid "``XPERT_ERR_MODEL_SCHEMA`` on any syntax the parser rejects"
 msgstr "解析器不接受的任何语法都返回 ``XPERT_ERR_MODEL_SCHEMA``"
 
-#: ../../source/reference/bayes.rst:58 5153779a12a04bab822921803eefcfd7
+#: ../../source/reference/bayes.rst:58 4e7030bd3d0e40b59adb30e23719efc8
 msgid ""
 "``infer`` validates the request first and then walks ``topology_order``; "
 "a failure at either stage is returned as-is, so the code you see is the "
@@ -210,127 +210,127 @@ msgstr ""
 "``infer`` 先校验请求，再沿 ``topology_order`` "
 "遍历；任一阶段的失败都原样返回，因此你看到的错误码就是出错的那个属性产生的（``infer.hpp:1102``）。"
 
-#: ../../source/reference/bayes.rst:63 503227c249664e76a9184d05d49587a5
+#: ../../source/reference/bayes.rst:63 9ee0a056b1514cc3bf3e59afde3f9871
 msgid "Data shapes"
 msgstr "数据形态"
 
-#: ../../source/reference/bayes.rst:69 256cb6b4be23413783730849193b98b2
+#: ../../source/reference/bayes.rst:69 6b0e2a3db4ce4663a9bd692e05cc2f4a
 msgid "Shape"
 msgstr "形态"
 
-#: ../../source/reference/bayes.rst:70 a3582a8a7fd84e74ab9fe848789f9fc3
+#: ../../source/reference/bayes.rst:70 b08399ce35454f77a8cf7069469fb4a2
 msgid "What it holds"
 msgstr "承载什么"
 
-#: ../../source/reference/bayes.rst:71 49bca9b50e254f138a861f17dba5d0c7
+#: ../../source/reference/bayes.rst:71 046bcc39db6340b5811797052dbf5c9a
 msgid "Units and frame"
 msgstr "单位与基准"
 
-#: ../../source/reference/bayes.rst:72 733b0728e60049c1ac4dee5906d5cb6a
+#: ../../source/reference/bayes.rst:72 5c332bdd6fa946c4b8c1f4ead7e7478f
 msgid "Default meaning"
 msgstr "默认含义"
 
-#: ../../source/reference/bayes.rst:73 5c0dfa398a064447b9221b79b4353921
+#: ../../source/reference/bayes.rst:73 9ba4e4a3c5b24fd986fb5c155572d559
 msgid "``Array``"
 msgstr "``Array``"
 
-#: ../../source/reference/bayes.rst:74 d281f23afede41449c5a0b6437756d56
+#: ../../source/reference/bayes.rst:74 31ea06f59d7847d8ba2b20cdff0ba339
 msgid "a dtype tag, a shape, and float or int32 payload"
 msgstr "一个 dtype 标记、一个形状，以及 float 或 int32 载荷"
 
-#: ../../source/reference/bayes.rst:75 6072ab92e69641829f1ef0a257f96555
+#: ../../source/reference/bayes.rst:75 db7ed663fba14873a7f3741674af769b
 msgid "float32 or int32, little-endian, row-major (``model.hpp:29``)"
 msgstr "float32 或 int32，小端，行主序（``model.hpp:29``）"
 
-#: ../../source/reference/bayes.rst:76 dda4d369dcda47daac09e17ae5b43c74
+#: ../../source/reference/bayes.rst:76 77b99398e89c4533adf4321dd903fd5b
 msgid "an empty shape with empty payload"
 msgstr "空形状、空载荷"
 
-#: ../../source/reference/bayes.rst:77 b72885bc97314d35b1df5a68232cadfb
+#: ../../source/reference/bayes.rst:77 f14670ab2f274da2bf9980f4ea3918a6
 msgid "``Model``"
 msgstr "``Model``"
 
-#: ../../source/reference/bayes.rst:78 15751acabfa543c5ba629c0ff56f8fb4
+#: ../../source/reference/bayes.rst:78 b261f1e814e7414c9d5bf3d631bd8193
 msgid "schema and model versions, shared vocabularies, an order, the attributes"
 msgstr "schema 版本与模型版本、共享词表、一个顺序、各属性"
 
-#: ../../source/reference/bayes.rst:79 3a8c3296c2a149a083c643fe2a274678
+#: ../../source/reference/bayes.rst:79 310aec6d04854c3daf51b1d0051f30b2
 msgid "versions are format strings, not the library version"
 msgstr "版本是格式字符串，不是库的版本"
 
-#: ../../source/reference/bayes.rst:80 079aa19cc83946aa9b492b9910775ed4
+#: ../../source/reference/bayes.rst:80 778de936bd9e4c5ab1dd27c5db108035
 msgid "empty strings, empty order, no attributes"
 msgstr "空字符串、空顺序、没有属性"
 
-#: ../../source/reference/bayes.rst:81 64ba168cde81476182e719c966dfade4
+#: ../../source/reference/bayes.rst:81 d902c4963a9148c5b2a61d7c80c21943
 msgid "``Attribute``"
 msgstr "``Attribute``"
 
-#: ../../source/reference/bayes.rst:82 49c9c289792d4e8c8438c1f39e0856d5
+#: ../../source/reference/bayes.rst:82 082e95c3aa504f29ae08f12ab1b8bbff
 msgid ""
 "one target's model kind, condition schema, support, gate, constraints and"
 " arrays"
 msgstr "某个目标的模型种类、条件 schema、支撑集、门控、约束与数组"
 
-#: ../../source/reference/bayes.rst:83 7f456729056c485bad0cb02d109cba80
+#: ../../source/reference/bayes.rst:83 8c57f37c03c641b49bb4e4ca1ab9f73d
 msgid "the arrays carry the prior counts"
 msgstr "数组承载先验计数"
 
-#: ../../source/reference/bayes.rst:84 219f94885f6c4643ae98e6d9e401a8a8
+#: ../../source/reference/bayes.rst:84 085531a921f24394adceb827e192982a
 msgid "all fields empty, so the attribute cannot be evaluated"
 msgstr "所有字段为空，因此该属性无法求值"
 
-#: ../../source/reference/bayes.rst:85 29a3707a2c604e7fa7815d42131e21ee
+#: ../../source/reference/bayes.rst:85 a0948dec2e264caea1f4850241fbe326
 msgid "``Recommendation``"
 msgstr "``Recommendation``"
 
-#: ../../source/reference/bayes.rst:86 c88ba1b3c1b84c5bb6429ee4702f46f3
+#: ../../source/reference/bayes.rst:86 fa3f99657ca148ce8b2c75036c4864f2
 msgid "recommended values, per-target option lists, full distributions"
 msgstr "建议值、逐目标的选项清单、完整分布"
 
-#: ../../source/reference/bayes.rst:87 b2c32d6ce2be444c8d7950ee7da259f5
+#: ../../source/reference/bayes.rst:87 326ad0cff9604e1984da648885661531
 msgid "no unit; the domain's output vocabulary defines each value"
 msgstr "无单位；每个值由域的输出词表定义"
 
-#: ../../source/reference/bayes.rst:88 08f4886ccddc426aad28b528a6e36c8f
+#: ../../source/reference/bayes.rst:88 b0d58c147da345ada7531bd2e12b3e06
 msgid "three nulls until ``infer`` fills them"
 msgstr "三个 null，直到 ``infer`` 把它们填上"
 
-#: ../../source/reference/bayes.rst:89 7779689307d84f408b99f50d42f0b89d
+#: ../../source/reference/bayes.rst:89 8402ed07da314c13bc1c0c6c23cecf50
 msgid "``BayesFeedback``"
 msgstr "``BayesFeedback``"
 
-#: ../../source/reference/bayes.rst:90 9a89fdc4298b472ba4fc947986694a06
+#: ../../source/reference/bayes.rst:90 8a378d7dc0a14e44bea299a9cc29c260
 msgid ""
 "the observed conditions, the chosen values, the values that were "
 "recommended"
 msgstr "观测到的条件、被选中的值、此前被建议的值"
 
-#: ../../source/reference/bayes.rst:91 a5615b54b16a48e69081025e8c830d0d
+#: ../../source/reference/bayes.rst:91 441d25da2ef54321a5a9c4d8d2ae4d7a
 msgid "no unit"
 msgstr "无单位"
 
-#: ../../source/reference/bayes.rst:92 8cbc8726938447d1bb9af01ff6529223
+#: ../../source/reference/bayes.rst:92 f1a007a989de49e2bc2e743837c162db
 msgid "empty observation, no selections"
 msgstr "空观测，没有任何选择"
 
-#: ../../source/reference/bayes.rst:93 c522d5e241604f808557f77847b50d78
+#: ../../source/reference/bayes.rst:93 f08de2b66fdc456484029b24df0bb6fa
 msgid "``Json``"
 msgstr "``Json``"
 
-#: ../../source/reference/bayes.rst:94 2c03bad8eb324ef38f0a69a6809b18bf
+#: ../../source/reference/bayes.rst:94 37471faccca04557aa35f532945e6167
 msgid "a ``Kind`` tag plus the matching payload"
 msgstr "一个 ``Kind`` 标记加上与之匹配的载荷"
 
-#: ../../source/reference/bayes.rst:95 a33ca365014c46ba9a2d3f9b5b564def
+#: ../../source/reference/bayes.rst:95 6ab2103cbf1844d289f62aa46bbcf036
 msgid "no unit; numbers keep integer and float apart"
 msgstr "无单位；数值把整数与浮点分开"
 
-#: ../../source/reference/bayes.rst:96 7178125ce95449f5a11c56e202242e15
+#: ../../source/reference/bayes.rst:96 1d0edebf4ff04afea48512c3188b0f28
 msgid "``Kind::Null``"
 msgstr "``Kind::Null``"
 
-#: ../../source/reference/bayes.rst:98 2a9bd3fc2a2841ecb1a3fcc11db29904
+#: ../../source/reference/bayes.rst:98 da2982ebe5ad485fbf44a39710c04c56
 msgid ""
 "Every Bayesian pack delivered with the library builds a uniform prior "
 "over its support: the counts start equal, so an unseen cell falls back to"
@@ -338,17 +338,17 @@ msgid ""
 "have such a pack and the tenth, washing machine, does not, because its "
 "Bayesian side is a runtime model file rather than a compiled schema — the"
 " rule list carries all ten and the Bayesian list carries nine "
-"(``domain_list.hpp:36``, ``domain_list.hpp:43``)."
+"(``domain_list.hpp:39``, ``domain_list.hpp:49``)."
 msgstr ""
-"库交付的每个贝叶斯包都在自己的支撑集上构造均匀先验：计数从相等起步，因此未见过的条件格回退到同一个分布（断言 ``dryer-bayes-"
-"skeleton``）。九个域有这样一个包，第十个——洗衣机——没有，因为它的贝叶斯侧是运行期模型文件，而不是编译期的 "
-"schema；规则清单带全部十个，贝叶斯清单带九个（``domain_list.hpp:36``、``domain_list.hpp:43``）。"
+"库交付的每个贝叶斯包都在自己的支撑集上构造均匀先验：计数从相等起步，因此未见过的条件格回退到同一个分布（断言 "
+"``dryer-bayes-skeleton``）。九个域有这样一个包，第十个——洗衣机——没有，因为它的贝叶斯侧是运行期模型文件，而不是编译期的 "
+"schema；规则清单带全部十个，贝叶斯清单带九个（``domain_list.hpp:39``、``domain_list.hpp:49``）。"
 
-#: ../../source/reference/bayes.rst:106 ab88e810ef9f408c89781629eb018681
+#: ../../source/reference/bayes.rst:106 43dff118b2e84d7cacab412add28d3ea
 msgid "Missing observations"
 msgstr "缺失的观测"
 
-#: ../../source/reference/bayes.rst:108 99364edbd1674d358fd207987797c312
+#: ../../source/reference/bayes.rst:108 6045972c85ab4eeb91869b7c751e5873
 msgid ""
 "A dimension of `condition_schema` says what to do when its field does not"
 " arrive, in a `missing_rule` member. The library recognises **one** value"
@@ -357,53 +357,53 @@ msgstr ""
 "`condition_schema` 的一个维度用 `missing_rule` 成员说明它的字段没有到来时该怎么办。库只认 **一个** "
 "会改变答案的取值："
 
-#: ../../source/reference/bayes.rst:116 c9c8f11504874e3d996d22c241affdbb
+#: ../../source/reference/bayes.rst:116 6e1cacc7278144788d0bf9145e091de5
 msgid "`missing_rule`"
 msgstr "`missing_rule`"
 
-#: ../../source/reference/bayes.rst:117 69d085e682bd45739803a33c4d84d039
+#: ../../source/reference/bayes.rst:117 ff3c7139be104cb4a0b9f563fc08dbd1
 msgid "the field is absent"
 msgstr "字段缺席"
 
-#: ../../source/reference/bayes.rst:118 f1e1e55fa1a64f54af856a5f0a0fa5a8
+#: ../../source/reference/bayes.rst:118 051c3d53bb9d48f985ac7c305dbd179c
 msgid "the field is sent but cannot be placed"
 msgstr "字段已发送，但无法落地"
 
-#: ../../source/reference/bayes.rst:119 7a7d7e7b76344833b75ec5537976dd5f
+#: ../../source/reference/bayes.rst:119 22cd7ced04de4db29ab59e77b0e7d2c1
 msgid "vocabulary check"
 msgstr "词表检查"
 
-#: ../../source/reference/bayes.rst:120 bb107914c7ec4237816198706978706e
+#: ../../source/reference/bayes.rst:120 209751a2de344cb1acb4481510ce8f1c
 msgid "``\"m0_fallback\"``"
 msgstr "``\"m0_fallback\"``"
 
-#: ../../source/reference/bayes.rst:121 60714d7e325a482286df2221dafdc7c9
+#: ../../source/reference/bayes.rst:121 ea6c15f0a6554d7eab16077f840499c3
 msgid "accepted; the attribute falls back to its `m0_alpha` array"
 msgstr "接受；该属性回退到它的 `m0_alpha` 数组"
 
-#: ../../source/reference/bayes.rst:122 84be0a8412d74ce8971800b060235d2c
+#: ../../source/reference/bayes.rst:122 9e2d6779d4dc4016ae51acc3603731c8
 msgid "accepted; the locator answers ``-1`` and it is the same fallback"
 msgstr "接受；定位器以 ``-1`` 作答，走的是同一个回退"
 
-#: ../../source/reference/bayes.rst:123 4529eefb460d41eeb93b1e29f1ee413b
+#: ../../source/reference/bayes.rst:123 c28b691227494f69b333b4c1ee168ca2
 msgid "skipped"
 msgstr "跳过"
 
-#: ../../source/reference/bayes.rst:124 b6dda717416c4f69871becf0e489af64
+#: ../../source/reference/bayes.rst:124 caa4fe616b78416a81abfb62279009dc
 msgid "anything else, including nothing"
 msgstr "其它任何取值，包括什么都不写"
 
 #: ../../source/reference/bayes.rst:125 ../../source/reference/bayes.rst:126
-#: ../../source/reference/bayes.rst:186 39fd6c88c215495396c67432c6f27cf5
-#: 86f54647f89c4d099d5e5d798614e563 f26d88fd802f4b898e022532ac2eea3e
+#: ../../source/reference/bayes.rst:186 1aede04147894e5ca9e39cd046270f0b
+#: 68d6a99115f24ae8891ef68ed76f26c4 884e43e4b5714aa0865e32472549875f
 msgid "``XPERT_ERR_FEEDBACK_RANGE``"
 msgstr "``XPERT_ERR_FEEDBACK_RANGE``"
 
-#: ../../source/reference/bayes.rst:127 10cf6ff734e4423881f40a80f8bb1f0e
+#: ../../source/reference/bayes.rst:127 94c592406ec741a1a4fcb855adf03453
 msgid "enforced"
 msgstr "强制执行"
 
-#: ../../source/reference/bayes.rst:129 7ee8bbdae542479f8b5db79b17adc808
+#: ../../source/reference/bayes.rst:129 084f6558ca054fb5b68328e0f12f216c
 msgid ""
 "`validate_request` reads the rule at ``infer.hpp:1029`` and turns exactly"
 " one string into permission — ``soft`` is ``rule == \"m0_fallback\"`` "
@@ -427,11 +427,11 @@ msgstr ""
 "hi``：下边界本身不是可用取值，上边界是（``infer.hpp:1064``）。只有 `source` 以 `observed` "
 "开头的维度才会被检查；`upstream` 维度不检查（``infer.hpp:1022``）。"
 
-#: ../../source/reference/bayes.rst:142 3e3c122e36ec4d1887b4b561942dc3d8
+#: ../../source/reference/bayes.rst:142 c866ef9ee07d4e35903ab8d630818e4e
 msgid "Two cases the schema's own comment describes as three"
 msgstr "schema 自己的注释说成三种、实际只有两种的情形"
 
-#: ../../source/reference/bayes.rst:144 255adc05b4544e9884ca2140b9a3d6fd
+#: ../../source/reference/bayes.rst:144 66e48f5ffc904a9e8d43299895e07488
 msgid ""
 "The comment above `validate_request` names three cases — `m0_fallback`, "
 "`safe_abstain`, and a default it calls `weight_missing`. Two of them are "
@@ -440,7 +440,7 @@ msgstr ""
 "`validate_request` 上方的注释列出三种情形——`m0_fallback`、`safe_abstain`，以及一个它称作 "
 "`weight_missing` 的默认情形。其中两种其实是同一种："
 
-#: ../../source/reference/bayes.rst:148 6843c2855ea046ee8e3d12a1189073db
+#: ../../source/reference/bayes.rst:148 459fe582781f4b7eab19e046654509b2
 msgid ""
 "**`safe_abstain` and an absent `missing_rule` are refused identically.** "
 "The fallback compares against the literal ``\"safe_abstain\"`` "
@@ -452,10 +452,10 @@ msgstr ""
 "``safe_abstain`` 与「``missing_rule`` 缺席」 **被同样地拒绝。** 回退逻辑既与字面量 "
 "``\"safe_abstain\"`` "
 "比较（``infer.hpp:701``），也与空字符串比较（``infer.hpp:704``），两者都返回 "
-"``XPERT_ERR_FEEDBACK_RANGE``——`validate_request` 对两者也是如此。写 "
-"`safe_abstain` 的模型与什么都不写的模型，在行为上无法区分。"
+"``XPERT_ERR_FEEDBACK_RANGE``——`validate_request` 对两者也是如此。写 `safe_abstain`"
+" 的模型与什么都不写的模型，在行为上无法区分。"
 
-#: ../../source/reference/bayes.rst:154 4b37baab9c7146648af30678cc7b25be
+#: ../../source/reference/bayes.rst:154 25e458799ed84c3ca7ea1fca24ccc4a4
 msgid ""
 "**The value** ``\"weight_missing\"`` **is not a literal this library "
 "compares.** It is the name the fallback gives its own empty-string "
@@ -474,7 +474,7 @@ msgstr ""
 "先校验（``infer.hpp:1094``、``update.hpp:133``）再拒绝；`infer_attribute` "
 "不校验（``infer.hpp:796``），于是回退。同一个模型文件，调用的入口不同，答案就不同。"
 
-#: ../../source/reference/bayes.rst:163 51ac3cac039b434aa17d48be3d486766
+#: ../../source/reference/bayes.rst:163 3cca7edd14394cd0a4d0c3e916120454
 msgid ""
 "Both statements were measured rather than read off the comment. With a "
 "one-attribute categorical model and the observation absent: `m0_fallback`"
@@ -490,27 +490,27 @@ msgstr ""
 "``XPERT_ERR_FEEDBACK_RANGE``；而 `conditional_dist` 拒绝前两者，却对 "
 "`weight_missing` 返回回退值。"
 
-#: ../../source/reference/bayes.rst:171 2fffb10371e04e3db9eb9d0f0ee3f51a
+#: ../../source/reference/bayes.rst:171 0126b1e59df14d5eb7b69e07e0b7a5ac
 msgid "When it says no"
 msgstr "拒绝的情形"
 
-#: ../../source/reference/bayes.rst:177 a92e230a722c4e06a5c055e9f8a17145
+#: ../../source/reference/bayes.rst:177 ee3516d083704cf5b52cc4bd86040be5
 msgid "Code"
 msgstr "错误码"
 
-#: ../../source/reference/bayes.rst:178 04d8ced9b004453f99ea62fbe7f3d88c
+#: ../../source/reference/bayes.rst:178 f1d4d231652d4ad48d1e8b7aa3199aaa
 msgid "Condition"
 msgstr "条件"
 
-#: ../../source/reference/bayes.rst:179 2f298b9fca2248089f8b225875005e09
+#: ../../source/reference/bayes.rst:179 543665498fe042c5af4a7f65a7918374
 msgid "What to do"
 msgstr "怎么办"
 
-#: ../../source/reference/bayes.rst:180 a08eadc8963e4eb29128efe5e4c2c13f
+#: ../../source/reference/bayes.rst:180 ee08f79c0fc5420384665071c6bea56c
 msgid "``XPERT_ERR_MODEL_SCHEMA``"
 msgstr "``XPERT_ERR_MODEL_SCHEMA``"
 
-#: ../../source/reference/bayes.rst:181 2903b8dc05554d0c8534ce9db33cf63b
+#: ../../source/reference/bayes.rst:181 8c699ce6924a4b0a8c256e9a2f2b8cda
 msgid ""
 "the file cannot be opened (``model.cpp:54``), or is shorter than the "
 "four-byte length prefix (``:61``), or the prefix ends past the file "
@@ -519,69 +519,69 @@ msgstr ""
 "文件打不开（``model.cpp:54``），或长度不足四字节长度前缀（``:61``），或前缀所指的终点越过了文件末尾（``:81``），或头不是"
 " JSON（``:89``）"
 
-#: ../../source/reference/bayes.rst:182 4352a29b5ecb459bbc8c5c9f9e460b83
+#: ../../source/reference/bayes.rst:182 e60497e49bc049ad8100dadfd8510833
 msgid ""
 "check the path and that the file is a whole model.bin, not a truncated "
 "copy"
 msgstr "检查路径，并确认文件是一份完整的 model.bin，而不是被截断的副本"
 
-#: ../../source/reference/bayes.rst:183 fabe5e54750643ccb890ca52cb0ba228
+#: ../../source/reference/bayes.rst:183 e0142f39e5f146feb202b3c5c9de7b42
 msgid "``XPERT_ERR_MODEL_SHAPE``"
 msgstr "``XPERT_ERR_MODEL_SHAPE``"
 
-#: ../../source/reference/bayes.rst:184 b296e22a2ebb446098922fa6da070927
+#: ../../source/reference/bayes.rst:184 710a6d5fab8d4de7b4cb04fd03d4c5a0
 msgid ""
 "the header parsed but a required member is missing or the wrong type, "
 "such as the attribute list (``model.cpp:98``)"
 msgstr "头解析成功，但缺少必需成员或成员类型不对，例如属性列表（``model.cpp:98``）"
 
-#: ../../source/reference/bayes.rst:185 a78469953530438f81dd861491647e35
+#: ../../source/reference/bayes.rst:185 01a4740c44ad4a3b8016601b1bf60cef
 msgid ""
 "regenerate the model with the tool that wrote it; do not hand-edit the "
 "header"
 msgstr "用它原来的工具重新生成模型；不要手工改头"
 
-#: ../../source/reference/bayes.rst:187 f44ba3818dc74f80a618c50ba6b96644
+#: ../../source/reference/bayes.rst:187 7b16e71edc9b4884af8b2e18416f686c
 msgid ""
 "a required observation is absent or outside its vocabulary "
 "(``infer.hpp:1042``), or a feedback value is not in the target's support"
 msgstr "必需的观测缺席或不在词表之内（``infer.hpp:1042``），或者某个反馈值不在目标的支撑集里"
 
-#: ../../source/reference/bayes.rst:188 fdce43dd0bc648639610412b8fc809d6
+#: ../../source/reference/bayes.rst:188 877331e9d38e49c6a4ea5d85bcbd351f
 msgid ""
 "supply a value the vocabulary contains, or mark the dimension as one that"
 " may fall back"
 msgstr "提供词表里有的取值，或者把该维度标记为允许回退"
 
-#: ../../source/reference/bayes.rst:189 83ecd563c1aa4ae0b6da44862255a6d2
+#: ../../source/reference/bayes.rst:189 8e4b67e685f74fdfb4b219b76eaf2c15
 msgid "``XPERT_ERR_FEEDBACK_INCONSISTENT``"
 msgstr "``XPERT_ERR_FEEDBACK_INCONSISTENT``"
 
-#: ../../source/reference/bayes.rst:190 ac34f8ea8f274a498934455a2cf3cb97
+#: ../../source/reference/bayes.rst:190 24557ec9ddb740e38b88e3af8a0a9c37
 msgid "the selections contradict each other structurally (``update.hpp:139``)"
 msgstr "各选择在结构上自相矛盾（``update.hpp:139``）"
 
-#: ../../source/reference/bayes.rst:191 3d6892ca1f2e4a8ca4ba0077b844e187
+#: ../../source/reference/bayes.rst:191 490f2102d56e42b992aa2ba1cfbbdf2c
 msgid "drop or correct one selection; a whole feedback is refused, not repaired"
 msgstr "去掉或改正其中一个选择；整条反馈会被拒绝，而不是被修补"
 
-#: ../../source/reference/bayes.rst:192 2e07942952324b07a58aee87d593002a
+#: ../../source/reference/bayes.rst:192 044d689dccb349588e3625fa3c93f535
 msgid "``XPERT_ERR_STATE_CORRUPT``"
 msgstr "``XPERT_ERR_STATE_CORRUPT``"
 
-#: ../../source/reference/bayes.rst:193 ebdc7afc588a406b8ee9637214f171d7
+#: ../../source/reference/bayes.rst:193 63d27e0715044a978e9931d24dc940fb
 msgid ""
 "a stored distribution sums to zero or otherwise cannot be normalised "
 "(``infer.hpp:145``)"
 msgstr "存储的分布求和为零，或其它原因无法归一化（``infer.hpp:145``）"
 
-#: ../../source/reference/bayes.rst:194 6654d6059637466d91db8ce0bf453cb1
+#: ../../source/reference/bayes.rst:194 3872ccee9daa4ab6821d4d2c4e032114
 msgid ""
 "reload the model, or rebuild the prior; the stored state, not the "
 "request, is the problem"
 msgstr "重新加载模型，或重建先验；问题出在存储的状态上，不在请求上"
 
-#: ../../source/reference/bayes.rst:196 3a4a8c1f7dff4dd18fa23bba69e7847e
+#: ../../source/reference/bayes.rst:196 26eba01d5baf4b0797df4e66df20fa23
 msgid ""
 "The enum declares more codes than this engine returns today. "
 "``XPERT_ERR_MODEL_VERSION``, ``XPERT_ERR_STATE_VERSION`` and "
@@ -591,50 +591,50 @@ msgstr ""
 "枚举声明的错误码比这个引擎当前会返回的多。``XPERT_ERR_MODEL_VERSION``、``XPERT_ERR_STATE_VERSION``"
 " 与 ``XPERT_ERR_STATE`` 在本库里没有产生者，因此对其中之一做分支的调用方，是在对一个尚未出现的情形做分支。"
 
-#: ../../source/reference/bayes.rst:202 69968b632f5840f5847a53a52272dc0d
+#: ../../source/reference/bayes.rst:202 7c366acef4f94c51a72fba6306777499
 msgid "What this group does not do"
 msgstr "本组不做什么"
 
-#: ../../source/reference/bayes.rst:204 745b02f71c5d4df49d04e3b11221ba4e
+#: ../../source/reference/bayes.rst:204 c853f0fa34154d918643d0b8e16e2abc
 msgid ""
 "It does not train. Feedback moves counts in a model that was already "
 "delivered; nothing here fits a model from a corpus."
 msgstr "它不训练。反馈只是在已经交付的模型里搬动计数；这里没有任何一处从语料拟合模型。"
 
-#: ../../source/reference/bayes.rst:206 277503f1319344d5a9a0be27f9486f41
+#: ../../source/reference/bayes.rst:206 e39a7ce08f3d41378a4cb5974b560dbf
 msgid ""
 "It does not promise that an example pack is calibrated. The nine shipped "
 "packs are uniform priors, and their outputs are not validated for "
 "effectiveness."
 msgstr "它不承诺一个示例包是标定过的。随附的九个包都是均匀先验，它们的输出没有为有效性做过验证。"
 
-#: ../../source/reference/bayes.rst:208 ed4a7043533b40bfaf6cb6029a58de96
+#: ../../source/reference/bayes.rst:208 2a111c741b7446eba24976f32f60655d
 msgid ""
 "It does not list internals: the parsing and normalisation helpers are "
 "outside the contract."
 msgstr "它不列出内部实现：解析与归一化的辅助函数都在契约之外。"
 
-#: ../../source/reference/bayes.rst:210 384a56e6ae484967b374220735addfb8
+#: ../../source/reference/bayes.rst:210 423e9eb8069d47e390daa695b2abac91
 msgid "It does not promise cycle counts or accuracy."
 msgstr "它不承诺周期数，也不承诺精度。"
 
-#: ../../source/reference/bayes.rst:213 94d62186731f45968e9381f3d8210415
+#: ../../source/reference/bayes.rst:213 e37d00edb802460eb93e177128900f67
 msgid "Related"
 msgstr "相关页面"
 
-#: ../../source/reference/bayes.rst:215 e9f534d7b4cf4c5e97be3a286d5606e9
+#: ../../source/reference/bayes.rst:215 53dc7c30932b43b6a4beca08d5643b9f
 msgid "the values a recommendation is built from: :doc:`core`"
 msgstr "建议由哪些值构成：:doc:`core`"
 
-#: ../../source/reference/bayes.rst:216 dc0c54bccca3447cad32813b2cbc10f7
+#: ../../source/reference/bayes.rst:216 49b9891cdce74f2cabbb618fe50a2802
 msgid "why the two engines are separate: :doc:`../framework/engines`"
 msgstr "两个引擎为何分开：:doc:`../framework/engines`"
 
-#: ../../source/reference/bayes.rst:217 2f6184444c854c2e855d4eac7f11c9f2
+#: ../../source/reference/bayes.rst:217 02f6e78269c145f1aa1fcb575f5bcef9
 msgid "the model format at a glance: :doc:`../reference/api`"
 msgstr "模型格式一览：:doc:`../reference/api`"
 
-#: ../../source/reference/bayes.rst:219 ab9284e4cd8d4aa8b2d372bb185a6ca5
+#: ../../source/reference/bayes.rst:219 901bfcd4483c4932899f15cbd118007a
 msgid ""
 "Three claim ids cover part of this page. ``bayes-golden-kat`` covers "
 "agreement with the recorded reference values. ``f2-bayes-frozen-"

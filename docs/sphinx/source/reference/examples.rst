@@ -96,8 +96,8 @@ one (``types.hpp:33``).
 Every Bayesian pack here is a uniform prior over its support, not a trained
 model (claim ``dryer-bayes-skeleton``). Nine domains carry one and the washing
 machine does not: its Bayesian side is a runtime model file, which is why the rule
-list and the Bayesian list differ in length (``domain_list.hpp:36``,
-``domain_list.hpp:43``).
+list and the Bayesian list differ in length (``domain_list.hpp:39``,
+``domain_list.hpp:49``).
 
 When it says no
 ---------------

@@ -35,10 +35,6 @@
   "exit": "translate one file's blocks to the `@brief [en]` / `@brief [zh]` form and delete its entry, exactly as `include/xpert/api/` was emptied; the gate prints the remaining total on every run, so the number that is left is a fact the reader sees rather than a claim this file makes",
   "carried": {
     "include/xpert/engine/bayes/update.hpp": 5,
-    "include/xpert/pack/conformance.hpp": 6,
-    "include/xpert/pack/domain_list.hpp": 4,
-    "include/xpert/pack/uniform_model.hpp": 7,
-    "include/xpert/pack/vocabulary.hpp": 6,
     "include/xpert/platform/pacing.hpp": 5,
     "src/api/bridge.cpp": 4
   }

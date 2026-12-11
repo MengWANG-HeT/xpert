@@ -83,7 +83,7 @@ run-time half is where the word "Safety" stops meaning anything.
    * - the manifest
      - the role string and the ``learnable`` flag per declaration
      - no: the conformance pass never reads the list
-       (``conformance.hpp:92``)
+       (``conformance.hpp:104``)
 
 The header says so about itself at ``thresholds.hpp:9``: nothing in the library
 calls the guard. And a pack can declare a Safety threshold ``learnable = true``
@@ -186,7 +186,7 @@ How it goes wrong
    * - a manifest marks a Safety threshold learnable and every check is green
      - ``ThresholdDecl`` restates the role and the flag as free data
        (``manifest.hpp:46``), and the conformance pass never reads the list
-       (``conformance.hpp:92``)
+       (``conformance.hpp:104``)
      - read ``manifest().thresholds`` yourself. The program's probe declares
        two wrong flags and prints ``failures=0``
    * - ``FrozenThreshold<ThresholdRole::Preference, T>`` will not compile

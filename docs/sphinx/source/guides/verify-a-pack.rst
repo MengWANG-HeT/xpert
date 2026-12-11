@@ -62,7 +62,7 @@ What you need
      - What it is responsible for
    * - ``xpert/pack/conformance.hpp``
      - the two report entry points. ``check_rule_pack`` reads the manifest, then —
-       only for a ``Skeleton`` pack (``conformance.hpp:154``) — enumerates the
+       only for a ``Skeleton`` pack (``conformance.hpp:171``) — enumerates the
        decision table
    * - ``xpert/pack/pack.hpp``
      - the two traits. ``is_rule_pack_v`` is a ``void_t`` over five member type

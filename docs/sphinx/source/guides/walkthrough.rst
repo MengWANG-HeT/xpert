@@ -155,7 +155,7 @@ nineteen moved, and nineteen of twenty remain on the first declared programme.
 last step walks ``RulePackList`` and asks, by SFINAE, which packs declare
 ``parse`` — the first hook ``rule::RuleEngine::decide`` calls. The answer is one:
 ``washing_machine``. Then it asks whether that domain has a ``<domain>_bayes``
-entry in ``BayesPackList`` (``domain_list.hpp:43``). The answer is zero. ``DishwasherRulePack``, meanwhile,
+entry in ``BayesPackList`` (``domain_list.hpp:49``). The answer is zero. ``DishwasherRulePack``, meanwhile,
 satisfies ``is_rule_pack_v`` — five member type names — and the engine still
 cannot drive it.
 

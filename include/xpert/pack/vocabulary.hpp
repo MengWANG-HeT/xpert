@@ -22,15 +22,21 @@
 
 namespace xpert {
 
-/** 词表条目上限。 */
+/**
+ * @brief [en] The ceiling on vocabulary entries.
+ * @brief [zh] 词表条目上限。
+ */
 inline constexpr std::size_t kMaxVocabularyFields = 64;
 
-/** 一个字段的规范描述：规范名 + 引擎别名 + 权威单位。 */
+/**
+ * @brief [en] One field's canonical description: a canonical name, each engine's alias, and the unit that is the authority.
+ * @brief [zh] 一个字段的规范描述：规范名、各引擎别名与权威单位。
+ */
 struct FieldSpec {
     Name canonical{};
     Name rule_alias{};
     Name bayes_alias{};
-    Name unit{}; // 权威单位，如 "g" / "kg" / "celsius" / "rpm"
+    Name unit{}; // the authoritative unit, such as "g", "kg", "celsius" or "rpm"
 
     [[nodiscard]] Name resolve(Name alias) const {
         if (same_name(alias, canonical) || same_name(alias, rule_alias) || same_name(alias, bayes_alias)) {
@@ -40,20 +46,32 @@ struct FieldSpec {
     }
 };
 
-/** 域级词表：输入 + 输出字段的规范描述。 */
+/**
+ * @brief [en] A domain's vocabulary: the canonical descriptions of its input and output fields.
+ * @brief [zh] 域级词表：输入与输出字段的规范描述。
+ */
 class Vocabulary {
   public:
-    /** @brief 追加输入字段描述；满载返回 `XPERT_ERR_RANGE`。 */
+    /**
+     * @brief [en] Append the description of an input field; a full container is `XPERT_ERR_RANGE`.
+     * @brief [zh] 追加一条输入字段描述；容器已满返回 `XPERT_ERR_RANGE`。
+     */
     [[nodiscard]] Expected<void> add_input(FieldSpec spec) { return add_impl(inputs_, spec); }
 
-    /** @brief 追加输出字段描述；满载返回 `XPERT_ERR_RANGE`。 */
+    /**
+     * @brief [en] Append the description of an output field; a full container is `XPERT_ERR_RANGE`.
+     * @brief [zh] 追加一条输出字段描述；容器已满返回 `XPERT_ERR_RANGE`。
+     */
     [[nodiscard]] Expected<void> add_output(FieldSpec spec) { return add_impl(outputs_, spec); }
 
     [[nodiscard]] const FieldSpec* find_input(Name canonical) const { return find_impl(inputs_, canonical); }
 
     [[nodiscard]] const FieldSpec* find_output(Name canonical) const { return find_impl(outputs_, canonical); }
 
-    /** 输出字段解析任意别名 → 规范名。 */
+    /**
+     * @brief [en] Resolve any alias of an output field to its canonical name, answering an empty name when none matches.
+     * @brief [zh] 把输出字段的任一别名解析成规范名；都不匹配时返回空名。
+     */
     [[nodiscard]] Name resolve_output(Name alias) const {
         for (const auto& s : outputs_) {
             const Name r = s.resolve(alias);

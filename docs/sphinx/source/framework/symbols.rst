@@ -11,7 +11,7 @@ Where a unit is written down
 
 The vocabulary has a field for it. ``FieldSpec`` carries a ``unit`` beside the
 canonical name and the two engine aliases, and its comment names the spellings
-in use (``vocabulary.hpp:33``). The field is never filled: every rule pack
+in use (``vocabulary.hpp:39``). The field is never filled: every rule pack
 declares ``Vocabulary`` as an empty marker type — the washing pack at
 ``rule_pack.hpp:190``, and the other nine rule packs the same way — so no symbol
 in the tree arrives with a declared unit attached. The Bayesian packs do not
@@ -114,7 +114,7 @@ The symbol table
      - the same bound, counted per list
      - count
      - the container
-     - ``vocabulary.hpp:26``, ``vocabulary.hpp:11``
+     - ``vocabulary.hpp:29``, ``vocabulary.hpp:11``
    * - ``prior_strength``
      - extra prior weight for one expert answer
      - a pseudo-count, no unit

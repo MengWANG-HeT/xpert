@@ -30,7 +30,7 @@ Names this library fixes
    * - type names
      - UpperCamel, and the name states the role rather than the storage:
        ``ThresholdDecl``, ``PackManifest``, ``FieldSpec`` (``manifest.hpp:46``,
-       ``manifest.hpp:90``, ``vocabulary.hpp:29``)
+       ``manifest.hpp:90``, ``vocabulary.hpp:35``)
      - none -- ``.github/misc/.clang-tidy`` enables no identifier check
    * - functions and free calls
      - lower_snake: ``guard_learnable`` (``thresholds.hpp:34``),

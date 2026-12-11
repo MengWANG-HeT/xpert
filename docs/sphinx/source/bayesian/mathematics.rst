@@ -38,7 +38,7 @@ counts sufficient: the posterior is again Dirichlet, with the observation counts
 added to the prior counts one at a time. That is the whole learning rule, and it
 is why the entire learned state of a model is the array itself
 (``model.hpp:13``). The prior is conjugate, not merely convenient. The uniform
-builder starts every entry at one (``uniform_model.hpp:160``) and the update
+builder starts every entry at one (``uniform_model.hpp:182``) and the update
 only ever adds one, so positivity holds for anything this library builds; the
 only runtime check on it is the total, which must be positive before it is
 divided by (``infer.hpp:144``).
@@ -183,10 +183,10 @@ The call is ``infer.hpp:1120``; the comparison lives in ``argmax_index`` and is
 strict, so the scan keeps the first index of a tie (``infer.hpp:177``). The
 order of the values is therefore part of the decision, and
 ``support.conservative_index`` is the declaration that says so: the uniform
-builder writes it as zero (``uniform_model.hpp:146``), and the pack conformance
+builder writes it as zero (``uniform_model.hpp:168``), and the pack conformance
 check refuses a model that declares any other index, because the uniform
 fallback's argmax is ``support[0]`` and that value must be the conservative one
-(``conformance.hpp:298``). Inference never reads the field — the tie rule
+(``conformance.hpp:321``). Inference never reads the field — the tie rule
 decides — but the declaration is what stops the ordering from being an accident
 that a reordered category list could quietly reverse.
 

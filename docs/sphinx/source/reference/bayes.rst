@@ -100,7 +100,7 @@ support: the counts start equal, so an unseen cell falls back to that same
 distribution (claim ``dryer-bayes-skeleton``). Nine domains have such a pack and
 the tenth, washing machine, does not, because its Bayesian side is a runtime
 model file rather than a compiled schema — the rule list carries all ten and the
-Bayesian list carries nine (``domain_list.hpp:36``, ``domain_list.hpp:43``).
+Bayesian list carries nine (``domain_list.hpp:39``, ``domain_list.hpp:49``).
 
 Missing observations
 --------------------

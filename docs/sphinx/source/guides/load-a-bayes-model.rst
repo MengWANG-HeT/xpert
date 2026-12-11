@@ -182,8 +182,8 @@ rather than as a wrong answer.
 
 The counts are the program's; the probabilities are those counts normalised: ``[6 1 1]`` is 6/8 = 0.750, and the five untouched rows are
 ``[1 1 1]``, which is 1/3 = 0.333. The builder's starting value is one float
-per label (``uniform_model.hpp:160``), and ``m0_alpha`` is the same value in a
-one-dimensional array (``uniform_model.hpp:166``).
+per label (``uniform_model.hpp:182``), and ``m0_alpha`` is the same value in a
+one-dimensional array (``uniform_model.hpp:188``).
 
 The split into four populated and five empty cells is not a stored flag.
 ``is_empty_cell`` answers "are all the counts equal" (``infer.hpp:102``), so a

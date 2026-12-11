@@ -32,14 +32,20 @@
 
 namespace xpert {
 
-/** 全部规则包：参考对齐的与未标定的都在这里。新增域在末尾加一行。 */
+/**
+ * @brief [en] Every rule pack, both the reference-aligned ones and the uncalibrated ones. A new domain is one more line at the end.
+ * @brief [zh] 全部规则包：参考对齐的与未标定的都在这里。新增域在末尾加一行。
+ */
 using RulePackList = TypeList<examples::washing_machine::WashingRulePack, examples::dryer::DryerRulePack,
                               examples::dishwasher::DishwasherRulePack, examples::refrigerator::RefrigeratorRulePack,
                               examples::hvac_mode::HvacRulePack, examples::water_heater::WaterHeaterRulePack,
                               examples::irrigation::IrrigationRulePack, examples::ev_charging::EvChargingRulePack,
                               examples::maintenance::MaintenanceRulePack, examples::triage::TriageRulePack>;
 
-/** 全部 header-only 贝叶斯包（目前都是未标定的示例）。新增域在末尾加一行。 */
+/**
+ * @brief [en] Every header-only Bayesian pack, which today are all uncalibrated examples. A new domain is one more line at the end.
+ * @brief [zh] 全部 header-only 贝叶斯包，目前都是未标定的示例。新增域在末尾加一行。
+ */
 using BayesPackList = TypeList<examples::dryer::DryerBayesPack, examples::dishwasher::DishwasherBayesPack,
                                examples::refrigerator::RefrigeratorBayesPack, examples::hvac_mode::HvacBayesPack,
                                examples::water_heater::WaterHeaterBayesPack, examples::irrigation::IrrigationBayesPack,
@@ -64,12 +70,18 @@ template <typename... Packs> std::optional<PackManifest> find_manifest(std::stri
 
 } // namespace detail
 
-/** 按 pack id 查找规则包 manifest（未注册返回 nullopt）。 */
+/**
+ * @brief [en] Look a rule pack's manifest up by pack id; an unregistered id answers nullopt.
+ * @brief [zh] 按 pack id 查找规则包 manifest；未注册返回 nullopt。
+ */
 inline std::optional<PackManifest> find_rule_manifest(std::string_view id) {
     return detail::find_manifest(id, RulePackList{});
 }
 
-/** 按 pack id 查找贝叶斯包 manifest（未注册返回 nullopt）。 */
+/**
+ * @brief [en] Look a Bayesian pack's manifest up by pack id; an unregistered id answers nullopt.
+ * @brief [zh] 按 pack id 查找贝叶斯包 manifest；未注册返回 nullopt。
+ */
 inline std::optional<PackManifest> find_bayes_manifest(std::string_view id) {
     return detail::find_manifest(id, BayesPackList{});
 }

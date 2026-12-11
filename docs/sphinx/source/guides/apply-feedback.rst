@@ -122,7 +122,7 @@ Scenario D is C with one boolean changed.
 Where the numbers come from
 ---------------------------
 
-The base is one float per label (``uniform_model.hpp:179``), so a cell with no
+The base is one float per label (``uniform_model.hpp:206``), so a cell with no
 evidence holds ``[1 1 1 1]`` and each call adds exactly ``1.0`` to one
 position (``update.hpp:216``). That is why one call is one count: there is no
 weight, no learning rate and no decay anywhere in the path.
@@ -140,7 +140,7 @@ so it takes five calls, and the fifth is the one that matters:
 - at five calls it is ``[1 5 1 6]`` and ``intensive70`` wins.
 
 Scenario C is frozen because ``UniformModelBuilder`` sets ``m0_frozen`` on
-every attribute it emits (``uniform_model.hpp:171``). The flag is not a
+every attribute it emits (``uniform_model.hpp:195``). The flag is not a
 property of the role or the label; it is a boolean in the header, defaulting to
 false when absent (``model.hpp:73``), and D shows that clearing it makes an
 unreadable input learnable in one call. That is the mechanism the threshold

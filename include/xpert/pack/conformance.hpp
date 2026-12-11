@@ -31,7 +31,7 @@
 namespace xpert {
 
 // ---------------------------------------------------------------------------
-// 能力探测（void_t SFINAE）
+// Capability detection through void_t SFINAE
 // ---------------------------------------------------------------------------
 
 template <typename Pack, typename = void> struct HasRuleDecisionTable : std::false_type {};
@@ -54,27 +54,39 @@ template <typename Pack, typename = void> struct HasBayesUniformModel : std::fal
 template <typename Pack>
 struct HasBayesUniformModel<Pack, std::void_t<decltype(Pack::make_uniform_model())>> : std::true_type {};
 
-/** A1：声明的输入维度尺寸 —— 决策表「穷尽」的分母，缺它就只剩域的自述。 */
+/**
+ * @brief [en] A1: the declared size of each input dimension, which is the denominator of any claim that the decision table is exhaustive. Without it the only evidence is the domain's own word.
+ * @brief [zh] A1：声明的输入维度尺寸，是决策表「穷尽」的分母；缺了它就只剩域的自述。
+ */
 template <typename Pack, typename = void> struct HasRuleDimSizes : std::false_type {};
 
 template <typename Pack>
 struct HasRuleDimSizes<Pack, std::void_t<decltype(Pack::input_dim_sizes())>> : std::true_type {};
 
-/** B1：声明的输出域全部标签 —— 词表完整性（每个值有名字）与可达性的底账。 */
+/**
+ * @brief [en] B1: every declared label of the output domain, which is what makes the vocabulary checkable -- each value has a name, and each name can be reached.
+ * @brief [zh] B1：声明的输出域全部标签，词表因此可查：每个值有名字，每个名字可达。
+ */
 template <typename Pack, typename = void> struct HasRuleOutputLabels : std::false_type {};
 
 template <typename Pack>
 struct HasRuleOutputLabels<Pack, std::void_t<decltype(Pack::output_labels())>> : std::true_type {};
 
 // ---------------------------------------------------------------------------
-// 检测报告
+// The conformance report
 // ---------------------------------------------------------------------------
 
-/** 一个域包的符合性检测结果。 */
+/**
+ * @brief [en] What one domain pack's conformance check found.
+ * @brief [zh] 一个域包的符合性检测结果。
+ */
 struct ConformanceReport {
     std::string pack;
     std::vector<std::string> failures;
-    /** 契约缺失而**没法查**的项（不是通过，也不是失败）。P14 收尾要求它为空。 */
+    /**
+     * @brief [en] The items no check could read because the contract is missing. They are neither a pass nor a failure, and the project requires this list to be empty.
+     * @brief [zh] 契约缺失、因而**没法查**的项；既不是通过也不是失败，项目要求这份清单为空。
+     */
     std::vector<std::string> skipped;
 
     [[nodiscard]] bool ok() const { return failures.empty(); }
@@ -135,10 +147,13 @@ inline std::vector<float> probs_of(const bayes::Json& dist) {
 } // namespace detail
 
 // ---------------------------------------------------------------------------
-// 检测入口
+// The entry points
 // ---------------------------------------------------------------------------
 
-/** 检查未标定的规则包：清单、用例、标签与保守回退（代码侧）。 */
+/**
+ * @brief [en] Check an uncalibrated rule pack on the code side: its manifest, its cases, its labels and its conservative fallback.
+ * @brief [zh] 检查未标定的规则包，代码侧：清单、用例、标签与保守回退。
+ */
 template <typename Pack> ConformanceReport check_rule_pack() {
     ConformanceReport r;
     const PackManifest m = Pack::manifest();
@@ -148,9 +163,11 @@ template <typename Pack> ConformanceReport check_rule_pack() {
     }
     detail::check_manifest_fields(m, r);
 
-    // 参考对齐的域用对拍和冻结向量取证，这里的决策表契约不适用于它：
-    // 洗衣机有 18 材质 × 12 构造的输入空间，`input_dim_sizes()` 对它没有意义。
-    // 契约只约束未标定的示例——「谁来证」按校准程度分工，不按文件分发。
+    // A reference-aligned domain gives its evidence through a differential test and frozen vectors, and
+    // this decision-table contract does not apply to it: the washing machine's input space is eighteen
+    // materials by twelve constructions, so `input_dim_sizes()` means nothing for it. The contract covers
+    // uncalibrated examples only -- who proves what divides by how calibrated a domain is, not by which
+    // directory it sits in.
     if (m.fidelity != Fidelity::Skeleton) {
         return r;
     }
@@ -161,8 +178,9 @@ template <typename Pack> ConformanceReport check_rule_pack() {
             r.failures.push_back("input_case_count() == 0");
         }
 
-        // A1：穷尽性。只信 input_case_count() 等于「域说自己穷尽」，而那句话无法证伪。
-        // 声明每维尺寸后，笛卡尔积就是能不能穷尽的分母：两者不等即红。
+        // A1: exhaustiveness. Taking input_case_count() at its word means believing the domain's claim to
+        // be exhaustive, and that claim cannot be falsified. Once each dimension declares its size, the
+        // Cartesian product is the denominator: if the two disagree, this is red.
         if constexpr (HasRuleDimSizes<Pack>::value) {
             const auto dims = Pack::input_dim_sizes();
             std::size_t product = dims.size() == 0 ? 0 : 1;
@@ -172,7 +190,7 @@ template <typename Pack> ConformanceReport check_rule_pack() {
                     break;
                 }
                 if (product > detail::kMaxConformanceCases / dims[d]) {
-                    product = detail::kMaxConformanceCases + 1; // 溢出即视为过大
+                    product = detail::kMaxConformanceCases + 1; // an overflow counts as too large
                     break;
                 }
                 product *= dims[d];
@@ -208,7 +226,8 @@ template <typename Pack> ConformanceReport check_rule_pack() {
             }
         }
 
-        // B1：词表完整性（每个值有名字）+ 可达性（每个声明的值都被某个输入组合产出）。
+        // B1: vocabulary completeness (every value has a name) and reachability (every declared value is
+        // produced by some input combination).
         if constexpr (HasRuleOutputLabels<Pack>::value) {
             const auto labels = Pack::output_labels();
             if (labels.size() == 0) {
@@ -257,7 +276,10 @@ template <typename Pack> ConformanceReport check_rule_pack() {
     return r;
 }
 
-/** 检查未标定的贝叶斯包：清单、保守回退与均匀先验（代码侧）。 */
+/**
+ * @brief [en] Check an uncalibrated Bayesian pack on the code side: its manifest, its conservative fallback and its uniform prior.
+ * @brief [zh] 检查未标定的贝叶斯包，代码侧：清单、保守回退与均匀先验。
+ */
 template <typename Pack> ConformanceReport check_bayes_pack() {
     ConformanceReport r;
     r.pack = std::string(Pack::manifest().id);
@@ -284,9 +306,10 @@ template <typename Pack> ConformanceReport check_bayes_pack() {
                 r.failures.push_back("attribute '" + kv.first + "' alpha not uniform");
             }
 
-            // A2：回退值 = support 的第 0 项（argmax 平局取最小索引是冻结契约），
-            // 所以「回退是保守的」只能由 support 顺序保证。把这条不变量写在决定答案的
-            // 那份数据里，而不是写在注释里：重排 categories 而忘记同步就会红。
+            // A2: the fallback value is entry 0 of support, because breaking an argmax tie towards the
+            // smallest index is a frozen contract. So "the fallback is the conservative one" can only be
+            // guaranteed by the order of support, and the invariant belongs in the data that decides the
+            // answer rather than in a comment here: reorder the categories, forget to sync, and this is red.
             const bayes::Json& support = kv.second.support;
             if (!support.is_object()) {
                 r.failures.push_back("attribute '" + kv.first + "' has no support object");
@@ -303,11 +326,14 @@ template <typename Pack> ConformanceReport check_bayes_pack() {
                                      " but the uniform fallback returns support[0], which is not conservative");
             }
         }
-        // 空观测 → 每属性走「缺失回退」→ m0_alpha（均匀）→ argmax 取最小索引。
+        // An empty observation sends every attribute down the missing-value fallback to m0_alpha, which is
+        // uniform, and the argmax takes the smallest index.
         //
-        // 这里调 infer_attribute（单属性）而不是 infer()：本检查只关心「空观测落到均匀先验」
-        // 这一条，不需要整条请求的组装与门控。infer() 的入参校验自 infer.hpp:929 起已由
-        // model 的 condition_schema 派生，不再含域名字，所以别的域也能问。
+        // This calls infer_attribute, one attribute at a time, rather than infer(): the only thing this
+        // check asks is that an empty observation lands on the uniform prior, and it does not need a whole
+        // request assembled and gated. infer()'s own input validation has been derived from the model's
+        // condition_schema since infer.hpp:1002, so it no longer carries a domain's field names and any
+        // domain can be asked the question.
         bayes::Json empty_obs;
         empty_obs.kind = bayes::Json::Kind::Object;
         std::map<std::string, bayes::AttrDist> dists;
@@ -326,9 +352,10 @@ template <typename Pack> ConformanceReport check_bayes_pack() {
             if (bayes::argmax_index(probs) != 0) {
                 r.failures.push_back("target '" + target + "' uniform argmax != 0");
             }
-            // 页面上那张「均匀先验概率图」画的必须是真实分布。若某个先验其实不平
-            // （例如 alpha 不是全等，或 m0_alpha 带偏），argmax 仍可能是 0 而检查全绿，
-            // 而图会与推理不一致 —— 图和数据各有各的真相。这里断言确实等概率。
+            // The uniform-prior figure on the page has to plot the real distribution. If a prior is not in
+            // fact flat -- because alpha is not all equal, or m0_alpha is skewed -- the argmax can still be
+            // 0 and every check above still green, while the figure disagrees with the engine. A figure and
+            // its data each have their own truth, so the equal probabilities are asserted here.
             const float equal_share = 1.0f / static_cast<float>(probs.size());
             for (std::size_t i = 0; i < probs.size(); ++i) {
                 const float diff = probs[i] - equal_share;
@@ -339,7 +366,8 @@ template <typename Pack> ConformanceReport check_bayes_pack() {
                     break;
                 }
             }
-            // 回退给出的值必须就是 support[0]：这条把「顺序即答案」钉在数据上。
+            // The value the fallback returns must be support[0]: this is what pins "the order is the
+            // answer" to the data.
             const bayes::Json expected = bayes::value_at(m.attributes.at(target), 0);
             if (!d.value().values.empty() && !bayes::json_equal(d.value().values[0], expected)) {
                 r.failures.push_back("target '" + target +

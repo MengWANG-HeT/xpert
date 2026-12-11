@@ -64,8 +64,8 @@ Two arrays and one flag
 
 ``alpha`` is the table that carries evidence. Its shape is one row per cell and
 one entry per output value; the uniform builder writes ``{cells, k}`` and fills
-every entry with one (``uniform_model.hpp:159``). ``m0_alpha`` is a single row
-of ``k`` entries (``uniform_model.hpp:165``), used when a cell holds no
+every entry with one (``uniform_model.hpp:181``). ``m0_alpha`` is a single row
+of ``k`` entries (``uniform_model.hpp:187``), used when a cell holds no
 evidence.
 
 "Empty" is computed, not stored: a row counts as empty when all its entries are
@@ -76,7 +76,7 @@ equal (``infer.hpp:97``). A row of ``[2, 2, 2]`` is therefore as empty as
 ``m0_frozen`` guards exactly one write. When it is true, feedback skips the
 ``m0_alpha`` increment (``update.hpp:167``) while ``alpha`` still learns
 (``update.hpp:216``). The builder sets it true on every attribute it emits
-(``uniform_model.hpp:171``), so a delivered uniform model keeps its fallback at
+(``uniform_model.hpp:195``), so a delivered uniform model keeps its fallback at
 the declared distribution while a located cell can still move. The flag is a
 boolean in the header, defaulting to false when absent (``model.hpp:73``).
 
@@ -140,34 +140,34 @@ The uniform builder: a valid model, nothing learned
 
 ``UniformModelBuilder`` declares conditioning dimensions and then one target per
 attribute (``uniform_model.hpp:7``). For each target it writes a row per cell
-filled with one (``uniform_model.hpp:160``), a fallback row of one
-(``uniform_model.hpp:166``), a conservative index of zero
-(``uniform_model.hpp:146``), and the frozen flag (``uniform_model.hpp:171``).
+filled with one (``uniform_model.hpp:182``), a fallback row of one
+(``uniform_model.hpp:188``), a conservative index of zero
+(``uniform_model.hpp:168``), and the frozen flag (``uniform_model.hpp:195``).
 Each dimension is marked ``m0_fallback``, so a missing observation falls back
-rather than being refused (``uniform_model.hpp:87``). ``finish()`` returns the
-model by value (``uniform_model.hpp:120``); nothing validates it on the way out.
+rather than being refused (``uniform_model.hpp:100``). ``finish()`` returns the
+model by value (``uniform_model.hpp:139``); nothing validates it on the way out.
 
 What it leaves unlearned is deliberate. Every cell is equal, so every cell is
 empty by the equality test (``infer.hpp:97``) and every answer comes from
 ``m0_alpha`` (``infer.hpp:128``). With equal entries the mode is the lowest
 index (``infer.hpp:177``), which is why an untrained model answers the first
 declared value in every row — and why the builder's comment requires that first
-value to be the conservative one (``uniform_model.hpp:94``). The builder also
+value to be the conservative one (``uniform_model.hpp:108``). The builder also
 cannot report a failure: each declaration returns the builder itself, and the
 cell count multiplies the dimension sizes into an ``std::int64_t`` with no
 overflow check (``uniform_model.hpp:9``).
 
 The conformance check for a Bayesian pack reads the model the builder produces:
-each attribute must have an ``alpha`` array (``conformance.hpp:279``), carry a
-uniform alpha (``conformance.hpp:283``), declare ``support``
-(``conformance.hpp:291``) with ``conservative_index`` zero (``conformance.hpp:297``),
-and answer index zero (``conformance.hpp:326``) with equal probabilities on an
-empty observation (``conformance.hpp:335``).
+each attribute must have an ``alpha`` array (``conformance.hpp:301``), carry a
+uniform alpha (``conformance.hpp:305``), declare ``support``
+(``conformance.hpp:314``) with ``conservative_index`` zero (``conformance.hpp:320``),
+and answer index zero (``conformance.hpp:352``) with equal probabilities on an
+empty observation (``conformance.hpp:362``).
 
 A report is only as wide as its checks. ``ok()`` is ``failures.empty()`` and
-ignores the ``skipped`` list (``conformance.hpp:80``), so a pack that does not
+ignores the ``skipped`` list (``conformance.hpp:92``), so a pack that does not
 provide a uniform model reports ok while none of those checks ran
-(``conformance.hpp:351``). Read the two lists, not the boolean.
+(``conformance.hpp:379``). Read the two lists, not the boolean.
 
 The file on disk
 ----------------
@@ -218,5 +218,5 @@ addresses and a dtype, not intent (``model.cpp:136``). It does not claim the
 format is versioned protectively — the version is copied and never compared
 (``model.cpp:103``). It does not claim byte-exact export (``model.hpp:11``), or
 that a delivered uniform model has been trained or calibrated: every cell starts
-equal (``uniform_model.hpp:160``). The entry points and their error codes are
+equal (``uniform_model.hpp:182``). The entry points and their error codes are
 :doc:`../reference/bayes`.

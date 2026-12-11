@@ -26,7 +26,7 @@ question: the human wants ``normal65`` every round. Three series share that inpu
    The dashed line is the rule engine: it answers ``normal65`` at all nine points because the
    input does not change and nothing in the call path can remember anything. The solid line is
    the Bayesian posterior on ``normal65``: it starts at ``0.2500`` — one of four values under a
-   uniform prior (``uniform_model.hpp:160``) — and reaches ``0.7500`` after eight corrections.
+   uniform prior (``uniform_model.hpp:182``) — and reaches ``0.7500`` after eight corrections.
    The dotted line is the same engine with no observation, and it stays at ``0.2500`` while the
    corrections pile up behind it. The vertical dotted line marks round 1, where the argmax
    first equals the asked-for value. **What the figure proves is the shape, not the height**:
@@ -117,7 +117,7 @@ the mass stays at ``0.2500``.
 
 The mechanism is one branch. ``apply_feedback`` increments the fallback row ``m0_alpha`` only
 when the attribute does not declare ``m0_frozen`` (``update.hpp:167``), and the uniform builder
-sets that flag on every attribute it emits (``uniform_model.hpp:171``). With no observation the
+sets that flag on every attribute it emits (``uniform_model.hpp:195``). With no observation the
 cell cannot be located, so the located-cell increment is skipped too (``update.hpp:188``). Both
 writes are therefore suppressed, the stored distribution is untouched, and ``infer`` returns
 the same value it returned before the first correction. The freeze is not an accident of this
@@ -133,7 +133,7 @@ What the figures do not show
 ----------------------------
 
 These are uncalibrated packs. The prior is uniform because no data was used: every cell starts
-at the same count (``uniform_model.hpp:160``), so the starting heights are ``1/k`` and not a
+at the same count (``uniform_model.hpp:182``), so the starting heights are ``1/k`` and not a
 frequency measured from anything. A rising curve is a posterior mass under that prior, not
 evidence of accuracy — it says the model has been told the same answer more times, and nothing
 about whether that answer is right. The three "rule engine" curves are at ``1.0000`` because

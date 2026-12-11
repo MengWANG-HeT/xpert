@@ -62,7 +62,7 @@ names the code uses; :doc:`../framework/glossary` defines each in one sentence.
 
 The row is a prior in the technical sense: a vector of positive concentrations,
 one per output value (``model.hpp:67``, ``infer.hpp:116``). In a freshly built
-model every entry is one (``uniform_model.hpp:160``). Inference normalises the
+model every entry is one (``uniform_model.hpp:182``). Inference normalises the
 row — or the fallback row, when the row is empty — multiplies by the legality
 mask, and normalises again (``infer.hpp:152``). A feedback adds one to one entry
 when the cell can be located (``update.hpp:216``): the conjugate update for a
@@ -109,7 +109,7 @@ empty model is an acceptable start; :doc:`../guides/choose-engine` counts where
 the two engines disagree.
 
 The sentence to keep is this: a uniform prior is not a trained model. Every cell
-of a freshly built model holds the same count (``uniform_model.hpp:160``), so
+of a freshly built model holds the same count (``uniform_model.hpp:182``), so
 every prediction comes from the fallback row (``infer.hpp:128``) and the mode
 cannot leave the first declared value (``infer.hpp:177``). The model is valid,
 loadable and answerable; it has learned nothing.
