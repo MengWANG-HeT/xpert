@@ -42,13 +42,13 @@ What breaks after what
      - ``citation_gate.py:4``
    * - English text on a page changes
      - the catalog entry, its translation, the compiled catalog
-     - ``docsurface_gate.py:17``, ``docsurface_gate.py:550``
+     - ``docsurface_gate.py:17``, ``docsurface_gate.py:562``
    * - a section title changes
      - a new catalog entry for the title
      - ``docsurface_gate.py:86``
    * - a page moves
      - the catalog path and every reference to the old path
-     - ``docsurface_gate.py:566``
+     - ``docsurface_gate.py:578``
    * - a pack manifest changes
      - the compliance mirror and its provenance
      - ``docsurface_gate.py:11``

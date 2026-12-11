@@ -78,12 +78,12 @@ The document gates
      - ``citation_gate.py:336``, ``citation_gate.py:290``
    * - ``python3 .github/project/docsurface_gate.py``
      - the compliance mirror, and how much of each catalog is translated
-     - ``docsurface_gate.py:1911``, ``docsurface_gate.py:1920``
+     - ``docsurface_gate.py:1925``, ``docsurface_gate.py:1934``
    * - ``python3 .github/project/version_gate.py``
      - the release number, on every surface that states it: ``doc_versions``, the string
        ``xpert_version_string`` returns, each ``@since`` stamp, the install command a reader
        is told to run, and the baseline tag
-     - ``version_gate.py:161``
+     - ``version_gate.py:251``
    * - ``python3 .github/misc/gates.py format``
      - the formatted file count
      - ``gates.py:173``

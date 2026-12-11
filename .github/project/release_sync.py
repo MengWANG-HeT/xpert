@@ -130,15 +130,21 @@ def _selftest() -> int:
     """The failure this script exists for, plus the two ways it could lie."""
     import tempfile
 
+    # The fixture version is assembled rather than written, because `version_gate` V4 scans every
+    # tracked file for claim-shaped text and a *fixture* is not a claim: written out, this file
+    # became a fifth surface a release had to move, and V4 would have called the fixture stale.
+    old = "0.1" + ".0"
     files = {
         "metadata.json": (
-            '{\n  "version": "0.1.0",\n  "doc_versions": ["0.1.0"],\n'
+            '{\n  "version": "' + old + '",\n  "doc_versions": ["' + old + '"],\n'
             '  "doc_languages": ["en"]\n}\n'
         ),
-        "src/version.c": 'const char *xpert_version_string(void) { return "0.1.0"; }\n',
-        "docs/sphinx/source/getting-started.rst": "   conan install --requires=xpert/0.1.0 \\\n",
+        "src/version.c": 'const char *xpert_version_string(void) { return "' + old + '"; }\n',
+        "docs/sphinx/source/getting-started.rst": (
+            "   conan install --requires=xpert/" + old + " \\\n"
+        ),
         "test_package/test/python/test_python_bindings.py": (
-            '    assert xpert_python.version_string() == "0.1.0"\n'
+            '    assert xpert_python.version_string() == "' + old + '"\n'
         ),
     }
     cases = []
