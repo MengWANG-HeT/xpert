@@ -460,6 +460,9 @@ def _calibration(root: pathlib.Path, doc: dict) -> list[str]:
     return failures
 
 
+SECOND_LANGUAGE = ("中文", "Chinese")
+
+
 def _bilingual_cells(source: pathlib.Path) -> set[str]:
     """msgids a bilingual table already answers, so translating them would be wrong.
 
@@ -472,6 +475,13 @@ def _bilingual_cells(source: pathlib.Path) -> set[str]:
     `中文` column is bilingual, and the cells of that column plus the first column of the same
     table are exempt. A page is exempt only where the reader can see the second language, which
     is the property that makes the exemption honest.
+
+    The header is answered in either spelling. It used to be the literal `中文`, which worked
+    only while the source said so: renaming it to `Chinese` for the English manual -- where a
+    Chinese column heading is a small thing to hand a reader who asked for English -- stopped
+    the detection, and five glossary terms became "untranslated prose" without a word changing
+    in the catalog. The property is that the column *names* the second language, not that it
+    names it in the second language.
     """
     try:
         text = source.read_text(encoding="utf-8")
@@ -485,9 +495,10 @@ def _bilingual_cells(source: pathlib.Path) -> set[str]:
             continue
         header = [_flat(re.sub(r"^\s*- ", "", line))
                   for line in rows[0].splitlines() if line.strip()]
-        if "中文" not in header:
+        mark = next((name for name in SECOND_LANGUAGE if name in header), None)
+        if mark is None:
             continue
-        cn = header.index("中文")
+        cn = header.index(mark)
         # The column header itself names the second language, so it is the same string in
         # every catalog; translating "中文" would be inventing a synonym for a language name.
         exempt.add(header[cn])
@@ -1400,7 +1411,8 @@ class _CoverageMismatch(Exception):
 
 
 def _expect_coverage(root: pathlib.Path, *, entries: int, translated: int, exempt: int,
-                     extra: str = "", untranslated: int = 0) -> None:
+                     extra: str = "", untranslated: int = 0,
+                     header: str = "\u4e2d\u6587") -> None:
     """Build a page with a bilingual table, then read `_coverage` the way `main()` does.
 
     The exemption rules exist because a percentage is a claim about work left to do. A page
@@ -1417,7 +1429,8 @@ def _expect_coverage(root: pathlib.Path, *, entries: int, translated: int, exemp
     """
     cells = (
         '\n#: ../../source/page.rst:5 c1\nmsgid "Term"\nmsgstr "\u672f\u8bed"\n'
-        '\n#: ../../source/page.rst:6 c2\nmsgid "\u4e2d\u6587"\nmsgstr ""\n'
+        f'\n#: ../../source/page.rst:6 c2\nmsgid "{header}"\n'
+        f'msgstr "{"" if header == "\u4e2d\u6587" else "\u4e2d\u6587"}"\n'
         '\n#: ../../source/page.rst:7 c3\nmsgid "Definition"\nmsgstr "\u5b9a\u4e49"\n'
         '\n#: ../../source/page.rst:9 c4\nmsgid "``Observation``"\nmsgstr ""\n'
         '\n#: ../../source/page.rst:10 c5\nmsgid "\u89c2\u6d4b"\nmsgstr ""\n'
@@ -1432,7 +1445,7 @@ def _expect_coverage(root: pathlib.Path, *, entries: int, translated: int, exemp
         source=(
             "Glossary\n========\n\n"
             ".. list-table:: Terms\n   :header-rows: 1\n\n"
-            "   * - Term\n     - \u4e2d\u6587\n     - Definition\n"
+            f"   * - Term\n     - {header}\n     - Definition\n"
             "   * - ``Observation``\n     - \u89c2\u6d4b\n"
             "     - the modal input of one decision\n"
         ),
@@ -2027,6 +2040,12 @@ def selftest() -> int:
             "D11 a bilingual table's cells are neither translated nor missing",
             "",
             lambda t: _expect_coverage(t, entries=4, translated=3, exempt=3, untranslated=1),
+        ),
+        (
+            "D11 the same table headed Chinese is exempt the same way",
+            "",
+            lambda t: _expect_coverage(t, entries=4, translated=3, exempt=3, untranslated=1,
+                                       header="Chinese"),
         ),
         (
             "D11 an identifier and a number need no translation",

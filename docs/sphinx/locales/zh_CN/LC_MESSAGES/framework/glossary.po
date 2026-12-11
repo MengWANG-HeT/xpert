@@ -57,8 +57,8 @@ msgstr "术语"
 #: 1a26456ac55c4804a817aac2349a29c5 2a3851c2b6ce4ddf83ff5f3288ee684b
 #: 5ed4faccf067422fa7d8b7dadb6f70bd 8409f7be2a5640eb9f4dc78c1fa87c51
 #: a5d548cbc1f8441d9f1129e6435780e4 ef25fe3ecf354a1d979ee3cfe8d4b0e5
-msgid "中文"
-msgstr ""
+msgid "Chinese"
+msgstr "中文"
 
 #: ../../source/framework/glossary.rst:13
 #: ../../source/framework/glossary.rst:37

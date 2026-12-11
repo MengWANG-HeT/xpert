@@ -9,7 +9,7 @@ consistently throughout the documentation. Each entry gives the English term
    :header-rows: 1
 
    * - Term
-     - 中文
+     - Chinese
      - Definition
    * - ``Observation``
      - 观测
@@ -33,7 +33,7 @@ consistently throughout the documentation. Each entry gives the English term
    :header-rows: 1
 
    * - Term
-     - 中文
+     - Chinese
      - Definition
    * - ``RuleEngine``
      - 规则引擎
@@ -55,7 +55,7 @@ consistently throughout the documentation. Each entry gives the English term
    :header-rows: 1
 
    * - Term
-     - 中文
+     - Chinese
      - Definition
    * - ``cell``
      - 条件格
@@ -83,7 +83,7 @@ consistently throughout the documentation. Each entry gives the English term
    :header-rows: 1
 
    * - Term
-     - 中文
+     - Chinese
      - Definition
    * - ``origin``
      - 来源
@@ -108,7 +108,7 @@ consistently throughout the documentation. Each entry gives the English term
    :header-rows: 1
 
    * - Term
-     - 中文
+     - Chinese
      - Definition
    * - reference-aligned / uncalibrated
      - 参考对齐 / 未标定
@@ -130,7 +130,7 @@ consistently throughout the documentation. Each entry gives the English term
    :header-rows: 1
 
    * - Term
-     - 中文
+     - Chinese
      - Definition
    * - ``StateBlob``
      - 状态快照
@@ -149,7 +149,7 @@ consistently throughout the documentation. Each entry gives the English term
    :header-rows: 1
 
    * - Term
-     - 中文
+     - Chinese
      - Definition
    * - ``KAT``
      - 已知答案测试
