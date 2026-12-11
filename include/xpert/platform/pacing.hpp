@@ -27,7 +27,7 @@ class ResponsePacing {
      * @brief [en] The frozen default parameters.
      * @brief [zh] 冻结的默认参数。
      */
-    inline static constexpr std::uint32_t kBaseMs = 800;
+    inline static constexpr std::uint32_t kBaseMs = 800; // Q-09: frozen.
     inline static constexpr std::uint32_t kSigmaMs = 150;
     inline static constexpr std::uint32_t kMaxMs = 1500;
 
@@ -57,7 +57,7 @@ class ResponsePacing {
     [[nodiscard]] std::uint32_t next_delay_ms() noexcept {
         const std::uint32_t d = (mode_ == Mode::None) ? 0u : clamp_delay(sample_ms());
         // Observability: the delay distribution is recorded, so the all-zero None mode is something
-        // that can be shown rather than merely asserted.
+        // that can be shown rather than merely asserted -- the gap the project tracks as G12.
         last_ = d;
         ++count_;
         sum_ += d;

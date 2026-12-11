@@ -180,7 +180,7 @@ inline xpert_err_t apply_feedback(Model& model, const BayesFeedback& feedback) {
         // default, which matches the training side incrementing m0_count[k] before locating the cell.
         // An attribute that declares `m0_frozen` does not update it: otherwise a few rounds of learning
         // would quietly break "unknown input means the safest output", which is exactly what the rule
-        // that a safety value is never learnable exists to prevent. alpha[cell] keeps learning, so the
+        // that a safety value is never learnable (D-09) exists to prevent. alpha[cell] keeps learning, so the
         // loop is unaffected.
         if (!attr.m0_frozen) {
             auto m0_it = attr.arrays.find("m0_alpha");
