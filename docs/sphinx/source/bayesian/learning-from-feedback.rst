@@ -11,15 +11,15 @@ One call, in one paragraph
 
 ``apply_feedback`` takes the model by reference and a record of three fields:
 the observation, the chosen values, and the values that were recommended
-(``update.hpp:29``). It validates the observation against the model's own
-condition schemas (``update.hpp:133``), refuses a selection set that contradicts
-itself (``update.hpp:138``), then walks the selections. For each selection it
-drops a gated sentinel (``update.hpp:155``), maps the value to an index in that
-target's support (``update.hpp:158``), increments the fallback row unless the
-attribute is frozen (``update.hpp:167``), and increments one cell of the count
-table when every observed dimension can be located (``update.hpp:216``). It
+(``update.hpp:32``). It validates the observation against the model's own
+condition schemas (``update.hpp:149``), refuses a selection set that contradicts
+itself (``update.hpp:154``), then walks the selections. For each selection it
+drops a gated sentinel (``update.hpp:171``), maps the value to an index in that
+target's support (``update.hpp:174``), increments the fallback row unless the
+attribute is frozen (``update.hpp:185``), and increments one cell of the count
+table when every observed dimension can be located (``update.hpp:234``). It
 returns a code and nothing else; the arrays are the only record that a call
-happened (``update.hpp:132``, ``model.hpp:13``).
+happened (``update.hpp:148``, ``model.hpp:13``).
 
 The arithmetic of one increment
 -------------------------------
@@ -35,10 +35,10 @@ Two writes can happen per attribute, and they are not symmetric.
      - How much
    * - ``m0_alpha[bin]``
      - the attribute is not frozen
-     - one, even when the cell cannot be located (``update.hpp:170``)
+     - one, even when the cell cannot be located (``update.hpp:188``)
    * - ``alpha[cell, bin]``
      - every observed and upstream dimension was located
-     - one, and skipped entirely otherwise (``update.hpp:216``)
+     - one, and skipped entirely otherwise (``update.hpp:234``)
 
 The increment is a literal one. There is no weight, learning rate, decay or
 per-call multiplier in the function (``update.hpp:13``). A feedback is one
@@ -96,7 +96,7 @@ unavailable (``infer.hpp:336``), a binned value falls below the first edge
 is not in the vocabulary (``infer.hpp:349``). Every caller folds the four
 together. Inference adds the dimension name to one ``missing`` list
 (``infer.hpp:678``); feedback sets ``skip_cell`` and stops locating
-(``update.hpp:188``). "Was not sent" and "was sent but cannot be
+(``update.hpp:206``). "Was not sent" and "was sent but cannot be
 placed" are one state, and neither the model nor the caller can tell which
 happened from the answer alone.
 
@@ -105,7 +105,7 @@ its declared rule permits a fallback, the attribute answers from ``m0_alpha``
 (``infer.hpp:709``), intersected with a conservative mask taken over every value
 the missing dimension could have had (``infer.hpp:460``). That distribution does
 not depend on the value that was sent. If the attribute is frozen, feedback
-cannot move that fallback either (``update.hpp:167``), so an input the engine
+cannot move that fallback either (``update.hpp:185``), so an input the engine
 cannot read stays at the declared answer however often it is corrected.
 
 A binned value above the last edge is clamped into the last bin
@@ -120,33 +120,33 @@ Structural conflicts, and the domain they were written for
 ----------------------------------------------------------
 
 Before any count moves, the selections are checked for a contradiction
-(``update.hpp:138``). The check knows five keys: ``execution_plan.prewash``
-against ``execution_plan.soak_minutes`` (``update.hpp:106``), and
+(``update.hpp:154``). The check knows five keys: ``execution_plan.prewash``
+against ``execution_plan.soak_minutes`` (``update.hpp:119``), and
 ``execution_plan.dry_enabled`` against ``execution_plan.dry_temperature_c`` and
-``execution_plan.dry_minutes`` (``update.hpp:117``).
+``execution_plan.dry_minutes`` (``update.hpp:130``).
 
 Those are one domain's field names, hard-coded in the engine (``update.hpp:9``).
 A selection set that uses other keys produces an empty list, so the same
 contradiction expressed in different keys is accepted and counted. The
 attribute header has a ``constraints`` member for exactly this kind of statement
-(``model.hpp:69``); the loader copies it (``model.cpp:118``) and no update or
+(``model.hpp:69``); the loader copies it (``model.cpp:119``) and no update or
 inference code reads it. The check is also typed optimistically: it calls
-``get_int`` on the selections (``update.hpp:107``), and that accessor answers
+``get_int`` on the selections (``update.hpp:120``), and that accessor answers
 zero for a string (``json.hpp:11``), so a selection of the wrong type can
 satisfy or violate the rule as the integer zero.
 
 There is no rollback
 --------------------
 
-The function edits the model as it iterates (``update.hpp:142``) and has no
+The function edits the model as it iterates (``update.hpp:158``) and has no
 staging, snapshot or undo (``update.hpp:11``). A later selection that fails — an
-unknown target (``update.hpp:148``), a value outside the support
-(``update.hpp:160``), a missing ``alpha`` array (``update.hpp:176``) — returns
+unknown target (``update.hpp:164``), a value outside the support
+(``update.hpp:176``), a missing ``alpha`` array (``update.hpp:194``) — returns
 immediately, and the increments already made for earlier selections stay.
 
 "Earlier" means earlier in the map's key order, not earlier in
 ``topology_order``: the selections are a ``std::map`` (``json.hpp:37``) and the
-loop walks it in lexicographic order (``update.hpp:142``). So which attributes
+loop walks it in lexicographic order (``update.hpp:158``). So which attributes
 survive a failed call is decided by how their names sort. The return code does
 not say whether anything moved; to know, compare the arrays before and after.
 
@@ -154,22 +154,22 @@ What one feedback proves, and what it does not
 ----------------------------------------------
 
 A successful call proves the loop ran: the observation passed validation
-(``update.hpp:133``), the selections were walked in key order
-(``update.hpp:142``), and each selection that was not a gate sentinel was mapped
-against its target's support (``update.hpp:158``). It returns success only after
-the loop reaches its end (``update.hpp:221``), and the next inference reads
+(``update.hpp:149``), the selections were walked in key order
+(``update.hpp:158``), and each selection that was not a gate sentinel was mapped
+against its target's support (``update.hpp:174``). It returns success only after
+the loop reaches its end (``update.hpp:239``), and the next inference reads
 whatever the loop wrote (``infer.hpp:116``).
 
 It does not prove that any count moved. A selection equal to the gate's sentinel
-value is dropped before counting (``update.hpp:155``); a frozen attribute skips
-the fallback write (``update.hpp:167``); an observation that cannot be located
-skips the cell write (``update.hpp:188``). When the last two coincide, the call
+value is dropped before counting (``update.hpp:171``); a frozen attribute skips
+the fallback write (``update.hpp:185``); an observation that cannot be located
+skips the cell write (``update.hpp:206``). When the last two coincide, the call
 succeeds with no array changed.
 
 Nor does it prove the preference worth following. One count is one count
 (``update.hpp:13``); the record carries no identity, no timestamp and no weight
-(``update.hpp:29``), and the recommended value it carries is never read by the
-update — the loop iterates the selections (``update.hpp:142``). Nothing
+(``update.hpp:32``), and the recommended value it carries is never read by the
+update — the loop iterates the selections (``update.hpp:158``). Nothing
 checks that the person who corrected the answer was right, and nothing compares
 the new count against an outcome. The engine's only notion of evidence is that a
 value was chosen.

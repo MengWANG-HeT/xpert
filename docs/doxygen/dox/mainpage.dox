@@ -1,11 +1,11 @@
 /*!
- * @mainpage xpert — 通用专家系统框架
+ * @mainpage xpert
  *
  * @section intro [en] Introduction
  *     xpert is a general expert-system framework: a deterministic rule engine, a
  *     Bayesian adaptive engine, and two separate interfaces -- neither engine wraps the other.
  * @section intro [zh] 简介
- *     xpert 是通用专家系统框架：规则引擎 + 贝叶斯自适应引擎，两条接口彼此独立，不是同一个。
+ *     xpert（通用专家系统框架）：规则引擎 + 贝叶斯自适应引擎，两条接口彼此独立，不是同一个。
  *
  * @section methods [en] Two methods
  *     - Rule engine: compile-time templates, nothing allocated on the decision path (MCU).

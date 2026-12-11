@@ -84,12 +84,16 @@ template <typename T> class ExternalThreshold {
 
     [[nodiscard]] constexpr T expected() const noexcept { return current_; }
 
-    /** @brief [en] Move the current value: the preference channel. */
-    /** @brief [zh] 更新当前值（Preference 通道）。 */
+    /**
+     * @brief [en] Move the current value: the preference channel.
+     * @brief [zh] 更新当前值（Preference 通道）。
+     */
     void update(T value) noexcept { current_ = value; }
 
-    /** @brief [en] Roll back to the frozen value. */
-    /** @brief [zh] 回滚到冻结值。 */
+    /**
+     * @brief [en] Roll back to the frozen value.
+     * @brief [zh] 回滚到冻结值。
+     */
     void reset() noexcept { current_ = fallback_; }
 
     static constexpr ThresholdRole role = ThresholdRole::Preference;

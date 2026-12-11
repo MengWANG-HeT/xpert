@@ -25,14 +25,20 @@
 
 namespace xpert::bayes {
 
-/** 一次反馈（观测 + 每属性选值）。 */
+/**
+ * @brief [en] One piece of feedback: the observation, plus the value chosen for each attribute.
+ * @brief [zh] 一次反馈：观测，加上每个属性被选中的值。
+ */
 struct BayesFeedback {
-    InferenceRequest observed; // 观测条件（material/garment_type/stain 包装 + weight_kg）
+    InferenceRequest observed; // the conditions observed, each dimension wrapped the way infer expects
     Json selections;           // attribute_id -> user_value
-    Json recommended;          // attribute_id -> recommended_value（追溯用）
+    Json recommended;          // attribute id mapped to the value that was recommended, kept for tracing
 };
 
-/** user_value → support 索引（categories 精确匹配 / binned clip 落箱）；非法返回 -1。 */
+/**
+ * @brief [en] Turn a `user_value` into an index into the attribute's support: an exact match on a category, or a clipped bin for a binned attribute. An illegal value answers -1.
+ * @brief [zh] 把 user_value 变成该属性 support 的下标：类别精确匹配，binned 则裁剪后落箱；非法值返回 -1。
+ */
 inline int support_index(const Attribute& attr, const Json& value) {
     if (attr.support.contains("categories")) {
         if (value.is_bool()) {
@@ -42,11 +48,12 @@ inline int support_index(const Attribute& attr, const Json& value) {
         if (cats.empty()) {
             return -1;
         }
-        // 类别取值类型由数据决定，**不是**由这里硬编码成整数。原来的实现要求
-        // `value.kind == Int`，那对训练出来的 model.bin 成立（它把类别编码成 0/1/2），
-        // 但一个声明了人类可读类别（"immediate"/"trickle"）的域包就永远匹配不上，
-        // 于是 adapt 静默返回 XPERT_ERR_FEEDBACK_RANGE —— 域"能编译"但学不动。
-        // 现在按 support 自己的类型去比：字符类别比字符，整数类别比整数。
+        // The type of a category is decided by the data, not hardcoded to an integer here. The old
+        // implementation demanded `value.kind == Int`, which holds for a trained model.bin (it encodes
+        // categories as 0/1/2) but never matches a domain that declares human-readable categories such
+        // as "immediate" or "trickle": adapt then returned XPERT_ERR_FEEDBACK_RANGE in silence, and the
+        // domain compiled while it could not learn. The comparison now follows the support's own type:
+        // characters against characters, integers against integers.
         const Json::Kind want = cats.front().kind;
         if (value.kind != want) {
             return -1;
@@ -80,7 +87,10 @@ inline int support_index(const Attribute& attr, const Json& value) {
     return bin_index(v, edges);
 }
 
-/** 上游 user_value（点值）→ cell 维索引；用于在线更新（非边缘化）。 */
+/**
+ * @brief [en] Turn an upstream `user_value`, as a point value, into a cell's dimension index; this serves the online update rather than marginalising.
+ * @brief [zh] 把上游 user_value 按点值变成 cell 的维度索引；用于在线更新，不做边缘化。
+ */
 inline int upstream_value_index(const Model& model, const Json& dim, const Json& value) {
     const std::string value_type = dim.contains("value_type") ? dim.at("value_type").get_string() : "categorical";
     const std::string domain = dim.contains("domain") ? dim.at("domain").get_string() : std::string{};
@@ -100,7 +110,10 @@ inline int upstream_value_index(const Model& model, const Json& dim, const Json&
     return bin_index(static_cast<float>(value.get_float()), edges);
 }
 
-/** 结构约束矛盾检查（与训练侧记录级拒绝对齐）。 */
+/**
+ * @brief [en] Check the structural constraints for a contradiction, aligned with the record-level refusals on the training side.
+ * @brief [zh] 检查结构约束是否矛盾，与训练侧的记录级拒绝对齐。
+ */
 inline std::vector<std::string> structural_conflicts(const Json& selections) {
     std::vector<std::string> conflicts;
     if (selections.contains("execution_plan.prewash") && selections.contains("execution_plan.soak_minutes")) {
@@ -128,7 +141,10 @@ inline std::vector<std::string> structural_conflicts(const Json& selections) {
     return conflicts;
 }
 
-/** 反馈 → 原地更新（m0_alpha 无条件 +1 + alpha[cell,bin] 可定位时 +1）。返回 xpert_err_t。 */
+/**
+ * @brief [en] Apply one piece of feedback as an in-place update: `m0_alpha` takes +1 unconditionally, and `alpha[cell, bin]` takes +1 when the cell can be located. Returns an `xpert_err_t`.
+ * @brief [zh] 把一次反馈原地更新：m0_alpha 无条件 +1；alpha[cell, bin] 在能定位到 cell 时 +1。返回 xpert_err_t。
+ */
 inline xpert_err_t apply_feedback(Model& model, const BayesFeedback& feedback) {
     const xpert_err_t verr = validate_request(model, feedback.observed);
     if (verr != XPERT_OK) {
@@ -149,7 +165,7 @@ inline xpert_err_t apply_feedback(Model& model, const BayesFeedback& feedback) {
         }
         Attribute& attr = attr_it->second;
 
-        // 门控哨兵：选哨兵值 → 该属性不记账
+        // The gate sentinel: a sentinel value means this attribute is not recorded
         if (!attr.gate.is_null() && attr.gate.contains("else_value") &&
             json_equal(attr.gate.at("else_value"), user_value)) {
             continue;
@@ -160,10 +176,12 @@ inline xpert_err_t apply_feedback(Model& model, const BayesFeedback& feedback) {
             return XPERT_ERR_FEEDBACK_RANGE;
         }
 
-        // m0_alpha 是"观测缺失"落回的那个分布。它默认随反馈更新（与训练侧
-        // m0_count[k] += w 先于 cell 定位一致）；但声明了 `m0_frozen` 的属性不更新它 ——
-        // 否则学几次之后，「未知输入 → 最安全输出」会悄悄失效，而这正是
-        // Safety 永不可学习（D-09）防的事。alpha[cell] 照常学，所以闭环不受影响。
+        // m0_alpha is the distribution a missing observation falls back to. It follows feedback by
+        // default, which matches the training side incrementing m0_count[k] before locating the cell.
+        // An attribute that declares `m0_frozen` does not update it: otherwise a few rounds of learning
+        // would quietly break "unknown input means the safest output", which is exactly what the rule
+        // that a safety value is never learnable exists to prevent. alpha[cell] keeps learning, so the
+        // loop is unaffected.
         if (!attr.m0_frozen) {
             auto m0_it = attr.arrays.find("m0_alpha");
             if (m0_it != attr.arrays.end()) {
@@ -177,7 +195,7 @@ inline xpert_err_t apply_feedback(Model& model, const BayesFeedback& feedback) {
         }
         Array& alpha = alpha_it->second;
 
-        // cell 定位（观测 + 上游 user_value 点值）
+        // Locating the cell, from the observation and the upstream point values
         std::vector<std::int64_t> idxs;
         bool skip_cell = false;
         for (const auto& d : attr.condition_schema.arr) {
@@ -185,7 +203,7 @@ inline xpert_err_t apply_feedback(Model& model, const BayesFeedback& feedback) {
             if (kind == "observed") {
                 const int idx = locate_observed_dim(model, feedback.observed, d);
                 if (idx < 0) {
-                    skip_cell = true; // 观测缺失 → 不进 alpha（只进 m0）
+                    skip_cell = true; // a missing observation touches m0 only, never alpha
                     break;
                 }
                 idxs.push_back(idx);
@@ -195,7 +213,7 @@ inline xpert_err_t apply_feedback(Model& model, const BayesFeedback& feedback) {
                     feedback.selections.contains(domain) ? feedback.selections.at(domain) : Json::null();
                 const int idx = upstream_value_index(model, d, up_value);
                 if (idx < 0) {
-                    skip_cell = true; // 上游值无效 → 不进 alpha
+                    skip_cell = true; // an invalid upstream value touches m0 only
                     break;
                 }
                 idxs.push_back(idx);

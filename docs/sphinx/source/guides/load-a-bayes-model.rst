@@ -47,15 +47,15 @@ the loader is where every promise about the model is kept or inherited:
      - What the loader does with it
    * - length prefix
      - four bytes, little-endian ``uint32``, the header's size
-     - reads it first (``model.cpp:75``), refuses a header that would run past
-       the end (``model.cpp:81``)
+     - reads it first (``model.cpp:76``), refuses a header that would run past
+       the end (``model.cpp:82``)
    * - header
      - JSON: a schema version, shared vocabularies, one entry per attribute
      - parses it, then copies the members it knows; the rest is preserved
    * - body
      - raw ``float32`` or ``int32``, no padding, addressed by byte offset
      - copies each array out by the named offset, one bounds check each
-       (``model.cpp:136``)
+       (``model.cpp:137``)
 
 There is no checksum, no compression and no alignment requirement, which is why
 a file can load successfully and still be wrong: the loader validates
@@ -71,43 +71,43 @@ the part that surprises people.
      - Refuses when
    * - ``schema_version``
      - copied to the model
-     - absent or empty (``model.cpp:94``)
+     - absent or empty (``model.cpp:95``)
    * - ``model_version``
      - copied; empty when absent
-     - never (``model.cpp:103``)
+     - never (``model.cpp:104``)
    * - ``shared``
      - copied whole; inference reads its vocabularies here
-     - never (``model.cpp:104``)
+     - never (``model.cpp:105``)
    * - ``topology_order``
      - concatenated; ``infer`` walks it in order
-     - never (``model.cpp:105``)
+     - never (``model.cpp:106``)
    * - ``attributes``
      - one ``Attribute`` per element
-     - not an array (``model.cpp:97``)
+     - not an array (``model.cpp:98``)
    * - ``target_attribute``
      - read unconditionally, used as the map key
-     - never: a missing one becomes ``""`` (``model.cpp:113``)
+     - never: a missing one becomes ``""`` (``model.cpp:114``)
    * - ``model_kind``
      - stored, never interpreted
-     - never (``model.cpp:114``)
+     - never (``model.cpp:115``)
    * - ``condition_schema``, ``support``, ``gate``, ``constraints``
      - copied if present, ``null`` otherwise
-     - never (``model.cpp:115``)
+     - never (``model.cpp:116``)
    * - ``m0_frozen``
      - ``true`` only for a present boolean
-     - never: absent means ``false`` (``model.cpp:119``)
+     - never: absent means ``false`` (``model.cpp:120``)
    * - ``arrays``
      - iterated; each name becomes a key inference looks up
-     - never: absent means no arrays (``model.cpp:121``)
+     - never: absent means no arrays (``model.cpp:122``)
    * - ``dtype``
      - selects the float or int payload
-     - anything but ``float32`` / ``int32`` (``model.cpp:147``)
+     - anything but ``float32`` / ``int32`` (``model.cpp:148``)
    * - ``shape``
      - multiplied for the byte count; row-major
      - never; disagreement surfaces as the offset check
    * - ``offset_bytes``
      - where this array starts in the body
-     - negative, or past the body's end (``model.cpp:136``)
+     - negative, or past the body's end (``model.cpp:137``)
 
 What you need
 -------------
@@ -203,20 +203,20 @@ How it goes wrong
      - Check
    * - a header with no ``target_attribute`` loads, and the model holds one
        attribute whose name is the empty string
-     - the key is read with no ``contains`` guard (``model.cpp:113``), and the
+     - the key is read with no ``contains`` guard (``model.cpp:114``), and the
        accessors answer absence with a null that stringifies to ``""``
        (``json.hpp:70``)
      - print the attribute names after loading: the transcript shows the quoted
        empty name, and a map keyed by ``""`` breaks every named lookup
    * - a file that declares another schema version loads with code 0
-     - only non-empty is checked (``model.cpp:94``). There is no
+     - only non-empty is checked (``model.cpp:95``). There is no
        expected-version argument anywhere in the loader, and
        ``XPERT_ERR_MODEL_VERSION`` has no producer in this library
        (``xpert_types.h:45``)
      - compare ``model.schema_version`` yourself. The program loads
        ``load-demo-v9`` and prints 0, which is the whole finding
    * - ``infer`` returns success and a ``null`` value
-     - an attribute with no ``arrays`` loads fine (``model.cpp:121``), the
+     - an attribute with no ``arrays`` loads fine (``model.cpp:122``), the
        distribution lookup then fails (``infer.hpp:119``), and the failure is
        recorded as "this attribute abstains" rather than returned
        (``infer.hpp:1115``)
@@ -226,7 +226,7 @@ How it goes wrong
    * - a hostile file allocates its whole claimed length before a byte is
        validated
      - ``load_model`` sizes the buffer from ``tellg`` (``model.cpp:64``) and
-       only then bounds the header (``model.cpp:81``)
+       only then bounds the header (``model.cpp:82``)
      - bound the file yourself and hand ``load_model_bytes`` what you read;
        this is the file entry point's behaviour, not the parser's
 

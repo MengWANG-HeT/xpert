@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """xpert citation gate — a `file:line` in prose is a hand-maintained pointer, and they rot.
 
-The site cites source lines instead of restating code: ``bridge.cpp:250`` is how a page
+The site cites source lines instead of restating code: ``bridge.cpp:263`` is how a page
 says "look here". Nothing checked those pointers, and they have now gone stale three times:
 
   f45a77d  a `@file` block on twelve example headers moved every line below it, and 33
@@ -38,6 +38,17 @@ Rules:
       rule nothing read the `:109` at all: a translation that moved the first number left
       the second one pointing at a line nobody had looked at since. The shorthand must be
       written with double backticks, so that `10:30` in prose is not a citation
+  C6  the same holds for a `path:line` written in a comment inside `include/` or `src/`,
+      which is where this repository explains one header by pointing at another. Only the
+      comment part of a line is read, so a citation in code is not one. Before this rule
+      nothing outside the pages was checked: `conformance.hpp` cited `infer.hpp:929` for
+      weeks after a translation moved that line to 1002, and every gate stayed green
+  C7  the line a citation names still has the text `citations.json` records for it. C1, C2
+      and C3 all ask about the line the number currently lands on, and a comment inserted
+      above a cited statement satisfies all three while pointing the reader at the wrong
+      sentence: on 2026-12-11 translating four headers moved about a hundred citations and
+      every one of them resolved. The pin makes that movement an event rather than a
+      silence: `--repin` rewrites it, and its diff is the list of what moved
 
 The count is printed whether or not it is zero, and so is the number of rows C3 could not
 check and the number of shorthands C5 validated, because "0 of 0 checked" and "0 findings"
@@ -49,6 +60,8 @@ Exit: 0 clean, 1 findings, 2 cannot run.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import pathlib
 import re
 import subprocess
@@ -57,6 +70,13 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SOURCE = "docs/sphinx/source"
+# C6 reads the same citation written in a comment here: one header explains itself by pointing
+# at another, and nothing outside the pages was ever checked.
+COMMENTED = ("include", "src")
+# C7's pin. Keyed by `name:line`, valued by the SHA-1 of the cited line's text, so the same
+# statement cited from three pages is one entry and the pin stays readable.
+PIN = pathlib.Path(".github") / "project" / "citations.json"
+CODE_SUFFIXES = (".hpp", ".h", ".cpp", ".c", ".cxx", ".cc")
 # A citation is `name.ext:NNN` inside backticks or bare. The extension list is closed on
 # purpose: a gate that matches any `word:123` would fire on `Step:3` and on prose.
 # The directory prefix is optional and exists for one reason: `registry.hpp` names two files in
@@ -172,6 +192,9 @@ def _calls(path: pathlib.Path, name: str, span: tuple[int, int]) -> set[str]:
     return set(re.findall(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*[(<]", body)) - {name}
 
 
+ELSE_OPENER = re.compile(r"^(?:\}\s*)?else\s*(?:if\s*\(.*\)\s*)?\{\s*$")
+
+
 def _can_carry(line: str) -> str | None:
     """Why this line cannot be what a citation is for, or None when it can."""
     s = line.strip()
@@ -183,7 +206,49 @@ def _can_carry(line: str) -> str | None:
         return "an `#include`"
     if s in {"{", "}", "};"}:
         return "a lone brace"
+    if ELSE_OPENER.match(s):
+        # `} else {` opens a branch and states nothing. It became this rule because a translation
+        # moved a cited doc block and left the citation on the next function's `else`: every gate
+        # was green, and the comment was pointing at a line that says nothing about it.
+        return "an `else` branch opening"
     return None
+
+
+def _comment_part(line: str) -> str | None:
+    """The comment on this line, or None when the line is code.
+
+    A `path:line` in code is a string literal, not a citation: C6 asks what the *comment* claims.
+    """
+    mark = line.find("//")
+    if mark != -1:
+        return line[mark + 2 :]
+    stripped = line.lstrip()
+    if stripped.startswith(("/*", "*")):
+        return stripped
+    block = line.find("/*")
+    if block != -1:
+        return line[block + 2 :]
+    return None
+
+
+def _fingerprint(line: str) -> str:
+    """What C7 pins: a hash of the line's text with its whitespace normalised.
+
+    Normalised because re-indenting a block is not a change of statement, and movement is what
+    the pin is for.
+    """
+    return hashlib.sha1(" ".join(line.split()).encode("utf-8")).hexdigest()
+
+
+def _pin_path(root: pathlib.Path) -> pathlib.Path:
+    return root / PIN
+
+
+def _load_pin(root: pathlib.Path) -> dict[str, str]:
+    path = _pin_path(root)
+    if not path.is_file():
+        return {}
+    return {str(k): str(v) for k, v in (json.loads(path.read_text(encoding="utf-8")).get("citations") or {}).items()}
 
 
 def _row_function_above(lines: list[str], index: int, defined: set[str]) -> str | None:
@@ -277,8 +342,12 @@ def _shorthands(
     return findings, count
 
 
-def _findings(root: pathlib.Path) -> tuple[list[str], int, int, int]:
-    """Return (findings, citations_checked, rows_without_a_function, shorthands_checked)."""
+def _findings(root: pathlib.Path) -> tuple[list[str], int, int, int, int, dict[str, str]]:
+    """Return (findings, page_citations, rows_without_a_function, shorthands, commented, pins).
+
+    `pins` is every citation's fingerprint as the tree currently answers it, which is what
+    `--repin` writes and what C7 compares against.
+    """
     files = _source_files(root)
     tracked: set[str] = set()
     try:
@@ -293,6 +362,9 @@ def _findings(root: pathlib.Path) -> tuple[list[str], int, int, int]:
     checked = 0
     unnamed = 0
     shorthands = 0
+    commented = 0
+    pin = _load_pin(root)
+    seen_pins: dict[str, str] = {}
     for page in sorted((root / SOURCE).rglob("*.rst")):
         rel = page.relative_to(root).as_posix()
         text = page.read_text(encoding="utf-8")
@@ -335,6 +407,18 @@ def _findings(root: pathlib.Path) -> tuple[list[str], int, int, int]:
                     f"the sentence is asking the reader to see"
                 )
                 continue
+            key = f"{name}:{number}"
+            seen_pins[key] = _fingerprint(span_lines[number - 1])
+            if key not in pin:
+                findings.append(
+                    f"{rel}: `{key}` is not pinned in {PIN}; run `citation_gate.py --repin` once you "
+                    f"have checked the line says what the sentence claims"
+                )
+            elif pin[key] != seen_pins[key]:
+                findings.append(
+                    f"{rel}: `{key}` no longer has the text {PIN} records for it; something moved, and "
+                    f"run `--repin` once you have checked the citation still says what the sentence claims"
+                )
 
             # C3 needs the citation's own line to find the row it belongs to.
             offset = text[: m.start()].count("\n")
@@ -367,24 +451,81 @@ def _findings(root: pathlib.Path) -> tuple[list[str], int, int, int]:
         more, count = _shorthands(root, files, rel, text)
         findings.extend(more)
         shorthands += count
-    return findings, checked, unnamed, shorthands
+
+    # C6: the same citation written in a comment inside include/ or src/. C1, C2 and C4 apply
+    # unchanged -- only C3 does not, because a comment has no table row to name a function.
+    for base in COMMENTED:
+        for path in sorted((root / base).rglob("*")):
+            if not path.is_file() or path.suffix not in CODE_SUFFIXES:
+                continue
+            rel = path.relative_to(root).as_posix()
+            for number, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                comment = _comment_part(line)
+                if not comment:
+                    continue
+                for m in CITATION.finditer(comment):
+                    name, cited = m.group(1), int(m.group(2))
+                    commented += 1
+                    target, why, shared = _pick(files, name)
+                    if target is None and why == "missing":
+                        findings.append(f"{rel}:{number}: cites `{name}:{cited}` but `{name}` is not in the tree")
+                        continue
+                    if target is None:
+                        findings.append(
+                            f"{rel}:{number}: cites `{name}:{cited}` and {len(shared)} file(s) end with that "
+                            f"name ({', '.join(x.relative_to(root).as_posix() for x in shared)}); write the "
+                            f"directory in front of the name so the citation says which one it means"
+                        )
+                        continue
+                    body = target.read_text(encoding="utf-8", errors="replace").splitlines()
+                    if not 0 < cited <= len(body):
+                        findings.append(f"{rel}:{number}: cites `{name}:{cited}` but that file has fewer lines")
+                        continue
+                    target_rel = target.relative_to(root).as_posix()
+                    if tracked and target_rel not in tracked:
+                        findings.append(
+                            f"{rel}:{number}: cites `{name}:{cited}`, and `{target_rel}` is not tracked by git"
+                        )
+                    reason = _can_carry(body[cited - 1])
+                    if reason:
+                        findings.append(
+                            f"{rel}:{number}: `{name}:{cited}` points at {reason}; the citation cannot be "
+                            f"what the comment is asking the reader to see"
+                        )
+                        continue
+                    key = f"{name}:{cited}"
+                    seen_pins[key] = _fingerprint(body[cited - 1])
+                    if key not in pin:
+                        findings.append(
+                            f"{rel}:{number}: `{key}` is not pinned in {PIN}; run `citation_gate.py "
+                            f"--repin` once you have checked the line says what the comment claims"
+                        )
+                    elif pin[key] != seen_pins[key]:
+                        findings.append(
+                            f"{rel}:{number}: `{key}` no longer has the text {PIN} records for it; "
+                            f"something moved, and run `--repin` once you have checked the citation still "
+                            f"says what the comment claims"
+                        )
+    return findings, checked, unnamed, shorthands, commented, seen_pins
 
 
 def check(root: pathlib.Path) -> int:
-    findings, checked, unnamed, shorthands = _findings(root)
+    findings, checked, unnamed, shorthands, commented, _ = _findings(root)
     if findings:
         print(f"[citation] {len(findings)} finding(s) over {checked} citation(s)")
         for f in findings:
             print(f"  - {f}")
         return 1
-    print(f"[citation] ok {checked} citation(s), all resolving to a statement")
+    print(f"[citation] ok {checked} citation(s) on the pages and {commented} in a comment under "
+          f"{'/'.join(COMMENTED)}/, all resolving to a statement")
     print(
         f"[citation] {shorthands} shorthand(s) of the form ``:NNN`` borrowed a file from the "
         f"citation before them and were checked by C5"
     )
     print(
         f"[citation] {unnamed} citation(s) name no function in their row, so C3 could not check "
-        f"them; they were checked by C1, C2, C4 and, where written as a shorthand, C5"
+        f"them; they were checked by C1, C2, C4 and, where written as a shorthand, C5 and, inside a "
+        f"comment, C6"
     )
     return 0
 
@@ -440,7 +581,12 @@ covers two.
 
 
 def _fixture(
-    page: str = _PAGE, cxx: str = _CXX, staged: bool = True, workflow: str | None = None
+    page: str = _PAGE,
+    cxx: str = _CXX,
+    staged: bool = True,
+    workflow: str | None = None,
+    header: str | None = None,
+    stray: str | None = None,
 ) -> pathlib.Path:
     root = pathlib.Path(tempfile.mkdtemp())
     src = root / SOURCE / "ref"
@@ -448,6 +594,10 @@ def _fixture(
     (src / "page.rst").write_text(page, encoding="utf-8")
     (root / "src").mkdir(parents=True, exist_ok=True)
     (root / "src" / "doc.cpp").write_text(cxx, encoding="utf-8")
+    if header is not None:
+        include = root / "include"
+        include.mkdir(parents=True, exist_ok=True)
+        (include / "hdr.hpp").write_text(header, encoding="utf-8")
     if workflow is not None:
         wf = root / ".github" / "workflows"
         wf.mkdir(parents=True, exist_ok=True)
@@ -460,13 +610,32 @@ def _fixture(
         subprocess.run(
             ["git", "add", "docs"], cwd=root, capture_output=True, check=False
         )
+    if stray is not None:
+        # Written after staging on purpose: C4 is about a file in the working tree that git does
+        # not carry, so a fixture that stages it would be testing nothing.
+        include = root / "include"
+        include.mkdir(parents=True, exist_ok=True)
+        (include / "stray.hpp").write_text(stray, encoding="utf-8")
     return root
 
 
 def _verdict(root: pathlib.Path, expect: str) -> tuple[bool, str]:
-    findings, _, _, _ = _findings(root)
+    # Pin the tree as it stands: otherwise every fixture would fail on C7 rather than on the rule
+    # it is about. A fixture that wants C7 uses `_verdict_after_move` below.
+    _write_pin(root, _findings(root)[5])
+    findings, _, _, _, _, _ = _findings(root)
     if expect == "clean":
         return (not findings), "; ".join(findings)[:110]
+    return (any(expect in f for f in findings)), "; ".join(findings)[:110]
+
+
+def _verdict_after_insert(root: pathlib.Path, expect: str) -> tuple[bool, str]:
+    """Pin the tree, insert a comment above the cited statement, then judge C7."""
+    _write_pin(root, _findings(root)[5])
+    target = root / "src" / "doc.cpp"
+    text = target.read_text(encoding="utf-8")
+    target.write_text("// one line that moves everything below it\n" + text, encoding="utf-8")
+    findings, _, _, _, _, _ = _findings(root)
     return (any(expect in f for f in findings)), "; ".join(findings)[:110]
 
 
@@ -697,6 +866,92 @@ def selftest() -> int:
         )
     )
 
+    # C6: the same citation in a comment under include/, which is where one header explains itself
+    # by pointing at another. Nothing outside the pages was checked before 2026-12-11, and
+    # `conformance.hpp` cited `infer.hpp:929` for weeks after a translation moved that line.
+    def _header_comment(body: str) -> str:
+        return "// a header, explaining itself\n// " + body + "\nint f() { return 1; }\n"
+
+    cases.append(
+        (
+            "C6 a citation in a header comment resolves",
+            lambda: _verdict(_fixture(header=_header_comment("see ``doc.cpp:5``")), "clean"),
+        )
+    )
+    cases.append(
+        (
+            "C6 a citation in a header comment to a missing file fails",
+            lambda: _verdict(
+                _fixture(header=_header_comment("see ``gone.cpp:5``")), "is not in the tree"
+            ),
+        )
+    )
+    cases.append(
+        (
+            "C6 a citation in a header comment past the end fails",
+            lambda: _verdict(
+                _fixture(header=_header_comment("see ``doc.cpp:99``")), "fewer lines"
+            ),
+        )
+    )
+    cases.append(
+        (
+            "C6 a citation in a header comment that lands on an else branch fails",
+            lambda: _verdict(
+                _fixture(
+                    cxx="int a() {\n    return 1;\n} else {\n    return 2;\n}\n",
+                    header=_header_comment("see ``doc.cpp:3``"),
+                ),
+                "an `else` branch opening",
+            ),
+        )
+    )
+    # Only the comment part of a line is read: a `path:line` in code is a string literal, and a
+    # gate that read it would fire on this repository's own fixture data.
+    cases.append(
+        (
+            "C6 a citation in a string literal is not a citation",
+            lambda: _verdict(
+                _fixture(header='const char* s = "gone.cpp:5";\nint f() { return 1; }\n'),
+                "clean",
+            ),
+        )
+    )
+    cases.append(
+        (
+            "C7 a citation whose statement moved fails",
+            lambda: _verdict_after_insert(_fixture(), "no longer has the text"),
+        )
+    )
+    # The other direction: after a move, `--repin` has to make it green again, or the pin is a
+    # rule with no way out.
+    def _repin_recovers(root: pathlib.Path) -> tuple[bool, str]:
+        _write_pin(root, _findings(root)[5])
+        target = root / "src" / "doc.cpp"
+        target.write_text("// inserted\n" + target.read_text(encoding="utf-8"), encoding="utf-8")
+        before = _findings(root)[0]
+        _write_pin(root, _findings(root)[5])
+        after = _findings(root)[0]
+        return (bool(before) and not after), f"before={before[:1]} after={after[:1]}"
+
+    cases.append(
+        ("C7 re-pinning after a move makes the tree green again", lambda: _repin_recovers(_fixture()))
+    )
+    cases.append(
+        (
+            "C6 a citation in a comment to an untracked file fails",
+            lambda: _verdict(
+                _fixture(
+                    header=_header_comment(
+                        "see ``doc.cpp:5`` and ``stray.hpp:1``"
+                    ),
+                    stray="int g() {\n    return 0;\n}\n",
+                ),
+                "not tracked by git",
+            ),
+        )
+    )
+
     behaved = 0
     for label, run in cases:
         try:
@@ -714,13 +969,54 @@ def selftest() -> int:
     return 0 if behaved == len(cases) else 1
 
 
+def _write_pin(root: pathlib.Path, pins: dict[str, str], count: int | None = None) -> None:
+    body = {
+        "_comment": [
+            "C7's pin: the SHA-1 of each cited line's text, whitespace normalised, keyed by",
+            "`name:line`. It exists because C1, C2 and C3 all ask about the line the number",
+            "lands on, so a comment inserted above a cited statement satisfies every one of them",
+            "while pointing the reader somewhere else. `citation_gate.py --repin` rewrites this",
+            "file; its diff is the list of citations that moved, which is the review.",
+        ],
+        "schema": 1,
+        "count": len(pins) if count is None else count,
+        "citations": dict(sorted(pins.items())),
+    }
+    path = _pin_path(root)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(body, indent=1) + "\n", encoding="utf-8")
+
+
+def repin(root: pathlib.Path) -> int:
+    """Rewrite the pin from the tree, and print how many entries moved.
+
+    Deliberately blunt: it does not decide whether a moved citation still makes sense, which is
+    the one thing a human has to look at. It only makes that decision unavoidable.
+    """
+    _, _, _, _, _, pins = _findings(root)
+    old = _load_pin(root)
+    moved = sorted(k for k in pins if k in old and old[k] != pins[k])
+    added = sorted(k for k in pins if k not in old)
+    gone = sorted(k for k in old if k not in pins)
+    _write_pin(root, pins)
+    print(f"[citation] re-pinned {len(pins)} citation(s): {len(added)} new, {len(moved)} moved, {len(gone)} gone")
+    for key in moved[:40]:
+        print(f"  moved {key}")
+    if len(moved) > 40:
+        print(f"  ... and {len(moved) - 40} more")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--selftest", action="store_true", help="run the fixture suite")
+    ap.add_argument("--repin", action="store_true", help="rewrite the C7 pin from the tree")
     ap.add_argument("--root", default=str(ROOT), help="repository root")
     args = ap.parse_args()
     if args.selftest:
         return selftest()
+    if args.repin:
+        return repin(pathlib.Path(args.root))
     return check(pathlib.Path(args.root))
 
 

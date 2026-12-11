@@ -158,7 +158,7 @@ How it goes wrong
        ``DishwasherRulePack`` declares all five and has no ``parse``, which is
        why an engine cannot drive it
      - call ``xpert_rule_shape`` and read the code. Its probe is four members
-       (``bridge.cpp:80``), and ``XPERT_ERR_RANGE`` for a pack the trait accepts
+       (``bridge.cpp:90``), and ``XPERT_ERR_RANGE`` for a pack the trait accepts
        is the ordinary state of nine of the ten packs
    * - the vector test passes and the board is testing nothing
      - ``check_cases()`` is a loop over ``kRuleKatCount``; an empty table returns

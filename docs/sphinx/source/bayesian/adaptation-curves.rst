@@ -7,10 +7,10 @@ the same correction, applied to one fixed input, in three domains. The rule lane
 horizontal line because ``evaluate()`` is a pure function of its input — it is re-asked every
 round and returns the same value every time (``dishwasher.hpp:101``, ``dryer.hpp:106``). The
 Bayesian lane climbs because each round adds one count to the cell the observation locates
-(``update.hpp:216``), and the mass on the value the human keeps asking for rises with it. One
+(``update.hpp:234``), and the mass on the value the human keeps asking for rises with it. One
 lane is flat for a different reason, and it is the most important line on the first figure:
 where the model declares ``m0_frozen`` and the observation is missing, the answer cannot move
-(``update.hpp:167``), however many corrections arrive.
+(``update.hpp:185``), however many corrections arrive.
 
 Three lanes in one domain
 -------------------------
@@ -116,9 +116,9 @@ eight times. The answer never becomes ``intensive70``: it stays ``glass40`` at e
 the mass stays at ``0.2500``.
 
 The mechanism is one branch. ``apply_feedback`` increments the fallback row ``m0_alpha`` only
-when the attribute does not declare ``m0_frozen`` (``update.hpp:167``), and the uniform builder
+when the attribute does not declare ``m0_frozen`` (``update.hpp:185``), and the uniform builder
 sets that flag on every attribute it emits (``uniform_model.hpp:195``). With no observation the
-cell cannot be located, so the located-cell increment is skipped too (``update.hpp:188``). Both
+cell cannot be located, so the located-cell increment is skipped too (``update.hpp:206``). Both
 writes are therefore suppressed, the stored distribution is untouched, and ``infer`` returns
 the same value it returned before the first correction. The freeze is not an accident of this
 program: it is the design that keeps "unknown input → safest output" true after learning, and

@@ -159,7 +159,7 @@ How it goes wrong
    * - ``undefined reference`` to a ``xpert_rule_*`` or ``xpert_washing_*``
        entry point
      - the C ABI's translation unit lives in the C++ component
-       (``bridge.cpp:387``, ``bridge.cpp:201``), so the C component alone does
+       (``bridge.cpp:403``, ``bridge.cpp:214``), so the C component alone does
        not carry it
      - link the whole exported target, not one component
    * - ``fatal error: etl/span.h: no such file or directory``

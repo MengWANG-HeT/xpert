@@ -41,12 +41,12 @@ The loop in one table
      - the caller reads the fields, or one label string through the C ABI, and
        decides what to do; nothing here acts
      - ``Decision``; ``xpert_rule_decide``
-     - ``decision.hpp:98``, ``bridge.cpp:387``
+     - ``decision.hpp:98``, ``bridge.cpp:403``
    * - Feedback
      - what happened goes back as evidence and edits the model in place; the
        next decide sees it
      - ``bayes::apply_feedback``
-     - ``update.hpp:132``
+     - ``update.hpp:148``
 
 The last row is the edge back to the fourth: feedback changes the model that
 the next inference reads, and that is the whole of the closure. On the rule path
@@ -75,12 +75,12 @@ Three surfaces into the same loop
        (``infer.hpp:1093``)
    * - C ABI
      - decide by index for any pack that declares a shape
-       (``bridge.cpp:387``); one domain entry for the washing machine
-       (``bridge.cpp:201``); infer, adapt and state on a loaded handle
-       (``bridge.cpp:272``, ``bridge.cpp:315``, ``bridge.cpp:330``,
-       ``bridge.cpp:343``); the manifest (``bridge.cpp:358``)
+       (``bridge.cpp:403``); one domain entry for the washing machine
+       (``bridge.cpp:214``); infer, adapt and state on a loaded handle
+       (``bridge.cpp:285``, ``bridge.cpp:330``, ``bridge.cpp:345``,
+       ``bridge.cpp:358``); the manifest (``bridge.cpp:373``)
      - the typed ``Feedback`` channel: the C edge takes text and parses it
-       (``bridge.cpp:315``)
+       (``bridge.cpp:330``)
    * - Python
      - what the C ABI reaches; the indexed entry exists so that callers other
        than C++ can decide packs other than the washing machine
@@ -89,7 +89,7 @@ Three surfaces into the same loop
 
 The three surfaces are not three implementations. The C ABI's entry points
 dispatch into the same templates and free functions a C++ caller uses
-(``bridge.cpp:387``, ``bridge.cpp:272``), which is why the codes and the shapes
+(``bridge.cpp:403``, ``bridge.cpp:285``), which is why the codes and the shapes
 are the same on all three and the only differences are the ones in the table.
 
 The rule path

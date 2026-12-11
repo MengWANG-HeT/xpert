@@ -49,23 +49,23 @@ walks a fixed path and each step can end it:
    * - validate the observation
      - ``validate_request`` against the model's own schema
      - nothing is written; a required dimension that is absent or out of
-       vocabulary returns ``XPERT_ERR_FEEDBACK_RANGE`` (``update.hpp:133``)
+       vocabulary returns ``XPERT_ERR_FEEDBACK_RANGE`` (``update.hpp:149``)
    * - check the selections for contradiction
      - ``structural_conflicts``, which knows five washing-machine field names
      - nothing is written; a contradiction returns
-       ``XPERT_ERR_FEEDBACK_INCONSISTENT`` (``update.hpp:139``)
+       ``XPERT_ERR_FEEDBACK_INCONSISTENT`` (``update.hpp:155``)
    * - skip a gated sentinel
      - the attribute's ``gate.else_value``
-     - that selection is dropped before any counting (``update.hpp:155``)
+     - that selection is dropped before any counting (``update.hpp:171``)
    * - map the value to a bin
      - ``support_index`` over the attribute's own support
      - outside the support returns ``XPERT_ERR_FEEDBACK_RANGE``
-       (``update.hpp:160``)
+       (``update.hpp:176``)
    * - increment
      - ``m0_frozen``, then whether the cell can be located
-     - ``m0_alpha[bin] += 1`` unless frozen (``update.hpp:170``);
+     - ``m0_alpha[bin] += 1`` unless frozen (``update.hpp:188``);
        ``alpha[cell, bin] += 1`` only if every observed dimension was found
-       (``update.hpp:216``)
+       (``update.hpp:234``)
 
 Nothing else changes. There is no version counter, no timestamp, no record of
 what was fed, and no way to undo a call. The model in memory is the only
@@ -124,7 +124,7 @@ Where the numbers come from
 
 The base is one float per label (``uniform_model.hpp:206``), so a cell with no
 evidence holds ``[1 1 1 1]`` and each call adds exactly ``1.0`` to one
-position (``update.hpp:216``). That is why one call is one count: there is no
+position (``update.hpp:234``). That is why one call is one count: there is no
 weight, no learning rate and no decay anywhere in the path.
 
 ``prior_strength`` is not part of the update. It belongs to
@@ -142,7 +142,7 @@ so it takes five calls, and the fifth is the one that matters:
 Scenario C is frozen because ``UniformModelBuilder`` sets ``m0_frozen`` on
 every attribute it emits (``uniform_model.hpp:195``). The flag is not a
 property of the role or the label; it is a boolean in the header, defaulting to
-false when absent (``model.hpp:73``), and D shows that clearing it makes an
+false when absent (``model.hpp:74``), and D shows that clearing it makes an
 unreadable input learnable in one call. That is the mechanism the threshold
 page calls "Safety does not learn", and it is worth being precise: the flag is
 not derived from a safety class and nothing prevents a writer from clearing it.
@@ -160,17 +160,17 @@ How it goes wrong
    * - a call returns 31 and the posterior has already changed
      - the loop edits the model as it iterates and there is no rollback, so an
        error on a later attribute leaves the earlier increments in place
-       (``update.hpp:160``, ``update.hpp:216``)
+       (``update.hpp:176``, ``update.hpp:234``)
      - snapshot the rows before the call. The program adds an attribute that
        sorts after ``program``, and prints the row before and after a refusal
    * - feedback on an input you could not read changes nothing, and reports 0
      - the increment is guarded twice: ``m0_frozen`` skips the fallback row
-       (``update.hpp:167``), and a missing observation skips the cell
-       (``update.hpp:188``)
+       (``update.hpp:185``), and a missing observation skips the cell
+       (``update.hpp:206``)
      - print both arrays. Both unchanged means the freeze is on *and* the cell
        was never located; the program prints both cases side by side
    * - a selection equal to the gate's ``else_value`` is dropped without a word
-     - the sentinel branch continues before counting (``update.hpp:155``), so
+     - the sentinel branch continues before counting (``update.hpp:171``), so
        the record is accepted and nothing moves
      - compare counts, not the return code. A return of 0 is not a promise that
        anything was incremented

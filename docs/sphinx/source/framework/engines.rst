@@ -92,7 +92,7 @@ one comparison rather than a table walk.
   (``infer.hpp:1114``).
 * **Posterior update** (``update.hpp``) — ``alpha[cell, bin] += 1`` for the
   observed cell, plus ``m0_alpha`` for the fallback row when it is learnable
-  (``update.hpp:216``, ``update.hpp:170``).
+  (``update.hpp:234``, ``update.hpp:188``).
 
 The ``prior_strength`` continuum
 --------------------------------

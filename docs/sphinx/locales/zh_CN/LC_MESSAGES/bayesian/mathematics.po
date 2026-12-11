@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 09:09+0800\n"
+"POT-Creation-Date: 2026-12-11 09:35+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/bayesian/mathematics.rst:2 89d2bbecda2b47d8b8f07127b0ecca5f
+#: ../../source/bayesian/mathematics.rst:2 aef145743c6742c58a8eb2052d0fe003
 msgid "The mathematics of a counted posterior"
 msgstr "计数所得后验的数学"
 
-#: ../../source/bayesian/mathematics.rst:4 21258c8b67f94c90b3866b7ceb47e7c8
+#: ../../source/bayesian/mathematics.rst:4 03b823e3d1584bc58b02048f9a066e29
 msgid ""
 "This page states the method the Bayesian engine implements: what the "
 "model is as a probability object, what one feedback adds to it, how a "
@@ -39,11 +39,11 @@ msgstr ""
 " :doc:`../framework/glossary`；产物在 :doc:`the-model` 中描述；一次调用的后果在 :doc"
 ":`learning-from-feedback` 中。"
 
-#: ../../source/bayesian/mathematics.rst:14 c676e816f5b44af9b26b5040e4164b50
+#: ../../source/bayesian/mathematics.rst:14 bc6274f32144421eb2eb11c6da37b6a8
 msgid "The model, as a probability statement"
 msgstr "模型，作为一条概率陈述"
 
-#: ../../source/bayesian/mathematics.rst:16 39c335ec01d34106851097b510c3f696
+#: ../../source/bayesian/mathematics.rst:16 e5bcd858a2d24c0095f6f7eccdef3ca6
 msgid ""
 "One target attribute answers one question: given the values of its "
 "conditioning dimensions, which of its output values is right? The engine "
@@ -51,7 +51,7 @@ msgid ""
 "parameter vector of that draw:"
 msgstr "一个目标属性回答一个问题：给定它各条件维度的取值，它的哪个输出值是对的？引擎把答案当作一次范畴抽样，而它学到的东西就是这个抽样的参数向量："
 
-#: ../../source/bayesian/mathematics.rst:21 0df5f3f04e374186a0278a57ea2c70ed
+#: ../../source/bayesian/mathematics.rst:21 18b258dc542e4bd6b193666b4c5b6669
 #, python-brace-format
 msgid ""
 "y \\mid c \\;\\sim\\; \\mathrm{Categorical}(\\theta_c),\n"
@@ -68,16 +68,16 @@ msgstr ""
 "\\qquad\n"
 "\\alpha_{c,k} > 0 ."
 
-#: ../../source/bayesian/mathematics.rst:30 ca6add4be9e14a66813a21464b7e0aa9
+#: ../../source/bayesian/mathematics.rst:30 b4cad353f2174f5295f8ab47588ad0af
 msgid ""
 "The likelihood is not written as a formula in the code; it is what the "
 "two operations add up to. Normalisation turns the concentration row into "
 "a categorical parameter vector (``infer.hpp:148``), and an update adds "
-"one realised value to it (``update.hpp:216``), which is the count a "
+"one realised value to it (``update.hpp:234``), which is the count a "
 "categorical observation contributes."
-msgstr "似然在代码里并没有写成一个公式；它是那两步运算合起来的结果。归一化把浓度行变成一个范畴参数向量（``infer.hpp:148``），而一次更新给它加上一个已实现的值（``update.hpp:216``），这就是一次范畴观测所贡献的计数。"
+msgstr "似然在代码里并没有写成一个公式；它是那两步运算合起来的结果。归一化把浓度行变成一个范畴参数向量（``infer.hpp:148``），而一次更新给它加上一个已实现的值（``update.hpp:234``），这就是一次范畴观测所贡献的计数。"
 
-#: ../../source/bayesian/mathematics.rst:36 25c0f0503c3c4f0e9bcf486b7822d0a1
+#: ../../source/bayesian/mathematics.rst:36 438298e1ec044e409d4afb52d3499dd8
 msgid ""
 "The choice of a Dirichlet prior over a categorical likelihood is what "
 "makes the counts sufficient: the posterior is again Dirichlet, with the "
@@ -93,35 +93,35 @@ msgstr ""
 "在一个范畴似然之上选择 Dirichlet 先验，正是计数之所以充分的原因：后验仍然是 Dirichlet "
 "的，观测计数一次一个地加到先验计数上。这就是全部的学习规则，也是为什么一个模型学到的全部状态就是那个数组本身（``model.hpp:13``）。这个先验是共轭的，而不只是方便。均匀构建器让每个条目从一开始（``uniform_model.hpp:182``），而更新只会加一，所以这个库构建出的任何东西都保持正性；对它的唯一运行时检查是总和，它必须在被除之前为正（``infer.hpp:144``）。"
 
-#: ../../source/bayesian/mathematics.rst:46 9b713143a5bf413c9116b18bb3bece31
+#: ../../source/bayesian/mathematics.rst:46 550bf708f7e0473688e9b8bfb01b9cde
 msgid ""
 "The entries of ``alpha`` are counts — concentrations, pseudo-counts — and"
 " not probabilities. A row ``[1, 5, 1, 1]`` and a row ``[2, 10, 2, 2]`` "
 "describe the same distribution; only the ratios matter, and the ratios "
 "are produced by division at inference time (``infer.hpp:148``). The array"
 " is two-dimensional, ``[cells, K]``, exactly when conditioning dimensions"
-" exist: the update writes ``cell * k + bin`` (``update.hpp:216``), which "
+" exist: the update writes ``cell * k + bin`` (``update.hpp:234``), which "
 "is row-major indexing into such a table, and falls back to a flat ``[K]``"
-" row when there are none (``update.hpp:218``)."
+" row when there are none (``update.hpp:236``)."
 msgstr ""
 "``alpha`` 的条目是计数——浓度、伪计数——而不是概率。``[1, 5, 1, 1]`` 这样一行和 ``[2, 10, 2, 2]`` "
 "这样一行描述的是同一个分布；只有比值有意义，而比值是推理时做除法得到的（``infer.hpp:148``）。数组是二维的，``[cells, "
 "K]``，恰好当存在条件维度时如此：更新写的是 ``cell * k + bin`` "
-"（``update.hpp:216``），这正是这种表的行主序索引，而在没有条件维度时退回一行扁平的 ``[K]`` "
-"（``update.hpp:218``）。"
+"（``update.hpp:234``），这正是这种表的行主序索引，而在没有条件维度时退回一行扁平的 ``[K]`` "
+"（``update.hpp:236``）。"
 
-#: ../../source/bayesian/mathematics.rst:55 d298935440504a4f805c7aa5ae2562c1
+#: ../../source/bayesian/mathematics.rst:55 b9a52824f3a8452d8369aee388cf56d9
 msgid ""
 "One \"cell\" is one assignment of the conditioning dimensions, flattened "
 "into a row index. The flattening is the usual row-major one:"
 msgstr "一个“条件格”就是条件维度的一次赋值，被展平成一个行下标。展平用的是通常的行主序方式："
 
-#: ../../source/bayesian/mathematics.rst:58 53555b5c64da4d4ab103600562382493
+#: ../../source/bayesian/mathematics.rst:58 18a4bf74c6ba48c3a8900f41b4aedbc0
 #, python-brace-format
 msgid "c \\;=\\; \\sum_{d=1}^{n} i_d \\prod_{e>d} D_e ,"
 msgstr "c \\;=\\; \\sum_{d=1}^{n} i_d \\prod_{e>d} D_e ,"
 
-#: ../../source/bayesian/mathematics.rst:63 9ce1751c65e54a37bb0fb64e8ab8ed5f
+#: ../../source/bayesian/mathematics.rst:63 e54c2194e99644bfb1c56039806c8178
 msgid ""
 "where :math:`i_d \\in [0, D_d)` is the located index of dimension "
 ":math:`d` and :math:`D_d` its size. ``ravel`` computes exactly this "
@@ -130,27 +130,27 @@ msgstr ""
 "其中 :math:`i_d \\in [0, D_d)` 是维度 :math:`d` 被定位到的下标，:math:`D_d` "
 "是它的长度。``ravel`` 计算的正是这种乘积累加形式（``infer.hpp:36``）。"
 
-#: ../../source/bayesian/mathematics.rst:68 0bb6583db0c4411bbe4bf387412edacc
+#: ../../source/bayesian/mathematics.rst:68 786fee0b909c4aecb08e70b925e2b926
 msgid "The update"
 msgstr "更新"
 
-#: ../../source/bayesian/mathematics.rst:70 d244d565aa404b56a19b18e3eb6550bd
+#: ../../source/bayesian/mathematics.rst:70 a0af1a5af81c4c8dabe6a73af22f1e05
 msgid ""
 "``apply_feedback`` walks the selection set, maps each selected value to a"
-" support index :math:`b` (``update.hpp:158``), and refuses the whole "
-"attribute when the value is not in the support (``update.hpp:159``). A "
+" support index :math:`b` (``update.hpp:174``), and refuses the whole "
+"attribute when the value is not in the support (``update.hpp:175``). A "
 "selection equal to the gate's sentinel value is dropped before either "
-"write (``update.hpp:153``), so the sentinel never accumulates count. For "
+"write (``update.hpp:169``), so the sentinel never accumulates count. For "
 "every selection that survives, two writes may happen."
 msgstr ""
 "``apply_feedback`` 遍历选择集，把每个被选中的值映射到支撑集里的一个下标 :math:`b` "
-"（``update.hpp:158``），并在该值不在支撑集里时拒绝整个属性（``update.hpp:159``）。等于门控哨兵值的选项在两次写入之前就被丢掉（``update.hpp:153``），所以哨兵永远不会累积计数。对每个幸存下来的选项，可能发生两次写入。"
+"（``update.hpp:174``），并在该值不在支撑集里时拒绝整个属性（``update.hpp:175``）。等于门控哨兵值的选项在两次写入之前就被丢掉（``update.hpp:169``），所以哨兵永远不会累积计数。对每个幸存下来的选项，可能发生两次写入。"
 
-#: ../../source/bayesian/mathematics.rst:77 8890f487245c411cbf8075181d327cfc
+#: ../../source/bayesian/mathematics.rst:77 88227c27dfa44bccb30a52b952c624b0
 msgid "The first write moves the cell the observation locates:"
 msgstr "第一次写入移动观测所定位的那个条件格："
 
-#: ../../source/bayesian/mathematics.rst:79 c690c681620f43489459ca15ab277d0c
+#: ../../source/bayesian/mathematics.rst:79 0892ef1ac4104802a60b1d40a497f781
 #, python-brace-format
 msgid ""
 "\\alpha_{c,b} \\;\\leftarrow\\; \\alpha_{c,b} + 1 ,\n"
@@ -159,21 +159,21 @@ msgstr ""
 "\\alpha_{c,b} \\;\\leftarrow\\; \\alpha_{c,b} + 1 ,\n"
 "\\qquad c = \\mathrm{ravel}(i),"
 
-#: ../../source/bayesian/mathematics.rst:85 a779d8c181a14d749f81d7814f33d7c8
+#: ../../source/bayesian/mathematics.rst:85 67f8c80cc2ad46af90ac9f8c1c0acc2a
 msgid ""
 "and it happens only when every observed and upstream dimension could be "
-"located (``update.hpp:204``); the increment itself is a literal ``1.0f`` "
-"at ``update.hpp:216`` for the two-dimensional table and "
-"``update.hpp:218`` for the flat row."
+"located (``update.hpp:222``); the increment itself is a literal ``1.0f`` "
+"at ``update.hpp:234`` for the two-dimensional table and "
+"``update.hpp:236`` for the flat row."
 msgstr ""
-"而它只在每个被观测的维度和上游维度都能被定位时发生（``update.hpp:204``）；增量本身就是字面量 ``1.0f``，二维表在 "
-"``update.hpp:216``，扁平行在 ``update.hpp:218``。"
+"而它只在每个被观测的维度和上游维度都能被定位时发生（``update.hpp:222``）；增量本身就是字面量 ``1.0f``，二维表在 "
+"``update.hpp:234``，扁平行在 ``update.hpp:236``。"
 
-#: ../../source/bayesian/mathematics.rst:90 e635f883fa514e82a08986710f6bc6f2
+#: ../../source/bayesian/mathematics.rst:90 ac2712f50ca14c528575b6415f40e550
 msgid "The second write moves the fallback row:"
 msgstr "第二次写入移动回退行："
 
-#: ../../source/bayesian/mathematics.rst:92 2c223e11be94460e992dad67bd1d5420
+#: ../../source/bayesian/mathematics.rst:92 dc39fd0592184d1cbcb633abd39f098c
 #, python-brace-format
 msgid ""
 "m_b \\;\\leftarrow\\; m_b + 1\n"
@@ -182,23 +182,23 @@ msgstr ""
 "m_b \\;\\leftarrow\\; m_b + 1\n"
 "\\qquad\\text{unless } \\mathtt{m0\\_frozen} \\text{ is declared.}"
 
-#: ../../source/bayesian/mathematics.rst:98 f1314db01fe6404d92f56b28679c7526
+#: ../../source/bayesian/mathematics.rst:98 5f6fc96317aa464a9f34a9fad80b359e
 msgid ""
-"The guard is ``update.hpp:167`` and the write is ``update.hpp:170``. Two "
+"The guard is ``update.hpp:185`` and the write is ``update.hpp:188``. Two "
 "properties of that write are easy to miss and both are load-bearing. It "
 "runs before the cell is located, so a feedback whose observation is "
 "missing still increments the fallback row; and it is guarded by a flag "
 "rather than by the presence of a cell, so the two arrays are not updated "
 "together."
 msgstr ""
-"守卫在 ``update.hpp:167``，写在 "
-"``update.hpp:170``。这次写入有两个容易漏掉的性质，而两者都承重。它在条件格被定位之前运行，所以观测缺失的反馈仍然会增加回退行；它是由标志守着的，而不是由条件格是否存在守着的，所以两个数组不会一起更新。"
+"守卫在 ``update.hpp:185``，写在 "
+"``update.hpp:188``。这次写入有两个容易漏掉的性质，而两者都承重。它在条件格被定位之前运行，所以观测缺失的反馈仍然会增加回退行；它是由标志守着的，而不是由条件格是否存在守着的，所以两个数组不会一起更新。"
 
-#: ../../source/bayesian/mathematics.rst:105 984caed357b54e22840ae4c490559929
+#: ../../source/bayesian/mathematics.rst:105 73d48b94575245448b7af6bdbd2ad0c5
 msgid "What ``m0_alpha`` is, and why freezing it matters"
 msgstr "``m0_alpha`` 是什么，以及为什么冻结它很重要"
 
-#: ../../source/bayesian/mathematics.rst:107 fd7affac307c4872b582eaf59dc4ee4e
+#: ../../source/bayesian/mathematics.rst:107 54d4829254344c009f4987a251afbaa6
 msgid ""
 "``m0_alpha`` is the distribution the attribute falls back to when the "
 "observation cannot be located: the answer for \"I do not know the "
@@ -223,21 +223,21 @@ msgstr ""
 "fallback`` 覆盖这句话的两半，``docs/sphinx/examples/apply_feedback.expected`` "
 "则把两者都展示出来：冻结的那条曲线每一步都回答 ``glass40``，未冻结的那条曲线在一次调用之后回答 ``intensive70``。"
 
-#: ../../source/bayesian/mathematics.rst:124 134481b2ab0341c9a6c740aeac4c28a0
+#: ../../source/bayesian/mathematics.rst:124 f1571c7ed8154f5e87644d0f440cae2a
 msgid "From a cell to a distribution"
 msgstr "从一个条件格到一个分布"
 
-#: ../../source/bayesian/mathematics.rst:126 37a113fbe685449cb8324ad0098bf23d
+#: ../../source/bayesian/mathematics.rst:126 1a7311d44deb4b81b5b572ffeff62ac8
 msgid ""
 "``cell_dist`` turns a row of counts into a probability vector. First it "
 "normalises:"
 msgstr "``cell_dist`` 把一行计数变成一个概率向量。它先归一化："
 
-#: ../../source/bayesian/mathematics.rst:129 eaa3cb1b10294027b0ab92f4c95a9260
+#: ../../source/bayesian/mathematics.rst:129 8716b1c06f044f408b4c185d3c6d4754
 msgid "q_k \\;=\\; \\frac{\\alpha_{c,k}}{\\sum_{j=1}^{K} \\alpha_{c,j}} ."
 msgstr "q_k \\;=\\; \\frac{\\alpha_{c,k}}{\\sum_{j=1}^{K} \\alpha_{c,j}} ."
 
-#: ../../source/bayesian/mathematics.rst:134 ad2ebeb85190479c9cbfbe9d8c09c82d
+#: ../../source/bayesian/mathematics.rst:134 6d625b24991d48348ff280c6fd12af06
 msgid ""
 "The denominator is accumulated at ``infer.hpp:141`` and the division is "
 "``infer.hpp:148``; a non-positive total is refused as "
@@ -247,13 +247,13 @@ msgstr ""
 "分母在 ``infer.hpp:141`` 累加，除法在 ``infer.hpp:148``；非正的总和被当作 "
 "``XPERT_ERR_STATE_CORRUPT`` 拒绝（``infer.hpp:144``），因为随后必须做的归一化会除以零。"
 
-#: ../../source/bayesian/mathematics.rst:139 a4cee30b6d84411a98de6342aac65dcd
+#: ../../source/bayesian/mathematics.rst:139 3000c8ba5a1d4029987ae190a2dc89ee
 msgid ""
 "A cell may hold no evidence, in which case the fallback row is used "
 "instead:"
 msgstr "一个条件格可能不含任何证据，这时改用回退行："
 
-#: ../../source/bayesian/mathematics.rst:141 070fbffb132d4891b3b2b9b84080483b
+#: ../../source/bayesian/mathematics.rst:141 5d11ba089d514b659463a57bb38d6b81
 msgid ""
 "q^{(0)}_k \\;=\\;\n"
 "\\begin{cases}\n"
@@ -269,7 +269,7 @@ msgstr ""
 "  \\dfrac{\\alpha_{c,k}}{\\sum_{j} \\alpha_{c,j}}, & \\text{otherwise}.\n"
 "\\end{cases}"
 
-#: ../../source/bayesian/mathematics.rst:150 a684210e74074332831c08369299ecc2
+#: ../../source/bayesian/mathematics.rst:150 2e59827a2f434954a9e68786e28a4589
 msgid ""
 "The branch is taken at ``infer.hpp:132``, the fallback copy is "
 "``infer.hpp:135``, and the ordinary branch is ``infer.hpp:140``."
@@ -277,7 +277,7 @@ msgstr ""
 "分支在 ``infer.hpp:132`` 处选取，回退的复制在 ``infer.hpp:135``，普通分支在 "
 "``infer.hpp:140``。"
 
-#: ../../source/bayesian/mathematics.rst:153 fe90687299964ebb84299d6a81881555
+#: ../../source/bayesian/mathematics.rst:153 7fe57ccc065240c4b4ff4f7dfe90fc80
 msgid ""
 "\"Empty\" has a precise meaning here that is not \"all counts are zero\":"
 " a cell is empty when all of its entries are equal (``infer.hpp:97``, "
@@ -290,11 +290,11 @@ msgstr ""
 "``infer.hpp:105``）。``[3, 3, 3]`` 这样一行和 ``[1, 1, 1]`` "
 "这样一行一样空，因为两者中的证据都是均匀的。对任何一个分箱的一次反馈就会让这一行变得不均匀，而从那次调用起，该条件格就不再回退。"
 
-#: ../../source/bayesian/mathematics.rst:159 4071b3366aa84bf7a255e83b8bae2a00
+#: ../../source/bayesian/mathematics.rst:159 2ad302b3f2cf42e18de3fe3803e37c4b
 msgid "Finally the legality mask is applied and the result renormalised:"
 msgstr "最后应用合法性掩码，并把结果再归一化："
 
-#: ../../source/bayesian/mathematics.rst:161 368a1377abc54313a2a51919054367d2
+#: ../../source/bayesian/mathematics.rst:161 32df9931358e429a9f49e1217830eb1b
 msgid ""
 "r_k \\;=\\; \\frac{q^{(0)}_k \\, M_{c,k}}{\\sum_{j} q^{(0)}_j \\, "
 "M_{c,j}},\n"
@@ -304,7 +304,7 @@ msgstr ""
 "M_{c,j}},\n"
 "\\qquad M_{c,k} \\in \\{0, 1\\},"
 
-#: ../../source/bayesian/mathematics.rst:167 aa3a21ab446c40be90b4783deb12296b
+#: ../../source/bayesian/mathematics.rst:167 8db84dc96dad419fbdbe971419d71aea
 msgid ""
 "with the multiplication at ``infer.hpp:157``, the zero-total refusal "
 "``XPERT_ERR_STATE_CORRUPT`` at ``infer.hpp:160``, and the second division"
@@ -316,15 +316,15 @@ msgstr ""
 "``infer.hpp:160``，第二次除法在 "
 "``infer.hpp:164``。掩码是在后验之后应用的，而不是折叠进后验：计数可以加到一个被掩码的分箱上，而掩码在这里仍然会把它去掉。"
 
-#: ../../source/bayesian/mathematics.rst:173 9e795e3f49ea4be7931b90c84a9d2bef
+#: ../../source/bayesian/mathematics.rst:173 b4a1166af17a4df2b9814bfc30ed3deb
 msgid "The decision"
 msgstr "决策"
 
-#: ../../source/bayesian/mathematics.rst:175 2361dc9d065440a5a66ca6801fd1f311
+#: ../../source/bayesian/mathematics.rst:175 2840e665173149b4b60b4d22ccdca19b
 msgid "Inference returns the largest entry of the masked, normalised vector:"
 msgstr "推理返回被掩码、归一化之后的向量中最大的条目："
 
-#: ../../source/bayesian/mathematics.rst:177 6db686c91d544ac6b5389dc7363cf550
+#: ../../source/bayesian/mathematics.rst:177 ab3d7c526409469182c238f0066b7434
 #, python-brace-format
 msgid ""
 "\\hat{y} \\;=\\; \\mathrm{support}\\!\\left[\\,\\min\\left\\{k : r_k = "
@@ -333,7 +333,7 @@ msgstr ""
 "\\hat{y} \\;=\\; \\mathrm{support}\\!\\left[\\,\\min\\left\\{k : r_k = "
 "\\max_{j} r_j\\right\\}\\,\\right] ."
 
-#: ../../source/bayesian/mathematics.rst:182 7a12ddffcacd49e2bdf8fccc72689956
+#: ../../source/bayesian/mathematics.rst:182 f97a0626262a424c87fc10fa03f02cef
 msgid ""
 "The call is ``infer.hpp:1120``; the comparison lives in ``argmax_index`` "
 "and is strict, so the scan keeps the first index of a tie "
@@ -350,15 +350,15 @@ msgstr ""
 "调用在 ``infer.hpp:1120``；比较位于 ``argmax_index`` "
 "里而且是严格的，所以扫描会保留平局中的第一个下标（``infer.hpp:177``）。因此取值的顺序是决策的一部分，而 "
 "``support.conservative_index`` "
-"就是把这一点说出来的声明：均匀构建器把它写成零（``uniform_model.hpp:168``），域包一致性检查拒绝声明其他任何下标的模型，因为均匀回退的 "
-"argmax 是 "
+"就是把这一点说出来的声明：均匀构建器把它写成零（``uniform_model.hpp:168``），域包一致性检查拒绝声明其他任何下标的模型，因为均匀回退的"
+" argmax 是 "
 "``support[0]``，而这个值必须是保守的那个（``conformance.hpp:321``）。推理从不读取这个字段——由平局规则决定——但这个声明阻止了顺序变成一件意外，让一份重新排序的类别列表可以悄悄把它反转。"
 
-#: ../../source/bayesian/mathematics.rst:194 387f281a000147db929f399e1822e5fd
+#: ../../source/bayesian/mathematics.rst:194 af8920118dad4b1aa339e31efa033bac
 msgid "The gate is not part of the posterior"
 msgstr "门控不是后验的一部分"
 
-#: ../../source/bayesian/mathematics.rst:196 b0351c9549fd4812a3c47b31bf3e5fa1
+#: ../../source/bayesian/mathematics.rst:196 3a1a0c40bcb04e309be02325d8e50996
 msgid ""
 "A gated attribute answers a different question, and the gate runs before "
 "any distribution exists. ``eval_deterministic_gate`` is called at "
@@ -369,7 +369,7 @@ msgstr ""
 "``infer.hpp:865`` 被调用；``conditional_dist`` 在它之后、于 ``infer.hpp:876`` "
 "被调用。这个复合是分段的，不是一个概率："
 
-#: ../../source/bayesian/mathematics.rst:201 4c41348fb1f6490d992f8cada006855e
+#: ../../source/bayesian/mathematics.rst:201 e47d49eca5294c20b46274e646eab3bb
 #, python-brace-format
 msgid ""
 "\\hat{y} \\;=\\;\n"
@@ -388,7 +388,7 @@ msgstr ""
 "  \\arg\\max_k r_k, & \\text{the predicate is true},\n"
 "\\end{cases}"
 
-#: ../../source/bayesian/mathematics.rst:211 6c9ee644f058442a83f99f1efb6ceb17
+#: ../../source/bayesian/mathematics.rst:211 c69982302cd145c594e4f9f2e0ba2ef8
 msgid ""
 "where :math:`\\arg\\max_k r_k` is the rule of :eq:`eq-decision`, the "
 "predicate is the ``positive_when`` triple evaluated by ``infer.hpp:742``,"
@@ -405,17 +405,17 @@ msgstr ""
 "``infer.hpp:756`` 被拒绝，而关闭的门控在 ``infer.hpp:872`` 以概率一返回哨兵值，完全不看 "
 "``alpha``。打开的门控以概率零把这个同样的哨兵值放在最前面（``infer.hpp:885``），所以它赢不了。均匀回退无法漏进关闭的门控，而谓词是模式而不是计数，所以学习打不开一个门控。"
 
-#: ../../source/bayesian/mathematics.rst:221 642cc150fbf64ee58e16108edbbbd418
+#: ../../source/bayesian/mathematics.rst:221 25575ff2cc1f42018d666305c21dda9c
 msgid "Missing observations"
 msgstr "缺失的观测"
 
-#: ../../source/bayesian/mathematics.rst:223 a84d82911ca642c69f8bbd6ea68a1e76
+#: ../../source/bayesian/mathematics.rst:223 66268eaffa0a42119bc38084c5250de6
 msgid ""
 "``conditional_dist`` decides three cases, and the third is not a "
 "distribution at all:"
 msgstr "``conditional_dist`` 判定三种情况，而第三种根本不是分布："
 
-#: ../../source/bayesian/mathematics.rst:226 837650c539e146b1bb7d756544d09c85
+#: ../../source/bayesian/mathematics.rst:226 5a413d236a624ff7b35367fd3df0737b
 #, python-brace-format
 msgid ""
 "D(\\mathrm{obs}) \\;=\\;\n"
@@ -440,7 +440,7 @@ msgstr ""
 "    & \\text{some rule is } \\mathtt{safe\\_abstain} \\text{ or empty}.\n"
 "\\end{cases}"
 
-#: ../../source/bayesian/mathematics.rst:239 9d7da9ce96d1467fa138800ab384805b
+#: ../../source/bayesian/mathematics.rst:239 b51d032136d54717890a1802e8470213
 msgid ""
 "The single-cell branch is ``infer.hpp:733``, taken when there is no "
 "upstream dimension (``infer.hpp:721``); the fallback branch is "
@@ -456,7 +456,7 @@ msgstr ""
 "``infer.hpp:709``；两处拒绝在 ``infer.hpp:701`` 和 ``infer.hpp:704``。回退分支并不只是复制 "
 "``m0_alpha``：它取掩码在缺失维度的每一个取值上的最小值，所以只有在所有这些取值下都合法的分箱才能存活（``infer.hpp:417``）。一个声明了却没有规则的维度不是“大概没问题”；它是一次弃权，调用方看到的是一个空答案。"
 
-#: ../../source/bayesian/mathematics.rst:247 56ce6552fdcc460b826e25a7d926d205
+#: ../../source/bayesian/mathematics.rst:247 2856748c87f84a02a3c2412765280b09
 msgid ""
 "Two qualifications keep the case analysis honest. A gated or conditioned "
 "attribute may hold an upstream dimension, in which case the present-"
@@ -471,11 +471,11 @@ msgstr ""
 " ``conditional_dist`` "
 "被触达之前就拒绝缺失的硬维度（``infer.hpp:1042``），所以上面三种情况就是通过校验之后幸存的情况。"
 
-#: ../../source/bayesian/mathematics.rst:256 bbd67ae3072f4a2ca9b6ac1c650a4063
+#: ../../source/bayesian/mathematics.rst:256 f4e17fff5beb4490a34105114d5d06cd
 msgid "How many observations move the argmax"
 msgstr "多少次观测才能移动 argmax"
 
-#: ../../source/bayesian/mathematics.rst:258 b9ab2ad0db3743bfa59eb943d95dd013
+#: ../../source/bayesian/mathematics.rst:258 473514ea68de47a2b152fe5f5274b808
 msgid ""
 "The update and the decision together give a crossover that can be "
 "computed exactly. Take a cell whose row is uniform at one, inject an "
@@ -493,7 +493,7 @@ msgstr ""
 ":math:`b`。经过 :math:`n` 次调用，对手持有 :math:`1 + n`，偏好分箱持有 :math:`1 + s`。因为 :eq"
 ":`eq-decision` 的比较是严格的，对手只在以下情形获胜"
 
-#: ../../source/bayesian/mathematics.rst:267 6fb2f51daa824038bc2a2a844cb719e2
+#: ../../source/bayesian/mathematics.rst:267 45442785c2804fe58794ad2cea7f4ef9
 #, python-brace-format
 msgid ""
 "1 + n \\;>\\; 1 + s\n"
@@ -508,10 +508,10 @@ msgstr ""
 "\\quad\\Longrightarrow\\quad\n"
 "n_{\\min} \\;=\\; \\lfloor s \\rfloor + 1 ."
 
-#: ../../source/bayesian/mathematics.rst:276 89bc2f71f4224ae0a6f23603d9bf7a60
+#: ../../source/bayesian/mathematics.rst:276 99446bf258864e06b7227da48c7d286c
 msgid ""
 "The inequality is the increment of :eq:`eq-update-alpha` "
-"(``update.hpp:216``) read against the strict comparison of :eq:`eq-"
+"(``update.hpp:234``) read against the strict comparison of :eq:`eq-"
 "decision` (``infer.hpp:177``). Equality is a tie, and a tie goes to the "
 "lower index, so :math:`n = s` still answers the preferred value. The "
 "fixture in ``docs/sphinx/examples/apply_feedback.expected`` is the check:"
@@ -521,15 +521,15 @@ msgid ""
 "answer is still ``eco50``; at ``n = 5`` the row is ``[1 5 1 6]`` and the "
 "answer is ``intensive70``. Five calls, not one, and not six."
 msgstr ""
-"这个不等式就是 :eq:`eq-update-alpha` 的增量（``update.hpp:216``）对着 :eq:`eq-decision`"
-" 的严格比较（``infer.hpp:177``）来读的结果。相等是平局，而平局判给较小的下标，所以 :math:`n = s` "
-"时仍然回答偏好值。``docs/sphinx/examples/apply_feedback.expected`` 里的固定样例就是这项检查：当 "
-"``prior_strength = 4`` 时，行从 ``[1 5 1 1]`` 开始，下标 3 上的对手 ``intensive70`` 需要"
-" :math:`4 + 1 = 5` 次调用。在 ``n = 4`` 时行是 ``[1 5 1 5]``，下标 1 与下标 3 平局，答案仍然是 "
-"``eco50``；在 ``n = 5`` 时行是 ``[1 5 1 6]``，答案是 "
+"这个不等式就是 :eq:`eq-update-alpha` 的增量（``update.hpp:234``）对着 "
+":eq:`eq-decision` 的严格比较（``infer.hpp:177``）来读的结果。相等是平局，而平局判给较小的下标，所以 "
+":math:`n = s` 时仍然回答偏好值。``docs/sphinx/examples/apply_feedback.expected`` "
+"里的固定样例就是这项检查：当 ``prior_strength = 4`` 时，行从 ``[1 5 1 1]`` 开始，下标 3 上的对手 "
+"``intensive70`` 需要 :math:`4 + 1 = 5` 次调用。在 ``n = 4`` 时行是 ``[1 5 1 "
+"5]``，下标 1 与下标 3 平局，答案仍然是 ``eco50``；在 ``n = 5`` 时行是 ``[1 5 1 6]``，答案是 "
 "``intensive70``。是五次调用，不是一次，也不是六次。"
 
-#: ../../source/bayesian/mathematics.rst:287 ffd166acdc64422d951706bb3fce3ae6
+#: ../../source/bayesian/mathematics.rst:287 7c9bb745f7f24f4d98a4f6e508ba807f
 msgid ""
 "The same inequality explains the other lanes of the fixture: with no "
 "expert prior, :math:`s = 0`, so one call suffices; and with ``m0_frozen``"
@@ -539,11 +539,11 @@ msgstr ""
 "同一个不等式解释了这个固定样例的其他曲线：没有专家先验时 :math:`s = 0`，所以一次调用就够；而 ``m0_frozen`` "
 "为假时回退行从均匀开始，所以一次调用也能移动它。"
 
-#: ../../source/bayesian/mathematics.rst:292 ea1ff9bf9ca5430b830fc29a5f60c723
+#: ../../source/bayesian/mathematics.rst:292 cb6e10f17973486d8edb80116527c215
 msgid "What one call costs"
 msgstr "一次调用的代价"
 
-#: ../../source/bayesian/mathematics.rst:294 75da75a89eac4212b2c561453c68f672
+#: ../../source/bayesian/mathematics.rst:294 1eebba155bd34a9dbd4ed6af89b5cdb4
 msgid ""
 "The counts live in the model and are loaded once; a feedback rewrites "
 "them in place and copies nothing (``model.hpp:13``). Inference is where "
@@ -562,11 +562,11 @@ msgstr ""
 "（``infer.hpp:109``）。头文件自己的注记说的也是同一件事：其中没有出现任何固定大小的数组（``infer.hpp:13``）。因此贝叶斯路径不是无分配的，本页也不声称它是；:doc:`../framework"
 "/cost-model` 说明哪个入口分配什么，而仓库里没有任何东西测量一次推理调用的总量。"
 
-#: ../../source/bayesian/mathematics.rst:306 b1c967f093024b1d86eb46f7546eae8d
+#: ../../source/bayesian/mathematics.rst:306 9e95ad4dd1d1435fa83dff74fbbc2794
 msgid "What this page does not claim"
 msgstr "本页不主张什么"
 
-#: ../../source/bayesian/mathematics.rst:308 dc93630ff0244c6484f759a790037389
+#: ../../source/bayesian/mathematics.rst:308 096789e15ce84932bbaa5486a29562de
 msgid ""
 "It does not claim that the posterior converges, that the counts are "
 "independent observations, or that the argmax is correct — a count records"

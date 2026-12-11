@@ -34,7 +34,7 @@ Names this library fixes
      - none -- ``.github/misc/.clang-tidy`` enables no identifier check
    * - functions and free calls
      - lower_snake: ``guard_learnable`` (``thresholds.hpp:34``),
-       ``apply_feedback`` (``update.hpp:132``)
+       ``apply_feedback`` (``update.hpp:148``)
      - none -- same reason
    * - constants
      - ``k`` then UpperCamel: ``kMaxObservationFields``
@@ -42,7 +42,7 @@ Names this library fixes
      - none -- same reason
    * - data members
      - lower_snake; a private member adds a trailing underscore: ``buffer_``
-       (``rule.hpp:111``)
+       (``rule.hpp:119``)
      - none -- same reason
    * - macros
      - ``XPERT_`` then upper snake: ``XPERT_ABI_VERSION``,
@@ -50,12 +50,12 @@ Names this library fixes
      - none -- same reason
    * - exported C functions
      - ``xpert_`` then the family: ``xpert_rule_decide`` for the rule side,
-       ``xpert_bayes_adapt`` for the Bayesian side (``bridge.cpp:387``,
-       ``bridge.cpp:315``)
+       ``xpert_bayes_adapt`` for the Bayesian side (``bridge.cpp:403``,
+       ``bridge.cpp:330``)
      - none -- the prefix is a convention, not a rule
    * - internal helpers
      - the prefix is dropped inside the anonymous namespace: ``rule_decide``
-       beside the exported ``xpert_rule_decide`` (``bridge.cpp:101``)
+       beside the exported ``xpert_rule_decide`` (``bridge.cpp:111``)
      - none -- and this is the row where dropping it is correct
    * - header guard
      - ``#pragma once``, never a named guard macro (``rule.hpp:1``)
@@ -86,17 +86,17 @@ One enum, five families, and the family is the decade.
      - 0 OK, 1 null argument, 2 out of range, 3 wrong state
        (``xpert_types.h:44``)
      - the indexed rule entry checks its pointers and returns 1 before
-       dispatching (``bridge.cpp:389``)
+       dispatching (``bridge.cpp:405``)
    * - model
      - 10 schema, 11 version, 12 shape (``xpert_types.h:44``)
-     - the loader, through its out-parameter (``bridge.cpp:250``)
+     - the loader, through its out-parameter (``bridge.cpp:263``)
    * - state
      - 20 version, 21 corrupt (``xpert_types.h:49``)
      - inference, when a stored distribution will not form
        (``infer.hpp:145``)
    * - feedback
      - 30 inconsistent, 31 out of range (``xpert_types.h:53``)
-     - the adapt edge, on text it cannot parse (``bridge.cpp:321``)
+     - the adapt edge, on text it cannot parse (``bridge.cpp:336``)
    * - role
      - 40, a frozen role reached the updatable channel
        (``xpert_types.h:57``)

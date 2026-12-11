@@ -35,14 +35,14 @@ bytes, within one process and across two (``heap_gate.py:17``). The static half
 catches an allocation on an error path nobody runs.
 
 Downstream of that sentence is a different claim. The C ABI is not the engine:
-loading a model allocates (``bridge.cpp:267``), and inference parses its request
-text on every call (``bridge.cpp:276``).
+loading a model allocates (``bridge.cpp:280``), and inference parses its request
+text on every call (``bridge.cpp:289``).
 
 What the engine holds
 ---------------------
 
 The rule engine's whole state is one member: a fixed array of output slots
-(``rule.hpp:111``), sized by one constant (``rule.hpp:43``). A ``Decision`` is a
+(``rule.hpp:119``), sized by one constant (``rule.hpp:43``). A ``Decision`` is a
 view over it, not a copy (``decision.hpp:98``), and that is the design's real
 cost: the next ``decide`` overwrites what the previous one still points at
 (``rule.hpp:11``). Where the array lives is decided by where you declare the
@@ -112,18 +112,18 @@ Where a call spends memory
      - Measured by
    * - ``RuleEngine<RulePack>::decide``
      - nothing
-     - the engine's own slot array (``rule.hpp:111``)
+     - the engine's own slot array (``rule.hpp:119``)
      - ``nm -uC`` over the probe object (``heap_gate.py:11``)
    * - ``xpert_rule_decide`` (C entry)
-     - a label string per call (``bridge.cpp:120``)
+     - a label string per call (``bridge.cpp:130``)
      - the label buffer the caller passes
      - nothing — the probe covers the class, not the entry
    * - ``xpert_bayes_load_model``
-     - one model object (``bridge.cpp:267``)
+     - one model object (``bridge.cpp:280``)
      - the matching ``xpert_bayes_free`` call
      - nothing
    * - ``xpert_bayes_infer``
-     - the parsed request, then its distributions (``bridge.cpp:276``)
+     - the parsed request, then its distributions (``bridge.cpp:289``)
      - the output buffer and its capacity
      - nothing
    * - ``bayes::infer`` on a parsed request
@@ -131,7 +131,7 @@ Where a call spends memory
      - the model's declared dimensions
      - nothing
    * - ``xpert_bayes_export``
-     - the serialised text (``model.hpp:132``)
+     - the serialised text (``model.hpp:133``)
      - the caller's output buffer
      - nothing
    * - ``BayesModel.infer`` (Python)

@@ -71,7 +71,8 @@ Expected<Model> load_model_bytes(const std::string& data) {
         return fail(XPERT_ERR_MODEL_SCHEMA);
     }
 
-    // 小端逐字节拼 uint32（对齐 foc 的 get_u32）：显式端序，且不触发 devskim 的 DS121708 类别提示。
+    // Assemble a uint32 byte by byte in little-endian, the way the foc tree's get_u32 does: the byte
+    // order is explicit, and a raw copy is what the security scanner flags.
     const std::uint32_t header_len = static_cast<std::uint32_t>(static_cast<std::uint8_t>(data[0])) |
                                      (static_cast<std::uint32_t>(static_cast<std::uint8_t>(data[1])) << 8U) |
                                      (static_cast<std::uint32_t>(static_cast<std::uint8_t>(data[2])) << 16U) |
@@ -154,7 +155,8 @@ Expected<Model> load_model_bytes(const std::string& data) {
 }
 
 std::string serialize_model(const Model& model) {
-    // 1. 构造 header Json：schema_version/model_version/shared/topology_order + attributes[].arrays 的 offset 重算。
+    // 1. Build the header JSON: schema_version, model_version, shared, topology_order, and the
+    //    recomputed offsets of attributes[].arrays.
     Json h = json_obj();
     h.obj["schema_version"] = json_str(model.schema_version);
     h.obj["model_version"] = json_str(model.model_version);
@@ -207,7 +209,7 @@ std::string serialize_model(const Model& model) {
     const std::string header_str = serialize_json(h);
     const std::uint32_t header_len = static_cast<std::uint32_t>(header_str.size());
 
-    // 2. body：按 attributes/arrays 顺序铺原始 float32/int32 字节。
+    // 2. The body: raw float32 and int32 bytes laid down in attributes/arrays order.
     std::string body;
     body.reserve(static_cast<std::size_t>(offset));
     for (const auto& kv : model.attributes) {
@@ -222,7 +224,7 @@ std::string serialize_model(const Model& model) {
         }
     }
 
-    // 3. header_len(LE uint32) + header + body。
+    // 3. header_len as a little-endian uint32, then the header, then the body.
     std::string out;
     out.reserve(4 + header_str.size() + body.size());
     out.push_back(static_cast<char>(header_len & 0xFFU));

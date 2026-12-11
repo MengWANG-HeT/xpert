@@ -31,7 +31,7 @@ namespace xpert::bayes {
  */
 struct Array {
     std::string dtype;               // "float32" | "int32"
-    std::vector<std::int64_t> shape; // 行主序 C-order
+    std::vector<std::int64_t> shape; // row-major, C order
     std::vector<float> f32;
     std::vector<std::int32_t> i32;
 
@@ -63,13 +63,14 @@ struct Array {
 struct Attribute {
     std::string target_attribute;
     std::string model_kind;
-    Json condition_schema; // 维度列表
-    Json support;          // {"categories":[...]} 或 {"bin_edges":[...]}
-    Json gate;             // null 或 {"type","upstream","positive_when","else_value"}
-    Json constraints;      // null 或列表
-    // 空 cell 回退是否冻结。为 true 时 `adapt()` 不更新 `m0_alpha`：观测缺失永远落回
-    // 声明时的保守分布，于是"未知输入 → 最安全输出"不会因为学习而失效。
-    // `alpha[cell]` 不受影响，已知观测仍可学。
+    Json condition_schema; // the dimension list
+    Json support;          // {"categories":[...]} or {"bin_edges":[...]}
+    Json gate;             // null, or {"type","upstream","positive_when","else_value"}
+    Json constraints;      // null, or a list
+    // Whether the empty-cell fallback is frozen. When true, `adapt()` leaves `m0_alpha` alone, so a
+    // missing observation always falls back to the conservative distribution the model was declared
+    // with and "unknown input means the safest output" cannot be learned away. `alpha[cell]` is
+    // unaffected, so a known observation still teaches the model.
     bool m0_frozen = false;
     std::map<std::string, Array> arrays;
 };
@@ -99,8 +100,10 @@ using InferenceRequest = Json;
 struct Recommendation {
     Json values;
     Json options;
-    /** @brief [en] The full output distribution per attribute: `target -> {"values": [...], "probs": [...]}`. */
-    /** @brief [zh] 每属性的完整输出域分布：target -> {"values": [...], "probs": [...]}。 */
+    /**
+     * @brief [en] The full output distribution per attribute: `target -> {"values": [...], "probs": [...]}`.
+     * @brief [zh] 每属性的完整输出域分布：target -> {"values": [...], "probs": [...]}。
+     */
     Json dists;
 };
 

@@ -30,7 +30,7 @@ draw:
 The likelihood is not written as a formula in the code; it is what the two
 operations add up to. Normalisation turns the concentration row into a
 categorical parameter vector (``infer.hpp:148``), and an update adds one
-realised value to it (``update.hpp:216``), which is the count a categorical
+realised value to it (``update.hpp:234``), which is the count a categorical
 observation contributes.
 
 The choice of a Dirichlet prior over a categorical likelihood is what makes the
@@ -48,9 +48,9 @@ probabilities. A row ``[1, 5, 1, 1]`` and a row ``[2, 10, 2, 2]`` describe the
 same distribution; only the ratios matter, and the ratios are produced by
 division at inference time (``infer.hpp:148``). The array is two-dimensional,
 ``[cells, K]``, exactly when conditioning dimensions exist: the update writes
-``cell * k + bin`` (``update.hpp:216``), which is row-major indexing into such a
+``cell * k + bin`` (``update.hpp:234``), which is row-major indexing into such a
 table, and falls back to a flat ``[K]`` row when there are none
-(``update.hpp:218``).
+(``update.hpp:236``).
 
 One "cell" is one assignment of the conditioning dimensions, flattened into a
 row index. The flattening is the usual row-major one:
@@ -68,9 +68,9 @@ The update
 ----------
 
 ``apply_feedback`` walks the selection set, maps each selected value to a support
-index :math:`b` (``update.hpp:158``), and refuses the whole attribute when the
-value is not in the support (``update.hpp:159``). A selection equal to the gate's
-sentinel value is dropped before either write (``update.hpp:153``), so the
+index :math:`b` (``update.hpp:174``), and refuses the whole attribute when the
+value is not in the support (``update.hpp:175``). A selection equal to the gate's
+sentinel value is dropped before either write (``update.hpp:169``), so the
 sentinel never accumulates count. For every selection that survives, two writes
 may happen.
 
@@ -83,8 +83,8 @@ The first write moves the cell the observation locates:
    \qquad c = \mathrm{ravel}(i),
 
 and it happens only when every observed and upstream dimension could be located
-(``update.hpp:204``); the increment itself is a literal ``1.0f`` at
-``update.hpp:216`` for the two-dimensional table and ``update.hpp:218`` for the
+(``update.hpp:222``); the increment itself is a literal ``1.0f`` at
+``update.hpp:234`` for the two-dimensional table and ``update.hpp:236`` for the
 flat row.
 
 The second write moves the fallback row:
@@ -95,7 +95,7 @@ The second write moves the fallback row:
    m_b \;\leftarrow\; m_b + 1
    \qquad\text{unless } \mathtt{m0\_frozen} \text{ is declared.}
 
-The guard is ``update.hpp:167`` and the write is ``update.hpp:170``. Two
+The guard is ``update.hpp:185`` and the write is ``update.hpp:188``. Two
 properties of that write are easy to miss and both are load-bearing. It runs
 before the cell is located, so a feedback whose observation is missing still
 increments the fallback row; and it is guarded by a flag rather than by the
@@ -273,7 +273,7 @@ is strict, the rival wins only when
    \quad\Longrightarrow\quad
    n_{\min} \;=\; \lfloor s \rfloor + 1 .
 
-The inequality is the increment of :eq:`eq-update-alpha` (``update.hpp:216``)
+The inequality is the increment of :eq:`eq-update-alpha` (``update.hpp:234``)
 read against the strict comparison of :eq:`eq-decision` (``infer.hpp:177``).
 Equality is a tie, and a tie goes to the lower index, so :math:`n = s` still
 answers the preferred value. The fixture in

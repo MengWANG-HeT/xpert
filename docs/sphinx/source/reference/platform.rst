@@ -31,7 +31,7 @@ Entry points
    * - ``sleep_for_ms``
      - a delay
      - nothing
-     - no error channel; the ``nanosleep`` branch retries on ``EINTR`` until the whole delay has passed (``clock.cpp:60``), while the macOS branch is a single ``usleep`` that can return early (``clock.cpp:49``)
+     - no error channel; the ``nanosleep`` branch retries on ``EINTR`` until the whole delay has passed (``clock.cpp:67``), while the macOS branch is a single ``usleep`` that can return early (``clock.cpp:55``)
    * - ``ResponsePacing::enable``
      - nothing
      - nothing
@@ -43,7 +43,7 @@ Entry points
    * - ``ResponsePacing::next_delay_ms``
      - nothing
      - the next delay
-     - cannot fail; returns zero while disabled and otherwise clamps to the declared ceiling (``pacing.hpp:46``)
+     - cannot fail; returns zero while disabled and otherwise clamps to the declared ceiling (``pacing.hpp:58``)
    * - ``ResponsePacing::seed``
      - a seed
      - nothing

@@ -182,7 +182,7 @@ Failure modes
      - ``input_case(i)`` takes ``i`` modulo the dimension sizes, so
        ``input_case(20)`` is case 0 and answers ``eco50``.
        ``xpert_rule_decide`` refuses the same index with ``XPERT_ERR_RANGE``
-       instead of wrapping it (``src/api/bridge.cpp:104``).
+       instead of wrapping it (``src/api/bridge.cpp:114``).
 
 Learning demonstration
 ----------------------

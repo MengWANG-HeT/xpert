@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 09:09+0800\n"
+"POT-Creation-Date: 2026-12-11 09:35+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -20,12 +20,12 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/bayesian/adaptation-curves.rst:2
-#: 2eafc1dfa33d43e2943e53e098871599
+#: d53dd5fcc2a94fb6bd49eb6924d5b619
 msgid "What adaptation looks like over time"
 msgstr "适应随时间是什么样子"
 
 #: ../../source/bayesian/adaptation-curves.rst:4
-#: 7c84554345934a42a50c4d8f4cd43114
+#: 4f8cface6ee64f45b05c78f6b039f02b
 msgid ""
 "A table can state that the rule engine never changes and the model does; "
 "it cannot show it. The difference between the two methods is a shape, and"
@@ -34,26 +34,26 @@ msgid ""
 " ``evaluate()`` is a pure function of its input — it is re-asked every "
 "round and returns the same value every time (``dishwasher.hpp:101``, "
 "``dryer.hpp:106``). The Bayesian lane climbs because each round adds one "
-"count to the cell the observation locates (``update.hpp:216``), and the "
+"count to the cell the observation locates (``update.hpp:234``), and the "
 "mass on the value the human keeps asking for rises with it. One lane is "
 "flat for a different reason, and it is the most important line on the "
 "first figure: where the model declares ``m0_frozen`` and the observation "
-"is missing, the answer cannot move (``update.hpp:167``), however many "
+"is missing, the answer cannot move (``update.hpp:185``), however many "
 "corrections arrive."
 msgstr ""
 " "
-"一张表可以陈述规则引擎从不改变而模型会改变；它无法把这一点展示出来。两种方法的差别是一种形状，本页把它画出来：在三个域里，对同一个固定输入施加八轮相同的纠正。规则那条曲线是一条水平线，因为"
-" ``evaluate()`` "
-"是它输入的一个纯函数——每一轮都被重新询问，每次都返回同一个值（``dishwasher.hpp:101``、``dryer.hpp:106``）。贝叶斯那条曲线攀升，因为每一轮都给观测所定位的条件格加一个计数（``update.hpp:216``），而人反复索要的那个值上的质量随之上升。还有一条曲线出于不同的原因保持水平，而它是第一幅图上最重要的一条线：当模型声明了"
-" ``m0_frozen`` 且观测缺失时，答案无法移动（``update.hpp:167``），无论到来多少纠正。"
+"一张表可以陈述规则引擎从不改变而模型会改变；它无法把这一点展示出来。两种方法的差别是一种形状，本页把它画出来：在三个域里，对同一个固定输入施加八轮相同的纠正。规则那条曲线是一条水平线，因为 "
+"``evaluate()`` "
+"是它输入的一个纯函数——每一轮都被重新询问，每次都返回同一个值（``dishwasher.hpp:101``、``dryer.hpp:106``）。贝叶斯那条曲线攀升，因为每一轮都给观测所定位的条件格加一个计数（``update.hpp:234``），而人反复索要的那个值上的质量随之上升。还有一条曲线出于不同的原因保持水平，而它是第一幅图上最重要的一条线：当模型声明了 "
+"``m0_frozen`` 且观测缺失时，答案无法移动（``update.hpp:185``），无论到来多少纠正。"
 
 #: ../../source/bayesian/adaptation-curves.rst:16
-#: 35550b1ba00144848298eef989f47196
+#: e28877b2f3a94e44b675fa5e435c8cc0
 msgid "Three lanes in one domain"
 msgstr "一个域里的三条曲线"
 
 #: ../../source/bayesian/adaptation-curves.rst:18
-#: 7d94b436213e483f8f4cc45ea6a89117
+#: 7cb204e9f14a4d5199ffd4c505ebaca8
 msgid ""
 "The first panel uses one cell of the dishwasher pack — ceramic ware, "
 "medium soil — and one question: the human wants ``normal65`` every round."
@@ -61,14 +61,14 @@ msgid ""
 msgstr "第一个面板使用洗碗机域包里的一个条件格——陶瓷餐具、中等污渍——以及一个问题：人每一轮都想要 ``normal65``。三条序列共享这个输入。"
 
 #: ../../source/bayesian/adaptation-curves.rst:26
-#: 5f2cf41e509d4249bc635fed2a44173b
+#: 0a8251180f374eea9f732b02d20f5485
 msgid ""
 "three curves over eight feedback rounds — a rule that never moves, a "
 "posterior that climbs, and a frozen fallback that cannot move"
 msgstr "八轮反馈上的三条曲线——一条从不移动的规则、一个攀升的后验，以及一个无法移动的冻结回退"
 
 #: ../../source/bayesian/adaptation-curves.rst:26
-#: 4ba69475a60a46b49a8dc3958c4a7203
+#: 864ada60989941dfb76d934008be0b61
 msgid ""
 "The dashed line is the rule engine: it answers ``normal65`` at all nine "
 "points because the input does not change and nothing in the call path can"
@@ -86,12 +86,12 @@ msgstr ""
 "虚线是规则引擎：它在全部九个点上都回答 ``normal65``，因为输入没有变化，而调用路径里没有任何东西能记住任何事。实线是 "
 "``normal65`` 上的贝叶斯后验：它从 ``0.2500`` "
 "开始——均匀先验下四个取值之一（``uniform_model.hpp:182``）——经过八次纠正后到达 "
-"``0.7500``。点线是同一个引擎在没有观测时的样子，它停在 ``0.2500``，而纠正就在它身后堆积。竖直点线标出第 1 "
-"轮，argmax "
+"``0.7500``。点线是同一个引擎在没有观测时的样子，它停在 ``0.2500``，而纠正就在它身后堆积。竖直点线标出第 1 轮，argmax"
+" "
 "第一次等于所索要的值。**这张图证明的是形状，不是高度**：没有记忆的方法画出一条水平线，带计数后验的方法画出一条上升的线，而冻结回退画出一条水平线，即使它的表正在旁边被写入。"
 
 #: ../../source/bayesian/adaptation-curves.rst:37
-#: 93be50decf03491da67217fabea9c00f
+#: 3684d56545bd4c0cb88191e60790e0ce
 msgid ""
 "The middle curve is the posterior mass, read from ``infer``'s ``dists`` "
 "before that round's feedback is applied, not from the answer the engine "
@@ -105,12 +105,12 @@ msgstr ""
 " ``1.0000``，否则是 ``0.0000``。"
 
 #: ../../source/bayesian/adaptation-curves.rst:43
-#: 071b415ea1bb4282ad8cb4540b2a3b8c
+#: 2a08864034094a46bc26acdf372f9b72
 msgid "Three domains in one panel"
 msgstr "一个面板里的三个域"
 
 #: ../../source/bayesian/adaptation-curves.rst:45
-#: 9266192b57994993b00a775d223b57ec
+#: b7aa3fa0584244f0b6f99946feb573ea
 msgid ""
 "The second panel repeats the comparison across the three packs at once, "
 "so the curves do not all start at the same height. Each pack declares a "
@@ -123,14 +123,14 @@ msgstr ""
 " 0 轮把 ``1/4``、``1/3`` 和 ``1/4`` 放在所索要的值上。"
 
 #: ../../source/bayesian/adaptation-curves.rst:55
-#: 45dc673e435449eca572b3dd6c85aa3e
+#: 3e26935a65fb4e6287becc618d03ed72
 msgid ""
 "six curves over eight feedback rounds, three rule lanes at one and three "
 "posteriors climbing from different starting heights"
 msgstr "八轮反馈上的六条曲线，三条规则曲线停在 1，三个后验从不同起始高度攀升"
 
 #: ../../source/bayesian/adaptation-curves.rst:55
-#: 6ead9ea1fbd04245891f3d1d37407bda
+#: 911d2de339cb4812a21cd6454b64101b
 msgid ""
 "Three dashed rule lanes, all at ``1.0000``: each domain's rules already "
 "answer what the human asks, so their point mass is one and their line "
@@ -146,92 +146,92 @@ msgstr ""
 "留在所索要的值上，三个取值时留下的是 ``9/11``。这个差别是算术，不是域的性质——它是计数除以计数加先验权重，没有别的。"
 
 #: ../../source/bayesian/adaptation-curves.rst:63
-#: 3b121689a70e410bb2f0f8ba46c65be1
+#: a48623dbf6854ebb814be467ba26eba0
 msgid "Which three domains, and why these inputs"
 msgstr "哪三个域，以及为什么是这些输入"
 
 #: ../../source/bayesian/adaptation-curves.rst:66
-#: f62bb177cb2e460c9d06dec19b12ce64
+#: 8018bd1f80f44625b99ee9eb50070311
 msgid "Domain"
 msgstr "域"
 
 #: ../../source/bayesian/adaptation-curves.rst:66
-#: 18e26bc24be24d69982425fe9b4997bd
+#: 447dec22eab54d669bb1d6388be2327b
 msgid "Input"
 msgstr "输入"
 
 #: ../../source/bayesian/adaptation-curves.rst:66
-#: 08e77725512e4c7d8b91ee5e3bb19539
+#: 9500002fe0dc4205ac44235a3a071b25
 msgid "Rule engine, round 0"
 msgstr "规则引擎，第 0 轮"
 
 #: ../../source/bayesian/adaptation-curves.rst:66
-#: 5dba2527ded3408e800fd4d2db8bcc2d
+#: 196ffc63b73e4038bc41f360fcfc149d
 msgid "Bayesian engine, round 0"
 msgstr "贝叶斯引擎，第 0 轮"
 
 #: ../../source/bayesian/adaptation-curves.rst:68
-#: d5990e8a335642e08451c9d7966380cb
+#: 25bbc24fda8247e3b33ba7b8a2b9a31c
 msgid "Dishwasher"
 msgstr "洗碗机"
 
 #: ../../source/bayesian/adaptation-curves.rst:68
-#: 37b94482d87e43d79db49531adb9a08e
+#: c69d934d908c422e845592c5e05e8d7e
 msgid "ceramic, medium"
 msgstr "陶瓷，中等"
 
 #: ../../source/bayesian/adaptation-curves.rst:68
-#: 110337b4512a4ad3918d04efc336b5c2
+#: 7bce1d46c58e40c9a91bbc422e24960c
 msgid "``normal65``"
 msgstr ""
 
 #: ../../source/bayesian/adaptation-curves.rst:68
-#: 5d053745edf94a049b566f661e014969
+#: c0ac95eba4b1484682052f70295641d8
 msgid "``glass40``"
 msgstr ""
 
 #: ../../source/bayesian/adaptation-curves.rst:70
-#: 2a66a85f164145f49d51ed0a2ebce28c
+#: a12ca30ea49c464d88488c18cb683ea6
 msgid "Dryer"
 msgstr "烘干机"
 
 #: ../../source/bayesian/adaptation-curves.rst:70
-#: 917953aa4d3f4466a8e17b15c9dbc01a
+#: f51c1bdecdca4affb426d46ef95399ac
 msgid "cotton, small load"
 msgstr "棉织物，小负载"
 
 #: ../../source/bayesian/adaptation-curves.rst:70
-#: 2ae04d37841c4603b6f8713fcf0aae80
+#: 440c5a65cbae40d6bbe26611ac1d6459
 msgid "``high``"
 msgstr ""
 
 #: ../../source/bayesian/adaptation-curves.rst:70
-#: 3d9c5bb62e44482b806fc1f30b18d4ca
+#: beecf94ab60542699babda3aba37ab3b
 msgid "``low``"
 msgstr ""
 
 #: ../../source/bayesian/adaptation-curves.rst:72
-#: f5e162633cc943299592d91ca541565e
+#: b1a48f1d9afc402197db35780b44d049
 msgid "EV charging"
 msgstr "电动车充电"
 
 #: ../../source/bayesian/adaptation-curves.rst:72
-#: afe72ff05f624131baf0e2b206652ae7
+#: 108c7c20df6e4ff0b56e72c0317d58eb
 msgid "low charge, short"
 msgstr "低电量，短时"
 
 #: ../../source/bayesian/adaptation-curves.rst:72
-#: 36ef1045c38142c2838d2a32ad0ce5ba
+#: f8c121a048ef4ea4a8b074a2dd69e2eb
 msgid "``fast``"
 msgstr ""
 
 #: ../../source/bayesian/adaptation-curves.rst:72
-#: e253e6c20f2e4e39999e0e1787ca517c
+#: 78a1720aa0be4862b1478265d0dfda58
 msgid "``trickle``"
 msgstr ""
 
 #: ../../source/bayesian/adaptation-curves.rst:75
-#: 639b7890ed45457ea46bf9b04c34de4b
+#: cf0da555336745f1abdb4b5e2d2d7e80
 msgid ""
 "The three were chosen because their output vocabularies differ in length "
 "and because each pair genuinely disagrees at round 0. A uniform prior's "
@@ -246,12 +246,12 @@ msgstr ""
 "比较，所以平局保留较小下标）——而这里没有任何规则对这个输入返回那个值。这在这两种方法里都不是缺陷：规则是由了解这个域的人写的，而模型还什么都没计数。"
 
 #: ../../source/bayesian/adaptation-curves.rst:82
-#: 7a6702376f8e41308e6bb58c26a370ed
+#: cf7e46dae07442e49cb85984dfb4e03b
 msgid "The measurement itself"
 msgstr "测量本身"
 
 #: ../../source/bayesian/adaptation-curves.rst:84
-#: 14784e328ff04bfd9b7253820b0978a0
+#: 0ea48e624f7e4cb28e189349495a341e
 msgid ""
 "The program is a page-sized version of the loop every domain page "
 "describes. It builds each model with the pack's own "
@@ -265,12 +265,12 @@ msgstr ""
 " ``evaluate()``，并在轮次之间用同一个观测和同一个选择调用 ``apply_feedback``。"
 
 #: ../../source/bayesian/adaptation-curves.rst:89
-#: fff084390e614014aad08e0c6dcf23bb
+#: 62e2a31747384dc69b512f02285cee24
 msgid "examples/adaptation.cxx — eight rounds, three domains, one frozen lane"
 msgstr "examples/adaptation.cxx —— 八轮、三个域、一条冻结曲线"
 
 #: ../../source/bayesian/adaptation-curves.rst:97
-#: a1edb776464b41d6a970edc17397b0c6
+#: edd5b4355bfb44dca2b3ab1b2af35e74
 msgid ""
 "The loop is the whole measurement, and it is deliberately dull: read the "
 "distribution, record the point, correct the model. Nothing caches the "
@@ -283,22 +283,22 @@ msgstr ""
 " ``.expected`` 文件就是这个循环的转录，而 ``.csv`` 是同一批数字，形状正是图所依据的形状。"
 
 #: ../../source/bayesian/adaptation-curves.rst:103
-#: a34736e34647419aac74fbb4c9285ba9
+#: 075b588f867949d4a385c71316978791
 msgid "examples/adaptation.expected — the transcript, one row per round per lane"
 msgstr "examples/adaptation.expected —— 转录，每条曲线每轮一行"
 
 #: ../../source/bayesian/adaptation-curves.rst:107
-#: b40d6a4609cc43d6a2a910ee004b1353
+#: ff44b906576845b6b1421cd719628705
 msgid "examples/adaptation.csv — the rows behind both figures"
 msgstr "examples/adaptation.csv —— 两幅图背后的那些行"
 
 #: ../../source/bayesian/adaptation-curves.rst:112
-#: 5fb5235a5c064cc59814ed0953797675
+#: 56bbce0131944facb54a0153e428287c
 msgid "The safety case: where adaptation is not allowed"
 msgstr "安全情形：不允许适应的地方"
 
 #: ../../source/bayesian/adaptation-curves.rst:114
-#: 87e638ea19cb425486633836f1a70bc4
+#: a13bd615b48b4aa3b564da71de516b88
 msgid ""
 "The third lane of the first panel sends no observation at all and asks "
 "for ``intensive70`` eight times. The answer never becomes "
@@ -309,14 +309,14 @@ msgstr ""
 "``glass40``，质量停在 ``0.2500``。"
 
 #: ../../source/bayesian/adaptation-curves.rst:118
-#: ce667a01164b438299beb2d53dca1cbf
+#: 5f0fa436a66b49dc9a38865e2e46b9f9
 msgid ""
 "The mechanism is one branch. ``apply_feedback`` increments the fallback "
 "row ``m0_alpha`` only when the attribute does not declare ``m0_frozen`` "
-"(``update.hpp:167``), and the uniform builder sets that flag on every "
+"(``update.hpp:185``), and the uniform builder sets that flag on every "
 "attribute it emits (``uniform_model.hpp:195``). With no observation the "
 "cell cannot be located, so the located-cell increment is skipped too "
-"(``update.hpp:188``). Both writes are therefore suppressed, the stored "
+"(``update.hpp:206``). Both writes are therefore suppressed, the stored "
 "distribution is untouched, and ``infer`` returns the same value it "
 "returned before the first correction. The freeze is not an accident of "
 "this program: it is the design that keeps \"unknown input → safest "
@@ -325,12 +325,12 @@ msgid ""
 "load it cannot classify\" holds."
 msgstr ""
 "机制只有一个分支。``apply_feedback`` 只在属性没有声明 ``m0_frozen`` 时才给回退行 ``m0_alpha`` "
-"加一（``update.hpp:167``），而均匀构建器给它产出的每个属性都设置这个标志（``uniform_model.hpp:195``）。没有观测时条件格无法定位，所以定位条件格的那次增量也被跳过（``update.hpp:188``）。两次写入因此都被抑制，存储的分布未被触碰，``infer`` "
+"加一（``update.hpp:185``），而均匀构建器给它产出的每个属性都设置这个标志（``uniform_model.hpp:195``）。没有观测时条件格无法定位，所以定位条件格的那次增量也被跳过（``update.hpp:206``）。两次写入因此都被抑制，存储的分布未被触碰，``infer`` "
 "返回它在第一次纠正之前返回的那个值。冻结不是这个程序的意外：它是让“未知输入 → "
 "最安全输出”在学习之后仍然成立的设计，也是“一台已经学会这户人家偏好的机器，对一个它无法归类的负载仍然回答最安全的值”这条规则成立的原因。"
 
 #: ../../source/bayesian/adaptation-curves.rst:128
-#: 785264a36a4e49aeb949f68eae463c24
+#: 1024b719a65745e8a5a41039e71db4a0
 msgid ""
 "**A flat line here is the feature, not a failure.** It says the feedback "
 "channel cannot reach that row. If this lane climbed, the model would be "
@@ -338,12 +338,12 @@ msgid ""
 msgstr "**这里的水平线是特性，不是失败**——它说的是反馈通道到不了那一行。如果这条曲线攀升，模型就会在学着为一个它看不见的输入回答不安全的值。"
 
 #: ../../source/bayesian/adaptation-curves.rst:133
-#: 6e80412867d542578bf5d8a359e23ebf
+#: 5f8c8557b92d4f9286782ddd4e30141f
 msgid "What the figures do not show"
 msgstr "这些图不显示什么"
 
 #: ../../source/bayesian/adaptation-curves.rst:135
-#: 78fe69184dda434093d2ca837466054a
+#: f55d41a5c25f48a0887b5ed3f9ac2144
 msgid ""
 "These are uncalibrated packs. The prior is uniform because no data was "
 "used: every cell starts at the same count (``uniform_model.hpp:182``), so"
@@ -355,12 +355,13 @@ msgid ""
 " not because a rule is correct: another input would put them at zero."
 msgstr ""
 " "
-"这些是未标定的域包。先验是均匀的，因为没有用到任何数据：每个条件格都从同一个计数开始（``uniform_model.hpp:182``），所以起始高度是 "
-"``1/k``，而不是从任何东西测出来的频率。一条上升的曲线是在那个先验下的后验质量，不是准确性的证据——它说的是模型被告知同一个答案的次数更多了，而不是那个答案对不对。三条“规则引擎”曲线在 "
-"``1.0000``，是因为它们与所索要的一致，不是因为某条规则正确：换一个输入就会把它们放到零。"
+"这些是未标定的域包。先验是均匀的，因为没有用到任何数据：每个条件格都从同一个计数开始（``uniform_model.hpp:182``），所以起始高度是"
+" "
+"``1/k``，而不是从任何东西测出来的频率。一条上升的曲线是在那个先验下的后验质量，不是准确性的证据——它说的是模型被告知同一个答案的次数更多了，而不是那个答案对不对。三条“规则引擎”曲线在"
+" ``1.0000``，是因为它们与所索要的一致，不是因为某条规则正确：换一个输入就会把它们放到零。"
 
 #: ../../source/bayesian/adaptation-curves.rst:142
-#: e34951dd59644fc6b479583fc16a05f4
+#: b59d79bd37d1471bb0d2066c5a57147f
 msgid ""
 "Nor does a curve say when the answer became *good*. The argmax flip is "
 "arithmetic: with four values at ``1.0`` each, one correction makes the "
@@ -374,7 +375,7 @@ msgstr ""
 "立刻移动；而在一个对手上带有权重四的专家先验时（``prior.hpp:26``），那个对手会一直保持到第五次纠正。那条竖线标出的是这一轮，而不是某个理解的时刻。"
 
 #: ../../source/bayesian/adaptation-curves.rst:147
-#: 2ed414a1e7584e69a11fdbb272e36cda
+#: 1ac169f519694f10aa37de6a8f50ea9a
 msgid ""
 "Finally, the flat rule lane is a property of a pure function and nothing "
 "more. ``evaluate()`` reads its ``Input`` and returns a value "

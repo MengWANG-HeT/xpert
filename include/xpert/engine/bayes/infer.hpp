@@ -302,7 +302,7 @@ inline int locate_observed_dim(const Model& model, const Json& obs, const Json& 
     const Json& obj = obs.at(field);
 
     if (dim.contains("binarize_members")) {
-        // absorbent：garment_type ∈ members → 1，否则 0
+        // absorbent: 1 when garment_type is one of the members, 0 otherwise
         if (!obj.is_object() || obj.at("available").get_int() != 1) {
             return -1;
         }
@@ -319,7 +319,7 @@ inline int locate_observed_dim(const Model& model, const Json& obs, const Json& 
     const std::string domain = dim.contains("domain") ? dim.at("domain").get_string() : std::string{};
 
     if (value_type == "binned") {
-        // weight_kg 裸数值
+        // weight_kg as a bare number
         if (obj.is_null() || obj.is_bool() || !obj.is_number()) {
             return -1;
         }
@@ -332,7 +332,7 @@ inline int locate_observed_dim(const Model& model, const Json& obs, const Json& 
         return bin_index(static_cast<float>(obj.get_float()), edges);
     }
 
-    // categorical 包装对象
+    // a wrapped categorical object
     if (!obj.is_object() || obj.at("available").get_int() != 1) {
         return -1;
     }
@@ -371,9 +371,9 @@ inline std::vector<float> conservative_mask(const Model& model, const Attribute&
         sizes.push_back(dim_size(model, d));
     }
 
-    // 沿每个缺失维度枚举其所有取值，取 mask 逐元素 min
+    // For every missing dimension, walk all of its values and take the element-wise min of the mask
     std::vector<std::int64_t> idxs(dims.size(), 0);
-    // 迭代实现（缺失维度全组合）
+    // Iterative, over the full product of the missing dimensions
     std::vector<const Json*> miss;
     for (const auto& d : dims) {
         const std::string name = d.contains("name") ? d.at("name").get_string() : std::string{};
@@ -389,7 +389,7 @@ inline std::vector<float> conservative_mask(const Model& model, const Attribute&
         }
     }
 
-    // 组合遍历：对每个缺失维度取 [0, size)，其余维度固定 obs_idx
+    // Walk the product: each missing dimension takes [0, size) while the others stay at obs_idx
     std::vector<std::int64_t> combo(miss.size(), 0);
     while (true) {
         std::vector<std::int64_t> full(dims.size(), 0);
@@ -418,7 +418,7 @@ inline std::vector<float> conservative_mask(const Model& model, const Attribute&
                 result[static_cast<std::size_t>(i)] = m;
             }
         }
-        // 递增组合
+        // Step the combination
         std::size_t p = combo.size();
         while (p > 0) {
             --p;
@@ -503,7 +503,7 @@ upstream_dim_distribution(const Model& model, const Json& dim, const std::map<st
     const std::string target = dim.contains("domain") ? dim.at("domain").get_string() : std::string{};
     const auto it = dists.find(target);
     if (it == dists.end() || !it->second.valid) {
-        return fail(XPERT_ERR_FEEDBACK_RANGE); // 上游弃权
+        return fail(XPERT_ERR_FEEDBACK_RANGE); // the upstream dimension abstained
     }
     const AttrDist& up = it->second;
     const auto up_attr_it = model.attributes.find(target);
@@ -517,7 +517,7 @@ upstream_dim_distribution(const Model& model, const Json& dim, const std::map<st
     const std::string value_type = dim.contains("value_type") ? dim.at("value_type").get_string() : "categorical";
 
     if (value_type == "categorical") {
-        // 上游离散：完整域 = categories（+ 具体值哨兵）
+        // A discrete upstream: the full domain is the categories, plus the concrete-value sentinel
         std::vector<Json> cats;
         if (up_attr.support.contains("categories")) {
             for (const auto& c : up_attr.support.at("categories").arr) {
@@ -528,9 +528,9 @@ upstream_dim_distribution(const Model& model, const Json& dim, const std::map<st
         if (!up_attr.gate.is_null() && up_attr.gate.contains("else_value")) {
             const Json& ev = up_attr.gate.at("else_value");
             if (!ev.is_null() && ev.get_string() == "not_applicable") {
-                offset = 1; // 哨兵不进 cell
+                offset = 1; // the sentinel is not part of a cell
             } else if (!ev.is_null()) {
-                cats.insert(cats.begin(), ev); // 具体值哨兵进 cell 首位
+                cats.insert(cats.begin(), ev); // the concrete-value sentinel takes the first place in a cell
             }
         }
         for (std::size_t i = offset; i < up.values.size(); ++i) {
@@ -538,7 +538,7 @@ upstream_dim_distribution(const Model& model, const Json& dim, const std::map<st
             probs.push_back(up.probs[i]);
         }
     } else {
-        // binned：箱概率 = up_probs（去 not_applicable 哨兵）
+        // Binned: the bin probabilities are up_probs, with the not_applicable sentinel dropped
         std::size_t offset = 0;
         if (!up_attr.gate.is_null() && up_attr.gate.contains("else_value")) {
             const Json& ev = up_attr.gate.at("else_value");
@@ -580,7 +580,7 @@ inline Expected<std::vector<float>> marginalize(const Model& model, const Attrib
     }
     const std::int64_t k = dist_size(attr.arrays.at("alpha"));
 
-    // 上游维度数据
+    // The upstream dimension data
     struct UpDim {
         const Json* dim;
         std::vector<std::int64_t> idxs;
@@ -603,7 +603,7 @@ inline Expected<std::vector<float>> marginalize(const Model& model, const Attrib
     }
 
     std::vector<float> result(static_cast<std::size_t>(k), 0.0f);
-    // 组合遍历上游维度取值
+    // Walk the product of the upstream dimensions
     std::vector<std::size_t> combo(up_dims.size(), 0);
     while (true) {
         std::vector<std::int64_t> full(dims.size(), 0);
@@ -629,7 +629,7 @@ inline Expected<std::vector<float>> marginalize(const Model& model, const Attrib
         for (std::int64_t i = 0; i < k; ++i) {
             result[static_cast<std::size_t>(i)] += prob * cd.value()[static_cast<std::size_t>(i)];
         }
-        // 递增组合
+        // Step the combination
         std::size_t p = up_dims.size();
         while (p > 0) {
             --p;
@@ -684,7 +684,7 @@ inline Expected<std::vector<float>> conditional_dist(const Model& model, const J
 
     if (!missing.empty()) {
         for (const auto& m : missing) {
-            // 找该维度的 missing_rule
+            // Find this dimension's missing_rule
             const Json* dim = nullptr;
             for (const auto& d : dims) {
                 const std::string name = d.contains("name") ? d.at("name").get_string() : std::string{};
@@ -699,17 +699,17 @@ inline Expected<std::vector<float>> conditional_dist(const Model& model, const J
             const std::string rule =
                 dim->contains("missing_rule") ? dim->at("missing_rule").get_string() : std::string{};
             if (rule == "safe_abstain") {
-                return fail(XPERT_ERR_FEEDBACK_RANGE); // safe_abstain → 弃权
+                return fail(XPERT_ERR_FEEDBACK_RANGE); // safe_abstain, so abstain
             }
             if (rule.empty()) {
-                return fail(XPERT_ERR_FEEDBACK_RANGE); // weight_missing → 弃权
+                return fail(XPERT_ERR_FEEDBACK_RANGE); // weight_missing, so abstain
             }
-            // m0_fallback → 继续
+            // m0_fallback, so carry on
         }
         return m0_fallback(model, attr, obs_idx, missing);
     }
 
-    // 无缺失：有上游维则边缘化，否则单 cell
+    // Nothing missing: marginalise over the upstream dimensions, or use the single cell when there are none
     bool has_upstream = false;
     for (const auto& d : dims) {
         const std::string kind = d.contains("kind") ? d.at("kind").get_string() : "observed";
@@ -808,7 +808,7 @@ inline Expected<AttrDist> infer_attribute(const Model& model, const Json& obs, c
         auto p = conditional_dist(model, obs, attr, dists);
         if (!p.has_value()) {
             out.valid = false;
-            return out; // 弃权
+            return out; // abstain
         }
         out.values = support_values(attr);
         out.probs = p.value();
@@ -824,7 +824,7 @@ inline Expected<AttrDist> infer_attribute(const Model& model, const Json& obs, c
         const auto up_it = dists.find(upstream);
         if (up_it == dists.end() || !up_it->second.valid) {
             out.valid = false;
-            return out; // 上游弃权
+            return out; // the upstream dimension abstained
         }
         const AttrDist& up = up_it->second;
         const Json& rhs = attr.gate.at("positive_when").at(2);
@@ -837,7 +837,7 @@ inline Expected<AttrDist> infer_attribute(const Model& model, const Json& obs, c
         }
         const float p_neg = 1.0f - p_pos;
         if (p_pos <= 0.0f) {
-            // 门完全关闭 → 直接哨兵
+            // The gate is fully closed, so the sentinel is the answer
             out.values = {attr.gate.at("else_value")};
             out.probs = {1.0f};
             out.valid = true;
@@ -865,7 +865,7 @@ inline Expected<AttrDist> infer_attribute(const Model& model, const Json& obs, c
     auto gate_open = eval_deterministic_gate(obs, attr.gate);
     if (!gate_open.has_value()) {
         out.valid = false;
-        return out; // 门观测缺失 → 弃权
+        return out; // the gate observation is missing, so abstain
     }
     if (!gate_open.value()) {
         out.values = {attr.gate.at("else_value")};
@@ -911,7 +911,7 @@ inline std::vector<Json> build_options(const Model& model, const Json& obs, cons
     }
     const Array& mask = attr.arrays.at("mask");
 
-    // 单 cell 掩码（观测维全部定位时）；有缺失 → 保守掩码
+    // The single-cell mask when every observed dimension was located; anything missing gets the conservative mask
     const auto& dims = attr.condition_schema.arr;
     std::map<std::string, std::int64_t> obs_idx;
     std::vector<std::string> missing;
@@ -931,7 +931,7 @@ inline std::vector<Json> build_options(const Model& model, const Json& obs, cons
         }
     }
     if (has_upstream) {
-        return base; // 上游维的 mask 过滤由训练物化保证，简化：返回 base
+        return base; // the training materialisation already filtered the upstream mask, so base is enough
     }
 
     std::vector<float> cmask;
@@ -992,7 +992,7 @@ inline bool unwrap_observed(const Json& obj, bool binarize, Json& value) {
         return !value.is_null();
     }
     if (binarize) {
-        return false; // 二值化维只接受包装对象
+        return false; // a binarised dimension accepts only a wrapped object
     }
     value = obj;
     return value.is_number();
@@ -1037,12 +1037,12 @@ inline xpert_err_t validate_request(const Model& model, const Json& obs) {
             }
             if (!present) {
                 if (soft) {
-                    continue; // 软维缺失 → m0 回退
+                    continue; // a soft dimension that is missing falls back to m0
                 }
-                return XPERT_ERR_FEEDBACK_RANGE; // 弃权 / 物理必需
+                return XPERT_ERR_FEEDBACK_RANGE; // abstain, because it is physically required
             }
             if (soft || binarize) {
-                continue; // 软维取值域外由定位逻辑回退；二值化维任意值都能落到 0/1
+                continue; // out of domain is the locating logic's fallback; a binarised dimension lands on 0 or 1 either way
             }
 
             const std::string value_type = dim.at("value_type").get_string();
@@ -1061,7 +1061,7 @@ inline xpert_err_t validate_request(const Model& model, const Json& obs) {
                 const float v = static_cast<float>(value.get_float());
                 const float lo = static_cast<float>(edges.arr.front().get_float());
                 const float hi = static_cast<float>(edges.arr.back().get_float());
-                if (!(v > lo) || v != v || v > hi) { // 下界不可用 / NaN / 超上限
+                if (!(v > lo) || v != v || v > hi) { // the lower edge is unusable, or NaN, or past the top
                     return XPERT_ERR_FEEDBACK_RANGE;
                 }
                 continue;
@@ -1126,7 +1126,7 @@ inline Expected<Recommendation> infer(const Model& model, const InferenceRequest
             }
         }
 
-        // 完整输出域分布：values（全取值域，含门控哨兵）+ 对齐的 probs。
+        // The distribution over the whole output domain: values (the full range, gate sentinel included) with probs aligned to them.
         Json dist;
         dist.kind = Json::Kind::Object;
         Json dv;

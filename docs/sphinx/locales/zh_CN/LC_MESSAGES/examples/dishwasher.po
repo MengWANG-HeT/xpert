@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 18:48+0800\n"
+"POT-Creation-Date: 2026-12-11 09:35+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -18,15 +18,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/examples/dishwasher.rst:2 c84edc84c8724809ae0879e15203eb94
+#: ../../source/examples/dishwasher.rst:2 d168897210e74fc68ae641a31a204511
 msgid "Dishwasher"
 msgstr "洗碗机"
 
-#: ../../source/examples/dishwasher.rst:-1 c6cf5b08a18d48efab7505b6ff4e4e43
+#: ../../source/examples/dishwasher.rst:-1 6df64e0a3ab24d49a277721e6400d1f8
 msgid "Status of this example"
 msgstr "这个示例的状态"
 
-#: ../../source/examples/dishwasher.rst:7 6e481478a6cf432c90f7ee54eff3e95e
+#: ../../source/examples/dishwasher.rst:7 2c48b8fff15a44139469eb6b21ff726f
 msgid ""
 "Glass and thin plastic deform at a water temperature a ceramic plate "
 "shrugs off, while the detergent still needs heat to work. A dishwasher's "
@@ -34,7 +34,7 @@ msgid ""
 "once."
 msgstr "玻璃与薄塑料在陶瓷盘毫不在意的水温下就会变形，而洗涤剂又需要温度才起效。于是洗碗机唯一真正的变量——温度——被同时标上了两个价码。"
 
-#: ../../source/examples/dishwasher.rst:11 aceca395db13433a97d86c29b370e77a
+#: ../../source/examples/dishwasher.rst:11 770eccccce03405ea909f54674b39686
 msgid ""
 "A reader brings two facts the machine cannot measure for itself: what the"
 " load is made of and how soiled it is. The decision is one programme, and"
@@ -43,7 +43,7 @@ msgid ""
 " of taste."
 msgstr "读者带来两件机器自己量不出来的事实：这一炉是什么材质、有多脏。决策只有一个程序，而程序同时决定了温度与是否启用热烘干。两项输入都不是偏好，所以猜错不是口味问题。"
 
-#: ../../source/examples/dishwasher.rst:16 6ad7f7d543044e1d8fbe1e9987f2f777
+#: ../../source/examples/dishwasher.rst:16 c2f0d1cd329b419d95e58e83182ccc14
 msgid ""
 "This page is the washing-machine loop with a different vocabulary and a "
 "different conservative answer: where the washing machine falls back to "
@@ -51,64 +51,64 @@ msgid ""
 "the one programme that exists to protect what is being washed."
 msgstr "本页就是洗衣机那条闭环，换了一套词表，也换了一个保守答案：洗衣机回退到仍算得上一次洗涤的最温和循环，而本域回退到唯一为保护被洗物而存在的程序。"
 
-#: ../../source/examples/dishwasher.rst:22 9cc8a1ef6cee41809b8909824bf91bd3
+#: ../../source/examples/dishwasher.rst:22 70e08167346e4e048d9880b5f4195b95
 msgid "Dual-engine coexistence"
 msgstr "双引擎并存"
 
-#: ../../source/examples/dishwasher.rst:26 a778f93cec034ce4be327c5ca2c6954d
+#: ../../source/examples/dishwasher.rst:26 e2a2be388a8b467ca5ae6e08e061c673
 msgid ""
 "This example is **uncalibrated**. It shows how a dishwasher domain is "
 "wired into both engines; it does not establish cleaning performance or "
 "compliance with any standard."
 msgstr "本示例属于 :strong:`未标定` 结构。它只演示洗碗机域如何接入两个引擎，不构成对洗净性能或符合任何标准的结论。"
 
-#: ../../source/examples/dishwasher.rst:31 33ffcefb3e654279934a357b7cbe5198
+#: ../../source/examples/dishwasher.rst:31 76bd9f91a2c74999ae140c7c2d2f230d
 msgid "Input vocabulary"
 msgstr "输入词表"
 
-#: ../../source/examples/dishwasher.rst:37 192aa1a5c9634462872aca89b413197f
+#: ../../source/examples/dishwasher.rst:37 ac489ea31aed4ae8a68d9135cb526827
 msgid "Dimension"
 msgstr "维度"
 
-#: ../../source/examples/dishwasher.rst:38 3ee261f722c4447bab8259778fc14527
+#: ../../source/examples/dishwasher.rst:38 a3185ff6cd594a0fb8bf9724689cc32a
 msgid "Values"
 msgstr "取值"
 
-#: ../../source/examples/dishwasher.rst:39 edc79d7b1c654903a0242208e206b4bf
+#: ../../source/examples/dishwasher.rst:39 3fc1f0e743d24ab5a8833d502d65116d
 msgid "Unknown means"
 msgstr "未知的含义"
 
-#: ../../source/examples/dishwasher.rst:40 0f833740d1154f5d822d0df981533485
+#: ../../source/examples/dishwasher.rst:40 ab062502b2fb489ea6da286bd652fbc0
 msgid "Ware"
 msgstr "器皿材质"
 
-#: ../../source/examples/dishwasher.rst:41 feb22144eb6944ee988f39b55818dc2d
+#: ../../source/examples/dishwasher.rst:41 7375b363e362473c9862a84313540634
 msgid "ceramic, glass, plastic, steel"
 msgstr "陶瓷、玻璃、塑料、不锈钢"
 
-#: ../../source/examples/dishwasher.rst:42 3f7d0452a9fd4397a13b3bf2b293e8a3
+#: ../../source/examples/dishwasher.rst:42 debc762b1efa45dea84ee612297afea8
 msgid "the load was not classified"
 msgstr "餐具没有分类"
 
-#: ../../source/examples/dishwasher.rst:43 76b4f29f453341bda753efce0e12c17d
+#: ../../source/examples/dishwasher.rst:43 2ca7de2695bd41bf8f73bcf801d9dfca
 msgid "Soil"
 msgstr "污渍程度"
 
-#: ../../source/examples/dishwasher.rst:44 a03a8baeb9024d4cafc6519c784aea61
+#: ../../source/examples/dishwasher.rst:44 b2a38be0248a4610ace741e76ce0fc55
 msgid "light, medium, heavy"
 msgstr "轻、中、重"
 
-#: ../../source/examples/dishwasher.rst:45 dcab5fe026cc4c20b5720b01675012f5
+#: ../../source/examples/dishwasher.rst:45 8197355eb1374d9b92e9bb292e111610
 msgid "the soil level was not read"
 msgstr "污渍程度没有读取"
 
-#: ../../source/examples/dishwasher.rst:47 f9749fe006f94a72900446e5888e511e
+#: ../../source/examples/dishwasher.rst:47 70d9aa5f5f37448f969f472748edeaf1
 msgid ""
 "The Bayesian pack declares one categorical target, ``program``, over the "
 "four programmes the rule engine can return."
 msgstr "贝叶斯包声明一个分类目标 ``program``，取值域是规则引擎可能返回的四个程序。"
 
-#: ../../source/examples/dishwasher.rst:50 7c0e020f4b4f46df9ae52b97356aaec1
+#: ../../source/examples/dishwasher.rst:50 6c07901aff5c47f59e33750178760ff8
 msgid ""
 "Two dimensions, five ware values by four soil values. The header a reader"
 " would open is ``include/xpert/examples/dishwasher.hpp``, and the "
@@ -120,11 +120,11 @@ msgstr ""
 "``include/xpert/examples/dishwasher.hpp``，下表的 ``Values`` 列逐字取自 ``Ware`` 与"
 " ``Soil`` 的枚举值——同一份列表会变成图的坐标轴刻度，所以这张表是抄录词表，不是概述。"
 
-#: ../../source/examples/dishwasher.rst:57 09fc5c38cfaf45faa4fe2cb60ff5800f
+#: ../../source/examples/dishwasher.rst:57 0c4fabc43cf34514bf17a8375ba17d3d
 msgid "Derived facts and conditions"
 msgstr "派生事实与条件"
 
-#: ../../source/examples/dishwasher.rst:59 c005dfc562174fdbb31826be2608d4f4
+#: ../../source/examples/dishwasher.rst:59 2c9f7b222eee44eca78ad70a40c1eb75
 msgid ""
 "No derived facts: the programme depends only on the two declared "
 "dimensions. The ceramic-versus-plastic distinction is modelled as a value"
@@ -132,11 +132,11 @@ msgid ""
 "combination has a defined answer."
 msgstr "没有派生事实：程序只依赖这两个声明的维度。陶瓷与塑料的区别被建模为 ``Ware`` 的取值，而不是派生命题，因此每个声明的组合都有确定答案。"
 
-#: ../../source/examples/dishwasher.rst:64 6ccd71641e764ac1809a46678fd45171
+#: ../../source/examples/dishwasher.rst:64 2fa61091f49e4d50a833880ee642bed7
 msgid "Decision cascade (rule engine)"
 msgstr "决策级联（规则引擎）"
 
-#: ../../source/examples/dishwasher.rst:66 baec8914573a4c3fad5fc0ffe9217e38
+#: ../../source/examples/dishwasher.rst:66 d48c4ecd82eb4509a171d41eb71bf378
 msgid ""
 "Five ware values by four soil values is 20 cases, and the conformance "
 "suite asserts the declared product equals the declared case count. "
@@ -150,7 +150,7 @@ msgstr ""
 "°C，因为让它们变形的是温度。陶瓷与不锈钢按污渍程度上升，最高到强效程序。任一维未知即返回 40 °C "
 "的玻璃程序并关闭热烘干：最低温度、最温和循环。"
 
-#: ../../source/examples/dishwasher.rst:73 31496b40f2f3464f9e50f5f1780ccf91
+#: ../../source/examples/dishwasher.rst:73 2a3628495cef46f5854f00e88381946a
 msgid ""
 "Twenty cases is small enough to print. The program below walks "
 "``input_case()`` from 0 to 19, counts the programmes it gets back and "
@@ -165,17 +165,17 @@ msgstr ""
 "/ 5`` 行——这也是 ``xpert_rule_decide`` 采用的约定，正是 CSV 可以只写 ``d0`` 与 ``d1`` "
 "而不写用例号的原因。"
 
-#: ../../source/examples/dishwasher.rst:81 8bfd69156d9647e9a143c9ba853ac211
+#: ../../source/examples/dishwasher.rst:81 c0ffdeb6c32c4d098aa46ea85191e287
 msgid "examples/dishwasher.cxx — the decision table"
 msgstr "examples/dishwasher.cxx —— 决策表"
 
-#: ../../source/examples/dishwasher.rst:94 512d1f621eef4955a0bc28cd9e87be6b
+#: ../../source/examples/dishwasher.rst:94 aac2e8808b8e4a6eab381971444bdfe3
 msgid ""
 "the twenty dishwasher cases, coloured by the programme the rule engine "
 "returns"
 msgstr "20 个洗碗机用例，按规则引擎返回的程序着色"
 
-#: ../../source/examples/dishwasher.rst:94 fab5be14f30544b58fec2a8ac7de1f68
+#: ../../source/examples/dishwasher.rst:94 ada799f278a8457787e38852038c949d
 msgid ""
 "Every cell is one call to ``evaluate()``; the colours are labels, not a "
 "scale. Twelve of the twenty cases return ``glass40``: the whole "
@@ -189,15 +189,15 @@ msgstr ""
 "``unknown``、整行 "
 "``unknown``，以及玻璃或塑料遇到轻污或中污的那四格。这张图画的是这种偏斜，而不是决策边界。**它不显示置信度、温度或概率：同色的两格是同一条指令，不是同一种确定程度。**"
 
-#: ../../source/examples/dishwasher.rst:102 87fc9a51d31848d29e5cee77a15e3e8c
+#: ../../source/examples/dishwasher.rst:102 e7d0ca253f1244638076d01facc015d2
 msgid "examples/dishwasher.csv — the twenty rows behind the figure"
 msgstr "examples/dishwasher.csv —— 图背后的 20 行"
 
-#: ../../source/examples/dishwasher.rst:107 b83c74fd80a042f580a11ec3ea6d8b94
+#: ../../source/examples/dishwasher.rst:107 f741c87475df416c8f524e587a3b7cbe
 msgid "Inference topology (Bayesian engine)"
 msgstr "推理拓扑（贝叶斯引擎）"
 
-#: ../../source/examples/dishwasher.rst:109 ce30f17bbd824a4981be6aa4f40065f9
+#: ../../source/examples/dishwasher.rst:109 e144ca9365444f61914ac55854ad3ee1
 msgid ""
 "``DishwasherBayesPack`` declares two conditioning dimensions — ware and "
 "soil — and one categorical target, so the model holds twenty cells rather"
@@ -212,11 +212,11 @@ msgstr ""
 "``glass40`` 列在首位，并在同一顺序旁声明 ``support.conservative_index: "
 "0``，于是回退取的是保守值，而不是碰巧先写下的那个值。"
 
-#: ../../source/examples/dishwasher.rst:117 561dcc49579f468e949197fffeb83555
+#: ../../source/examples/dishwasher.rst:117 a9768b406597424180fffd996f4936ea
 msgid "The bars below are that distribution, not an illustration of one:"
 msgstr "下图画的正是这条分布，不是示意："
 
-#: ../../source/examples/dishwasher.rst:121 5a855a06d9ba43099a065309f30e32a8
+#: ../../source/examples/dishwasher.rst:121 7ddee7817aa34511934dde10eb0d91bd
 msgid ""
 "The transcript below is that model in memory: ``make_uniform_model()`` "
 "returns it by value, which is why this page needs no ``/tmp`` blob — a "
@@ -226,15 +226,15 @@ msgstr ""
 "下面这段就是在内存里的那个模型：``make_uniform_model()`` 按值返回它，所以本页不需要任何 ``/tmp`` "
 "二进制块——文件从来不是闭环的一部分，只是旧清单所用的那个加载入口的一部分。"
 
-#: ../../source/examples/dishwasher.rst:125 c42a8ad4d6fc4979a4d73ecef0014ea6
+#: ../../source/examples/dishwasher.rst:125 1eecac43169c4e829fd2596d6a9071ad
 msgid "examples/dishwasher.cxx — the inference loop"
 msgstr "examples/dishwasher.cxx —— 推理闭环"
 
-#: ../../source/examples/dishwasher.rst:134 f35e5bddfb844f4289430ddba0644710
+#: ../../source/examples/dishwasher.rst:134 59e71fcc97184a518003af52c10a7e46
 msgid "Output vocabulary"
 msgstr "输出词表"
 
-#: ../../source/examples/dishwasher.rst:136 160ec8cb912a466cb5e2891b98411285
+#: ../../source/examples/dishwasher.rst:136 673a8b450d6e4c119e685d51f1a9d379
 msgid ""
 "The rule engine returns a programme, its temperature, whether heat drying"
 " is on, and a certainty. The Bayesian engine returns the same target as "
@@ -248,73 +248,73 @@ msgstr ""
 "argmax）、``options`` （还有哪些可选）与 ``dists`` （上面的图所画的完整分布）。不返回逐字段 "
 "``origin``；未知输入由 ``Fallback`` 置信度表达，而图的颜色是标签，不是置信水平。"
 
-#: ../../source/examples/dishwasher.rst:145 bd3d3550037a42b099177930ebb759ee
+#: ../../source/examples/dishwasher.rst:145 2bc927c01d3c484ab5deec0f449a4ed9
 msgid "Thresholds and constraint roles"
 msgstr "阈值与约束角色"
 
-#: ../../source/examples/dishwasher.rst:151 b9e28a31b3c6442da7fe281015cc4d5c
+#: ../../source/examples/dishwasher.rst:151 235ee9ea2c2c42f5bf8e2b81c13b123c
 msgid "Threshold"
 msgstr "阈值"
 
-#: ../../source/examples/dishwasher.rst:152 f723769a70974010a1ecae800d7453ee
+#: ../../source/examples/dishwasher.rst:152 e79c766591924133906a32b47cbb544e
 msgid "Role"
 msgstr "角色"
 
-#: ../../source/examples/dishwasher.rst:153 51d69915c336449592a4d79c1db3f38a
+#: ../../source/examples/dishwasher.rst:153 de1951146c824051ad5faf723ef41850
 msgid "Note"
 msgstr "说明"
 
-#: ../../source/examples/dishwasher.rst:154 99d85aad680c4b46ae8a1d6b8d1c74de
+#: ../../source/examples/dishwasher.rst:154 433ec164bd8d42a0a80d220f79e835b8
 msgid "40 / 50 / 65 / 70 °C"
 msgstr "40 / 50 / 65 / 70 °C"
 
-#: ../../source/examples/dishwasher.rst:155 30c7c58220e3404e863934904d9f77ba
+#: ../../source/examples/dishwasher.rst:155 73049ae8d5ac49419f0b8eeb39eecafd
 msgid "Engineering"
 msgstr "工程"
 
-#: ../../source/examples/dishwasher.rst:156 b4bca524c6ca451198a806d9b51d19d6
+#: ../../source/examples/dishwasher.rst:156 6929db36ef3e48b38115adabc8887137
 msgid "the four programme temperatures taken from the cited programme guides"
 msgstr "四个程序温度，取自所引用的程序说明"
 
-#: ../../source/examples/dishwasher.rst:157 ee1d5e879b884730a6a6fb99ce450307
+#: ../../source/examples/dishwasher.rst:157 f5597d84d07844df8ce782d807ba19e2
 msgid "glass and plastic capped at 50 °C"
 msgstr "玻璃与塑料上限 50 °C"
 
 #: ../../source/examples/dishwasher.rst:158
-#: ../../source/examples/dishwasher.rst:161 b0a60c03b1934275826a46208af86288
-#: c87dd1cd439a4a10aadd55b4b1ab149a
+#: ../../source/examples/dishwasher.rst:161 350985f9af6047a49e0089de7cdc7071
+#: 9f9e6e69d96d485a99831971627624ab
 msgid "Safety"
 msgstr "安全"
 
-#: ../../source/examples/dishwasher.rst:159 2471082b70244d979dd0e42e1b71cafd
+#: ../../source/examples/dishwasher.rst:159 df359745aaaf4dd8bca8745cd7c843e7
 msgid "a material limit, not a preference"
 msgstr "材料限值，不是偏好"
 
-#: ../../source/examples/dishwasher.rst:160 89a8f8837dd94b669b54d867c54cfb49
+#: ../../source/examples/dishwasher.rst:160 1de7246f703641d59e75c2978be76e70
 msgid "heat drying off for the fallback"
 msgstr "回退关闭热烘干"
 
-#: ../../source/examples/dishwasher.rst:162 fcee73b2c7484d1daf394a22ba3742c7
+#: ../../source/examples/dishwasher.rst:162 8704b5b3960c4f4fb04da281abee34c2
 msgid "never learnable: a preference cannot turn it on"
 msgstr "永不学习：偏好无法把它打开"
 
-#: ../../source/examples/dishwasher.rst:165 cf83c47a23d84c79b9af0db311173098
+#: ../../source/examples/dishwasher.rst:165 a95d1a1ebcb64dce87e3d6b0cb4567c8
 msgid "Failure modes"
 msgstr "失效模式"
 
-#: ../../source/examples/dishwasher.rst:171 6611178bb1984385847449fe10077430
+#: ../../source/examples/dishwasher.rst:171 6f871620c1844475a9c8ab402ff727b4
 msgid "Mode"
 msgstr "情形"
 
-#: ../../source/examples/dishwasher.rst:172 1f33ce85dd8c481abf82c2012f65663f
+#: ../../source/examples/dishwasher.rst:172 2fc29f517b2940f38ec3b2101ca69058
 msgid "What happens here"
 msgstr "本域的结果"
 
-#: ../../source/examples/dishwasher.rst:173 89cf80d62b2d44fab5f7a01d74eb1b2e
+#: ../../source/examples/dishwasher.rst:173 e7c030847df04b188acf4b26e542c5a9
 msgid "Unknown input"
 msgstr "未知输入"
 
-#: ../../source/examples/dishwasher.rst:174 1a384ddb82e74bd19e2125d701328b31
+#: ../../source/examples/dishwasher.rst:174 523329593fa949a4a77609ac6fa679ae
 msgid ""
 "either dimension at its last value returns the default ``WashOut`` — "
 "``glass40``, 40 °C, no heat drying, ``Fallback`` (``evaluate()``, "
@@ -323,11 +323,11 @@ msgstr ""
 "任一维取到最后一个值即返回默认的 ``WashOut``——``glass40``、40 °C、不热烘干、``Fallback`` "
 "（``evaluate()``，``dishwasher.hpp:103``）。第 4、9 与 14 至 19 例都是这个答案。"
 
-#: ../../source/examples/dishwasher.rst:177 6ecf0f2a495141999898fc89dc02a077
+#: ../../source/examples/dishwasher.rst:177 e39762f0a4dc488f971e74f7095dc20e
 msgid "Conflicting input"
 msgstr "冲突输入"
 
-#: ../../source/examples/dishwasher.rst:178 3b34042599e044dfb9f7f7c68f83df8e
+#: ../../source/examples/dishwasher.rst:178 3dbc244b3c394ca9af76896d016b2be1
 msgid ""
 "glass caps at 50 °C while heavy soil asks for 70 °C. The ``Plastic || "
 "Glass`` branch runs before the soil switch, so case ``1,2`` is ``eco50`` "
@@ -336,26 +336,26 @@ msgstr ""
 "玻璃封顶 50 °C，而重污要求 70 °C。``Plastic || Glass`` 分支先于污渍的 switch 执行，所以 ``1,2`` "
 "例是 ``eco50`` 而永远不会是 ``intensive70``：材质胜出。"
 
-#: ../../source/examples/dishwasher.rst:181 936c77ac41bf4e549fb9f73722db64ba
+#: ../../source/examples/dishwasher.rst:181 a0da0b2eec284c70871127bd2c633365
 msgid "Out-of-range input"
 msgstr "越界输入"
 
-#: ../../source/examples/dishwasher.rst:182 280313f00d4147909c2c3cf1039315f8
+#: ../../source/examples/dishwasher.rst:182 e3e240f8e45f4eba835495a71889cae6
 msgid ""
 "``input_case(i)`` takes ``i`` modulo the dimension sizes, so "
 "``input_case(20)`` is case 0 and answers ``eco50``. ``xpert_rule_decide``"
 " refuses the same index with ``XPERT_ERR_RANGE`` instead of wrapping it "
-"(``src/api/bridge.cpp:104``)."
+"(``src/api/bridge.cpp:114``)."
 msgstr ""
 "``input_case(i)`` 对维度尺寸取模，所以 ``input_case(20)`` 就是第 0 例，答 "
 "``eco50``。``xpert_rule_decide`` 对同一个下标返回 "
-"``XPERT_ERR_RANGE``，而不是把它绕回去（``src/api/bridge.cpp:104``）。"
+"``XPERT_ERR_RANGE``，而不是把它绕回去（``src/api/bridge.cpp:114``）。"
 
-#: ../../source/examples/dishwasher.rst:188 6196e8d248e64a2e8c7bcd7b47d2afe1
+#: ../../source/examples/dishwasher.rst:188 067b6f1fe00f451088ce92bc26287501
 msgid "Learning demonstration"
 msgstr "学习演示"
 
-#: ../../source/examples/dishwasher.rst:190 2ad22db8b42c4ccb8b2fb84c3241e361
+#: ../../source/examples/dishwasher.rst:190 6affee27e2db459e9b2c7d1d7a298b91
 msgid ""
 "The rule pack does not learn. The Bayesian pack is a two-dimensional "
 "conditional model (ware type x soil level) with a uniform prior, so "
@@ -367,7 +367,7 @@ msgstr ""
 "规则包不学习。贝叶斯包是二维条件模型（器皿种类 × 脏污程度）配均匀先验，所以 ``adapt()`` 确实会移动上一次观测所选中那一格，而空 "
 "cell 回退保持冻结。这里没有任何标定：先验均匀、没有用训练数据，因此学习所展示的只是闭环已接通，而不是某个偏好值得被采纳。"
 
-#: ../../source/examples/dishwasher.rst:197 8edb782cf38b4ea58511248cd5ccde6c
+#: ../../source/examples/dishwasher.rst:197 9efbd116a6524edc864ff7a4e3cf21ea
 msgid ""
 "The four programmes start at ``0.2500`` apiece because nothing has been "
 "measured. A feedback selecting ``intensive70`` for ceramic ware on heavy "
@@ -385,15 +385,15 @@ msgstr ""
 "true``，于是 ``apply_feedback`` 跳过 ``m0_alpha`` 的加一，而 ``alpha`` "
 "照常学习。模型可以为读得懂的负载学会一个偏好程序，同时对读不懂的负载仍然答 ``glass40``。"
 
-#: ../../source/examples/dishwasher.rst:207 30d43a8e09f046888c651b818317f078
+#: ../../source/examples/dishwasher.rst:207 8b57b578125a4e379a4238278943978d
 msgid "examples/dishwasher.expected — this page's numbers"
 msgstr "examples/dishwasher.expected —— 本页的数字"
 
-#: ../../source/examples/dishwasher.rst:212 2905cd2774d74cb496124dc8f7ebfa69
+#: ../../source/examples/dishwasher.rst:212 46c1d71e6b15424291cb2b400dd7d038
 msgid "Behaviour comparison"
 msgstr "行为对比"
 
-#: ../../source/examples/dishwasher.rst:214 4aebbb95b0eb4619938f4c9b4dbb7619
+#: ../../source/examples/dishwasher.rst:214 24f2cae1b899403baaede279811acaf6
 msgid ""
 "Both engines were asked the same question: ``ceramic`` and ``heavy``. The"
 " rule engine reads that cell of the decision table and returns "
@@ -403,63 +403,63 @@ msgstr ""
 "两个引擎被问了同一个问题：``ceramic`` 与 ``heavy``。规则引擎读决策表的这一格，返回 "
 "``intensive70``——``dishwasher.csv`` 的第 10 例。同样的两个取值作为观测交给贝叶斯引擎："
 
-#: ../../source/examples/dishwasher.rst:223 2490dbef85fc42bf83a041c44105f51b
+#: ../../source/examples/dishwasher.rst:223 82672bcd2ef646d686a75c2657509de8
 msgid "Call"
 msgstr "调用"
 
-#: ../../source/examples/dishwasher.rst:224 914a3fe87fb948b089751ea384e8884c
+#: ../../source/examples/dishwasher.rst:224 24450ed2fa7347ec92341c601b8b209a
 msgid "Answer"
 msgstr "答案"
 
-#: ../../source/examples/dishwasher.rst:225 6a4757a5f861429e91d97e330a8c9381
+#: ../../source/examples/dishwasher.rst:225 4445ea38880a489098b8159cee20b3d4
 msgid "What produced it"
 msgstr "由什么产生"
 
-#: ../../source/examples/dishwasher.rst:226 24b85948822a4183bf255bfe53504d98
+#: ../../source/examples/dishwasher.rst:226 4be8188756d44a85a3957dffb0842ddb
 msgid "Rule engine, ``ceramic``/``heavy``"
 msgstr "规则引擎，``ceramic``/``heavy``"
 
 #: ../../source/examples/dishwasher.rst:227
-#: ../../source/examples/dishwasher.rst:233 58486e543a6e40419f3144afad4dca7c
-#: 9803d85ebf3548d78bc2007c461871cb
+#: ../../source/examples/dishwasher.rst:233 690436f07fc74b459ff51723254dee1c
+#: c45a2358a9af4961a2f2178dfd9a6179
 msgid "``intensive70``"
 msgstr ""
 
-#: ../../source/examples/dishwasher.rst:228 501a79da3cbf485aa15d9b97200df0fc
+#: ../../source/examples/dishwasher.rst:228 cda14011f4a44513b771ef7db72fa000
 msgid "the soil switch reaches the hottest programme for ceramic on heavy soil"
 msgstr "污渍 switch 在陶瓷遇到重污时走到最热的程序"
 
-#: ../../source/examples/dishwasher.rst:229 4b77975805ed497b818b60fbd4135b87
+#: ../../source/examples/dishwasher.rst:229 9e84b56897834a12b9d7aa769a32a138
 msgid "Bayesian, prior"
 msgstr "贝叶斯，先验"
 
 #: ../../source/examples/dishwasher.rst:230
-#: ../../source/examples/dishwasher.rst:236 157c880b139b48f28eb4e3f35324d898
-#: 942fbc5702ea4388b47f94bbef4bfd52
+#: ../../source/examples/dishwasher.rst:236 8474e9b549f0497c96eb8e7fc165d443
+#: 8839b004caab4d1998a425dc41d14ea9
 msgid "``glass40``"
 msgstr ""
 
-#: ../../source/examples/dishwasher.rst:231 ac9f506316544c4db966d445fbfd300a
+#: ../../source/examples/dishwasher.rst:231 0c8b057770f2424d8d38558a9695d524
 msgid "uniform, so the argmax is index 0 and says nothing yet about this input"
 msgstr "均匀，所以 argmax 为下标 0，对这个输入还什么都没说"
 
-#: ../../source/examples/dishwasher.rst:232 11ed5caea2954be792a602e0885a357c
+#: ../../source/examples/dishwasher.rst:232 eddc1aa294214ece9a7f3d18cb6b8a4f
 msgid "Bayesian, after one feedback"
 msgstr "贝叶斯，一次反馈后"
 
-#: ../../source/examples/dishwasher.rst:234 23fd17eab80d4da28d2d478909c46509
+#: ../../source/examples/dishwasher.rst:234 f7bf426de8044b70b028bcb50120dacf
 msgid "the feedback named ``intensive70``, which is the rule engine's own answer"
 msgstr "反馈点名的是 ``intensive70``，正是规则引擎自己的答案"
 
-#: ../../source/examples/dishwasher.rst:235 e8987fc3281647ad84d43a2392450cf9
+#: ../../source/examples/dishwasher.rst:235 e8fa9dc4be1441269cb8044865e5d058
 msgid "Bayesian, no observation"
 msgstr "贝叶斯，无观测"
 
-#: ../../source/examples/dishwasher.rst:237 8f4bc725f6034e7481a08041104821ff
+#: ../../source/examples/dishwasher.rst:237 9861073534004495bf5cca38ba2e009e
 msgid "the frozen fallback, unchanged by that feedback"
 msgstr "冻结的回退值，不受那条反馈影响"
 
-#: ../../source/examples/dishwasher.rst:239 f32b37e113e044058e3d6c3cbabf0b3c
+#: ../../source/examples/dishwasher.rst:239 9f4184f6825949adb004ea22fc2d1666
 msgid ""
 "On this input the two engines disagree until the feedback arrives: "
 "uniform probabilities make ``glass40`` the argmax, while the cascade "
@@ -472,22 +472,22 @@ msgstr ""
 "``intensive70``。第三行之所以一致，只是因为那个选择是被喂进去的。第四行才是值得引用的一行：二十格中有十二格返回 "
 "``glass40``，而在学习之后，模型对读不懂的负载仍然这样回答。"
 
-#: ../../source/examples/dishwasher.rst:247 1d98c62a7246476b851d473148211b68
+#: ../../source/examples/dishwasher.rst:247 7d111c2a74fc46c389ed385f6556a04e
 msgid "Provenance and assumptions"
 msgstr "溯源与假设"
 
-#: ../../source/examples/dishwasher.rst:249 6df1ccfacb6b4d2f8fcd3b13d904ed48
+#: ../../source/examples/dishwasher.rst:249 6c5ef657872c4425a4a014b12806e056
 msgid ""
 "Programme temperatures come from two public appliance guides, linked in "
 "the manifest. The mapping from soil level to programme is an assumption "
 "and is marked as one."
 msgstr "程序温度取自两份公开器具指南，链接见 manifest。从污渍程度到程序的映射是假设，并已如此标注。"
 
-#: ../../source/examples/dishwasher.rst:254 ec156c5991704ae19619f02a746fcf76
+#: ../../source/examples/dishwasher.rst:254 b4b896213a3e413b971afafd61fee00c
 msgid "Disclaimer and \"may not say\""
 msgstr "免责声明与「不可说」"
 
-#: ../../source/examples/dishwasher.rst:256 9e4032ee3a3348c3bea8f0e597e1fb2b
+#: ../../source/examples/dishwasher.rst:256 14bcf703f9754aaf8bf21d6c5f9c528e
 msgid ""
 "This example does not establish cleaning performance, hygiene, water or "
 "energy consumption, or compliance with a safety standard. No "

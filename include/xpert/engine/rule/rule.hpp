@@ -91,20 +91,28 @@ template <typename RulePack> class RuleEngine {
         return Decision{etl::span<const FieldValue>(buffer_.data(), n)};
     }
 
-    /** @brief [en] The deterministic engine has nothing to learn, so adapt is a no-op. */
-    /** @brief [zh] 确定性引擎：无学习，adapt 为 no-op。 */
+    /**
+     * @brief [en] The deterministic engine has nothing to learn, so adapt is a no-op.
+     * @brief [zh] 确定性引擎：无学习，adapt 为 no-op。
+     */
     void adapt(const Feedback& /*fb*/) const noexcept {}
 
-    /** @brief [en] The state snapshot: the deterministic engine has no state body. */
-    /** @brief [zh] 状态快照：确定性引擎无状态体。 */
+    /**
+     * @brief [en] The state snapshot: the deterministic engine has no state body.
+     * @brief [zh] 状态快照：确定性引擎无状态体。
+     */
     [[nodiscard]] StateBlob export_state() const noexcept { return StateBlob{kRuleStateSchemaVersion, {}}; }
 
-    /** @brief [en] Import state: the engine has none, so this ignores the blob and does not check its version. */
-    /** @brief [zh] 导入状态：确定性引擎无状态，本实现直接忽略 blob，也不校验版本。 */
+    /**
+     * @brief [en] Import state: the engine has none, so this ignores the blob and does not check its version.
+     * @brief [zh] 导入状态：确定性引擎无状态，本实现直接忽略 blob，也不校验版本。
+     */
     void import_state(const StateBlob& /*blob*/) const noexcept {}
 
-    /** @brief [en] The domain pack's manifest. */
-    /** @brief [zh] 域包清单。 */
+    /**
+     * @brief [en] The domain pack's manifest.
+     * @brief [zh] 域包清单。
+     */
     static PackManifest manifest() { return RulePack::manifest(); }
 
   private:

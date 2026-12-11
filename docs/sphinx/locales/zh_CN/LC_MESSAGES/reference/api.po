@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 08:48+0800\n"
+"POT-Creation-Date: 2026-12-11 09:35+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -18,11 +18,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/reference/api.rst:2 d0f6b1cbec374f67ac44fc5bdd14f75a
+#: ../../source/reference/api.rst:2 7ad54dc40cb34104833aa7af2a2c6e37
 msgid "C and Python API"
 msgstr "C 与 Python API"
 
-#: ../../source/reference/api.rst:4 28200bb0f49847a2a2af7431d50a5ce2
+#: ../../source/reference/api.rst:4 78e91fd7a9264ff3a0b87b4d956fa597
 msgid ""
 "The frozen C surface callers outside C++ link against, and the Python "
 "module that binds it. Two headers, one stable ABI, and a Python module "
@@ -31,37 +31,37 @@ msgstr ""
 "供 C++ 之外的调用方链接的冻结 C 接口，以及绑定它的 Python 模块。两个头文件、一个稳定的 ABI，以及在它之上构建的 Python "
 "模块。"
 
-#: ../../source/reference/api.rst:8 a367fe3e489f47a2bf3ac10ddad928e6
+#: ../../source/reference/api.rst:8 abcfdd016f24487f8c45dcb1677d86e7
 msgid "Three surfaces, one set of engines"
 msgstr "三个接口面，一套引擎"
 
-#: ../../source/reference/api.rst:10 176b5d681e7c453dbdead4090e168dd2
+#: ../../source/reference/api.rst:10 18510f7d27e943e4826e456217f100ad
 msgid ""
 "xpert exposes the same two engines through three surfaces. None of them "
 "is a reimplementation: each one hands its work to the layer below it."
 msgstr "xpert 通过三个接口面暴露同样的两个引擎。三者都不是重新实现：每一个都把自己的工作交给它下面的一层。"
 
-#: ../../source/reference/api.rst:17 74738289aed74323a9ddfbf0429cd8cb
+#: ../../source/reference/api.rst:17 ad311210d24f451f9ddd41d159dd121a
 msgid "Surface"
 msgstr "接口面"
 
-#: ../../source/reference/api.rst:18 5437702859c2477fb03fe6794fb481d0
+#: ../../source/reference/api.rst:18 4e8bbba78f9a47749a1886509576956e
 msgid "Header or entry"
 msgstr "头文件或入口"
 
-#: ../../source/reference/api.rst:19 4df22a696992470bbc4164d728fe27ee
+#: ../../source/reference/api.rst:19 d6791c25ac2d4fc4b22df32652bddfde
 msgid "Who calls it"
 msgstr "谁调用它"
 
-#: ../../source/reference/api.rst:20 7dcb50afc81d4c13aa42f8e79852a95e
+#: ../../source/reference/api.rst:20 71a31a03388b4157aed17b929ce931f5
 msgid "C11 ABI"
 msgstr "C11 ABI 接口"
 
-#: ../../source/reference/api.rst:21 dc2add5376f348499d6c51fa2618d1f6
+#: ../../source/reference/api.rst:21 948a195b26174f2f9d5b322ffda13650
 msgid "``api/xpert_types.h`` + ``api/xpert_api.h``"
 msgstr ""
 
-#: ../../source/reference/api.rst:22 37a44c3fc0dc4579b5bbca3bf5686fc3
+#: ../../source/reference/api.rst:22 b124a0b7193449fbb3b1d82ed21908bf
 msgid ""
 "non-C++ controllers, scripts, third-party firmware; a C caller still "
 "links the C++ runtime, because the declarations are C and the bodies are "
@@ -70,44 +70,44 @@ msgstr ""
 "非 C++ 的控制器、脚本、第三方固件；C 调用方仍然要链接 C++ 运行期，因为这些声明是 C，而实现体是 "
 "C++（``xpert_api.h:13``）"
 
-#: ../../source/reference/api.rst:25 b71e737aad084bacb8b54cb3435b05ce
+#: ../../source/reference/api.rst:25 f8df50a3d4e44cfcbc5b789e3c5ba25f
 msgid "C++ headers"
 msgstr "C++ 头文件"
 
-#: ../../source/reference/api.rst:26 6f9ab796236b41f7a76dc5c7bfcb9f7b
+#: ../../source/reference/api.rst:26 7654c6d79a254c7f864fa353ffe534ba
 msgid "``include/xpert/**``"
 msgstr ""
 
-#: ../../source/reference/api.rst:27 639d0c0096574928a426cff24567524b
+#: ../../source/reference/api.rst:27 e2a59d2bc0724846a0a8dac370eaef52
 msgid "C++ consumers that can instantiate the rule engine over their own pack"
 msgstr "能在自己的域包上实例化规则引擎的 C++ 使用方"
 
-#: ../../source/reference/api.rst:28 560e9a1233634c32a3a5cf4d21d5a27d
+#: ../../source/reference/api.rst:28 98e642b43eb9411d9ec04e9ff745205a
 msgid "Python"
 msgstr "Python 接口"
 
-#: ../../source/reference/api.rst:29 34649ff1dd2b44d9bfc8cc1d0432764c
+#: ../../source/reference/api.rst:29 f69fe1a6d97e43d6b997fc67b0fd0192
 msgid "``import xpert_python``"
 msgstr ""
 
-#: ../../source/reference/api.rst:30 f0e814e58a5c42f0976e500e77eb0ab9
+#: ../../source/reference/api.rst:30 297184e1184343398fd7d4ca68d43059
 msgid ""
 "simulation and case authoring; the module binds the C ABI and adds no "
 "logic of its own"
 msgstr "仿真与用例编写；该模块绑定 C ABI，不添加自己的逻辑"
 
-#: ../../source/reference/api.rst:33 746d7ff1e7f5419a9ced9b38136448ce
+#: ../../source/reference/api.rst:33 d7eaada9b4d24535b1e64b59ee39362b
 msgid ""
 "The exported names carry the split: ``xpert_*`` is the rule side and "
 "``xpert_bayes_*`` is the Bayesian side, so a linker error names which "
 "half is missing."
 msgstr "导出的名字带着这种拆分：``xpert_*`` 是规则一侧，``xpert_bayes_*`` 是贝叶斯一侧，所以链接错误会点明缺的是哪一半。"
 
-#: ../../source/reference/api.rst:38 959ed087f29848148851ea4ebb7ccfe3
+#: ../../source/reference/api.rst:38 c235772bcd314b0493a8196fb380dbd4
 msgid "This group serves"
 msgstr "本组服务于什么"
 
-#: ../../source/reference/api.rst:40 432f6fbcbd0f47b0bcdf84adb2253da5
+#: ../../source/reference/api.rst:40 d41c8cbed7f1437a81c077b47f4e1a8c
 msgid ""
 "Read this page when you are calling the library from C, from another "
 "language, or from Python. If you are writing C++, the C++ pages apply "
@@ -117,199 +117,200 @@ msgstr ""
 "当你从 C、从其它语言或从 Python 调用本库时，读这一页。如果你写的是 C++，应改用 C++ 的页面：这个接口存在的意义，是让调用点不必有"
 " C++ 编译器也能到达同样的引擎。"
 
-#: ../../source/reference/api.rst:46 3032779270874ced889d9427f929a975
+#: ../../source/reference/api.rst:46 128ab6fb4ffa4d8e9e6d6ce7628e63f1
 msgid "Entry points"
 msgstr "入口"
 
-#: ../../source/reference/api.rst:52 faf71f53d8d54838b4adb3eb43926489
+#: ../../source/reference/api.rst:52 b8ecd827801c4f4eba258090d1ddb771
 msgid "Entry"
 msgstr "入口"
 
-#: ../../source/reference/api.rst:53 f6d5732dd36646a9af77f7c3faa6322a
+#: ../../source/reference/api.rst:53 8510e1684c24411f8a3c72328540af6a
 msgid "Input"
 msgstr "输入"
 
-#: ../../source/reference/api.rst:54 b61e5da59c1345d08d9426a91d990298
+#: ../../source/reference/api.rst:54 1c616b987fdd42408add07de19a14871
 msgid "Returns"
 msgstr "返回"
 
-#: ../../source/reference/api.rst:55 28e7b4cc441d43d9aeb75552cb3e435e
+#: ../../source/reference/api.rst:55 c22adf1b51be42ad98217e49eb4fb6ad
 msgid "Failure"
 msgstr "失败情形"
 
-#: ../../source/reference/api.rst:56 13d05c105562482a88f1de243f89cce7
+#: ../../source/reference/api.rst:56 1215f40df13748fc8228b4d6bd9aecf3
 msgid "``xpert_abi_version``"
 msgstr "``xpert_abi_version``"
 
 #: ../../source/reference/api.rst:57 ../../source/reference/api.rst:61
-#: 249360718a3b4e7a81e193df3a98cfdd 51d00d0b61cf43138c7d5bff710685da
+#: 10028c0f56b74a26a18fbd22cd0edfad 46c93e8442d440019471eea008cd3a0a
 msgid "nothing"
 msgstr "无"
 
-#: ../../source/reference/api.rst:58 2a1969ccfa8546e5bf0f1fc0563738d8
+#: ../../source/reference/api.rst:58 df1f6a81caf54446ac05a90d82d6c5ca
 msgid "the ABI number compiled into the library"
 msgstr "编译进库的 ABI 编号"
 
-#: ../../source/reference/api.rst:59 9c4e74b1003a4c6598ef442432636c36
+#: ../../source/reference/api.rst:59 f59f08ff877648d2bd6c90f179c0c7e5
 msgid "cannot fail; it returns a constant"
 msgstr "不会失败；它返回一个常量"
 
-#: ../../source/reference/api.rst:60 9b19a704d4a44f71b3d8f3e1ab88127e
+#: ../../source/reference/api.rst:60 72bb97eaad724966a9204d7edef225b7
 msgid "``xpert_version_string``"
 msgstr "``xpert_version_string``"
 
-#: ../../source/reference/api.rst:62 d4acaf2d5359432781fa2691badc3f31
+#: ../../source/reference/api.rst:62 2d0b86627ed246de80cb3269231bfc6c
 msgid "a static string"
 msgstr "一个静态字符串"
 
-#: ../../source/reference/api.rst:63 86f4b991ad14442d9af5750b1038491b
+#: ../../source/reference/api.rst:63 c383c96d19844c8ca72dc8174775dc23
 msgid "cannot fail; the string is a literal"
 msgstr "不会失败；这个字符串是字面量"
 
-#: ../../source/reference/api.rst:64 0d4839ac98a04308a11f779e2cf0baa0
+#: ../../source/reference/api.rst:64 1d901166144b4889be4793656bdc5c4a
 msgid "``xpert_err_str``"
 msgstr "``xpert_err_str``"
 
-#: ../../source/reference/api.rst:65 6993e6ca157943608d4cf852b678bb4d
+#: ../../source/reference/api.rst:65 26f1b0aeb29f46de8a59fcac316b6c87
 msgid "an error code"
 msgstr "一个错误码"
 
-#: ../../source/reference/api.rst:66 030035eb1dea428ab8affbb7339e1017
+#: ../../source/reference/api.rst:66 ea72348e60a64633830484a198a2a949
 msgid "its description"
 msgstr "它的描述"
 
-#: ../../source/reference/api.rst:67 f81b28e172c742df87729ad239cf70de
+#: ../../source/reference/api.rst:67 9b87ecc1cd2a4333b3887100673277ce
 msgid "cannot fail; an unrecognised code gets its own fallback string"
 msgstr "不会失败；无法识别的错误码也有自己的兜底字符串"
 
-#: ../../source/reference/api.rst:68 23add0880220446e9e709f72a2f667f6
+#: ../../source/reference/api.rst:68 faef8599e7094e79b3aac674934fcaa0
 msgid "``xpert_rule_shape``"
 msgstr "``xpert_rule_shape``"
 
 #: ../../source/reference/api.rst:69 ../../source/reference/api.rst:77
-#: ../../source/reference/api.rst:81 707bff59fc714dc0ab21d230fea6de76
-#: 9c6a04eef0f24cde98137538948dedfe e163ef1637a1476c89c8e96e00d71aea
+#: ../../source/reference/api.rst:81 25149a637f094c9cbb53b386dfe91636
+#: 6400db7028bd4bc6b4f5aec7768c4819 c221416bd0c74c9d814b8bf72575510d
 msgid "a pack id and a buffer"
 msgstr "一个域包 id 和一个缓冲区"
 
-#: ../../source/reference/api.rst:70 77a8a902d4de4dc9a50c63feed069e8b
+#: ../../source/reference/api.rst:70 224882906e0c47e1be8e8ea9013c51f5
 msgid "the number of dimensions and their sizes"
 msgstr "维度数量与各维度的大小"
 
-#: ../../source/reference/api.rst:71 5b29530c5e544ba78a5b37188d2cc73a
+#: ../../source/reference/api.rst:71 bce963fac722453fb31bea8854f9f120
 msgid ""
 "``XPERT_ERR_NULL`` for a missing argument, ``XPERT_ERR_RANGE`` for an "
-"unknown id or a buffer too small (``bridge.cpp:152``)"
+"unknown id or a buffer too small (``bridge.cpp:165``)"
 msgstr ""
 "参数缺失时返回 ``XPERT_ERR_NULL``，id 未知或缓冲区过小时返回 ``XPERT_ERR_RANGE`` "
-"（``bridge.cpp:152``）"
+"（``bridge.cpp:165``）"
 
-#: ../../source/reference/api.rst:72 05798a142ef24f00a5149bab9f5b85d8
+#: ../../source/reference/api.rst:72 c6a9d3d395a14f3db23f5e6a8b728ca9
 msgid "``xpert_rule_decide``"
 msgstr "``xpert_rule_decide``"
 
-#: ../../source/reference/api.rst:73 d98ca26eaf3b4fdaad5787fa09d45f8e
+#: ../../source/reference/api.rst:73 9ae65b904dd047d7ac66a2c3b6e2c37d
 msgid "a pack id, per-dimension indices and a label buffer"
 msgstr "一个域包 id、逐维度的下标和一个标签缓冲区"
 
-#: ../../source/reference/api.rst:74 c88faf836957404da811bfe15eca3d97
+#: ../../source/reference/api.rst:74 6a582f223fe549c29b951e08839d9fc3
 msgid "one output label"
 msgstr "一个输出标签"
 
-#: ../../source/reference/api.rst:75 a83a353b551a43dfb5ce6e595ca48555
+#: ../../source/reference/api.rst:75 561ea6a5746d47c190518ddafb38d038
 msgid ""
 "``XPERT_ERR_NULL``, or ``XPERT_ERR_RANGE`` for an out-of-range index or a"
 " short buffer"
 msgstr "``XPERT_ERR_NULL``，下标越界或缓冲区过短时返回 ``XPERT_ERR_RANGE``"
 
-#: ../../source/reference/api.rst:76 e374044fb2ba4ac7af53b5d4b2ae96db
+#: ../../source/reference/api.rst:76 7f7678e0116f4b4bb2d7f371da3cf26b
 msgid "``xpert_bayes_uniform_export``"
 msgstr "``xpert_bayes_uniform_export``"
 
-#: ../../source/reference/api.rst:78 23dfafe345824528bd0913d3d5b8f3a6
+#: ../../source/reference/api.rst:78 0b38be77a277402591338040aea4a57d
 msgid "the pack's uniform model, as model.bin bytes"
 msgstr "该域包的均匀模型，以 model.bin 字节表示"
 
-#: ../../source/reference/api.rst:79 e5c4b84ddad64eee80305d926f16aa00
+#: ../../source/reference/api.rst:79 90b5135c6da14424b2da9b6c6a0db70e
 msgid ""
 "``XPERT_ERR_NULL``, or ``XPERT_ERR_RANGE`` for an unknown id or a short "
 "buffer"
 msgstr "``XPERT_ERR_NULL``，id 未知或缓冲区过短时返回 ``XPERT_ERR_RANGE``"
 
-#: ../../source/reference/api.rst:80 5a141e97a0b84e37a881c0a2de805db1
+#: ../../source/reference/api.rst:80 e7ac7b10f0d941ad9d25a4d5b4b20072
 msgid "``xpert_pack_manifest_json``"
 msgstr "``xpert_pack_manifest_json``"
 
-#: ../../source/reference/api.rst:82 266ac2dcbcd34347908f193985d46aab
+#: ../../source/reference/api.rst:82 00f9473f2a3d4ab1a7ca3a69675453dc
 msgid "that pack's manifest as JSON"
 msgstr "该域包的 manifest，以 JSON 表示"
 
-#: ../../source/reference/api.rst:83 ac64c02dd9764ba29357fdb7e47f2f49
+#: ../../source/reference/api.rst:83 bccdd82cc3c346cea6d825c646eb30ea
 msgid ""
 "``XPERT_ERR_NULL``, or ``XPERT_ERR_RANGE`` for an unknown id or a short "
-"buffer (``bridge.cpp:367``)"
-msgstr "``XPERT_ERR_NULL``，id 未知或缓冲区过短时返回 ``XPERT_ERR_RANGE`` （``bridge.cpp:367``）"
+"buffer (``bridge.cpp:383``)"
+msgstr "``XPERT_ERR_NULL``，id 未知或缓冲区过短时返回 ``XPERT_ERR_RANGE`` （``bridge.cpp:383``）"
 
-#: ../../source/reference/api.rst:84 5fec262ad07848d79f061de5f161f6f5
+#: ../../source/reference/api.rst:84 821fcecf8eac4d698ffea2fa8c80405a
 msgid "``xpert_bayes_load_model``"
 msgstr "``xpert_bayes_load_model``"
 
-#: ../../source/reference/api.rst:85 3d8dc2dfc6944729b74ed11d9bcb248c
+#: ../../source/reference/api.rst:85 d5fc86d7932e4def8cbe9e02907d87d7
 msgid "a path"
 msgstr "一个路径"
 
-#: ../../source/reference/api.rst:86 6a89222909a54e2eb20057f51d2a69a1
+#: ../../source/reference/api.rst:86 0cee1f2f21634448acf005d7d0255695
 msgid "a handle, or a null pointer"
 msgstr "一个句柄，或一个空指针"
 
-#: ../../source/reference/api.rst:87 d697058cf2d541c18cb562fa396492fe
+#: ../../source/reference/api.rst:87 8b01af3822554328b7ffd8ae36597ce5
 msgid ""
 "``XPERT_ERR_NULL`` for a missing path; otherwise the loader's own code is"
-" written through the out-parameter (``bridge.cpp:250``)"
-msgstr "路径缺失时返回 ``XPERT_ERR_NULL``；否则加载器自己的错误码通过出参写出（``bridge.cpp:250``）"
+" written through the out-parameter (``bridge.cpp:263``)"
+msgstr "路径缺失时返回 ``XPERT_ERR_NULL``；否则加载器自己的错误码通过出参写出（``bridge.cpp:263``）"
 
-#: ../../source/reference/api.rst:88 b44591f490444d7f91d829f4064f2818
+#: ../../source/reference/api.rst:88 8fa6bc69259e44b9b050e09b3cb79456
 msgid "``xpert_bayes_infer``"
 msgstr "``xpert_bayes_infer``"
 
-#: ../../source/reference/api.rst:89 da2043a774784154a5438e581efe4dd0
+#: ../../source/reference/api.rst:89 c19efa36bbb74da49dcea46813f0bc70
 msgid "a handle, request JSON and an output buffer"
 msgstr "一个句柄、请求 JSON 和一个输出缓冲区"
 
-#: ../../source/reference/api.rst:90 02ceee140f514a7b8322e468401e6217
+#: ../../source/reference/api.rst:90 a67f0bf3b95e4e53a191c6ed6c7765c0
 msgid "the recommended values as JSON"
 msgstr "建议值，以 JSON 表示"
 
-#: ../../source/reference/api.rst:91 aed13978a4a346d2adc3e1ef84049572
+#: ../../source/reference/api.rst:91 25b65009b4b04da2b6d07af4a9b6ea96
 msgid ""
 "``XPERT_ERR_NULL`` for a missing argument, ``XPERT_ERR_FEEDBACK_RANGE`` "
 "for text that does not parse or a request the model refuses "
-"(``bridge.cpp:278``), ``XPERT_ERR_RANGE`` for a short buffer"
+"(``bridge.cpp:291``), ``XPERT_ERR_RANGE`` for a short buffer"
 msgstr ""
-"参数缺失时返回 ``XPERT_ERR_NULL``，文本解析不了或模型拒绝该请求时返回 ``XPERT_ERR_FEEDBACK_RANGE``"
-" （``bridge.cpp:278``），缓冲区过短时返回 ``XPERT_ERR_RANGE``"
+"参数缺失时返回 ``XPERT_ERR_NULL``，文本解析不了或模型拒绝该请求时返回 "
+"``XPERT_ERR_FEEDBACK_RANGE`` （``bridge.cpp:291``），缓冲区过短时返回 "
+"``XPERT_ERR_RANGE``"
 
-#: ../../source/reference/api.rst:92 d54e0bb8a5274b7288e08ee3f050d9aa
+#: ../../source/reference/api.rst:92 50df6b0c06944cc6a4da1e8c5ae747b6
 msgid "``xpert_bayes_adapt``"
 msgstr "``xpert_bayes_adapt``"
 
-#: ../../source/reference/api.rst:93 4e277b00866f44c483ca304d3d7bbb3a
+#: ../../source/reference/api.rst:93 6a17b55a2dbb419a844e8ae4ed3ceb51
 msgid "a handle and feedback JSON"
 msgstr "一个句柄和反馈 JSON"
 
-#: ../../source/reference/api.rst:94 888f72ef741e493992e92157f0f10e1b
+#: ../../source/reference/api.rst:94 de41a26ab40f41ab96e69859745ed855
 msgid "a status code"
 msgstr "一个状态码"
 
-#: ../../source/reference/api.rst:95 aa52b4f9185946ec94b6df4d7758aeae
+#: ../../source/reference/api.rst:95 efe9d2b9ab7243648783e2caba8d0160
 msgid ""
 "``XPERT_ERR_NULL``, ``XPERT_ERR_FEEDBACK_RANGE`` for text that does not "
-"parse, and whatever the update itself returns (``bridge.cpp:321``)"
+"parse, and whatever the update itself returns (``bridge.cpp:336``)"
 msgstr ""
 "``XPERT_ERR_NULL``，文本解析不了时返回 "
-"``XPERT_ERR_FEEDBACK_RANGE``，以及更新本身返回的任何错误码（``bridge.cpp:321``）"
+"``XPERT_ERR_FEEDBACK_RANGE``，以及更新本身返回的任何错误码（``bridge.cpp:336``）"
 
-#: ../../source/reference/api.rst:97 48d0633c7e644f9da7147d2391f805d5
+#: ../../source/reference/api.rst:97 13e40c38d03445e9aeb2d05c1d0dd7c8
 msgid ""
 "These ten rows are a selection: ``xpert_api.h`` declares fourteen "
 "functions, and ``xpert_types.h`` declares none — it holds the types they "
@@ -323,7 +324,7 @@ msgstr ""
 "``xpert_bayes_free``、``xpert_bayes_infer_full``、``xpert_bayes_export`` 与 "
 "``xpert_bayes_import``，都遵循同一模式——先做空指针检查，然后透传引擎自己的错误码。"
 
-#: ../../source/reference/api.rst:103 50b40213538f48a5843cc6c39c2fc2cb
+#: ../../source/reference/api.rst:103 ae564ab7515047ec86eb683500f79c4b
 msgid ""
 "The Python module is a consumer of this surface, not a fourth "
 "implementation. It is built from ``api/python_bindings.cpp`` and calls "
@@ -332,208 +333,208 @@ msgstr ""
 "Python 模块是这个接口的消费者，不是第四份实现。它由 ``api/python_bindings.cpp`` 构建，调用的就是这些 C "
 "函数，因此在这里修好的行为对 Python 也一并修好。"
 
-#: ../../source/reference/api.rst:108 ab2526d31711464db2dda4169910e5c9
+#: ../../source/reference/api.rst:108 177d68bd61094d82b1a2d47205d73f3d
 msgid "Data shapes"
 msgstr "数据形态"
 
-#: ../../source/reference/api.rst:114 31170d1559ae48c6a03dab015895c67d
+#: ../../source/reference/api.rst:114 3cefac0e08e84eee9337304193b25344
 msgid "Shape"
 msgstr "形态"
 
-#: ../../source/reference/api.rst:115 bffa5625bb1d443b8f4ab0af2175accd
+#: ../../source/reference/api.rst:115 b8669b5f66fe40f5a8aaabdee198f64a
 msgid "What it holds"
 msgstr "承载什么"
 
-#: ../../source/reference/api.rst:116 990ea95048114014a4888c5fc97ba5ad
+#: ../../source/reference/api.rst:116 73fe0f9775e94cd6b30ead9992c18cd4
 msgid "Units and frame"
 msgstr "单位与基准"
 
-#: ../../source/reference/api.rst:117 5897dd830bd94a1abf01e6eee48ff9f0
+#: ../../source/reference/api.rst:117 020cfc0b2cf54567b8debdb3b31af90f
 msgid "Default meaning"
 msgstr "默认含义"
 
-#: ../../source/reference/api.rst:118 98c7462fe8ff4ab6b05dad3d6c50cdd9
+#: ../../source/reference/api.rst:118 47357327f52c45faadd0800224fa1494
 msgid "``xpert_err_t``"
 msgstr "``xpert_err_t``"
 
-#: ../../source/reference/api.rst:119 3f033b5163564b25a04f6a0dbcb174ef
+#: ../../source/reference/api.rst:119 b032103946e04970a408d488d3349bbe
 msgid "one of the declared status codes"
 msgstr "已声明的状态码之一"
 
-#: ../../source/reference/api.rst:120 5a4828a928604115a08f053d404c0a1b
+#: ../../source/reference/api.rst:120 49c6b2da30854807ab1c31d2d2781dcf
 msgid "a classification, not a quantity"
 msgstr "一个分类，不是一个量"
 
-#: ../../source/reference/api.rst:121 4d4da04fc04845ac9a4caf162eb303de
+#: ../../source/reference/api.rst:121 bb0de5d8daca408da30b891b342935b7
 msgid "zero is success; every other value is a refusal"
 msgstr "零表示成功；其它任何值都是一次拒绝"
 
-#: ../../source/reference/api.rst:122 20326b71949145c091a44adbc6934863
+#: ../../source/reference/api.rst:122 7732d9895a1f4899b61795e6d8b4b847
 msgid "``xpert_bayes_model_t``"
 msgstr "``xpert_bayes_model_t``"
 
-#: ../../source/reference/api.rst:123 ef8b1e920b5b466aad32866d85a13bac
+#: ../../source/reference/api.rst:123 13b5ca37237d4959bb51c68af8d892f2
 msgid "an opaque handle to a loaded model"
 msgstr "指向一个已加载模型的不透明句柄"
 
-#: ../../source/reference/api.rst:124 73d1e8488fcf4172aaea4398a7496631
+#: ../../source/reference/api.rst:124 57a324e54d2a4033b80e49bcbff45033
 msgid "no unit; the model carries the domain's vocabulary"
 msgstr "无单位；词表由模型承载"
 
-#: ../../source/reference/api.rst:125 4ccd37a638bc449e8956ee987983bcf3
+#: ../../source/reference/api.rst:125 45c2c5742deb4eea90e302faf5e2b028
 msgid "a null pointer, which every call but ``xpert_bayes_free`` rejects"
 msgstr "空指针，除 ``xpert_bayes_free`` 外每个调用都会拒绝它"
 
-#: ../../source/reference/api.rst:126 203f25f02bc1483cb95dc385d6c24784
+#: ../../source/reference/api.rst:126 3cf09270e3884a8faa49ab0c1257769b
 msgid "the ABI version constant"
 msgstr "ABI 版本常量"
 
-#: ../../source/reference/api.rst:127 32bae0b46a1c4e2481c9f2227b37431b
+#: ../../source/reference/api.rst:127 a3bbe3721d424440b76364d1c27b00ac
 msgid "the interface number this build exposes"
 msgstr "本次构建所暴露的接口编号"
 
-#: ../../source/reference/api.rst:128 670aafec91ef4ad3aa8f0832651d5102
+#: ../../source/reference/api.rst:128 dd3f977c4b4649c79226cc7144c867c6
 msgid "a compatibility marker, not a library version"
 msgstr "一个兼容性标记，不是库的版本"
 
-#: ../../source/reference/api.rst:129 6e5130261eb84f6b84f737248fbb12b9
+#: ../../source/reference/api.rst:129 b0eec2d98d4c4f7ea554f5d93a24970f
 msgid "not applicable; it is a compile-time literal in the header"
 msgstr "不适用；它是头文件里的编译期字面量"
 
-#: ../../source/reference/api.rst:130 67a040edf51f4d1c94fbb2cba0ad01ef
+#: ../../source/reference/api.rst:130 58c621e115d7471097acb1d00a5666ab
 msgid "JSON text in and out"
 msgstr "进出的 JSON 文本"
 
-#: ../../source/reference/api.rst:131 cb0941d558074463bfe23e3728577c4f
+#: ../../source/reference/api.rst:131 a3096e92481c4ae88ae4003cba23bb8d
 msgid "the caller owns both buffers"
 msgstr "两个缓冲区都归调用方所有"
 
-#: ../../source/reference/api.rst:132 e1977322f05e4bf79b9cbaa8267f8d96
+#: ../../source/reference/api.rst:132 19e48a5b41e74c96a471fe116f51847c
 msgid "byte strings; the library writes a terminator into the output"
 msgstr "字节串；库会往输出里写一个终止符"
 
-#: ../../source/reference/api.rst:133 74cb9882cf0b46c1895a348e2c2851d8
+#: ../../source/reference/api.rst:133 3b635aaaf6d24b8bbc09b5a7e4a434c3
 msgid "an empty buffer is legal only when the function is asked for its size"
 msgstr "只有在向函数询问所需大小时，空缓冲区才是合法的"
 
-#: ../../source/reference/api.rst:135 b2c2703508194656a8e7e7c8611a9e22
+#: ../../source/reference/api.rst:135 dac5fdfe3b504f3e9561011d284548e3
 msgid ""
 "A caller supplies every output buffer and its capacity. The library never"
 " allocates an output buffer on the caller's behalf, and a too-small "
 "buffer is a refusal rather than a partial write."
 msgstr "每个输出缓冲区及其容量都由调用方提供。库从不替调用方分配输出缓冲区；缓冲区过小是一次拒绝，而不是部分写入。"
 
-#: ../../source/reference/api.rst:140 8802dc35e89140e49377cfc648e92e3a
+#: ../../source/reference/api.rst:140 45c3f02052cc47b3ac7a58f7e8a17591
 msgid "The five error-code families"
 msgstr "五类错误码"
 
-#: ../../source/reference/api.rst:142 fcdf0440d8e54e81bafa7ca057f7f318
+#: ../../source/reference/api.rst:142 c3f5e1169fd04325a7d3f9bd4ad0c590
 msgid ""
 "``xpert_err_t`` is one enumeration with a decade per family, so a code's "
 "number says which layer produced it."
 msgstr "``xpert_err_t`` 是一个枚举，每一类占一个十位段，因此错误码的数字就说明它是哪一层产生的。"
 
-#: ../../source/reference/api.rst:145 4e7e381f5c4a4186821223f951814a7e
+#: ../../source/reference/api.rst:145 dbf52a5e0e8341a09e3d4fb07c656f3f
 msgid "``xpert_err_t`` (``api/xpert_types.h``)"
 msgstr ""
 
-#: ../../source/reference/api.rst:149 78381a1495804afda737ecbae17def72
+#: ../../source/reference/api.rst:149 e8adcf4d90e946f0b5c6c78ca91560be
 msgid "Family"
 msgstr "类别"
 
-#: ../../source/reference/api.rst:150 ac88e0a94bf7483f8656d2c2850c02f3
+#: ../../source/reference/api.rst:150 8bb99d6e3cbc48589af868684b2a7cae
 msgid "Codes"
 msgstr "错误码"
 
-#: ../../source/reference/api.rst:151 6d264f9c8672424e8238c0c8e1c24b45
+#: ../../source/reference/api.rst:151 8079949b5bdf4ddaadc11ca169e79308
 msgid "Numbers"
 msgstr "编号"
 
-#: ../../source/reference/api.rst:152 970e9fbb96d94241a08f33940a1e64de
+#: ../../source/reference/api.rst:152 10fb86fea9364a36938e79035f480d7e
 msgid "What it means"
 msgstr "含义"
 
-#: ../../source/reference/api.rst:153 8d0d97c6061d46888c6a7487c38e7e47
+#: ../../source/reference/api.rst:153 5e544d8b71354fcc843394cb4bd3232d
 msgid "General"
 msgstr "通用"
 
-#: ../../source/reference/api.rst:154 53be6bcb7da34688bd4bbb7ece213350
+#: ../../source/reference/api.rst:154 46d54d307a954dc296fd3d610d9d2715
 msgid "``XPERT_OK`` / ``_NULL`` / ``_RANGE`` / ``_STATE``"
 msgstr ""
 
-#: ../../source/reference/api.rst:155 b2ffa7b8835a4a6c96abeb1f08679bc5
+#: ../../source/reference/api.rst:155 049c26252d00476481ad1e95423415ac
 msgid "0–3"
 msgstr ""
 
-#: ../../source/reference/api.rst:156 8188980b6af847588b4c44f0a6ac5616
+#: ../../source/reference/api.rst:156 1fff1285f32543dcb83a2a6782adaaf8
 msgid "success, a missing pointer, an out-of-range value, a state error"
 msgstr "成功、缺失的指针、越界的值、状态错误"
 
-#: ../../source/reference/api.rst:157 852aa1f227954fa6ac5b26eebe92daa7
+#: ../../source/reference/api.rst:157 c3ef5c22170645378e54bfa62f898332
 msgid "Model"
 msgstr "模型"
 
-#: ../../source/reference/api.rst:158 5bc8e4da0b534980bae9f97bb806058a
+#: ../../source/reference/api.rst:158 7e03329cc5e74a53a0e196f43a70d6cf
 msgid "``XPERT_ERR_MODEL_SCHEMA`` / ``_VERSION`` / ``_SHAPE``"
 msgstr "``XPERT_ERR_MODEL_SCHEMA`` / ``_VERSION`` / ``_SHAPE``"
 
-#: ../../source/reference/api.rst:159 18a5600d6ee14d5f9b45406163331643
+#: ../../source/reference/api.rst:159 0d63c161c42a4da3823ffe8b1466028a
 msgid "10–12"
 msgstr ""
 
-#: ../../source/reference/api.rst:160 8da253178c254254af3dbae775aa430c
+#: ../../source/reference/api.rst:160 1677ee766ea64729a58285e378992cb3
 msgid "the model file contradicts the contract, its version, or its shape"
 msgstr "模型文件与契约、版本或形状相矛盾"
 
-#: ../../source/reference/api.rst:161 f0135f883c2f41e48cf40d16c66b04f1
+#: ../../source/reference/api.rst:161 ff12a8e290764966af09523317940fca
 msgid "State"
 msgstr "状态"
 
-#: ../../source/reference/api.rst:162 0a4a280f90d84aeb9cc261a4ee5adca2
+#: ../../source/reference/api.rst:162 8c95d23a3da34f0eaf4760a405ca872d
 msgid "``XPERT_ERR_STATE_VERSION`` / ``_STATE_CORRUPT``"
 msgstr "``XPERT_ERR_STATE_VERSION`` / ``_STATE_CORRUPT``"
 
-#: ../../source/reference/api.rst:163 0c93dd6da7c64e62ab031bf7e6093c78
+#: ../../source/reference/api.rst:163 def78021e8364f8b96116e125b8ef7aa
 msgid "20–21"
 msgstr ""
 
-#: ../../source/reference/api.rst:164 6769dc69ee05461e95b3f54c8f0e8af5
+#: ../../source/reference/api.rst:164 319bdea1db5848839709b78aa160e9e3
 msgid "an imported state blob from another version, or unreadable"
 msgstr "导入的状态快照来自另一个版本，或者读不出来"
 
-#: ../../source/reference/api.rst:165 40556cbf7335434bb8d99ac55c57312f
+#: ../../source/reference/api.rst:165 d7495c2335124000a61126a651b15877
 msgid "Feedback"
 msgstr "反馈"
 
-#: ../../source/reference/api.rst:166 3f24948c335d4f4ba6e89792a6c47756
+#: ../../source/reference/api.rst:166 938ae657bf124954af2eaad4a19810fb
 msgid "``XPERT_ERR_FEEDBACK_INCONSISTENT`` / ``_RANGE``"
 msgstr "``XPERT_ERR_FEEDBACK_INCONSISTENT`` / ``_RANGE``"
 
-#: ../../source/reference/api.rst:167 63d02f4af58e4ae9bd349ec6c24eb3f1
+#: ../../source/reference/api.rst:167 9c9747b3e3554eb3be5a540c80e38b5b
 msgid "30–31"
 msgstr ""
 
-#: ../../source/reference/api.rst:168 c683153c6e034d3387adcb972421676a
+#: ../../source/reference/api.rst:168 1508dbe6eb1245fba6cd21bcff781d38
 msgid "self-contradictory feedback, or a value outside the vocabulary"
 msgstr "自相矛盾的反馈，或超出词表的取值"
 
-#: ../../source/reference/api.rst:169 1d2921e5dafd44cb8dd937bc4477d179
+#: ../../source/reference/api.rst:169 8c30de2a748a4c42b24fe334ae410f9e
 msgid "Role"
 msgstr "角色"
 
-#: ../../source/reference/api.rst:170 57b9dbc43efd4f1db88e431901fd9c26
+#: ../../source/reference/api.rst:170 f49a04a834e84c91ae3b8d5c8c6ec65c
 msgid "``XPERT_ERR_ROLE``"
 msgstr "``XPERT_ERR_ROLE``"
 
-#: ../../source/reference/api.rst:171 0879dfc6a0c74b908b3a503157b36e18
+#: ../../source/reference/api.rst:171 dd9d6eb423a644b8b620a6f2597f33be
 msgid "40"
 msgstr ""
 
-#: ../../source/reference/api.rst:172 ed0f4db32fcf47958aff13edb469eb90
+#: ../../source/reference/api.rst:172 d5ed0ec7556c473fa0dad1ada0844728
 msgid "a frozen threshold entered the updatable channel"
 msgstr "有冻结阈值进入了可更新通道"
 
-#: ../../source/reference/api.rst:174 7cdf4518938c4da8b8ca241bcd6014aa
+#: ../../source/reference/api.rst:174 0a23d54715b5421d8a74eb0019aa43d4
 msgid ""
 "Two of these families are almost entirely unused, and the header says so "
 "itself: ``XPERT_ERR_STATE``, ``XPERT_ERR_MODEL_VERSION`` and "
@@ -547,89 +548,89 @@ msgstr ""
 "转成字符串，而库内没有任何代码产生它们（``error.hpp:13``）。对其中之一做分支无法命中。:doc:`../evidence/boundaries`"
 " 把这一点作为限制记录下来。"
 
-#: ../../source/reference/api.rst:181 de342d26583c42d0bb2903d13cd24483
+#: ../../source/reference/api.rst:181 83391f8dbef24e4b99ea431f58619dc8
 msgid "When it says no"
 msgstr "拒绝的情形"
 
-#: ../../source/reference/api.rst:187 a9528a2299db49a79724d77bd0e56990
+#: ../../source/reference/api.rst:187 11cccbb6195949619f1260687478c071
 msgid "Code"
 msgstr "错误码"
 
-#: ../../source/reference/api.rst:188 d5d4c1df0a964fbd8a4a55aac2c4abc0
+#: ../../source/reference/api.rst:188 a47c400f10904e1296f7f52a9eed57c4
 msgid "Condition"
 msgstr "条件"
 
-#: ../../source/reference/api.rst:189 3d68e97cd00d44b3a18606e8872af5f0
+#: ../../source/reference/api.rst:189 d2068febba5e433ca251902f30e1c8c9
 msgid "What to do"
 msgstr "怎么办"
 
-#: ../../source/reference/api.rst:190 5e69d5521a2a4a48902310f25a5087d3
+#: ../../source/reference/api.rst:190 295595caf95d43d0960d8934a0dd470b
 msgid "``XPERT_ERR_NULL``"
 msgstr "``XPERT_ERR_NULL``"
 
-#: ../../source/reference/api.rst:191 7c8df4aa49db4c6ea0f8a490f168163d
-msgid "a required pointer is null (``bridge.cpp:251``)"
-msgstr "必需指针为空（``bridge.cpp:251``）"
+#: ../../source/reference/api.rst:191 7ca3a57ae1ac4917ad9d4794d14c8cdf
+msgid "a required pointer is null (``bridge.cpp:264``)"
+msgstr "必需指针为空（``bridge.cpp:264``）"
 
-#: ../../source/reference/api.rst:192 57b824f584d0487da3f1339f41701696
+#: ../../source/reference/api.rst:192 e522469b627f43fc9e22063ab5c9daa9
 msgid "pass the argument; for a load, a null path cannot be recovered"
 msgstr "把参数传进来；对加载而言，空路径无法补救"
 
-#: ../../source/reference/api.rst:193 2ac1894af2794c199b470b0fdacf952c
+#: ../../source/reference/api.rst:193 1381003fe1484eafb8cde37839c644d3
 msgid "``XPERT_ERR_RANGE``"
 msgstr "``XPERT_ERR_RANGE``"
 
-#: ../../source/reference/api.rst:194 2e7fedeeffec40daa177ea7f795378ed
+#: ../../source/reference/api.rst:194 b01a2c762c0f4d21a3cbd065ef3cb8d1
 msgid ""
 "an unknown pack id, an index outside the pack's shape, or an output "
 "buffer too small"
 msgstr "域包 id 未知、下标超出该域包的形状，或输出缓冲区过小"
 
-#: ../../source/reference/api.rst:195 e4e2f16f17e14c818a679b045b382f37
+#: ../../source/reference/api.rst:195 006d498a39bd4b94bd1d9897a2448185
 msgid "query the shape first, then size the buffer from the answer"
 msgstr "先查询形状，再按答案确定缓冲区大小"
 
-#: ../../source/reference/api.rst:196 7bb7047dbdc243d0a2d28a7ba10456ef
+#: ../../source/reference/api.rst:196 ea6318ace4304a5e9406297b16fd089c
 msgid "``XPERT_ERR_FEEDBACK_RANGE``"
 msgstr "``XPERT_ERR_FEEDBACK_RANGE``"
 
-#: ../../source/reference/api.rst:197 68d1a7ba8e4f4381b2c90bf9909da0e7
+#: ../../source/reference/api.rst:197 b897a64c54074bada54dba1699141ed4
 msgid ""
 "request or feedback text does not parse, or the model rejects the "
-"observation (``bridge.cpp:278``)"
-msgstr "请求或反馈文本解析不了，或模型拒绝这次观测（``bridge.cpp:278``）"
+"observation (``bridge.cpp:291``)"
+msgstr "请求或反馈文本解析不了，或模型拒绝这次观测（``bridge.cpp:291``）"
 
-#: ../../source/reference/api.rst:198 5d19f4c7a99943689ff3efd0266dadcb
+#: ../../source/reference/api.rst:198 7abfd1bef2f54ab0883a325eb5476d8b
 msgid "fix the JSON, or supply a value the model's vocabulary contains"
 msgstr "修正 JSON，或提供一个模型词表里有的取值"
 
-#: ../../source/reference/api.rst:199 2ac6166aa3e74497a6906700dacd5517
+#: ../../source/reference/api.rst:199 32dc0ad4491a40debd478d419529fa71
 msgid "``XPERT_ERR_MODEL_SCHEMA``"
 msgstr "``XPERT_ERR_MODEL_SCHEMA``"
 
-#: ../../source/reference/api.rst:200 7e43111dc3a7440482e0f3e43374ab40
+#: ../../source/reference/api.rst:200 50c34bd6b1bd4ae885f09e97a5fa68db
 msgid ""
 "the model file cannot be read or its header is malformed, surfaced "
 "through ``xpert_bayes_load_model``"
 msgstr "模型文件读不到或它的头损坏，经 ``xpert_bayes_load_model`` 暴露出来"
 
-#: ../../source/reference/api.rst:201 4563c4169640498eaf08bc5bf91f0af7
+#: ../../source/reference/api.rst:201 f0d4440029d54bfd9b4320af66a8cb64
 msgid "check the path and that the file is complete"
 msgstr "检查路径，并确认文件完整"
 
-#: ../../source/reference/api.rst:202 f180e2fe0ff74d25b7eba57606e661c9
+#: ../../source/reference/api.rst:202 380e69c390614b72b6eec1d3ee0ef6a7
 msgid "``XPERT_ERR_STATE_CORRUPT``"
 msgstr "``XPERT_ERR_STATE_CORRUPT``"
 
-#: ../../source/reference/api.rst:203 bafd6f1ccf9e429293740661f7db5dd6
+#: ../../source/reference/api.rst:203 9d498d6affc642db9e3ccc16c1456cce
 msgid "a stored distribution cannot be normalised during inference"
 msgstr "推理过程中存储的分布无法归一化"
 
-#: ../../source/reference/api.rst:204 10a6102656424dc0b8d124322e068f40
+#: ../../source/reference/api.rst:204 98ca2f75b06840fc849ac9b11dad67e4
 msgid "reload the model; the stored state is the problem, not the call"
 msgstr "重新加载模型；问题在存储的状态，不在这次调用"
 
-#: ../../source/reference/api.rst:206 82782e88210b48748776c441edca2ac2
+#: ../../source/reference/api.rst:206 73a8204987794e1d97a09cbb71ab02c7
 msgid ""
 "The enum declares more codes than the surface returns today. "
 "``XPERT_ERR_MODEL_VERSION``, ``XPERT_ERR_STATE_VERSION`` and "
@@ -639,53 +640,53 @@ msgstr ""
 "枚举声明的错误码比这个接口当前会返回的多。``XPERT_ERR_MODEL_VERSION``、``XPERT_ERR_STATE_VERSION``"
 " 与 ``XPERT_ERR_STATE`` 在本库里没有产生者，因此对其中之一做分支的调用方，是在对一个尚未出现的情形做分支。"
 
-#: ../../source/reference/api.rst:212 f635222075b2412f8e902ff3b433dcf4
+#: ../../source/reference/api.rst:212 f4a807477b9c4cb79fde5bc5fb577784
 msgid "What this group does not do"
 msgstr "本组不做什么"
 
-#: ../../source/reference/api.rst:214 df49b85285b144119d0fe9a5af4e70bd
+#: ../../source/reference/api.rst:214 7633c94c12364594b0b8988f335ba4a9
 msgid ""
 "It does not hide the C++ runtime. A C program still links the C++ "
 "library, as the header states."
 msgstr "它不隐藏 C++ 运行时。C 程序仍然要链接 C++ 库，正如头文件所述。"
 
-#: ../../source/reference/api.rst:216 d4cfdae0d78a47a19d2e6b42c159b2f7
+#: ../../source/reference/api.rst:216 10f8f42a32d14cbdb9d5510e87db5870
 msgid ""
 "It does not offer a per-domain wrapper for each rule pack; one indexed "
 "entry serves the packs that declare their shape."
 msgstr "它不为每个规则包提供逐域的包装；一个按索引寻址的入口服务于所有声明了自身形状的包。"
 
-#: ../../source/reference/api.rst:218 43359d0f1d6c45e6a419f9b65a8131a4
+#: ../../source/reference/api.rst:218 e10ec251de304a358a705fdf9a32ac4b
 msgid ""
 "It does not list internals: the bridges and their dispatch are outside "
 "the contract."
 msgstr "它不列出内部实现：各桥接函数及其分发都在契约之外。"
 
-#: ../../source/reference/api.rst:220 5ec24d997e4d447e8016988b8401b93d
+#: ../../source/reference/api.rst:220 40f50977205a43ef852b1895d250d567
 msgid "It does not promise cycle counts or accuracy."
 msgstr "它不承诺周期数，也不承诺精度。"
 
-#: ../../source/reference/api.rst:223 d344ec0eddde466badfd8beb1426b9c8
+#: ../../source/reference/api.rst:223 c9daaaf9c30f4dc282ab7b7a1420e370
 msgid "Related"
 msgstr "相关页面"
 
-#: ../../source/reference/api.rst:225 fc85ec76d0624f9c87ff79b7b6c11c77
+#: ../../source/reference/api.rst:225 4c35dcaae2a340038296292b7cec0cf7
 msgid "the values these calls exchange: :doc:`core`"
 msgstr "这些调用交换的值：:doc:`core`"
 
-#: ../../source/reference/api.rst:226 f022d952fad14f9cb65c547e36b680d7
+#: ../../source/reference/api.rst:226 299fe2a21abd449c9071f3d0d7abfcd9
 msgid "the engine behind the handle: :doc:`bayes`"
 msgstr "句柄背后的引擎：:doc:`bayes`"
 
-#: ../../source/reference/api.rst:227 610c99d14b7a48c2a34227e08ee9581c
+#: ../../source/reference/api.rst:227 31415d1319a445acbffe40163cda7fe1
 msgid "what a manifest contains: :doc:`pack`"
 msgstr "manifest 里有什么：:doc:`pack`"
 
-#: ../../source/reference/api.rst:228 9088a67b5f864e4693af809c9aa1bb0c
+#: ../../source/reference/api.rst:228 a5a5b03931f841289192b297cb4488ba
 msgid "the surfaces and the error families in prose: this page"
 msgstr "接口面与错误码族的文字说明：本页"
 
-#: ../../source/reference/api.rst:230 0c976253c93e4b73b8fe6b83dc237729
+#: ../../source/reference/api.rst:230 70c9209761534bde8e52e22b7ed98694
 msgid ""
 "Two claim ids cover part of this page. ``f2-rule-decidable-from-c`` "
 "covers the indexed rule entry: a delivered rule pack is decidable from C "

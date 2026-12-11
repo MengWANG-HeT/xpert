@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-11 09:09+0800\n"
+"POT-Creation-Date: 2026-12-11 09:35+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,11 +16,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/guides/walkthrough.rst:2 ac6fbe95baf147fb9c911b3dc3a0d6f8
+#: ../../source/guides/walkthrough.rst:2 ce7c19a68f824cc494a7add3c44a51f1
 msgid "One load, step by step"
 msgstr "一次装载，逐步走一遍"
 
-#: ../../source/guides/walkthrough.rst:4 f83c0ad29acb40a0996f6c50da5e1fdc
+#: ../../source/guides/walkthrough.rst:4 e84e410b037a41bda4444db25525c0ad
 msgid ""
 "Two engines live in this library and no domain declares both of them in a"
 " form one object can drive. This page follows a single dishwasher load — "
@@ -31,55 +31,55 @@ msgid ""
 " model file."
 msgstr "本库有两个引擎，而没有任何域以「一个对象就能驱动」的形式同时声明它们。本页跟着一次洗碗机装载——钢制器皿、重度污渍——走七步，最后一步把这道缺口测出来，而不是把它糊过去。下面每个数字都由本页的程序打印。它不回答这两个答案对真实机器是否成立，也不回答模型文件怎么构建。"
 
-#: ../../source/guides/walkthrough.rst:11 4623d71248a44086a6edc353788671d6
+#: ../../source/guides/walkthrough.rst:11 0fce3f47777849b49d467bf8f79d590a
 msgid "Page card"
 msgstr "页面卡片"
 
-#: ../../source/guides/walkthrough.rst:16 2887873e618b4e188b81032d49007bfd
+#: ../../source/guides/walkthrough.rst:16 6d2dd45cc4724a57afcde9a975a4080a
 msgid "**Audience**"
 msgstr "**读者**"
 
-#: ../../source/guides/walkthrough.rst:17 8fd25358c70c4625be7fc524a51cfb95
+#: ../../source/guides/walkthrough.rst:17 b6521ca9e9724dc09c942bde9ca6d666
 msgid ""
 "an engineer tracing one decision end to end, before writing either engine"
 " into an application"
 msgstr "要把某一次决策端到端追一遍、再决定把哪个引擎写进应用的工程师"
 
-#: ../../source/guides/walkthrough.rst:19 8d3776abdf364ef0bb311e80415c36a3
+#: ../../source/guides/walkthrough.rst:19 48516318eaf349f084b7d4bd059cf272
 msgid "**Question**"
 msgstr "**问题**"
 
-#: ../../source/guides/walkthrough.rst:20 29a0a8a2f0f5479eb420313cee48efcb
+#: ../../source/guides/walkthrough.rst:20 eb26dd2d20dd43bab2a3790926b17068
 msgid ""
 "what happens, in what order, and which of the two engines can I actually "
 "reach for this domain?"
 msgstr "发生了什么、按什么顺序，以及这个域我到底能用到两个引擎里的哪一个？"
 
-#: ../../source/guides/walkthrough.rst:22 a5f50f5f79c849d594908aa50677e2d1
+#: ../../source/guides/walkthrough.rst:22 f0d110a0ead34e0db016df9e88b02458
 msgid "**Before you start**"
 msgstr "**开始之前**"
 
-#: ../../source/guides/walkthrough.rst:23 09ec3515757549b28841a5e83d1dce5d
+#: ../../source/guides/walkthrough.rst:23 e991ca16c3484d178be3a48f153fc206
 msgid ""
 "the ``include/`` tree, the five translation units under ``src/``, a C++17"
 " compiler and the ETL headers"
 msgstr "``include/`` 目录树、``src/`` 下五个翻译单元、C++17 编译器与 ETL 头文件"
 
-#: ../../source/guides/walkthrough.rst:25 906b47230f034894ae1c109986ac72ec
+#: ../../source/guides/walkthrough.rst:25 ba319361917e4a359a3f22ea1e41d769
 msgid "**After this page**"
 msgstr "**读完本页**"
 
-#: ../../source/guides/walkthrough.rst:26 11fa1748f0944e8fa763abbde14d5203
+#: ../../source/guides/walkthrough.rst:26 1abf5e3257954adca6aac7baab0d9694
 msgid ""
 "you can say which steps are library work the pack answers, which are "
 "dispatch, and which engine is unreachable and why"
 msgstr "你能说出哪些步骤是包自己回答的库内工作、哪些是分派，以及哪个引擎不可达及其原因"
 
-#: ../../source/guides/walkthrough.rst:28 a8d7bc8f11ef43ed8fda753de529ef3d
+#: ../../source/guides/walkthrough.rst:28 e5c311a479354357ac979cdad2cb5e4f
 msgid "**Evidence**"
 msgstr "**证据**"
 
-#: ../../source/guides/walkthrough.rst:29 4715d111a224485fa72f45fbd2812dd1
+#: ../../source/guides/walkthrough.rst:29 43c0946d650b4ba6b7803b665c88a806
 msgid ""
 "``f2-rule-decidable-from-c``, ``f2-bayes-observation-discriminates``, "
 "``interface-split-is-declared``, ``rule-engine-zero-heap``"
@@ -87,11 +87,11 @@ msgstr ""
 "``f2-rule-decidable-from-c``、``f2-bayes-observation-discriminates"
 "``、``interface-split-is-declared``、``rule-engine-zero-heap``"
 
-#: ../../source/guides/walkthrough.rst:31 601fceebc1254e8dac60cb5198946b9b
+#: ../../source/guides/walkthrough.rst:31 d0f86a10f0e442bd9b7bdf75c9daebca
 msgid "**Out of range**"
 msgstr "**超出范围**"
 
-#: ../../source/guides/walkthrough.rst:32 1768189b2d5b45dda652c819a661bcad
+#: ../../source/guides/walkthrough.rst:32 a3d5cffd4af64883b0af113f90900acc
 msgid ""
 "a domain driven by ``rule::RuleEngine`` and ``bayes::infer`` at once; no "
 "registered domain can do that. See :doc:`choose-engine` for the choice "
@@ -100,11 +100,11 @@ msgstr ""
 "同时由 ``rule::RuleEngine`` 与 ``bayes::infer`` 驱动的域；没有已注册的域做得到。选择见 :doc"
 ":`choose-engine`，拆分见 :doc:`../framework/engines`"
 
-#: ../../source/guides/walkthrough.rst:37 708be0ebcf1545acbc75560412bac058
+#: ../../source/guides/walkthrough.rst:37 5c09b5efc2814051b15d8162b46190a2
 msgid "The task"
 msgstr "任务"
 
-#: ../../source/guides/walkthrough.rst:39 4b3fb35c68e641bbb681ee807ef7e020
+#: ../../source/guides/walkthrough.rst:39 c7bb09fccf984e3cad38880fa1030f80
 msgid ""
 "A load arrives as observations, becomes a case, and leaves as a label. "
 "Between those two ends sit seven things that can each be wrong "
@@ -116,7 +116,7 @@ msgstr ""
 "一次装载以观测进来，变成一个用例，再以标签出去。两端之间有七件事，每一件都能独立出错，而顺序本身有含义：你传的下标只有在形状之后才有意义，反馈只有在定位到"
 " cell 之后才有意义，标签只有对着给它命名的词表才有意义。"
 
-#: ../../source/guides/walkthrough.rst:45 99a853bcef504789b241440a31426c83
+#: ../../source/guides/walkthrough.rst:45 9ad05b6506414a12863718fd6bd0b561
 msgid ""
 "Dishwasher is the domain this page uses because its two halves are one "
 "header with one vocabulary — the four programmes are listed in the same "
@@ -128,40 +128,40 @@ msgstr ""
 "本页用洗碗机域，因为它的两半在同一个头文件里、共用一套词表——四个程序在两侧顺序相同，所以标签可以直接与标签比。它也正好暴露那条诚实的边界：规则半部经"
 " C 分派可达，贝叶斯半部作为模型可达，而两者都不可经由那个本可驱动二者的引擎到达。"
 
-#: ../../source/guides/walkthrough.rst:52 c48e72d136ad4b6b848cde29d8b02f0d
+#: ../../source/guides/walkthrough.rst:52 31fb1a3fde7844bf94e823a0c6197f72
 msgid ""
 "You are done when you can name, for each of the seven steps, the header "
 "that performs it and the artefact that would go red if it were wrong."
 msgstr "当你能为这七步各说出执行它的头文件、以及出错时会变红的产物时，本页就读完了。"
 
-#: ../../source/guides/walkthrough.rst:56 62a62b9487354e789bcc3f86b3d16028
+#: ../../source/guides/walkthrough.rst:56 bfcc8176bf2849f7bc98b1b877f23137
 msgid "What you need"
 msgstr "你需要什么"
 
-#: ../../source/guides/walkthrough.rst:62 8c7198286ddc4344b10845a9427cf973
+#: ../../source/guides/walkthrough.rst:62 ef80a98e6aef4099b4cd73dda6dae4a2
 msgid "Header"
 msgstr "头文件"
 
-#: ../../source/guides/walkthrough.rst:63 7ad16d34c0c54655989bb990169ab84b
+#: ../../source/guides/walkthrough.rst:63 7fbebe38bb7847b98c8f2151c6b039d5
 msgid "What it is responsible for"
 msgstr "它负责什么"
 
-#: ../../source/guides/walkthrough.rst:64 518181442db543af8d32de629431e38f
+#: ../../source/guides/walkthrough.rst:64 30af1d71265b409da86d3a39943b5d74
 msgid "``xpert/examples/dishwasher.hpp``"
 msgstr "``xpert/examples/dishwasher.hpp``"
 
-#: ../../source/guides/walkthrough.rst:65 04f049161d4e4e55a7c4f4a310ff62a2
+#: ../../source/guides/walkthrough.rst:65 faae1877023b4a8ab3f05ffbec3176cd
 msgid ""
 "the pair: ``DishwasherRulePack`` with its five enumerators and the seven "
 "decision-table members, ``DishwasherBayesPack`` with the uniform model "
 "builder call"
 msgstr "那一对：``DishwasherRulePack`` 带五个枚举与七个决策表成员，``DishwasherBayesPack`` 带均匀模型构建调用"
 
-#: ../../source/guides/walkthrough.rst:68 6a18280274b9431084f7287924e2f209
+#: ../../source/guides/walkthrough.rst:68 de3c26f608444c8abafac268fa11ffee
 msgid "``xpert/api/xpert_api.h``"
 msgstr "``xpert/api/xpert_api.h``"
 
-#: ../../source/guides/walkthrough.rst:69 1115373a1bd14bd4bf099610e7e17963
+#: ../../source/guides/walkthrough.rst:69 73632aea1e7a422e9ad2ee77dc6c9a24
 msgid ""
 "``xpert_rule_shape`` and ``xpert_rule_decide``: the by-id dispatch over "
 "``RulePackList``. This is what the program calls, not "
@@ -170,79 +170,79 @@ msgstr ""
 "``xpert_rule_shape`` 与 ``xpert_rule_decide``：跨 ``RulePackList`` 的按 id "
 "分派。程序调用的是它，不是 ``DishwasherRulePack::evaluate``"
 
-#: ../../source/guides/walkthrough.rst:72 acd88936e6934ca2b2d005983c05b7d2
+#: ../../source/guides/walkthrough.rst:72 1ac516582f5c466fbbbbf6a7b880c306
 msgid "``xpert/engine/bayes/infer.hpp``"
 msgstr "``xpert/engine/bayes/infer.hpp``"
 
-#: ../../source/guides/walkthrough.rst:73 10266d235734421094b61648c15f8f41
+#: ../../source/guides/walkthrough.rst:73 a6a6cf77bd0f4afb984f0d1850f3056d
 msgid ""
 "``infer``: locate the cell, marginalise, gate, mask, take the argmax. A "
 "free function over a ``Model``, not a class the pack satisfies"
 msgstr "``infer``：定位 cell、边缘化、门控、掩码、取 argmax。它是作用于 ``Model`` 的自由函数，不是包去满足的类"
 
-#: ../../source/guides/walkthrough.rst:75 9e992fa25d1841808059c523331736b8
+#: ../../source/guides/walkthrough.rst:75 a6fdf601a32b4edeaf18732bef9b14c9
 msgid "``xpert/engine/bayes/update.hpp``"
 msgstr "``xpert/engine/bayes/update.hpp``"
 
-#: ../../source/guides/walkthrough.rst:76 ce29052fdfc1409dbbe1bfa5e99d1584
+#: ../../source/guides/walkthrough.rst:76 d2a607d9a7c74b558de9b1679391dff6
 msgid ""
 "``apply_feedback``: the only thing that changes what the model answers on"
 " the next call"
 msgstr "``apply_feedback``：唯一会改变模型下一次回答的东西"
 
-#: ../../source/guides/walkthrough.rst:78 0bf81e30449a469c8f01f379ac371c9f
+#: ../../source/guides/walkthrough.rst:78 1fd8a570be684aa693af5960298b21ff
 msgid "``xpert/pack/conformance.hpp``"
 msgstr "``xpert/pack/conformance.hpp``"
 
-#: ../../source/guides/walkthrough.rst:79 3aee73f79c324d749a9bcf80349a8dfb
+#: ../../source/guides/walkthrough.rst:79 1e2b9bf3906f48259e39c931ec6e095a
 msgid ""
 "the decision-table contract, and the fidelity gate in front of it: it "
 "runs only for a ``Skeleton`` pack"
 msgstr "决策表契约，以及它前面的保真度闸门：只在 ``Skeleton`` 包上运行"
 
-#: ../../source/guides/walkthrough.rst:81 55537dd51d144fb18a6d50ef4782b064
+#: ../../source/guides/walkthrough.rst:81 c19f37b41b0e4e16b89a993af7cb7d2f
 msgid "``xpert/pack/domain_list.hpp``"
 msgstr "``xpert/pack/domain_list.hpp``"
 
-#: ../../source/guides/walkthrough.rst:82 c13e21b756af40d782d9da8a07a6f351
+#: ../../source/guides/walkthrough.rst:82 8aa23fe7ec8b4cefa1bc5ed572e05bc5
 msgid ""
 "the two registers. Step 7 walks them, and the registration of a Bayesian "
 "pack is what makes a domain answerable by both engines"
 msgstr "两张清单。第 7 步遍历它们，而贝叶斯包的注册正是「一个域能被两个引擎回答」的前提"
 
-#: ../../source/guides/walkthrough.rst:86 9e5c34bdfacb4b5bbd5131d04c284802
+#: ../../source/guides/walkthrough.rst:86 ce861dc01d5545c7ae0333d7b2a5b7f8
 msgid "A minimal program"
 msgstr "一个最小程序"
 
-#: ../../source/guides/walkthrough.rst:88 049ef6f924954d25abefa4e81e7927ee
+#: ../../source/guides/walkthrough.rst:88 61adc7a0368c4893ae3dc2aba7e5ff36
 msgid ""
 "The first three steps, in order — observation, case, and the rule path "
 "through the shipped dispatch:"
 msgstr "前三步，按顺序——观测、用例、以及经由已发布分派的规则路径："
 
-#: ../../source/guides/walkthrough.rst:91 78a33f014bc74718aaea4912d9add3a9
+#: ../../source/guides/walkthrough.rst:91 63872c0fce3a436dacc64880c5e0a23f
 msgid ""
 "docs/sphinx/examples/walkthrough.cxx — steps 1 to 3, ending at the C "
 "entry point"
 msgstr "docs/sphinx/examples/walkthrough.cxx — 第 1 至 3 步，止于 C 入口"
 
-#: ../../source/guides/walkthrough.rst:99 c1297f6c759a44f0afd995ed9b5def00
+#: ../../source/guides/walkthrough.rst:99 f2de91b9956a42bfaa64882fe56b29ab
 msgid "and the seventh, which is the one that decides what this page may say:"
 msgstr "以及第七步，它决定了本页能说什么："
 
-#: ../../source/guides/walkthrough.rst:101 43203124c53b401ebb280de1090a6b12
+#: ../../source/guides/walkthrough.rst:101 54b31efd2c9248fabbb75e0a0d134ac0
 msgid "docs/sphinx/examples/walkthrough.cxx — step 7, the reachability count"
 msgstr "docs/sphinx/examples/walkthrough.cxx — 第 7 步，可达性计数"
 
-#: ../../source/guides/walkthrough.rst:109 e6ab5f7f7dcd41e7b70c301d877ae7fd
+#: ../../source/guides/walkthrough.rst:109 d83303e477524e72a56a33b6d41a2fef
 msgid "It prints:"
 msgstr "它打印："
 
-#: ../../source/guides/walkthrough.rst:111 fcf04223cecf4563a336f3b47ca5da23
+#: ../../source/guides/walkthrough.rst:111 63b38f4a1d11491e8e919cbfa04a8cc5
 msgid "docs/sphinx/examples/walkthrough.expected — one load, seven steps"
 msgstr "docs/sphinx/examples/walkthrough.expected — 一次装载，七步"
 
-#: ../../source/guides/walkthrough.rst:115 08a76a1203024945b56f06c645025f56
+#: ../../source/guides/walkthrough.rst:115 6aac8cbd76af4953afd54ee816af62da
 msgid ""
 "Step by step, then. **1 — two fields.** The load is an ``Observation`` "
 "with two names set, ``ware`` and ``soil``. Two is the count of names the "
@@ -253,7 +253,7 @@ msgstr ""
 "那就逐步来。**1——两个字段。** 这次装载是一个设了两个名字的 ``Observation``：``ware`` 与 "
 "``soil``。二是程序所设名字的个数，也是包声明维度的个数；第三个字段会被携带并忽略，缺一个会读作未知而不是错误。"
 
-#: ../../source/guides/walkthrough.rst:121 35278323655046e3af4cedaa5b23b2d6
+#: ../../source/guides/walkthrough.rst:121 7dfd901513f34508bb046254818a20d5
 msgid ""
 "**2 — twenty cases.** ``input_case_count()`` is ``kWareCount * "
 "kSoilCount``, five times four, printed as the product rather than as a "
@@ -265,7 +265,7 @@ msgstr ""
 "kSoilCount``，五乘四，打印成乘积而不是字面量。二十不是谁敲进去的数：任一枚举多一个值它就变，而符合性检查正是为此把它与 "
 "``input_dim_sizes()`` 对比。"
 
-#: ../../source/guides/walkthrough.rst:127 a8d48dceed394ed7b711dd05671c87fc
+#: ../../source/guides/walkthrough.rst:127 8a1eacc7faea42a6808fb30ef34b8afe
 #, python-brace-format
 msgid ""
 "**3 — one shape, then one label.** ``xpert_rule_shape`` returns "
@@ -282,7 +282,7 @@ msgstr ""
 "id，把下标重新投影为线性下标，并自己调用 ``evaluate`` 与 ``output_label``。程序是 "
 "``intensive70``。"
 
-#: ../../source/guides/walkthrough.rst:134 29546864fee242eaa635435e3e5c1a95
+#: ../../source/guides/walkthrough.rst:134 03815c1f167046dca1b94a27ad6f4952
 msgid ""
 "**4 — zero failures.** The conformance check enumerated all twenty cells,"
 " found every declared label reachable, and found every unknown input "
@@ -297,7 +297,7 @@ msgstr ""
 " ``Skeleton``；``Frozen`` 包在同一个函数里、在枚举之前就返回，留下的报告 ``failures`` 与 "
 "``skipped`` 都是空的。"
 
-#: ../../source/guides/walkthrough.rst:141 fb834064bf6046e08f6b11cfd8a63653
+#: ../../source/guides/walkthrough.rst:141 6272cb797d1241d783cca2b7346d2fb7
 msgid ""
 "**5 — four categories, one quarter each.** The Bayesian half is a uniform"
 " prior: ``alpha = 1.0`` in every cell for all four programmes, normalised"
@@ -310,9 +310,9 @@ msgstr ""
 "``0.25``。``infer`` 在那一格上没有任何偏好理由，``argmax`` 在平局时取最小索引，所以任何反馈之前的答案是 "
 "``glass40``——第一个声明的程序，在这个域里同时也是保守的那个。"
 
-#: ../../source/guides/walkthrough.rst:147 fd11facb8ab04753800c5b7f0b5a1570
+#: ../../source/guides/walkthrough.rst:147 7f19b0a4e57e44bb95e97178187d4f47
 msgid ""
-"**6 — one feedback, one cell.** ``apply_feedback`` (``update.hpp:132``) "
+"**6 — one feedback, one cell.** ``apply_feedback`` (``update.hpp:148``) "
 "with the selection ``intensive70`` returns ``XPERT_OK`` and increments "
 "``alpha`` in exactly one of the twenty cells: the one the observation "
 "locates. Re-inferring the same load answers ``intensive70``; the other "
@@ -321,11 +321,11 @@ msgid ""
 "nineteen of twenty remain on the first declared programme."
 msgstr ""
 "**6——一条反馈，一个 cell。** 以 ``intensive70`` 为选值调用 ``apply_feedback`` "
-"（``update.hpp:132``）返回 ``XPERT_OK``，并只在二十格中的一格上把 ``alpha`` "
+"（``update.hpp:148``）返回 ``XPERT_OK``，并只在二十格中的一格上把 ``alpha`` "
 "加一：观测定位到的那一格。对同一次装载再推理，答案成了 ``intensive70``；其余十九格仍是 "
 "``glass40``，因为一格里的计数对邻居什么也没说。另外十九格里零格移动，二十格中十九格仍停在第一个声明的程序上。"
 
-#: ../../source/guides/walkthrough.rst:154 cb2e72c127654b83b77387fcc1a5c051
+#: ../../source/guides/walkthrough.rst:154 1f7209b079b541c58ba691810617ad12
 msgid ""
 "**7 — one pack declares a parse, and none of them registers a Bayes "
 "half.** The last step walks ``RulePackList`` and asks, by SFINAE, which "
@@ -342,11 +342,11 @@ msgstr ""
 "（``domain_list.hpp:49``）里有没有 ``<domain>_bayes`` 条目。答案是零。而 "
 "``DishwasherRulePack`` 满足 ``is_rule_pack_v``——五个成员类型名——引擎依然驱动不了它。"
 
-#: ../../source/guides/walkthrough.rst:163 134581cb4d8a4fff93b8885709ea6368
+#: ../../source/guides/walkthrough.rst:163 c9d7ddebf6ad48c085230537b882d5af
 msgid "Where the numbers come from"
 msgstr "这些数字从哪来"
 
-#: ../../source/guides/walkthrough.rst:165 c12e9b0d2c2b433e921578c64bb28f84
+#: ../../source/guides/walkthrough.rst:165 9917663d32e94a229287ca4122a285f4
 msgid ""
 "Two, twenty, four, zero, four, nineteen, zero. Each is a printed "
 "consequence of a declaration rather than a constant: the observed field "
@@ -361,7 +361,7 @@ msgstr ""
 "``report.failures.size()`` 与 ``report.skipped.size()``；四分之一是 1 "
 "除以同一个四；十九是二十减去更新够到的那一格。"
 
-#: ../../source/guides/walkthrough.rst:172 3a5ad78a694c4abcbc050ee82e1298a2
+#: ../../source/guides/walkthrough.rst:172 14beaaf430ed4859ad938c6bbf60b8b2
 msgid ""
 "Step 7's numbers come from two different places, which is the point. One "
 "is a count over ``RulePackList`` — ten types walked, of which some "
@@ -373,7 +373,7 @@ msgstr ""
 "``parse``。另一个是跨 ``BayesPackList`` 的 "
 "``find_bayes_manifest``——九个类型，没有一个是洗衣机。两张清单都没有写在本页：加一个包，转录就变。"
 
-#: ../../source/guides/walkthrough.rst:178 2868fe3dd310479d9dc9b401eaa832f5
+#: ../../source/guides/walkthrough.rst:178 f0a410c14e534c8b82d34bead3032264
 msgid ""
 "The four programme names are read from "
 "``model.attributes.at(\"program\").support``, not from a list kept beside"
@@ -386,27 +386,27 @@ msgstr ""
 "``output_labels()``。在这个域里两者恰好一致；``hvac_mode`` "
 "才是顺序不同的那个，而按数组位置而不是按标签文本比较，就是那个会让你白读一页的缺陷。"
 
-#: ../../source/guides/walkthrough.rst:185 155967c739d348bfb34ff208bdb2d83f
+#: ../../source/guides/walkthrough.rst:185 93fb3624916e46f89ceb624e178597cf
 msgid "How it goes wrong"
 msgstr "它会怎么出错"
 
-#: ../../source/guides/walkthrough.rst:191 71410e0ebac3463fb105db646c8d7dac
+#: ../../source/guides/walkthrough.rst:191 7fd50f230e804a48ad57c900d82647dd
 msgid "Symptom"
 msgstr "症状"
 
-#: ../../source/guides/walkthrough.rst:192 883e2834efef4f40bd907469ed74ad5e
+#: ../../source/guides/walkthrough.rst:192 da14b8e5c0524f4da6140df543371f5c
 msgid "Cause"
 msgstr "原因"
 
-#: ../../source/guides/walkthrough.rst:193 216f78611962445ea8716dcdb2241c0b
+#: ../../source/guides/walkthrough.rst:193 b06dd8e76bd24e11a9f56e7f8d596d0b
 msgid "Check"
 msgstr "检查"
 
-#: ../../source/guides/walkthrough.rst:194 4b6a86a1194a471ca2fbce7d812c0428
+#: ../../source/guides/walkthrough.rst:194 09a62ec199c249df940ac1a6c68ea119
 msgid "``rule::RuleEngine<DishwasherRulePack>`` does not compile"
 msgstr "``rule::RuleEngine<DishwasherRulePack>`` 编译不过"
 
-#: ../../source/guides/walkthrough.rst:195 6f186dac9d2444fa8fbe49fa96a85bac
+#: ../../source/guides/walkthrough.rst:195 c53d8128de1245b684562ce097027b70
 msgid ""
 "``decide`` calls ``RulePack::parse`` first. The nine example rule packs "
 "declare the decision-table surface and ``evaluate``, but neither "
@@ -416,7 +416,7 @@ msgstr ""
 "``decide`` 先调 ``RulePack::parse``。九个示例规则包声明了决策表接口和 ``evaluate``，但既没有 "
 "``parse`` 也没有 ``write_decision``，所以编译器在第一个缺失的名字处停下"
 
-#: ../../source/guides/walkthrough.rst:198 2ab0ac5ad7944da8b7836e6245b4ca0c
+#: ../../source/guides/walkthrough.rst:198 ca0a0213c04240fb8e5aa7ef1dde4a74
 msgid ""
 "this is why the program calls ``xpert_rule_decide``. Read step 7: one "
 "pack in ten declares ``parse``, and it is the one with no Bayesian half"
@@ -424,29 +424,29 @@ msgstr ""
 "这就是程序去调 ``xpert_rule_decide`` 的原因。读第 7 步：十个包里只有一个声明了 "
 "``parse``，而它正是那个没有贝叶斯半部的包"
 
-#: ../../source/guides/walkthrough.rst:200 bf89036e28554622841e787ef2226049
+#: ../../source/guides/walkthrough.rst:200 644aae05dba44c49b0ca7eb0c49282a9
 msgid "the Bayesian answer is the same programme in every cell"
 msgstr "贝叶斯答案在每一格都是同一个程序"
 
-#: ../../source/guides/walkthrough.rst:201 52bd09952c634ea681924aa69a0a5dc3
+#: ../../source/guides/walkthrough.rst:201 0f24b358d2f9447192f286aaa410710c
 msgid ""
 "a uniform model gives every cell equal counts and ``argmax`` takes the "
 "lowest index, so with no evidence the answer cannot be anything but the "
 "first declared value"
 msgstr "均匀模型让每一格的计数相等，而 ``argmax`` 取最小索引，所以没有证据时答案不可能是第一个声明值以外的任何东西"
 
-#: ../../source/guides/walkthrough.rst:204 2cf7757fb51d490e83444b4c0653a500
+#: ../../source/guides/walkthrough.rst:204 3087338d400a4d3590bbf18900f0c704
 msgid ""
 "count the labels before any feedback. Step 5 prints four equal "
 "probabilities; step 6 is the only place a cell differs, and it differs "
 "because a count was added there"
 msgstr "在任何反馈之前数一遍标签。第 5 步打印四个相等的概率；第 6 步是唯一有格发生变化的地方，而变化的原因是那一格被加了计数"
 
-#: ../../source/guides/walkthrough.rst:207 46278fbb8fe34c7699c23282b6aa78e1
+#: ../../source/guides/walkthrough.rst:207 9a3dcc78880d47a4a2c3a113c33c33a8
 msgid "feedback returns ``XPERT_OK`` and the answer does not move"
 msgstr "反馈返回 ``XPERT_OK``，答案却不动"
 
-#: ../../source/guides/walkthrough.rst:208 0fbd8ab5a1684711a96c5c5ce9481fa5
+#: ../../source/guides/walkthrough.rst:208 f40c0578d3aa4498815d0a5c1b70ad5b
 msgid ""
 "the selection is correct but the observation did not locate a cell: an "
 "unobserved dimension leaves the update to ``m0_alpha`` and skips "
@@ -456,7 +456,7 @@ msgstr ""
 "选值是对的，但观测没有定位到 cell：维度未被观测时，更新只落到 ``m0_alpha``，完全跳过 "
 "``alpha``。把该给裸值的地方给成包装值，是另一种「被接受却什么都没改」"
 
-#: ../../source/guides/walkthrough.rst:212 d657641f065c4d3ea3c2981304b67f32
+#: ../../source/guides/walkthrough.rst:212 2a8a3567593748ee88a10d072f17a602
 msgid ""
 "re-infer the same load and compare. If it did not move, print the return "
 "code and the cell; ``XPERT_ERR_FEEDBACK_RANGE`` names the wrapped case "
@@ -465,11 +465,11 @@ msgstr ""
 "对同一次装载再推理并比较。若没动，打印返回码与该 cell；``XPERT_ERR_FEEDBACK_RANGE`` "
 "指认包装值那种，静默无操作指认另一种"
 
-#: ../../source/guides/walkthrough.rst:215 ba051c64e1d04c20b0ae0f52039e5b79
+#: ../../source/guides/walkthrough.rst:215 130f8deadca74ad1a35d783229fc681c
 msgid "the same index means different things to the two halves"
 msgstr "同一个下标对两半意味着不同的东西"
 
-#: ../../source/guides/walkthrough.rst:216 175306569d404eb0bfbf5e5e0d758ef7
+#: ../../source/guides/walkthrough.rst:216 95f14ec40a0a484f84b08c20874b6c78
 msgid ""
 "the rule side indexes ``Ware`` enumerators, the Bayesian side indexes the"
 " vocabulary strings in ``shared.vocabularies``, and nothing in the type "
@@ -478,18 +478,18 @@ msgstr ""
 "规则侧索引的是 ``Ware`` 枚举，贝叶斯侧索引的是 ``shared.vocabularies`` "
 "里的词表字符串，而类型系统没有把两个顺序绑在一起"
 
-#: ../../source/guides/walkthrough.rst:219 74c35daf003b46a78510763e3e683c9a
+#: ../../source/guides/walkthrough.rst:219 d6c21b7833b649b68dd9603926076b1c
 msgid ""
 "compare the two spellings, as steps 1 and 4 print them. A reordered "
 "enumerator still compiles, still conforms, and silently answers for the "
 "wrong material"
 msgstr "像第 1 步与第 4 步那样把两种拼写并排看。重排枚举照样编译、照样自洽，然后静默地按错误的材质作答"
 
-#: ../../source/guides/walkthrough.rst:224 91bfdd9518e5492d9e4c82cc333b549b
+#: ../../source/guides/walkthrough.rst:224 abdddd0f2f954899a2cb136aed6caa13
 msgid "Evidence"
 msgstr "证据"
 
-#: ../../source/guides/walkthrough.rst:226 9d9a3e83b93c4affa19f5956e8f01855
+#: ../../source/guides/walkthrough.rst:226 4e0424458211472aa2912635e61742ca
 msgid ""
 "Four claim ids cover part of this page. ``f2-rule-decidable-from-c`` "
 "covers step 3: the by-id dispatch reaches every example rule pack from C,"
@@ -508,7 +508,7 @@ msgstr ""
 "declared`` 覆盖第 4 步与第 7 步——拆分是声明出来的模式，每个引擎一个探针，而不是共享实现。``rule-engine-zero-"
 "heap`` 在宿主测量所能支撑的层级上，覆盖第 3 步依赖的确定性。"
 
-#: ../../source/guides/walkthrough.rst:236 c66e9f896fa1498887a624c077139095
+#: ../../source/guides/walkthrough.rst:236 91007d1f1e044336b45c3b01780d3fb1
 msgid ""
 "No claim id covers the seven-step sequence, the numbers 2, 20, 4, 0, 4, "
 "19 and 0, or the reachability count in step 7 — those are printed by this"
@@ -525,17 +525,17 @@ msgstr ""
 " 与 ``bayes::infer`` 驱动，而第 7 "
 "步是那次测量，不是免责声明。它也不声称反馈之后规则答案与贝叶斯答案一致——它们在这里一致，是因为反馈取自规则答案，那是更新的演示，不是一致的证明。"
 
-#: ../../source/guides/walkthrough.rst:246 0e310db88e104bdd946a0754cf8ebe61
+#: ../../source/guides/walkthrough.rst:246 137747e701914b7fbc90c70835a8a6fe
 msgid "Figure"
 msgstr "图"
 
-#: ../../source/guides/walkthrough.rst:253 000bf883ede948b18375ffba5c87075c
+#: ../../source/guides/walkthrough.rst:253 ce0902a5356c4821b30b57bb74eb73d7
 msgid ""
 "the twenty dishwasher cells after one feedback, coloured by the programme"
 " returned"
 msgstr "一次反馈之后的二十个洗碗机格，按返回的程序着色"
 
-#: ../../source/guides/walkthrough.rst:253 2b002303c9554d5fa4baeb1416a37f45
+#: ../../source/guides/walkthrough.rst:253 05867d1a7e8c4da38ebf05a928a71c82
 msgid ""
 "The Bayesian half over all twenty cells after step 6. One cell is "
 "``intensive70`` — ``steel + heavy``, the load this page follows — and the"
@@ -550,7 +550,7 @@ msgstr ""
 "``alpha``，没有碰邻居。**它不展示概率、置信度或规则表：每一格都是某个分布上的 "
 "argmax，而那些分布里若存在非零证据，只可能落在这二十格中的某一格。**"
 
-#: ../../source/guides/walkthrough.rst:260 63b710e2521746689488c366bc8157c8
+#: ../../source/guides/walkthrough.rst:260 6e1657dda15a4fec92b5747741067f07
 msgid "docs/sphinx/examples/walkthrough.csv — the twenty cells behind the figure"
 msgstr "docs/sphinx/examples/walkthrough.csv — 图背后的二十个格"
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 18:12+0800\n"
+"POT-Creation-Date: 2026-12-11 09:35+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -20,12 +20,12 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 
 #: ../../source/bayesian/learning-from-feedback.rst:2
-#: 2d856cd87c9b4ba9aca2b5b87bfbb0ef
+#: 0a94c3ec315f403c999e9fbc41717187
 msgid "Learning from feedback: what one call changes"
 msgstr "从反馈中学习：一次调用改变了什么"
 
 #: ../../source/bayesian/learning-from-feedback.rst:4
-#: 4766c765dc5b41aaa69de88f4b30ce6a
+#: c5780e7ff2a04d418f6152be2b4e4960
 msgid ""
 "This page answers what ``apply_feedback`` writes, in which units, and "
 "what its return code does not tell you. It does not answer how to choose "
@@ -38,93 +38,93 @@ msgstr ""
 ":doc:`../reference/bayes`。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:10
-#: 995dedd0fd19425fa224b38b9b52db8b
+#: aac361f6768b4747b679b972bfad07c5
 msgid "One call, in one paragraph"
 msgstr "一次调用，一段话说完"
 
 #: ../../source/bayesian/learning-from-feedback.rst:12
-#: 905d3ee799ba449985f54ef84c9f8ba5
+#: a5bc1d2c45b34beea5a0d1f1caafea30
 msgid ""
 "``apply_feedback`` takes the model by reference and a record of three "
 "fields: the observation, the chosen values, and the values that were "
-"recommended (``update.hpp:29``). It validates the observation against the"
-" model's own condition schemas (``update.hpp:133``), refuses a selection "
-"set that contradicts itself (``update.hpp:138``), then walks the "
+"recommended (``update.hpp:32``). It validates the observation against the"
+" model's own condition schemas (``update.hpp:149``), refuses a selection "
+"set that contradicts itself (``update.hpp:154``), then walks the "
 "selections. For each selection it drops a gated sentinel "
-"(``update.hpp:155``), maps the value to an index in that target's support"
-" (``update.hpp:158``), increments the fallback row unless the attribute "
-"is frozen (``update.hpp:167``), and increments one cell of the count "
-"table when every observed dimension can be located (``update.hpp:216``). "
+"(``update.hpp:171``), maps the value to an index in that target's support"
+" (``update.hpp:174``), increments the fallback row unless the attribute "
+"is frozen (``update.hpp:185``), and increments one cell of the count "
+"table when every observed dimension can be located (``update.hpp:234``). "
 "It returns a code and nothing else; the arrays are the only record that a"
-" call happened (``update.hpp:132``, ``model.hpp:13``)."
+" call happened (``update.hpp:148``, ``model.hpp:13``)."
 msgstr ""
 "``apply_feedback`` "
-"以引用方式接收模型和一个三字段的记录：观测、被选中的值，以及曾被推荐的值（``update.hpp:29``）。它拿模型自己的条件模式校验观测（``update.hpp:133``），拒绝自相矛盾的选择集（``update.hpp:138``），然后遍历这些选择。对每个选择，它丢掉被门控的哨兵值（``update.hpp:155``），把值映射到该目标支撑集里的下标（``update.hpp:158``），除非属性被冻结，否则给回退行加一（``update.hpp:167``），并在每个被观测维度都能定位时给计数表的一个"
-" cell "
-"加一（``update.hpp:216``）。它只返回一个码，别的什么都没有；数组是调用发生过的唯一记录（``update.hpp:132``、``model.hpp:13``）。"
+"以引用方式接收模型和一个三字段的记录：观测、被选中的值，以及曾被推荐的值（``update.hpp:32``）。它拿模型自己的条件模式校验观测（``update.hpp:149``），拒绝自相矛盾的选择集（``update.hpp:154``），然后遍历这些选择。对每个选择，它丢掉被门控的哨兵值（``update.hpp:171``），把值映射到该目标支撑集里的下标（``update.hpp:174``），除非属性被冻结，否则给回退行加一（``update.hpp:185``），并在每个被观测维度都能定位时给计数表的一个 "
+"cell "
+"加一（``update.hpp:234``）。它只返回一个码，别的什么都没有；数组是调用发生过的唯一记录（``update.hpp:148``、``model.hpp:13``）。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:25
-#: 36b5941e78a34bb2a267b8041f2b9160
+#: 543fd4dcf71d40729bdff58a2ed88adc
 msgid "The arithmetic of one increment"
 msgstr "一次增量的算术"
 
 #: ../../source/bayesian/learning-from-feedback.rst:27
-#: bb5f101258a7477189e7c8bdde01824e
+#: ab1f45b1f3e5494a8aff9196653ccee6
 msgid "Two writes can happen per attribute, and they are not symmetric."
 msgstr "每个属性可能发生两次写入，而它们并不对称。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:29
-#: 4376938f322c4f469022849b2b5f7b00
+#: d1b85df5870b490887490e41fd95a503
 msgid "Which counter moves"
 msgstr "哪个计数器会动"
 
 #: ../../source/bayesian/learning-from-feedback.rst:33
-#: 252190dd3a9f406f9fc322a4cede3cb2
+#: 37ca42cc1d6b4abdac4b7d1306955ac8
 msgid "Write"
 msgstr "写入"
 
 #: ../../source/bayesian/learning-from-feedback.rst:34
-#: cf8ab41ee2864d399f7f6d0ca285ac3e
+#: 887edb5bf94441d1b56d5014702d1d21
 msgid "Condition"
 msgstr "条件"
 
 #: ../../source/bayesian/learning-from-feedback.rst:35
-#: 720d7544c1254c0abde96bb910834cce
+#: e2959ce0158b4b3fa8dfffe4cd81042c
 msgid "How much"
 msgstr "多少"
 
 #: ../../source/bayesian/learning-from-feedback.rst:36
-#: 7feb79f8f6b044faa26c5c54652c3c0e
+#: aac646937a924c8e8baf64b8cf34ee9f
 msgid "``m0_alpha[bin]``"
 msgstr "``m0_alpha[bin]``"
 
 #: ../../source/bayesian/learning-from-feedback.rst:37
-#: 6ee9d529bdc843439f5406ea556f0b52
+#: 061a63fbf2d949789455a86ca3d0e513
 msgid "the attribute is not frozen"
 msgstr "属性没有被冻结"
 
 #: ../../source/bayesian/learning-from-feedback.rst:38
-#: f64ab723339145fdbcea02f8a382e18c
-msgid "one, even when the cell cannot be located (``update.hpp:170``)"
-msgstr "一，即使 cell 无法定位（``update.hpp:170``）"
+#: 668f98154ccb4d64a0bcf2460eeb862c
+msgid "one, even when the cell cannot be located (``update.hpp:188``)"
+msgstr "一，即使 cell 无法定位（``update.hpp:188``）"
 
 #: ../../source/bayesian/learning-from-feedback.rst:39
-#: f18cf78b46ff42af89c23f0579a5d719
+#: 4c1cb9c3d94e44aabd19bfd908c59737
 msgid "``alpha[cell, bin]``"
 msgstr "``alpha[cell, bin]``"
 
 #: ../../source/bayesian/learning-from-feedback.rst:40
-#: 616de76e369f4945987f151ea2d7be7c
+#: 4e86b0ae255e4fdc89a5af977a47e192
 msgid "every observed and upstream dimension was located"
 msgstr "每个被观测的维度和上游维度都已定位"
 
 #: ../../source/bayesian/learning-from-feedback.rst:41
-#: d45f1b6bf20a42ddbf05cd73b2a10131
-msgid "one, and skipped entirely otherwise (``update.hpp:216``)"
-msgstr "一；否则整次写入跳过（``update.hpp:216``）"
+#: 4078cf3bc21f486183d0b9be000e7c1a
+msgid "one, and skipped entirely otherwise (``update.hpp:234``)"
+msgstr "一；否则整次写入跳过（``update.hpp:234``）"
 
 #: ../../source/bayesian/learning-from-feedback.rst:43
-#: 5a8f4f039bf44c4b9940f412121bc66b
+#: a7c0d20ded184285b460c7bc919a29ea
 msgid ""
 "The increment is a literal one. There is no weight, learning rate, decay "
 "or per-call multiplier in the function (``update.hpp:13``). A feedback is"
@@ -132,7 +132,7 @@ msgid ""
 msgstr "增量就是字面的一。函数里没有权重、学习率、衰减或按调用计的乘数（``update.hpp:13``）。一次反馈就是一次想象中的观测，记在被选中的值上。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:47
-#: c3233599431643f782f424685da47b88
+#: fb3bb6e171d648ebbf830d38b274e3a1
 msgid ""
 "The result is a probability because inference divides the row by its sum "
 "before it does anything else (``infer.hpp:148``). Only the ratios matter:"
@@ -147,7 +147,7 @@ msgstr ""
 "是在归一化后的向量上取的（``infer.hpp:1120``）。所以计数不是分数、不是置信度、也不是差距。它是浓度，它的含义相对于同一行里的其他条目。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:54
-#: d72cb6d29e244f819c807155cef39199
+#: 2f2f58a0c6864880980a902d61a23e5b
 msgid ""
 "The increment ignores the mask: a selection can add a count to a masked "
 "value, and inference applies the mask during normalisation "
@@ -158,16 +158,16 @@ msgid ""
 "and that can change the visible answer."
 msgstr ""
 " "
-"增量忽略掩码：一次选择可以给一个被掩码的值加上计数，而推理在归一化时应用掩码（``infer.hpp:152``）。一旦这一行被用上，那个隐藏的计数会从可见分布里约掉。它仍能改变用哪一行：空 "
-"cell 的判定读的是原始行（``infer.hpp:97``），所以隐藏值上的计数可以把该属性从回退行挪到这一行，而那会改变可见的答案。"
+"增量忽略掩码：一次选择可以给一个被掩码的值加上计数，而推理在归一化时应用掩码（``infer.hpp:152``）。一旦这一行被用上，那个隐藏的计数会从可见分布里约掉。它仍能改变用哪一行：空"
+" cell 的判定读的是原始行（``infer.hpp:97``），所以隐藏值上的计数可以把该属性从回退行挪到这一行，而那会改变可见的答案。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:63
-#: 11695ed404bc41988d64a927005cfe7c
+#: af717cc1e00640468559d49da907c701
 msgid "The prior-strength continuum"
 msgstr "先验强度的连续谱"
 
 #: ../../source/bayesian/learning-from-feedback.rst:65
-#: f0302dd4ff19446c9a7e90bc4de97667
+#: 10c5253f62ff4d5185668f9d326adea4
 msgid ""
 "``prior_strength`` is not part of the update. It appears in one function,"
 " ``inject_direct_prior`` (``prior.hpp:26``), which writes a row from two "
@@ -185,7 +185,7 @@ msgstr ""
 "（``prior.hpp:30``）。结果是一个浓度向量，所以强度与计数同单位——是落在一个值上的伪观测数，不是百分比，也不是逐域权重。这次写入是赋值，不是累加（``prior.hpp:32``），所以那一行里已有的计数会被替换，而不是保留。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:74
-#: 41421f655c9a4a2b9bb5ba3cc48663f0
+#: 65e03660909d48f5b898bad49a461da4
 msgid ""
 "That is what makes it dimension-free: the same strength means the same "
 "number of real counts before a rival takes the lead. With the preferred "
@@ -202,7 +202,7 @@ msgstr ""
 "次，因为计数相等时平局已经判给较小下标。强度是一个旋钮，量出专家的选择值抵得上多少次纠正。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:82
-#: dadf4605f17e4d2fb94f64ef0541d392
+#: 6d1f69e0d7e14165a5083b44d000431e
 msgid ""
 "Two caveats belong to the function. It never validates ``k_star``: an "
 "index outside the row writes ``base_prior`` everywhere and encodes no "
@@ -217,12 +217,12 @@ msgstr ""
 " ``apply_feedback`` 从不读强度，调用之后再改它对已写入的计数没有追溯效力。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:90
-#: 9b2c6972f9ae4722b5546bd0c8357d3c
+#: b1a29c37f4ad4f329345686e6d567a91
 msgid "Abstention and missing observations"
 msgstr "弃权与缺失的观测"
 
 #: ../../source/bayesian/learning-from-feedback.rst:92
-#: 2457a67d14a24fcba8d864bd28a01483
+#: 65ee6d255c414c6aa523172a36c9d195
 msgid ""
 "One function locates a dimension, and it answers the same ``-1`` for four"
 " different facts: the field is absent (``infer.hpp:299``), the wrapper "
@@ -231,7 +231,7 @@ msgid ""
 "``infer.hpp:54``), or a category is not in the vocabulary "
 "(``infer.hpp:349``). Every caller folds the four together. Inference adds"
 " the dimension name to one ``missing`` list (``infer.hpp:678``); feedback"
-" sets ``skip_cell`` and stops locating (``update.hpp:188``). \"Was not "
+" sets ``skip_cell`` and stops locating (``update.hpp:206``). \"Was not "
 "sent\" and \"was sent but cannot be placed\" are one state, and neither "
 "the model nor the caller can tell which happened from the answer alone."
 msgstr ""
@@ -240,10 +240,10 @@ msgstr ""
 "``infer.hpp:54`` 的 "
 "``-1``），或者类别不在词表里（``infer.hpp:349``）。每个调用方都把四种情况折在一起。推理把维度名加进一个 "
 "``missing`` 列表（``infer.hpp:678``）；反馈设置 ``skip_cell`` "
-"并停止定位（``update.hpp:188``）。“没有发来”和“发来了但放不进去”是同一种状态，而模型和调用方都无法只凭答案分辨是哪一种。"
+"并停止定位（``update.hpp:206``）。“没有发来”和“发来了但放不进去”是同一种状态，而模型和调用方都无法只凭答案分辨是哪一种。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:103
-#: d68b55cdd24d47358b8a9099a42c517b
+#: 4b7c89d304114a1994178dd1f8740fef
 msgid ""
 "The cost is paid at the answer, not at the call. When a dimension is "
 "missing and its declared rule permits a fallback, the attribute answers "
@@ -251,14 +251,14 @@ msgid ""
 "mask taken over every value the missing dimension could have had "
 "(``infer.hpp:460``). That distribution does not depend on the value that "
 "was sent. If the attribute is frozen, feedback cannot move that fallback "
-"either (``update.hpp:167``), so an input the engine cannot read stays at "
+"either (``update.hpp:185``), so an input the engine cannot read stays at "
 "the declared answer however often it is corrected."
 msgstr ""
 "代价付在答案上，而不是付在调用上。当某个维度缺失、且它声明的规则允许回退时，该属性从 ``m0_alpha`` "
-"作答（``infer.hpp:709``），并与一个保守掩码取交集，该掩码覆盖缺失维度本可能取到的每个值（``infer.hpp:460``）。那个分布不依赖于实际发来的值。如果属性被冻结，反馈也无法移动那个回退（``update.hpp:167``），所以一个引擎读不懂的输入，无论被纠正多少次，都停在声明的答案上。"
+"作答（``infer.hpp:709``），并与一个保守掩码取交集，该掩码覆盖缺失维度本可能取到的每个值（``infer.hpp:460``）。那个分布不依赖于实际发来的值。如果属性被冻结，反馈也无法移动那个回退（``update.hpp:185``），所以一个引擎读不懂的输入，无论被纠正多少次，都停在声明的答案上。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:111
-#: 3ccd393978154ca4b8f2347e25e2843d
+#: a66eb7c5012e429b8bac7ff1c34e7c7f
 msgid ""
 "A binned value above the last edge is clamped into the last bin "
 "(``infer.hpp:51``), while one below the first edge is unplaceable "
@@ -270,137 +270,140 @@ msgid ""
 "``observed`` (``infer.hpp:1022``)."
 msgstr ""
 " "
-"高于最后一个边界的分箱值会被夹进最后一箱（``infer.hpp:51``），而低于第一个边界的值无法定位（``infer.hpp:54``）。一个声明为 "
-"``m0_fallback`` "
-"的维度完全跳过请求校验器里的词表检查（``infer.hpp:1044``），所以模型放不进去的软值会被接受而不是被拒绝。校验器只对既不声明回退、也不声明二值化规则的维度严格，而且只对以 "
-"``observed`` 开头的来源严格（``infer.hpp:1022``）。"
+"高于最后一个边界的分箱值会被夹进最后一箱（``infer.hpp:51``），而低于第一个边界的值无法定位（``infer.hpp:54``）。一个声明为"
+" ``m0_fallback`` "
+"的维度完全跳过请求校验器里的词表检查（``infer.hpp:1044``），所以模型放不进去的软值会被接受而不是被拒绝。校验器只对既不声明回退、也不声明二值化规则的维度严格，而且只对以"
+" ``observed`` 开头的来源严格（``infer.hpp:1022``）。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:120
-#: 2fafc66300d64c9cb89a0a1d78696c23
+#: 5bbac285d9194a94bdd5437547bd26a0
 msgid "Structural conflicts, and the domain they were written for"
 msgstr "结构性冲突，以及它们是为哪个域写的"
 
 #: ../../source/bayesian/learning-from-feedback.rst:122
-#: 96ca6dfbdf5a496abff2ba43ef73abc0
+#: 8f127b1c20c645beafd8990e81bca5ca
 msgid ""
 "Before any count moves, the selections are checked for a contradiction "
-"(``update.hpp:138``). The check knows five keys: "
+"(``update.hpp:154``). The check knows five keys: "
 "``execution_plan.prewash`` against ``execution_plan.soak_minutes`` "
-"(``update.hpp:106``), and ``execution_plan.dry_enabled`` against "
+"(``update.hpp:119``), and ``execution_plan.dry_enabled`` against "
 "``execution_plan.dry_temperature_c`` and ``execution_plan.dry_minutes`` "
-"(``update.hpp:117``)."
+"(``update.hpp:130``)."
 msgstr ""
-"在任何计数移动之前，选择集会先做矛盾检查（``update.hpp:138``）。检查认识五个键：``execution_plan.prewash``"
-" 对 ``execution_plan.soak_minutes`` （``update.hpp:106``），以及 "
+" "
+"在任何计数移动之前，选择集会先做矛盾检查（``update.hpp:154``）。检查认识五个键：``execution_plan.prewash`` "
+"对 ``execution_plan.soak_minutes`` （``update.hpp:119``），以及 "
 "``execution_plan.dry_enabled`` 对 ``execution_plan.dry_temperature_c`` 和 "
-"``execution_plan.dry_minutes`` （``update.hpp:117``）。"
+"``execution_plan.dry_minutes`` （``update.hpp:130``）。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:128
-#: 3b60bb3f6b714c2e8a249934ce009dd8
+#: 5312b776a8d34a339ad61339a571b28c
 msgid ""
 "Those are one domain's field names, hard-coded in the engine "
 "(``update.hpp:9``). A selection set that uses other keys produces an "
 "empty list, so the same contradiction expressed in different keys is "
 "accepted and counted. The attribute header has a ``constraints`` member "
 "for exactly this kind of statement (``model.hpp:69``); the loader copies "
-"it (``model.cpp:118``) and no update or inference code reads it. The "
+"it (``model.cpp:119``) and no update or inference code reads it. The "
 "check is also typed optimistically: it calls ``get_int`` on the "
-"selections (``update.hpp:107``), and that accessor answers zero for a "
+"selections (``update.hpp:120``), and that accessor answers zero for a "
 "string (``json.hpp:11``), so a selection of the wrong type can satisfy or"
 " violate the rule as the integer zero."
 msgstr ""
 " "
 "那是一个域的字段名，硬编码在引擎里（``update.hpp:9``）。使用其他键的选择集会产生一个空列表，所以同样的矛盾换一套键来表达就会被接受并计数。属性头有一个正是为这类陈述准备的 "
 "``constraints`` "
-"成员（``model.hpp:69``）；加载器会复制它（``model.cpp:118``），而没有任何更新或推理代码读它。这项检查的取值方式还很乐观：它对选择集调用 "
-"``get_int`` （``update.hpp:107``），而那个访问器对字符串回答 "
+"成员（``model.hpp:69``）；加载器会复制它（``model.cpp:119``），而没有任何更新或推理代码读它。这项检查的取值方式还很乐观：它对选择集调用 "
+"``get_int`` （``update.hpp:120``），而那个访问器对字符串回答 "
 "0（``json.hpp:11``），所以类型错误的选择可以按整数 0 满足或违反规则。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:139
-#: c4151d0f8e38406a8f3ba97a08f6deb5
+#: a049823102a14908acea909533b6ee4b
 msgid "There is no rollback"
 msgstr "没有回滚"
 
 #: ../../source/bayesian/learning-from-feedback.rst:141
-#: ebdcd27c1f194e5cbd9775da9b168449
+#: dcdf6378edef4165a5b4ebef81b5e833
 msgid ""
-"The function edits the model as it iterates (``update.hpp:142``) and has "
+"The function edits the model as it iterates (``update.hpp:158``) and has "
 "no staging, snapshot or undo (``update.hpp:11``). A later selection that "
-"fails — an unknown target (``update.hpp:148``), a value outside the "
-"support (``update.hpp:160``), a missing ``alpha`` array "
-"(``update.hpp:176``) — returns immediately, and the increments already "
+"fails — an unknown target (``update.hpp:164``), a value outside the "
+"support (``update.hpp:176``), a missing ``alpha`` array "
+"(``update.hpp:194``) — returns immediately, and the increments already "
 "made for earlier selections stay."
 msgstr ""
-"函数边遍历边修改模型（``update.hpp:142``），没有暂存、快照或撤销（``update.hpp:11``）。后面某个选择失败时——未知目标（``update.hpp:148``）、值超出支撑集（``update.hpp:160``）、缺少"
-" ``alpha`` 数组（``update.hpp:176``）——函数立刻返回，而为更早选择已经做过的增量留了下来。"
+" "
+"函数边遍历边修改模型（``update.hpp:158``），没有暂存、快照或撤销（``update.hpp:11``）。后面某个选择失败时——未知目标（``update.hpp:164``）、值超出支撑集（``update.hpp:194``）、缺少 "
+"``alpha`` 数组（``update.hpp:176``）——函数立刻返回，而为更早选择已经做过的增量留了下来。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:147
-#: edd19269cdb44959a4bf1a174d3e131e
+#: ff588c9929314623841dd0deee80fde1
 msgid ""
 "\"Earlier\" means earlier in the map's key order, not earlier in "
 "``topology_order``: the selections are a ``std::map`` (``json.hpp:37``) "
-"and the loop walks it in lexicographic order (``update.hpp:142``). So "
+"and the loop walks it in lexicographic order (``update.hpp:158``). So "
 "which attributes survive a failed call is decided by how their names "
 "sort. The return code does not say whether anything moved; to know, "
 "compare the arrays before and after."
 msgstr ""
 "“更早”指的是在 map 的键序里更早，而不是在 ``topology_order`` 里更早：选择集是一个 ``std::map`` "
-"（``json.hpp:37``），循环按字典序遍历它（``update.hpp:142``）。所以哪些属性能在一次失败的调用中幸存，取决于它们的名字怎么排序。返回码不说明有没有东西动过；要知道，就对比调用前后的数组。"
+"（``json.hpp:37``），循环按字典序遍历它（``update.hpp:158``）。所以哪些属性能在一次失败的调用中幸存，取决于它们的名字怎么排序。返回码不说明有没有东西动过；要知道，就对比调用前后的数组。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:154
-#: 645c35ba382542e39efe9c422b11f7e2
+#: ab2c4fadb4894bdb854988f7b2926e29
 msgid "What one feedback proves, and what it does not"
 msgstr "一次反馈证明了什么，又没有证明什么"
 
 #: ../../source/bayesian/learning-from-feedback.rst:156
-#: 1f1c0a0ba5164f7a89dbb37cf5b257cf
+#: b14bc5e1db74484eb73bceedb593b80a
 msgid ""
 "A successful call proves the loop ran: the observation passed validation "
-"(``update.hpp:133``), the selections were walked in key order "
-"(``update.hpp:142``), and each selection that was not a gate sentinel was"
-" mapped against its target's support (``update.hpp:158``). It returns "
-"success only after the loop reaches its end (``update.hpp:221``), and the"
+"(``update.hpp:149``), the selections were walked in key order "
+"(``update.hpp:158``), and each selection that was not a gate sentinel was"
+" mapped against its target's support (``update.hpp:174``). It returns "
+"success only after the loop reaches its end (``update.hpp:239``), and the"
 " next inference reads whatever the loop wrote (``infer.hpp:116``)."
-msgstr "一次成功的调用证明循环跑完了：观测通过了校验（``update.hpp:133``），选择集按键序被遍历（``update.hpp:142``），每个不是门控哨兵值的选项都对照它目标的支撑集做了映射（``update.hpp:158``）。它只在循环走到尽头之后返回成功（``update.hpp:221``），而下一次推理读到的是循环写下的东西（``infer.hpp:116``）。"
+msgstr "一次成功的调用证明循环跑完了：观测通过了校验（``update.hpp:149``），选择集按键序被遍历（``update.hpp:174``），每个不是门控哨兵值的选项都对照它目标的支撑集做了映射（``update.hpp:158``）。它只在循环走到尽头之后返回成功（``update.hpp:239``），而下一次推理读到的是循环写下的东西（``infer.hpp:116``）。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:163
-#: 2801536916f2461eafb77f64d818b28c
+#: 6aa850eee6c344b8ae36963521feaa1a
 msgid ""
 "It does not prove that any count moved. A selection equal to the gate's "
-"sentinel value is dropped before counting (``update.hpp:155``); a frozen "
-"attribute skips the fallback write (``update.hpp:167``); an observation "
-"that cannot be located skips the cell write (``update.hpp:188``). When "
+"sentinel value is dropped before counting (``update.hpp:171``); a frozen "
+"attribute skips the fallback write (``update.hpp:185``); an observation "
+"that cannot be located skips the cell write (``update.hpp:206``). When "
 "the last two coincide, the call succeeds with no array changed."
 msgstr ""
-"它不证明有任何计数动过。取值等于门哨兵值的选择在计数之前就被丢掉（``update.hpp:155``）；冻结属性跳过回退写入（``update.hpp:167``）；定位失败的观测跳过"
-" cell 写入（``update.hpp:188``）。当后两者同时发生时，调用成功而一个数组都没变。"
+" "
+"它不证明有任何计数动过。取值等于门哨兵值的选择在计数之前就被丢掉（``update.hpp:171``）；冻结属性跳过回退写入（``update.hpp:185``）；定位失败的观测跳过 "
+"cell 写入（``update.hpp:206``）。当后两者同时发生时，调用成功而一个数组都没变。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:169
-#: e1ca26b1ee7d490c814ce4ea89caf196
+#: ca3f8572003a40aca9b17573b277c817
 msgid ""
 "Nor does it prove the preference worth following. One count is one count "
 "(``update.hpp:13``); the record carries no identity, no timestamp and no "
-"weight (``update.hpp:29``), and the recommended value it carries is never"
+"weight (``update.hpp:32``), and the recommended value it carries is never"
 " read by the update — the loop iterates the selections "
-"(``update.hpp:142``). Nothing checks that the person who corrected the "
+"(``update.hpp:158``). Nothing checks that the person who corrected the "
 "answer was right, and nothing compares the new count against an outcome. "
 "The engine's only notion of evidence is that a value was chosen."
-msgstr "它也不证明这个偏好在任何意义上值得遵循。一次计数就是一次计数（``update.hpp:13``）；记录不携带身份、时间戳或权重（``update.hpp:29``），而它携带的推荐值从未被更新读取——循环遍历的是选择集（``update.hpp:142``）。没有任何东西检查纠正答案的人是对的，也没有任何东西把这新的计数与某个结果作比较。这个引擎对证据的唯一概念，就是一个值被选中过。"
+msgstr "它也不证明这个偏好在任何意义上值得遵循。一次计数就是一次计数（``update.hpp:13``）；记录不携带身份、时间戳或权重（``update.hpp:32``），而它携带的推荐值从未被更新读取——循环遍历的是选择集（``update.hpp:158``）。没有任何东西检查纠正答案的人是对的，也没有任何东西把这新的计数与某个结果作比较。这个引擎对证据的唯一概念，就是一个值被选中过。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:177
-#: 1c6c5cb64db64f5e80971552b6c27df3
+#: cfc4bba0d8344f75bb3f16b4297be4fe
 msgid ""
 "That is the honest reading of the word \"learning\" here: a counted "
 "preference, not a validated one."
 msgstr "这就是这里“学习”一词的诚实读法：被计数的偏好，而不是被验证的偏好。"
 
 #: ../../source/bayesian/learning-from-feedback.rst:181
-#: 937e6e0afd04489aba637ef2721b9151
+#: 83ae460546a44e1297b8089f5cfec29b
 msgid "What this page does not claim"
 msgstr "本页不主张什么"
 
 #: ../../source/bayesian/learning-from-feedback.rst:183
-#: 5aab4eb9d2a84ace93a5f2ca2243df3b
+#: 4b76b97477df45da98641e1c52dbf9f9
 msgid ""
 "It does not claim that feedback converges, corrects a model or improves "
 "an answer; no such property is measured on this path. It does not claim "

@@ -49,7 +49,7 @@ The limits
      - the allocation rule of ``heap_gate.py`` over the probe object
        (``heap_gate.py:11``), which pins the positive half; the archive is the
        counter-example
-       (``bridge.cpp:267``)
+       (``bridge.cpp:280``)
    * - **The Bayesian path allocates on every call.**
      - Parsing, distributions and candidate lists are built per call, and the
        budget file has no heap entry for that path.

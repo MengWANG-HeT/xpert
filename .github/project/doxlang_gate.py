@@ -10,7 +10,9 @@ Measured on 2026-12-10, before any of this existed: 131 of the manual's English 
 CJK, and the manual's own Examples page for the C surface carried 46 characters -- the briefs of
 `xpert_rule_shape` and `xpert_version_string`, quoted from `xpert_api.h`, whose doc comments
 were Chinese-only. Making the two API headers bilingual took that page to zero and the tree to
-125 pages; the 9699 characters left come from the 38 headers listed in `doxlang.json`.
+125 pages; the 9699 characters left came from the 38 headers `doxlang.json` used to list, and all
+237 of their blocks were translated between 2026-12-10 and 2026-12-11, file by file, until the
+ledger held nothing.
 
   L1  nothing under a `clean_roots` path carries CJK unless the line says `[zh]`. This is the
       rule the C surface meets: its briefs are what an example page renders, so a reader
@@ -23,12 +25,17 @@ were Chinese-only. Making the two API headers bilingual took that page to zero a
       coverage (bounds.json's B1 idiom)
   L3  a file with an untagged block that is neither under `clean_roots` nor carried is red, so
       a new header cannot join the debt without being named
+  L4  a line of CJK inside a plain `//` or `/* */` comment is red. This was a printed count
+      until 2026-12-11, when the last one was translated and the number reached zero: a comment
+      cannot carry a marker, so its language is the language of both builds, and a count nobody
+      refuses is how 57 of them had been sitting in five files that every other rule called
+      finished. A string literal is not counted, so a domain's answer vocabulary -- "未推荐",
+      "可推荐" -- stays data rather than prose that a translator would break parity on
 
 What is printed whether the run is green or red: the carried total, and the number of CJK lines
-inside plain comments outside `clean_roots`. Those comment lines are not gated -- they reach the
-reader only through Doxygen's source pages, and pinning 367 of them in the same change that
-pins the doc blocks would make two declarations look like one. The count is printed so the
-number is a fact the reader sees rather than a claim this file makes.
+inside plain comments outside `clean_roots`, both of which are zero today. The two are printed
+even at zero because "0 carried, 0 in comments" is the fact that this work is done, and a
+silent run would make it look like a rule that never fired.
 
 `--selftest` builds one tree per rule that must go red.
 """
@@ -162,7 +169,16 @@ def check(root: pathlib.Path) -> tuple[list[str], list[str]]:
             continue
 
         blocks = _untagged(_doc_blocks(text))
-        plain_outside += _plain_cjk(text)
+        plain = _plain_cjk(text)
+        plain_outside += plain
+        # L4 gates what used to be only counted. A `//` or `/* */` comment cannot carry a marker at
+        # all, so its language is the language of both builds; the count reached zero on 2026-12-11
+        # and the number is only worth printing if something refuses to let it grow again.
+        if plain:
+            failures.append(
+                f"L4 {rel} carries {plain} line(s) of CJK in a plain comment; a comment cannot be split "
+                f"by language, so it reaches the English manual whatever it says -- write it in English"
+            )
 
         # L3 runs before L2 so a new file is named as new rather than as a mismatch against 0.
         if blocks and rel not in carried:
@@ -205,7 +221,7 @@ def check(root: pathlib.Path) -> tuple[list[str], list[str]]:
     )
     facts.append(
         f"outside the clean roots, {plain_outside} CJK line(s) sit in `//` and `/* */` comments "
-        f"-- counted, not gated "
+        f"-- gated at zero by L4 "
         f"(they reach a reader only through Doxygen's source pages)"
     )
     return failures, facts
@@ -275,6 +291,14 @@ def selftest() -> int:
     def plain_comment_in_api(root: pathlib.Path) -> None:
         _tree(root, {"include/xpert/api/a.h": "// 中文行内注释\nint f();\n"})
 
+    def plain_comment_outside_api(root: pathlib.Path) -> None:
+        _tree(root, {"include/xpert/pack/p.h": "// 中文行内注释\nint f();\n"})
+
+    def string_literal(root: pathlib.Path) -> None:
+        # A domain's answer vocabulary is data. Counting it as prose is how a translator ends up
+        # breaking the parity reference, so L4 has to look past the quotes.
+        _tree(root, {"include/xpert/pack/p.h": 'inline constexpr Name k = "未推荐";\n'})
+
     def carried_match(root: pathlib.Path) -> None:
         _tree(root, {"include/xpert/pack/p.h": BAD_DOC}, {"include/xpert/pack/p.h": 1})
 
@@ -310,6 +334,8 @@ def selftest() -> int:
         ("a carried file that grew a block fails", "L2", carried_grew),
         ("a carried file that became clean fails", "L2", carried_shrank),
         ("an undeclared file with untagged blocks fails", "L3", undeclared_file),
+        ("a plain comment outside the clean roots fails", "L4", plain_comment_outside_api),
+        ("a Chinese string literal is data, not prose", None, string_literal),
         ("a carried file that no longer exists fails", "L2", declared_file_removed),
     ]
     passed = sum(1 for name, marker, builder in cases if _expect(name, marker, builder))

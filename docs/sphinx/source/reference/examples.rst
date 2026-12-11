@@ -110,10 +110,10 @@ When it says no
      - Condition
      - What to do
    * - ``XPERT_ERR_NULL``
-     - ``xpert_washing_evaluate`` is given a null request or result pointer (``bridge.cpp:202``)
+     - ``xpert_washing_evaluate`` is given a null request or result pointer (``bridge.cpp:215``)
      - pass both pointers; the C entry owns neither
    * - ``XPERT_ERR_RANGE``
-     - the request carries more items than the fixed array holds (``bridge.cpp:205``)
+     - the request carries more items than the fixed array holds (``bridge.cpp:218``)
      - split the load, or raise the bound and rebuild both the C and C++ sides
 
 The ``manifest`` builders and the nine uniform-model builders do not return

@@ -24,22 +24,30 @@ template <typename T> class Modal {
   public:
     enum class State : std::uint8_t { Observed, Unknown, NotApplicable };
 
-    /** @brief [en] Observed: it carries a value. */
-    /** @brief [zh] 已观测：携带值。 */
+    /**
+     * @brief [en] Observed: it carries a value.
+     * @brief [zh] 已观测：携带值。
+     */
     static Modal observed(T v) noexcept { return Modal(State::Observed, std::move(v)); }
 
-    /** @brief [en] Unknown: this is what drives the conservative branch. */
-    /** @brief [zh] 未知：驱动保守分支。 */
+    /**
+     * @brief [en] Unknown: this is what drives the conservative branch.
+     * @brief [zh] 未知：驱动保守分支。
+     */
     static Modal unknown() noexcept { return Modal(State::Unknown, T{}); }
 
-    /** @brief [en] Not applicable: the field does not apply to this kind of item, which is not the same as unknown. */
-    /** @brief [zh] 不适用：该字段对本品类不适用（与 Unknown 区分）。 */
+    /**
+     * @brief [en] Not applicable: the field does not apply to this kind of item, which is not the same as unknown.
+     * @brief [zh] 不适用：该字段对本品类不适用（与 Unknown 区分）。
+     */
     static Modal not_applicable() noexcept { return Modal(State::NotApplicable, T{}); }
 
     [[nodiscard]] State state() const noexcept { return state_; }
 
-    /** @brief [en] Meaningful only when observed; any other state returns a value-initialised `T` whose content is not defined and must not be relied on. */
-    /** @brief [zh] 仅 Observed 有效；其它状态返回 value-initialized 值（语义未定义，勿依赖）。 */
+    /**
+     * @brief [en] Meaningful only when observed; any other state returns a value-initialised `T` whose content is not defined and must not be relied on.
+     * @brief [zh] 仅 Observed 有效；其它状态返回 value-initialized 值（语义未定义，勿依赖）。
+     */
     [[nodiscard]] const T& value() const noexcept { return value_; }
 
     [[nodiscard]] bool is_observed() const noexcept { return state_ == State::Observed; }

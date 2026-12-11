@@ -11,9 +11,9 @@ The artefact in memory
 ----------------------
 
 A ``Model`` is two version strings, a shared object, an order and a map of
-attributes (``model.hpp:81``). The shared object holds the vocabularies, bin
-edges and constraints (``model.hpp:84``); the order is target names
-(``model.hpp:85``) and the map is keyed by them (``model.hpp:86``).
+attributes (``model.hpp:82``). The shared object holds the vocabularies, bin
+edges and constraints (``model.hpp:85``); the order is target names
+(``model.hpp:86``) and the map is keyed by them (``model.hpp:87``).
 
 One ``Attribute`` is one target (``model.hpp:63``). Four members carry what
 inference reads, one flag decides whether the fallback row learns, and one member
@@ -40,10 +40,10 @@ nothing reads:
      - the branch before inference (``infer.hpp:865``)
    * - ``m0_frozen``
      - whether feedback may move the fallback row
-     - the update (``update.hpp:167``)
+     - the update (``update.hpp:185``)
    * - ``constraints``
      - a list the loader copies
-     - nothing here: no inference or update code reads it (``model.cpp:118``)
+     - nothing here: no inference or update code reads it (``model.cpp:119``)
 
 An array is a dtype tag, a shape and a payload (``model.hpp:32``). Its four
 accessors check neither bound nor dtype (``model.hpp:9``), so a wrong accessor is
@@ -74,11 +74,11 @@ equal (``infer.hpp:97``). A row of ``[2, 2, 2]`` is therefore as empty as
 (``infer.hpp:128``). Nothing in the file records that a row was once different.
 
 ``m0_frozen`` guards exactly one write. When it is true, feedback skips the
-``m0_alpha`` increment (``update.hpp:167``) while ``alpha`` still learns
-(``update.hpp:216``). The builder sets it true on every attribute it emits
+``m0_alpha`` increment (``update.hpp:185``) while ``alpha`` still learns
+(``update.hpp:234``). The builder sets it true on every attribute it emits
 (``uniform_model.hpp:195``), so a delivered uniform model keeps its fallback at
 the declared distribution while a located cell can still move. The flag is a
-boolean in the header, defaulting to false when absent (``model.hpp:73``).
+boolean in the header, defaulting to false when absent (``model.hpp:74``).
 
 What the loader accepts, and how it refuses
 -------------------------------------------
@@ -104,34 +104,34 @@ format from shape: a file that is not a whole model is
      - ``model.cpp:60``
    * - the length prefix ends inside the file
      - ``MODEL_SCHEMA``
-     - ``model.cpp:81``
+     - ``model.cpp:82``
    * - the header parses as JSON
      - ``MODEL_SCHEMA``
-     - ``model.cpp:88``
+     - ``model.cpp:89``
    * - ``schema_version`` is present and not empty
      - ``MODEL_SCHEMA``
-     - ``model.cpp:94``
+     - ``model.cpp:95``
    * - ``attributes`` is an array
      - ``MODEL_SHAPE``
-     - ``model.cpp:97``
+     - ``model.cpp:98``
    * - each array's offset and length stay inside the body
      - ``MODEL_SHAPE``
-     - ``model.cpp:136``
+     - ``model.cpp:137``
    * - each array's ``dtype`` is ``float32`` or ``int32``
      - ``MODEL_SHAPE``
-     - ``model.cpp:147``
+     - ``model.cpp:148``
 
 Version is presence, not compatibility. The loader compares ``schema_version``
-with nothing (``model.cpp:94``); neither loader signature takes an expected
-version (``model.hpp:114``), and the code named for a version mismatch has no
+with nothing (``model.cpp:95``); neither loader signature takes an expected
+version (``model.hpp:115``), and the code named for a version mismatch has no
 producer here (``error.hpp:13``). A file that declares any non-empty version
 loads the same way; comparing it is the caller's job.
 
 The same asymmetry runs through the rest of the header. A missing
 ``target_attribute`` is read as the empty string, because the key is read
 without a presence check and the string accessor answers empty for a missing
-value (``model.cpp:113``, ``json.hpp:70``). A missing ``arrays`` member leaves
-the attribute with no arrays (``model.cpp:121``), which inference later reports
+value (``model.cpp:114``, ``json.hpp:70``). A missing ``arrays`` member leaves
+the attribute with no arrays (``model.cpp:122``), which inference later reports
 as a shape failure (``infer.hpp:119``). The loader validates addresses, not
 meaning.
 
@@ -174,14 +174,14 @@ The file on disk
 
 The format is a four-byte little-endian header length, the header as JSON text,
 and a body of raw numbers that the header addresses by byte offset
-(``model.cpp:75``, ``model.cpp:85``). No padding, checksum or compression; each
-array is copied by its named offset with one bounds check (``model.cpp:136``).
+(``model.cpp:76``, ``model.cpp:86``). No padding, checksum or compression; each
+array is copied by its named offset with one bounds check (``model.cpp:137``).
 
 The writer is not byte-exact. The header goes through ``serialize_json``, which
 prints a double with ``std::to_string`` (``json.cpp:327``), so a value keeps six
 decimals and no more (``model.hpp:11``); an export followed by an import changes
 a float that needed a seventh. Offsets are recomputed from zero on write
-(``model.cpp:169``), so an export's byte layout need not match the file it was
+(``model.cpp:171``), so an export's byte layout need not match the file it was
 loaded from.
 
 The reader is recursive: ``parse_value`` recurses once for each object and each
@@ -214,9 +214,9 @@ What this page does not claim
 -----------------------------
 
 It does not claim that a file which loads means something: the loader checks
-addresses and a dtype, not intent (``model.cpp:136``). It does not claim the
+addresses and a dtype, not intent (``model.cpp:137``). It does not claim the
 format is versioned protectively — the version is copied and never compared
-(``model.cpp:103``). It does not claim byte-exact export (``model.hpp:11``), or
+(``model.cpp:104``). It does not claim byte-exact export (``model.hpp:11``), or
 that a delivered uniform model has been trained or calibrated: every cell starts
 equal (``uniform_model.hpp:182``). The entry points and their error codes are
 :doc:`../reference/bayes`.

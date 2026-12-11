@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 09:09+0800\n"
+"POT-Creation-Date: 2026-12-11 09:35+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/bayesian/index.rst:2 8f6c5f2a7e2e4eb19ba1708ddd1c3421
+#: ../../source/bayesian/index.rst:2 e49da2d6209c443abc77f2cd44769cf4
 msgid "The Bayesian engine"
 msgstr "贝叶斯引擎"
 
-#: ../../source/bayesian/index.rst:4 339e5e83f3ee404b910b21c20961b733
+#: ../../source/bayesian/index.rst:4 d1315f84de8740b88b8e4d5788fe925c
 msgid ""
 "This chapter answers what the Bayesian engine computes, what a model file"
 " must contain before it can answer, and what one feedback call changes. "
@@ -34,11 +34,11 @@ msgstr ""
 "本章回答贝叶斯引擎计算什么、一个模型文件在能够作答之前必须包含什么，以及一次反馈调用改变什么。它不回答哪种引擎适合某个决策——那是 "
 ":doc:`../guides/choose-engine` ——也不声称随本库交付的任何模型经过训练。"
 
-#: ../../source/bayesian/index.rst:11 c3394642dc364a68b47e478da4519fb5
+#: ../../source/bayesian/index.rst:11 b44f51d18ad5406ea4e9a0c397e96e91
 msgid "Why a second engine exists"
 msgstr "为什么要有第二个引擎"
 
-#: ../../source/bayesian/index.rst:13 852ef0b07a4f45c8ad5529d3c2568b26
+#: ../../source/bayesian/index.rst:13 eb43f2c337e34bfa8b4437a0c32d1be3
 msgid ""
 "A rule pack is a table somebody wrote down: the same observation follows "
 "the same branch, and the rule engine's adaptation step is an empty body "
@@ -47,22 +47,22 @@ msgid ""
 "go above fifty degrees\" is a sentence, and a table can hold it."
 msgstr "规则包是一张有人写下来的表：同一个观测走同一条分支，而规则引擎的适配步骤是一个空函数体（``rule.hpp:96``），所以反馈不改变任何东西，也不报告任何东西。对一条能够被陈述的策略来说这是对的；“玻璃和薄塑料从不超过五十度”是一句话，而表能装下它。"
 
-#: ../../source/bayesian/index.rst:19 433d1f13c781473bb682773b81d081e9
+#: ../../source/bayesian/index.rst:19 b35d6c65c7244b0ebbc2cbc385bb5cba
 msgid ""
 "Some decisions are not sentences. Which programme a household picks, and "
 "at which temperature, is a preference: nobody can declare the number, but"
 " the corrections can be counted. A table cannot hold a preference nobody "
 "has expressed yet. The Bayesian engine keeps a table of counts per target"
 " attribute and adds one to the count for the chosen value when somebody "
-"corrects an answer (``update.hpp:170``). It does not reason; it counts, "
+"corrects an answer (``update.hpp:188``). It does not reason; it counts, "
 "and the counts are the whole learned state (``model.hpp:13``)."
-msgstr "有些决策不是句子。一个家庭选哪个程序、在哪个温度上洗，是一种偏好：没人能声明那个数字，但纠正可以计数。表装不下一个还没人表达过的偏好。贝叶斯引擎为每个目标属性保存一张计数表，当有人纠正一个答案时，就把被选中值的计数加一（``update.hpp:170``）。它不推理；它计数，而计数就是全部已学到的状态（``model.hpp:13``）。"
+msgstr "有些决策不是句子。一个家庭选哪个程序、在哪个温度上洗，是一种偏好：没人能声明那个数字，但纠正可以计数。表装不下一个还没人表达过的偏好。贝叶斯引擎为每个目标属性保存一张计数表，当有人纠正一个答案时，就把被选中值的计数加一（``update.hpp:188``）。它不推理；它计数，而计数就是全部已学到的状态（``model.hpp:13``）。"
 
-#: ../../source/bayesian/index.rst:28 79915129ab224fd89098c0f494a87f2a
+#: ../../source/bayesian/index.rst:28 406521b1acb04a468e6bddd7fbac0f66
 msgid "The method in this library's vocabulary"
 msgstr "用本库词表表述的方法"
 
-#: ../../source/bayesian/index.rst:30 84a24e7e7be744c39a94765d0260f58e
+#: ../../source/bayesian/index.rst:30 7e20ba92d98a414a94e196db9a1137f9
 msgid ""
 "For one target attribute the model holds a distribution over that "
 "attribute's own output values, conditional on the dimensions its schema "
@@ -72,107 +72,107 @@ msgstr ""
 "对一个目标属性，模型持有该属性自身输出值上的一个分布，并以它的模式所命名的维度为条件。下面这些是代码使用的名称；:doc:`../framework/glossary`"
 " 用一句话定义每一个。"
 
-#: ../../source/bayesian/index.rst:34 b18488333ef143649a45c62d81e590f7
+#: ../../source/bayesian/index.rst:34 f670431226c1403882f81bc05c44b5ca
 msgid "The method, in the code's terms"
 msgstr "用代码的说法表述的方法"
 
-#: ../../source/bayesian/index.rst:38 4933c2892bbc4facb4c8e505340dedd4
+#: ../../source/bayesian/index.rst:38 ca2ec361f280469ba5e8edbdeaa4a298
 msgid "Term"
 msgstr "术语"
 
-#: ../../source/bayesian/index.rst:39 911d44e533564e09a5ed5be1bfc2558f
+#: ../../source/bayesian/index.rst:39 58020b87b9f04c5db8996520b6f5e97a
 msgid "What it is here"
 msgstr "在这里指什么"
 
-#: ../../source/bayesian/index.rst:40 9f55beca51f14dbab611c2ba650ae96b
+#: ../../source/bayesian/index.rst:40 ec0c119b188d4e719aed2c055551aaa6
 msgid "Where it is written"
 msgstr "写在哪里"
 
-#: ../../source/bayesian/index.rst:41 3050868babc447b3907ce3e8bf8956fe
+#: ../../source/bayesian/index.rst:41 414bda6a5ea24c4a817db04a97da97b2
 msgid "target attribute"
 msgstr "目标属性"
 
-#: ../../source/bayesian/index.rst:42 966fcc5379464026a3a8a8ddb697b342
+#: ../../source/bayesian/index.rst:42 ef80dde97f1140dc9b72a764c3581fbb
 msgid "one predicted field, with its own output vocabulary"
 msgstr "一个被预测的字段，带自己的输出词表"
 
-#: ../../source/bayesian/index.rst:43 7ffcc168994a411394e9ad3a42eb1f3e
+#: ../../source/bayesian/index.rst:43 3f90b3c9f52b46748be7ab137c59ea7f
 msgid "``model.hpp:63``, ``model.hpp:67``"
 msgstr "``model.hpp:63``, ``model.hpp:67``"
 
-#: ../../source/bayesian/index.rst:44 5734320a43e64bc39abc53b9a5f3e073
+#: ../../source/bayesian/index.rst:44 8377658996574d8d96a609bd28abe5eb
 msgid "dimension"
 msgstr "维度"
 
-#: ../../source/bayesian/index.rst:45 c0db4cbb24354e9996dd979f6f9ba7e6
+#: ../../source/bayesian/index.rst:45 dfd385180bbd43178d7bb5af6178b28a
 msgid "one conditioning field: a name, a source, a value type and a domain"
 msgstr "一个条件字段：名称、来源、值类型和取值域"
 
-#: ../../source/bayesian/index.rst:46 ac91f59b9a854eb28a87cbfbb2bb628c
+#: ../../source/bayesian/index.rst:46 bb37d92120e14898b3ff0da24d8befc0
 msgid "``model.hpp:66``"
 msgstr "``model.hpp:66``"
 
-#: ../../source/bayesian/index.rst:47 e2e74d95fd2d49e19bb262e744375ac4
+#: ../../source/bayesian/index.rst:47 287f38e2972e4058a9ca5920668c46b3
 msgid "cell"
 msgstr "cell"
 
-#: ../../source/bayesian/index.rst:48 409ae995af224c099939f1241ba69b87
+#: ../../source/bayesian/index.rst:48 4d35105936714bcb957319cdb8b4af8b
 msgid "one combination of dimension values, flattened into a row index"
 msgstr "一组维度取值的组合，展平为一个行下标"
 
-#: ../../source/bayesian/index.rst:49 6f22faf8e76844d2895bf2d5ace3f2f0
+#: ../../source/bayesian/index.rst:49 e78972e5be244de9a9d2caad122d721e
 msgid "``infer.hpp:33``"
 msgstr "``infer.hpp:33``"
 
-#: ../../source/bayesian/index.rst:50 567d17150b7c49f2bf84f33caaaec505
+#: ../../source/bayesian/index.rst:50 185f24a1db1d420aba2bbb8b2fb086be
 msgid "``alpha``"
 msgstr "``alpha``"
 
-#: ../../source/bayesian/index.rst:51 cc72a6e94005417f9503b3890e878484
+#: ../../source/bayesian/index.rst:51 84946ed0e6a140c5835b5bc2aecbb827
 msgid "the dense table: one row per cell, one entry per output value"
 msgstr "稠密表：每个 cell 一行，每个输出值一个条目"
 
-#: ../../source/bayesian/index.rst:52 085c3be2771d485f97142d445023a4dd
+#: ../../source/bayesian/index.rst:52 a90af8606fd048859736f1e6c0953eeb
 msgid "``infer.hpp:116``"
 msgstr "``infer.hpp:116``"
 
-#: ../../source/bayesian/index.rst:53 4292e06f0b76412388f5c42049766db4
+#: ../../source/bayesian/index.rst:53 8e54cc9c9ac44cb88ffb586dbf225334
 msgid "``m0_alpha``"
 msgstr "``m0_alpha``"
 
-#: ../../source/bayesian/index.rst:54 5961d08897954845905226c87728206a
+#: ../../source/bayesian/index.rst:54 81134288e23046d9ab66c09ffe5d4f94
 msgid "the row used when a cell is empty or a dimension may fall back"
 msgstr "当 cell 为空或某个维度可以回退时使用的那一行"
 
-#: ../../source/bayesian/index.rst:55 37d43d80161a4f7fa4b89b5c379ce7b9
+#: ../../source/bayesian/index.rst:55 9d74e30ed67041268ab0165f8cebc56d
 msgid "``infer.hpp:128``"
 msgstr "``infer.hpp:128``"
 
-#: ../../source/bayesian/index.rst:56 110de578288c4eee8cf1bb73cd5d711f
+#: ../../source/bayesian/index.rst:56 229e32aeb42a4f79a767f8b78cdf05b1
 msgid "``mask``"
 msgstr "``mask``"
 
-#: ../../source/bayesian/index.rst:57 73694f6f5c964dd1bde5b4c6637f633e
+#: ../../source/bayesian/index.rst:57 9332104b2a0147b28fa9a6da1d3b512f
 msgid "a 0/1 legality table, multiplied into the row and renormalised"
 msgstr "一张 0/1 合法性表，乘进行再重新归一化"
 
-#: ../../source/bayesian/index.rst:58 021a862e9d2844cbbde01a81ed66a958
+#: ../../source/bayesian/index.rst:58 764efc7c26d24f7d9fc2de4208fa9101
 msgid "``infer.hpp:152``"
 msgstr "``infer.hpp:152``"
 
-#: ../../source/bayesian/index.rst:59 e96c06ef017f4080943eac6755f876e5
+#: ../../source/bayesian/index.rst:59 4844d4131877477a9c8840d18beb160b
 msgid "feedback"
 msgstr "反馈"
 
-#: ../../source/bayesian/index.rst:60 0ba7d146e76c42f9aa6824881950ce81
+#: ../../source/bayesian/index.rst:60 77c933c18d244e67a7faf8cfc3756edd
 msgid "one increment per selected attribute, in one row"
 msgstr "每个被选中的属性加一，写在一行里"
 
-#: ../../source/bayesian/index.rst:61 340901af57ff4810b529ae8c2dbcb77c
-msgid "``update.hpp:216``"
-msgstr "``update.hpp:216``"
+#: ../../source/bayesian/index.rst:61 34d9241635414e09a84f3732aaa8db72
+msgid "``update.hpp:234``"
+msgstr "``update.hpp:234``"
 
-#: ../../source/bayesian/index.rst:63 355600d70ee54fb89d1744972007dd80
+#: ../../source/bayesian/index.rst:63 85df1d623c174348b92639158e983e2d
 msgid ""
 "The row is a prior in the technical sense: a vector of positive "
 "concentrations, one per output value (``model.hpp:67``, "
@@ -180,7 +180,7 @@ msgid ""
 "(``uniform_model.hpp:182``). Inference normalises the row — or the "
 "fallback row, when the row is empty — multiplies by the legality mask, "
 "and normalises again (``infer.hpp:152``). A feedback adds one to one "
-"entry when the cell can be located (``update.hpp:216``): the conjugate "
+"entry when the cell can be located (``update.hpp:234``): the conjugate "
 "update for a categorical likelihood, where the concentration vector is "
 "the parameter. The decision is the largest entry (``infer.hpp:174``), "
 "compared strictly, so a tie keeps the lower index (``infer.hpp:177``)."
@@ -189,20 +189,20 @@ msgstr ""
 "行在技术意义上就是一个先验：一个正浓度向量，每个输出值一项（``model.hpp:67``、``infer.hpp:116``）。在刚构建的模型里，每一项都是 "
 "1（``uniform_model.hpp:182``）。推理先把行归一化——行若为空则用回退行——乘以合法性掩码，再归一化一次（``infer.hpp:152``）。反馈在 "
 "cell "
-"能够定位时给一个条目加一（``update.hpp:216``）：这是类别似然的共轭更新，其中浓度向量就是参数。决策取最大的那个条目（``infer.hpp:174``），比较是严格的，所以平局保留较小下标（``infer.hpp:177``）。"
+"能够定位时给一个条目加一（``update.hpp:234``）：这是类别似然的共轭更新，其中浓度向量就是参数。决策取最大的那个条目（``infer.hpp:174``），比较是严格的，所以平局保留较小下标（``infer.hpp:177``）。"
 
-#: ../../source/bayesian/index.rst:74 67bc089b508b4a66bcb8ff27c271eb4d
+#: ../../source/bayesian/index.rst:74 eb0c9cef3e5b4cb1befcc013dfbc67ff
 msgid "One decision, step by step"
 msgstr "一次决策，逐步展开"
 
-#: ../../source/bayesian/index.rst:76 07a2d0ba2b644504b0e35847afae9b2e
+#: ../../source/bayesian/index.rst:76 28096b0bccf149598433f562a94e2fec
 msgid ""
 "The pipeline is the same for every target. :doc:`../reference/bayes` "
 "lists the entry points and their failure codes; this is the order of the "
 "work."
 msgstr "每个目标走的流水线都一样。:doc:`../reference/bayes` 列出入口点及其失败码；这里是工作的顺序。"
 
-#: ../../source/bayesian/index.rst:79 bd8fac15402a4c92aa0582948862a72b
+#: ../../source/bayesian/index.rst:79 3533ce1024b84b1bbc4628d673309201
 msgid ""
 "The request is validated against each attribute's schema, not a domain "
 "name (``infer.hpp:1011``); only sources beginning ``observed`` are "
@@ -213,13 +213,13 @@ msgstr ""
 "开头的来源（``infer.hpp:1022``），而 ``m0_fallback`` "
 "维度可以缺失或超出词表（``infer.hpp:1030``）。"
 
-#: ../../source/bayesian/index.rst:83 3115fc74bad541e2aed7f327f4b307de
+#: ../../source/bayesian/index.rst:83 20e019328b8c46af815fc030337f4315
 msgid ""
 "Targets run in ``topology_order``, so one may condition on an earlier one"
 " (``infer.hpp:1100``)."
 msgstr "目标按 ``topology_order`` 运行，所以一个目标可以以更早的目标为条件（``infer.hpp:1100``）。"
 
-#: ../../source/bayesian/index.rst:85 a38a8ddbc4444f9c8621b251c2131814
+#: ../../source/bayesian/index.rst:85 b02f923a322c488b84dcd98f384b2517
 msgid ""
 "The gate is evaluated **before** any distribution is built "
 "(``infer.hpp:865``). A closed deterministic gate returns only its "
@@ -232,7 +232,7 @@ msgstr ""
 "门先被求值，**在任何分布被构建之前** "
 "（``infer.hpp:865``）。关着的确定性门只返回它的哨兵值，概率为一；门观测缺失则把该字段标为无效——两者都完全不建模该属性（``infer.hpp:871``）。概率门则改为读取上游属性的分布，上游弃权也让这一个弃权（``infer.hpp:825``）。"
 
-#: ../../source/bayesian/index.rst:92 5f86175311af4d3fad55b2337c05e764
+#: ../../source/bayesian/index.rst:92 74ca357b144e4cd8bb249f606ae8680e
 msgid ""
 "Only a field that applies is modelled. Each observed dimension is located"
 " (``infer.hpp:675``); one that cannot be located either continues on its "
@@ -240,20 +240,20 @@ msgid ""
 "(``infer.hpp:701``)."
 msgstr "只有适用的字段才会被建模。每个被观测的维度都会被定位（``infer.hpp:675``）；定位不到的维度按它声明的规则，要么沿用它存储的回退先验，要么中止（``infer.hpp:701``）。"
 
-#: ../../source/bayesian/index.rst:95 103895a0cc7e4daf923fd60ab6a7e6c4
+#: ../../source/bayesian/index.rst:95 a3cb010fe3a3449289cad47f80c6ed38
 msgid ""
 "With no upstream dimension the single row is read (``infer.hpp:733``); "
 "with upstream dimensions the answer is mixed over their distributions "
 "(``infer.hpp:735``)."
 msgstr "没有上游维度时，直接读取那一行（``infer.hpp:733``）；有上游维度时，答案是在它们的分布上混合出来的（``infer.hpp:735``）。"
 
-#: ../../source/bayesian/index.rst:98 26acfdb4dad84764aa090fb2d0c95b39
+#: ../../source/bayesian/index.rst:98 8f2a41143c634b18a1ab5c50543c7c6a
 msgid ""
 "The distribution is normalised and the mask removes the values the "
 "physics forbids (``infer.hpp:148``, ``infer.hpp:152``)."
 msgstr "分布先归一化，再由掩码移除物理上禁止的取值（``infer.hpp:148``，``infer.hpp:152``）。"
 
-#: ../../source/bayesian/index.rst:100 a1b44f21710c425faddedc54b52d6313
+#: ../../source/bayesian/index.rst:100 016cc3f8496f4398abc424e544c0175e
 msgid ""
 "The value is the largest entry of the final distribution "
 "(``infer.hpp:1120``); an abstaining attribute is returned as null, not as"
@@ -262,11 +262,11 @@ msgstr ""
 "取值是最终分布中最大的那个条目（``infer.hpp:1120``）；弃权的属性返回为 "
 "null，而不是作为错误返回（``infer.hpp:1114``）。"
 
-#: ../../source/bayesian/index.rst:105 30b041d215b74d2db1b399e2220278df
+#: ../../source/bayesian/index.rst:105 fe3cff69aeda45c2a8b9750bb46ab63f
 msgid "When this engine is the right choice"
 msgstr "什么时候该选这个引擎"
 
-#: ../../source/bayesian/index.rst:107 682a2e558ffc4e23aac757a3b50837fa
+#: ../../source/bayesian/index.rst:107 61abb84229984c758a27bfa902fe58f0
 msgid ""
 "Choose it when the decision is a preference you can observe and correct, "
 "and an empty model is an acceptable start; :doc:`../guides/choose-engine`"
@@ -275,7 +275,7 @@ msgstr ""
 "当决策是一种你可以观测并纠正的偏好，而且一个空模型是可以接受的起点时，选它；:doc:`../guides/choose-engine` "
 "数出两个引擎在哪些地方不一致。"
 
-#: ../../source/bayesian/index.rst:111 e9d251df6275422eb22d8b5328f47711
+#: ../../source/bayesian/index.rst:111 e60224aac7ba4c6e98a9f850aea8ec3e
 msgid ""
 "The sentence to keep is this: a uniform prior is not a trained model. "
 "Every cell of a freshly built model holds the same count "
@@ -287,68 +287,68 @@ msgid ""
 " it."
 msgstr ""
 "要记住的是这一句：均匀先验不是训练过的模型。刚构建的模型每个 cell "
-"都持有相同的计数（``uniform_model.hpp:182``），所以每次预测都来自回退行（``infer.hpp:128``），而众数离不开第一个声明的值（``infer.hpp:177``）。这个模型是有效的、可加载的、可回答的；它什么都没学到。:doc:`../guides/load-a-bayes-model` "
-"说明如何加载一个，:doc:`../guides/apply-feedback` 说明第一次改变它的调用。"
+"都持有相同的计数（``uniform_model.hpp:182``），所以每次预测都来自回退行（``infer.hpp:128``），而众数离不开第一个声明的值（``infer.hpp:177``）。这个模型是有效的、可加载的、可回答的；它什么都没学到。:doc:`../guides/load-a"
+"-bayes-model` 说明如何加载一个，:doc:`../guides/apply-feedback` 说明第一次改变它的调用。"
 
-#: ../../source/bayesian/index.rst:120 c511799b9bb64f2ab995582063238136
+#: ../../source/bayesian/index.rst:120 24ed21fce67b49598831e0f0253811e5
 msgid "What the next two pages cover"
 msgstr "接下来两页讲什么"
 
-#: ../../source/bayesian/index.rst:122 a639a04cdcac400ba55666b13cb5f4c1
+#: ../../source/bayesian/index.rst:122 cc5c628b200d4b6384452fed09d64b18
 msgid "The chapter"
 msgstr "本章"
 
-#: ../../source/bayesian/index.rst:126 78477f6defe1490b8bbcd71cc366a366
+#: ../../source/bayesian/index.rst:126 6ba18670f5054fd9bc47a0adce7dca45
 msgid "Page"
 msgstr "页面"
 
-#: ../../source/bayesian/index.rst:127 395c311ad2b94cd4a31c2b3c19ac5bb6
+#: ../../source/bayesian/index.rst:127 26149a5626b347c7b91f6c56a839b71b
 msgid "Question it answers"
 msgstr "它回答的问题"
 
-#: ../../source/bayesian/index.rst:128 592d6634a07c4944a3f4af31f0ed3d87
+#: ../../source/bayesian/index.rst:128 f8ce7f3dbe924352987b4c6671cb2018
 msgid ":doc:`the-model`"
 msgstr ":doc:`the-model`"
 
-#: ../../source/bayesian/index.rst:129 90102f360962404899b2346e06e82723
+#: ../../source/bayesian/index.rst:129 cdcdf008989e4143913a2083d1c51ac9
 msgid ""
 "what the artefact is: the schema, the two count arrays, what the loader "
 "checks, the uniform builder, and the identity of the pinned file"
 msgstr "这个产物是什么：模式、两个计数数组、加载器检查什么、均匀构建器，以及被钉住的那个文件的身份"
 
-#: ../../source/bayesian/index.rst:131 cbacde6b629f4b5cac62b7348a311810
+#: ../../source/bayesian/index.rst:131 7ab841a300f14e58a9d4f0525db4a295
 msgid ":doc:`learning-from-feedback`"
 msgstr ":doc:`learning-from-feedback`"
 
-#: ../../source/bayesian/index.rst:132 eecf61ad3cfd47da992300b62c8c2023
+#: ../../source/bayesian/index.rst:132 2cbfed4a511449eabddbd8efb6decb48
 msgid ""
 "what one feedback changes, how the increment is computed, where the call "
 "fails without saying so, and what a single call does not prove"
 msgstr "一次反馈改变什么、增量如何计算、调用在哪里失败却不说明，以及一次调用不能证明什么"
 
-#: ../../source/bayesian/index.rst:134 164d11bf70074a2da0f35fac47aa3dfe
+#: ../../source/bayesian/index.rst:134 eddde4c5050145989aa0988eec322ac1
 msgid ":doc:`../reference/bayes`"
 msgstr ":doc:`../reference/bayes`"
 
-#: ../../source/bayesian/index.rst:135 48ff0f9018fa4e7080a1cce26c91fe92
+#: ../../source/bayesian/index.rst:135 4d1d695a3c204eb3af872d2143c12142
 msgid "the entry points, their inputs and their error codes"
 msgstr "入口点、它们的输入和它们的错误码"
 
-#: ../../source/bayesian/index.rst:136 df437ea0feb74bf5985095f566efcfdb
+#: ../../source/bayesian/index.rst:136 62f3c2fe312543a9846fefa1353092af
 msgid ":doc:`../evidence/boundaries`"
 msgstr ":doc:`../evidence/boundaries`"
 
-#: ../../source/bayesian/index.rst:137 9487ade5b1f54722b43809c06d66e78a
+#: ../../source/bayesian/index.rst:137 72c2a9c25f1540179446279935881bc1
 msgid ""
 "every limit this method carries, with the assertion or the absence that "
 "pins it"
 msgstr "这个方法承载的每一条限制，连带钉住它的断言或缺失"
 
-#: ../../source/bayesian/index.rst:141 c78212b5cbb7401187295e01a814e947
+#: ../../source/bayesian/index.rst:141 49b2f07c385e471db6523cedcd8dc8d5
 msgid "What this page does not claim"
 msgstr "本页不主张什么"
 
-#: ../../source/bayesian/index.rst:143 6389e234a6d949d2ac5af17cde050d53
+#: ../../source/bayesian/index.rst:143 2621a02e64ce450e9a8e1fcc4a6d1c13
 msgid ""
 "It does not claim that the Bayesian engine is more accurate than the rule"
 " engine, or that answers improve as counts accumulate: no page of this "

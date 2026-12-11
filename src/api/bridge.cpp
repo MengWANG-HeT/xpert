@@ -47,16 +47,23 @@ const char* to_cstr(xpert::Name n) { return n.empty() ? nullptr : n.data(); }
 
 } // namespace
 
-// ---- 通用规则决策：一条入口覆盖全部 19 个规则包 ----
+// ---- the generic rule decision: one entry point covers all nineteen rule packs ----
 //
-// 为什么是"下标式"而不是 JSON 式：19 个包的 Input 结构体各不相同，JSON 式要为每个域
-// 写一套序列化（约 600 行、9 份各自维护的映射）。而每个包已经声明了 `input_dim_sizes()`
-// `input_case()` `output_label()`——这三分声明本来就是一致性套件用的，所以下标式只需
-// 一段通用的注册表分派，零逐域代码，且新增域自动可用。
+// Why an index rather than JSON: the nineteen packs have nineteen different Input structs, so a JSON
+// ABI would need a serializer per domain -- about 600 lines and nine hand-kept mappings. Each pack
+// already declares `input_dim_sizes()`, `input_case()` and `output_label()`, which the conformance
+// suite reads anyway, so the index form needs one generic dispatch and no per-domain code at all, and
+// a new domain is available the moment it is listed.
 namespace {
 
-/** 一维/多维下标 → 线性下标（第 0 维变化最快，与各包的 `input_case()` 一致）。 */
-/** 维度上限：19 个包目前最多 2 维，留足余量，同时把栈上数组定长。 */
+/**
+ * @brief [en] Turn one-dimensional or multi-dimensional indices into a linear one. Dimension 0 moves fastest, which is what each pack's `input_case()` assumes.
+ * @brief [zh] 把一维或多维下标变成线性下标。第 0 维变化最快，与各包的 input_case() 一致。
+ */
+/**
+ * @brief [en] The ceiling on dimensions: the nineteen packs declare at most two today, so this leaves room while keeping the stack array a fixed size.
+ * @brief [zh] 维度上限：十九个包目前最多两维，留足余量，同时让栈上数组定长。
+ */
 constexpr std::size_t kMaxRuleDims = 8;
 
 std::optional<std::size_t> linear_index(const std::uint32_t* shape, std::size_t dims, const std::uint16_t* indices) {
@@ -64,7 +71,7 @@ std::optional<std::size_t> linear_index(const std::uint32_t* shape, std::size_t 
     std::size_t stride = 1;
     for (std::size_t d = 0; d < dims; ++d) {
         if (indices[d] >= shape[d]) {
-            return std::nullopt; // 越界：夹紧会让调用方拿到另一个问题的答案
+            return std::nullopt; // out of range; clamping would answer a different question than the one asked
         }
         linear += static_cast<std::size_t>(indices[d]) * stride;
         stride *= shape[d];
@@ -72,7 +79,10 @@ std::optional<std::size_t> linear_index(const std::uint32_t* shape, std::size_t 
     return linear;
 }
 
-/** 规则包的能力探测：有这三分声明才走通用入口。 */
+/**
+ * @brief [en] Detect a rule pack's capabilities: the generic entry point is open only to a pack that declares all three.
+ * @brief [zh] 规则包的能力探测：三分声明齐全才走通用入口。
+ */
 template <typename Pack, typename = void> struct HasRuleSurface : std::false_type {};
 
 template <typename Pack>
@@ -145,7 +155,10 @@ xpert_err_t bayes_uniform_export(char* out_buf, std::uint32_t buf_cap, std::uint
     return XPERT_OK;
 }
 
-/** 按 pack id 分派到某个规则包；命中返回 XPERT_OK。 */
+/**
+ * @brief [en] Dispatch to one rule pack by its pack id, answering `XPERT_OK` when it is found.
+ * @brief [zh] 按 pack id 分派到某个规则包；命中返回 XPERT_OK。
+ */
 template <typename... Packs>
 xpert_err_t dispatch_shape(std::string_view id, xpert::TypeList<Packs...>, std::uint32_t* shape,
                            std::uint32_t shape_cap, std::uint32_t* dims) {
@@ -213,7 +226,7 @@ int32_t xpert_washing_evaluate(const xpert_washing_request_t* req, xpert_washing
         Garment& g = r.items[i];
         g.materials = static_cast<std::uint32_t>(c.materials);
         g.category = static_cast<decltype(g.category)>(c.category);
-        g.dry_weight_g = c.dry_weight_g; // NaN 保留为缺失
+        g.dry_weight_g = c.dry_weight_g; // NaN stays missing
         g.soil_level = static_cast<SoilLevel>(c.soil_level);
         g.lint_giver = static_cast<TriState>(c.lint_giver);
         g.lint_taker = static_cast<TriState>(c.lint_taker);
@@ -243,7 +256,7 @@ int32_t xpert_washing_evaluate(const xpert_washing_request_t* req, xpert_washing
 
 } // extern "C"
 
-/* ---- 贝叶斯 C ABI ---- */
+/* ---- the Bayesian C ABI ---- */
 
 extern "C" {
 
@@ -285,7 +298,8 @@ xpert_err_t xpert_bayes_infer(xpert_bayes_model_t* model, const char* request_js
     if (s.size() + 1 > out_cap) {
         return XPERT_ERR_RANGE;
     }
-    // 有界拷贝：前已校验 s.size()+1 <= out_cap。用 std::byte 上的 std::copy_n 而非原始 C 拷贝函数（对齐 foc bridge）。
+    // A bounded copy: `s.size() + 1 <= out_cap` has already been checked. It uses `std::copy_n` over
+    // `std::byte` rather than a raw C copy function, the same shape as the foc bridge.
     std::copy_n(reinterpret_cast<const std::byte*>(s.data()), s.size() + 1, reinterpret_cast<std::byte*>(out_json));
     return XPERT_OK;
 }
@@ -307,7 +321,8 @@ xpert_err_t xpert_bayes_infer_full(xpert_bayes_model_t* model, const char* reque
     if (s.size() + 1 > out_cap) {
         return XPERT_ERR_RANGE;
     }
-    // 有界拷贝：前已校验 s.size()+1 <= out_cap（对齐 foc bridge，见 xpert_bayes_infer）。
+    // A bounded copy: `s.size() + 1 <= out_cap` has already been checked, the same shape as the foc
+    // bridge (see `xpert_bayes_infer`).
     std::copy_n(reinterpret_cast<const std::byte*>(s.data()), s.size() + 1, reinterpret_cast<std::byte*>(out_json));
     return XPERT_OK;
 }
@@ -353,13 +368,14 @@ xpert_err_t xpert_bayes_import(xpert_bayes_model_t* model, const char* data, uin
     return XPERT_OK;
 }
 
-/* ---- 域包 manifest C ABI（合规页的唯一事实源） ---- */
+/* ---- the domain manifest C ABI, which is the compliance pages' single source of truth ---- */
 
 xpert_err_t xpert_pack_manifest_json(const char* pack_id, char* out_json, uint32_t out_cap) {
     if (pack_id == nullptr || out_json == nullptr) {
         return XPERT_ERR_NULL;
     }
-    // 先查规则包，再查贝叶斯包（同一 pack id 两侧都注册时，规则包优先）。
+    // The rule packs are searched before the Bayesian ones, so a pack id registered on both sides
+    // answers with the rule pack.
     std::optional<xpert::PackManifest> m = xpert::find_rule_manifest(pack_id);
     if (!m.has_value()) {
         m = xpert::find_bayes_manifest(pack_id);

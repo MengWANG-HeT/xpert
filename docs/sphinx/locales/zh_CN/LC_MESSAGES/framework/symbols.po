@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: xpert 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 09:09+0800\n"
+"POT-Creation-Date: 2026-12-11 09:35+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: ../../source/framework/symbols.rst:2 5b166aa6316e4279b15a840dd8d32b67
+#: ../../source/framework/symbols.rst:2 b71e2b75df544c169234928f29dea93b
 msgid "Symbols, units and frames"
 msgstr "符号、单位与口径"
 
-#: ../../source/framework/symbols.rst:4 86825b3721f849919bb7013eafe2b22c
+#: ../../source/framework/symbols.rst:4 fedc41904ff74caba6616946073c49fb
 msgid ""
 "This page answers where a quantity's unit, frame and sign are written "
 "down, and what each name in the prose is allowed to mean. It does not "
@@ -34,11 +34,11 @@ msgstr ""
 "本页回答一个量的单位、口径与符号写在哪里，以及正文里每个名字允许是什么意思。它不回答一个阈值带的是哪个角色——那是 :doc:`../guides"
 "/thresholds-and-safety` ——也不重新定义一个术语，那是 :doc:`glossary`。"
 
-#: ../../source/framework/symbols.rst:10 a699ef31e3654e359165bcfcffed132b
+#: ../../source/framework/symbols.rst:10 ec4ae313d6254b41939b587abb1b269a
 msgid "Where a unit is written down"
 msgstr "单位写在哪里"
 
-#: ../../source/framework/symbols.rst:12 26fde1759eac4cd28221ee6eb8b30bed
+#: ../../source/framework/symbols.rst:12 8dad69c44a514f8d866485bc0bc565ea
 msgid ""
 "The vocabulary has a field for it. ``FieldSpec`` carries a ``unit`` "
 "beside the canonical name and the two engine aliases, and its comment "
@@ -55,11 +55,11 @@ msgstr ""
 "``rule_pack.hpp:190``，另外九个规则包也一样——所以树里没有任何符号带着声明好的单位到达。贝叶斯包根本不声明它；它们的 "
 "schema 是另一种形状。"
 
-#: ../../source/framework/symbols.rst:20 762e77cee1cb4fb99fd09cd2c0759d5f
+#: ../../source/framework/symbols.rst:20 fefd8833f2ca47ae98877f8706d65557
 msgid "That leaves two places a unit can live, and both are weaker than a field:"
 msgstr "这样只剩两个地方可以容纳单位，而两者都比一个字段弱："
 
-#: ../../source/framework/symbols.rst:22 8d7d130bccd04df38c1c1ef75c06ecbf
+#: ../../source/framework/symbols.rst:22 ef0f7bcc3fdb41db96e9c0c0cc2b770f
 msgid ""
 "inside the identifier, when the author put it there — ``dry_weight_g`` "
 "(``types.hpp:296``), ``spin_rpm`` (``types.hpp:279``), "
@@ -68,7 +68,7 @@ msgstr ""
 "在标识符里面，作者把它放进去的时候——``dry_weight_g`` （``types.hpp:296``）、``spin_rpm`` "
 "（``types.hpp:279``）、``wash_duration_min`` （``types.hpp:280``）；"
 
-#: ../../source/framework/symbols.rst:25 10a0d9f5772d4ece83817c6709182f00
+#: ../../source/framework/symbols.rst:25 0752795e8e2248a4a107da385d31c15d
 msgid ""
 "in a trailing comment, when the author did not — ``ambient_water`` means "
 "\"cold or ambient water\", scoped to denim (``types.hpp:278``), which is "
@@ -78,7 +78,7 @@ msgstr ""
 "写在尾随注释里，作者没放进去的时候——``ambient_water`` 被记为「true = no "
 "heating」（``types.hpp:278``），因为名字本身说不出来。"
 
-#: ../../source/framework/symbols.rst:30 2a1f3727fe4f4fd1bcb4fbc4009e12b0
+#: ../../source/framework/symbols.rst:30 5ee782ca975f492fbef273208988d551
 msgid ""
 "The named constants give the unit up entirely. ``kTemp20``, ``kSpin400`` "
 "and ``kMin52`` are temperature, drum speed and minutes respectively "
@@ -89,341 +89,341 @@ msgstr ""
 "具名常量则完全放弃了单位。``kTemp20``、``kSpin400`` 与 ``kMin52`` "
 "分别是温度、滚筒转速与分钟（``rule_pack.hpp:39``、``rule_pack.hpp:43``、``rule_pack.hpp:52``），名字里没有任何残留能告诉你哪个是哪个。下表就是后缀本该写出的东西。"
 
-#: ../../source/framework/symbols.rst:37 aabb10f2bd09468f939a2e0248c763de
+#: ../../source/framework/symbols.rst:37 84af9ec7280a4efdbe13d130074a785a
 msgid "The symbol table"
 msgstr "符号表"
 
-#: ../../source/framework/symbols.rst:43 481e971df4944bd68a48e8a55a4e69ed
+#: ../../source/framework/symbols.rst:43 b460a0f88316439192d762513658c56a
 msgid "Symbol"
 msgstr "符号"
 
-#: ../../source/framework/symbols.rst:44 dbb19c374aad46738a0a2c53bac54eb8
+#: ../../source/framework/symbols.rst:44 bc0ed262d8d84f6dae4969303daa0dbf
 msgid "What it names"
 msgstr "它命名什么"
 
-#: ../../source/framework/symbols.rst:45 9827ce8742e545b6881a52263262df8a
+#: ../../source/framework/symbols.rst:45 c5eed382734644dbab17adc34520d06f
 msgid "Unit"
 msgstr "单位"
 
-#: ../../source/framework/symbols.rst:46 efa11d19a7af403581cd141424132a73
+#: ../../source/framework/symbols.rst:46 779c26d0f9514bd6a65431b974c1819e
 msgid "Frame"
 msgstr "口径"
 
-#: ../../source/framework/symbols.rst:47 406307c0ef534dbcaf264e0c084803b4
+#: ../../source/framework/symbols.rst:47 e6309635b40e4dd195b2c84c67adb293
 msgid "Defined at"
 msgstr "定义于"
 
-#: ../../source/framework/symbols.rst:48 3b707498d3964b3592b85cfde67f151d
+#: ../../source/framework/symbols.rst:48 f8e270e74c114753872f467ad903bdd5
 msgid "``dry_weight_g``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:49 1724e3c7482c40ceb04eae563862a651
+#: ../../source/framework/symbols.rst:49 a562eb829e6b41bba386f1a75c0583db
 msgid "mass of one garment"
 msgstr "一件衣物的质量"
 
 #: ../../source/framework/symbols.rst:50 ../../source/framework/symbols.rst:55
-#: ../../source/framework/symbols.rst:60 d88806d5969042e8a2ba2a98cffcfb88
-#: df92fa3b4d024263bcc06dd8587a7410 e50da8e6fad84a57b18fab6af22e91e1
+#: ../../source/framework/symbols.rst:60 9d0606af404245429d7fbbceef5725cf
+#: a379473ba67143f988d4a04ee7ab4feb ab28e7bd176b4e87adfeb8add1e7d413
 msgid "gram"
 msgstr "克"
 
-#: ../../source/framework/symbols.rst:51 117c7f45f40a44d2882e0ecc6aadd8ef
+#: ../../source/framework/symbols.rst:51 493a244b7bbf49d29bdedb120f32a70f
 msgid "one item; the pack sums the load"
 msgstr "单件；包把整个负载加总"
 
-#: ../../source/framework/symbols.rst:52 4e08b083927647aba3317e432cc1b81d
+#: ../../source/framework/symbols.rst:52 2766a71d7f30434aaa4748934ee162ab
 msgid "``types.hpp:296``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:53 6f8e469de7bb4782a42cf238362f6a52
+#: ../../source/framework/symbols.rst:53 7770d19d63494da3898e06f359b98a6c
 msgid "``kDryWeightLimitG``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:54 7d8f57e4054048928c4ab04ab376d456
+#: ../../source/framework/symbols.rst:54 a1fd932cb9fc4254a88b8fc0240ba249
 msgid "ceiling on that sum"
 msgstr "那个总和的上限"
 
 #: ../../source/framework/symbols.rst:56 ../../source/framework/symbols.rst:61
-#: 27e19d7c1a5d44308970fc9197c69cb9 95d78c2745c8407693b96b7c556d2d12
+#: 75949f62a9004ee0ac615c382fad0fb1 b7549f92196c48418984134371b4ac42
 msgid "the whole load"
 msgstr "整个负载"
 
-#: ../../source/framework/symbols.rst:57 e01e4947742f47db8db0dc3062d3b2ac
+#: ../../source/framework/symbols.rst:57 3b4ef44da6804560bfdbfd1063ab1c9b
 msgid "``rule_pack.hpp:35``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:58 933f5698d8be442da07132119f727cea
+#: ../../source/framework/symbols.rst:58 58b6c997882b46b69ed77d6bd13a2f7b
 msgid "``kLoadTierLowG``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:59 9ae39b4c16a4497e9e8f50c0a46bf263
+#: ../../source/framework/symbols.rst:59 243f0344556d4295b9feb2d546668679
 msgid "first tier boundary on the same sum"
 msgstr "同一个总和上的第一道档位边界"
 
-#: ../../source/framework/symbols.rst:62 90769d96df414b2ca7627737bd043b2c
+#: ../../source/framework/symbols.rst:62 4c11684ce8bb45759f75b773917645cf
 msgid "``rule_pack.hpp:36``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:63 d092d8ec860948fdbc98d95d7ea24b50
+#: ../../source/framework/symbols.rst:63 ebb44d53f78c4e3fbfdefe80f4661d20
 msgid "``temperature_c``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:64 321bb2ad52694e44840008b68ba3dd8b
+#: ../../source/framework/symbols.rst:64 1fa7ea4add10466fb7b431f13121fa76
 msgid "the setpoint a program runs at"
 msgstr "程序运行所用的设定值"
 
 #: ../../source/framework/symbols.rst:65 ../../source/framework/symbols.rst:70
-#: ../../source/framework/symbols.rst:95 294096110d2048d4a8e4b1c82c9d8968
-#: 3b1cca1a0ee2437ba0cfdcbf4626f2ca daea9e1863a84f328c178ddb69f095f8
+#: ../../source/framework/symbols.rst:95 9de2789c7445469d84fca2573850d5a2
+#: dd3a61c5980243c88157572ce94fbcf7 e1e45bf3196344a7b660920ed1e78cb3
 msgid "°C"
 msgstr ""
 
 #: ../../source/framework/symbols.rst:66 ../../source/framework/symbols.rst:76
-#: ../../source/framework/symbols.rst:81 beeb90e596d14ade9b6211ec9c85cb1c
-#: d4a9f27a390543f4adabc7b8c86d638f ddb89a9c938742748f998e0b2f3bf06f
+#: ../../source/framework/symbols.rst:81 0884e741ea9e46f1a34d989fc5183c4b
+#: 689a0f0bab854b85a82b76db0f63b8de d153a2f74dd843e19309d77c6164dc20
 msgid "the program"
 msgstr "程序"
 
-#: ../../source/framework/symbols.rst:67 3a66f63c2e6746f9b82aae9bc634774d
+#: ../../source/framework/symbols.rst:67 e36a088e3ab34b51aeca631df726107b
 msgid "``types.hpp:277``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:68 e5ce3dab91c848018d2bae9f9e484c6a
+#: ../../source/framework/symbols.rst:68 7f6c9d9a919d4799b3b2ce051879716c
 msgid "``care_wash_max_c``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:69 b019299a5c6f4e239002fe653c060fed
+#: ../../source/framework/symbols.rst:69 eb5fa18d0b324309aaa4031e8c217c4c
 msgid "the maximum wash temperature the garment tolerates"
 msgstr "衣物所能承受的最高洗涤温度"
 
-#: ../../source/framework/symbols.rst:71 2965a590a8694d63b19240d6f4c1afaf
+#: ../../source/framework/symbols.rst:71 9632c5e9e8cf44698f5de4201feb52e3
 msgid "the garment"
 msgstr "衣物"
 
-#: ../../source/framework/symbols.rst:72 fd347f26e29e41edaad8aa7d756fe36f
+#: ../../source/framework/symbols.rst:72 5b5388861d1542128e22e59e72f979e6
 msgid "``types.hpp:329``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:73 d668a4d4b50e4c0a80cdf792a0d7c03b
+#: ../../source/framework/symbols.rst:73 91aa4f4c7a2a42a09e5d60eed6dd7eb2
 msgid "``ambient_water``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:74 21821bf609b448cd8201e03a5eb7efab
+#: ../../source/framework/symbols.rst:74 67d3a783ec4144a485a2e477c0e2e8d7
 msgid "\"do not heat\", as a boolean"
 msgstr "「不加热」，以布尔值表示"
 
-#: ../../source/framework/symbols.rst:75 3e0b617bd8714882a6f12efe8dbc8276
+#: ../../source/framework/symbols.rst:75 ec1c27d6978e4df29ed6df7ddb1ceff1
 msgid "none"
 msgstr "无"
 
-#: ../../source/framework/symbols.rst:77 43280fdbd6c54e2e88bc48e04bcbffcb
+#: ../../source/framework/symbols.rst:77 cfb32fe3b61c40afb0551cf653e3b9d1
 msgid "``types.hpp:278``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:78 66308f3afe2c4d82bc68e4babe1c21ba
+#: ../../source/framework/symbols.rst:78 817a178bd8c44e94ad16ee11bd08d4f4
 msgid "``spin_rpm``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:79 c8f1cabfeefb425caddf0da1c7fedcb4
+#: ../../source/framework/symbols.rst:79 28e2bae07e1a4795bb8b0324705a827f
 msgid "drum speed"
 msgstr "滚筒转速"
 
-#: ../../source/framework/symbols.rst:80 2b9eac0acd9d435286957c19862fd366
+#: ../../source/framework/symbols.rst:80 81830dd935f64b829f55b6da90675e22
 msgid "rpm"
 msgstr "转/分"
 
-#: ../../source/framework/symbols.rst:82 b8fd8fa2fb244620b1f1feb44a3ec47b
+#: ../../source/framework/symbols.rst:82 b4e50be8dfac4a73a6dff0d9d5c9b692
 msgid "``types.hpp:279``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:83 54847daa3cb04a9bb2e85a006664fa07
+#: ../../source/framework/symbols.rst:83 c4cd70a9af424fab815cd0a9cdc7df06
 msgid "``wash_duration_min``, stage ``_min``"
 msgstr "``wash_duration_min``，阶段后缀 ``_min``"
 
-#: ../../source/framework/symbols.rst:84 72c02dd2c59f42d6b7568b181a193f99
+#: ../../source/framework/symbols.rst:84 28d5050e5c204f318fef3a412c39246f
 msgid "elapsed time, per stage and per program"
 msgstr "流逝的时间，按阶段、按程序"
 
-#: ../../source/framework/symbols.rst:85 c6fd78d45bba4abdb19765edd70f61cd
+#: ../../source/framework/symbols.rst:85 7c0fd0ce51ea4fdd930fe138273cbd82
 msgid "minute"
 msgstr "分钟"
 
-#: ../../source/framework/symbols.rst:86 b8904916e3d246d2826c7ddbee4db729
+#: ../../source/framework/symbols.rst:86 89ed9abb1edb4a76bc52b1b8732b4db9
 msgid "program and stage"
 msgstr "程序与阶段"
 
-#: ../../source/framework/symbols.rst:87 79d1ab734c7f4cd9aa99b2aa365e1e2c
+#: ../../source/framework/symbols.rst:87 9095f50f86704a7c8440183a607a7685
 msgid "``types.hpp:280``, ``types.hpp:259``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:88 f58c52c4c8c34983a4216a8610cc4968
+#: ../../source/framework/symbols.rst:88 837726578d9b4146a42d7829800bb6c7
 msgid "``rinse_count``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:89 588d0215974b4f4e8f8b54b7efef84cd
+#: ../../source/framework/symbols.rst:89 c93856680f584abc9eb46901a30f954a
 msgid "how many rinses the answer asks for"
 msgstr "答案要求几次漂洗"
 
 #: ../../source/framework/symbols.rst:90 ../../source/framework/symbols.rst:105
 #: ../../source/framework/symbols.rst:110
-#: ../../source/framework/symbols.rst:115 000f71aeaea34fd583abed171c2300e0
-#: 29991bf68a6f40469aaf9661c817af52 3ad91c552fd6445eaed6b7291004ec51
-#: 694af1597aee4981ae47166aac5f9b50
+#: ../../source/framework/symbols.rst:115 01f2f16131954086985fa0eb8fdaee12
+#: 58744854256444acba56bd83853e773e cc087f61b084447994e98ea1f1670313
+#: fae7f00a7f62455881b0d40e84f2a826
 msgid "count"
 msgstr "计数"
 
-#: ../../source/framework/symbols.rst:91 cb78c47d630b4b7081bec188b432b5ee
+#: ../../source/framework/symbols.rst:91 cb537b06c0304faca1f4d697acc5dd09
 msgid "the recommendation"
 msgstr "推荐结果"
 
-#: ../../source/framework/symbols.rst:92 731d782e2647415e8f6fbf0bb35c463c
+#: ../../source/framework/symbols.rst:92 892ac2fe49474c2db8bd6582c1154529
 msgid "``types.hpp:349``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:93 c545edb7a9dc47e389d1fb5cb01e291f
+#: ../../source/framework/symbols.rst:93 4d82ff1dabbf48e38a9adff069ffe7a3
 msgid "``temperature_c`` (C ABI)"
 msgstr "``temperature_c`` （C ABI）"
 
-#: ../../source/framework/symbols.rst:94 47c34c2678504dec83153af887db09ec
+#: ../../source/framework/symbols.rst:94 cf71f26ad5f141a2ae2440e3f0c81613
 msgid "the same setpoint through the C surface, widened to 32 bits"
 msgstr "同一个设定值经由 C 接口面，加宽到 32 位"
 
-#: ../../source/framework/symbols.rst:96 83b7da33adb6432a9a11d66c6b05fb9d
+#: ../../source/framework/symbols.rst:96 f0e2af7c77bb4efd973bb21689833611
 msgid "the C result"
 msgstr "C 结果"
 
 #: ../../source/framework/symbols.rst:97 ../../source/framework/symbols.rst:132
-#: 91bfc122c64c48ba9b1749ab523ad26e d124d11844eb49f684e98bc3cad30f8f
+#: 94630a87792245fd8806e40f9f6458d3 bff5b5232e3f4f2496ef0b058bcb357b
 msgid "``washing_api.h:65``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:98 9bb576947c854b33a1cab972b23e1145
+#: ../../source/framework/symbols.rst:98 8cf974ad26e04a86bfad02ae62b65910
 msgid "``kTemp20`` … ``kMin97``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:99 e21239ccd61f4c2eb827156bdca4ab71
+#: ../../source/framework/symbols.rst:99 6624936ea52b44faa67d878ca36fd47a
 msgid "the same quantities with the unit dropped from the name"
 msgstr "同样的量，单位从名字里去掉了"
 
-#: ../../source/framework/symbols.rst:100 2373bb1f2a64438eb54afc25ba6d4dcb
+#: ../../source/framework/symbols.rst:100 b3f6438059a94eb7a1026a19ee4f6983
 msgid "none in the name"
 msgstr "名字里没有"
 
-#: ../../source/framework/symbols.rst:101 8350e26666c2497895b0edce7dca6636
+#: ../../source/framework/symbols.rst:101 c3fe931a815544b0a3d7eacd5cc2a4b3
 msgid "the pack"
 msgstr "包"
 
-#: ../../source/framework/symbols.rst:102 3c3b5694312844629a928369d0783269
+#: ../../source/framework/symbols.rst:102 35cab502c08548ee8745de4a37052be4
 msgid "``rule_pack.hpp:39``, ``rule_pack.hpp:76``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:103 af5e41934b864f709830b6c860a11e77
+#: ../../source/framework/symbols.rst:103 36c2d3fc62f44c3cba57a45f9b0d3cdb
 msgid "``item_count``, ``kMaxLoadItems``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:104 00ba21158f4b4f308e9fa3f05b7a72f9
+#: ../../source/framework/symbols.rst:104 d78a8727add64c65904019044d908c9c
 msgid "how many garments a request carries"
 msgstr "一个请求携带几件衣物"
 
-#: ../../source/framework/symbols.rst:106 7aedbd0d8b934ecca9ebffa1c14cc571
+#: ../../source/framework/symbols.rst:106 636c7fe0dffe48ea9b9a673bbd8a47f7
 msgid "the load"
 msgstr "负载"
 
-#: ../../source/framework/symbols.rst:107 56d6a629dad6431ca22af81c916026d2
+#: ../../source/framework/symbols.rst:107 516a92c2a0a44917a8f85377dd6b5ad9
 msgid "``types.hpp:311``, ``types.hpp:33``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:108 4d03e49402d44a9fbf3b60766ea1973f
+#: ../../source/framework/symbols.rst:108 4105bb2659dc4c419e862b7ae7fb444e
 msgid "``kMaxObservationFields``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:109 02133cc1842b4dedacfd28cc04e26d6f
+#: ../../source/framework/symbols.rst:109 983592bd4f1446f78727b29773653556
 msgid "how many fields one observation holds"
 msgstr "一次观测容纳几个字段"
 
 #: ../../source/framework/symbols.rst:111
-#: ../../source/framework/symbols.rst:116 940f8dcc9a3b40d68832c967ce8e22e4
-#: ac514eb9a2654e4db9a2ac94d5e15e66
+#: ../../source/framework/symbols.rst:116 350cc59cbc96498a886607d19090a05a
+#: 8b0288aeb13e4de5b9da1dbd4910d3a4
 msgid "the container"
 msgstr "容器"
 
-#: ../../source/framework/symbols.rst:112 9de13b7c26da4a4eac0f27d98428db65
+#: ../../source/framework/symbols.rst:112 5714e8447076473abaf9b0ad73e86860
 msgid "``observation.hpp:33``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:113 93737487980d469cb87ac0f6aab97357
+#: ../../source/framework/symbols.rst:113 6b3bac9c83e84150b334ba9e1d171880
 msgid "``kMaxVocabularyFields``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:114 3f589f6efa6c44cbb9b4e407c9b91f5a
+#: ../../source/framework/symbols.rst:114 35bdbd35cfa94ef694d1d05a3a02fafc
 msgid "the same bound, counted per list"
 msgstr "同一个上界，按每张清单分别计"
 
-#: ../../source/framework/symbols.rst:117 96dfc56c8987401493bdc9047049e1c3
+#: ../../source/framework/symbols.rst:117 0a2f82ebc7d443cca6be0a875a45c3b0
 msgid "``vocabulary.hpp:29``, ``vocabulary.hpp:11``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:118 a5d766074347463e9464f0f5ab607736
+#: ../../source/framework/symbols.rst:118 5edeaf287ddd4f1fbd8d0d89fe19f78b
 msgid "``prior_strength``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:119 b665ff74af244072adae868504911e93
+#: ../../source/framework/symbols.rst:119 58028dc887884b299c7e7f6f19963bf1
 msgid "extra prior weight for one expert answer"
 msgstr "给一条专家答案的额外先验权重"
 
-#: ../../source/framework/symbols.rst:120 0a0ceb6bcd884bb793e84139e97894c2
+#: ../../source/framework/symbols.rst:120 2a65908b71684e16a45981721afc6505
 msgid "a pseudo-count, no unit"
 msgstr "一个伪计数，无单位"
 
-#: ../../source/framework/symbols.rst:121 9c9c9583a52b4488b7f616555674eb75
+#: ../../source/framework/symbols.rst:121 79de00c546434b569d2fcabea015abaa
 msgid "the prior table"
 msgstr "先验表"
 
-#: ../../source/framework/symbols.rst:122 039f0134b39c40269ec222c3b1097a63
+#: ../../source/framework/symbols.rst:122 e917fc1a28db4fbb8f6260e0adbfa9d0
 msgid "``prior.hpp:30``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:123 734a160e483941398ddc6c1b6defeb04
+#: ../../source/framework/symbols.rst:123 acb6fa1240854c15adb84ab75fd23265
 msgid "``alpha``, ``m0_alpha``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:124 42ba128c48e645a58af04808bf46e1f3
+#: ../../source/framework/symbols.rst:124 343d1d136eb743b291e10f375c05b8a4
 msgid "the stored counts a distribution is formed from"
 msgstr "构成一个分布所用的、存下来的计数"
 
-#: ../../source/framework/symbols.rst:125 be4307ed33ab4c69aff467537854444f
+#: ../../source/framework/symbols.rst:125 58bc2131eede4b0396973ad63bb3cbca
 msgid "pseudo-counts, no unit"
 msgstr "伪计数，无单位"
 
-#: ../../source/framework/symbols.rst:126 ac35d318b19e4e90837c7b5b035581db
+#: ../../source/framework/symbols.rst:126 205fad3409144bd292c2af282c704226
 msgid "posterior, and missing-observation fallback"
 msgstr "后验，以及缺失观测的回退"
 
-#: ../../source/framework/symbols.rst:127 5d53227922c24d66be104a299139222f
-msgid "``update.hpp:132``"
+#: ../../source/framework/symbols.rst:127 dc3aaf9945884ed9aefc1894f369c5fe
+msgid "``update.hpp:148``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:128 173f01b1ed9d4cb19cc54c9ca8408209
+#: ../../source/framework/symbols.rst:128 390267af983a4bcfbbfa197ab3ef9d75
 msgid "``-2`` / ``-1`` in the C result"
 msgstr "C 结果里的 ``-2`` / ``-1``"
 
-#: ../../source/framework/symbols.rst:129 b616dfe6ab954c15bb4b9c36c4fcd83f
+#: ../../source/framework/symbols.rst:129 817686f2193a488395a66bdfe14065a8
 msgid "\"nothing recommended\" / \"ambient water\""
 msgstr "「没有推荐」/「常温水」"
 
-#: ../../source/framework/symbols.rst:130 2574d98760de4637832cd681bbec24a0
+#: ../../source/framework/symbols.rst:130 46a4439561644337bf31d06d604bf213
 msgid "none; packed into the value"
 msgstr "无；打包进值里"
 
-#: ../../source/framework/symbols.rst:131 653aa459463d4836a14824eed73fb0a5
+#: ../../source/framework/symbols.rst:131 f7126f8d4bbb4f739e4fe80941d2eca8
 msgid "the C ABI result"
 msgstr "C ABI 结果"
 
-#: ../../source/framework/symbols.rst:135 2c0aac2e11144e32917c7248418cc63d
+#: ../../source/framework/symbols.rst:135 facb998548c9440281748d05a566b742
 msgid "Three frames that change the meaning"
 msgstr "三个改变含义的口径"
 
-#: ../../source/framework/symbols.rst:137 460ee683b0d04652b44c718ec3cea4b7
+#: ../../source/framework/symbols.rst:137 fdc7ec76e4164811877ba02c74a81120
 msgid ""
 "**Per item and per load.** ``dry_weight_g`` is one garment. The pack sums"
 " the finite ones into a total (``rule_pack.hpp:692``) and compares that "
@@ -435,7 +435,7 @@ msgstr ""
 "是一件衣物。包把有限的那些加总成一个总数（``rule_pack.hpp:692``），再把该总数与负载上限比较（``rule_pack.hpp:695``）。两者都以克计、名字里都带"
 " ``_g``；该用其中一个的地方用了另一个，差的就是衣物件数。"
 
-#: ../../source/framework/symbols.rst:142 42c3d88adaa8447fa2c8710f84af2576
+#: ../../source/framework/symbols.rst:142 84a1d127f5ed42c091cc7de930247c41
 msgid ""
 "**Setpoint, label ceiling, and \"no heating\".** A program runs at a "
 "temperature (``types.hpp:277``), a garment carries a maximum it will "
@@ -446,7 +446,7 @@ msgstr ""
 "**设定值、标签上限，与「不加热」。** "
 "程序在一个温度下运行（``types.hpp:277``），衣物带着一个它能承受的最高值（``types.hpp:329``），而常温水是一个布尔值，说的是这个问题不适用（``types.hpp:278``）。三处声明，一个物理量，三个不同的口径。"
 
-#: ../../source/framework/symbols.rst:148 4a4439c931f24488b58264c761750d17
+#: ../../source/framework/symbols.rst:148 345011826c524ba4a51607113362982b
 msgid ""
 "**Sentinel and flag.** The C++ result says \"there is no temperature\" "
 "with a separate field, ``has_temperature`` (``types.hpp:344``). The C ABI"
@@ -467,103 +467,103 @@ msgstr ""
 " 成员是 16 位整数（``types.hpp:277``），C 字段是 32 "
 "位（``washing_api.h:65``），所以跨面拷贝一个值，要在窄的那一端检查范围，而不是宽的那一端。"
 
-#: ../../source/framework/symbols.rst:160 de1f07cac68845dbbeea1c66fb00d75f
+#: ../../source/framework/symbols.rst:160 19c93152d013440ba858081d120831fd
 msgid "Roles and value families"
 msgstr "角色与取值族"
 
-#: ../../source/framework/symbols.rst:162 d22d0b6d611d4603909958d02f538b77
+#: ../../source/framework/symbols.rst:162 babb1f0e40f444f3b33b916ea8095733
 msgid ""
 "The remaining names carry no unit at all, and the point of listing them "
 "is that nobody should attach one."
 msgstr "剩下的名字完全不带单位，把它们列出来的要点正是：谁都不该给它们安一个单位。"
 
-#: ../../source/framework/symbols.rst:169 0a62d58aad404b5c9812fb2a4d09bde1
+#: ../../source/framework/symbols.rst:169 c5903ce3781448869e33e5d3e7da6601
 msgid "Name"
 msgstr "名字"
 
-#: ../../source/framework/symbols.rst:170 0bdfc78438684f2fa29b83a6e516ea65
+#: ../../source/framework/symbols.rst:170 1f29f679f5fa4b58a291178f2629086c
 msgid "What it encodes"
 msgstr "它编码什么"
 
-#: ../../source/framework/symbols.rst:171 92981636d3e44d2c845529bbff654649
+#: ../../source/framework/symbols.rst:171 f39a7474e31a43cb902ff8722d5c23ca
 msgid "Where"
 msgstr "位置"
 
-#: ../../source/framework/symbols.rst:172 57c051abca5c4f5892b4d4ebe2ca611e
+#: ../../source/framework/symbols.rst:172 37a61c8f3cbb46b9b09049184f6a7e2a
 msgid "``ThresholdRole``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:173 92f2063cd2c14934907355417d703b8d
+#: ../../source/framework/symbols.rst:173 c66c276fd2c549f098228aaf7819d801
 msgid "who may change a value: Safety, Engineering, Preference"
 msgstr "谁可以改一个值：Safety、Engineering、Preference"
 
-#: ../../source/framework/symbols.rst:174 d1bd827eabee45faa7b799e8adce855c
+#: ../../source/framework/symbols.rst:174 5520512b44d7472cbd95bdddade7d87f
 msgid "``thresholds.hpp:34``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:175 38bfdcc1ef8d4b2b88806c7c1364291e
+#: ../../source/framework/symbols.rst:175 8c49736b710247d7957748dfe185f732
 msgid "``role`` on a declaration"
 msgstr "声明上的 ``role``"
 
-#: ../../source/framework/symbols.rst:176 0f215ed2c10942379fdceed46a02e9b2
+#: ../../source/framework/symbols.rst:176 dab76cb6553d47cb81cf1caf8af83dfe
 msgid "the same three words as free text, checked by nothing"
 msgstr "同样这三个词，作为自由文本，没有任何东西检查"
 
-#: ../../source/framework/symbols.rst:177 2841f8d6f5114a3eb9ac4d3ef7b68204
+#: ../../source/framework/symbols.rst:177 3898fc9601d14679b811bdfd44cb07b0
 msgid "``manifest.hpp:48``, ``manifest.hpp:9``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:178 16d59fc3ed5343949c984a161e8a136f
+#: ../../source/framework/symbols.rst:178 0579a87fbebd45d5ab68736302fa8035
 msgid "``Origin``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:179 2ea63582bd1b48fd90c177ac7e949e48
+#: ../../source/framework/symbols.rst:179 d9cf1deb94ab4796b4263ba10d7df8f4
 msgid ""
 "where a value came from: computed here, a domain default, or outside this"
 " engine's vocabulary"
 msgstr "一个值从哪来：在此算出、领域默认值，或本引擎词表之外"
 
-#: ../../source/framework/symbols.rst:181 e10712b434f643cc925d6dc00c450afc
+#: ../../source/framework/symbols.rst:181 fe354a9813924c8fa26fd9cc6a06e2fc
 msgid "``decision.hpp:30``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:182 6ca68248999c4b1da677ca46344c1e05
+#: ../../source/framework/symbols.rst:182 e5458ba83fd048e4ab80818dc5a524f6
 msgid "``Certainty``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:183 4c6923297c83424ead55070fabe15d2a
+#: ../../source/framework/symbols.rst:183 76688b9d35914b728f01afa7f998f1cb
 msgid "how much the engine trusts it"
 msgstr "引擎在多大程度上相信它"
 
-#: ../../source/framework/symbols.rst:184 3f691da60b7844ea9754969fac845a62
+#: ../../source/framework/symbols.rst:184 c326af598d904077a21789594d8f9fc6
 msgid "``decision.hpp:40``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:185 84675ec62b80486f830ee747b5e6728f
+#: ../../source/framework/symbols.rst:185 ce341923b65f4445ae20bcabb85f65a6
 msgid "``SafetyClass``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:186 f5de31b8c84a43f4a931a82254d8940e
+#: ../../source/framework/symbols.rst:186 b00d36fe83424806a14090d1d6a6c4ad
 msgid "the context a pack is intended for"
 msgstr "一个包意图用于的语境"
 
-#: ../../source/framework/symbols.rst:187 95d1e4b9fd944826a63d3fdc027d16ec
+#: ../../source/framework/symbols.rst:187 de976d27c1dc407ab59be596c1b7a718
 msgid "``manifest.hpp:28``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:188 7642b169f8ef452dad81e163bfa75f47
+#: ../../source/framework/symbols.rst:188 ff780fcde74a48fd8aeedbae2eacad80
 msgid "``XPERT_ABI_VERSION``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:189 1d268f8987ae433fa766e09090f04532
+#: ../../source/framework/symbols.rst:189 73bfaa09081242fc87ef5e815f8dd81c
 msgid "a protocol counter, not a version"
 msgstr "一个协议计数器，不是版本"
 
-#: ../../source/framework/symbols.rst:190 4108d3159e7d4b1fa50504516cf907ed
+#: ../../source/framework/symbols.rst:190 ede8d868bced42c89d82749c85cdaed6
 msgid "``xpert_types.h:29``"
 msgstr ""
 
-#: ../../source/framework/symbols.rst:192 37cbf5e58a6b4276988eb37cb726c20f
+#: ../../source/framework/symbols.rst:192 7171c9b43ab24e8b8fb8721f9f296c19
 msgid ""
 "``Origin`` and ``Certainty`` are independent: a value the engine computed"
 " can still be the fallback one, because the two fields have separate "
@@ -573,11 +573,11 @@ msgstr ""
 "``Origin`` 与 ``Certainty`` "
 "相互独立：引擎算出的值仍然可以是回退的那个，因为两个字段各有默认值，从来没有被合并成一套刻度（``decision.hpp:90``、``decision.hpp:91``）。"
 
-#: ../../source/framework/symbols.rst:197 2c84014306c449c899ddf7727999745a
+#: ../../source/framework/symbols.rst:197 8d17dcaea16c449a817ab2a0f7fe5f3d
 msgid "What this page does not claim"
 msgstr "本页不声明什么"
 
-#: ../../source/framework/symbols.rst:199 884b694cfc5e4c9ab419c530e3240aed
+#: ../../source/framework/symbols.rst:199 3fa2a829728a4975b57d810cec1cdc7e
 msgid ""
 "There is no symbol registry behind this page and no gate over it. The "
 "table is maintained by hand from the declarations it points at, and a "
@@ -585,11 +585,11 @@ msgid ""
 " red."
 msgstr "本页背后没有符号注册表，也没有门禁管它。这张表是照着它指向的声明手工维护的，一个出现在文档里、这里却没有一行的符号，不会让任何东西变红。"
 
-#: ../../source/framework/symbols.rst:203 e9332eaa7b5c4dac84880ad6d9528b09
+#: ../../source/framework/symbols.rst:203 5a37193304304b398c1ffdda5c17aa66
 msgid "No claim in the ledger covers units, frames or signs."
 msgstr "账本里没有任何 claim 覆盖单位、口径或符号。"
 
-#: ../../source/framework/symbols.rst:205 528943d048134bbb8cc572bb6990bbbb
+#: ../../source/framework/symbols.rst:205 8b5fedcd4af4445abea647df8cacbeeb
 msgid ""
 "This page does not claim that any unit is checked: the vocabulary "
 "declares a ``unit`` field that no pack fills, nothing in the tree "
@@ -677,5 +677,8 @@ msgstr "本页不声明任何单位被检查过：词表声明了一个 ``unit``
 #~ msgstr ""
 
 #~ msgid "``vocabulary.hpp:26``, ``vocabulary.hpp:11``"
+#~ msgstr ""
+
+#~ msgid "``update.hpp:132``"
 #~ msgstr ""
 

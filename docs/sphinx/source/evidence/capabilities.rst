@@ -81,8 +81,8 @@ The ledger
      - ``bayes-golden-kat``
    * - **Feedback update**
      - ``XPERT_ERR_FEEDBACK_INCONSISTENT`` for a contradictory selection
-       (``update.hpp:139``)
-     - a selection outside the vocabulary is refused (``update.hpp:160``)
+       (``update.hpp:155``)
+     - a selection outside the vocabulary is refused (``update.hpp:176``)
      - a later error leaves earlier attributes already incremented
        (``update.hpp:11``)
      - one call increments each attribute exactly once (``update.hpp:13``)
@@ -111,15 +111,15 @@ The ledger
        anything, so a checked report and an unchecked one differ only in ``failures``
        (``conformance.hpp:11``)
      - a declared dimension product that disagrees with the case count fails
-       (``conformance.hpp:204``)
+       (``conformance.hpp:205``)
      - ``Conformance.IncompletePacksAreNamedNotSilent``
    * - **C ABI**
      - an ``xpert_err_t`` return, and ``xpert_err_str`` for its name
        (``xpert_api.h:40``)
-     - a null argument is refused before any work (``bridge.cpp:389``)
+     - a null argument is refused before any work (``bridge.cpp:405``)
      - an unregistered pack id falls through to ``XPERT_ERR_RANGE``
-       (``bridge.cpp:152``)
-     - a wrong dimension count is refused, not clamped (``bridge.cpp:104``)
+       (``bridge.cpp:165``)
+     - a wrong dimension count is refused, not clamped (``bridge.cpp:114``)
      - ``F2Abi.WrongDimensionCountAndUnknownPackAreRefused``
    * - **Platform primitives**
      - todo -- neither call returns a status, so a port that never supplied them

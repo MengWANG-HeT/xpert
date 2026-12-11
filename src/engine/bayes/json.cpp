@@ -264,7 +264,7 @@ class Parser {
             ++i_;
         }
         if (i_ == int_start) {
-            // 符号后（或无符号时）没有任何数字：非法数字
+            // No digit after the sign, or none at all: this is not a number
             return fail(XPERT_ERR_MODEL_SCHEMA);
         }
         if (i_ < s_.size() && s_[i_] == '.') {

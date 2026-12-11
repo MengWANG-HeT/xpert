@@ -124,7 +124,7 @@ The symbol table
      - the stored counts a distribution is formed from
      - pseudo-counts, no unit
      - posterior, and missing-observation fallback
-     - ``update.hpp:132``
+     - ``update.hpp:148``
    * - ``-2`` / ``-1`` in the C result
      - "nothing recommended" / "ambient water"
      - none; packed into the value

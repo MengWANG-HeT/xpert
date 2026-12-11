@@ -73,8 +73,9 @@ The document gates
      - both figure hashes, and every shown program compiles and matches its transcript
      - ``docsexamples_gate.py:43``, ``docsexamples_gate.py:51``
    * - ``python3 .github/project/citation_gate.py``
-     - every ``path:line`` in the site resolves to a statement
-     - ``citation_gate.py:331``, ``citation_gate.py:271``
+     - every ``path:line`` on the site, and in a comment under ``include/`` or ``src/``,
+       resolves to a statement whose text is what ``citations.json`` pins
+     - ``citation_gate.py:336``, ``citation_gate.py:290``
    * - ``python3 .github/project/docsurface_gate.py``
      - the compliance mirror, and how much of each catalog is translated
      - ``docsurface_gate.py:1911``, ``docsurface_gate.py:1920``

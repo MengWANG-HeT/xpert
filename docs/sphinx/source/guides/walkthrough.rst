@@ -144,7 +144,7 @@ returns from the same function before the enumeration and leaves a report whose
 tie at the lowest index, so the answer before any feedback is ``glass40`` — the
 first declared programme, and here also the conservative one.
 
-**6 — one feedback, one cell.** ``apply_feedback`` (``update.hpp:132``) with the
+**6 — one feedback, one cell.** ``apply_feedback`` (``update.hpp:148``) with the
 selection ``intensive70`` returns ``XPERT_OK`` and increments ``alpha`` in exactly one of
 the twenty cells: the one the observation locates. Re-inferring the same load
 answers ``intensive70``; the other nineteen cells still answer ``glass40``,

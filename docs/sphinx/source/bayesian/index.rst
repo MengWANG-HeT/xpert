@@ -21,7 +21,7 @@ which temperature, is a preference: nobody can declare the number, but the
 corrections can be counted. A table cannot hold a preference nobody has expressed
 yet. The Bayesian engine keeps a table of counts per target attribute and adds
 one to the count for the chosen value when somebody corrects an answer
-(``update.hpp:170``). It does not reason; it counts, and the counts are the whole
+(``update.hpp:188``). It does not reason; it counts, and the counts are the whole
 learned state (``model.hpp:13``).
 
 The method in this library's vocabulary
@@ -58,14 +58,14 @@ names the code uses; :doc:`../framework/glossary` defines each in one sentence.
      - ``infer.hpp:152``
    * - feedback
      - one increment per selected attribute, in one row
-     - ``update.hpp:216``
+     - ``update.hpp:234``
 
 The row is a prior in the technical sense: a vector of positive concentrations,
 one per output value (``model.hpp:67``, ``infer.hpp:116``). In a freshly built
 model every entry is one (``uniform_model.hpp:182``). Inference normalises the
 row — or the fallback row, when the row is empty — multiplies by the legality
 mask, and normalises again (``infer.hpp:152``). A feedback adds one to one entry
-when the cell can be located (``update.hpp:216``): the conjugate update for a
+when the cell can be located (``update.hpp:234``): the conjugate update for a
 categorical likelihood, where the concentration vector is the parameter. The
 decision is the largest entry (``infer.hpp:174``), compared strictly, so a tie
 keeps the lower index (``infer.hpp:177``).

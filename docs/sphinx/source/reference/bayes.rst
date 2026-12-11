@@ -156,7 +156,7 @@ same case:
   *value* reaches neither named branch: `validate_request` treats it as strict,
   because it is not `m0_fallback`, while `conditional_dist` treats it as soft,
   because it is not `safe_abstain` and not empty. `infer` and `apply_feedback`
-  validate first (``infer.hpp:1094``, ``update.hpp:133``) and refuse;
+  validate first (``infer.hpp:1094``, ``update.hpp:149``) and refuse;
   `infer_attribute` does not validate (``infer.hpp:796``) and falls back. The
   same model file answers differently depending on which entry point you call.
 
@@ -181,13 +181,13 @@ When it says no
      - the file cannot be opened (``model.cpp:54``), or is shorter than the four-byte length prefix (``:61``), or the prefix ends past the file (``:81``), or the header is not JSON (``:89``)
      - check the path and that the file is a whole model.bin, not a truncated copy
    * - ``XPERT_ERR_MODEL_SHAPE``
-     - the header parsed but a required member is missing or the wrong type, such as the attribute list (``model.cpp:98``)
+     - the header parsed but a required member is missing or the wrong type, such as the attribute list (``model.cpp:99``)
      - regenerate the model with the tool that wrote it; do not hand-edit the header
    * - ``XPERT_ERR_FEEDBACK_RANGE``
      - a required observation is absent or outside its vocabulary (``infer.hpp:1042``), or a feedback value is not in the target's support
      - supply a value the vocabulary contains, or mark the dimension as one that may fall back
    * - ``XPERT_ERR_FEEDBACK_INCONSISTENT``
-     - the selections contradict each other structurally (``update.hpp:139``)
+     - the selections contradict each other structurally (``update.hpp:155``)
      - drop or correct one selection; a whole feedback is refused, not repaired
    * - ``XPERT_ERR_STATE_CORRUPT``
      - a stored distribution sums to zero or otherwise cannot be normalised (``infer.hpp:145``)
